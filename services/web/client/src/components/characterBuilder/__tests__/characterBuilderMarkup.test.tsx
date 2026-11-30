@@ -460,3 +460,69 @@ describe("character builder markup — FR-ruleset-character-builder (Placeholder
     );
   });
 });
+
+describe("character builder field widths — FR-ruleset-character-builder (Field widths)", () => {
+  /** Fixture whose class page groups short and long texts and the level in one card. */
+  const renderCardPage = () => {
+    const ruleset = structuredClone(fixtureRuleset);
+    const classStep = ruleset.flow.steps.find((step) => step.id === "class")!;
+    classStep.fields.push(
+      { id: "firstname", type: "text", label: { en: "First name", fr: "Prénom" } },
+      { id: "lastname", type: "text", label: { en: "Last name", fr: "Nom" } },
+      { id: "surname", type: "text", label: { en: "Nickname", fr: "Surnom" } },
+      { id: "backstory", type: "text", label: { en: "Backstory", fr: "Histoire" }, config: { multiline: true } },
+    );
+    classStep.cards = [
+      {
+        id: "identity",
+        title: { en: "Identity", fr: "Identité" },
+        fields: ["firstname", "lastname", "surname", "class", "backstory", "targetLevel"],
+      },
+    ];
+    const evaluation = evaluateBuilder({
+      ruleset,
+      entries: fixtureEntries,
+      answers: {},
+      context: { mode: "creation", locale: "fr" },
+    });
+    const page = evaluation.pages.find((candidate) => candidate.key === "class")!;
+    return render(
+      <BuilderPageFields
+        page={page}
+        evaluation={evaluation}
+        answers={{}}
+        onAnswersChange={() => undefined}
+        entryLabel={(entryKey) => entryKey}
+        onGoToPage={() => undefined}
+      />,
+    );
+  };
+
+  /** Class of the width cell holding the control `id`. */
+  const cellClass = (html: string, id: string) => {
+    const at = html.indexOf(`id="builder-class-${id}"`);
+    const cell = html.lastIndexOf('<div class="min-w-0 ', at);
+    return html.slice(cell, html.indexOf('"', cell + 12));
+  };
+
+  it("nominal: a card wraps its fields, short texts and long texts grow side by side, choice lists full width", () => {
+    const html = renderCardPage();
+
+    expect(html).toContain('<div class="flex min-w-0 flex-wrap gap-4">');
+    expect(cellClass(html, "firstname")).toContain("grow basis-56");
+    expect(cellClass(html, "surname")).toContain("grow basis-56");
+    expect(cellClass(html, "backstory")).toContain("grow basis-[28rem]");
+    expect(html).not.toContain("md:col-span-2");
+  });
+
+  it("edge: a number input is never wider than its value, even alone on its row", () => {
+    const html = renderCardPage();
+
+    expect(cellClass(html, "targetLevel")).toContain("grow basis-56");
+    expect(html).toMatch(/data-slot="number-input"[^>]*class="[^"]*max-w-40/);
+    // Standalone number field (own card): same narrow input.
+    expect(renderPage({ race: "dwarf", class: "fighter", targetLevel: 2 }, "level-up:2")).toMatch(
+      /data-slot="number-input"[^>]*class="[^"]*max-w-40/,
+    );
+  });
+});

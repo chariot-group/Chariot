@@ -489,6 +489,8 @@ class BuilderEngine {
               suggested: suggested && chosen.length > 0,
               ownerKey: owner.key,
               ownerLabel: owner.label,
+              fromType: grant.from.type,
+              effects: grant.effects ?? [],
               options: options.map((option) => this.withValues(option, scope)),
               expectedCount,
               chosen: value[grant.id],

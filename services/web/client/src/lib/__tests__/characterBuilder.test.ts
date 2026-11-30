@@ -260,6 +260,8 @@ describe("builder « Next » guard — FR-ruleset-character-builder (Pages and b
         suggested: false,
         ownerKey: "f",
         ownerLabel: "F",
+        fromType: "skill",
+        effects: [],
         options: [],
         expectedCount: 2,
         chosen: [],

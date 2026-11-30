@@ -235,6 +235,10 @@ export type EvaluatedGrant = {
   suggested: boolean;
   ownerKey: string;
   ownerLabel: string;
+  /** Entry type of the options (`from.type`, e.g. `skill`). */
+  fromType: string;
+  /** Effects applied per chosen option, `{key}` not replaced. */
+  effects: EntryEffect[];
   options: ResolvedEntry[];
   expectedCount: number;
   chosen: string[];

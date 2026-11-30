@@ -6,6 +6,7 @@ import { BuilderFieldMessages } from "@/components/characterBuilder/BuilderField
 import { BuilderOptionList } from "@/components/characterBuilder/fields/BuilderOptionList";
 import { fieldMessageIds, type BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
 import { toggleKey } from "@/lib/characterBuilder/builderAnswers";
+import { skillGrantMastery } from "@/lib/characterBuilder/skillGrant";
 
 /**
  * `grantedChoices`: one card per grant offered on this page, titled by the grant label (« Sous-race »,
@@ -62,6 +63,7 @@ export function GrantedChoicesField({ field, issues, domId, onGrantAnswer, embed
                 labelledBy={headingId}
                 describedBy={fieldMessageIds(grantDomId, grantIssues)}
                 invalid={grantIssues.some((issue) => issue.severity === "error")}
+                mastery={skillGrantMastery(grant)}
                 onChange={(key, checked) =>
                   onGrantAnswer(grant.id, multiple ? toggleKey(grant.chosen, key, checked) : [key])
                 }

@@ -8,9 +8,8 @@ import { SummaryField } from "@/components/characterBuilder/fields/SummaryField"
 import { ValueField } from "@/components/characterBuilder/fields/ValueField";
 import type { BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
 import { builderFieldDomId } from "@/lib/characterBuilder/builderNavigation";
-import { groupPageFields, isHalfWidthField } from "@/lib/characterBuilder/pageLayout";
+import { FIELD_WIDTH_CLASS, fieldRuns, fieldWidth, groupPageFields } from "@/lib/characterBuilder/pageLayout";
 import { readFieldAnswer, setFieldAnswer, setGrantAnswer } from "@/lib/characterBuilder/builderAnswers";
-import { cn } from "@/lib/utils";
 import { BuilderCard } from "@/components/characterBuilder/BuilderCard";
 import type {
   BuilderAnswers,
@@ -96,12 +95,18 @@ export function BuilderPageFields({
             headingId={`builder-${page.key.replace(/[^A-Za-z0-9_-]/g, "-")}-card-${group.card.id}`}
             title={group.card.title}
             subtitle={group.card.description}>
-            <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
-              {group.fields.map((field) => (
+            <div className="flex min-w-0 flex-col gap-4">
+              {fieldRuns(group.fields).map((run) => (
                 <div
-                  key={field.id}
-                  className={cn("min-w-0", !isHalfWidthField(field) && "md:col-span-2")}>
-                  {renderField(field, true)}
+                  key={run[0].id}
+                  className="flex min-w-0 flex-wrap gap-4">
+                  {run.map((field) => (
+                    <div
+                      key={field.id}
+                      className={FIELD_WIDTH_CLASS[fieldWidth(field)]}>
+                      {renderField(field, true)}
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>

@@ -65,6 +65,8 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
           min={min}
           max={max}
           placeholder={placeholder}
+          // Never wider than its value needs, standalone or in a card (FR-ruleset-character-builder — Field widths).
+          className="max-w-40"
           inputClassName={PLACEHOLDER_CLASS}
           aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
