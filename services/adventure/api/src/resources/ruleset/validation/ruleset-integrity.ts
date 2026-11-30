@@ -22,6 +22,8 @@ type FieldLike = {
   source?: { type: string; parentKey?: string };
   count?: Expression;
   from?: string;
+  fromFields?: string[];
+  config?: Record<string, unknown>;
   methods?: string[];
   spellFilter?: {
     className?: Expression;
@@ -60,6 +62,16 @@ export type RulesetLike = {
     where?: Expression;
     sort?: Expression;
     item: Record<string, Expression>;
+  }[];
+  breakdowns?: { id: string; path: string }[];
+  entryFacts?: {
+    id: string;
+    types: string[];
+    label?: unknown;
+    source: { path?: string; data?: string; children?: string[] };
+    format: string;
+    labelsFrom?: string;
+    valueLabels?: Record<string, unknown>;
   }[];
 };
 
@@ -239,17 +251,57 @@ export function validateRulesetIntegrity(ruleset: RulesetLike): string[] {
       if (field.type === 'abilityAllocation' && !field.methods?.length) {
         errors.push(`${path}.methods is required for abilityAllocation`);
       }
-      if (field.type === 'grantedChoices') {
-        const target = field.from ? fieldsById.get(field.from) : undefined;
-        if (!field.from) {
-          errors.push(`${path}.from is required for grantedChoices`);
-        } else if (!target) {
-          errors.push(`${path}.from references unknown field "${field.from}"`);
-        } else if (!SELECT_TYPES.includes(target.type)) {
+      if (field.type === 'grantedChoices' || field.type === 'entryOverview') {
+        const sources = [
+          ...(field.from ? [field.from] : []),
+          ...(field.fromFields ?? []),
+        ];
+        if (!sources.length) {
+          errors.push(`${path}.from is required for ${field.type}`);
+        } else if (field.from && field.fromFields) {
+          errors.push(`${path} must define either from or fromFields`);
+        }
+        sources.forEach((source) => {
+          const target = fieldsById.get(source);
+          if (!target) {
+            errors.push(`${path}.from references unknown field "${source}"`);
+          } else if (!SELECT_TYPES.includes(target.type)) {
+            errors.push(
+              `${path}.from must reference an entitySelect or multiSelect field`,
+            );
+          }
+        });
+        const optionTypes = field.config?.optionTypes;
+        if (
+          optionTypes !== undefined &&
+          (!Array.isArray(optionTypes) ||
+            !optionTypes.every((type) => typeof type === 'string'))
+        ) {
           errors.push(
-            `${path}.from must reference an entitySelect or multiSelect field`,
+            `${path}.config.optionTypes must be a list of entry types`,
           );
         }
+        for (const key of ['minGrantLevel', 'level'] as const) {
+          checkExpression(
+            field.config?.[key],
+            `${path}.config.${key}`,
+            roots,
+            errors,
+          );
+        }
+      } else if (field.fromFields !== undefined) {
+        errors.push(
+          `${path}.fromFields is only allowed for grantedChoices and entryOverview`,
+        );
+      }
+      if (
+        field.type === 'masteryList' &&
+        (typeof field.config?.entryType !== 'string' ||
+          typeof field.config?.path !== 'string')
+      ) {
+        errors.push(
+          `${path}.config.entryType and config.path are required for masteryList`,
+        );
       }
     });
   });
@@ -340,6 +392,20 @@ function validateDeclarations(
     }),
   );
 
+  validateEntryFacts(ruleset, errors);
+  pushDuplicates(
+    (ruleset.breakdowns ?? []).map((breakdown) => breakdown.id),
+    'breakdowns id',
+    errors,
+  );
+  (ruleset.breakdowns ?? []).forEach((breakdown, i) => {
+    if (!isValidStatePath(breakdown.path)) {
+      errors.push(
+        `breakdowns[${i}].path "${breakdown.path}" is not a valid path`,
+      );
+    }
+  });
+
   collections.forEach((collection, i) => {
     const path = `collections[${i}]`;
     const hasTypes = (collection.from?.types?.length ?? 0) > 0;
@@ -408,4 +474,42 @@ export function validateEntryIntegrity(
   });
 
   return errors;
+}
+
+/**
+ * `entryFacts`: unique ids, exactly one source, a children source shown as `labels` (and only it).
+ * Entry types (`types`, `labelsFrom`, `source.children`) are checked against the entries by the seed loader.
+ * @see FR-ruleset-character-builder — Declarative primitives (entryFacts)
+ */
+function validateEntryFacts(ruleset: RulesetLike, errors: string[]) {
+  const facts = ruleset.entryFacts ?? [];
+  pushDuplicates(
+    facts.map((fact) => fact.id),
+    'entryFacts id',
+    errors,
+  );
+  facts.forEach((fact, i) => {
+    const path = `entryFacts[${i}]`;
+    const sources = [
+      fact.source?.path,
+      fact.source?.data,
+      fact.source?.children,
+    ].filter((source) => source !== undefined);
+    if (sources.length !== 1) {
+      errors.push(
+        `${path}.source must define exactly one of path, data or children`,
+      );
+    }
+    for (const key of ['path', 'data'] as const) {
+      const value = fact.source?.[key];
+      if (value !== undefined && !isValidStatePath(value)) {
+        errors.push(`${path}.source.${key} "${value}" is not a valid path`);
+      }
+    }
+    if ((fact.source?.children !== undefined) !== (fact.format === 'labels')) {
+      errors.push(
+        `${path}.format labels goes with a children source, and only with it`,
+      );
+    }
+  });
 }

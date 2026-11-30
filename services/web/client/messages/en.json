@@ -2061,6 +2061,14 @@
     "next": "Next",
     "continue": "Continue to the sheet",
     "cancel": "Cancel",
+    "alreadyAcquired": "Already acquired: {sources}",
+    "masteryLevel": "Mastery level {level}",
+    "overview": {
+      "features": "Features and traits",
+      "level": "Level {level}",
+      "via": "via {name}",
+      "empty": "Choose an option on the previous page first."
+    },
     "cancelConfirm": {
       "title": "Abandon the creation?",
       "description": "The choices made so far will be lost.",
@@ -2088,8 +2096,8 @@
       "point-buy-range": "A value is outside the point buy limits.",
       "standard-array-mismatch": "Use each value of the standard array once.",
       "roll-range": "A dice result is outside the possible range.",
-      "countMissing": "{missing, number} more to choose ({expected, number} suggested).",
-      "countExtra": "{extra, number} too many ({expected, number} suggested)."
+      "countMissing": "{missing, number} more to choose ({expected, number} in all).",
+      "countExtra": "{extra, number} too many ({expected, number} at most)."
     },
     "counter": "{count, number} / {expected, number}",
     "counterLabel": "{count, number} of {expected, number} suggested choices",
@@ -2143,7 +2151,7 @@
     "baseOf": "{ability} base",
     "abilityColumn": "Ability",
     "baseColumn": "Base",
-    "bonusColumn": "Bonus",
+    "bonusColumn": "Racial bonus",
     "totalColumn": "Total",
     "methodHelp": {
       "pointBuy": "You have {budget, number} points to spend: each ability goes from {min, number} to {max, number}, higher values cost more.",

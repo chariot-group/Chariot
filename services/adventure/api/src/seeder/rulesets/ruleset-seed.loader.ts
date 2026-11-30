@@ -104,6 +104,8 @@ export function rulesetContent(ruleset: SeedRuleset) {
     attachments,
     counters,
     collections,
+    entryFacts,
+    breakdowns,
   } = ruleset;
   return {
     key,
@@ -118,6 +120,8 @@ export function rulesetContent(ruleset: SeedRuleset) {
     attachments,
     counters,
     collections,
+    entryFacts,
+    breakdowns,
   };
 }
 
@@ -152,6 +156,13 @@ export function validateSeed(seed: RulesetSeed): string[] {
     ]),
     ...(ruleset.collections ?? []).flatMap((c) =>
       (c.from?.types ?? []).map((type) => ['collections', type]),
+    ),
+    ...(ruleset.entryFacts ?? []).flatMap((f) =>
+      [
+        ...f.types,
+        ...(f.labelsFrom ? [f.labelsFrom] : []),
+        ...(f.source?.children ?? []),
+      ].map((type) => ['entryFacts', type]),
     ),
   ];
   declaredTypes

@@ -8,6 +8,9 @@ import type { BuilderFieldProps } from "@/components/characterBuilder/builderFie
 import { pageRecap, summaryAbilities } from "@/lib/characterBuilder/summaryRecap";
 import type { Player } from "@/types/character";
 
+/** Field types with nothing to recall in the summary. */
+const READ_ONLY_FIELD_TYPES: readonly string[] = ["summary", "entryOverview", "masteryList"];
+
 /**
  * `summary`: one card per builder page recalling its answers with a « Modify » button opening the page, then the
  * sheet card computed from the projected `Player` sheet (the form opened next lets the player change everything).
@@ -24,7 +27,11 @@ export function SummaryField({ evaluation, page: summaryPage, entryLabel, onGoTo
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
       {evaluation.pages
-        .filter((page) => page.key !== summaryPage.key)
+        // Read-only pages (summary, entryOverview transition) have nothing to recall.
+        .filter(
+          (page) =>
+            page.key !== summaryPage.key && page.fields.some((field) => !READ_ONLY_FIELD_TYPES.includes(field.type)),
+        )
         .map((page) => {
           const rows = pageRecap(page, entryLabel);
           const headingId = `builder-summary-${page.key.replace(/[^A-Za-z0-9_-]/g, "-")}`;

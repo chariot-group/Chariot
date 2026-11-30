@@ -91,6 +91,13 @@ export class BuilderStep {
   @ApiProperty({ type: [StepCard], required: false })
   @Prop({ type: [StepCardSchema], default: undefined })
   cards?: StepCard[];
+
+  @ApiProperty({
+    required: false,
+    description: 'Hide the page when its grantedChoices fields offer nothing',
+  })
+  @Prop()
+  hideWhenEmpty?: boolean;
 }
 
 export const BuilderStepSchema = SchemaFactory.createForClass(BuilderStep);

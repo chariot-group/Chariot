@@ -95,10 +95,19 @@ export class BuilderField {
   @ApiProperty({
     required: false,
     example: 'race',
-    description: 'grantedChoices: id of the select field whose grants to show',
+    description:
+      'grantedChoices / entryOverview: id of the select field whose grants / chosen entries to show',
   })
   @Prop()
   from?: string;
+
+  @ApiProperty({
+    required: false,
+    example: ['race', 'class', 'background'],
+    description: 'grantedChoices / entryOverview: several select fields',
+  })
+  @Prop({ type: [String], default: undefined })
+  fromFields?: string[];
 
   @ApiProperty({
     enum: ABILITY_ALLOCATION_METHODS,

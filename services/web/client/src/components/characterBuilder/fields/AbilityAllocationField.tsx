@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { NumberInput } from "@/components/ui/number-input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { RADIO_INPUT_CLASS } from "@/components/ui/radio";
+import { getPath } from "@/lib/rulesetEngine/paths";
 import { cn } from "@/lib/utils";
 import { BuilderFieldFrame, RequiredMention } from "@/components/characterBuilder/BuilderCard";
 import { BuilderFieldMessages } from "@/components/characterBuilder/BuilderFieldMessages";
@@ -32,6 +34,7 @@ const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
  */
 export function AbilityAllocationField({
   field,
+  evaluation,
   page,
   answer,
   issues,
@@ -50,6 +53,8 @@ export function AbilityAllocationField({
   const remaining = current.method === "pointBuy" ? pointBuyRemaining(config.pointBuy, scores) : null;
   const buyValues = pointBuyValues(config.pointBuy);
   const totals = allocationTotals(config, page.fields);
+  const bonusPath = typeof field.config?.bonusPath === "string" ? field.config.bonusPath : undefined;
+  const bonuses = bonusPath ? (getPath(evaluation.state, bonusPath) as Record<string, unknown> | undefined) : undefined;
   const headingId = `${domId}-title`;
 
   const methodHelp = () => {
@@ -171,7 +176,7 @@ export function AbilityAllocationField({
                 name={`${domId}-method`}
                 checked={checked}
                 onChange={() => onAnswer(changeAllocationMethod(current, method as AbilityAllocationMethod))}
-                className="size-4 shrink-0 cursor-pointer accent-[var(--primary-light)] focus-visible:outline-none"
+                className={RADIO_INPUT_CLASS}
               />
               <label
                 htmlFor={id}
@@ -216,15 +221,23 @@ export function AbilityAllocationField({
               const label = entryLabel(ability);
               const base = scores[ability];
               const total = totals[ability];
-              const bonus = typeof base === "number" && typeof total === "number" ? total - base : null;
+              // The racial bonus shows before any base score is set: read from the state (`config.bonusPath`), else
+              // total − base.
+              const stateBonus = bonuses?.[ability];
+              const bonus =
+                typeof stateBonus === "number"
+                  ? stateBonus
+                  : typeof base === "number" && typeof total === "number"
+                    ? total - base
+                    : null;
               return (
                 <tr
                   key={ability}
                   className="border-t border-border">
                   <th
                     scope="row"
-                    className="truncate py-2 pr-2 text-left font-medium text-white">
-                    {label}
+                    className="py-2 pr-2 text-left font-medium text-white">
+                    <span className="block truncate">{label}</span>
                   </th>
                   <td className="py-2 pr-2">{scoreControl(ability, label)}</td>
                   <td className="py-2 text-center text-muted-foreground">{bonus ? signed(bonus) : "—"}</td>

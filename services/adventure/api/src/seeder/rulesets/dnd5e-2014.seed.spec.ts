@@ -18,7 +18,7 @@ describe('FR-ruleset-character-builder — dnd5e-2014 seed', () => {
     expect(ruleset).toMatchObject({
       key: 'dnd5e-2014',
       gameSystem: 'DND_5E',
-      version: 6,
+      version: 13,
     });
   });
 
@@ -132,12 +132,33 @@ describe('FR-ruleset-character-builder — dnd5e-2014 seed', () => {
         collections: [
           { id: 'ghosts', from: { types: ['ghost'] }, item: { name: 1 } },
         ],
+        entryFacts: [
+          {
+            id: 'ghostFact',
+            types: ['race'],
+            label: { en: 'Ghost' },
+            source: { path: 'speed' },
+            format: 'keys',
+            labelsFrom: 'ghost-label',
+          },
+          {
+            id: 'badFormat',
+            types: ['race'],
+            label: { en: 'Bad' },
+            source: { path: 'speed' },
+            format: 'sparkles',
+          },
+        ],
       },
     });
     expect(errors).toEqual(
       expect.arrayContaining([
         'ruleset levels reference unknown entry type "ghost-class"',
         'ruleset attachments reference unknown entry type "ghost-feature"',
+        'ruleset entryFacts reference unknown entry type "ghost-label"',
+        expect.stringMatching(
+          /^ruleset entryFacts\.1\.format: format must be one of/,
+        ),
         'ruleset collections reference unknown entry type "ghost"',
       ]),
     );

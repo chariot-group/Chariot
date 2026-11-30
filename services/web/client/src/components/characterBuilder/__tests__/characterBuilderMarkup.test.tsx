@@ -248,7 +248,7 @@ describe("character builder spells markup — FR-ruleset-character-builder (Spel
     const html = renderSpells({});
 
     expect(html).toContain("Aucun sort choisi.");
-    expect(html).toContain("Encore 2 à choisir (2 suggérés).");
+    expect(html).toContain("Encore 2 à choisir (2 au total).");
   });
 });
 
@@ -320,7 +320,7 @@ describe("character builder ability table — FR-ruleset-character-builder (Fiel
     );
 
     expect(html).toContain('<th scope="col"');
-    expect(html).toMatch(/<th scope="row"[^>]*>strength<\/th>.*?\+1<\/td>.*?>16<\/td>/);
+    expect(html).toMatch(/<th scope="row"[^>]*><span[^>]*>strength<\/span><\/th>.*?\+1<\/td>.*?>16<\/td>/);
     expect(html).not.toContain('for="builder-abilities-strengthTotal"');
   });
 });
@@ -392,7 +392,7 @@ describe("character builder cards and summary — FR-ruleset-character-builder (
     expect(html).toContain(">Compétences</h3>");
     expect(html).toContain("via Guerrier · choisis 2");
     expect(html).toContain("Tu maîtrises ces compétences.");
-    expect(html).toContain("Encore 1 à choisir (2 suggérés).");
+    expect(html).toContain("Encore 1 à choisir (2 au total).");
   });
 
   it("nominal: the summary has one card per page with a Modify button, then the sheet card", () => {
@@ -524,5 +524,58 @@ describe("character builder field widths — FR-ruleset-character-builder (Field
     expect(renderPage({ race: "dwarf", class: "fighter", targetLevel: 2 }, "level-up:2")).toMatch(
       /data-slot="number-input"[^>]*class="[^"]*max-w-40/,
     );
+  });
+});
+
+describe("character builder unknown field type — FR-ruleset-character-builder (Web builder UI)", () => {
+  it("failure: a field type the client does not know renders nothing instead of breaking the page", () => {
+    const evaluation = evaluate({ race: "dwarf" });
+    const page = evaluation.pages.find((candidate) => candidate.key === "race")!;
+    const unknown = { ...page.fields[0], id: "legacy", type: "acquiredList" as never };
+    const html = render(
+      <BuilderPageFields
+        page={{ ...page, fields: [unknown, ...page.fields] }}
+        evaluation={evaluation}
+        answers={{}}
+        onAnswersChange={() => undefined}
+        entryLabel={(entryKey) => entryKey}
+        onGoToPage={() => undefined}
+      />,
+    );
+
+    expect(html).toContain("builder-race-race");
+    expect(html).not.toContain("legacy");
+  });
+});
+
+describe("character builder racial bonus — FR-ruleset-character-builder (Ability scores page)", () => {
+  it("edge: with config.bonusPath the racial bonus shows before the base score is set", () => {
+    const ruleset = structuredClone(fixtureRuleset);
+    for (const step of ruleset.flow.steps) {
+      for (const candidate of step.fields) {
+        if (candidate.type === "abilityAllocation")
+          candidate.config = { ...candidate.config, bonusPath: "abilityBonuses" };
+      }
+    }
+    const answers = { race: "dwarf", abilityScores: { method: "standardArray", scores: {} } };
+    const evaluation = evaluateBuilder({
+      ruleset,
+      entries: fixtureEntries,
+      answers,
+      context: { mode: "creation", locale: "fr" },
+    });
+    const html = render(
+      <BuilderPageFields
+        page={evaluation.pages.find((candidate) => candidate.key === "abilities")!}
+        evaluation={evaluation}
+        answers={answers}
+        onAnswersChange={() => undefined}
+        entryLabel={(entryKey) => entryKey}
+        onGoToPage={() => undefined}
+      />,
+    );
+
+    // Dwarf: constitution +2, shown while the base is still empty.
+    expect(html).toMatch(/constitution<\/span><\/th>.*?\+2<\/td>/);
   });
 });

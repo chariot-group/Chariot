@@ -24,10 +24,11 @@ const entries = fs
 
 const fighterAnswers: BuilderAnswers = {
   race: "dwarf",
-  raceChoices: { "dwarf-subrace": ["hill-dwarf"] },
+  identityChoices: { "dwarf-subrace": ["hill-dwarf"] },
   class: "fighter",
   targetLevel: 1,
-  classChoices: { "fighter-skills": ["athletics", "perception"], "fighter-fighting-style": ["fighting-style-archery"] },
+  skillChoices: { "fighter-skills": ["athletics", "perception"] },
+  otherChoices: { "fighter-fighting-style": ["fighting-style-archery"] },
   abilityScores: {
     method: "standardArray",
     scores: { strength: 15, dexterity: 13, constitution: 14, intelligence: 8, wisdom: 12, charisma: 10 },
@@ -42,7 +43,12 @@ const fighterAnswers: BuilderAnswers = {
 const evaluate = (answers: BuilderAnswers, context: Partial<BuilderContext> = {}): BuilderEvaluation =>
   evaluateBuilder({ ruleset, entries, answers, context: { mode: "creation", locale: "fr", ...context } });
 
-const errors = (result: BuilderEvaluation) => result.issues.filter((issue) => issue.severity === "error");
+/**
+ * Errors other than a count not reached: these projection tests do not fill every secondary choice (tools, equipment,
+ * maneuvers…); the imposed counts are covered by characterBuilderFlow.test.ts.
+ */
+const errors = (result: BuilderEvaluation) =>
+  result.issues.filter((issue) => issue.severity === "error" && issue.code !== "count-not-reached");
 const sheet = (result: BuilderEvaluation) =>
   result.sheet as {
     profile: Record<string, unknown>;
@@ -133,10 +139,11 @@ describe("dnd5e-2014 seed on the generic engine — FR-ruleset-character-builder
     ]);
     expect(stats.masteriesAbility).toMatchObject({ dexterity: false, intelligence: false });
     expect(stats.tools).toContain("Outils de voleur");
+    // Grouped choices: the level-1 multiclass skill of the rogue is on the Skills page, not on the level page.
     expect(
       result.pages
-        .find((page) => page.key === "level-up:5")
-        ?.fields.find((f) => f.id === "levelChoices")
+        .find((page) => page.key === "skills")
+        ?.fields.find((f) => f.id === "skillChoices")
         ?.grants?.map((g) => g.id),
     ).toContain("rogue-multiclass-skill");
   });
@@ -217,7 +224,7 @@ describe("dnd5e-2014 spellcasting on the generic engine — FR-ruleset-character
     const result = evaluate({
       ...casterBase,
       race: "elf",
-      raceChoices: { "elf-subrace": ["high-elf"] },
+      identityChoices: { "elf-subrace": ["high-elf"] },
       class: "wizard",
       targetLevel: 3,
       abilityScores: scores([13, 14, 12, 15, 10, 8]),
@@ -312,7 +319,7 @@ describe("dnd5e-2014 spellcasting on the generic engine — FR-ruleset-character
   });
 
   it("failure: a character without spellcasting class or racial spell gets no spellcasting block", () => {
-    const result = evaluate({ ...fighterAnswers, race: "human", raceChoices: {} });
+    const result = evaluate({ ...fighterAnswers, race: "human", identityChoices: {} });
 
     expect(result.sheet.spellcasting).toEqual([]);
   });

@@ -2065,6 +2065,14 @@
     "next": "Suivant",
     "continue": "Continuer vers la fiche",
     "cancel": "Annuler",
+    "alreadyAcquired": "Déjà acquis : {sources}",
+    "masteryLevel": "Niveau de maîtrise {level}",
+    "overview": {
+      "features": "Capacités et traits",
+      "level": "Niveau {level}",
+      "via": "via {name}",
+      "empty": "Choisis d'abord une option à la page précédente."
+    },
     "cancelConfirm": {
       "title": "Abandonner la création ?",
       "description": "Les choix faits jusqu'ici seront perdus.",
@@ -2092,8 +2100,8 @@
       "point-buy-range": "Une valeur sort des limites de l'achat de points.",
       "standard-array-mismatch": "Utilise chaque valeur du tableau standard une seule fois.",
       "roll-range": "Un résultat de dés sort des limites possibles.",
-      "countMissing": "{missing, plural, one {Encore # à choisir} other {Encore # à choisir}} ({expected, number} {expected, plural, one {suggéré} other {suggérés}}).",
-      "countExtra": "{extra, plural, one {# de trop} other {# de trop}} ({expected, number} {expected, plural, one {suggéré} other {suggérés}})."
+      "countMissing": "{missing, plural, one {Encore # à choisir} other {Encore # à choisir}} ({expected, number} au total).",
+      "countExtra": "{extra, plural, one {# de trop} other {# de trop}} ({expected, number} au maximum)."
     },
     "counter": "{count, number} / {expected, number}",
     "counterLabel": "{count, number} choix sur {expected, number} suggérés",
@@ -2147,7 +2155,7 @@
     "baseOf": "Base de {ability}",
     "abilityColumn": "Caractéristique",
     "baseColumn": "Base",
-    "bonusColumn": "Bonus",
+    "bonusColumn": "Bonus de race",
     "totalColumn": "Total",
     "methodHelp": {
       "pointBuy": "Tu as {budget, number} points à répartir : chaque caractéristique va de {min, number} à {max, number}, les valeurs hautes coûtent plus cher.",

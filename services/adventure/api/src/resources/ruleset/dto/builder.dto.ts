@@ -18,6 +18,10 @@ import {
   AbilityAllocationMethod,
   BUILDER_MODES,
   BuilderMode,
+  ENTRY_FACT_FORMATS,
+  ENTRY_FACT_PLACES,
+  EntryFactFormat,
+  EntryFactPlace,
   FIELD_TYPES,
   FieldType,
   IDENTIFIER_PATTERN,
@@ -100,6 +104,16 @@ export class BuilderFieldDto {
   @IsOptional()
   @Matches(IDENTIFIER_PATTERN)
   readonly from?: string;
+
+  @ApiPropertyOptional({
+    example: ['race', 'class', 'background'],
+    description: 'grantedChoices / entryOverview: several select fields',
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayNotEmpty()
+  @Matches(IDENTIFIER_PATTERN, { each: true })
+  readonly fromFields?: string[];
 
   @ApiPropertyOptional({ enum: ABILITY_ALLOCATION_METHODS, isArray: true })
   @IsOptional()
@@ -241,6 +255,13 @@ export class BuilderStepDto {
   @Type(() => StepCardDto)
   readonly cards?: StepCardDto[];
 
+  @ApiPropertyOptional({
+    description: 'Hide the page when its grantedChoices fields offer nothing',
+  })
+  @IsOptional()
+  @IsBoolean()
+  readonly hideWhenEmpty?: boolean;
+
   @ApiProperty({ type: [BuilderFieldDto] })
   @IsArray()
   @ValidateNested({ each: true })
@@ -369,4 +390,96 @@ export class RulesetCollectionDto {
   })
   @IsObject()
   readonly item: Record<string, unknown>;
+}
+
+/** Where a fact reads its value: entry preview state path, entry `data` path, or attached children types. */
+export class EntryFactSourceDto {
+  @ApiPropertyOptional({
+    example: 'abilityBonuses',
+    description: 'Path in the entry preview state',
+  })
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  readonly path?: string;
+
+  @ApiPropertyOptional({
+    example: 'hitDie',
+    description: 'Path in the entry data',
+  })
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  readonly data?: string;
+
+  @ApiPropertyOptional({ example: ['racial-trait'] })
+  @IsOptional()
+  @IsArray()
+  @ArrayNotEmpty()
+  @Matches(KEBAB_CASE_PATTERN, { each: true })
+  readonly children?: string[];
+}
+
+/** One line of the technical summary of an entry (option details). */
+export class RulesetEntryFactDto {
+  @ApiProperty({ example: 'speed' })
+  @Matches(IDENTIFIER_PATTERN)
+  readonly id: string;
+
+  @ApiProperty({ example: ['race', 'subrace'] })
+  @IsArray()
+  @ArrayNotEmpty()
+  @Matches(KEBAB_CASE_PATTERN, { each: true })
+  readonly types: string[];
+
+  @ApiProperty({ type: TranslatedLabel })
+  @IsTranslatedLabel()
+  readonly label: TranslatedLabel;
+
+  @ApiProperty({ type: EntryFactSourceDto })
+  @ValidateNested()
+  @Type(() => EntryFactSourceDto)
+  readonly source: EntryFactSourceDto;
+
+  @ApiProperty({ enum: ENTRY_FACT_FORMATS })
+  @IsIn(ENTRY_FACT_FORMATS)
+  readonly format: EntryFactFormat;
+
+  @ApiPropertyOptional({
+    example: 'ability',
+    description: 'Entry type whose labels name the keys',
+  })
+  @IsOptional()
+  @Matches(KEBAB_CASE_PATTERN)
+  readonly labelsFrom?: string;
+
+  @ApiPropertyOptional({
+    enum: ENTRY_FACT_PLACES,
+    isArray: true,
+    description: 'Where the fact is shown (default: both)',
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayNotEmpty()
+  @IsIn(ENTRY_FACT_PLACES, { each: true })
+  readonly shownIn?: EntryFactPlace[];
+
+  @ApiPropertyOptional({
+    description: 'Translated label of each scalar value (e.g. Medium → M)',
+  })
+  @IsOptional()
+  @IsObject()
+  readonly valueLabels?: Record<string, TranslatedLabel>;
+}
+
+/** Records which selected entry or grant choice wrote under `path` (sources of a bonus or a proficiency). */
+export class RulesetBreakdownDto {
+  @ApiProperty({ example: 'abilityBonuses' })
+  @Matches(IDENTIFIER_PATTERN)
+  readonly id: string;
+
+  @ApiProperty({ example: 'abilityBonuses', description: 'State path' })
+  @IsString()
+  @IsNotEmpty()
+  readonly path: string;
 }

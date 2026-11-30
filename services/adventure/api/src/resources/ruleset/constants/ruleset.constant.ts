@@ -16,6 +16,8 @@ export const FIELD_TYPES = [
   'computed',
   'summary',
   'spellSelect',
+  'entryOverview',
+  'masteryList',
 ] as const;
 export type FieldType = (typeof FIELD_TYPES)[number];
 
@@ -26,6 +28,22 @@ export const ABILITY_ALLOCATION_METHODS = [
 ] as const;
 export type AbilityAllocationMethod =
   (typeof ABILITY_ALLOCATION_METHODS)[number];
+
+/** Display formats of the `entryFacts` (technical summary of an entry). @see FR-ruleset-character-builder */
+export const ENTRY_FACT_FORMATS = [
+  'bonuses',
+  'keys',
+  'value',
+  'distance',
+  'keyDistances',
+  'die',
+  'labels',
+] as const;
+export type EntryFactFormat = (typeof ENTRY_FACT_FORMATS)[number];
+
+/** Where an entry fact is shown: option details (ⓘ) and/or the `entryOverview` page. */
+export const ENTRY_FACT_PLACES = ['details', 'overview'] as const;
+export type EntryFactPlace = (typeof ENTRY_FACT_PLACES)[number];
 
 export const EFFECT_OPS = ['add', 'set', 'grant', 'remove', 'max'] as const;
 export type EffectOp = (typeof EFFECT_OPS)[number];
@@ -123,4 +141,4 @@ export const JSON_LOGIC_SCOPED_OPERATORS = [
 
 /** Projection of a ruleset summary (lists, reference resolution): without flow nor builder declarations. */
 export const RULESET_SUMMARY_PROJECTION =
-  '-flow -formulas -projection -data -levels -attachments -counters -collections';
+  '-flow -formulas -projection -data -levels -attachments -counters -collections -entryFacts -breakdowns';

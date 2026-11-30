@@ -64,6 +64,8 @@ export function GrantedChoicesField({ field, issues, domId, onGrantAnswer, embed
                 describedBy={fieldMessageIds(grantDomId, grantIssues)}
                 invalid={grantIssues.some((issue) => issue.severity === "error")}
                 mastery={skillGrantMastery(grant)}
+                acquired={grant.acquired}
+                maxSelected={grant.expectedCount}
                 onChange={(key, checked) =>
                   onGrantAnswer(grant.id, multiple ? toggleKey(grant.chosen, key, checked) : [key])
                 }

@@ -4,25 +4,26 @@ import Image from "next/image";
 import { Info } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SKILL_ICONS } from "@/components/character/skillIcons";
+import { EntryFactCells } from "@/components/characterBuilder/fields/EntryFactCells";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { RADIO_INPUT_CLASS } from "@/components/ui/radio";
 import { cn } from "@/lib/utils";
-import type { ResolvedEntry } from "@/lib/rulesetEngine/types";
+import type { EntryFact, ResolvedEntry } from "@/lib/rulesetEngine/types";
 import { getIconForValue } from "@/utils/global.utils";
 
 /** Sheet color of the skills (General tab) for the mastery pastille. */
 const SKILL_ACCENT = "blue";
-/** Sheet pastille size, and the inner pastille of a chosen skill (ring included, same proportions as the expertise icon). */
-const PASTILLE_SIZE = 20;
-const CHOSEN_PASTILLE_SIZE = 13;
 
 /**
  * Radio or checkbox list of catalog options. The whole option card is clickable and hoverable (stretched label);
  * the description opens on demand in a popover (ⓘ) so no card ever changes size. Native radios keep the arrow-key
  * navigation of a radio group.
- * With `mastery` (skill choices), each card looks like a sheet skill: icon, label and the pastille of the `mastery`
- * level (blue) instead of the control, which stays a visually hidden native input; like a mastered sheet skill, a
- * chosen one is in italics with a ringed pastille, its card keeping the neutral look.
+ * With `mastery` (skill choices), each card looks like a sheet skill: icon, label and the sheet pastille instead of the
+ * control, which stays a visually hidden native input: an empty circle until chosen (not mastered yet), then the
+ * `mastery` level (blue) with the label in italics, like a mastered sheet skill.
+ * An option already `acquired` from another source (a known language, a mastered skill) is shown chosen and locked,
+ * with its source, so it cannot be picked twice.
  * @see FR-ruleset-character-builder — Web builder UI (Fields, Layout, Accessibility, Skill choices)
  */
 export function BuilderOptionList({
@@ -34,6 +35,8 @@ export function BuilderOptionList({
   describedBy,
   invalid,
   mastery,
+  acquired,
+  maxSelected,
   onChange,
 }: {
   name: string;
@@ -45,10 +48,15 @@ export function BuilderOptionList({
   invalid?: boolean;
   /** Mastery level given by a chosen skill (2 proficiency, 3 expertise): shows the sheet pastilles. */
   mastery?: number;
+  /** Options already acquired from another source: option key → source labels (shown chosen, locked). */
+  acquired?: Record<string, string[]>;
+  /** Imposed count of a multiple choice: once reached, the other options are disabled (unchecking stays possible). */
+  maxSelected?: number;
   onChange: (key: string, checked: boolean) => void;
 }) {
   const t = useTranslations("characterBuilder");
   if (!options.length) return <p className="text-sm text-muted-foreground">{t("noOption")}</p>;
+  const full = multiple && maxSelected !== undefined && selected.length >= maxSelected;
   return (
     <div
       role={multiple ? "group" : "radiogroup"}
@@ -58,7 +66,14 @@ export function BuilderOptionList({
       <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
         {options.map((option) => {
           const id = `${name}-${option.key}`;
-          const checked = selected.includes(option.key);
+          const acquiredBy = acquired?.[option.key];
+          const locked = Boolean(acquiredBy?.length);
+          const checked = locked || selected.includes(option.key);
+          // A locked radio stays out of the choice group: a radio group keeps one checked input only, so sharing the
+          // name would uncheck the real choice.
+          const groupName = locked ? `${name}-acquired-${option.key}` : name;
+          // Count reached: the options not chosen are disabled until one is unchecked.
+          const disabled = locked || (full && !checked);
           return (
             <li
               key={option.key}
@@ -67,15 +82,17 @@ export function BuilderOptionList({
                 // Skill cards behave like the sheet skills: a light hover, the selection shown by the pastille only.
                 mastery !== undefined ? "hover:bg-gray/50" : "hover:bg-gray hover:border-ring",
                 checked && mastery === undefined && "border-primary-light bg-primary/15",
+                disabled && "opacity-60 hover:bg-gray-middle-light",
               )}>
               <div className="flex min-w-0 items-center gap-3">
                 {mastery !== undefined ? (
                   <input
                     id={id}
                     type={multiple ? "checkbox" : "radio"}
-                    name={name}
+                    name={groupName}
                     value={option.key}
                     checked={checked}
+                    disabled={disabled}
                     onChange={(event) => onChange(option.key, multiple ? event.target.checked : true)}
                     className="peer sr-only"
                   />
@@ -83,17 +100,19 @@ export function BuilderOptionList({
                   <Checkbox
                     id={id}
                     checked={checked}
+                    disabled={disabled}
                     onCheckedChange={(value) => onChange(option.key, value === true)}
                   />
                 ) : (
                   <input
                     id={id}
                     type="radio"
-                    name={name}
+                    name={groupName}
                     value={option.key}
                     checked={checked}
+                    disabled={disabled}
                     onChange={() => onChange(option.key, true)}
-                    className="size-4 shrink-0 cursor-pointer accent-[var(--primary-light)] focus-visible:outline-none"
+                    className={RADIO_INPUT_CLASS}
                   />
                 )}
                 {mastery !== undefined ? <SkillIcon sheetKey={option.data.sheetKey} /> : null}
@@ -103,33 +122,34 @@ export function BuilderOptionList({
                   className={cn(
                     "min-w-0 flex-1 cursor-pointer break-words text-sm font-medium text-white after:absolute after:inset-0 after:rounded-[13px] after:content-['']",
                     checked && mastery !== undefined && "italic",
+                    disabled && "cursor-not-allowed",
                   )}>
                   {option.label}
+                  {locked ? (
+                    <span className="block text-xs font-normal not-italic text-muted-foreground">
+                      {t("alreadyAcquired", { sources: acquiredBy!.join(", ") })}
+                    </span>
+                  ) : null}
                 </label>
-                {option.description ? (
+                {option.description || option.facts?.length ? (
                   <OptionDetails
                     label={option.label}
                     description={option.description}
+                    facts={option.facts}
                     buttonLabel={`${t("details")} : ${option.label}`}
                   />
                 ) : null}
                 {mastery !== undefined ? (
-                  // Every offered skill would be mastered: its pastille shows that level. A chosen one is ringed within
-                  // the same 20 px as the sheet pastilles (thin ring, smaller inner pastille, like the expertise icon).
-                  <span
-                    className={cn(
-                      "flex size-5 shrink-0 items-center justify-center rounded-full",
-                      checked && "border border-blue",
-                    )}>
-                    <Image
-                      src={getIconForValue(mastery, SKILL_ACCENT)}
-                      alt=""
-                      width={checked ? CHOSEN_PASTILLE_SIZE : PASTILLE_SIZE}
-                      height={checked ? CHOSEN_PASTILLE_SIZE : PASTILLE_SIZE}
-                      aria-hidden="true"
-                      data-mastery={mastery}
-                    />
-                  </span>
+                  // Not mastered until chosen: empty circle, then the level the grant gives (sheet pastilles).
+                  <Image
+                    src={getIconForValue(checked ? mastery : 0, SKILL_ACCENT)}
+                    alt=""
+                    width={20}
+                    height={20}
+                    className="shrink-0"
+                    aria-hidden="true"
+                    data-mastery={checked ? mastery : 0}
+                  />
                 ) : null}
               </div>
             </li>
@@ -157,10 +177,12 @@ function SkillIcon({ sheetKey }: { sheetKey: unknown }) {
 function OptionDetails({
   label,
   description,
+  facts,
   buttonLabel,
 }: {
   label: string;
-  description: string;
+  description?: string;
+  facts?: EntryFact[];
   buttonLabel: string;
 }) {
   return (
@@ -176,9 +198,17 @@ function OptionDetails({
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className="flex max-h-[min(24rem,60dvh)] w-80 flex-col gap-1 overflow-y-auto">
+        className="flex max-h-[min(28rem,70dvh)] w-96 max-w-[min(24rem,calc(100vw-2rem))] flex-col gap-1 overflow-y-auto">
         <p className="text-sm font-semibold text-white">{label}</p>
-        <p className="whitespace-pre-wrap wrap-break-word text-sm text-muted-foreground">{description}</p>
+        {description ? (
+          <p className="whitespace-pre-wrap wrap-break-word text-sm text-muted-foreground">{description}</p>
+        ) : null}
+        {facts?.length ? (
+          <EntryFactCells
+            facts={facts}
+            className="mt-2 border-t border-border pt-2"
+          />
+        ) : null}
       </PopoverContent>
     </Popover>
   );

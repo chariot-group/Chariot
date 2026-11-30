@@ -10,6 +10,7 @@ import {
   type Catalog,
 } from "@/lib/rulesetEngine/catalog";
 import { applyEffect, replaceKeyPlaceholder } from "@/lib/rulesetEngine/effects";
+import { evaluateEntryFacts } from "@/lib/rulesetEngine/facts";
 import { evaluateExpression, isTruthy } from "@/lib/rulesetEngine/expressions";
 import { cloneJson, getPath, isPlainObject, jsonEquals, setPath, type JsonObject } from "@/lib/rulesetEngine/paths";
 import {
@@ -22,10 +23,13 @@ import {
   type BuilderIssue,
   type BuilderStep,
   type EntryEffect,
+  type EntryFactPlace,
   type EntryGrant,
   type EvaluatedField,
   type EvaluatedGrant,
   type EvaluatedPage,
+  type OverviewFeature,
+  type StateSource,
   type ResolvedEntry,
   type RulesetAttachment,
   type RulesetCollection,
@@ -68,6 +72,8 @@ type Progress = {
   pageEffects: JsonObject;
   /** Spells chosen per `spellSelect` field (and page), with their group (`state.spells`). */
   spellPicks: Record<string, Recorded<{ group: string; spells: unknown[] }>[]>;
+  /** Writers of each target under a `breakdowns` path, in application order. */
+  contributions: Record<string, StateSource[]>;
 };
 
 /**
@@ -88,6 +94,9 @@ function cloneProgress(progress: Progress): Progress {
     offers: { ...progress.offers },
     sources: { ...progress.sources },
     spellPicks: { ...progress.spellPicks },
+    contributions: Object.fromEntries(
+      Object.entries(progress.contributions).map(([target, list]) => [target, [...list]]),
+    ),
   };
 }
 
@@ -107,24 +116,34 @@ function record<T>(list: Recorded<T>[] | undefined, index: number | undefined, v
   return next.sort((a, b) => (a.index ?? -Infinity) - (b.index ?? -Infinity));
 }
 
+/** Field types that only display: a `hideWhenEmpty` page made of them and of empty choices is not shown. */
+const READ_ONLY_FIELD_TYPES = new Set<string>(["masteryList", "entryOverview", "summary"]);
+
+/** Source fields of a `grantedChoices` / `entryOverview` field: `from` or `fromFields`. */
+const fieldSources = (field: BuilderField) => [...(field.from ? [field.from] : []), ...(field.fromFields ?? [])];
+
+/** A blank progress, for previews (an entry applied alone). */
+const emptyProgress = (): Progress => ({
+  effects: {},
+  fieldValues: {},
+  fieldEntries: {},
+  choices: {},
+  selected: {},
+  applied: [],
+  offered: [],
+  offers: {},
+  sources: {},
+  pageEffects: {},
+  spellPicks: {},
+  contributions: {},
+});
+
 class BuilderEngine {
   private readonly catalog: Catalog;
   private readonly answers: BuilderAnswers;
   private readonly locale: RulesetLocale;
   private readonly fieldSteps = new Map<string, BuilderStep>();
-  private progress: Progress = {
-    effects: {},
-    fieldValues: {},
-    fieldEntries: {},
-    choices: {},
-    selected: {},
-    applied: [],
-    offered: [],
-    offers: {},
-    sources: {},
-    pageEffects: {},
-    spellPicks: {},
-  };
+  private progress: Progress = emptyProgress();
   private readonly levels = new Map<string, unknown>();
   private readonly attachments = new Map<string, RulesetAttachment[]>();
   private readonly pages: EvaluatedPage[] = [];
@@ -186,6 +205,7 @@ class BuilderEngine {
       formulas,
       sheet,
       issues: this.issues,
+      sources: cloneJson(this.progress.contributions) as Record<string, StateSource[]>,
     };
   }
 
@@ -254,6 +274,14 @@ class BuilderEngine {
     if (!result) return;
     this.progress = result.progress;
     if (!shown) return;
+    // Nothing to choose: its choice fields offer nothing and the others only display (e.g. the skills list).
+    if (
+      page.step.hideWhenEmpty &&
+      result.fields.every((field) =>
+        field.type === "grantedChoices" ? !field.grants?.length : READ_ONLY_FIELD_TYPES.has(field.type),
+      )
+    )
+      return;
 
     const pageIssues = [...result.issues];
     if (!stable) {
@@ -395,7 +423,7 @@ class BuilderEngine {
       case "entitySelect":
       case "multiSelect": {
         const options = this.fieldOptions(field, scope, evaluate);
-        evaluated.options = options.map((option) => this.withValues(option, scope));
+        evaluated.options = options.map((option) => this.withValues(option, scope, { field: field.id }));
         const optionKeys = new Set(options.map((option) => option.key));
         const check = (key: unknown, report: boolean): ResolvedEntry | null => {
           if (typeof key !== "string") {
@@ -431,7 +459,14 @@ class BuilderEngine {
         break;
       }
       case "grantedChoices": {
-        const owners = this.ownersOf(field.from, page, pass, previousEntries);
+        const owners = this.ownersOf(fieldSources(field), page, pass, previousEntries);
+        // Grouped choices: only the grants whose options are of these types (all the others when absent), and on
+        // level pages only the grants of a level from `minGrantLevel` (the level-1 ones go to the thematic pages).
+        const optionTypes = Array.isArray(field.config?.optionTypes) ? (field.config.optionTypes as string[]) : null;
+        const minGrantLevel =
+          field.config?.minGrantLevel === undefined
+            ? undefined
+            : toCount(evaluate(field.id, field.config.minGrantLevel));
         const answer = isPlainObject(raw) ? (raw as Record<string, unknown>) : {};
         const grants: EvaluatedGrant[] = [];
         const value: Record<string, string[]> = {};
@@ -452,6 +487,8 @@ class BuilderEngine {
               continue;
             }
             if (grant.level !== undefined && ownerLevel !== undefined && ownerLevel < grant.level) continue;
+            if (optionTypes && !optionTypes.includes(grant.from.type)) continue;
+            if (minGrantLevel !== undefined && grant.level !== undefined && grant.level < minGrantLevel) continue;
             if (grant.when !== undefined && !isTruthy(evaluate(field.id, grant.when, ownerScope))) continue;
             work.offered.push(offerKey);
             const options = this.grantOptions(grant.from);
@@ -476,8 +513,13 @@ class BuilderEngine {
                 message: String(key),
               });
             }
-            if (chosen.length < expectedCount) issue(field.id, "count-not-reached", "warning", { grantId: grant.id });
-            if (chosen.length > expectedCount) issue(field.id, "count-exceeded", "warning", { grantId: grant.id });
+            // The count is imposed (decision 2026-11-30): fewer or more is an error that blocks « Next ». Options
+            // already acquired elsewhere cannot be picked, so the count never asks for more than what is left.
+            const acquired = this.acquiredOptions(grant, options, work);
+            const selectable = options.length - Object.keys(acquired.acquired ?? {}).length;
+            const required = Math.min(expectedCount, Math.max(selectable, 0));
+            if (chosen.length < required) issue(field.id, "count-not-reached", "error", { grantId: grant.id });
+            if (chosen.length > expectedCount) issue(field.id, "count-exceeded", "error", { grantId: grant.id });
             work.choices[grant.id] = chosen;
             work.offers[offerKey] = chosen;
             value[grant.id] = chosen.map((option) => option.key);
@@ -491,12 +533,23 @@ class BuilderEngine {
               ownerLabel: owner.label,
               fromType: grant.from.type,
               effects: grant.effects ?? [],
-              options: options.map((option) => this.withValues(option, scope)),
+              ...acquired,
+              options: options.map((option) => this.withValues(option, scope, { field: field.id, grant: grant.id })),
               expectedCount,
               chosen: value[grant.id],
             });
             for (const option of chosen) {
-              this.applyEffects(replaceKeyPlaceholder(grant.effects ?? [], option.key), work, ownerScope);
+              this.applyEffects(
+                replaceKeyPlaceholder(grant.effects ?? [], option.key),
+                work,
+                ownerScope,
+                // On a level page the level names the source (« +2 à une caractéristique · Niveau 4 »).
+                page.index !== undefined
+                  ? `${owner.label} · ${translate(page.step.breadcrumb, this.locale, page.repeat) ?? page.index}`
+                  : grant.label
+                    ? `${owner.label} (${translate(grant.label, this.locale)})`
+                    : owner.label,
+              );
               this.applyEntry(option, work, scope, { field: field.id, grant: grant.id });
               visit(option, depth + 1, offerKey);
             }
@@ -557,6 +610,40 @@ class BuilderEngine {
       }
       case "summary":
         break;
+      case "masteryList": {
+        const path = String(field.config?.path ?? "");
+        const type = String(field.config?.entryType ?? "");
+        evaluated.masteries = (this.catalog.byType.get(type) ?? []).map((source) => {
+          const entry = this.catalog.resolve(source);
+          const level = Number(getPath(work.effects, `${path}.${entry.key}`) ?? 0);
+          return {
+            entry: this.withValues(entry, scope, { field: field.id }),
+            level: Number.isFinite(level) ? level : 0,
+            sources: (work.contributions[`${path}.${entry.key}`] ?? []).map((item) => item.label),
+          };
+        });
+        break;
+      }
+      case "entryOverview":
+        evaluated.overview = this.overviewOwners(
+          this.ownersOf(fieldSources(field), page, pass, previousEntries),
+          work,
+        ).map((owner) => ({
+          entry: owner,
+          facts: this.optionFacts(
+            owner,
+            scope,
+            work.sources[entryId(owner)] ?? { field: field.from ?? "" },
+            "overview",
+          ),
+          features: this.overviewFeatures(
+            owner,
+            work,
+            scope,
+            toCount(field.config?.level === undefined ? undefined : evaluate(field.id, field.config.level)),
+          ),
+        }));
+        break;
     }
     evaluated.answered = answered && evaluated.value !== null;
     return evaluated;
@@ -574,8 +661,9 @@ class BuilderEngine {
     const expected = toCount(evaluate(field.id, field.count));
     if (expected === undefined) return;
     evaluated.expectedCount = expected;
-    if (count < expected) issue(field.id, "count-not-reached", "warning");
-    if (count > expected) issue(field.id, "count-exceeded", "warning");
+    // Imposed count (decision 2026-11-30): fewer or more blocks « Next ».
+    if (count < expected) issue(field.id, "count-not-reached", "error");
+    if (count > expected) issue(field.id, "count-exceeded", "error");
   }
 
   private fieldOptions(
@@ -626,29 +714,34 @@ class BuilderEngine {
       .map((entry) => this.catalog.resolve(entry));
   }
 
-  /** Entries chosen in the `from` field of a `grantedChoices` field. */
+  /** Entries chosen in the source fields (`from` / `fromFields`) of a `grantedChoices` or `entryOverview` field. */
   private ownersOf(
-    fromFieldId: string | undefined,
+    fromFieldIds: string[],
     page: PageRef,
     pass: PassResult,
     previousEntries: Map<string, ResolvedEntry | ResolvedEntry[] | null>,
   ): ResolvedEntry[] {
-    if (!fromFieldId) return [];
-    const onPage = page.step.fields.some((field) => field.id === fromFieldId);
-    const value = onPage
-      ? pass.pageEntries.has(fromFieldId)
-        ? pass.pageEntries.get(fromFieldId)
-        : previousEntries.get(fromFieldId)
-      : (this.progress.fieldEntries[fromFieldId] ?? []).flatMap((item) => item.value ?? []);
-    if (!value) return [];
-    return Array.isArray(value) ? value : [value];
+    const owners: ResolvedEntry[] = [];
+    for (const fromFieldId of fromFieldIds) {
+      const onPage = page.step.fields.some((field) => field.id === fromFieldId);
+      const value = onPage
+        ? pass.pageEntries.has(fromFieldId)
+          ? pass.pageEntries.get(fromFieldId)
+          : previousEntries.get(fromFieldId)
+        : (this.progress.fieldEntries[fromFieldId] ?? []).flatMap((item) => item.value ?? []);
+      if (!value) continue;
+      for (const entry of Array.isArray(value) ? value : [value]) {
+        if (!owners.some((owner) => entryId(owner) === entryId(entry))) owners.push(entry);
+      }
+    }
+    return owners;
   }
 
   /**
    * Records an entry as selected, applies its own effects once (first selection), then attaches its
    * children whose level is reached.
    */
-  private applyEntry(entry: ResolvedEntry, work: Progress, scope: object, source: SelectionSource) {
+  private applyEntry(entry: ResolvedEntry, work: Progress, scope: object, source: SelectionSource, minLevel?: number) {
     const id = entryId(entry);
     const selected = work.selected[entry.type] ?? [];
     if (!selected.some((item) => item.key === entry.key)) work.selected[entry.type] = [...selected, entry];
@@ -656,16 +749,20 @@ class BuilderEngine {
     if (!work.applied.includes(id)) {
       work.applied.push(id);
       const effects = this.catalog.get(entry.type, entry.key)?.effects ?? [];
-      this.applyEffects(effects, work, this.selfScope(scope, entry, work.sources[id]));
+      this.applyEffects(effects, work, this.selfScope(scope, entry, work.sources[id]), entry.label);
     }
-    this.attachChildren(entry, work, scope);
+    this.attachChildren(entry, work, scope, minLevel);
   }
 
-  /** Attaches the children (`attachments`) of a selected entry whose `level` the parent reached. */
-  private attachChildren(parent: ResolvedEntry, work: Progress, scope: object) {
+  /**
+   * Attaches the children (`attachments`) of a selected entry whose `level` the parent reached (at least `minLevel`:
+   * an option previewed before being chosen counts as level 1).
+   */
+  private attachChildren(parent: ResolvedEntry, work: Progress, scope: object, minLevel?: number) {
     const declarations = this.attachments.get(parent.type);
     if (!declarations) return;
-    const parentLevel = this.declaredLevel(parent, scope);
+    const declared = this.declaredLevel(parent, scope);
+    const parentLevel = declared === undefined ? undefined : Math.max(declared, minLevel ?? 0);
     for (const attachment of declarations) {
       const children = (this.catalog.byType.get(attachment.childType) ?? [])
         .filter((child) => child.parentKey === parent.key)
@@ -769,12 +866,87 @@ class BuilderEngine {
     }
   }
 
-  /** Option with its `values` evaluated, for the field output. */
-  private withValues(option: ResolvedEntry, scope: object): ResolvedEntry {
+  /**
+   * Blocks of an `entryOverview` page: each owner, then its chosen descendants that have their own overview facts
+   * (e.g. the subrace of the race).
+   */
+  private overviewOwners(owners: ResolvedEntry[], work: Progress): ResolvedEntry[] {
+    const factTypes = new Set((this.input.ruleset.entryFacts ?? []).flatMap((fact) => fact.types));
+    const selected = Object.values(work.selected).flat();
+    return owners.flatMap((owner) => [
+      owner,
+      ...selected.filter((entry) => entry.parentKey === owner.key && factTypes.has(entry.type)),
+    ]);
+  }
+
+  /**
+   * Every selected entry descending from `owner` (attached children, a subclass chosen through a grant and its own
+   * features…), in level order, for an `entryOverview` page.
+   */
+  private overviewFeatures(owner: ResolvedEntry, work: Progress, scope: object, level?: number): OverviewFeature[] {
+    // Features up to `level` (e.g. the target level, whose level pages come later): the owner and its chosen
+    // descendants (a subclass picked through a grant) are previewed at that level.
+    const preview = emptyProgress();
+    const source = work.sources[entryId(owner)] ?? { field: "" };
+    this.applyEntry(owner, preview, scope, source, level ?? 1);
+    const descendants = (parent: ResolvedEntry): ResolvedEntry[] =>
+      Object.values(work.selected)
+        .flat()
+        .filter((entry) => entry.parentKey === parent.key)
+        .flatMap((entry) => [entry, ...descendants(entry)]);
+    descendants(owner).forEach((entry) =>
+      this.applyEntry(entry, preview, scope, work.sources[entryId(entry)] ?? source, level ?? 1),
+    );
+    const selected = Object.values(preview.selected).flat();
+    const features: OverviewFeature[] = [];
+    const seen = new Set<string>([entryId(owner)]);
+    const visit = (parent: ResolvedEntry, via: string | undefined, depth: number) => {
+      if (depth > MAX_GRANT_DEPTH) return;
+      for (const child of selected.filter((entry) => entry.parentKey === parent.key)) {
+        if (seen.has(entryId(child))) continue;
+        seen.add(entryId(child));
+        features.push({
+          key: child.key,
+          type: child.type,
+          label: child.label,
+          ...(child.description ? { description: child.description } : {}),
+          ...(child.level !== undefined ? { level: child.level } : {}),
+          ...(via ? { via } : {}),
+        });
+        visit(child, child.label, depth + 1);
+      }
+    };
+    visit(owner, undefined, 0);
+    return features
+      .map((feature, index) => ({ feature, index }))
+      .sort((a, b) => (a.feature.level ?? 0) - (b.feature.level ?? 0) || a.index - b.index)
+      .map(({ feature }) => feature);
+  }
+
+  /** Option with its `values` evaluated and its `entryFacts`, for the field output. */
+  private withValues(option: ResolvedEntry, scope: object, selection: SelectionSource): ResolvedEntry {
     const source = this.catalog.get(option.type, option.key);
-    if (!source?.values) return option;
+    const facts = this.optionFacts(option, scope, selection, "details");
+    if (!source?.values) return facts.length ? { ...option, facts } : option;
     const exposed = this.expose(option, scope);
-    return { ...option, values: cloneJson({ ...(exposed.values as JsonObject) }) };
+    return { ...option, values: cloneJson({ ...(exposed.values as JsonObject) }), ...(facts.length ? { facts } : {}) };
+  }
+
+  /**
+   * `entryFacts` of an option, read from its preview: the entry applied alone on an empty state (its effects with
+   * `self` as in a real selection from this field, then its attached children reached at the current level).
+   */
+  private optionFacts(option: ResolvedEntry, scope: object, selection: SelectionSource, place: EntryFactPlace) {
+    const facts = (this.input.ruleset.entryFacts ?? []).filter(
+      (fact) => fact.types.includes(option.type) && (fact.shownIn ?? ["details", "overview"]).includes(place),
+    );
+    if (!facts.length) return [];
+    const preview = emptyProgress();
+    this.applyEntry(option, preview, scope, selection, 1);
+    const children = Object.values(preview.selected)
+      .flat()
+      .filter((entry) => entry.key !== option.key || entry.type !== option.type);
+    return evaluateEntryFacts(facts, option, { state: preview.effects, children }, this.catalog, this.locale);
   }
 
   private selfScope(scope: object, entry: ResolvedEntry, source?: SelectionSource): object {
@@ -787,14 +959,51 @@ class BuilderEngine {
     return child;
   }
 
-  private applyEffects(effects: EntryEffect[], work: Progress, scope: object) {
+  /** Applies effects; with a `label`, records it as a writer of the targets under a `breakdowns` path. */
+  private applyEffects(effects: EntryEffect[], work: Progress, scope: object, label?: string) {
     for (const effect of effects) {
       if (effect.when !== undefined) {
         const when = evaluateExpression(effect.when, scope);
         if (!when.ok || !isTruthy(when.value)) continue;
       }
       if (applyEffect(work.effects, effect)) applyEffect(work.pageEffects, effect);
+      if (label !== undefined && this.isBreakdownTarget(effect.target)) {
+        work.contributions[effect.target] = [
+          ...(work.contributions[effect.target] ?? []),
+          { label, value: cloneJson(effect.value as JsonObject) },
+        ];
+      }
     }
+  }
+
+  /**
+   * Options of a grant already acquired from another source: what the option would write is already there (a known
+   * language, a skill mastered at this level or above), from the `breakdowns` writers recorded so far.
+   */
+  private acquiredOptions(grant: EntryGrant, options: ResolvedEntry[], work: Progress) {
+    const acquired: Record<string, string[]> = {};
+    for (const option of options) {
+      const labels = replaceKeyPlaceholder(grant.effects ?? [], option.key).flatMap((effect) =>
+        (work.contributions[effect.target] ?? [])
+          .filter((contribution) =>
+            Array.isArray(effect.value)
+              ? Array.isArray(contribution.value) &&
+                effect.value.some((key) => (contribution.value as unknown[]).includes(key))
+              : typeof effect.value === "number"
+                ? typeof contribution.value === "number" && contribution.value >= effect.value
+                : contribution.value !== undefined && contribution.value !== null && contribution.value !== false,
+          )
+          .map((contribution) => contribution.label),
+      );
+      if (labels.length) acquired[option.key] = [...new Set(labels)];
+    }
+    return Object.keys(acquired).length ? { acquired } : {};
+  }
+
+  private isBreakdownTarget(target: string) {
+    return (this.input.ruleset.breakdowns ?? []).some(
+      (breakdown) => target === breakdown.path || target.startsWith(`${breakdown.path}.`),
+    );
   }
 
   private rawAnswer(fieldId: string, page: PageRef): unknown {

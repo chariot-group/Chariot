@@ -1,6 +1,8 @@
 "use client";
 
 import { AbilityAllocationField } from "@/components/characterBuilder/fields/AbilityAllocationField";
+import { MasteryListField } from "@/components/characterBuilder/fields/MasteryListField";
+import { EntryOverviewField } from "@/components/characterBuilder/fields/EntryOverviewField";
 import { EntitySelectField } from "@/components/characterBuilder/fields/EntitySelectField";
 import { GrantedChoicesField } from "@/components/characterBuilder/fields/GrantedChoicesField";
 import { SpellSelectField } from "@/components/characterBuilder/fields/SpellSelectField";
@@ -29,6 +31,8 @@ const FIELD_COMPONENTS: Record<FieldType, (props: BuilderFieldProps) => React.Re
   computed: ValueField,
   summary: SummaryField,
   spellSelect: SpellSelectField,
+  entryOverview: EntryOverviewField,
+  masteryList: MasteryListField,
 };
 
 /**
@@ -52,7 +56,9 @@ export function BuilderPageFields({
   onGoToPage: (pageKey: string) => void;
 }) {
   const renderField = (field: EvaluatedField, embedded: boolean) => {
-    const Component = FIELD_COMPONENTS[field.type];
+    // A field type this client does not know (ruleset newer or older than the client) renders nothing.
+    const Component = FIELD_COMPONENTS[field.type] as ((props: BuilderFieldProps) => React.ReactNode) | undefined;
+    if (!Component) return null;
     const issues = evaluation.issues.filter(
       (issue) => issue.stepId === page.stepId && issue.index === page.index && issue.fieldId === field.id,
     );

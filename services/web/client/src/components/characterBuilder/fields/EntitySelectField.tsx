@@ -52,6 +52,7 @@ export function EntitySelectField({ field, issues, domId, onAnswer, embedded }: 
         options={options}
         selected={selected}
         multiple={multiple}
+        maxSelected={multiple ? field.expectedCount : undefined}
         labelledBy={headingId}
         describedBy={describedBy}
         invalid={invalid}

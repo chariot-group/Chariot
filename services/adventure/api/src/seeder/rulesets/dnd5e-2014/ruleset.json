@@ -1,7 +1,7 @@
 {
   "key": "dnd5e-2014",
   "gameSystem": "DND_5E",
-  "version": 6,
+  "version": 13,
   "status": "published",
   "name": {
     "en": "Dungeons & Dragons 5e (2014)",
@@ -55,24 +55,26 @@
   "flow": {
     "steps": [
       {
-        "id": "race",
+        "id": "choices",
         "order": 1,
-        "modes": ["creation"],
         "title": {
-          "en": "Choose your race",
-          "fr": "Choisis ta race",
-          "es": "Elige tu raza"
+          "en": "Your choices",
+          "fr": "Tes choix",
+          "es": "Tus elecciones"
         },
         "breadcrumb": {
-          "en": "Race",
-          "fr": "Race",
-          "es": "Raza"
+          "en": "Choices",
+          "fr": "Choix",
+          "es": "Elecciones"
         },
         "description": {
-          "en": "Your race sets your size, speed, senses, languages and innate traits.",
-          "fr": "Ta race détermine ta taille, ta vitesse, tes sens, tes langues et tes traits innés.",
-          "es": "Tu raza determina tu tamaño, velocidad, sentidos, idiomas y rasgos innatos."
+          "en": "Choose your race, your class and your background: the next pages explain what they give you.",
+          "fr": "Choisis ta race, ta classe et ton historique : les pages suivantes expliquent ce qu'ils t'apportent.",
+          "es": "Elige tu raza, tu clase y tu trasfondo: las páginas siguientes explican lo que te aportan."
         },
+        "modes": [
+          "creation"
+        ],
         "fields": [
           {
             "id": "race",
@@ -87,65 +89,6 @@
             },
             "requiredWhen": true
           },
-          {
-            "id": "raceChoices",
-            "type": "grantedChoices",
-            "label": {
-              "en": "Racial choices",
-              "fr": "Choix raciaux",
-              "es": "Elecciones raciales"
-            },
-            "from": "race"
-          },
-          {
-            "id": "racialCantrip",
-            "type": "spellSelect",
-            "label": {
-              "en": "Racial cantrip",
-              "fr": "Sort mineur racial",
-              "es": "Truco racial"
-            },
-            "visibleWhen": {
-              "!!": [
-                {
-                  "var": "state.racialCantrip"
-                }
-              ]
-            },
-            "count": {
-              "var": ["state.racialCantrip.count", 0]
-            },
-            "spellFilter": {
-              "className": {
-                "var": "state.racialCantrip.className"
-              },
-              "minLevel": 0,
-              "maxLevel": 0
-            },
-            "spellGroup": "innate"
-          }
-        ]
-      },
-      {
-        "id": "class",
-        "order": 2,
-        "modes": ["creation"],
-        "title": {
-          "en": "Choose your class",
-          "fr": "Choisis ta classe",
-          "es": "Elige tu clase"
-        },
-        "breadcrumb": {
-          "en": "Class",
-          "fr": "Classe",
-          "es": "Clase"
-        },
-        "description": {
-          "en": "Your class defines your hit die, proficiencies and features. Pick the level you start at.",
-          "fr": "Ta classe définit ton dé de vie, tes maîtrises et tes aptitudes. Choisis le niveau de départ.",
-          "es": "Tu clase define tu dado de golpe, competencias y rasgos. Elige tu nivel inicial."
-        },
-        "fields": [
           {
             "id": "class",
             "type": "entitySelect",
@@ -195,249 +138,6 @@
             }
           },
           {
-            "id": "classChoices",
-            "type": "grantedChoices",
-            "label": {
-              "en": "Class choices",
-              "fr": "Choix de classe",
-              "es": "Elecciones de clase"
-            },
-            "from": "class"
-          },
-          {
-            "id": "featSpells",
-            "type": "spellSelect",
-            "label": {
-              "en": "Feat spells",
-              "fr": "Sorts de don",
-              "es": "Conjuros de dote"
-            },
-            "visibleWhen": {
-              "!!": [
-                {
-                  "var": "state.featSpell"
-                }
-              ]
-            },
-            "count": {
-              "var": ["state.featSpell.count", 0]
-            },
-            "spellFilter": {
-              "className": {
-                "var": "state.featSpell.className"
-              },
-              "minLevel": 1,
-              "maxLevel": {
-                "var": ["state.featSpell.level", 1]
-              }
-            },
-            "spellGroup": "feat"
-          },
-          {
-            "id": "subclassCantrip",
-            "type": "spellSelect",
-            "label": {
-              "en": "Subclass cantrip",
-              "fr": "Sort mineur de sous-classe",
-              "es": "Truco de subclase"
-            },
-            "visibleWhen": {
-              "!!": [
-                {
-                  "var": "state.subclassCantrip"
-                }
-              ]
-            },
-            "count": {
-              "var": ["state.subclassCantrip.count", 0]
-            },
-            "spellFilter": {
-              "className": {
-                "var": "state.subclassCantrip.className"
-              },
-              "minLevel": 0,
-              "maxLevel": 0
-            },
-            "spellGroup": {
-              "var": "class"
-            }
-          }
-        ],
-        "cards": [
-          {
-            "id": "classAndLevel",
-            "title": {
-              "en": "Class and level",
-              "fr": "Classe et niveau",
-              "es": "Clase y nivel"
-            },
-            "fields": ["class", "targetLevel"]
-          }
-        ]
-      },
-      {
-        "id": "ability-scores",
-        "order": 3,
-        "modes": ["creation"],
-        "title": {
-          "en": "Ability scores",
-          "fr": "Caractéristiques",
-          "es": "Puntuaciones de característica"
-        },
-        "breadcrumb": {
-          "en": "Abilities",
-          "fr": "Caractéristiques",
-          "es": "Características"
-        },
-        "description": {
-          "en": "Choose how to set your base ability scores: your race bonuses are added to them.",
-          "fr": "Choisis comment fixer tes caractéristiques de base : les bonus de ta race s'y ajoutent.",
-          "es": "Elige cómo fijar tus características base: los bonificadores de tu raza se suman."
-        },
-        "fields": [
-          {
-            "id": "abilityScores",
-            "type": "abilityAllocation",
-            "label": {
-              "en": "Base scores",
-              "fr": "Valeurs de base",
-              "es": "Puntuaciones base"
-            },
-            "methods": ["pointBuy", "standardArray", "roll"],
-            "requiredWhen": true,
-            "config": {
-              "abilities": [
-                "strength",
-                "dexterity",
-                "constitution",
-                "intelligence",
-                "wisdom",
-                "charisma"
-              ],
-              "pointBuy": {
-                "budget": 27,
-                "min": 8,
-                "max": 15,
-                "costs": {
-                  "8": 0,
-                  "9": 1,
-                  "10": 2,
-                  "11": 3,
-                  "12": 4,
-                  "13": 5,
-                  "14": 7,
-                  "15": 9
-                }
-              },
-              "standardArray": [15, 14, 13, 12, 10, 8],
-              "roll": {
-                "dice": "4d6",
-                "dropLowest": 1,
-                "count": 6,
-                "entry": "manual",
-                "min": 3,
-                "max": 18
-              },
-              "totals": {
-                "strength": "strengthTotal",
-                "dexterity": "dexterityTotal",
-                "constitution": "constitutionTotal",
-                "intelligence": "intelligenceTotal",
-                "wisdom": "wisdomTotal",
-                "charisma": "charismaTotal"
-              }
-            }
-          },
-          {
-            "id": "strengthTotal",
-            "type": "computed",
-            "label": {
-              "en": "Strength (with bonuses)",
-              "fr": "Force (avec bonus)",
-              "es": "Fuerza (con bonificadores)"
-            },
-            "formula": {
-              "var": "strength"
-            }
-          },
-          {
-            "id": "dexterityTotal",
-            "type": "computed",
-            "label": {
-              "en": "Dexterity (with bonuses)",
-              "fr": "Dextérité (avec bonus)",
-              "es": "Destreza (con bonificadores)"
-            },
-            "formula": {
-              "var": "dexterity"
-            }
-          },
-          {
-            "id": "constitutionTotal",
-            "type": "computed",
-            "label": {
-              "en": "Constitution (with bonuses)",
-              "fr": "Constitution (avec bonus)",
-              "es": "Constitución (con bonificadores)"
-            },
-            "formula": {
-              "var": "constitution"
-            }
-          },
-          {
-            "id": "intelligenceTotal",
-            "type": "computed",
-            "label": {
-              "en": "Intelligence (with bonuses)",
-              "fr": "Intelligence (avec bonus)",
-              "es": "Inteligencia (con bonificadores)"
-            },
-            "formula": {
-              "var": "intelligence"
-            }
-          },
-          {
-            "id": "wisdomTotal",
-            "type": "computed",
-            "label": {
-              "en": "Wisdom (with bonuses)",
-              "fr": "Sagesse (avec bonus)",
-              "es": "Sabiduría (con bonificadores)"
-            },
-            "formula": {
-              "var": "wisdom"
-            }
-          },
-          {
-            "id": "charismaTotal",
-            "type": "computed",
-            "label": {
-              "en": "Charisma (with bonuses)",
-              "fr": "Charisme (avec bonus)",
-              "es": "Carisma (con bonificadores)"
-            },
-            "formula": {
-              "var": "charisma"
-            }
-          }
-        ]
-      },
-      {
-        "id": "background",
-        "order": 4,
-        "modes": ["creation"],
-        "title": {
-          "en": "Choose your background",
-          "fr": "Choisis ton historique",
-          "es": "Elige tu trasfondo"
-        },
-        "breadcrumb": {
-          "en": "Background",
-          "fr": "Historique",
-          "es": "Trasfondo"
-        },
-        "fields": [
-          {
             "id": "background",
             "type": "entitySelect",
             "label": {
@@ -451,249 +151,93 @@
             "requiredWhen": true
           },
           {
-            "id": "backgroundChoices",
+            "id": "identityChoices",
             "type": "grantedChoices",
             "label": {
-              "en": "Background choices",
-              "fr": "Choix d'historique",
-              "es": "Elecciones de trasfondo"
+              "en": "Identity choices",
+              "fr": "Précisions",
+              "es": "Precisiones"
             },
-            "from": "background"
-          },
-          {
-            "id": "personalityTraits",
-            "type": "text",
-            "label": {
-              "en": "Personality traits",
-              "fr": "Traits de personnalité",
-              "es": "Rasgos de personalidad"
-            },
-            "placeholder": {
-              "en": "Pick a suggestion or write your own",
-              "fr": "Choisis une suggestion ou écris la tienne",
-              "es": "Elige una sugerencia o escribe la tuya"
-            },
+            "fromFields": [
+              "race",
+              "class",
+              "background"
+            ],
             "config": {
-              "suggestionsFrom": "background",
-              "suggestionsKey": "personalityTraits",
-              "multiline": true
-            }
-          },
-          {
-            "id": "ideals",
-            "type": "text",
-            "label": {
-              "en": "Ideals",
-              "fr": "Idéaux",
-              "es": "Ideales"
-            },
-            "placeholder": {
-              "en": "Pick a suggestion or write your own",
-              "fr": "Choisis une suggestion ou écris la tienne",
-              "es": "Elige una sugerencia o escribe la tuya"
-            },
-            "config": {
-              "suggestionsFrom": "background",
-              "suggestionsKey": "ideals",
-              "multiline": true
-            }
-          },
-          {
-            "id": "bonds",
-            "type": "text",
-            "label": {
-              "en": "Bonds",
-              "fr": "Liens",
-              "es": "Vínculos"
-            },
-            "placeholder": {
-              "en": "Pick a suggestion or write your own",
-              "fr": "Choisis une suggestion ou écris la tienne",
-              "es": "Elige una sugerencia o escribe la tuya"
-            },
-            "config": {
-              "suggestionsFrom": "background",
-              "suggestionsKey": "bonds",
-              "multiline": true
-            }
-          },
-          {
-            "id": "flaws",
-            "type": "text",
-            "label": {
-              "en": "Flaws",
-              "fr": "Défauts",
-              "es": "Defectos"
-            },
-            "placeholder": {
-              "en": "Pick a suggestion or write your own",
-              "fr": "Choisis une suggestion ou écris la tienne",
-              "es": "Elige una sugerencia o escribe la tuya"
-            },
-            "config": {
-              "suggestionsFrom": "background",
-              "suggestionsKey": "flaws",
-              "multiline": true
+              "optionTypes": [
+                "subrace",
+                "subclass",
+                "draconic-ancestry",
+                "dragon-ancestor"
+              ]
             }
           }
         ],
         "cards": [
           {
-            "id": "personality",
+            "id": "classAndLevel",
             "title": {
-              "en": "Personality",
-              "fr": "Personnalité",
-              "es": "Personalidad"
+              "en": "Class and level",
+              "fr": "Classe et niveau",
+              "es": "Clase y nivel"
             },
-            "description": {
-              "en": "Pick a suggestion of your background or write your own.",
-              "fr": "Choisis une suggestion de ton historique ou écris la tienne.",
-              "es": "Elige una sugerencia de tu trasfondo o escribe la tuya."
-            },
-            "fields": ["personalityTraits", "ideals", "bonds", "flaws"]
+            "fields": [
+              "class",
+              "targetLevel"
+            ]
           }
         ]
       },
       {
-        "id": "equipment",
-        "order": 5,
-        "modes": ["creation"],
+        "id": "choices-overview",
+        "order": 2,
         "title": {
-          "en": "Starting equipment",
-          "fr": "Équipement de départ",
-          "es": "Equipo inicial"
+          "en": "Overview of your character",
+          "fr": "Aperçu de ton personnage",
+          "es": "Vista general de tu personaje"
         },
         "breadcrumb": {
-          "en": "Equipment",
-          "fr": "Équipement",
-          "es": "Equipo"
-        },
-        "fields": [
-          {
-            "id": "equipmentPack",
-            "type": "entitySelect",
-            "label": {
-              "en": "Class equipment pack",
-              "fr": "Pack d'équipement de classe",
-              "es": "Paquete de equipo de clase"
-            },
-            "source": {
-              "type": "equipment-pack"
-            },
-            "optionsFilter": {
-              "==": [
-                {
-                  "var": "option.parentKey"
-                },
-                {
-                  "var": "class"
-                }
-              ]
-            }
-          },
-          {
-            "id": "equipmentChoices",
-            "type": "grantedChoices",
-            "label": {
-              "en": "Equipment choices",
-              "fr": "Choix d'équipement",
-              "es": "Elecciones de equipo"
-            },
-            "from": "equipmentPack"
-          }
-        ]
-      },
-      {
-        "id": "spells",
-        "order": 6,
-        "modes": ["creation"],
-        "title": {
-          "en": "Spells",
-          "fr": "Sorts",
-          "es": "Conjuros"
-        },
-        "breadcrumb": {
-          "en": "Spells",
-          "fr": "Sorts",
-          "es": "Conjuros"
+          "en": "Overview",
+          "fr": "Aperçu",
+          "es": "Vista general"
         },
         "description": {
-          "en": "Pick spells from the Codex or add them manually. The suggested numbers follow your class table.",
-          "fr": "Choisis tes sorts dans le Codex ou ajoute-les à la main. Les nombres suggérés suivent la table de ta classe.",
-          "es": "Elige conjuros del Codex o añádelos a mano. Las cantidades sugeridas siguen la tabla de tu clase."
+          "en": "Everything your race, class and background give you up to your level. Nothing to fill in.",
+          "fr": "Tout ce que ta race, ta classe et ton historique t'apportent jusqu'à ton niveau. Rien à remplir.",
+          "es": "Todo lo que tu raza, tu clase y tu trasfondo te aportan hasta tu nivel. Nada que rellenar."
         },
-        "visibleWhen": {
-          "var": "isSpellcaster"
-        },
+        "modes": [
+          "creation"
+        ],
         "fields": [
           {
-            "id": "cantrips",
-            "type": "spellSelect",
+            "id": "choicesOverview",
+            "type": "entryOverview",
             "label": {
-              "en": "Cantrips",
-              "fr": "Sorts mineurs",
-              "es": "Trucos"
+              "en": "Your choices",
+              "fr": "Tes choix",
+              "es": "Tus elecciones"
             },
-            "count": {
-              "var": "cantripsKnown"
-            },
-            "visibleWhen": {
-              ">": [
-                {
-                  "var": "cantripsKnown"
-                },
-                0
-              ]
-            },
-            "spellFilter": {
-              "className": {
-                "var": "class"
-              },
-              "minLevel": 0,
-              "maxLevel": 0
-            },
-            "spellGroup": {
-              "var": "class"
-            }
-          },
-          {
-            "id": "spells",
-            "type": "spellSelect",
-            "label": {
-              "en": "Spells",
-              "fr": "Sorts",
-              "es": "Conjuros"
-            },
-            "count": {
-              "var": "spellsKnown"
-            },
-            "visibleWhen": {
-              ">": [
-                {
-                  "var": "maxSpellLevel"
-                },
-                0
-              ]
-            },
-            "spellFilter": {
-              "className": {
-                "var": "class"
-              },
-              "minLevel": 1,
-              "maxLevel": {
-                "var": "maxSpellLevel"
+            "fromFields": [
+              "race",
+              "class",
+              "background"
+            ],
+            "config": {
+              "level": {
+                "var": "targetLevel"
               }
-            },
-            "spellGroup": {
-              "var": "class"
             }
           }
         ]
       },
       {
         "id": "level-up",
-        "order": 7,
-        "modes": ["creation", "levelUp"],
+        "order": 3,
+        "modes": [
+          "creation",
+          "levelUp"
+        ],
         "title": {
           "en": "Level up",
           "fr": "Montée de niveau",
@@ -771,7 +315,10 @@
                     {
                       "<=": [
                         {
-                          "var": ["state.classes.distinct", 0]
+                          "var": [
+                            "state.classes.distinct",
+                            0
+                          ]
                         },
                         2
                       ]
@@ -837,7 +384,23 @@
               "fr": "Nouvelles aptitudes et choix",
               "es": "Nuevos rasgos y elecciones"
             },
-            "from": "levelClass"
+            "from": "levelClass",
+            "config": {
+              "minGrantLevel": {
+                "if": [
+                  {
+                    "==": [
+                      {
+                        "var": "context.mode"
+                      },
+                      "creation"
+                    ]
+                  },
+                  2,
+                  0
+                ]
+              }
+            }
           },
           {
             "id": "levelFeatSpells",
@@ -855,7 +418,10 @@
               ]
             },
             "count": {
-              "var": ["state.page.featSpell.count", 0]
+              "var": [
+                "state.page.featSpell.count",
+                0
+              ]
             },
             "spellFilter": {
               "className": {
@@ -863,7 +429,10 @@
               },
               "minLevel": 1,
               "maxLevel": {
-                "var": ["state.page.featSpell.level", 1]
+                "var": [
+                  "state.page.featSpell.level",
+                  1
+                ]
               }
             },
             "spellGroup": "feat"
@@ -884,7 +453,10 @@
               ]
             },
             "count": {
-              "var": ["state.page.subclassCantrip.count", 0]
+              "var": [
+                "state.page.subclassCantrip.count",
+                0
+              ]
             },
             "spellFilter": {
               "className": {
@@ -962,9 +534,612 @@
         ]
       },
       {
-        "id": "details",
+        "id": "ability-scores",
+        "order": 4,
+        "modes": [
+          "creation"
+        ],
+        "title": {
+          "en": "Ability scores",
+          "fr": "Caractéristiques",
+          "es": "Puntuaciones de característica"
+        },
+        "breadcrumb": {
+          "en": "Abilities",
+          "fr": "Caractéristiques",
+          "es": "Características"
+        },
+        "description": {
+          "en": "Choose how to set your base ability scores: your race bonuses are added to them.",
+          "fr": "Choisis comment fixer tes caractéristiques de base : les bonus de ta race s'y ajoutent.",
+          "es": "Elige cómo fijar tus características base: los bonificadores de tu raza se suman."
+        },
+        "fields": [
+          {
+            "id": "abilityChoices",
+            "type": "grantedChoices",
+            "label": {
+              "en": "Ability choices",
+              "fr": "Bonus au choix",
+              "es": "Bonificadores a elegir"
+            },
+            "fromFields": [
+              "race",
+              "class",
+              "background",
+              "levelClass"
+            ],
+            "config": {
+              "optionTypes": [
+                "ability"
+              ]
+            }
+          },
+          {
+            "id": "abilityScores",
+            "type": "abilityAllocation",
+            "label": {
+              "en": "Base scores",
+              "fr": "Valeurs de base",
+              "es": "Puntuaciones base"
+            },
+            "methods": [
+              "pointBuy",
+              "standardArray",
+              "roll"
+            ],
+            "requiredWhen": true,
+            "config": {
+              "abilities": [
+                "strength",
+                "dexterity",
+                "constitution",
+                "intelligence",
+                "wisdom",
+                "charisma"
+              ],
+              "pointBuy": {
+                "budget": 27,
+                "min": 8,
+                "max": 15,
+                "costs": {
+                  "8": 0,
+                  "9": 1,
+                  "10": 2,
+                  "11": 3,
+                  "12": 4,
+                  "13": 5,
+                  "14": 7,
+                  "15": 9
+                }
+              },
+              "standardArray": [
+                15,
+                14,
+                13,
+                12,
+                10,
+                8
+              ],
+              "roll": {
+                "dice": "4d6",
+                "dropLowest": 1,
+                "count": 6,
+                "entry": "manual",
+                "min": 3,
+                "max": 18
+              },
+              "totals": {
+                "strength": "strengthTotal",
+                "dexterity": "dexterityTotal",
+                "constitution": "constitutionTotal",
+                "intelligence": "intelligenceTotal",
+                "wisdom": "wisdomTotal",
+                "charisma": "charismaTotal"
+              },
+              "bonusPath": "abilityBonuses"
+            }
+          },
+          {
+            "id": "strengthTotal",
+            "type": "computed",
+            "label": {
+              "en": "Strength (with bonuses)",
+              "fr": "Force (avec bonus)",
+              "es": "Fuerza (con bonificadores)"
+            },
+            "formula": {
+              "var": "strength"
+            }
+          },
+          {
+            "id": "dexterityTotal",
+            "type": "computed",
+            "label": {
+              "en": "Dexterity (with bonuses)",
+              "fr": "Dextérité (avec bonus)",
+              "es": "Destreza (con bonificadores)"
+            },
+            "formula": {
+              "var": "dexterity"
+            }
+          },
+          {
+            "id": "constitutionTotal",
+            "type": "computed",
+            "label": {
+              "en": "Constitution (with bonuses)",
+              "fr": "Constitution (avec bonus)",
+              "es": "Constitución (con bonificadores)"
+            },
+            "formula": {
+              "var": "constitution"
+            }
+          },
+          {
+            "id": "intelligenceTotal",
+            "type": "computed",
+            "label": {
+              "en": "Intelligence (with bonuses)",
+              "fr": "Intelligence (avec bonus)",
+              "es": "Inteligencia (con bonificadores)"
+            },
+            "formula": {
+              "var": "intelligence"
+            }
+          },
+          {
+            "id": "wisdomTotal",
+            "type": "computed",
+            "label": {
+              "en": "Wisdom (with bonuses)",
+              "fr": "Sagesse (avec bonus)",
+              "es": "Sabiduría (con bonificadores)"
+            },
+            "formula": {
+              "var": "wisdom"
+            }
+          },
+          {
+            "id": "charismaTotal",
+            "type": "computed",
+            "label": {
+              "en": "Charisma (with bonuses)",
+              "fr": "Charisme (avec bonus)",
+              "es": "Carisma (con bonificadores)"
+            },
+            "formula": {
+              "var": "charisma"
+            }
+          }
+        ]
+      },
+      {
+        "id": "skills",
+        "order": 5,
+        "title": {
+          "en": "Skills",
+          "fr": "Compétences",
+          "es": "Habilidades"
+        },
+        "breadcrumb": {
+          "en": "Skills",
+          "fr": "Compétences",
+          "es": "Habilidades"
+        },
+        "description": {
+          "en": "Choose the skills your class, race and background let you master; the list shows the ones you already have and where they come from.",
+          "fr": "Choisis les compétences que ta classe, ta race et ton historique te laissent maîtriser ; la liste montre celles que tu as déjà et d'où elles viennent.",
+          "es": "Elige las habilidades que tu clase, raza y trasfondo te permiten dominar; la lista muestra las que ya tienes y de dónde vienen."
+        },
+        "modes": [
+          "creation"
+        ],
+        "fields": [
+          {
+            "id": "skillChoices",
+            "type": "grantedChoices",
+            "label": {
+              "en": "Skill choices",
+              "fr": "Compétences à choisir",
+              "es": "Habilidades a elegir"
+            },
+            "fromFields": [
+              "race",
+              "class",
+              "background",
+              "levelClass"
+            ],
+            "config": {
+              "optionTypes": [
+                "skill"
+              ]
+            }
+          },
+          {
+            "id": "skillList",
+            "type": "masteryList",
+            "label": {
+              "en": "Your skills",
+              "fr": "Tes compétences",
+              "es": "Tus habilidades"
+            },
+            "config": {
+              "entryType": "skill",
+              "path": "skills"
+            }
+          }
+        ],
+        "hideWhenEmpty": true
+      },
+      {
+        "id": "proficiencies",
+        "order": 6,
+        "title": {
+          "en": "Tools and languages",
+          "fr": "Outils et langues",
+          "es": "Herramientas e idiomas"
+        },
+        "breadcrumb": {
+          "en": "Tools and languages",
+          "fr": "Outils et langues",
+          "es": "Herramientas e idiomas"
+        },
+        "description": {
+          "en": "The tools and languages your choices let you pick.",
+          "fr": "Les outils et langues que tes choix te laissent choisir.",
+          "es": "Las herramientas e idiomas que tus elecciones te permiten elegir."
+        },
+        "modes": [
+          "creation"
+        ],
+        "fields": [
+          {
+            "id": "toolLanguageChoices",
+            "type": "grantedChoices",
+            "label": {
+              "en": "Tools and languages to choose",
+              "fr": "Outils et langues à choisir",
+              "es": "Herramientas e idiomas a elegir"
+            },
+            "fromFields": [
+              "race",
+              "class",
+              "background",
+              "levelClass"
+            ],
+            "config": {
+              "optionTypes": [
+                "tool",
+                "language"
+              ]
+            }
+          }
+        ],
+        "hideWhenEmpty": true
+      },
+      {
+        "id": "options",
+        "order": 7,
+        "title": {
+          "en": "Class options",
+          "fr": "Options de classe",
+          "es": "Opciones de clase"
+        },
+        "breadcrumb": {
+          "en": "Options",
+          "fr": "Options",
+          "es": "Opciones"
+        },
+        "description": {
+          "en": "The other choices your class, race or background offer.",
+          "fr": "Les autres choix que t'offrent ta classe, ta race ou ton historique.",
+          "es": "Las demás elecciones que te ofrecen tu clase, raza o trasfondo."
+        },
+        "modes": [
+          "creation"
+        ],
+        "hideWhenEmpty": true,
+        "fields": [
+          {
+            "id": "otherChoices",
+            "type": "grantedChoices",
+            "label": {
+              "en": "Options",
+              "fr": "Options",
+              "es": "Opciones"
+            },
+            "fromFields": [
+              "race",
+              "class",
+              "background",
+              "levelClass"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "equipment",
         "order": 8,
-        "modes": ["creation"],
+        "modes": [
+          "creation"
+        ],
+        "title": {
+          "en": "Starting equipment",
+          "fr": "Équipement de départ",
+          "es": "Equipo inicial"
+        },
+        "breadcrumb": {
+          "en": "Equipment",
+          "fr": "Équipement",
+          "es": "Equipo"
+        },
+        "fields": [
+          {
+            "id": "equipmentPack",
+            "type": "entitySelect",
+            "label": {
+              "en": "Class equipment pack",
+              "fr": "Pack d'équipement de classe",
+              "es": "Paquete de equipo de clase"
+            },
+            "source": {
+              "type": "equipment-pack"
+            },
+            "optionsFilter": {
+              "==": [
+                {
+                  "var": "option.parentKey"
+                },
+                {
+                  "var": "class"
+                }
+              ]
+            }
+          },
+          {
+            "id": "equipmentChoices",
+            "type": "grantedChoices",
+            "label": {
+              "en": "Equipment choices",
+              "fr": "Choix d'équipement",
+              "es": "Elecciones de equipo"
+            },
+            "from": "equipmentPack"
+          }
+        ]
+      },
+      {
+        "id": "spells",
+        "order": 9,
+        "visibleWhen": {
+          "or": [
+            {
+              "var": "isSpellcaster"
+            },
+            {
+              "!!": [
+                {
+                  "var": "state.racialCantrip"
+                }
+              ]
+            },
+            {
+              "!!": [
+                {
+                  "var": "state.featSpell"
+                }
+              ]
+            },
+            {
+              "!!": [
+                {
+                  "var": "state.subclassCantrip"
+                }
+              ]
+            }
+          ]
+        },
+        "modes": [
+          "creation"
+        ],
+        "title": {
+          "en": "Spells",
+          "fr": "Sorts",
+          "es": "Conjuros"
+        },
+        "breadcrumb": {
+          "en": "Spells",
+          "fr": "Sorts",
+          "es": "Conjuros"
+        },
+        "description": {
+          "en": "Pick spells from the Codex or add them manually. The suggested numbers follow your class table.",
+          "fr": "Choisis tes sorts dans le Codex ou ajoute-les à la main. Les nombres suggérés suivent la table de ta classe.",
+          "es": "Elige conjuros del Codex o añádelos a mano. Las cantidades sugeridas siguen la tabla de tu clase."
+        },
+        "fields": [
+          {
+            "id": "racialCantrip",
+            "type": "spellSelect",
+            "label": {
+              "en": "Racial cantrip",
+              "fr": "Sort mineur racial",
+              "es": "Truco racial"
+            },
+            "visibleWhen": {
+              "!!": [
+                {
+                  "var": "state.racialCantrip"
+                }
+              ]
+            },
+            "count": {
+              "var": [
+                "state.racialCantrip.count",
+                0
+              ]
+            },
+            "spellFilter": {
+              "className": {
+                "var": "state.racialCantrip.className"
+              },
+              "minLevel": 0,
+              "maxLevel": 0
+            },
+            "spellGroup": "innate"
+          },
+          {
+            "id": "featSpells",
+            "type": "spellSelect",
+            "label": {
+              "en": "Feat spells",
+              "fr": "Sorts de don",
+              "es": "Conjuros de dote"
+            },
+            "visibleWhen": {
+              "!!": [
+                {
+                  "var": "state.featSpell"
+                }
+              ]
+            },
+            "count": {
+              "var": [
+                "state.featSpell.count",
+                0
+              ]
+            },
+            "spellFilter": {
+              "className": {
+                "var": "state.featSpell.className"
+              },
+              "minLevel": 1,
+              "maxLevel": {
+                "var": [
+                  "state.featSpell.level",
+                  1
+                ]
+              }
+            },
+            "spellGroup": "feat"
+          },
+          {
+            "id": "subclassCantrip",
+            "type": "spellSelect",
+            "label": {
+              "en": "Subclass cantrip",
+              "fr": "Sort mineur de sous-classe",
+              "es": "Truco de subclase"
+            },
+            "visibleWhen": {
+              "!!": [
+                {
+                  "var": "state.subclassCantrip"
+                }
+              ]
+            },
+            "count": {
+              "var": [
+                "state.subclassCantrip.count",
+                0
+              ]
+            },
+            "spellFilter": {
+              "className": {
+                "var": "state.subclassCantrip.className"
+              },
+              "minLevel": 0,
+              "maxLevel": 0
+            },
+            "spellGroup": {
+              "var": "class"
+            }
+          },
+          {
+            "id": "cantrips",
+            "type": "spellSelect",
+            "label": {
+              "en": "Cantrips",
+              "fr": "Sorts mineurs",
+              "es": "Trucos"
+            },
+            "count": {
+              "var": "cantripsKnown"
+            },
+            "visibleWhen": {
+              "and": [
+                {
+                  "var": "isSpellcaster"
+                },
+                {
+                  ">": [
+                    {
+                      "var": "cantripsKnown"
+                    },
+                    0
+                  ]
+                }
+              ]
+            },
+            "spellFilter": {
+              "className": {
+                "var": "class"
+              },
+              "minLevel": 0,
+              "maxLevel": 0
+            },
+            "spellGroup": {
+              "var": "class"
+            }
+          },
+          {
+            "id": "spells",
+            "type": "spellSelect",
+            "label": {
+              "en": "Spells",
+              "fr": "Sorts",
+              "es": "Conjuros"
+            },
+            "count": {
+              "var": "spellsKnown"
+            },
+            "visibleWhen": {
+              "and": [
+                {
+                  "var": "isSpellcaster"
+                },
+                {
+                  ">": [
+                    {
+                      "var": "maxSpellLevel"
+                    },
+                    0
+                  ]
+                }
+              ]
+            },
+            "spellFilter": {
+              "className": {
+                "var": "class"
+              },
+              "minLevel": 1,
+              "maxLevel": {
+                "var": "maxSpellLevel"
+              }
+            },
+            "spellGroup": {
+              "var": "class"
+            }
+          }
+        ]
+      },
+      {
+        "id": "details",
+        "order": 10,
+        "modes": [
+          "creation"
+        ],
         "title": {
           "en": "Character details",
           "fr": "Détails du personnage",
@@ -1032,6 +1207,82 @@
             },
             "default": "true-neutral",
             "requiredWhen": true
+          },
+          {
+            "id": "personalityTraits",
+            "type": "text",
+            "label": {
+              "en": "Personality traits",
+              "fr": "Traits de personnalité",
+              "es": "Rasgos de personalidad"
+            },
+            "placeholder": {
+              "en": "Pick a suggestion or write your own",
+              "fr": "Choisis une suggestion ou écris la tienne",
+              "es": "Elige una sugerencia o escribe la tuya"
+            },
+            "config": {
+              "suggestionsFrom": "background",
+              "suggestionsKey": "personalityTraits",
+              "multiline": true
+            }
+          },
+          {
+            "id": "ideals",
+            "type": "text",
+            "label": {
+              "en": "Ideals",
+              "fr": "Idéaux",
+              "es": "Ideales"
+            },
+            "placeholder": {
+              "en": "Pick a suggestion or write your own",
+              "fr": "Choisis une suggestion ou écris la tienne",
+              "es": "Elige una sugerencia o escribe la tuya"
+            },
+            "config": {
+              "suggestionsFrom": "background",
+              "suggestionsKey": "ideals",
+              "multiline": true
+            }
+          },
+          {
+            "id": "bonds",
+            "type": "text",
+            "label": {
+              "en": "Bonds",
+              "fr": "Liens",
+              "es": "Vínculos"
+            },
+            "placeholder": {
+              "en": "Pick a suggestion or write your own",
+              "fr": "Choisis une suggestion ou écris la tienne",
+              "es": "Elige una sugerencia o escribe la tuya"
+            },
+            "config": {
+              "suggestionsFrom": "background",
+              "suggestionsKey": "bonds",
+              "multiline": true
+            }
+          },
+          {
+            "id": "flaws",
+            "type": "text",
+            "label": {
+              "en": "Flaws",
+              "fr": "Défauts",
+              "es": "Defectos"
+            },
+            "placeholder": {
+              "en": "Pick a suggestion or write your own",
+              "fr": "Choisis une suggestion ou écris la tienne",
+              "es": "Elige una sugerencia o escribe la tuya"
+            },
+            "config": {
+              "suggestionsFrom": "background",
+              "suggestionsKey": "flaws",
+              "multiline": true
+            }
           },
           {
             "id": "age",
@@ -1177,7 +1428,31 @@
               "fr": "Identité",
               "es": "Identidad"
             },
-            "fields": ["firstname", "lastname", "surname", "alignment"]
+            "fields": [
+              "firstname",
+              "lastname",
+              "surname",
+              "alignment"
+            ]
+          },
+          {
+            "id": "personality",
+            "title": {
+              "en": "Personality",
+              "fr": "Personnalité",
+              "es": "Personalidad"
+            },
+            "description": {
+              "en": "Pick a suggestion of your background or write your own.",
+              "fr": "Choisis une suggestion de ton historique ou écris la tienne.",
+              "es": "Elige una sugerencia de tu trasfondo o escribe la tuya."
+            },
+            "fields": [
+              "personalityTraits",
+              "ideals",
+              "bonds",
+              "flaws"
+            ]
           },
           {
             "id": "appearance",
@@ -1203,14 +1478,20 @@
               "fr": "Histoire",
               "es": "Historia"
             },
-            "fields": ["backstory", "alliesAndOrgs"]
+            "fields": [
+              "backstory",
+              "alliesAndOrgs"
+            ]
           }
         ]
       },
       {
         "id": "summary",
-        "order": 9,
-        "modes": ["creation", "levelUp"],
+        "order": 11,
+        "modes": [
+          "creation",
+          "levelUp"
+        ],
         "title": {
           "en": "Summary",
           "fr": "Récapitulatif",
@@ -6727,6 +7008,342 @@
           "var": ["state.spells.feat", []]
         }
       }
+    }
+  ],
+  "entryFacts": [
+    {
+      "id": "traits",
+      "types": [
+        "race",
+        "subrace"
+      ],
+      "label": {
+        "en": "Features and traits",
+        "fr": "Capacités et traits",
+        "es": "Rasgos y atributos"
+      },
+      "source": {
+        "children": [
+          "racial-trait"
+        ]
+      },
+      "format": "labels"
+    },
+    {
+      "id": "features",
+      "types": [
+        "class"
+      ],
+      "label": {
+        "en": "Features and traits",
+        "fr": "Capacités et traits",
+        "es": "Rasgos y atributos"
+      },
+      "source": {
+        "children": [
+          "class-feature"
+        ]
+      },
+      "format": "labels",
+      "shownIn": [
+        "details"
+      ]
+    },
+    {
+      "id": "abilityBonuses",
+      "types": [
+        "race",
+        "subrace"
+      ],
+      "label": {
+        "en": "Ability scores",
+        "fr": "Caractéristiques",
+        "es": "Características"
+      },
+      "source": {
+        "path": "abilityBonuses"
+      },
+      "format": "bonuses",
+      "labelsFrom": "ability"
+    },
+    {
+      "id": "size",
+      "types": [
+        "race",
+        "subrace"
+      ],
+      "label": {
+        "en": "Size",
+        "fr": "Taille",
+        "es": "Tamaño"
+      },
+      "source": {
+        "path": "size"
+      },
+      "format": "value",
+      "valueLabels": {
+        "Small": {
+          "en": "Small",
+          "fr": "Petite",
+          "es": "Pequeño"
+        },
+        "Medium": {
+          "en": "Medium",
+          "fr": "Moyenne",
+          "es": "Mediano"
+        }
+      }
+    },
+    {
+      "id": "speed",
+      "types": [
+        "race",
+        "subrace"
+      ],
+      "label": {
+        "en": "Speed",
+        "fr": "Vitesse",
+        "es": "Velocidad"
+      },
+      "source": {
+        "path": "speed.walk"
+      },
+      "format": "distance"
+    },
+    {
+      "id": "senses",
+      "types": [
+        "race",
+        "subrace"
+      ],
+      "label": {
+        "en": "Senses",
+        "fr": "Sens",
+        "es": "Sentidos"
+      },
+      "source": {
+        "path": "senses"
+      },
+      "format": "keyDistances",
+      "labelsFrom": "sense"
+    },
+    {
+      "id": "hitDie",
+      "types": [
+        "class"
+      ],
+      "label": {
+        "en": "Hit die",
+        "fr": "Dé de vie",
+        "es": "Dado de golpe"
+      },
+      "source": {
+        "data": "hitDie"
+      },
+      "format": "die"
+    },
+    {
+      "id": "primaryAbilities",
+      "types": [
+        "class"
+      ],
+      "label": {
+        "en": "Primary abilities",
+        "fr": "Caractéristiques principales",
+        "es": "Características principales"
+      },
+      "source": {
+        "data": "primaryAbilities"
+      },
+      "format": "keys",
+      "labelsFrom": "ability",
+      "shownIn": [
+        "overview"
+      ]
+    },
+    {
+      "id": "savingThrows",
+      "types": [
+        "class"
+      ],
+      "label": {
+        "en": "Saving throws",
+        "fr": "Jets de sauvegarde",
+        "es": "Tiradas de salvación"
+      },
+      "source": {
+        "path": "savingThrows"
+      },
+      "format": "keys",
+      "labelsFrom": "ability",
+      "shownIn": [
+        "overview"
+      ]
+    },
+    {
+      "id": "languages",
+      "types": [
+        "race",
+        "subrace"
+      ],
+      "label": {
+        "en": "Languages",
+        "fr": "Langues",
+        "es": "Idiomas"
+      },
+      "source": {
+        "path": "languages"
+      },
+      "format": "keys",
+      "labelsFrom": "language"
+    },
+    {
+      "id": "skills",
+      "types": [
+        "race",
+        "subrace",
+        "background"
+      ],
+      "label": {
+        "en": "Skills",
+        "fr": "Compétences",
+        "es": "Habilidades"
+      },
+      "source": {
+        "path": "skills"
+      },
+      "format": "keys",
+      "labelsFrom": "skill"
+    },
+    {
+      "id": "resistances",
+      "types": [
+        "race",
+        "subrace"
+      ],
+      "label": {
+        "en": "Resistances",
+        "fr": "Résistances",
+        "es": "Resistencias"
+      },
+      "source": {
+        "path": "resistances"
+      },
+      "format": "keys",
+      "labelsFrom": "damage-type"
+    },
+    {
+      "id": "armors",
+      "types": [
+        "race",
+        "subrace",
+        "class"
+      ],
+      "label": {
+        "en": "Armor",
+        "fr": "Armures",
+        "es": "Armaduras"
+      },
+      "source": {
+        "path": "proficiencies.armors"
+      },
+      "format": "keys"
+    },
+    {
+      "id": "weapons",
+      "types": [
+        "race",
+        "subrace",
+        "class"
+      ],
+      "label": {
+        "en": "Weapons",
+        "fr": "Armes",
+        "es": "Armas"
+      },
+      "source": {
+        "path": "proficiencies.weapons"
+      },
+      "format": "keys"
+    },
+    {
+      "id": "tools",
+      "types": [
+        "race",
+        "subrace",
+        "class",
+        "background"
+      ],
+      "label": {
+        "en": "Tools",
+        "fr": "Outils",
+        "es": "Herramientas"
+      },
+      "source": {
+        "path": "proficiencies.tools"
+      },
+      "format": "keys"
+    },
+    {
+      "id": "equipment",
+      "types": [
+        "background"
+      ],
+      "label": {
+        "en": "Equipment",
+        "fr": "Équipement",
+        "es": "Equipo"
+      },
+      "source": {
+        "path": "equipment"
+      },
+      "format": "keys"
+    },
+    {
+      "id": "gold",
+      "types": [
+        "background"
+      ],
+      "label": {
+        "en": "Gold (gp)",
+        "fr": "Or (po)",
+        "es": "Oro (po)"
+      },
+      "source": {
+        "path": "gold"
+      },
+      "format": "value"
+    },
+    {
+      "id": "backgroundFeature",
+      "types": [
+        "background"
+      ],
+      "label": {
+        "en": "Feature",
+        "fr": "Aptitude",
+        "es": "Rasgo"
+      },
+      "source": {
+        "children": [
+          "background-feature"
+        ]
+      },
+      "format": "labels"
+    }
+  ],
+  "breakdowns": [
+    {
+      "id": "skills",
+      "path": "skills"
+    },
+    {
+      "id": "proficiencies",
+      "path": "proficiencies"
+    },
+    {
+      "id": "languages",
+      "path": "languages"
     }
   ]
 }

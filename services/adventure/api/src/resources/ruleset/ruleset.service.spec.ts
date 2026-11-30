@@ -98,7 +98,7 @@ describe('FR-ruleset-character-builder — RulesetService', () => {
         gameSystem: 'DND_5E',
       });
       expect(chain.select).toHaveBeenCalledWith(
-        '-flow -formulas -projection -data -levels -attachments -counters -collections',
+        '-flow -formulas -projection -data -levels -attachments -counters -collections -entryFacts -breakdowns',
       );
     });
 

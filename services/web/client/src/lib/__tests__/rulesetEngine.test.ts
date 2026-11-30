@@ -133,13 +133,13 @@ describe("evaluateBuilder — FR-ruleset-character-builder (builder engine, stag
     expect(cleared.issues.some((issue) => issue.code === "answer-dropped")).toBe(false);
   });
 
-  it("edge: a count not reached is a warning, not an error", () => {
+  it("edge: a count not reached is an error that blocks the page (imposed count)", () => {
     const result = evaluate({ ...creationAnswers, classChoices: { "fighter-skills": ["athletics"] } });
 
     expect(result.issues).toContainEqual(
-      expect.objectContaining({ code: "count-not-reached", severity: "warning", grantId: "fighter-skills" }),
+      expect.objectContaining({ code: "count-not-reached", severity: "error", grantId: "fighter-skills" }),
     );
-    expect(page(result, "class")?.complete).toBe(true);
+    expect(page(result, "class")?.complete).toBe(false);
   });
 
   it("edge: levelUp mode only shows the new level pages and replays the saved answers", () => {

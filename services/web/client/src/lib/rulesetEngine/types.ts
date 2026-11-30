@@ -26,7 +26,9 @@ export type FieldType =
   | "text"
   | "computed"
   | "summary"
-  | "spellSelect";
+  | "spellSelect"
+  | "entryOverview"
+  | "masteryList";
 
 export type AbilityAllocationMethod = "pointBuy" | "standardArray" | "roll";
 
@@ -44,6 +46,8 @@ export type BuilderField = {
   source?: EntrySource;
   count?: Expression;
   from?: string;
+  /** `grantedChoices` / `entryOverview` reading several select fields. */
+  fromFields?: string[];
   methods?: AbilityAllocationMethod[];
   spellFilter?: SpellFilter;
   /** `spellSelect` only: group of the chosen spells in `state.spells` (default: evaluated `spellFilter.className`). */
@@ -70,6 +74,8 @@ export type BuilderStep = {
   fields: BuilderField[];
   /** Fields shown together in one titled card. */
   cards?: StepCard[];
+  /** The page is not shown when its `grantedChoices` fields offer nothing (e.g. Class options). */
+  hideWhenEmpty?: boolean;
 };
 
 export type StepCard = { id: string; title: TranslatedText; description?: TranslatedText; fields: string[] };
@@ -107,6 +113,58 @@ export type BuilderRuleset = {
   attachments?: RulesetAttachment[];
   counters?: RulesetCounter[];
   collections?: RulesetCollection[];
+  /** Technical summary of an entry, shown in the option details. */
+  entryFacts?: RulesetEntryFact[];
+  /** State paths whose writers are recorded (sources of a bonus or a proficiency). */
+  breakdowns?: { id: string; path: string }[];
+};
+
+/** One writer of a state path recorded by a `breakdowns` declaration: who (label) wrote what (value). */
+export type StateSource = { label: string; value: unknown };
+
+/** Entry of a `masteryList` field: its mastery level in the state and its sources. */
+export type MasteryRow = { entry: ResolvedEntry; level: number; sources: string[] };
+
+export type EntryFactFormat = "bonuses" | "keys" | "value" | "distance" | "keyDistances" | "die" | "labels";
+
+/**
+ * One line of the technical summary of an entry: read from the entry preview (`path`), its `data`, or its attached
+ * `children`, shown with `format`. @see FR-ruleset-character-builder — Declarative primitives (entryFacts)
+ */
+export type RulesetEntryFact = {
+  id: string;
+  types: string[];
+  label: TranslatedText;
+  source: { path?: string; data?: string; children?: string[] };
+  format: EntryFactFormat;
+  labelsFrom?: string;
+  /** Where the fact is shown: option details (ⓘ) and/or the `entryOverview` page (default both). */
+  shownIn?: EntryFactPlace[];
+  valueLabels?: Record<string, TranslatedText>;
+};
+
+export type EntryFactPlace = "details" | "overview";
+
+/** Feature (attached child, at any depth) listed by an `entryOverview` page. */
+export type OverviewFeature = {
+  key: string;
+  type: string;
+  label: string;
+  description?: string;
+  level?: number;
+  /** Label of the intermediate parent (e.g. the subclass of a subclass feature). */
+  via?: string;
+};
+
+/** What a chosen entry implies, shown by an `entryOverview` field. */
+export type EntryOverview = { entry: ResolvedEntry; facts: EntryFact[]; features: OverviewFeature[] };
+
+/** Evaluated fact: `label` names the line; each item has a text (`label`) and/or a number (`value`, feet for distances). */
+export type EntryFact = {
+  id: string;
+  label: string;
+  format: EntryFactFormat;
+  items: { label?: string; value?: number }[];
 };
 
 export type EffectOp = "add" | "set" | "grant" | "remove" | "max";
@@ -156,6 +214,8 @@ export type ResolvedEntry = {
   data: Record<string, unknown>;
   /** Evaluated `values` (options shown in the field output only). */
   values?: Record<string, unknown>;
+  /** Technical summary (options shown in the field output only, when the ruleset declares `entryFacts`). */
+  facts?: EntryFact[];
 };
 
 /** One answer per field id; a field of a repeated step holds `{ [repeatIndex]: value }`. */
@@ -239,6 +299,8 @@ export type EvaluatedGrant = {
   fromType: string;
   /** Effects applied per chosen option, `{key}` not replaced. */
   effects: EntryEffect[];
+  /** Options already acquired from another source (option key → source labels): shown chosen and locked. */
+  acquired?: Record<string, string[]>;
   options: ResolvedEntry[];
   expectedCount: number;
   chosen: string[];
@@ -264,6 +326,10 @@ export type EvaluatedField = {
   spellFilter?: { className?: unknown; minLevel?: unknown; maxLevel?: unknown };
   methods?: AbilityAllocationMethod[];
   config?: Record<string, unknown>;
+  /** `entryOverview`: one block per entry chosen in the `from` field. */
+  overview?: EntryOverview[];
+  /** `masteryList`: every catalog entry of the configured type with its mastery level and sources. */
+  masteries?: MasteryRow[];
 };
 
 export type EvaluatedPage = {
@@ -286,4 +352,6 @@ export type BuilderEvaluation = {
   /** Partial `Player` sheet suggested by the projection. */
   sheet: Record<string, unknown>;
   issues: BuilderIssue[];
+  /** Writers of each state target under a `breakdowns` path (e.g. `abilityBonuses.dexterity`). */
+  sources: Record<string, StateSource[]>;
 };

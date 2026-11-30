@@ -1,6 +1,10 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { ApiProperty } from '@nestjs/swagger';
 import mongoose from 'mongoose';
+import {
+  TranslatedLabel,
+  TranslatedLabelSchema,
+} from '@/resources/ruleset/schemas/sub/translated-label.schema';
 
 /** Declarative primitives of the builder engine. @see FR-ruleset-character-builder — Declarative primitives */
 
@@ -94,3 +98,55 @@ export class RulesetCollection {
 
 export const RulesetCollectionSchema =
   SchemaFactory.createForClass(RulesetCollection);
+
+@Schema({ _id: false })
+export class RulesetEntryFact {
+  @ApiProperty({ example: 'speed' })
+  @Prop({ required: true })
+  id: string;
+
+  @ApiProperty({ example: ['race', 'subrace'] })
+  @Prop({ type: [String], required: true })
+  types: string[];
+
+  @ApiProperty({ type: TranslatedLabel })
+  @Prop({ type: TranslatedLabelSchema, required: true })
+  label: TranslatedLabel;
+
+  @ApiProperty({ description: '{ path } | { data } | { children: types[] }' })
+  @Prop({ type: mongoose.Schema.Types.Mixed, required: true })
+  source: { path?: string; data?: string; children?: string[] };
+
+  @ApiProperty({ example: 'distance' })
+  @Prop({ required: true })
+  format: string;
+
+  @ApiProperty({ required: false, example: 'ability' })
+  @Prop()
+  labelsFrom?: string;
+
+  @ApiProperty({ required: false, example: ['overview'] })
+  @Prop({ type: [String], default: undefined })
+  shownIn?: string[];
+
+  @ApiProperty({ required: false, description: 'Translated label per value' })
+  @Prop({ type: mongoose.Schema.Types.Mixed })
+  valueLabels?: Record<string, TranslatedLabel>;
+}
+
+export const RulesetEntryFactSchema =
+  SchemaFactory.createForClass(RulesetEntryFact);
+
+@Schema({ _id: false })
+export class RulesetBreakdown {
+  @ApiProperty({ example: 'abilityBonuses' })
+  @Prop({ required: true })
+  id: string;
+
+  @ApiProperty({ example: 'abilityBonuses', description: 'State path' })
+  @Prop({ required: true })
+  path: string;
+}
+
+export const RulesetBreakdownSchema =
+  SchemaFactory.createForClass(RulesetBreakdown);

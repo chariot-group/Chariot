@@ -2061,6 +2061,14 @@
     "next": "Siguiente",
     "continue": "Continuar a la hoja",
     "cancel": "Cancelar",
+    "alreadyAcquired": "Ya adquirido: {sources}",
+    "masteryLevel": "Nivel de competencia {level}",
+    "overview": {
+      "features": "Rasgos y atributos",
+      "level": "Nivel {level}",
+      "via": "vía {name}",
+      "empty": "Elige primero una opción en la página anterior."
+    },
     "cancelConfirm": {
       "title": "¿Abandonar la creación?",
       "description": "Las elecciones hechas hasta ahora se perderán.",
@@ -2088,8 +2096,8 @@
       "point-buy-range": "Un valor está fuera de los límites de la compra de puntos.",
       "standard-array-mismatch": "Usa cada valor del conjunto estándar una sola vez.",
       "roll-range": "Un resultado de dados está fuera del rango posible.",
-      "countMissing": "Faltan {missing, number} por elegir ({expected, number} {expected, plural, one {sugerido} other {sugeridos}}).",
-      "countExtra": "{extra, number} de más ({expected, number} {expected, plural, one {sugerido} other {sugeridos}})."
+      "countMissing": "Faltan {missing, number} por elegir ({expected, number} en total).",
+      "countExtra": "{extra, number} de más ({expected, number} como máximo)."
     },
     "counter": "{count, number} / {expected, number}",
     "counterLabel": "{count, number} de {expected, number} elecciones sugeridas",
@@ -2143,7 +2151,7 @@
     "baseOf": "Base de {ability}",
     "abilityColumn": "Característica",
     "baseColumn": "Base",
-    "bonusColumn": "Bonificador",
+    "bonusColumn": "Bonificador racial",
     "totalColumn": "Total",
     "methodHelp": {
       "pointBuy": "Tienes {budget, number} puntos para repartir: cada característica va de {min, number} a {max, number}, los valores altos cuestan más.",

@@ -69,6 +69,8 @@ function fieldRows(
         : [];
     }
     case "summary":
+    case "entryOverview":
+    case "masteryList":
       return [];
     default:
       return field.value === null || field.value === undefined || field.value === ""

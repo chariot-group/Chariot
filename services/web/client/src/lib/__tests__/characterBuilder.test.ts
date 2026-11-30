@@ -43,6 +43,7 @@ const evaluation = (pages: EvaluatedPage[], issues: BuilderEvaluation["issues"] 
   formulas: {},
   sheet: {},
   issues,
+  sources: {},
 });
 
 const memoryStorage = () => {

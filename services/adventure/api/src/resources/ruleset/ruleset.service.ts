@@ -42,6 +42,8 @@ const RULESET_CONTENT_FIELDS = [
   'attachments',
   'counters',
   'collections',
+  'entryFacts',
+  'breakdowns',
 ] as const;
 
 const ENTRY_CONTENT_FIELDS = [

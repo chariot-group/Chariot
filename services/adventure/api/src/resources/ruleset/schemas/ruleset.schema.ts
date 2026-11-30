@@ -27,10 +27,14 @@ import {
 import {
   RulesetAttachment,
   RulesetAttachmentSchema,
+  RulesetBreakdown,
+  RulesetBreakdownSchema,
   RulesetCollection,
   RulesetCollectionSchema,
   RulesetCounter,
   RulesetCounterSchema,
+  RulesetEntryFact,
+  RulesetEntryFactSchema,
   RulesetLevel,
   RulesetLevelSchema,
 } from '@/resources/ruleset/schemas/sub/declarations.schema';
@@ -111,6 +115,14 @@ export class Ruleset extends BaseSchema {
   @ApiProperty({ type: [RulesetCollection] })
   @Prop({ type: [RulesetCollectionSchema], default: [] })
   collections: RulesetCollection[];
+
+  @ApiProperty({ type: [RulesetEntryFact] })
+  @Prop({ type: [RulesetEntryFactSchema], default: [] })
+  entryFacts: RulesetEntryFact[];
+
+  @ApiProperty({ type: [RulesetBreakdown] })
+  @Prop({ type: [RulesetBreakdownSchema], default: [] })
+  breakdowns: RulesetBreakdown[];
 
   @ApiProperty({ example: null, required: false })
   @Prop({ default: null })

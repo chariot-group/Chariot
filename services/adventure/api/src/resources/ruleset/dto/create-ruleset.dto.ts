@@ -17,8 +17,10 @@ import { TranslatedLabel } from '@/resources/ruleset/schemas/sub/translated-labe
 import { IsTranslatedLabel } from '@/resources/ruleset/validation/validators.decorator';
 import {
   RulesetAttachmentDto,
+  RulesetBreakdownDto,
   RulesetCollectionDto,
   RulesetCounterDto,
+  RulesetEntryFactDto,
   RulesetFlowDto,
   RulesetLevelDto,
   RulesetFormulaDto,
@@ -99,4 +101,18 @@ export class CreateRulesetDto {
   @ValidateNested({ each: true })
   @Type(() => RulesetCollectionDto)
   readonly collections?: RulesetCollectionDto[];
+
+  @ApiPropertyOptional({ type: [RulesetEntryFactDto] })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => RulesetEntryFactDto)
+  readonly entryFacts?: RulesetEntryFactDto[];
+
+  @ApiPropertyOptional({ type: [RulesetBreakdownDto] })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => RulesetBreakdownDto)
+  readonly breakdowns?: RulesetBreakdownDto[];
 }

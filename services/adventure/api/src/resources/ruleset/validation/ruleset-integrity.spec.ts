@@ -499,3 +499,189 @@ describe('FR-ruleset-character-builder — step cards', () => {
     ]);
   });
 });
+
+describe('FR-ruleset-character-builder — entryFacts', () => {
+  const speed = {
+    id: 'speed',
+    types: ['race'],
+    source: { path: 'speed.walk' },
+    format: 'distance',
+  };
+
+  it('nominal: facts read from the preview, the data or the children are valid', () => {
+    expect(
+      validateRulesetIntegrity(
+        ruleset({
+          entryFacts: [
+            speed,
+            {
+              id: 'hitDie',
+              types: ['class'],
+              source: { data: 'hitDie' },
+              format: 'die',
+            },
+            {
+              id: 'traits',
+              types: ['race'],
+              source: { children: ['racial-trait'] },
+              format: 'labels',
+            },
+          ],
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it('edge: a ruleset without facts stays valid', () => {
+    expect(validateRulesetIntegrity(ruleset({ entryFacts: [] }))).toEqual([]);
+  });
+
+  it('failure: duplicated ids, zero or two sources, labels without children are rejected', () => {
+    expect(
+      validateRulesetIntegrity(
+        ruleset({
+          entryFacts: [
+            speed,
+            { ...speed, source: { path: 'speed.walk', data: 'speed' } },
+            { id: 'empty', types: ['race'], source: {}, format: 'value' },
+            {
+              id: 'traits',
+              types: ['race'],
+              source: { path: 'traits' },
+              format: 'labels',
+            },
+          ],
+        }),
+      ),
+    ).toEqual([
+      'entryFacts id "speed" is duplicated',
+      'entryFacts[1].source must define exactly one of path, data or children',
+      'entryFacts[2].source must define exactly one of path, data or children',
+      'entryFacts[3].format labels goes with a children source, and only with it',
+    ]);
+  });
+});
+
+describe('FR-ruleset-character-builder — entryOverview', () => {
+  const withOverview = (field: Record<string, unknown>) =>
+    ruleset({
+      flow: {
+        steps: [
+          {
+            id: 'class',
+            fields: [
+              { id: 'class', type: 'entitySelect', source: { type: 'class' } },
+              { id: 'level', type: 'number' },
+              field as never,
+            ],
+          },
+        ],
+      },
+    });
+
+  it('nominal: an overview of a select field is valid', () => {
+    expect(
+      validateRulesetIntegrity(
+        withOverview({ id: 'overview', type: 'entryOverview', from: 'class' }),
+      ),
+    ).toEqual([]);
+  });
+
+  it('failure: an overview without from, or from a non-select field, is rejected', () => {
+    expect(
+      validateRulesetIntegrity(
+        withOverview({ id: 'overview', type: 'entryOverview' }),
+      ),
+    ).toEqual(['flow.steps[0].fields[2].from is required for entryOverview']);
+    expect(
+      validateRulesetIntegrity(
+        withOverview({ id: 'overview', type: 'entryOverview', from: 'level' }),
+      ),
+    ).toEqual([
+      'flow.steps[0].fields[2].from must reference an entitySelect or multiSelect field',
+    ]);
+  });
+});
+
+describe('FR-ruleset-character-builder — grouped choices and source lists', () => {
+  const withFields = (...fields: Record<string, unknown>[]) =>
+    ruleset({
+      flow: {
+        steps: [
+          {
+            id: 'choices',
+            fields: [
+              { id: 'race', type: 'entitySelect', source: { type: 'race' } },
+              { id: 'class', type: 'entitySelect', source: { type: 'class' } },
+              { id: 'level', type: 'number' },
+              ...(fields as never[]),
+            ],
+          },
+        ],
+      },
+    });
+
+  it('nominal: grouped grants, a skills list and breakdowns are valid', () => {
+    expect(
+      validateRulesetIntegrity({
+        ...withFields(
+          {
+            id: 'skillChoices',
+            type: 'grantedChoices',
+            fromFields: ['race', 'class'],
+            config: { optionTypes: ['skill'], minGrantLevel: 2 },
+          },
+          {
+            id: 'skillList',
+            type: 'masteryList',
+            config: { entryType: 'skill', path: 'skills' },
+          },
+        ),
+        breakdowns: [{ id: 'skills', path: 'skills' }],
+      }),
+    ).toEqual([]);
+  });
+
+  it('edge: fromFields on another field type is rejected', () => {
+    expect(
+      validateRulesetIntegrity(
+        withFields({ id: 'notes', type: 'text', fromFields: ['race'] }),
+      ),
+    ).toEqual([
+      'flow.steps[0].fields[3].fromFields is only allowed for grantedChoices and entryOverview',
+    ]);
+  });
+
+  it('failure: bad sources, option types, a list config and breakdowns are rejected', () => {
+    expect(
+      validateRulesetIntegrity({
+        ...withFields(
+          {
+            id: 'both',
+            type: 'grantedChoices',
+            from: 'race',
+            fromFields: ['class'],
+          },
+          {
+            id: 'bad',
+            type: 'grantedChoices',
+            fromFields: ['level'],
+            config: { optionTypes: 'skill' },
+          },
+          { id: 'list', type: 'masteryList', config: {} },
+        ),
+        breakdowns: [
+          { id: 'skills', path: 'skills' },
+          { id: 'skills', path: 'bad..path' },
+        ],
+      }),
+    ).toEqual([
+      'flow.steps[0].fields[3] must define either from or fromFields',
+      'flow.steps[0].fields[4].from must reference an entitySelect or multiSelect field',
+      'flow.steps[0].fields[4].config.optionTypes must be a list of entry types',
+      'flow.steps[0].fields[5].config.entryType and config.path are required for masteryList',
+      'breakdowns id "skills" is duplicated',
+      'breakdowns[1].path "bad..path" is not a valid path',
+    ]);
+  });
+});
