@@ -73,6 +73,14 @@ export class BuilderField {
   @Prop({ type: TranslatedLabelSchema })
   help?: TranslatedLabel;
 
+  @ApiProperty({
+    type: TranslatedLabel,
+    required: false,
+    description: 'Example shown in an empty number or text field',
+  })
+  @Prop({ type: TranslatedLabelSchema })
+  placeholder?: TranslatedLabel;
+
   @ApiProperty({ type: EntrySource, required: false })
   @Prop({ type: EntrySourceSchema })
   source?: EntrySource;

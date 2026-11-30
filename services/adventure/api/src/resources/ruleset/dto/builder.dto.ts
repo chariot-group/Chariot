@@ -77,6 +77,14 @@ export class BuilderFieldDto {
   @IsTranslatedLabel()
   readonly help?: TranslatedLabel;
 
+  @ApiPropertyOptional({
+    type: TranslatedLabel,
+    description: 'Example shown in an empty number or text field',
+  })
+  @IsOptional()
+  @IsTranslatedLabel()
+  readonly placeholder?: TranslatedLabel;
+
   @ApiPropertyOptional({ type: EntrySourceDto })
   @IsOptional()
   @ValidateNested()

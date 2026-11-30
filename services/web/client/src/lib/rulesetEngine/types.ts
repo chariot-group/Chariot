@@ -39,6 +39,8 @@ export type BuilderField = {
   type: FieldType;
   label: TranslatedText;
   help?: TranslatedText;
+  /** Example shown in an empty `number` or `text` field, never a value. */
+  placeholder?: TranslatedText;
   source?: EntrySource;
   count?: Expression;
   from?: string;
@@ -243,6 +245,7 @@ export type EvaluatedField = {
   type: FieldType;
   label: string;
   help?: string;
+  placeholder?: string;
   required: boolean;
   locked: boolean;
   /** Suggestion derived by the ruleset (`default` or `formula`). */

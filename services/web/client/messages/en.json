@@ -2061,6 +2061,12 @@
     "next": "Next",
     "continue": "Continue to the sheet",
     "cancel": "Cancel",
+    "cancelConfirm": {
+      "title": "Abandon the creation?",
+      "description": "The choices made so far will be lost.",
+      "confirm": "Abandon",
+      "keep": "Keep creating"
+    },
     "blockingTitle": "Pages to fix before continuing",
     "pagesAdded": "{count, plural, one {# page added} other {# pages added}}",
     "pagesRemoved": "{count, plural, one {# page removed} other {# pages removed}}",

@@ -2061,6 +2061,12 @@
     "next": "Siguiente",
     "continue": "Continuar a la hoja",
     "cancel": "Cancelar",
+    "cancelConfirm": {
+      "title": "¿Abandonar la creación?",
+      "description": "Las elecciones hechas hasta ahora se perderán.",
+      "confirm": "Abandonar",
+      "keep": "Seguir creando"
+    },
     "blockingTitle": "Páginas por corregir antes de continuar",
     "pagesAdded": "{count, plural, one {# página añadida} other {# páginas añadidas}}",
     "pagesRemoved": "{count, plural, one {# página eliminada} other {# páginas eliminadas}}",

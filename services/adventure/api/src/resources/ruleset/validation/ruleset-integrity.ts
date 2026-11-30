@@ -29,6 +29,7 @@ type FieldLike = {
     maxLevel?: Expression;
   };
   formula?: Expression;
+  placeholder?: unknown;
   visibleWhen?: Expression;
   requiredWhen?: Expression;
   default?: Expression;
@@ -224,6 +225,13 @@ export function validateRulesetIntegrity(ruleset: RulesetLike): string[] {
       }
       if (field.spellGroup !== undefined && field.type !== 'spellSelect') {
         errors.push(`${path}.spellGroup is only allowed for spellSelect`);
+      }
+      if (
+        field.placeholder !== undefined &&
+        field.type !== 'number' &&
+        field.type !== 'text'
+      ) {
+        errors.push(`${path}.placeholder is only allowed for number and text`);
       }
       if (field.type === 'computed' && field.formula === undefined) {
         errors.push(`${path}.formula is required for computed`);

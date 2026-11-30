@@ -25,7 +25,7 @@ export function BuilderBreadcrumb({ steps, onSelect }: { steps: BreadcrumbStep[]
       className="min-w-0">
       <button
         type="button"
-        className="flex w-full items-center justify-between gap-2 rounded-[13px] border border-input bg-gray-middle-light px-3 py-2 text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+        className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-[13px] border border-input bg-gray-middle-light px-3 py-2 text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((value) => !value)}>
@@ -59,7 +59,7 @@ export function BuilderBreadcrumb({ steps, onSelect }: { steps: BreadcrumbStep[]
                   setOpen(false);
                 }}
                 className={cn(
-                  "flex w-full min-w-0 items-center gap-2 rounded-[13px] px-3 py-1.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed",
+                  "flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-[13px] px-3 py-1.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed",
                   step.state === "current" && "bg-primary text-white",
                   step.state === "complete" && "text-white hover:bg-white/10",
                   step.state === "error" && "text-destructive hover:bg-white/10",

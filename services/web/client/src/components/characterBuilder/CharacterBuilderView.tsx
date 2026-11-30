@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Loader2, RefreshCw, Wand2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2, RefreshCw, ScrollText } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { BuilderBreadcrumb } from "@/components/characterBuilder/BuilderBreadcrumb";
 import { BuilderPageFields } from "@/components/characterBuilder/BuilderPageFields";
+import { BuilderCancelButton } from "@/components/characterBuilder/BuilderCancelButton";
 import { useCharacterBuilder, type UseCharacterBuilderOptions } from "@/hooks/useCharacterBuilder";
 import { adjacentPageKey, droppedAnswerIssues, pageErrorFields } from "@/lib/characterBuilder/builderNavigation";
 
@@ -50,7 +51,7 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
       aria-busy={busy || undefined}>
       <header className="flex min-w-0 flex-col gap-1">
         <h1 className="flex items-center gap-2 text-xl font-semibold text-white sm:text-2xl">
-          <Wand2
+          <ScrollText
             className="size-5 shrink-0 text-primary-light"
             aria-hidden="true"
           />
@@ -216,12 +217,10 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
       ) : null}
 
       <footer className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <Button
-          type="button"
-          variant="ghost"
-          onClick={builder.cancel}>
-          {t("cancel")}
-        </Button>
+        <BuilderCancelButton
+          answers={builder.answers}
+          onCancel={builder.cancel}
+        />
         <div className="flex flex-col-reverse gap-2 sm:flex-row">
           <Button
             type="button"

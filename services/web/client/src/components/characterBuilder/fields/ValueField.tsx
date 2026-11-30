@@ -11,6 +11,18 @@ import { fieldMessageIds, hasError, type BuilderFieldProps } from "@/components/
 import { textSuggestions } from "@/lib/characterBuilder/textSuggestions";
 import { RULESET_DEFAULT_LOCALE, RULESET_LOCALES, type RulesetLocale } from "@/lib/rulesetEngine/types";
 
+const PLACEHOLDER_CLASS = "placeholder:text-muted-foreground";
+
+/**
+ * Example shown in an empty field: the ruleset `placeholder`, else the `min – max` range of a `number` field.
+ * @see FR-ruleset-character-builder — Web builder UI (Fields, Placeholder)
+ */
+function builderPlaceholder(type: string, placeholder?: string, min?: number, max?: number) {
+  if (placeholder) return placeholder;
+  if (type === "number" && min !== undefined && max !== undefined) return `${min} – ${max}`;
+  return undefined;
+}
+
 /**
  * `number`, `text` and `computed` fields. A suggested value pre-fills the field and stays editable (except a
  * `locked` computed value); « reset to suggestion » drops the player's answer.
@@ -32,6 +44,7 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
   const min = typeof field.config?.min === "number" ? field.config.min : undefined;
   const max = typeof field.config?.max === "number" ? field.config.max : undefined;
   const value = field.value === null || field.value === undefined ? "" : String(field.value);
+  const placeholder = builderPlaceholder(field.type, field.placeholder, min, max);
 
   const control = () => {
     if (field.type === "computed" && field.locked) {
@@ -51,6 +64,8 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
           inputMode="numeric"
           min={min}
           max={max}
+          placeholder={placeholder}
+          inputClassName={PLACEHOLDER_CLASS}
           aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
           aria-required={field.required || undefined}
@@ -68,6 +83,8 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
       "aria-invalid": invalid || undefined,
       "aria-describedby": describedBy,
       "aria-required": field.required || undefined,
+      placeholder,
+      className: PLACEHOLDER_CLASS,
       value,
     };
     return multiline ? (

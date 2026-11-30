@@ -2065,6 +2065,12 @@
     "next": "Suivant",
     "continue": "Continuer vers la fiche",
     "cancel": "Annuler",
+    "cancelConfirm": {
+      "title": "Abandonner la création ?",
+      "description": "Les choix faits jusqu'ici seront perdus.",
+      "confirm": "Abandonner",
+      "keep": "Continuer la création"
+    },
     "blockingTitle": "Pages à corriger avant de continuer",
     "pagesAdded": "{count, plural, one {# page ajoutée} other {# pages ajoutées}}",
     "pagesRemoved": "{count, plural, one {# page retirée} other {# pages retirées}}",

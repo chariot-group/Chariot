@@ -1,7 +1,7 @@
 {
   "key": "dnd5e-2014",
   "gameSystem": "DND_5E",
-  "version": 5,
+  "version": 6,
   "status": "published",
   "name": {
     "en": "Dungeons & Dragons 5e (2014)",
@@ -468,6 +468,11 @@
               "fr": "Traits de personnalité",
               "es": "Rasgos de personalidad"
             },
+            "placeholder": {
+              "en": "Pick a suggestion or write your own",
+              "fr": "Choisis une suggestion ou écris la tienne",
+              "es": "Elige una sugerencia o escribe la tuya"
+            },
             "config": {
               "suggestionsFrom": "background",
               "suggestionsKey": "personalityTraits",
@@ -481,6 +486,11 @@
               "en": "Ideals",
               "fr": "Idéaux",
               "es": "Ideales"
+            },
+            "placeholder": {
+              "en": "Pick a suggestion or write your own",
+              "fr": "Choisis une suggestion ou écris la tienne",
+              "es": "Elige una sugerencia o escribe la tuya"
             },
             "config": {
               "suggestionsFrom": "background",
@@ -496,6 +506,11 @@
               "fr": "Liens",
               "es": "Vínculos"
             },
+            "placeholder": {
+              "en": "Pick a suggestion or write your own",
+              "fr": "Choisis une suggestion ou écris la tienne",
+              "es": "Elige una sugerencia o escribe la tuya"
+            },
             "config": {
               "suggestionsFrom": "background",
               "suggestionsKey": "bonds",
@@ -509,6 +524,11 @@
               "en": "Flaws",
               "fr": "Défauts",
               "es": "Defectos"
+            },
+            "placeholder": {
+              "en": "Pick a suggestion or write your own",
+              "fr": "Choisis une suggestion ou écris la tienne",
+              "es": "Elige una sugerencia o escribe la tuya"
             },
             "config": {
               "suggestionsFrom": "background",
@@ -964,6 +984,11 @@
               "fr": "Prénom",
               "es": "Nombre"
             },
+            "placeholder": {
+              "en": "E.g. Thorin",
+              "fr": "Ex. : Thorin",
+              "es": "Ej.: Thorin"
+            },
             "requiredWhen": true
           },
           {
@@ -973,6 +998,11 @@
               "en": "Last name",
               "fr": "Nom",
               "es": "Apellido"
+            },
+            "placeholder": {
+              "en": "E.g. Oakenshield",
+              "fr": "Ex. : Écu-de-Chêne",
+              "es": "Ej.: Escudo de Roble"
             }
           },
           {
@@ -982,6 +1012,11 @@
               "en": "Nickname",
               "fr": "Surnom",
               "es": "Apodo"
+            },
+            "placeholder": {
+              "en": "E.g. The Stubborn",
+              "fr": "Ex. : le Têtu",
+              "es": "Ej.: el Testarudo"
             }
           },
           {
@@ -1005,6 +1040,11 @@
               "en": "Age",
               "fr": "Âge",
               "es": "Edad"
+            },
+            "placeholder": {
+              "en": "E.g. 52 years",
+              "fr": "Ex. : 52 ans",
+              "es": "Ej.: 52 años"
             }
           },
           {
@@ -1014,6 +1054,11 @@
               "en": "Height",
               "fr": "Taille",
               "es": "Altura"
+            },
+            "placeholder": {
+              "en": "E.g. 4 ft 5 in",
+              "fr": "Ex. : 1,35 m",
+              "es": "Ej.: 1,35 m"
             }
           },
           {
@@ -1023,6 +1068,11 @@
               "en": "Weight",
               "fr": "Poids",
               "es": "Peso"
+            },
+            "placeholder": {
+              "en": "E.g. 150 lb",
+              "fr": "Ex. : 68 kg",
+              "es": "Ej.: 68 kg"
             }
           },
           {
@@ -1032,6 +1082,11 @@
               "en": "Eyes",
               "fr": "Yeux",
               "es": "Ojos"
+            },
+            "placeholder": {
+              "en": "E.g. Steel grey",
+              "fr": "Ex. : Gris acier",
+              "es": "Ej.: Gris acero"
             }
           },
           {
@@ -1041,6 +1096,11 @@
               "en": "Skin",
               "fr": "Peau",
               "es": "Piel"
+            },
+            "placeholder": {
+              "en": "E.g. Weathered, tanned",
+              "fr": "Ex. : Burinée, hâlée",
+              "es": "Ej.: Curtida, morena"
             }
           },
           {
@@ -1050,6 +1110,11 @@
               "en": "Hair",
               "fr": "Cheveux",
               "es": "Pelo"
+            },
+            "placeholder": {
+              "en": "E.g. Braided red beard",
+              "fr": "Ex. : Barbe rousse tressée",
+              "es": "Ej.: Barba pelirroja trenzada"
             }
           },
           {
@@ -1059,6 +1124,11 @@
               "en": "Appearance",
               "fr": "Apparence",
               "es": "Apariencia"
+            },
+            "placeholder": {
+              "en": "E.g. A scar across the cheek, always wears his grandfather's helmet…",
+              "fr": "Ex. : Une cicatrice sur la joue, porte toujours le casque de son grand-père…",
+              "es": "Ej.: Una cicatriz en la mejilla, siempre lleva el casco de su abuelo…"
             },
             "config": {
               "multiline": true
@@ -1072,6 +1142,11 @@
               "fr": "Histoire",
               "es": "Historia"
             },
+            "placeholder": {
+              "en": "E.g. Where they come from, what drove them to adventure…",
+              "fr": "Ex. : D'où vient ton personnage, ce qui l'a poussé à l'aventure…",
+              "es": "Ej.: De dónde viene tu personaje, qué lo llevó a la aventura…"
+            },
             "config": {
               "multiline": true
             }
@@ -1083,6 +1158,11 @@
               "en": "Allies and organizations",
               "fr": "Alliés et organisations",
               "es": "Aliados y organizaciones"
+            },
+            "placeholder": {
+              "en": "E.g. The miners' guild of Mithral Hall…",
+              "fr": "Ex. : La guilde des mineurs de Castelmithral…",
+              "es": "Ej.: El gremio de mineros de Salón de Mithral…"
             },
             "config": {
               "multiline": true

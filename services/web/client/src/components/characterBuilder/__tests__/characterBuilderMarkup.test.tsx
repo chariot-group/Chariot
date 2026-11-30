@@ -6,6 +6,37 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("@/components/character/tabContents/magic/CodexSpellSearchDialog", () => ({ default: () => null }));
 const codexHealth = vi.hoisted(() => ({ isAvailable: true, isChecking: false }));
 vi.mock("@/hooks/useCodexHealth", () => ({ useCodexHealth: () => codexHealth }));
+// A closed Radix Select renders neither its items nor its value on the server: this stand-in renders the trigger
+// (with its props) and every item, so the options of the Chariot Select can be checked in the markup.
+vi.mock("@/components/ui/select", () => ({
+  Select: ({ children, value }: { children: React.ReactNode; value?: string }) => (
+    <div
+      data-testid="chariot-select"
+      data-value={value}>
+      {children}
+    </div>
+  ),
+  SelectTrigger: ({ children, ...props }: React.ComponentProps<"button">) => (
+    <button
+      type="button"
+      role="combobox"
+      aria-expanded={false}
+      aria-controls="chariot-select-content"
+      {...props}>
+      {children}
+    </button>
+  ),
+  SelectValue: () => null,
+  SelectContent: ({ children }: { children: React.ReactNode }) => <div role="listbox">{children}</div>,
+  SelectItem: ({ children, value }: { children: React.ReactNode; value: string }) => (
+    <div
+      role="option"
+      aria-selected={false}
+      data-value={value}>
+      {children}
+    </div>
+  ),
+}));
 import messages from "@/../messages/fr.json";
 import { BuilderBreadcrumb } from "@/components/characterBuilder/BuilderBreadcrumb";
 import { BuilderPageFields } from "@/components/characterBuilder/BuilderPageFields";
@@ -69,6 +100,23 @@ describe("character builder markup — FR-ruleset-character-builder (Accessibili
     expect(html).toContain("(à venir)");
     // Pages not reached yet cannot be skipped to.
     expect(html.match(/disabled=""/g)).toHaveLength(3);
+  });
+
+  it("edge: clickable steps show a pointer cursor, unreachable ones a not-allowed cursor", () => {
+    const evaluation = evaluate({ race: "dwarf", targetLevel: 2 });
+    const html = render(
+      <BuilderBreadcrumb
+        steps={buildBreadcrumb(evaluation, "class", ["race", "class"])}
+        onSelect={() => undefined}
+      />,
+    );
+    const stepButtons = html.match(/<button type="button"[^>]*class="[^"]*"/g) ?? [];
+
+    expect(stepButtons.length).toBeGreaterThan(1);
+    for (const button of stepButtons) {
+      expect(button).toContain("cursor-pointer");
+    }
+    expect(html).toContain("disabled:cursor-not-allowed");
   });
 
   it("nominal: each field and each grant is a card with an accent heading labelling its radio group", () => {
@@ -212,6 +260,26 @@ describe("character builder point buy — costs shown (FR-ruleset-character-buil
     expect(html).toContain("8 (gratuit)");
     expect(html).toContain("Coût de chaque valeur : 8 = 0, 13 = 5, 14 = 7, 15 = 9.");
   });
+
+  it("nominal: each score is a Chariot Select (no native select), named by its ability", () => {
+    const html = renderPage({ abilityScores: { method: "pointBuy", scores: { strength: 13 } } }, "abilities");
+
+    expect(html).not.toContain("<select");
+    expect(html).toMatch(/<button[^>]*role="combobox"[^>]*id="[^"]*-strength"/);
+    expect(html).toContain('data-testid="chariot-select" data-value="13"');
+  });
+
+  it("edge: an empty score selects the « — » item, which clears it", () => {
+    const html = renderPage({ abilityScores: { method: "standardArray", scores: { strength: 15 } } }, "abilities");
+
+    expect(html).toContain('data-value="none"');
+    expect(html).toMatch(/<div role="option" aria-selected="false" data-value="none">—<\/div>/);
+    // A standard-array value already placed is not offered again to another ability.
+    const constitution = html.slice(html.indexOf('id="builder-abilities-abilityScores-constitution"'));
+    const constitutionOptions = constitution.slice(0, constitution.indexOf('data-testid="chariot-select"'));
+    expect(constitutionOptions).toContain('data-value="14"');
+    expect(constitutionOptions).not.toContain('data-value="15"');
+  });
 });
 
 describe("character builder ability table — FR-ruleset-character-builder (Fields: abilityAllocation)", () => {
@@ -338,5 +406,57 @@ describe("character builder cards and summary — FR-ruleset-character-builder (
     // Half width like the page cards (no full-width span).
     expect(html).not.toContain("lg:col-span-2");
     expect(html).not.toContain('aria-label="Modifier : Summary"');
+  });
+});
+
+describe("character builder markup — FR-ruleset-character-builder (Placeholder)", () => {
+  /** Fixture where the class page level field carries the given extra properties. */
+  const renderClassPage = (levelField: Record<string, unknown>, locale: "fr" | "es" = "fr") => {
+    const ruleset = structuredClone(fixtureRuleset);
+    const classStep = ruleset.flow.steps.find((step) => step.id === "class")!;
+    const level = classStep.fields.find((field) => field.id === "targetLevel")!;
+    Object.assign(level, levelField);
+    const evaluation = evaluateBuilder({
+      ruleset,
+      entries: fixtureEntries,
+      answers: {},
+      context: { mode: "creation", locale },
+    });
+    const page = evaluation.pages.find((candidate) => candidate.key === "class")!;
+    return render(
+      <BuilderPageFields
+        page={page}
+        evaluation={evaluation}
+        answers={{}}
+        onAnswersChange={() => undefined}
+        entryLabel={(entryKey) => entryKey}
+        onGoToPage={() => undefined}
+      />,
+    );
+  };
+
+  it("nominal: an empty field shows its ruleset placeholder in the user's locale, muted", () => {
+    const html = renderClassPage({ default: undefined, placeholder: { en: "E.g. 3", fr: "Ex. : 3" } });
+
+    expect(html).toMatch(/<input[^>]*placeholder="Ex. : 3"/);
+    expect(html).toMatch(/<input[^>]*class="[^"]*placeholder:text-muted-foreground/);
+  });
+
+  it("edge: the placeholder falls back to en, and a number field without one shows its min – max range", () => {
+    expect(renderClassPage({ default: undefined, placeholder: { en: "E.g. 3" } }, "es")).toContain(
+      'placeholder="E.g. 3"',
+    );
+    expect(renderClassPage({ default: undefined, config: { min: 1, max: 20 } })).toContain('placeholder="1 – 20"');
+    // Neither placeholder nor range: no placeholder at all.
+    expect(renderClassPage({ default: undefined })).not.toContain("placeholder=");
+  });
+
+  it("failure: a placeholder is never a value, the empty required field still raises its error", () => {
+    const html = renderClassPage({ default: undefined, placeholder: { en: "E.g. 3", fr: "Ex. : 3" } });
+
+    expect(html).toMatch(/<input[^>]*placeholder="Ex. : 3"[^>]*value=""|<input[^>]*value=""[^>]*placeholder="Ex. : 3"/);
+    expect(html).toMatch(
+      /<input[^>]*aria-invalid="true"[^>]*placeholder="Ex. : 3"|<input[^>]*placeholder="Ex. : 3"[^>]*aria-invalid="true"/,
+    );
   });
 });

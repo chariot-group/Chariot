@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { NumberInput } from "@/components/ui/number-input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { BuilderFieldFrame, RequiredMention } from "@/components/characterBuilder/BuilderCard";
 import { BuilderFieldMessages } from "@/components/characterBuilder/BuilderFieldMessages";
@@ -19,8 +20,8 @@ import {
 } from "@/lib/characterBuilder/abilityAllocation";
 import type { AbilityAllocationMethod } from "@/lib/rulesetEngine/types";
 
-const SELECT_CLASS =
-  "h-9 w-full min-w-0 rounded-[13px] border border-input bg-gray-middle-light px-3 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive";
+/** Value of the « — » item that clears a score (Radix forbids an empty item value). */
+const NO_SCORE = "none";
 
 const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
 
@@ -88,27 +89,32 @@ export function AbilityAllocationField({
           : null;
     if (selectValues) {
       return (
-        <select
-          id={id}
-          className={SELECT_CLASS}
-          aria-label={t("baseOf", { ability: label })}
-          aria-invalid={scoreInvalid || undefined}
-          aria-describedby={describedBy}
-          value={typeof value === "number" ? String(value) : ""}
-          onChange={(event) =>
-            onAnswer(setAllocationScore(current, ability, event.target.value ? Number(event.target.value) : null))
+        <Select
+          value={typeof value === "number" ? String(value) : NO_SCORE}
+          onValueChange={(next) =>
+            onAnswer(setAllocationScore(current, ability, next === NO_SCORE ? null : Number(next)))
           }>
-          <option value="">—</option>
-          {selectValues.map((score) => (
-            <option
-              key={score}
-              value={score}>
-              {current.method === "pointBuy"
-                ? t("pointCostOption", { score, cost: pointBuyCost(config.pointBuy, score) })
-                : score}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger
+            id={id}
+            className="w-full min-w-0"
+            aria-label={t("baseOf", { ability: label })}
+            aria-invalid={scoreInvalid || undefined}
+            aria-describedby={describedBy}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={NO_SCORE}>—</SelectItem>
+            {selectValues.map((score) => (
+              <SelectItem
+                key={score}
+                value={String(score)}>
+                {current.method === "pointBuy"
+                  ? t("pointCostOption", { score, cost: pointBuyCost(config.pointBuy, score) })
+                  : score}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       );
     }
     return (

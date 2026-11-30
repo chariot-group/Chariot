@@ -407,6 +407,35 @@ describe('FR-ruleset-character-builder — spellcasting (stage 4)', () => {
       'flow.steps[0].fields[1].spellGroup is only allowed for spellSelect',
     ]);
   });
+
+  it('nominal: a placeholder on a number or a text field is valid', () => {
+    const placeholder = { en: 'E.g. Thorin', fr: 'Ex. : Thorin' };
+    expect(
+      validateRulesetIntegrity(
+        withField({ id: 'name', type: 'text', placeholder }),
+      ),
+    ).toEqual([]);
+    expect(
+      validateRulesetIntegrity(
+        withField({ id: 'age', type: 'number', placeholder }),
+      ),
+    ).toEqual([]);
+  });
+
+  it('failure: a placeholder on another field type is rejected', () => {
+    expect(
+      validateRulesetIntegrity(
+        withField({
+          id: 'total',
+          type: 'computed',
+          formula: 1,
+          placeholder: { en: '10' },
+        }),
+      ),
+    ).toEqual([
+      'flow.steps[0].fields[1].placeholder is only allowed for number and text',
+    ]);
+  });
 });
 
 describe('FR-ruleset-character-builder — grant label and default', () => {

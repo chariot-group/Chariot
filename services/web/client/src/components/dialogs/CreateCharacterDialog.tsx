@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { User, Bot, BookOpen, ArrowRight, Wand2 } from "lucide-react";
+import { User, Bot, BookOpen, ArrowRight, ScrollText } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
 import { useCodexHealth } from "@/hooks/useCodexHealth";
 import { Button } from "@/components/ui/button";
@@ -122,7 +122,7 @@ export function CreateCharacterDialog({
                 aria-label={t("createCharacterBuilderAriaLabel")}
                 className={CREATE_CHARACTER_BUILDER_BUTTON}
                 onClick={() => handleSelectType("builder")}>
-                <Wand2
+                <ScrollText
                   className="text-primary-light"
                   aria-hidden="true"
                 />
