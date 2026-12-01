@@ -12,7 +12,7 @@ import {
 import { LazyReleaseNotesModal } from "@/components/lazy/lazyDialogs";
 import { useAppSelector } from "@/store/hooks";
 import { selectUser, selectUserError } from "@/store/slices/userSlice";
-import { getAccountGateSteps } from "@/lib/accountGate";
+import { isAccountGatePending } from "@/lib/accountGate";
 
 export default function ReleaseNotesProvider() {
   const { authenticated, loading } = useKeycloak();
@@ -21,7 +21,7 @@ export default function ReleaseNotesProvider() {
   const user = useAppSelector(selectUser);
   const userError = useAppSelector(selectUserError);
   // Never stack on the blocking account gate: wait until the user is known and the gate closed.
-  const waitsForAccountGate = (!user && !userError) || getAccountGateSteps(user).length > 0;
+  const waitsForAccountGate = isAccountGatePending(user, userError);
 
   useEffect(() => {
     if (loading || !authenticated) return;

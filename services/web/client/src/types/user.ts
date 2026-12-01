@@ -19,7 +19,17 @@ export type PersonNameField = 'firstName' | 'lastName';
 export interface AccountStatus {
     /** Name fields that violate the person name rules and block the account. */
     invalidFields: PersonNameField[];
+    /** Keycloak e-mail verification status (FR-user-email-verification). */
+    emailVerified?: boolean;
+    /** Last verification e-mail sent (ISO date), drives the resend cooldown. */
+    verificationEmailSentAt?: string | null;
 }
+
+export type VerificationEmailOutcome =
+    | { status: 'sent'; retryAfterSeconds: number }
+    | { status: 'cooldown'; retryAfterSeconds: number }
+    | { status: 'alreadyVerified' }
+    | { status: 'failed' };
 
 export interface History {
     date: Date;

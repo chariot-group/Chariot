@@ -1,7 +1,9 @@
 <#import "template.ftl" as layout>
 <@layout.registrationLayout displayMessage=!messagesPerField.existsError('firstName','lastName','email','username','password','password-confirm'); section>
     <#if section = "header">
-        ${msg('register.header')}
+        <#-- Step 1 of the two-step registration; step 2 is login-verify-email.ftl (FR-user-email-verification). -->
+        <span class="form-step">${msg('formStep', 1, 2)}</span>
+        <h1 id="kc-page-title" class="form-title">${msg('register.header')}</h1>
     <#elseif section = "form">
         <form id="kc-form-card" class="${properties.kcFormClass!}" action="${url.registrationAction}" method="post">
             <div class="form-fields-row">

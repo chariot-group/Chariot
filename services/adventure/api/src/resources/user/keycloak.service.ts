@@ -207,7 +207,12 @@ export class KeycloakService {
 
   async updateUser(
     keycloakId: string,
-    userData: { firstName?: string; lastName?: string; email?: string },
+    userData: {
+      firstName?: string;
+      lastName?: string;
+      email?: string;
+      emailVerified?: boolean;
+    },
   ): Promise<void> {
     await this.authenticate();
 
@@ -257,6 +262,27 @@ export class KeycloakService {
       );
       throw error;
     }
+  }
+
+  /**
+   * Sends the native Keycloak verification e-mail (`VERIFY_EMAIL` link, themed by the realm).
+   * The link brings the user back to the web app (in their locale) once the address is confirmed.
+   * @see FR-user-email-verification
+   */
+  async sendVerifyEmail(keycloakId: string, locale = 'fr'): Promise<void> {
+    await this.authenticate();
+    const realm = this.configService.get<string>('KEYCLOAK_REALM', this.realm);
+    const clientId = this.configService.get<string>('KEYCLOAK_CLIENT_ID');
+    const frontendUrl = this.configService.get<string>('FRONTEND_URL');
+    const redirectUri = frontendUrl
+      ? `${frontendUrl.replace(/\/$/, '')}/${locale}`
+      : undefined;
+    await this.adminClient.users.sendVerifyEmail({
+      realm,
+      id: keycloakId,
+      clientId,
+      redirectUri,
+    });
   }
 
   /**

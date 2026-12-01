@@ -2044,6 +2044,29 @@
       "description": "Las reglas para nombres y apellidos han cambiado: ahora solo se aceptan letras, espacios, apóstrofos y guiones. Corrige los datos a continuación para recuperar el acceso a tu cuenta.",
       "submit": "Guardar y continuar",
       "saving": "Guardando…"
+    },
+    "email": {
+      "title": "Valida tu dirección de correo",
+      "description": "La validación del correo es obligatoria para todas las cuentas de Chariot: protege tu cuenta y nos permite contactarte. Mientras tu dirección no esté validada, el acceso a Chariot permanece bloqueado.",
+      "address": "Dirección a validar",
+      "editAddress": "Modificar la dirección de correo",
+      "sentTo": "Correo de validación enviado a",
+      "send": "Enviarme el correo de validación",
+      "sendIn": "Enviarme el correo de validación ({seconds} s)",
+      "resend": "Reenviar el correo",
+      "resendIn": "Reenviar el correo ({seconds} s)",
+      "sending": "Enviando…",
+      "saveAddress": "Guardar y enviar",
+      "cancelChange": "Cancelar",
+      "feedback": {
+        "sent": "Correo enviado a {email}. Abre el enlace que contiene y vuelve aquí. Revisa también la carpeta de spam.",
+        "cooldown": "Se acaba de enviar un correo. Espera antes de pedir uno nuevo.",
+        "failed": "No se pudo enviar el correo. Inténtalo de nuevo en unos instantes."
+      },
+      "toast": {
+        "validated": "Dirección de correo validada",
+        "changedAndValidated": "Dirección de correo cambiada y validada"
+      }
     }
   }
 }

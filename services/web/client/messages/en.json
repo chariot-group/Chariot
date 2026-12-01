@@ -2044,6 +2044,29 @@
       "description": "The rules for first and last names have changed: only letters, spaces, apostrophes and hyphens are now accepted. Correct the information below to get back into your account.",
       "submit": "Save and continue",
       "saving": "Saving…"
+    },
+    "email": {
+      "title": "Verify your e-mail address",
+      "description": "E-mail verification is required for every Chariot account: it protects your account and lets us reach you. Until your address is verified, access to Chariot stays locked.",
+      "address": "Address to verify",
+      "editAddress": "Edit the e-mail address",
+      "sentTo": "Verification e-mail sent to",
+      "send": "Send me the verification e-mail",
+      "sendIn": "Send me the verification e-mail ({seconds} s)",
+      "resend": "Resend the e-mail",
+      "resendIn": "Resend the e-mail ({seconds} s)",
+      "sending": "Sending…",
+      "saveAddress": "Save and send",
+      "cancelChange": "Cancel",
+      "feedback": {
+        "sent": "E-mail sent to {email}. Open the link it contains, then come back here. Check your spam folder too.",
+        "cooldown": "An e-mail was just sent. Please wait before asking for a new one.",
+        "failed": "The e-mail could not be sent. Please retry in a moment."
+      },
+      "toast": {
+        "validated": "E-mail address verified",
+        "changedAndValidated": "E-mail address changed and verified"
+      }
     }
   }
 }

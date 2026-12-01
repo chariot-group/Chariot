@@ -6,12 +6,15 @@ jest.mock('@keycloak/keycloak-admin-client', () => ({
 import { Test, TestingModule } from '@nestjs/testing';
 import { getModelToken } from '@nestjs/mongoose';
 import {
+  HttpException,
   InternalServerErrorException,
   NotFoundException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import {
   TOKEN_PURCHASE_CAMPAIGN_NAME,
   UserService,
+  VERIFICATION_EMAIL_COOLDOWN_SECONDS,
 } from '@/resources/user/user.service';
 import { User } from '@/resources/user/schemas/user.schema';
 import { KeycloakService } from '@/resources/user/keycloak.service';
@@ -174,7 +177,7 @@ describe('UserService - updateUser preferredLocale', () => {
       lastName: 'Doe',
     });
 
-    expect(response.data.accountStatus).toEqual({ invalidFields: [] });
+    expect(response.data.accountStatus.invalidFields).toEqual([]);
   });
 
   it('edge: leaves preferredLocale unchanged when omitted', async () => {
@@ -331,7 +334,7 @@ describe('UserService - findOne first-connection name sync (FR-user-profile-keyc
     });
     expect(response.data.firstName).toBe('Jean-Pierre');
     expect(response.data.lastName).toBe('Dupont');
-    expect(response.data.accountStatus).toEqual({ invalidFields: [] });
+    expect(response.data.accountStatus.invalidFields).toEqual([]);
   });
 
   it('edge: exposes the invalid fields in the account status', async () => {
@@ -340,9 +343,7 @@ describe('UserService - findOne first-connection name sync (FR-user-profile-keyc
 
     const response = await service.findOne(keycloakId);
 
-    expect(response.data.accountStatus).toEqual({
-      invalidFields: ['lastName'],
-    });
+    expect(response.data.accountStatus.invalidFields).toEqual(['lastName']);
   });
 
   it('edge: does nothing on later connections or when names are already normalized', async () => {
@@ -380,5 +381,183 @@ describe('UserService - findOne first-connection name sync (FR-user-profile-keyc
     const response = await service.findOne(keycloakId);
 
     expect(response.data.firstName).toBe('JEAN');
+  });
+});
+
+// @see FR-user-email-verification
+describe('UserService - e-mail verification', () => {
+  let service: UserService;
+  let userModel: {
+    findOne: jest.Mock;
+    create: jest.Mock;
+    findOneAndUpdate: jest.Mock;
+    updateOne: jest.Mock;
+  };
+  let keycloakService: {
+    updateUser: jest.Mock;
+    getUserById: jest.Mock;
+    sendVerifyEmail: jest.Mock;
+  };
+  const keycloakId = '11111111-1111-4111-8111-111111111111';
+  const exec = (value: unknown) => ({
+    exec: jest.fn().mockResolvedValue(value),
+  });
+
+  const setup = async (keycloakUser: Record<string, unknown>) => {
+    userModel = {
+      findOne: jest
+        .fn()
+        .mockReturnValue(
+          exec({ keycloakId, balance: 1, history: [], preferredLocale: 'es' }),
+        ),
+      create: jest.fn(),
+      findOneAndUpdate: jest.fn().mockReturnValue(exec({ keycloakId })),
+      updateOne: jest.fn().mockReturnValue(exec({})),
+    };
+    keycloakService = {
+      updateUser: jest.fn().mockResolvedValue(undefined),
+      getUserById: jest.fn().mockResolvedValue({
+        id: keycloakId,
+        email: 'user@example.com',
+        username: 'player',
+        firstName: 'Jean',
+        lastName: 'Dupont',
+        emailVerified: false,
+        attributes: {},
+        ...keycloakUser,
+      }),
+      sendVerifyEmail: jest.fn().mockResolvedValue(undefined),
+    };
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        UserService,
+        { provide: getModelToken(User.name), useValue: userModel },
+        { provide: KeycloakService, useValue: keycloakService },
+      ],
+    }).compile();
+    service = module.get<UserService>(UserService);
+  };
+
+  it('nominal: sends the link in the user locale and starts the cooldown', async () => {
+    await setup({});
+
+    const response = await service.sendVerificationEmail(keycloakId);
+
+    expect(keycloakService.sendVerifyEmail).toHaveBeenCalledWith(
+      keycloakId,
+      'es',
+    );
+    expect(userModel.findOneAndUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({ keycloakId }),
+      { $set: { verificationEmailSentAt: expect.any(Date) } },
+    );
+    expect(response.data).toEqual({
+      alreadyVerified: false,
+      retryAfterSeconds: VERIFICATION_EMAIL_COOLDOWN_SECONDS,
+    });
+  });
+
+  it('edge: an already verified address sends nothing', async () => {
+    await setup({ emailVerified: true });
+
+    const response = await service.sendVerificationEmail(keycloakId);
+
+    expect(keycloakService.sendVerifyEmail).not.toHaveBeenCalled();
+    expect(response.data.alreadyVerified).toBe(true);
+  });
+
+  it('edge (race): a send inside the cooldown is refused with 429 and the remaining delay', async () => {
+    await setup({});
+    userModel.findOneAndUpdate.mockReturnValue(exec(null));
+    userModel.findOne.mockReturnValue(
+      exec({
+        keycloakId,
+        verificationEmailSentAt: new Date(Date.now() - 20_000),
+      }),
+    );
+
+    const error = await service
+      .sendVerificationEmail(keycloakId)
+      .catch((e: unknown) => e);
+
+    expect(error).toBeInstanceOf(HttpException);
+    expect((error as HttpException).getStatus()).toBe(429);
+    expect((error as HttpException).getResponse()).toMatchObject({
+      code: 'VERIFICATION_EMAIL_COOLDOWN',
+      retryAfterSeconds: 40,
+    });
+    expect(keycloakService.sendVerifyEmail).not.toHaveBeenCalled();
+  });
+
+  it('failure: a Keycloak send error returns 503 and releases the cooldown', async () => {
+    await setup({});
+    keycloakService.sendVerifyEmail.mockRejectedValue(new Error('SMTP down'));
+
+    const error = await service
+      .sendVerificationEmail(keycloakId)
+      .catch((e: unknown) => e);
+
+    expect(error).toBeInstanceOf(ServiceUnavailableException);
+    expect(userModel.updateOne).toHaveBeenCalledWith(
+      expect.objectContaining({ keycloakId }),
+      { $unset: { verificationEmailSentAt: 1 } },
+    );
+  });
+
+  it('nominal: a first connection with an unverified address sends the link', async () => {
+    await setup({});
+    userModel.findOne.mockReturnValueOnce(exec(null));
+    userModel.create.mockResolvedValue({ keycloakId, balance: 1, history: [] });
+
+    const response = await service.findOne(keycloakId);
+
+    expect(keycloakService.sendVerifyEmail).toHaveBeenCalled();
+    expect(response.data.accountStatus.emailVerified).toBe(false);
+  });
+
+  it('edge: changing the e-mail resets the status and sends a new link', async () => {
+    // Verified before the update, unverified once Keycloak applied it
+    await setup({});
+    keycloakService.getUserById.mockResolvedValueOnce({
+      id: keycloakId,
+      email: 'user@example.com',
+      firstName: 'Jean',
+      lastName: 'Dupont',
+      emailVerified: true,
+    });
+
+    await service.updateUser(keycloakId, { email: 'new@example.com' });
+
+    expect(keycloakService.updateUser).toHaveBeenCalledWith(keycloakId, {
+      email: 'new@example.com',
+      emailVerified: false,
+    });
+    expect(keycloakService.sendVerifyEmail).toHaveBeenCalled();
+  });
+
+  it('edge: correcting an irregular account resets its e-mail status', async () => {
+    await setup({ lastName: '1', emailVerified: true });
+
+    await service.updateUser(keycloakId, { lastName: 'Dupont' });
+
+    expect(keycloakService.updateUser).toHaveBeenCalledWith(keycloakId, {
+      lastName: 'Dupont',
+      emailVerified: false,
+    });
+    expect(keycloakService.sendVerifyEmail).not.toHaveBeenCalled();
+  });
+
+  it('edge: an unchanged e-mail or a regular name edit keeps the status', async () => {
+    await setup({ emailVerified: true });
+
+    await service.updateUser(keycloakId, {
+      email: 'USER@example.com',
+      firstName: 'Paul',
+    });
+
+    expect(keycloakService.updateUser).toHaveBeenCalledWith(keycloakId, {
+      email: 'USER@example.com',
+      firstName: 'Paul',
+    });
   });
 });

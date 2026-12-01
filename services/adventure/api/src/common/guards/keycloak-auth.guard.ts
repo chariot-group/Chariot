@@ -3,22 +3,28 @@ import {
   ExecutionContext,
   Injectable,
   UnauthorizedException,
+  ForbiddenException,
   Logger,
   OnModuleInit,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import { IS_PUBLIC_KEY } from '@/common/decorators/public.decorator';
+import { ALLOW_UNVERIFIED_EMAIL_KEY } from '@/common/decorators/allow-unverified-email.decorator';
 import * as jwt from 'jsonwebtoken';
 import { JwksClient } from 'jwks-rsa';
 
 type DecodedToken = jwt.JwtPayload & {
   sub?: string;
   email?: string;
+  email_verified?: boolean;
   preferred_username?: string;
   realm_access?: unknown;
   resource_access?: unknown;
 };
+
+/** Keycloak names service account users `service-account-<clientId>`. */
+const SERVICE_ACCOUNT_PREFIX = 'service-account-';
 
 @Injectable()
 export class KeycloakAuthGuard implements CanActivate, OnModuleInit {
@@ -114,14 +120,44 @@ export class KeycloakAuthGuard implements CanActivate, OnModuleInit {
         resource_access: decoded.resource_access,
       };
 
+      this.assertEmailVerified(context, decoded);
+
       return true;
     } catch (error) {
-      if (error instanceof UnauthorizedException) {
+      if (
+        error instanceof UnauthorizedException ||
+        error instanceof ForbiddenException
+      ) {
         throw error;
       }
       this.logger.warn(`Token validation failed: ${(error as Error).message}`);
       throw new UnauthorizedException('Invalid token');
     }
+  }
+
+  /**
+   * An unverified e-mail locks every protected resource, except the endpoints the account gate
+   * needs. Read from the token claim (refreshed by the client once the link is confirmed);
+   * service accounts are excluded.
+   * @see FR-user-email-verification
+   */
+  private assertEmailVerified(
+    context: ExecutionContext,
+    decoded: DecodedToken,
+  ): void {
+    if (decoded.email_verified === true) return;
+    if (decoded.preferred_username?.startsWith(SERVICE_ACCOUNT_PREFIX)) return;
+
+    const allowed = this.reflector.getAllAndOverride<boolean>(
+      ALLOW_UNVERIFIED_EMAIL_KEY,
+      [context.getHandler(), context.getClass()],
+    );
+    if (allowed) return;
+
+    throw new ForbiddenException({
+      message: 'E-mail address not verified',
+      code: 'EMAIL_NOT_VERIFIED',
+    });
   }
 
   private async verifyToken(token: string): Promise<DecodedToken> {

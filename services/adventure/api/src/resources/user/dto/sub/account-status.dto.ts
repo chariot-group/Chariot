@@ -18,15 +18,39 @@ export class AccountStatusDto {
     example: ['lastName'],
   })
   invalidFields: PersonNameField[];
+
+  @ApiProperty({
+    description:
+      'Keycloak verification status of the e-mail address (FR-user-email-verification)',
+    example: true,
+  })
+  emailVerified: boolean;
+
+  @ApiProperty({
+    description:
+      'Last verification e-mail sent (ISO date), for the resend cooldown shown by the gate',
+    required: false,
+    nullable: true,
+    example: '2026-11-26T14:00:00.000Z',
+  })
+  verificationEmailSentAt?: string | null;
 }
 
-export function computeAccountStatus(keycloakUser: {
-  firstName?: string;
-  lastName?: string;
-}): AccountStatusDto {
+export function computeAccountStatus(
+  keycloakUser: {
+    firstName?: string;
+    lastName?: string;
+    emailVerified?: boolean;
+  },
+  appUser?: { verificationEmailSentAt?: Date | null },
+): AccountStatusDto {
   return {
+    verificationEmailSentAt:
+      appUser?.verificationEmailSentAt?.toISOString() ?? null,
     invalidFields: PERSON_NAME_FIELDS.filter(
       (field) => !isValidPersonName(keycloakUser[field]),
     ),
+    // Only an explicit `true` from Keycloak counts: an address is never trusted by default
+    emailVerified: keycloakUser.emailVerified === true,
   };
 }

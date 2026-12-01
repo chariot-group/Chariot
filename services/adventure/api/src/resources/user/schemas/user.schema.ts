@@ -62,6 +62,10 @@ export class User {
   })
   @Prop({ type: Boolean, required: false, default: false })
   showBothUnits?: boolean;
+
+  /** Last verification e-mail sent, for the resend cooldown (FR-user-email-verification). */
+  @Prop({ type: Date, required: false })
+  verificationEmailSentAt?: Date;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

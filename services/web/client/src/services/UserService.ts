@@ -1,5 +1,5 @@
 import apiClient from '@/services/ApiService';
-import { User, PasswordChangeDto, UpdateUserDto } from '@/types/user';
+import { User, PasswordChangeDto, UpdateUserDto, VerificationEmailOutcome } from '@/types/user';
 
 interface IResponse<T> {
     message: string;
@@ -63,6 +63,33 @@ class UserService {
             }
             console.error('Error updating current user:', error);
             throw new Error('Failed to update profile');
+        }
+    }
+
+    /**
+     * Sends the e-mail verification link. Never throws: the gate step shows the outcome.
+     * @see FR-user-email-verification
+     */
+    async sendVerificationEmail(): Promise<VerificationEmailOutcome> {
+        try {
+            const response = await apiClient().post<
+                IResponse<{ alreadyVerified: boolean; retryAfterSeconds: number }>
+            >(`${this.BASE_PATH}/me/verification-email`);
+            const { alreadyVerified, retryAfterSeconds } = response.data.data;
+            return alreadyVerified
+                ? { status: 'alreadyVerified' }
+                : { status: 'sent', retryAfterSeconds };
+        } catch (error: unknown) {
+            const apiError = error as {
+                response?: { status?: number; data?: { retryAfterSeconds?: number } };
+            };
+            if (apiError.response?.status === 429) {
+                return {
+                    status: 'cooldown',
+                    retryAfterSeconds: apiError.response.data?.retryAfterSeconds ?? 60,
+                };
+            }
+            return { status: 'failed' };
         }
     }
 

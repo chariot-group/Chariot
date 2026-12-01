@@ -2048,6 +2048,29 @@
       "description": "Les règles sur les prénoms et noms ont évolué : seuls les lettres, espaces, apostrophes et traits d'union sont désormais acceptés. Corrigez les informations ci-dessous pour retrouver l'accès à votre compte.",
       "submit": "Enregistrer et continuer",
       "saving": "Enregistrement…"
+    },
+    "email": {
+      "title": "Validez votre adresse e-mail",
+      "description": "La validation de l'adresse e-mail est obligatoire pour tous les comptes Chariot : elle protège votre compte et nous permet de vous joindre. Tant qu'elle n'est pas validée, l'accès à Chariot reste bloqué.",
+      "address": "Adresse à valider",
+      "editAddress": "Modifier l'adresse e-mail",
+      "sentTo": "E-mail de validation envoyé à",
+      "send": "M'envoyer l'e-mail de validation",
+      "sendIn": "M'envoyer l'e-mail de validation ({seconds} s)",
+      "resend": "Renvoyer l'e-mail",
+      "resendIn": "Renvoyer l'e-mail ({seconds} s)",
+      "sending": "Envoi…",
+      "saveAddress": "Enregistrer et envoyer",
+      "cancelChange": "Annuler",
+      "feedback": {
+        "sent": "E-mail envoyé à {email}. Ouvrez le lien qu'il contient, puis revenez ici. Pensez à vérifier vos indésirables.",
+        "cooldown": "Un e-mail vient déjà d'être envoyé. Patientez avant d'en demander un nouveau.",
+        "failed": "L'envoi de l'e-mail a échoué. Réessayez dans quelques instants."
+      },
+      "toast": {
+        "validated": "Adresse e-mail validée",
+        "changedAndValidated": "Adresse e-mail modifiée et validée"
+      }
     }
   }
 }

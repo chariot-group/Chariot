@@ -86,6 +86,32 @@ echo "Configuring SMTP for chariot realm..."
 
 echo "SMTP configuration completed"
 
+echo "Enabling e-mail verification for new accounts..."
+# Two-step registration (FR-user-email-verification): VERIFY_EMAIL is a default required action, so
+# every new account must confirm its address in the SSO before a token is issued. The realm-wide
+# verifyEmail login check stays off: existing unverified accounts get the in-app gate step instead.
+/opt/keycloak/bin/kcadm.sh update authentication/required-actions/VERIFY_EMAIL -r chariot \
+  -s enabled=true \
+  -s defaultAction=true
+/opt/keycloak/bin/kcadm.sh update realms/chariot -s verifyEmail=false
+
+# Keycloak 26.8 moves the password after the e-mail verification once VERIFY_EMAIL is active. Chariot
+# keeps it on the registration form (step 1 of 2), through the Password Validation execution config.
+PASSWORD_EXECUTION_JSON=$(/opt/keycloak/bin/kcadm.sh get authentication/flows/registration/executions -r chariot \
+  | tr -d '\n' | grep -o '{[^{}]*"providerId" : "registration-password-action"[^{}]*}')
+PASSWORD_EXECUTION_ID=$(echo "$PASSWORD_EXECUTION_JSON" | grep -o '"id" : "[^"]*"' | head -1 | cut -d'"' -f4)
+PASSWORD_CONFIG_ID=$(echo "$PASSWORD_EXECUTION_JSON" | grep -o '"authenticationConfig" : "[^"]*"' | cut -d'"' -f4)
+if [ -z "$PASSWORD_EXECUTION_ID" ]; then
+  echo "Warning: registration Password Validation execution not found"
+elif [ -n "$PASSWORD_CONFIG_ID" ]; then
+  /opt/keycloak/bin/kcadm.sh update authentication/config/${PASSWORD_CONFIG_ID} -r chariot \
+    -s 'config.always_set_password_on_register_form=true'
+else
+  /opt/keycloak/bin/kcadm.sh create authentication/executions/${PASSWORD_EXECUTION_ID}/config -r chariot \
+    -s alias=chariot-registration-password \
+    -s 'config.always_set_password_on_register_form=true'
+fi
+
 echo "Enabling user profile for chariot realm..."
 /opt/keycloak/bin/kcadm.sh update realms/chariot \
   -s 'attributes.userProfileEnabled=true'

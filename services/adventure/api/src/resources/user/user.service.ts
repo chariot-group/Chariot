@@ -5,6 +5,8 @@ import {
   Logger,
   NotFoundException,
   HttpException,
+  HttpStatus,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import {
   isValidPersonName,
@@ -22,6 +24,16 @@ import UserRepresentation from '@keycloak/keycloak-admin-client/lib/defs/userRep
 import { AddHistoryDto } from '@/resources/user/dto/add-history.dto';
 
 export const TOKEN_PURCHASE_CAMPAIGN_NAME = 'Shop';
+
+/** Minimum delay between two verification e-mails for one account (FR-user-email-verification). */
+export const VERIFICATION_EMAIL_COOLDOWN_SECONDS = 60;
+
+export interface VerificationEmailResult {
+  /** The address was already verified: nothing was sent. */
+  alreadyVerified: boolean;
+  /** Seconds before the next send is allowed. */
+  retryAfterSeconds: number;
+}
 
 @Injectable()
 export class UserService {
@@ -64,6 +76,125 @@ export class UserService {
     }
   }
 
+  /**
+   * Sends the verification e-mail, at most once per cooldown window. The window is claimed
+   * atomically in Mongo before sending (two concurrent requests cannot both send), and released
+   * if Keycloak fails, so a failed send never consumes the cooldown.
+   * @see FR-user-email-verification
+   */
+  async sendVerificationEmail(
+    keycloakId: string,
+  ): Promise<IResponse<VerificationEmailResult>> {
+    const keycloakUser = await this.keycloakService.getUserById(keycloakId);
+    if (!keycloakUser) {
+      throw new NotFoundException(`User #${keycloakId} not found in Keycloak`);
+    }
+    if (keycloakUser.emailVerified === true) {
+      return {
+        message: 'E-mail address already verified',
+        data: { alreadyVerified: true, retryAfterSeconds: 0 },
+      };
+    }
+
+    const user =
+      (await this.userModel.findOne({ keycloakId }).exec()) ??
+      (await this.userModel.create({ keycloakId, balance: 1, history: [] }));
+
+    const now = new Date();
+    const windowStart = new Date(
+      now.getTime() - VERIFICATION_EMAIL_COOLDOWN_SECONDS * 1000,
+    );
+    const claimed = await this.userModel
+      .findOneAndUpdate(
+        {
+          keycloakId,
+          $or: [
+            { verificationEmailSentAt: { $exists: false } },
+            { verificationEmailSentAt: null },
+            { verificationEmailSentAt: { $lte: windowStart } },
+          ],
+        },
+        { $set: { verificationEmailSentAt: now } },
+      )
+      .exec();
+
+    if (!claimed) {
+      const latest = await this.userModel.findOne({ keycloakId }).exec();
+      const sentAt = (latest ?? user).verificationEmailSentAt ?? now;
+      const retryAfterSeconds = Math.max(
+        1,
+        Math.ceil(
+          (sentAt.getTime() +
+            VERIFICATION_EMAIL_COOLDOWN_SECONDS * 1000 -
+            now.getTime()) /
+            1000,
+        ),
+      );
+      throw new HttpException(
+        {
+          message: 'A verification e-mail was sent recently, please wait',
+          code: 'VERIFICATION_EMAIL_COOLDOWN',
+          retryAfterSeconds,
+        },
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    }
+
+    try {
+      await this.keycloakService.sendVerifyEmail(
+        keycloakId,
+        user.preferredLocale,
+      );
+    } catch (error) {
+      // Release the window: a failed send is not a send
+      await this.userModel
+        .updateOne(
+          { keycloakId, verificationEmailSentAt: now },
+          claimed.verificationEmailSentAt
+            ? {
+                $set: {
+                  verificationEmailSentAt: claimed.verificationEmailSentAt,
+                },
+              }
+            : { $unset: { verificationEmailSentAt: 1 } },
+        )
+        .exec();
+      this.logger.error(
+        `Verification e-mail could not be sent to user #${keycloakId}: ${error.message}`,
+        error.stack,
+        this.SERVICE_NAME,
+      );
+      throw new ServiceUnavailableException({
+        message: 'The verification e-mail could not be sent, please retry',
+        code: 'VERIFICATION_EMAIL_FAILED',
+      });
+    }
+
+    this.logger.log(
+      `Verification e-mail sent to user #${keycloakId}`,
+      this.SERVICE_NAME,
+    );
+    return {
+      message: 'Verification e-mail sent',
+      data: {
+        alreadyVerified: false,
+        retryAfterSeconds: VERIFICATION_EMAIL_COOLDOWN_SECONDS,
+      },
+    };
+  }
+
+  /** Best effort: a send failure is logged and never blocks the caller (the user can resend). */
+  private async trySendVerificationEmail(keycloakId: string): Promise<void> {
+    try {
+      await this.sendVerificationEmail(keycloakId);
+    } catch (error) {
+      this.logger.warn(
+        `Automatic verification e-mail skipped for user #${keycloakId}: ${error.message}`,
+        this.SERVICE_NAME,
+      );
+    }
+  }
+
   async findOne(id: string): Promise<IResponse<UserInfoDto>> {
     try {
       const start: number = Date.now();
@@ -88,6 +219,13 @@ export class UserService {
         });
         // First connection: names typed at registration are only normalized client-side
         await this.syncNameCaseOnFirstConnection(id, keycloakUser);
+        // New account: the verification e-mail leaves right away (FR-user-email-verification)
+        if (keycloakUser.emailVerified !== true) {
+          await this.trySendVerificationEmail(id);
+          // Pick up the send date so the gate shows the mail as already sent
+          user =
+            (await this.userModel.findOne({ keycloakId: id }).exec()) ?? user;
+        }
       }
       const end: number = Date.now();
 
@@ -103,7 +241,7 @@ export class UserService {
         preferredLocale: user.preferredLocale,
         preferredMeasurementUnit: user.preferredMeasurementUnit,
         showBothUnits: user.showBothUnits,
-        accountStatus: computeAccountStatus(keycloakUser),
+        accountStatus: computeAccountStatus(keycloakUser, user),
       };
 
       const message: string = `User #${id} found in ${end - start}ms`;
@@ -249,8 +387,42 @@ export class UserService {
         );
       }
 
+      // E-mail verification resets (FR-user-email-verification)
+      const correctsNames =
+        keycloakUpdateData.firstName !== undefined ||
+        keycloakUpdateData.lastName !== undefined;
+      const current: UserRepresentation | null =
+        keycloakUpdateData.email !== undefined || correctsNames
+          ? await this.keycloakService.getUserById(keycloakId)
+          : null;
+      const emailChanged =
+        keycloakUpdateData.email !== undefined &&
+        keycloakUpdateData.email.trim().toLowerCase() !==
+          (current?.email ?? '').trim().toLowerCase();
+      // An irregular account predates the rules, so its address was never verified by us: the
+      // e-mail migration cannot reach it (Keycloak refuses any update while names are invalid),
+      // so it is reset here, in the same update that fixes the names.
+      const fixesIrregularAccount =
+        correctsNames &&
+        !!current &&
+        computeAccountStatus(current).invalidFields.length > 0;
+      const keycloakPayload: typeof keycloakUpdateData & {
+        emailVerified?: boolean;
+      } = { ...keycloakUpdateData };
+      if (emailChanged || fixesIrregularAccount) {
+        keycloakPayload.emailVerified = false;
+      }
+
       // Update user in Keycloak
-      await this.keycloakService.updateUser(keycloakId, keycloakUpdateData);
+      await this.keycloakService.updateUser(keycloakId, keycloakPayload);
+
+      if (emailChanged) {
+        // New address: send its verification link at once, regardless of the cooldown
+        await this.userModel
+          .updateOne({ keycloakId }, { $unset: { verificationEmailSentAt: 1 } })
+          .exec();
+        await this.trySendVerificationEmail(keycloakId);
+      }
 
       // Fetch updated user data from Keycloak
       const keycloakUser: UserRepresentation =
@@ -306,7 +478,7 @@ export class UserService {
         preferredLocale: user.preferredLocale,
         preferredMeasurementUnit: user.preferredMeasurementUnit,
         showBothUnits: user.showBothUnits,
-        accountStatus: computeAccountStatus(keycloakUser),
+        accountStatus: computeAccountStatus(keycloakUser, user),
       };
 
       const message: string = `User #${keycloakId} updated successfully in ${end - start}ms`;
@@ -379,7 +551,7 @@ export class UserService {
         preferredLocale: user.preferredLocale,
         preferredMeasurementUnit: user.preferredMeasurementUnit,
         showBothUnits: user.showBothUnits,
-        accountStatus: computeAccountStatus(keycloakUser),
+        accountStatus: computeAccountStatus(keycloakUser, user),
       };
 
       const message: string = `History entry added for user #${keycloakId} in ${end - start}ms`;

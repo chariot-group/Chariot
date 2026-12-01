@@ -15,6 +15,7 @@ import {
 } from '@nestjs/common';
 import { InternalGuard } from '@/common/guards/internal.guard';
 import { Public } from '@/common/decorators/public.decorator';
+import { AllowUnverifiedEmail } from '@/common/decorators/allow-unverified-email.decorator';
 import {
   ApiExtraModels,
   ApiOperation,
@@ -49,6 +50,7 @@ export class UserController {
   ) {}
 
   @Get('me')
+  @AllowUnverifiedEmail()
   @ApiOperation({ summary: 'Get current authenticated user information' })
   @ApiResponse({
     description: 'User information retrieved successfully',
@@ -211,7 +213,34 @@ export class UserController {
     return this.userService.addHistory(request.user.keycloakId, addHistoryDto);
   }
 
+  @Post('me/verification-email')
+  @AllowUnverifiedEmail()
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary:
+      'Send the e-mail address verification link to the current user (FR-user-email-verification)',
+  })
+  @ApiResponse({
+    status: 200,
+    description:
+      'E-mail sent, or nothing to do when the address is already verified',
+  })
+  @ApiResponse({
+    status: 429,
+    description:
+      'Cooldown: a verification e-mail was sent less than 60 seconds ago (code VERIFICATION_EMAIL_COOLDOWN, retryAfterSeconds)',
+  })
+  @ApiResponse({
+    status: 503,
+    description:
+      'The e-mail could not be sent (code VERIFICATION_EMAIL_FAILED)',
+  })
+  async sendVerificationEmail(@Req() request) {
+    return this.userService.sendVerificationEmail(request.user.keycloakId);
+  }
+
   @Put('me')
+  @AllowUnverifiedEmail()
   @ApiOperation({ summary: 'Update current authenticated user profile' })
   @ApiResponse({
     status: 200,
