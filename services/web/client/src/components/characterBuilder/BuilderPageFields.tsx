@@ -1,18 +1,21 @@
 "use client";
 
 import { AbilityAllocationField } from "@/components/characterBuilder/fields/AbilityAllocationField";
+import { AvatarField } from "@/components/characterBuilder/fields/AvatarField";
 import { MasteryListField } from "@/components/characterBuilder/fields/MasteryListField";
 import { EntryOverviewField } from "@/components/characterBuilder/fields/EntryOverviewField";
+import { LevelGainsField } from "@/components/characterBuilder/fields/LevelGainsField";
 import { EntitySelectField } from "@/components/characterBuilder/fields/EntitySelectField";
 import { GrantedChoicesField } from "@/components/characterBuilder/fields/GrantedChoicesField";
 import { SpellSelectField } from "@/components/characterBuilder/fields/SpellSelectField";
 import { SummaryField } from "@/components/characterBuilder/fields/SummaryField";
 import { ValueField } from "@/components/characterBuilder/fields/ValueField";
 import type { BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
-import { builderFieldDomId } from "@/lib/characterBuilder/builderNavigation";
-import { FIELD_WIDTH_CLASS, fieldRuns, fieldWidth, groupPageFields } from "@/lib/characterBuilder/pageLayout";
+import { builderCardHeadingId, builderFieldDomId } from "@/lib/characterBuilder/builderNavigation";
+import { groupPageFields } from "@/lib/characterBuilder/pageLayout";
 import { readFieldAnswer, setFieldAnswer, setGrantAnswer } from "@/lib/characterBuilder/builderAnswers";
-import { BuilderCard } from "@/components/characterBuilder/BuilderCard";
+import { BuilderCard, BuilderFieldRows } from "@/components/characterBuilder/BuilderCard";
+import { SelectSlotsCard } from "@/components/characterBuilder/SelectSlotsCard";
 import type {
   BuilderAnswers,
   BuilderEvaluation,
@@ -33,6 +36,8 @@ const FIELD_COMPONENTS: Record<FieldType, (props: BuilderFieldProps) => React.Re
   spellSelect: SpellSelectField,
   entryOverview: EntryOverviewField,
   masteryList: MasteryListField,
+  levelGains: LevelGainsField,
+  avatar: AvatarField,
 };
 
 /**
@@ -94,33 +99,38 @@ export function BuilderPageFields({
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      {groupPageFields(page).map((group) =>
-        group.card ? (
+      {groupPageFields(page).map(({ card, fields }) => {
+        if (!card) return renderField(fields[0], false);
+        const key = `${page.key}-card-${card.id}`;
+        if (card.selectSlots?.length) {
+          return (
+            <SelectSlotsCard
+              key={key}
+              card={{ ...card, selectSlots: card.selectSlots }}
+              fields={fields}
+              page={page}
+              evaluation={evaluation}
+              answers={answers}
+              onAnswersChange={onAnswersChange}
+              renderField={renderField}
+            />
+          );
+        }
+        return (
           <BuilderCard
-            key={`${page.key}-card-${group.card.id}`}
-            headingId={`builder-${page.key.replace(/[^A-Za-z0-9_-]/g, "-")}-card-${group.card.id}`}
-            title={group.card.title}
-            subtitle={group.card.description}>
+            key={key}
+            headingId={builderCardHeadingId(page.key, card.id)}
+            title={card.title}
+            subtitle={card.description}>
             <div className="flex min-w-0 flex-col gap-4">
-              {fieldRuns(group.fields).map((run) => (
-                <div
-                  key={run[0].id}
-                  className="flex min-w-0 flex-wrap gap-4">
-                  {run.map((field) => (
-                    <div
-                      key={field.id}
-                      className={FIELD_WIDTH_CLASS[fieldWidth(field)]}>
-                      {renderField(field, true)}
-                    </div>
-                  ))}
-                </div>
-              ))}
+              <BuilderFieldRows
+                fields={fields}
+                renderField={renderField}
+              />
             </div>
           </BuilderCard>
-        ) : (
-          renderField(group.fields[0], false)
-        ),
-      )}
+        );
+      })}
     </div>
   );
 }

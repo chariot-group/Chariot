@@ -125,6 +125,14 @@ export class EntryGrantDto {
   readonly when?: unknown;
 
   @ApiPropertyOptional({
+    description:
+      'JSON Logic with `option`: only the options passing it are offered, read on the state before the grant choices',
+  })
+  @IsOptional()
+  @IsJsonLogic()
+  readonly optionsFilter?: unknown;
+
+  @ApiPropertyOptional({
     type: () => [EntryEffectDto],
     description: 'Applied per chosen option ("{key}" placeholder)',
   })

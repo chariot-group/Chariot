@@ -196,6 +196,42 @@ describe('FR-ruleset-character-builder — validateEntryIntegrity', () => {
       'grants[1].count references unknown variable "nope"',
     ]);
   });
+
+  it('nominal: a give grant with an explicit list of keys is valid', () => {
+    expect(
+      validateEntryIntegrity(
+        {
+          grants: [
+            {
+              id: 'pack-a-armor',
+              kind: 'give',
+              from: { keys: ['chain-mail'] },
+              count: 1,
+            },
+          ],
+        },
+        ruleset(),
+      ),
+    ).toEqual([]);
+  });
+
+  it('failure: a give grant without from.keys is rejected', () => {
+    expect(
+      validateEntryIntegrity(
+        {
+          grants: [
+            { id: 'a', kind: 'give', from: {}, count: 1 },
+            { id: 'b', kind: 'give', from: { keys: [] }, count: 1 },
+            { id: 'c', kind: 'choose', from: {}, count: 1 },
+          ],
+        },
+        ruleset(),
+      ),
+    ).toEqual([
+      'grants[0] of kind "give" requires from.keys',
+      'grants[1] of kind "give" requires from.keys',
+    ]);
+  });
 });
 
 describe('FR-ruleset-character-builder — spellSelect', () => {
@@ -500,6 +536,84 @@ describe('FR-ruleset-character-builder — step cards', () => {
   });
 });
 
+describe('FR-ruleset-character-builder — selectSlots card (Multiclass in creation)', () => {
+  type Slot = { select: string; fields: string[] };
+  /** Race step with two class selects and their level fields, grouped in one `selectSlots` card. */
+  const withSlots = (slots: Slot[], cardFields?: string[]): RulesetLike => {
+    const base = ruleset();
+    const [first, ...rest] = base.flow?.steps ?? [];
+    const fields = [
+      ...(first.fields ?? []),
+      { id: 'class', type: 'entitySelect', source: { type: 'class' } },
+      { id: 'classLevels', type: 'number' },
+      { id: 'secondClass', type: 'entitySelect', source: { type: 'class' } },
+      { id: 'secondClassLevels', type: 'number' },
+    ];
+    const card = {
+      id: 'classes',
+      fields: cardFields ?? [
+        'class',
+        'classLevels',
+        'secondClass',
+        'secondClassLevels',
+      ],
+      selectSlots: slots,
+    };
+    return {
+      ...base,
+      flow: { steps: [{ ...first, fields, cards: [card] }, ...rest] },
+    };
+  };
+
+  it('nominal: two entitySelect slots with their level field are valid', () => {
+    expect(
+      validateRulesetIntegrity(
+        withSlots([
+          { select: 'class', fields: ['classLevels'] },
+          { select: 'secondClass', fields: ['secondClassLevels'] },
+        ]),
+      ),
+    ).toEqual([]);
+  });
+
+  it('edge: a single slot or uneven slot fields are rejected', () => {
+    expect(
+      validateRulesetIntegrity(
+        withSlots([{ select: 'class', fields: ['classLevels'] }]),
+      ),
+    ).toEqual(['flow.steps[0].cards[0].selectSlots needs at least two slots']);
+    expect(
+      validateRulesetIntegrity(
+        withSlots([
+          { select: 'class', fields: ['classLevels'] },
+          { select: 'secondClass', fields: [] },
+        ]),
+      ),
+    ).toEqual([
+      'flow.steps[0].cards[0].selectSlots[1] must have as many fields as the first slot',
+    ]);
+  });
+
+  it('failure: a non-select slot, a field outside the card or in two slots is rejected', () => {
+    expect(
+      validateRulesetIntegrity(
+        withSlots(
+          [
+            { select: 'classLevels', fields: ['secondClassLevels'] },
+            { select: 'secondClass', fields: ['secondClassLevels'] },
+          ],
+          ['class', 'classLevels', 'secondClass'],
+        ),
+      ),
+    ).toEqual([
+      'flow.steps[0].cards[0].selectSlots field "secondClassLevels" is duplicated',
+      'flow.steps[0].cards[0].selectSlots references field "secondClassLevels" outside the card',
+      'flow.steps[0].cards[0].selectSlots references field "secondClassLevels" outside the card',
+      'flow.steps[0].cards[0].selectSlots[0].select "classLevels" must be an entitySelect',
+    ]);
+  });
+});
+
 describe('FR-ruleset-character-builder — entryFacts', () => {
   const speed = {
     id: 'speed',
@@ -682,6 +796,179 @@ describe('FR-ruleset-character-builder — grouped choices and source lists', ()
       'flow.steps[0].fields[5].config.entryType and config.path are required for masteryList',
       'breakdowns id "skills" is duplicated',
       'breakdowns[1].path "bad..path" is not a valid path',
+    ]);
+  });
+});
+
+describe('FR-ruleset-character-builder — levelGains', () => {
+  const withField = (field: Record<string, unknown>): RulesetLike =>
+    ruleset({
+      flow: {
+        steps: [
+          {
+            id: 'level-up',
+            repeat: { from: 2, to: 5 },
+            fields: [
+              field as never,
+              {
+                id: 'levelClass',
+                type: 'entitySelect',
+                source: { type: 'class' },
+              },
+            ],
+          },
+        ],
+      },
+      projection: [],
+    });
+
+  it('nominal: a levelGains reading the level class with progression facts is valid', () => {
+    expect(
+      validateRulesetIntegrity(
+        withField({
+          id: 'gains',
+          type: 'levelGains',
+          from: 'levelClass',
+          config: {
+            featureTypes: ['class-feature'],
+            facts: [
+              {
+                id: 'proficiencyBonus',
+                label: { en: 'Proficiency bonus' },
+                format: 'bonus',
+                value: { var: 'repeat.index' },
+                previous: { '-': [{ var: 'repeat.index' }, 1] },
+              },
+            ],
+          },
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it('edge: a levelGains without from nor facts is valid (features only)', () => {
+    expect(
+      validateRulesetIntegrity(withField({ id: 'gains', type: 'levelGains' })),
+    ).toEqual([]);
+  });
+
+  it('failure: a bad from, feature types, fact format or expression is rejected', () => {
+    expect(
+      validateRulesetIntegrity(
+        withField({
+          id: 'gains',
+          type: 'levelGains',
+          from: 'unknown',
+          config: {
+            featureTypes: 'class-feature',
+            facts: [
+              {
+                id: 'hitDie',
+                label: { en: 'Hit die' },
+                format: 'dice',
+                value: { var: 'unknownVar' },
+              },
+              { label: { en: 'No id' }, format: 'value' },
+            ],
+          },
+        }),
+      ),
+    ).toEqual([
+      'flow.steps[0].fields[0].from must reference an entitySelect or multiSelect field',
+      'flow.steps[0].fields[0].config.featureTypes must be a list of entry types',
+      'flow.steps[0].fields[0].config.facts[0].format must be one of value, die, bonus',
+      'flow.steps[0].fields[0].config.facts[0].value references unknown variable "unknownVar"',
+      'flow.steps[0].fields[0].config.facts[1].id is required',
+      'flow.steps[0].fields[0].config.facts[1].value is required',
+    ]);
+  });
+});
+
+describe('FR-ruleset-character-builder — grant optionsFilter (Expertise)', () => {
+  const expertise = (optionsFilter: unknown) => ({
+    grants: [{ id: 'rogue-expertise-1', count: 2, optionsFilter }],
+  });
+
+  it('nominal: a grant optionsFilter reading the option and the state is valid', () => {
+    expect(
+      validateEntryIntegrity(
+        expertise({
+          '>=': [
+            {
+              var: [{ cat: ['state.skills.', { var: 'option.key' }] }, 0],
+            },
+            2,
+          ],
+        }),
+        ruleset(),
+      ),
+    ).toEqual([]);
+  });
+
+  it('edge: a grant without optionsFilter stays valid', () => {
+    expect(validateEntryIntegrity(expertise(undefined), ruleset())).toEqual([]);
+  });
+
+  it('failure: a grant optionsFilter with an unknown variable is rejected', () => {
+    expect(
+      validateEntryIntegrity(expertise({ var: 'unknownField' }), ruleset()),
+    ).toEqual([
+      'grants[0].optionsFilter references unknown variable "unknownField"',
+    ]);
+  });
+});
+
+describe('FR-ruleset-character-builder — avatar field', () => {
+  const withField = (field: Record<string, unknown>): RulesetLike =>
+    ruleset({
+      flow: {
+        steps: [
+          {
+            id: 'details',
+            fields: [
+              { id: 'class', type: 'entitySelect', source: { type: 'class' } },
+              field as never,
+            ],
+          },
+        ],
+      },
+    });
+
+  it('nominal: an optional avatar field is valid', () => {
+    expect(
+      validateRulesetIntegrity(
+        withField({ id: 'avatar', type: 'avatar', label: { en: 'Photo' } }),
+      ),
+    ).toEqual([]);
+  });
+
+  it('edge: an avatar field may be conditionally visible', () => {
+    expect(
+      validateRulesetIntegrity(
+        withField({
+          id: 'avatar',
+          type: 'avatar',
+          visibleWhen: { '!!': [{ var: 'class' }] },
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it('failure: an avatar field cannot be required, defaulted or validated', () => {
+    expect(
+      validateRulesetIntegrity(
+        withField({
+          id: 'avatar',
+          type: 'avatar',
+          requiredWhen: true,
+          default: 'x',
+          validation: true,
+        }),
+      ),
+    ).toEqual([
+      'flow.steps[0].fields[1].requiredWhen is not allowed for avatar',
+      'flow.steps[0].fields[1].default is not allowed for avatar',
+      'flow.steps[0].fields[1].validation is not allowed for avatar',
     ]);
   });
 });

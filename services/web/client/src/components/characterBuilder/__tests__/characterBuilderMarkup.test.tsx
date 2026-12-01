@@ -39,6 +39,7 @@ vi.mock("@/components/ui/select", () => ({
 }));
 import messages from "@/../messages/fr.json";
 import { BuilderBreadcrumb } from "@/components/characterBuilder/BuilderBreadcrumb";
+import { BuilderFieldMessages } from "@/components/characterBuilder/BuilderFieldMessages";
 import { BuilderPageFields } from "@/components/characterBuilder/BuilderPageFields";
 import { buildBreadcrumb } from "@/lib/characterBuilder/builderNavigation";
 import { evaluateBuilder } from "@/lib/rulesetEngine/engine";
@@ -253,16 +254,46 @@ describe("character builder spells markup — FR-ruleset-character-builder (Spel
 });
 
 describe("character builder point buy — costs shown (FR-ruleset-character-builder)", () => {
-  it("nominal: each point-buy value shows its cost, and the help lists every cost", () => {
+  it("nominal: point buy is a − / + stepper with the next point cost and a budget gauge, methods are radios", () => {
     const html = renderPage({ abilityScores: { method: "pointBuy", scores: { strength: 13 } } }, "abilities");
 
-    expect(html).toContain("13 (5 pts)");
-    expect(html).toContain("8 (gratuit)");
+    expect(html).toContain('role="radiogroup" aria-label="Méthode de répartition"');
+    expect(html).toMatch(/<input[^>]*id="[^"]*-method-pointBuy"[^>]*checked=""/);
+    expect(html).toContain("Méthode de répartition");
+    expect(html).toContain("5 / 10 points dépensés · 5 restants");
+    expect(html).toContain('aria-valuenow="5"');
+    expect(html).toContain('aria-label="Augmenter strength"');
+    expect(html).toContain("+1 : 2 pts");
+    expect(html).toContain("coût 5 pts");
     expect(html).toContain("Coût de chaque valeur : 8 = 0, 13 = 5, 14 = 7, 15 = 9.");
   });
 
-  it("nominal: each score is a Chariot Select (no native select), named by its ability", () => {
-    const html = renderPage({ abilityScores: { method: "pointBuy", scores: { strength: 13 } } }, "abilities");
+  it("edge: + is disabled when the remaining points cannot pay the next step", () => {
+    const html = renderPage(
+      { abilityScores: { method: "pointBuy", scores: { strength: 14, constitution: 8, wisdom: 8 } } },
+      "abilities",
+    );
+
+    // 7 points spent out of 10: 15 costs 2 more, affordable. With wisdom at 13 too (12 spent), it is not.
+    expect(html).toMatch(/<button[^>]*aria-label="Augmenter strength"(?![^>]*disabled)/);
+    const tight = renderPage(
+      { abilityScores: { method: "pointBuy", scores: { strength: 14, constitution: 8, wisdom: 13 } } },
+      "abilities",
+    );
+    expect(tight).toMatch(
+      /<button[^>]*disabled=""[^>]*aria-label="Augmenter strength"|<button[^>]*aria-label="Augmenter strength"[^>]*disabled=""/,
+    );
+  });
+
+  it("edge: in standard array the value chips show what is placed", () => {
+    const html = renderPage({ abilityScores: { method: "standardArray", scores: { strength: 15 } } }, "abilities");
+
+    expect(html).toMatch(/line-through">15<\/span><span[^>]*>· strength<\/span>/);
+    expect(html).toContain('14</span><span class="sr-only"> (libre)');
+  });
+
+  it("nominal: each standard-array score is a Chariot Select (no native select), named by its ability", () => {
+    const html = renderPage({ abilityScores: { method: "standardArray", scores: { strength: 13 } } }, "abilities");
 
     expect(html).not.toContain("<select");
     expect(html).toMatch(/<button[^>]*role="combobox"[^>]*id="[^"]*-strength"/);
@@ -577,5 +608,129 @@ describe("character builder racial bonus — FR-ruleset-character-builder (Abili
 
     // Dwarf: constitution +2, shown while the base is still empty.
     expect(html).toMatch(/constitution<\/span><\/th>.*?\+2<\/td>/);
+  });
+});
+
+describe("character builder suggestion line — FR-ruleset-character-builder (Suggested values)", () => {
+  const renderLevel = (targetLevel: number, hideSuggestion: boolean) => {
+    const ruleset = structuredClone(fixtureRuleset);
+    const level = ruleset.flow.steps
+      .flatMap((step) => step.fields)
+      .find((candidate) => candidate.id === "targetLevel")!;
+    if (hideSuggestion) level.config = { ...level.config, hideSuggestion: true };
+    const answers = { targetLevel };
+    const evaluation = evaluateBuilder({
+      ruleset,
+      entries: fixtureEntries,
+      answers,
+      context: { mode: "creation", locale: "fr" },
+    });
+    return render(
+      <BuilderPageFields
+        page={evaluation.pages.find((candidate) => candidate.key === "class")!}
+        evaluation={evaluation}
+        answers={answers}
+        onAnswersChange={() => undefined}
+        entryLabel={(entryKey) => entryKey}
+        onGoToPage={() => undefined}
+      />,
+    );
+  };
+
+  it("nominal: a value different from the suggestion shows « Revenir à la suggestion »", () => {
+    expect(renderLevel(4, false)).toContain("Revenir à la suggestion");
+  });
+
+  it("edge: back on the suggested value, the line disappears", () => {
+    expect(renderLevel(1, false)).not.toContain("Revenir à la suggestion");
+  });
+
+  it("failure guard: config.hideSuggestion (target level) never shows the line", () => {
+    expect(renderLevel(4, true)).not.toContain("Revenir à la suggestion");
+  });
+});
+
+describe("character builder classes card and messages — FR-ruleset-character-builder (Multiclass in creation)", () => {
+  /** Class page of the fixture: class and second class with their levels in one `selectSlots` card. */
+  const renderClasses = (answers: BuilderAnswers) => {
+    const ruleset = structuredClone(fixtureRuleset);
+    const classStep = ruleset.flow.steps.find((step) => step.id === "class")!;
+    classStep.fields.push(
+      { id: "classLevels", type: "number", label: { en: "Levels", fr: "Niveaux dans cette classe" }, default: 1 },
+      { id: "secondClass", type: "entitySelect", label: { en: "Second class" }, source: { type: "class" } },
+      { id: "secondClassLevels", type: "number", label: { en: "Levels", fr: "Niveaux dans cette classe" }, default: 1 },
+    );
+    classStep.cards = [
+      {
+        id: "classes",
+        title: { en: "Classes", fr: "Classes et niveaux" },
+        fields: ["class", "classLevels", "secondClass", "secondClassLevels"],
+        selectSlots: [
+          { select: "class", fields: ["classLevels"] },
+          { select: "secondClass", fields: ["secondClassLevels"] },
+        ],
+      },
+    ];
+    const evaluation = evaluateBuilder({
+      ruleset,
+      entries: [
+        ...fixtureEntries,
+        { type: "class", key: "rogue", label: { en: "Rogue", fr: "Roublard" }, data: { hitDie: 8 } },
+      ],
+      answers,
+      context: { mode: "creation", locale: "fr" },
+    });
+    return render(
+      <BuilderPageFields
+        page={evaluation.pages.find((candidate) => candidate.key === "class")!}
+        evaluation={evaluation}
+        answers={answers}
+        onAnswersChange={() => undefined}
+        entryLabel={(entryKey) => entryKey}
+        onGoToPage={() => undefined}
+      />,
+    );
+  };
+
+  it("nominal: the classes are one checkbox list, the checked class levels field is labelled with its name", () => {
+    const html = renderClasses({ class: "fighter" });
+
+    expect(html).toContain("Classes et niveaux");
+    expect(html).toContain('role="group"');
+    expect(html).not.toContain('type="radio"');
+    expect(html).toContain(
+      '<label for="builder-class-classLevels" class="text-sm font-medium text-white">Guerrier</label>',
+    );
+    expect(html).not.toContain('id="builder-class-secondClassLevels"');
+    expect(html).not.toContain("Classe de départ");
+  });
+
+  it("edge: with two checked classes both levels fields share one row, the other classes are disabled", () => {
+    const html = renderClasses({ class: "fighter", secondClass: "wizard" });
+
+    expect(html).toMatch(
+      /<div class="flex min-w-0 flex-wrap gap-4">(?:(?!flex-wrap gap-4).)*builder-class-classLevels(?:(?!flex-wrap gap-4).)*builder-class-secondClassLevels/,
+    );
+    expect(html).toContain(">Magicien</label>");
+    expect(html).toMatch(/disabled=""[^>]*id="builder-class-class-rogue"/);
+  });
+
+  it("failure: a ruleset validation message replaces the generic « not allowed » text", () => {
+    const html = render(
+      <BuilderFieldMessages
+        domId="field"
+        issues={[
+          {
+            code: "validation-failed",
+            severity: "error",
+            fieldId: "abilityScores",
+            message: "Multiclasse : Roublard : Nécessite 13 en Dextérité.",
+          },
+        ]}
+      />,
+    );
+
+    expect(html).toContain("Multiclasse : Roublard : Nécessite 13 en Dextérité.");
+    expect(html).not.toContain("autorisée");
   });
 });

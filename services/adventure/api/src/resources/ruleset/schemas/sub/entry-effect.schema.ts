@@ -96,6 +96,14 @@ export class EntryGrant {
   when?: unknown;
 
   @ApiProperty({
+    required: false,
+    description:
+      'JSON Logic with `option`: only the options passing it are offered, read on the state before the grant choices',
+  })
+  @Prop({ type: mongoose.Schema.Types.Mixed })
+  optionsFilter?: unknown;
+
+  @ApiProperty({
     type: [EntryEffect],
     required: false,
     description:

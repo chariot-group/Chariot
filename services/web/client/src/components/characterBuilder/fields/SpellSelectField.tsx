@@ -9,6 +9,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { cn } from "@/lib/utils";
 import { TAB_COLORS } from "@/components/character/CharacterTabs";
 import CodexSpellSearchDialog from "@/components/character/tabContents/magic/CodexSpellSearchDialog";
+import { BuilderCardActions, BuilderResetButton } from "@/components/characterBuilder/BuilderResetButton";
 import { BuilderFieldFrame } from "@/components/characterBuilder/BuilderCard";
 import { BuilderFieldMessages } from "@/components/characterBuilder/BuilderFieldMessages";
 import { ManualSpellDialog } from "@/components/characterBuilder/fields/ManualSpellDialog";
@@ -81,11 +82,18 @@ export function SpellSelectField({
       title={field.label}
       subtitle={hint}
       aside={
-        field.expectedCount !== undefined ? (
-          <span aria-label={tBuilder("counterLabel", { count: spells.length, expected: field.expectedCount })}>
-            {tBuilder("counter", { count: spells.length, expected: field.expectedCount })}
-          </span>
-        ) : undefined
+        <BuilderCardActions>
+          {field.expectedCount !== undefined ? (
+            <span aria-label={tBuilder("counterLabel", { count: spells.length, expected: field.expectedCount })}>
+              {tBuilder("counter", { count: spells.length, expected: field.expectedCount })}
+            </span>
+          ) : null}
+          <BuilderResetButton
+            title={field.label}
+            canReset={spells.length > 0}
+            onReset={() => save([])}
+          />
+        </BuilderCardActions>
       }>
       {/* Always the same order; without the Codex, manual entry is the main action and stays fully available. */}
       <div className="flex flex-col gap-2 sm:flex-row">

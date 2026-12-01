@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  ArrayMinSize,
   ArrayNotEmpty,
   IsArray,
   IsBoolean,
@@ -166,6 +167,22 @@ export class BuilderFieldDto {
   @IsJsonLogic()
   readonly optionsFilter?: unknown;
 
+  @ApiPropertyOptional({
+    description:
+      'JSON Logic with `option`: options failing it are shown disabled',
+  })
+  @IsOptional()
+  @IsJsonLogic()
+  readonly optionsEnabled?: unknown;
+
+  @ApiPropertyOptional({
+    type: TranslatedLabel,
+    description: 'Message of a failed validation, `{var:path}` tokens resolved',
+  })
+  @IsOptional()
+  @IsTranslatedLabel()
+  readonly validationMessage?: TranslatedLabel;
+
   @ApiPropertyOptional({ description: 'JSON Logic' })
   @IsOptional()
   @IsJsonLogic()
@@ -185,6 +202,21 @@ export class StepRepeatDto {
   @ApiProperty({ description: 'JSON Logic or number' })
   @IsJsonLogic()
   readonly to: unknown;
+}
+
+/**
+ * Slot of a `selectSlots` card: a select field and the fields shown under its option once chosen.
+ * @see FR-ruleset-character-builder — Multiclass in creation
+ */
+export class StepCardSelectSlotDto {
+  @ApiProperty({ example: 'class' })
+  @Matches(IDENTIFIER_PATTERN)
+  readonly select: string;
+
+  @ApiProperty({ example: ['classLevels'] })
+  @IsArray()
+  @Matches(IDENTIFIER_PATTERN, { each: true })
+  readonly fields: string[];
 }
 
 /** Card grouping fields of a step under one title. @see FR-ruleset-character-builder — Flow */
@@ -207,6 +239,18 @@ export class StepCardDto {
   @ArrayNotEmpty()
   @Matches(IDENTIFIER_PATTERN, { each: true })
   readonly fields: string[];
+
+  @ApiPropertyOptional({
+    type: () => [StepCardSelectSlotDto],
+    description:
+      'Slot selects shown as one checkbox list, filled in slot order; each filled slot shows its fields',
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMinSize(2)
+  @ValidateNested({ each: true })
+  @Type(() => StepCardSelectSlotDto)
+  readonly selectSlots?: StepCardSelectSlotDto[];
 }
 
 export class BuilderStepDto {

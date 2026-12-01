@@ -1,6 +1,8 @@
 "use client";
 
+import { FIELD_WIDTH_CLASS, fieldRuns, fieldWidth } from "@/lib/characterBuilder/pageLayout";
 import { cn } from "@/lib/utils";
+import type { EvaluatedField } from "@/lib/rulesetEngine/types";
 
 /** Accent of the builder card headings (docs/design.md §5.3: section cards hold an accent-colored heading). */
 export const BUILDER_CARD_TITLE_CLASS = "text-lg font-semibold text-primary-light";
@@ -106,4 +108,45 @@ export function BuilderFieldFrame({
 /** Screen-reader mention of a required field (no visual asterisk, like the other forms). */
 export function RequiredMention({ required, label }: { required: boolean; label: string }) {
   return required ? <span className="sr-only"> ({label})</span> : null;
+}
+
+/**
+ * Fields of a step card in rows of the same width (FR-ruleset-character-builder — Field widths), each rendered as a
+ * sub-section of the card.
+ */
+export function BuilderFieldRows({
+  fields,
+  renderField,
+}: {
+  fields: EvaluatedField[];
+  renderField: (field: EvaluatedField, embedded: boolean) => React.ReactNode;
+}) {
+  // A photo opening the card sits beside the other fields, like the sheet « Personnage » edit card (docs/design.md
+  // §5.3.1): stacked on a phone, side by side from `sm`.
+  if (fields.length > 1 && fields[0].type === "avatar") {
+    return (
+      <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start">
+        <div className="shrink-0">{renderField(fields[0], true)}</div>
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <BuilderFieldRows
+            fields={fields.slice(1)}
+            renderField={renderField}
+          />
+        </div>
+      </div>
+    );
+  }
+  return fieldRuns(fields).map((run) => (
+    <div
+      key={run[0].id}
+      className="flex min-w-0 flex-wrap gap-4">
+      {run.map((field) => (
+        <div
+          key={field.id}
+          className={FIELD_WIDTH_CLASS[fieldWidth(field)]}>
+          {renderField(field, true)}
+        </div>
+      ))}
+    </div>
+  ));
 }

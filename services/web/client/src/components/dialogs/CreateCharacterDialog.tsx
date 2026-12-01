@@ -122,10 +122,7 @@ export function CreateCharacterDialog({
                 aria-label={t("createCharacterBuilderAriaLabel")}
                 className={CREATE_CHARACTER_BUILDER_BUTTON}
                 onClick={() => handleSelectType("builder")}>
-                <ScrollText
-                  className="text-primary-light"
-                  aria-hidden="true"
-                />
+                <ScrollText aria-hidden="true" />
                 {t("createCharacterBuilder")}
               </Button>
             ) : null}

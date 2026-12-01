@@ -45,6 +45,14 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
   const max = typeof field.config?.max === "number" ? field.config.max : undefined;
   const value = field.value === null || field.value === undefined ? "" : String(field.value);
   const placeholder = builderPlaceholder(field.type, field.placeholder, min, max);
+  // « Suggestion : … · Revenir à la suggestion » only when the answer differs from it, and never when the ruleset hides
+  // it (`config.hideSuggestion`, e.g. the target level: a starting value, not a suggestion).
+  const showSuggestion =
+    answered &&
+    hasSuggestion &&
+    field.type !== "text" &&
+    field.config?.hideSuggestion !== true &&
+    String(answer) !== String(field.suggestion);
 
   const control = () => {
     if (field.type === "computed" && field.locked) {
@@ -117,7 +125,7 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
       </label>
       {control()}
       {/* Under the field, never next to it: the field keeps its width when the player types. */}
-      {answered && hasSuggestion && field.type !== "text" ? (
+      {showSuggestion ? (
         <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
           <span>{t("suggested", { value: String(field.suggestion) })}</span>
           {!field.locked ? (

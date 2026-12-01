@@ -6,6 +6,7 @@ import {
   isBuilderReturnPath,
   saveBuilderReturnPath,
   takeBuilderReturnPath,
+  withoutLocalePrefix,
 } from "@/lib/characterBuilder/builderReturn";
 
 /**
@@ -74,5 +75,23 @@ describe("builder return page", () => {
     expect(cancel).toContain("if (fromBuilder)");
     expect(cancel).toContain("router.replace(takeBuilderReturnPath(window.sessionStorage) ?? fallback)");
     expect(cancel.indexOf("if (fromBuilder)")).toBeLessThan(cancel.indexOf("router.back()"));
+  });
+});
+
+describe("builder return page for the locale-aware router — FR-ruleset-character-builder (« Cancel »)", () => {
+  it("nominal: the saved page loses its locale prefix (never /fr/fr/…, a page not found)", () => {
+    expect(withoutLocalePrefix("/fr/characters/abc?tab=magic")).toBe("/characters/abc?tab=magic");
+    expect(withoutLocalePrefix("/es/campaigns/c1/groups/g1")).toBe("/campaigns/c1/groups/g1");
+  });
+
+  it("edge: a path without locale, or starting with a locale-like word, is kept", () => {
+    expect(withoutLocalePrefix("/characters/abc")).toBe("/characters/abc");
+    expect(withoutLocalePrefix("/friends")).toBe("/friends");
+    expect(withoutLocalePrefix("/en")).toBe("/");
+    expect(withoutLocalePrefix("/en?x=1")).toBe("/?x=1");
+  });
+
+  it("failure guard: without saved page there is nothing to strip (the default destination applies)", () => {
+    expect(takeBuilderReturnPath(memoryStorage())).toBeNull();
   });
 });

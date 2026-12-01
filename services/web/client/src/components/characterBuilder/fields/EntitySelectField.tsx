@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { BuilderFieldFrame, RequiredMention } from "@/components/characterBuilder/BuilderCard";
+import { BuilderCardActions, BuilderResetButton } from "@/components/characterBuilder/BuilderResetButton";
 import { BuilderFieldMessages } from "@/components/characterBuilder/BuilderFieldMessages";
 import { BuilderOptionList } from "@/components/characterBuilder/fields/BuilderOptionList";
 import { fieldMessageIds, hasError, type BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
@@ -12,7 +13,7 @@ import { toggleKey } from "@/lib/characterBuilder/builderAnswers";
  * whatever the number of options.
  * @see FR-ruleset-character-builder — Web builder UI (Fields, Layout)
  */
-export function EntitySelectField({ field, issues, domId, onAnswer, embedded }: BuilderFieldProps) {
+export function EntitySelectField({ field, answer, issues, domId, onAnswer, embedded }: BuilderFieldProps) {
   const t = useTranslations("characterBuilder");
   const options = field.options ?? [];
   const describedBy = fieldMessageIds(domId, issues, field.help);
@@ -41,11 +42,19 @@ export function EntitySelectField({ field, issues, domId, onAnswer, embedded }: 
         </>
       }
       aside={
-        multiple && field.expectedCount !== undefined ? (
-          <span aria-label={t("counterLabel", { count: selected.length, expected: field.expectedCount })}>
-            {t("counter", { count: selected.length, expected: field.expectedCount })}
-          </span>
-        ) : undefined
+        <BuilderCardActions>
+          {multiple && field.expectedCount !== undefined ? (
+            <span aria-label={t("counterLabel", { count: selected.length, expected: field.expectedCount })}>
+              {t("counter", { count: selected.length, expected: field.expectedCount })}
+            </span>
+          ) : null}
+          {/* A multiple choice is emptied explicitly; a single choice goes back to no answer. */}
+          <BuilderResetButton
+            title={field.label}
+            canReset={multiple ? selected.length > 0 : answer !== undefined && answer !== null}
+            onReset={() => onAnswer(multiple ? [] : undefined)}
+          />
+        </BuilderCardActions>
       }>
       <BuilderOptionList
         name={domId}

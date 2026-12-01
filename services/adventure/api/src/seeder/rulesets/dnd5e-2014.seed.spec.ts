@@ -18,8 +18,18 @@ describe('FR-ruleset-character-builder — dnd5e-2014 seed', () => {
     expect(ruleset).toMatchObject({
       key: 'dnd5e-2014',
       gameSystem: 'DND_5E',
-      version: 13,
+      version: 23,
     });
+  });
+
+  it('nominal: the Details page opens its « Identité » card with the optional photo', () => {
+    const details = ruleset.flow.steps.find((step) => step.id === 'details');
+    const avatar = details?.fields.find((field) => field.type === 'avatar');
+    expect(avatar).toMatchObject({ id: 'avatar' });
+    expect(avatar?.requiredWhen).toBeUndefined();
+    expect(
+      details?.cards?.find((card) => card.id === 'identity')?.fields[0],
+    ).toBe('avatar');
   });
 
   it('nominal: the seed folder is discovered by the import loader', () => {
@@ -64,6 +74,38 @@ describe('FR-ruleset-character-builder — dnd5e-2014 seed', () => {
           ),
       )
       .map((s) => s.key);
+    expect(broken).toEqual([]);
+  });
+
+  it('failure guard: packs A and B stay in line with Choix manuel (same fixed items, given keys from its lines)', () => {
+    type Grant = { id: string; kind?: string; from: { keys?: string[] } };
+    const packs = entries.filter((e) => e.type === 'equipment-pack');
+    const broken = packs
+      .filter((e) => /-equipment-pack-[ab]$/.test(e.key))
+      .flatMap((pack) => {
+        const manual = packs.find(
+          (e) =>
+            e.parentKey === pack.parentKey &&
+            !/-equipment-pack-[ab]$/.test(e.key),
+        );
+        if (!manual) return [`${pack.key}: no Choix manuel`];
+        const lineKeys = new Set(
+          ((manual.grants ?? []) as Grant[]).flatMap((g) => g.from.keys ?? []),
+        );
+        const problems: string[] = [];
+        if (JSON.stringify(pack.effects) !== JSON.stringify(manual.effects)) {
+          problems.push(`${pack.key}: fixed items differ`);
+        }
+        ((pack.grants ?? []) as Grant[])
+          .filter((g) => g.kind === 'give')
+          .flatMap((g) => g.from.keys ?? [])
+          .filter((key) => !lineKeys.has(key))
+          .forEach((key) =>
+            problems.push(`${pack.key}: ${key} not offered manually`),
+          );
+        return problems;
+      });
+    expect(packs.filter((e) => e.key.endsWith('-pack-a'))).toHaveLength(13);
     expect(broken).toEqual([]);
   });
 

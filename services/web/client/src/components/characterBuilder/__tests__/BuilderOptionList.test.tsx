@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
 import messages from "@/../messages/fr.json";
-import { BuilderOptionList } from "@/components/characterBuilder/fields/BuilderOptionList";
+import { BuilderOptionList, optionSections } from "@/components/characterBuilder/fields/BuilderOptionList";
 import { skillGrantMastery } from "@/lib/characterBuilder/skillGrant";
 import type { ResolvedEntry } from "@/lib/rulesetEngine/types";
 
@@ -152,6 +152,50 @@ describe("BuilderOptionList skill pastilles — FR-ruleset-character-builder (Sk
     );
   });
 
+  it("edge: an option disabled by the rules shows its reason, a hint shows under any option", () => {
+    const html = renderToStaticMarkup(
+      <NextIntlClientProvider
+        locale="fr"
+        messages={messages}>
+        <BuilderOptionList
+          name="skills"
+          options={[
+            { ...skill("athletics", "Athlétisme"), hint: "Nécessite 13 en Force" },
+            { ...skill("perception", "Perception"), disabled: true, disabledReason: "Nécessite 13 en Sagesse" },
+          ]}
+          selected={[]}
+          multiple={false}
+          onChange={() => undefined}
+        />
+      </NextIntlClientProvider>,
+    );
+
+    expect(card(html, "athletics")).toContain("Nécessite 13 en Force");
+    expect(card(html, "athletics")).not.toContain('disabled=""');
+    expect(card(html, "perception")).toContain("Nécessite 13 en Sagesse");
+    expect(card(html, "perception")).toMatch(/<input[^>]*disabled=""/);
+  });
+
+  it("edge: an option not advised stays selectable and shows its reason as a warning", () => {
+    const html = renderToStaticMarkup(
+      <NextIntlClientProvider
+        locale="fr"
+        messages={messages}>
+        <BuilderOptionList
+          name="skills"
+          options={[{ ...skill("druid", "Druide"), warning: "Nécessite 13 en Sagesse" }]}
+          selected={[]}
+          multiple={false}
+          onChange={() => undefined}
+        />
+      </NextIntlClientProvider>,
+    );
+
+    expect(card(html, "druid")).toContain("Avertissement : </span>Nécessite 13 en Sagesse");
+    expect(card(html, "druid")).toContain("text-yellow");
+    expect(card(html, "druid")).not.toContain('disabled=""');
+  });
+
   it("failure: a skill grant without a numeric `set` effect falls back to proficiency", () => {
     expect(skillGrantMastery({ fromType: "skill", effects: [] })).toBe(2);
     expect(
@@ -203,5 +247,87 @@ describe("BuilderOptionList details — FR-ruleset-character-builder (Layout: de
     expect(html).toMatch(/<button[^>]*aria-label="Détails : Perception"/);
     // Closed popover: the facts are not rendered in the card.
     expect(html).not.toContain("Sagesse");
+  });
+});
+
+describe("BuilderOptionList sections — FR-ruleset-character-builder (Option sections)", () => {
+  const tool = (key: string, label: string, section?: string): ResolvedEntry => ({
+    type: "tool",
+    key,
+    label,
+    tags: [],
+    data: {},
+    ...(section ? { section } : {}),
+  });
+  const renderTools = (toolOptions: ResolvedEntry[], selected: string[] = []) =>
+    renderToStaticMarkup(
+      <NextIntlClientProvider
+        locale="fr"
+        messages={messages}>
+        <BuilderOptionList
+          name="tools"
+          options={toolOptions}
+          selected={selected}
+          multiple
+          maxSelected={1}
+          onChange={() => undefined}
+        />
+      </NextIntlClientProvider>,
+    );
+
+  it("nominal: tools of two categories are grouped under named sub-headings, in order", () => {
+    const html = renderTools([
+      tool("brewers-supplies", "Matériel de brasseur", "Outils d'artisan"),
+      tool("lute", "Luth", "Instruments de musique"),
+      tool("smiths-tools", "Outils de forgeron", "Outils d'artisan"),
+    ]);
+
+    expect(html).toContain('role="group" aria-labelledby="tools-section-0"');
+    expect(html).toContain('id="tools-section-0"');
+    expect(html.indexOf("Outils d&#x27;artisan")).toBeLessThan(html.indexOf("Instruments de musique"));
+    // Both artisan tools sit in the first section, before the musical instruments heading.
+    expect(html.indexOf("Outils de forgeron")).toBeLessThan(html.indexOf("Instruments de musique"));
+  });
+
+  it("edge: a single section shows no sub-heading; options without section come last", () => {
+    expect(renderTools([tool("a", "A", "Elfe"), tool("b", "B", "Elfe")])).not.toContain("tools-section-");
+
+    const html = renderTools([tool("x", "Sans catégorie"), tool("lute", "Luth", "Instruments de musique")]);
+    expect(html.indexOf("Luth")).toBeLessThan(html.indexOf("Sans catégorie"));
+  });
+
+  it("failure guard: the imposed count disables options across sections", () => {
+    const html = renderTools(
+      [
+        tool("brewers-supplies", "Matériel de brasseur", "Outils d'artisan"),
+        tool("lute", "Luth", "Instruments de musique"),
+      ],
+      ["brewers-supplies"],
+    );
+    const lute = html.slice(html.lastIndexOf("<li", html.indexOf('id="tools-lute"')));
+    expect(lute.slice(0, lute.indexOf("</li>"))).toContain("disabled");
+  });
+});
+
+describe("optionSections", () => {
+  it("nominal: groups by section in order of first option, untitled last", () => {
+    const entry = (key: string, section?: string): ResolvedEntry => ({
+      type: "t",
+      key,
+      label: key,
+      tags: [],
+      data: {},
+      ...(section ? { section } : {}),
+    });
+    expect(
+      optionSections([entry("a", "S1"), entry("x"), entry("b", "S2"), entry("c", "S1")]).map((section) => [
+        section.label,
+        section.options.map((option) => option.key),
+      ]),
+    ).toEqual([
+      ["S1", ["a", "c"]],
+      ["S2", ["b"]],
+      [undefined, ["x"]],
+    ]);
   });
 });

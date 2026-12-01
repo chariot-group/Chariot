@@ -26,7 +26,7 @@ const fighterAnswers: BuilderAnswers = {
   race: "dwarf",
   identityChoices: { "dwarf-subrace": ["hill-dwarf"] },
   class: "fighter",
-  targetLevel: 1,
+  classLevels: 1,
   skillChoices: { "fighter-skills": ["athletics", "perception"] },
   otherChoices: { "fighter-fighting-style": ["fighting-style-archery"] },
   abilityScores: {
@@ -96,10 +96,20 @@ describe("dnd5e-2014 seed on the generic engine — FR-ruleset-character-builder
     expect(progression).toEqual({ level: 1, experience: 0 });
   });
 
+  it("edge: the optional photo opens the Details « Identité » card, never blocks the page and is not projected", () => {
+    const result = evaluate(fighterAnswers);
+    const details = result.pages.find((page) => page.stepId === "details");
+    expect(details?.fields[0]).toMatchObject({ id: "avatar", type: "avatar", required: false, value: null });
+    expect(details?.cards.find((card) => card.id === "identity")?.fields[0]).toBe("avatar");
+    expect(details?.complete).toBe(true);
+    expect(result.issues.filter((issue) => issue.fieldId === "avatar")).toEqual([]);
+    expect(result.sheet).not.toHaveProperty("avatar");
+  });
+
   it("edge: a level-5 Fighter gets the subclass grant on page 3 and the ASI grant on page 4", () => {
     const result = evaluate({
       ...fighterAnswers,
-      targetLevel: 5,
+      classLevels: 5,
       levelChoices: { "3": { "fighter-subclass": ["battle-master"] } },
     });
 
@@ -117,7 +127,7 @@ describe("dnd5e-2014 seed on the generic engine — FR-ruleset-character-builder
   it("edge: the same ability score improvement taken at levels 4 and 6 offers its ability choice twice", () => {
     const result = evaluate({
       ...fighterAnswers,
-      targetLevel: 6,
+      classLevels: 6,
       levelChoices: {
         "4": { "fighter-asi-4": ["asi-plus-two"], "asi-plus-two-ability": ["strength"] },
         "6": { "fighter-asi-6": ["asi-plus-two"], "asi-plus-two-ability": ["dexterity"] },
@@ -129,7 +139,7 @@ describe("dnd5e-2014 seed on the generic engine — FR-ruleset-character-builder
   });
 
   it("edge: a Fighter 4 / Rogue 1 only gets the multiclass proficiencies of the rogue", () => {
-    const result = evaluate({ ...fighterAnswers, targetLevel: 5, levelClass: { "5": "rogue" } });
+    const result = evaluate({ ...fighterAnswers, classLevels: 5, levelClass: { "5": "rogue" } });
     const { stats } = sheet(result);
 
     expect(errors(result)).toEqual([]);
@@ -149,7 +159,7 @@ describe("dnd5e-2014 seed on the generic engine — FR-ruleset-character-builder
   });
 
   it("edge: in levelUp mode the saved creation is replayed and only the new level is shown", () => {
-    const savedAnswers = { ...fighterAnswers, targetLevel: 4, hitPoints: { "2": 6, "3": 6, "4": 6 } };
+    const savedAnswers = { ...fighterAnswers, classLevels: 4, hitPoints: { "2": 6, "3": 6, "4": 6 } };
     const result = evaluateBuilder({
       ruleset,
       entries,
@@ -164,28 +174,53 @@ describe("dnd5e-2014 seed on the generic engine — FR-ruleset-character-builder
     expect(sheet(result).stats.maxHitPoints).toBe(14 + 27 + 4);
   });
 
-  it("failure: a second class without 13 in its primary ability is refused", () => {
-    const result = evaluate({ ...fighterAnswers, targetLevel: 2, levelClass: { "2": "wizard" } });
+  it("failure: a second class without 13 in its primary ability is taken with a warning naming its prerequisite", () => {
+    const result = evaluate({ ...fighterAnswers, classLevels: 2, levelClass: { "2": "wizard" } });
+    const options = result.pages
+      .find((page) => page.key === "level-up:2")
+      ?.fields.find((candidate) => candidate.id === "levelClass")?.options;
+    const wizard = options?.find((option) => option.key === "wizard");
 
+    expect(options?.find((option) => option.key === "fighter")?.warning).toBeUndefined();
+    expect(wizard?.disabled).toBeUndefined();
+    expect(wizard?.warning).toBe("Nécessite 13 en Intelligence");
     expect(result.issues).toContainEqual(
-      expect.objectContaining({ code: "validation-failed", fieldId: "levelClass", index: 2, severity: "error" }),
+      expect.objectContaining({
+        code: "validation-failed",
+        severity: "warning",
+        fieldId: "levelClass",
+        index: 2,
+        message: "Magicien : Nécessite 13 en Intelligence",
+      }),
     );
+    expect(sheet(result).class.map(({ name, level }) => ({ name, level }))).toEqual([
+      { name: "Fighter", level: 1 },
+      { name: "Wizard", level: 1 },
+    ]);
   });
 
-  it("failure: a third class is refused", () => {
+  it("failure: a third class is not offered", () => {
     const result = evaluate({
       ...fighterAnswers,
       abilityScores: {
         method: "standardArray",
         scores: { strength: 15, dexterity: 13, constitution: 12, intelligence: 14, wisdom: 8, charisma: 10 },
       },
-      targetLevel: 3,
+      classLevels: 3,
       levelClass: { "2": "rogue", "3": "wizard" },
     });
 
-    expect(result.issues).not.toContainEqual(expect.objectContaining({ code: "validation-failed", index: 2 }));
+    const levelOptions = (level: number) =>
+      result.pages
+        .find((page) => page.key === `level-up:${level}`)
+        ?.fields.find((candidate) => candidate.id === "levelClass")
+        ?.options?.map((option) => option.key);
+
+    // Level 2: the rogue (13 in Dexterity) is offered; level 3: only the two classes already taken.
+    expect(levelOptions(2)).toContain("rogue");
+    expect(levelOptions(3)?.sort()).toEqual(["fighter", "rogue"]);
     expect(result.issues).toContainEqual(
-      expect.objectContaining({ code: "validation-failed", fieldId: "levelClass", index: 3 }),
+      expect.objectContaining({ code: "answer-dropped", fieldId: "levelClass", index: 3 }),
     );
   });
 });
@@ -226,7 +261,7 @@ describe("dnd5e-2014 spellcasting on the generic engine — FR-ruleset-character
       race: "elf",
       identityChoices: { "elf-subrace": ["high-elf"] },
       class: "wizard",
-      targetLevel: 3,
+      classLevels: 3,
       abilityScores: scores([13, 14, 12, 15, 10, 8]),
       racialCantrip: [spell("Light", 0)],
       cantrips: [spell("Fire Bolt", 0), spell("Mage Hand", 0), spell("Prestidigitation", 0)],
@@ -253,7 +288,7 @@ describe("dnd5e-2014 spellcasting on the generic engine — FR-ruleset-character
     const result = evaluate({
       ...casterBase,
       class: "cleric",
-      targetLevel: 1,
+      classLevels: 1,
       abilityScores: scores([13, 10, 14, 8, 15, 12]),
     });
 
@@ -267,7 +302,7 @@ describe("dnd5e-2014 spellcasting on the generic engine — FR-ruleset-character
     const result = evaluate({
       ...casterBase,
       class: "paladin",
-      targetLevel: 5,
+      classLevels: 5,
       abilityScores: scores([15, 8, 12, 10, 13, 14]),
       levelClass: { "3": "sorcerer", "4": "sorcerer", "5": "sorcerer" },
       levelSpells: { "2": [spell("Bless", 1)], "5": [spell("Mirror Image", 2)] },
@@ -284,7 +319,7 @@ describe("dnd5e-2014 spellcasting on the generic engine — FR-ruleset-character
     const result = evaluate({
       ...casterBase,
       class: "warlock",
-      targetLevel: 3,
+      classLevels: 3,
       abilityScores: scores([8, 13, 12, 10, 14, 15]),
       spells: [spell("Hex", 1)],
       levelClass: { "3": "sorcerer" },
@@ -297,10 +332,25 @@ describe("dnd5e-2014 spellcasting on the generic engine — FR-ruleset-character
     ]);
   });
 
+  it("edge: a level without new spell shows no spell choice (never « 0 / 0 »)", () => {
+    // Ranger: 3 spells known at levels 3 and 4, so level 4 learns none.
+    const result = evaluate({
+      ...casterBase,
+      class: "ranger",
+      classLevels: 4,
+      abilityScores: scores([12, 15, 13, 8, 14, 10]),
+    });
+    const levelFields = (level: number) =>
+      result.pages.find((page) => page.key === `level-up:${level}`)?.fields.map((field) => field.id);
+
+    expect(levelFields(3)).toContain("levelSpells");
+    expect(levelFields(4)).not.toContain("levelSpells");
+  });
+
   it("edge: a Fighter 3 Eldritch Knight gets a fighter block with INT and 2 level-1 slots", () => {
     const result = evaluate({
       ...fighterAnswers,
-      targetLevel: 3,
+      classLevels: 3,
       abilityScores: scores([15, 13, 14, 12, 10, 8]),
       levelChoices: { "3": { "fighter-subclass": ["eldritch-knight"] } },
       levelCantrips: { "3": [spell("Booming Blade", 0), spell("Light", 0)] },
@@ -322,5 +372,271 @@ describe("dnd5e-2014 spellcasting on the generic engine — FR-ruleset-character
     const result = evaluate({ ...fighterAnswers, race: "human", identityChoices: {} });
 
     expect(result.sheet.spellcasting).toEqual([]);
+  });
+});
+
+describe("dnd5e-2014 equipment packs — FR-ruleset-character-builder (Equipment page)", () => {
+  const withoutEquipment: BuilderAnswers = Object.fromEntries(
+    Object.entries(fighterAnswers).filter(([fieldId]) => !fieldId.startsWith("equipment")),
+  );
+  const equipmentPage = (result: BuilderEvaluation) => result.pages.find((page) => page.key === "equipment");
+  const packField = (result: BuilderEvaluation) =>
+    equipmentPage(result)?.fields.find((field) => field.id === "equipmentPack");
+  const choiceGrants = (result: BuilderEvaluation) =>
+    equipmentPage(result)?.fields.find((field) => field.id === "equipmentChoices")?.grants ?? [];
+
+  it("nominal: a Fighter is offered Pack A (suggested), Pack B and Choix manuel; Pack A gives its contents", () => {
+    const result = evaluate(withoutEquipment);
+    const field = packField(result);
+
+    expect(field?.options?.map((option) => option.label)).toEqual(["Pack A", "Pack B", "Choix manuel"]);
+    expect(field?.value).toBe("fighter-equipment-pack-a");
+    expect(field?.options?.[0].hint).toContain("Cotte de mailles");
+    // Given lines are never choice cards; the martial weapon of « une arme de guerre et un bouclier » stays a choice.
+    expect(choiceGrants(result).map((grant) => grant.id)).toEqual(["fighter-martial-1"]);
+    // A given line never raises a count issue.
+    expect(result.issues.filter((issue) => issue.grantId?.endsWith("-pack-a"))).toEqual([]);
+    const equipment = sheet(result).treasure.equipment;
+    expect(equipment).toContain("Cotte de mailles");
+    expect(equipment).toContain("Sac d'exploration souterraine");
+    expect(equipment).not.toContain("Sac d'explorateur");
+  });
+
+  it("edge: Choix manuel shows every line; a Rogue third pack (explorer's) is only offered there", () => {
+    const manual = evaluate({ ...withoutEquipment, equipmentPack: "fighter-starting-equipment" });
+    expect(choiceGrants(manual).map((grant) => grant.id)).toEqual([
+      "fighter-equipment-armor",
+      "fighter-equipment-weapons",
+      "fighter-equipment-ranged",
+      "fighter-pack",
+    ]);
+
+    const packs = entries.filter((entry) => entry.type === "equipment-pack" && entry.parentKey === "rogue");
+    const given = (key: string) =>
+      packs.find((entry) => entry.key === key)?.grants?.flatMap((grant) => grant.from.keys ?? []) ?? [];
+    expect(given("rogue-equipment-pack-a")).not.toContain("explorers-pack");
+    expect(given("rogue-equipment-pack-b")).not.toContain("explorers-pack");
+    expect(given("rogue-starting-equipment")).toContain("explorers-pack");
+  });
+
+  it("failure: switching from Choix manuel to Pack B drops the line answers with a warning, never applied", () => {
+    const result = evaluate({
+      ...withoutEquipment,
+      equipmentPack: "fighter-equipment-pack-b",
+      equipmentChoices: {
+        "fighter-equipment-armor": ["fighter-equipment-chain-mail"],
+      },
+    });
+
+    expect(result.issues).toContainEqual(
+      expect.objectContaining({
+        fieldId: "equipmentChoices",
+        code: "answer-dropped",
+        grantId: "fighter-equipment-armor",
+      }),
+    );
+    expect(sheet(result).treasure.equipment).not.toContain("Cotte de mailles");
+    expect(errors(result).filter((issue) => issue.fieldId?.startsWith("equipment"))).toEqual([]);
+  });
+});
+
+describe("dnd5e-2014 level gains — FR-ruleset-character-builder (Fields: levelGains)", () => {
+  const gains = (result: BuilderEvaluation, level: number) =>
+    result.pages.find((page) => page.key === `level-up:${level}`)?.fields.find((field) => field.id === "levelGains")
+      ?.gains;
+  const featureLabels = (result: BuilderEvaluation, level: number) =>
+    gains(result, level)?.features.map((feature) => feature.label);
+
+  it("nominal: each level page starts with what the level brings, before its choices", () => {
+    const result = evaluate({ ...fighterAnswers, classLevels: 5 });
+    const page2 = result.pages.find((page) => page.key === "level-up:2");
+
+    expect(page2?.fields[0]).toMatchObject({ id: "levelGains", label: "Ce que tu gagnes au niveau 2" });
+    expect(featureLabels(result, 2)).toEqual(["Fougue"]);
+    expect(gains(result, 2)?.features[0].description).toBeTruthy();
+    expect(gains(result, 2)?.facts).toEqual([{ id: "hitDie", label: "Dé de vie", format: "die", value: 10 }]);
+    expect(featureLabels(result, 5)).toEqual(["Attaque supplémentaire"]);
+    expect(gains(result, 5)?.facts).toContainEqual({
+      id: "proficiencyBonus",
+      label: "Bonus de maîtrise",
+      format: "bonus",
+      value: 3,
+      previous: 2,
+    });
+    expect(gains(result, 4)?.facts.map((fact) => fact.id)).toEqual(["hitDie"]);
+    expect(errors(result)).toEqual([]);
+  });
+
+  it("edge: a class taken in multiclass and a subclass chosen on the page show their own gains, once", () => {
+    const result = evaluate({
+      ...fighterAnswers,
+      classLevels: 4,
+      levelClass: { "4": "rogue" },
+      levelChoices: { "3": { "fighter-subclass": ["champion"] } },
+    });
+
+    const rogue = gains(result, 4);
+    expect(rogue?.entries.map(({ entry }) => entry.key)).toEqual(["rogue"]);
+    const factIds = rogue?.entries[0].facts.map((fact) => fact.id);
+    expect(factIds).toContain("armors");
+    expect(factIds).not.toContain("savingThrows");
+    expect(rogue?.features.map((feature) => feature.key)).toEqual(
+      expect.arrayContaining(["sneak-attack", "rogue-expertise", "thieves-cant-feature"]),
+    );
+    expect(rogue?.facts.find((fact) => fact.id === "hitDie")?.value).toBe(8);
+    // Level 3: the subclass chosen on the page brings its level-3 feature, labelled with the subclass.
+    const champion = gains(result, 3)?.features.find((feature) => feature.via === "Champion");
+    expect(champion?.label).toBe("Critique amélioré");
+    // A feature gained on an earlier page is never repeated.
+    const all = [2, 3, 4].flatMap((level) => gains(result, level)?.features.map((feature) => feature.key) ?? []);
+    expect(new Set(all).size).toBe(all.length);
+  });
+
+  it("failure: a level page with no new feature lists no feature, and a class already taken is not new", () => {
+    const result = evaluate({ ...fighterAnswers, classLevels: 4 });
+
+    expect(gains(result, 4)?.features.map((feature) => feature.label)).not.toContain("Fougue");
+    expect(gains(result, 4)?.entries).toEqual([]);
+    expect(gains(result, 2)?.entries).toEqual([]);
+  });
+});
+
+describe("dnd5e-2014 level page titles — FR-ruleset-character-builder (Pages and breadcrumb)", () => {
+  const levelTitles = (result: BuilderEvaluation) =>
+    result.pages.filter((page) => page.stepId === "level-up").map((page) => page.title);
+
+  it("nominal: each level page title names its level (page heading and summary cards)", () => {
+    expect(levelTitles(evaluate({ ...fighterAnswers, classLevels: 4 }))).toEqual([
+      "Montée au niveau 2",
+      "Montée au niveau 3",
+      "Montée au niveau 4",
+    ]);
+  });
+
+  it("edge: in levelUp mode the only level page names the new level", () => {
+    const result = evaluateBuilder({
+      ruleset,
+      entries,
+      savedAnswers: { ...fighterAnswers, classLevels: 4 },
+      answers: {},
+      context: { mode: "levelUp", locale: "fr", currentLevel: 4, targetLevel: 5 },
+    });
+
+    expect(levelTitles(result)).toEqual(["Montée au niveau 5"]);
+  });
+
+  it("failure: no page title keeps a raw {repeat.index} token", () => {
+    const result = evaluate({ ...fighterAnswers, classLevels: 3 });
+
+    expect(result.pages.filter((page) => /\{.*\}/.test(page.title))).toEqual([]);
+  });
+});
+
+describe("dnd5e-2014 expertise — FR-ruleset-character-builder (Expertise, Grant optionsFilter)", () => {
+  const rogueAnswers: BuilderAnswers = {
+    ...fighterAnswers,
+    race: "human",
+    identityChoices: {},
+    class: "rogue",
+    background: "charlatan",
+    otherChoices: {},
+    equipmentPack: undefined,
+    equipmentChoices: {},
+  };
+  const skillGrant = (result: BuilderEvaluation, grantId: string) =>
+    result.pages
+      .find((page) => page.key === "skills")
+      ?.fields.find((field) => field.id === "skillChoices")
+      ?.grants?.find((grant) => grant.id === grantId);
+  const expertiseOptions = (result: BuilderEvaluation) =>
+    skillGrant(result, "rogue-expertise-1")
+      ?.options.map((option) => option.key)
+      .sort();
+
+  it("nominal: a level-1 Rogue is offered only its mastered skills", () => {
+    const result = evaluate({
+      ...rogueAnswers,
+      skillChoices: { "rogue-skills": ["acrobatics", "stealth", "perception", "insight"] },
+    });
+
+    expect(expertiseOptions(result)).toEqual(
+      ["acrobatics", "deception", "insight", "perception", "sleight-of-hand", "stealth"].sort(),
+    );
+  });
+
+  it("edge: unchecking a class skill drops the expertise taken on it, which keeps proficiency only", () => {
+    const result = evaluate({
+      ...rogueAnswers,
+      skillChoices: {
+        "rogue-skills": ["acrobatics", "insight", "perception", "investigation"],
+        "rogue-expertise-1": ["stealth", "deception"],
+      },
+    });
+
+    expect(expertiseOptions(result)).not.toContain("stealth");
+    expect(
+      result.issues.some(
+        (issue) =>
+          issue.code === "answer-dropped" && issue.grantId === "rogue-expertise-1" && issue.message === "stealth",
+      ),
+    ).toBe(true);
+    expect(sheet(result).stats.masteries).toMatchObject({ deception: 3 });
+    expect((sheet(result).stats.masteries as Record<string, number>).stealth ?? 0).toBeLessThan(2);
+  });
+
+  it("edge: in creation a Bard 3 finds its Expertise on the Skills page, after its class skills", () => {
+    const result = evaluate({
+      ...rogueAnswers,
+      class: "bard",
+      classLevels: 3,
+      skillChoices: { "bard-skills": ["arcana", "history", "performance"] },
+    });
+
+    expect(levelGrants(result, 3)).not.toContain("bard-expertise-3");
+    expect(
+      skillGrant(result, "bard-expertise-3")
+        ?.options.map((option) => option.key)
+        .sort(),
+    ).toEqual(["arcana", "deception", "history", "performance", "sleight-of-hand"]);
+  });
+
+  it("edge: in levelUp mode the Bard 3 Expertise stays on the level page, with the skills already mastered", () => {
+    const result = evaluateBuilder({
+      ruleset,
+      entries,
+      savedAnswers: {
+        ...rogueAnswers,
+        class: "bard",
+        classLevels: 2,
+        skillChoices: { "bard-skills": ["arcana", "history", "performance"] },
+      },
+      answers: {},
+      context: { mode: "levelUp", locale: "fr", currentLevel: 2, targetLevel: 3 },
+    });
+    const expertise = result.pages
+      .find((page) => page.key === "level-up:3")
+      ?.fields.find((field) => field.id === "levelChoices")
+      ?.grants?.find((grant) => grant.id === "bard-expertise-3");
+
+    expect(expertise?.options.map((option) => option.key).sort()).toEqual([
+      "arcana",
+      "deception",
+      "history",
+      "performance",
+      "sleight-of-hand",
+    ]);
+  });
+
+  it("failure: an expertise on a skill never mastered is never applied, even with its own effect", () => {
+    const result = evaluate({
+      ...rogueAnswers,
+      skillChoices: {
+        "rogue-skills": ["acrobatics", "insight", "perception", "investigation"],
+        "rogue-expertise-1": ["athletics", "deception"],
+      },
+    });
+
+    expect(expertiseOptions(result)).not.toContain("athletics");
+    expect((sheet(result).stats.masteries as Record<string, number>).athletics ?? 0).toBe(0);
   });
 });

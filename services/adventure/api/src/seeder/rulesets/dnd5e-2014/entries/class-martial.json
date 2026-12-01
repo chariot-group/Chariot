@@ -14,6 +14,7 @@
     },
     "tags": ["class"],
     "data": {
+      "multiclassPrerequisite": {"en": "Requires 13 Strength", "fr": "Nécessite 13 en Force", "es": "Requiere 13 de Fuerza"},
       "sheetName": "Barbarian",
       "hitDie": 12,
       "primaryAbilities": ["strength"],
@@ -586,6 +587,7 @@
     },
     "tags": ["class"],
     "data": {
+      "multiclassPrerequisite": {"en": "Requires 13 Strength or Dexterity", "fr": "Nécessite 13 en Force ou en Dextérité", "es": "Requiere 13 de Fuerza o de Destreza"},
       "sheetName": "Fighter",
       "hitDie": 10,
       "primaryAbilities": ["strength", "dexterity"],
@@ -1100,6 +1102,7 @@
     },
     "tags": ["class"],
     "data": {
+      "multiclassPrerequisite": {"en": "Requires 13 Dexterity and 13 Wisdom", "fr": "Nécessite 13 en Dextérité et 13 en Sagesse", "es": "Requiere 13 de Destreza y 13 de Sabiduría"},
       "sheetName": "Monk",
       "hitDie": 8,
       "primaryAbilities": ["dexterity", "wisdom"],
@@ -1899,6 +1902,7 @@
     },
     "tags": ["class"],
     "data": {
+      "multiclassPrerequisite": {"en": "Requires 13 Dexterity", "fr": "Nécessite 13 en Dextérité", "es": "Requiere 13 de Destreza"},
       "sheetName": "Rogue",
       "hitDie": 8,
       "primaryAbilities": ["dexterity"],
@@ -2252,6 +2256,7 @@
       {
         "id": "rogue-expertise-1",
         "kind": "choose",
+        "optionsFilter": {">=": [{"var": [{"cat": ["state.skills.", {"var": "option.key"}]}, 0]}, 2]},
         "label": {
           "en": "Expertise",
           "fr": "Expertise",
@@ -2299,6 +2304,7 @@
       {
         "id": "rogue-expertise-6",
         "kind": "choose",
+        "optionsFilter": {">=": [{"var": [{"cat": ["state.skills.", {"var": "option.key"}]}, 0]}, 2]},
         "label": {
           "en": "Expertise",
           "fr": "Expertise",

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { BuilderFieldFrame } from "@/components/characterBuilder/BuilderCard";
+import { BuilderCardActions, BuilderResetButton } from "@/components/characterBuilder/BuilderResetButton";
 import { BuilderFieldMessages } from "@/components/characterBuilder/BuilderFieldMessages";
 import { BuilderOptionList } from "@/components/characterBuilder/fields/BuilderOptionList";
 import { fieldMessageIds, type BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
@@ -43,9 +44,17 @@ export function GrantedChoicesField({ field, issues, domId, onGrantAnswer, embed
               .filter(Boolean)
               .join(" · ")}
             aside={
-              <span aria-label={t("counterLabel", { count: grant.chosen.length, expected: grant.expectedCount })}>
-                {t("counter", { count: grant.chosen.length, expected: grant.expectedCount })}
-              </span>
+              <BuilderCardActions>
+                <span aria-label={t("counterLabel", { count: grant.chosen.length, expected: grant.expectedCount })}>
+                  {t("counter", { count: grant.chosen.length, expected: grant.expectedCount })}
+                </span>
+                {/* An explicit empty answer: the suggested choice does not come back; acquired options stay locked. */}
+                <BuilderResetButton
+                  title={titles[grantIndex]}
+                  canReset={grant.chosen.some((key) => !grant.acquired?.[key]?.length)}
+                  onReset={() => onGrantAnswer(grant.id, [])}
+                />
+              </BuilderCardActions>
             }>
             {grant.description ? (
               <p

@@ -52,6 +52,10 @@ generic state produces, or a `repeat.*` value other than `repeat.index`.
   `sheetSpellcasting`, `innateSpells`, `sheetInnateSpellcasting` and `sheetFeatSpellcasting` (see Spellcasting).
 - Level-up page values come from formulas read on the page: `levelClassLevel`, `levelHitDie`, `levelNewCantrips`,
   `levelNewSpells`, `levelMaxSpellLevel`.
+- Level-up pages start with a `levelGains` field (« Ce que tu gagnes au niveau N »): features attached on the page, the
+  class taken for the first time, and `config.facts` (proficiency bonus when it rises, hit die, highest spell level).
+- In creation, the level pages leave skill grants to the Skills page (`levelChoices` `config.excludeOptionTypes`), so
+  an expertise gained at level 3, 6 or 10 is chosen after the class skills; in `levelUp` mode they stay on the page.
 
 ### Entry conventions
 
@@ -65,6 +69,8 @@ generic state produces, or a `repeat.*` value other than `repeat.index`.
 - Every grant has a translated `description` (what the choice is and implies) shown under its title.
 - Every grant has a translated `label` naming the choice (« Sous-race », « Compétences »…); an optional `default` suggests options (a grant offering no more options than its count is pre-selected anyway).
 - `abilityAllocation` `config.totals` maps each ability to its `computed` total field of the page, shown in the same row (base, bonus, total).
+- A grant `optionsFilter` (option in `option`) is read on the state before its own choices: the Bard and Rogue
+  Expertise grants only offer skills already mastered (`state.skills.<key>` ≥ 2).
 - Grant `effects` are applied once per chosen option, `{key}` being replaced by the option key. A repeatable option
   (same ASI at levels 4 and 8) offers its nested grants again.
 - Spell slot tables are in `data.spellcasting.slots` of each class (index = class level − 1, 9 spell levels);

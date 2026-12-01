@@ -141,11 +141,193 @@
   },
   {
     "type": "equipment-pack",
+    "key": "barbarian-equipment-pack-a",
+    "label": {
+      "en": "Pack A",
+      "fr": "Pack A",
+      "es": "Paquete A"
+    },
+    "parentKey": "barbarian",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A greataxe · Two handaxes · Explorer's pack · Javelin ×4",
+        "fr": "Une hache à deux mains · Deux hachettes · Sac d'explorateur · Javeline ×4",
+        "es": "Una gran hacha · Dos hachas de mano · Equipo de explorador · Jabalina ×4"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 4,
+            "key": "javelin"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["javelin"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "barbarian-equipment-weapon-1-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Main weapon",
+          "fr": "Arme principale",
+          "es": "Arma principal"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["barbarian-equipment-greataxe"]
+        },
+        "count": 1
+      },
+      {
+        "id": "barbarian-equipment-weapon-2-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Second weapon",
+          "fr": "Arme secondaire",
+          "es": "Arma secundaria"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["barbarian-equipment-handaxes"]
+        },
+        "count": 1
+      },
+      {
+        "id": "barbarian-pack-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["explorers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
+    "key": "barbarian-equipment-pack-b",
+    "label": {
+      "en": "Pack B",
+      "fr": "Pack B",
+      "es": "Paquete B"
+    },
+    "parentKey": "barbarian",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "Any martial melee weapon · Any simple weapon · Explorer's pack · Javelin ×4",
+        "fr": "Une arme de guerre de corps à corps · Une arme courante · Sac d'explorateur · Javeline ×4",
+        "es": "Un arma marcial cuerpo a cuerpo · Un arma sencilla · Equipo de explorador · Jabalina ×4"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 4,
+            "key": "javelin"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["javelin"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "barbarian-equipment-weapon-1-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Main weapon",
+          "fr": "Arme principale",
+          "es": "Arma principal"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["barbarian-equipment-martial-melee"]
+        },
+        "count": 1
+      },
+      {
+        "id": "barbarian-equipment-weapon-2-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Second weapon",
+          "fr": "Arme secondaire",
+          "es": "Arma secundaria"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["barbarian-equipment-simple"]
+        },
+        "count": 1
+      },
+      {
+        "id": "barbarian-pack-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["explorers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
     "key": "barbarian-starting-equipment",
     "label": {
-      "en": "Starting equipment",
-      "fr": "Équipement de départ",
-      "es": "Equipo inicial"
+      "en": "Manual choice",
+      "fr": "Choix manuel",
+      "es": "Elección manual"
     },
     "parentKey": "barbarian",
     "description": {
@@ -154,7 +336,13 @@
       "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
     },
     "tags": [],
-    "data": {},
+    "data": {
+      "contents": {
+        "en": "Choose every line yourself.",
+        "fr": "Choisis chaque ligne toi-même.",
+        "es": "Elige cada línea tú mismo."
+      }
+    },
     "effects": [
       {
         "op": "grant",
@@ -441,11 +629,201 @@
   },
   {
     "type": "equipment-pack",
+    "key": "bard-equipment-pack-a",
+    "label": {
+      "en": "Pack A",
+      "fr": "Pack A",
+      "es": "Paquete A"
+    },
+    "parentKey": "bard",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A rapier · Diplomat's pack · A lute · Leather armor · Dagger",
+        "fr": "Une rapière · Sac de diplomate · Un luth · Armure de cuir · Dague",
+        "es": "Un estoque · Equipo de diplomático · Un laúd · Armadura de cuero · Daga"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "leather-armor"
+          },
+          {
+            "quantity": 1,
+            "key": "dagger"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["dagger"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "bard-equipment-weapon-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["bard-equipment-rapier"]
+        },
+        "count": 1
+      },
+      {
+        "id": "bard-pack-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["diplomats-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bard-equipment-instrument-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Musical instrument",
+          "fr": "Instrument de musique",
+          "es": "Instrumento musical"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["bard-equipment-lute"]
+        },
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
+    "key": "bard-equipment-pack-b",
+    "label": {
+      "en": "Pack B",
+      "fr": "Pack B",
+      "es": "Paquete B"
+    },
+    "parentKey": "bard",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A longsword · Entertainer's pack · Any other musical instrument · Leather armor · Dagger",
+        "fr": "Une épée longue · Sac d'artiste · Un autre instrument de musique · Armure de cuir · Dague",
+        "es": "Una espada larga · Equipo de artista · Otro instrumento musical · Armadura de cuero · Daga"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "leather-armor"
+          },
+          {
+            "quantity": 1,
+            "key": "dagger"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["dagger"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "bard-equipment-weapon-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["bard-equipment-longsword"]
+        },
+        "count": 1
+      },
+      {
+        "id": "bard-pack-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["entertainers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bard-equipment-instrument-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Musical instrument",
+          "fr": "Instrument de musique",
+          "es": "Instrumento musical"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["bard-equipment-instrument"]
+        },
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
     "key": "bard-starting-equipment",
     "label": {
-      "en": "Starting equipment",
-      "fr": "Équipement de départ",
-      "es": "Equipo inicial"
+      "en": "Manual choice",
+      "fr": "Choix manuel",
+      "es": "Elección manual"
     },
     "parentKey": "bard",
     "description": {
@@ -454,7 +832,13 @@
       "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
     },
     "tags": [],
-    "data": {},
+    "data": {
+      "contents": {
+        "en": "Choose every line yourself.",
+        "fr": "Choisis chaque ligne toi-même.",
+        "es": "Elige cada línea tú mismo."
+      }
+    },
     "effects": [
       {
         "op": "grant",
@@ -757,11 +1141,227 @@
   },
   {
     "type": "equipment-pack",
+    "key": "cleric-equipment-pack-a",
+    "label": {
+      "en": "Pack A",
+      "fr": "Pack A",
+      "es": "Paquete A"
+    },
+    "parentKey": "cleric",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A mace · Scale mail · A light crossbow and 20 bolts · Priest's pack · Shield · Holy symbol",
+        "fr": "Une masse d'armes · Armure d'écailles · Une arbalète légère et 20 carreaux · Sac d'ecclésiastique · Bouclier · Symbole sacré",
+        "es": "Una maza · Cota de escamas · Una ballesta ligera y 20 virotes · Equipo de sacerdote · Escudo · Símbolo sagrado"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "shield"
+          },
+          {
+            "quantity": 1,
+            "label": {
+              "en": "Holy symbol",
+              "fr": "Symbole sacré",
+              "es": "Símbolo sagrado"
+            }
+          }
+        ]
+      }
+    ],
+    "grants": [
+      {
+        "id": "cleric-equipment-weapon-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["cleric-equipment-mace"]
+        },
+        "count": 1
+      },
+      {
+        "id": "cleric-equipment-armor-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Armor",
+          "fr": "Armure",
+          "es": "Armadura"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["cleric-equipment-scale-mail"]
+        },
+        "count": 1
+      },
+      {
+        "id": "cleric-equipment-ranged-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Ranged weapon",
+          "fr": "Arme à distance",
+          "es": "Arma a distancia"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["cleric-equipment-crossbow"]
+        },
+        "count": 1
+      },
+      {
+        "id": "cleric-pack-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["priests-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
+    "key": "cleric-equipment-pack-b",
+    "label": {
+      "en": "Pack B",
+      "fr": "Pack B",
+      "es": "Paquete B"
+    },
+    "parentKey": "cleric",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A warhammer (if proficient) · Leather armor · Any simple weapon · Explorer's pack · Shield · Holy symbol",
+        "fr": "Un marteau de guerre (si maîtrisé) · Armure de cuir · Une arme courante · Sac d'explorateur · Bouclier · Symbole sacré",
+        "es": "Un martillo de guerra (si eres competente) · Armadura de cuero · Un arma sencilla · Equipo de explorador · Escudo · Símbolo sagrado"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "shield"
+          },
+          {
+            "quantity": 1,
+            "label": {
+              "en": "Holy symbol",
+              "fr": "Symbole sacré",
+              "es": "Símbolo sagrado"
+            }
+          }
+        ]
+      }
+    ],
+    "grants": [
+      {
+        "id": "cleric-equipment-weapon-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["cleric-equipment-warhammer"]
+        },
+        "count": 1
+      },
+      {
+        "id": "cleric-equipment-armor-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Armor",
+          "fr": "Armure",
+          "es": "Armadura"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["cleric-equipment-leather"]
+        },
+        "count": 1
+      },
+      {
+        "id": "cleric-equipment-ranged-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Ranged weapon",
+          "fr": "Arme à distance",
+          "es": "Arma a distancia"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["cleric-equipment-simple"]
+        },
+        "count": 1
+      },
+      {
+        "id": "cleric-pack-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["explorers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
     "key": "cleric-starting-equipment",
     "label": {
-      "en": "Starting equipment",
-      "fr": "Équipement de départ",
-      "es": "Equipo inicial"
+      "en": "Manual choice",
+      "fr": "Choix manuel",
+      "es": "Elección manual"
     },
     "parentKey": "cleric",
     "description": {
@@ -770,7 +1370,13 @@
       "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
     },
     "tags": [],
-    "data": {},
+    "data": {
+      "contents": {
+        "en": "Choose every line yourself.",
+        "fr": "Choisis chaque ligne toi-même.",
+        "es": "Elige cada línea tú mismo."
+      }
+    },
     "effects": [
       {
         "op": "grant",
@@ -1120,11 +1726,199 @@
   },
   {
     "type": "equipment-pack",
+    "key": "druid-equipment-pack-a",
+    "label": {
+      "en": "Pack A",
+      "fr": "Pack A",
+      "es": "Paquete A"
+    },
+    "parentKey": "druid",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A wooden shield · A scimitar · Explorer's pack · Leather armor · Druidic focus",
+        "fr": "Un bouclier en bois · Un cimeterre · Sac d'explorateur · Armure de cuir · Focaliseur druidique",
+        "es": "Un escudo de madera · Una cimitarra · Equipo de explorador · Armadura de cuero · Canalizador druídico"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "leather-armor"
+          },
+          {
+            "quantity": 1,
+            "label": {
+              "en": "Druidic focus",
+              "fr": "Focaliseur druidique",
+              "es": "Canalizador druídico"
+            }
+          }
+        ]
+      }
+    ],
+    "grants": [
+      {
+        "id": "druid-equipment-shield-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Shield or weapon",
+          "fr": "Bouclier ou arme",
+          "es": "Escudo o arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["druid-equipment-shield"]
+        },
+        "count": 1
+      },
+      {
+        "id": "druid-equipment-weapon-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["druid-equipment-scimitar"]
+        },
+        "count": 1
+      },
+      {
+        "id": "druid-pack-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["explorers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
+    "key": "druid-equipment-pack-b",
+    "label": {
+      "en": "Pack B",
+      "fr": "Pack B",
+      "es": "Paquete B"
+    },
+    "parentKey": "druid",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "Any simple weapon · Any simple melee weapon · Explorer's pack · Leather armor · Druidic focus",
+        "fr": "Une arme courante · Une arme courante de corps à corps · Sac d'explorateur · Armure de cuir · Focaliseur druidique",
+        "es": "Un arma sencilla · Un arma sencilla cuerpo a cuerpo · Equipo de explorador · Armadura de cuero · Canalizador druídico"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "leather-armor"
+          },
+          {
+            "quantity": 1,
+            "label": {
+              "en": "Druidic focus",
+              "fr": "Focaliseur druidique",
+              "es": "Canalizador druídico"
+            }
+          }
+        ]
+      }
+    ],
+    "grants": [
+      {
+        "id": "druid-equipment-shield-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Shield or weapon",
+          "fr": "Bouclier ou arme",
+          "es": "Escudo o arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["druid-equipment-simple"]
+        },
+        "count": 1
+      },
+      {
+        "id": "druid-equipment-weapon-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["druid-equipment-simple-melee"]
+        },
+        "count": 1
+      },
+      {
+        "id": "druid-pack-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["explorers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
     "key": "druid-starting-equipment",
     "label": {
-      "en": "Starting equipment",
-      "fr": "Équipement de départ",
-      "es": "Equipo inicial"
+      "en": "Manual choice",
+      "fr": "Choix manuel",
+      "es": "Elección manual"
     },
     "parentKey": "druid",
     "description": {
@@ -1133,7 +1927,13 @@
       "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
     },
     "tags": [],
-    "data": {},
+    "data": {
+      "contents": {
+        "en": "Choose every line yourself.",
+        "fr": "Choisis chaque ligne toi-même.",
+        "es": "Elige cada línea tú mismo."
+      }
+    },
     "effects": [
       {
         "op": "grant",
@@ -1407,11 +2207,189 @@
   },
   {
     "type": "equipment-pack",
+    "key": "fighter-equipment-pack-a",
+    "label": {
+      "en": "Pack A",
+      "fr": "Pack A",
+      "es": "Paquete A"
+    },
+    "parentKey": "fighter",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "Chain mail · A martial weapon and a shield · A light crossbow and 20 bolts · Dungeoneer's pack",
+        "fr": "Cotte de mailles · Une arme de guerre et un bouclier · Une arbalète légère et 20 carreaux · Sac d'exploration souterraine",
+        "es": "Cota de mallas · Un arma marcial y un escudo · Una ballesta ligera y 20 virotes · Equipo de explorador de mazmorras"
+      }
+    },
+    "effects": [],
+    "grants": [
+      {
+        "id": "fighter-equipment-armor-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Armor",
+          "fr": "Armure",
+          "es": "Armadura"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["fighter-equipment-chain-mail"]
+        },
+        "count": 1
+      },
+      {
+        "id": "fighter-equipment-weapons-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Weapons",
+          "fr": "Armes",
+          "es": "Armas"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["fighter-equipment-martial-shield"]
+        },
+        "count": 1
+      },
+      {
+        "id": "fighter-equipment-ranged-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Ranged weapon",
+          "fr": "Arme à distance",
+          "es": "Arma a distancia"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["fighter-equipment-crossbow"]
+        },
+        "count": 1
+      },
+      {
+        "id": "fighter-pack-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["dungeoneers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
+    "key": "fighter-equipment-pack-b",
+    "label": {
+      "en": "Pack B",
+      "fr": "Pack B",
+      "es": "Paquete B"
+    },
+    "parentKey": "fighter",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "Leather armor, longbow and 20 arrows · Two martial weapons · Two handaxes · Explorer's pack",
+        "fr": "Armure de cuir, arc long et 20 flèches · Deux armes de guerre · Deux hachettes · Sac d'explorateur",
+        "es": "Armadura de cuero, arco largo y 20 flechas · Dos armas marciales · Dos hachas de mano · Equipo de explorador"
+      }
+    },
+    "effects": [],
+    "grants": [
+      {
+        "id": "fighter-equipment-armor-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Armor",
+          "fr": "Armure",
+          "es": "Armadura"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["fighter-equipment-leather-longbow"]
+        },
+        "count": 1
+      },
+      {
+        "id": "fighter-equipment-weapons-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Weapons",
+          "fr": "Armes",
+          "es": "Armas"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["fighter-equipment-two-martial"]
+        },
+        "count": 1
+      },
+      {
+        "id": "fighter-equipment-ranged-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Ranged weapon",
+          "fr": "Arme à distance",
+          "es": "Arma a distancia"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["fighter-equipment-handaxes"]
+        },
+        "count": 1
+      },
+      {
+        "id": "fighter-pack-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["explorers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
     "key": "fighter-starting-equipment",
     "label": {
-      "en": "Starting equipment",
-      "fr": "Équipement de départ",
-      "es": "Equipo inicial"
+      "en": "Manual choice",
+      "fr": "Choix manuel",
+      "es": "Elección manual"
     },
     "parentKey": "fighter",
     "description": {
@@ -1420,7 +2398,13 @@
       "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
     },
     "tags": [],
-    "data": {},
+    "data": {
+      "contents": {
+        "en": "Choose every line yourself.",
+        "fr": "Choisis chaque ligne toi-même.",
+        "es": "Elige cada línea tú mismo."
+      }
+    },
     "effects": [],
     "grants": [
       {
@@ -1811,11 +2795,165 @@
   },
   {
     "type": "equipment-pack",
+    "key": "monk-equipment-pack-a",
+    "label": {
+      "en": "Pack A",
+      "fr": "Pack A",
+      "es": "Paquete A"
+    },
+    "parentKey": "monk",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A shortsword · Dungeoneer's pack · Dart ×10",
+        "fr": "Une épée courte · Sac d'exploration souterraine · Fléchette ×10",
+        "es": "Una espada corta · Equipo de explorador de mazmorras · Dardo ×10"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 10,
+            "key": "dart"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["dart"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "monk-equipment-weapon-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["monk-equipment-shortsword"]
+        },
+        "count": 1
+      },
+      {
+        "id": "monk-pack-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["dungeoneers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
+    "key": "monk-equipment-pack-b",
+    "label": {
+      "en": "Pack B",
+      "fr": "Pack B",
+      "es": "Paquete B"
+    },
+    "parentKey": "monk",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "Any simple weapon · Explorer's pack · Dart ×10",
+        "fr": "Une arme courante · Sac d'explorateur · Fléchette ×10",
+        "es": "Un arma sencilla · Equipo de explorador · Dardo ×10"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 10,
+            "key": "dart"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["dart"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "monk-equipment-weapon-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["monk-equipment-simple"]
+        },
+        "count": 1
+      },
+      {
+        "id": "monk-pack-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["explorers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
     "key": "monk-starting-equipment",
     "label": {
-      "en": "Starting equipment",
-      "fr": "Équipement de départ",
-      "es": "Equipo inicial"
+      "en": "Manual choice",
+      "fr": "Choix manuel",
+      "es": "Elección manual"
     },
     "parentKey": "monk",
     "description": {
@@ -1824,7 +2962,13 @@
       "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
     },
     "tags": [],
-    "data": {},
+    "data": {
+      "contents": {
+        "en": "Choose every line yourself.",
+        "fr": "Choisis chaque ligne toi-même.",
+        "es": "Elige cada línea tú mismo."
+      }
+    },
     "effects": [
       {
         "op": "grant",
@@ -1991,11 +3135,199 @@
   },
   {
     "type": "equipment-pack",
+    "key": "paladin-equipment-pack-a",
+    "label": {
+      "en": "Pack A",
+      "fr": "Pack A",
+      "es": "Paquete A"
+    },
+    "parentKey": "paladin",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A martial weapon and a shield · Five javelins · Priest's pack · Chain mail · Holy symbol",
+        "fr": "Une arme de guerre et un bouclier · Cinq javelines · Sac d'ecclésiastique · Cotte de mailles · Symbole sacré",
+        "es": "Un arma marcial y un escudo · Cinco jabalinas · Equipo de sacerdote · Cota de mallas · Símbolo sagrado"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "chain-mail"
+          },
+          {
+            "quantity": 1,
+            "label": {
+              "en": "Holy symbol",
+              "fr": "Symbole sacré",
+              "es": "Símbolo sagrado"
+            }
+          }
+        ]
+      }
+    ],
+    "grants": [
+      {
+        "id": "paladin-equipment-weapons-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Weapons",
+          "fr": "Armes",
+          "es": "Armas"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["paladin-equipment-martial-shield"]
+        },
+        "count": 1
+      },
+      {
+        "id": "paladin-equipment-secondary-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Second weapon",
+          "fr": "Arme secondaire",
+          "es": "Arma secundaria"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["paladin-equipment-javelins"]
+        },
+        "count": 1
+      },
+      {
+        "id": "paladin-pack-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["priests-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
+    "key": "paladin-equipment-pack-b",
+    "label": {
+      "en": "Pack B",
+      "fr": "Pack B",
+      "es": "Paquete B"
+    },
+    "parentKey": "paladin",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "Two martial weapons · Any simple melee weapon · Explorer's pack · Chain mail · Holy symbol",
+        "fr": "Deux armes de guerre · Une arme courante de corps à corps · Sac d'explorateur · Cotte de mailles · Symbole sacré",
+        "es": "Dos armas marciales · Un arma sencilla cuerpo a cuerpo · Equipo de explorador · Cota de mallas · Símbolo sagrado"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "chain-mail"
+          },
+          {
+            "quantity": 1,
+            "label": {
+              "en": "Holy symbol",
+              "fr": "Symbole sacré",
+              "es": "Símbolo sagrado"
+            }
+          }
+        ]
+      }
+    ],
+    "grants": [
+      {
+        "id": "paladin-equipment-weapons-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Weapons",
+          "fr": "Armes",
+          "es": "Armas"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["paladin-equipment-two-martial"]
+        },
+        "count": 1
+      },
+      {
+        "id": "paladin-equipment-secondary-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Second weapon",
+          "fr": "Arme secondaire",
+          "es": "Arma secundaria"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["paladin-equipment-simple-melee"]
+        },
+        "count": 1
+      },
+      {
+        "id": "paladin-pack-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["explorers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
     "key": "paladin-starting-equipment",
     "label": {
-      "en": "Starting equipment",
-      "fr": "Équipement de départ",
-      "es": "Equipo inicial"
+      "en": "Manual choice",
+      "fr": "Choix manuel",
+      "es": "Elección manual"
     },
     "parentKey": "paladin",
     "description": {
@@ -2004,7 +3336,13 @@
       "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
     },
     "tags": [],
-    "data": {},
+    "data": {
+      "contents": {
+        "en": "Choose every line yourself.",
+        "fr": "Choisis chaque ligne toi-même.",
+        "es": "Elige cada línea tú mismo."
+      }
+    },
     "effects": [
       {
         "op": "grant",
@@ -2354,11 +3692,209 @@
   },
   {
     "type": "equipment-pack",
+    "key": "ranger-equipment-pack-a",
+    "label": {
+      "en": "Pack A",
+      "fr": "Pack A",
+      "es": "Paquete A"
+    },
+    "parentKey": "ranger",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "Scale mail · Two shortswords · Dungeoneer's pack · Longbow · Arrows ×20",
+        "fr": "Armure d'écailles · Deux épées courtes · Sac d'exploration souterraine · Arc long · Flèches ×20",
+        "es": "Cota de escamas · Dos espadas cortas · Equipo de explorador de mazmorras · Arco largo · Flechas ×20"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "longbow"
+          },
+          {
+            "quantity": 20,
+            "label": {
+              "en": "Arrows",
+              "fr": "Flèches",
+              "es": "Flechas"
+            }
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["longbow"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "ranger-equipment-armor-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Armor",
+          "fr": "Armure",
+          "es": "Armadura"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["ranger-equipment-scale-mail"]
+        },
+        "count": 1
+      },
+      {
+        "id": "ranger-equipment-weapons-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Weapons",
+          "fr": "Armes",
+          "es": "Armas"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["ranger-equipment-shortswords"]
+        },
+        "count": 1
+      },
+      {
+        "id": "ranger-pack-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["dungeoneers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
+    "key": "ranger-equipment-pack-b",
+    "label": {
+      "en": "Pack B",
+      "fr": "Pack B",
+      "es": "Paquete B"
+    },
+    "parentKey": "ranger",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "Leather armor · Two simple melee weapons · Explorer's pack · Longbow · Arrows ×20",
+        "fr": "Armure de cuir · Deux armes courantes de corps à corps · Sac d'explorateur · Arc long · Flèches ×20",
+        "es": "Armadura de cuero · Dos armas sencillas cuerpo a cuerpo · Equipo de explorador · Arco largo · Flechas ×20"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "longbow"
+          },
+          {
+            "quantity": 20,
+            "label": {
+              "en": "Arrows",
+              "fr": "Flèches",
+              "es": "Flechas"
+            }
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["longbow"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "ranger-equipment-armor-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Armor",
+          "fr": "Armure",
+          "es": "Armadura"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["ranger-equipment-leather"]
+        },
+        "count": 1
+      },
+      {
+        "id": "ranger-equipment-weapons-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Weapons",
+          "fr": "Armes",
+          "es": "Armas"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["ranger-equipment-simple-melee"]
+        },
+        "count": 1
+      },
+      {
+        "id": "ranger-pack-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["explorers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
     "key": "ranger-starting-equipment",
     "label": {
-      "en": "Starting equipment",
-      "fr": "Équipement de départ",
-      "es": "Equipo inicial"
+      "en": "Manual choice",
+      "fr": "Choix manuel",
+      "es": "Elección manual"
     },
     "parentKey": "ranger",
     "description": {
@@ -2367,7 +3903,13 @@
       "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
     },
     "tags": [],
-    "data": {},
+    "data": {
+      "contents": {
+        "en": "Choose every line yourself.",
+        "fr": "Choisis chaque ligne toi-même.",
+        "es": "Elige cada línea tú mismo."
+      }
+    },
     "effects": [
       {
         "op": "grant",
@@ -2608,11 +4150,209 @@
   },
   {
     "type": "equipment-pack",
+    "key": "rogue-equipment-pack-a",
+    "label": {
+      "en": "Pack A",
+      "fr": "Pack A",
+      "es": "Paquete A"
+    },
+    "parentKey": "rogue",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A rapier · A shortbow and 20 arrows · Burglar's pack · Leather armor · Dagger ×2 · Thieves' tools",
+        "fr": "Une rapière · Un arc court et 20 flèches · Sac de cambrioleur · Armure de cuir · Dague ×2 · Outils de voleur",
+        "es": "Un estoque · Un arco corto y 20 flechas · Equipo de ladrón · Armadura de cuero · Daga ×2 · Herramientas de ladrón"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "leather-armor"
+          },
+          {
+            "quantity": 2,
+            "key": "dagger"
+          },
+          {
+            "quantity": 1,
+            "key": "thieves-tools"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["dagger"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "rogue-equipment-weapon-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["rogue-equipment-rapier"]
+        },
+        "count": 1
+      },
+      {
+        "id": "rogue-equipment-ranged-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Ranged weapon",
+          "fr": "Arme à distance",
+          "es": "Arma a distancia"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["rogue-equipment-shortbow"]
+        },
+        "count": 1
+      },
+      {
+        "id": "rogue-pack-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["burglars-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
+    "key": "rogue-equipment-pack-b",
+    "label": {
+      "en": "Pack B",
+      "fr": "Pack B",
+      "es": "Paquete B"
+    },
+    "parentKey": "rogue",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A shortsword · A shortsword · Dungeoneer's pack · Leather armor · Dagger ×2 · Thieves' tools",
+        "fr": "Une épée courte · Une épée courte · Sac d'exploration souterraine · Armure de cuir · Dague ×2 · Outils de voleur",
+        "es": "Una espada corta · Una espada corta · Equipo de explorador de mazmorras · Armadura de cuero · Daga ×2 · Herramientas de ladrón"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "leather-armor"
+          },
+          {
+            "quantity": 2,
+            "key": "dagger"
+          },
+          {
+            "quantity": 1,
+            "key": "thieves-tools"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["dagger"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "rogue-equipment-weapon-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["rogue-equipment-shortsword"]
+        },
+        "count": 1
+      },
+      {
+        "id": "rogue-equipment-ranged-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Ranged weapon",
+          "fr": "Arme à distance",
+          "es": "Arma a distancia"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["rogue-equipment-second-shortsword"]
+        },
+        "count": 1
+      },
+      {
+        "id": "rogue-pack-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["dungeoneers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
     "key": "rogue-starting-equipment",
     "label": {
-      "en": "Starting equipment",
-      "fr": "Équipement de départ",
-      "es": "Equipo inicial"
+      "en": "Manual choice",
+      "fr": "Choix manuel",
+      "es": "Elección manual"
     },
     "parentKey": "rogue",
     "description": {
@@ -2621,7 +4361,13 @@
       "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
     },
     "tags": [],
-    "data": {},
+    "data": {
+      "contents": {
+        "en": "Choose every line yourself.",
+        "fr": "Choisis chaque ligne toi-même.",
+        "es": "Elige cada línea tú mismo."
+      }
+    },
     "effects": [
       {
         "op": "grant",
@@ -2848,11 +4594,193 @@
   },
   {
     "type": "equipment-pack",
+    "key": "sorcerer-equipment-pack-a",
+    "label": {
+      "en": "Pack A",
+      "fr": "Pack A",
+      "es": "Paquete A"
+    },
+    "parentKey": "sorcerer",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A light crossbow and 20 bolts · A component pouch · Dungeoneer's pack · Dagger ×2",
+        "fr": "Une arbalète légère et 20 carreaux · Une sacoche à composantes · Sac d'exploration souterraine · Dague ×2",
+        "es": "Una ballesta ligera y 20 virotes · Una bolsa de componentes · Equipo de explorador de mazmorras · Daga ×2"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 2,
+            "key": "dagger"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["dagger"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "sorcerer-equipment-weapon-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["sorcerer-equipment-crossbow"]
+        },
+        "count": 1
+      },
+      {
+        "id": "sorcerer-equipment-focus-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Spellcasting focus",
+          "fr": "Focaliseur",
+          "es": "Canalizador"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["sorcerer-equipment-pouch"]
+        },
+        "count": 1
+      },
+      {
+        "id": "sorcerer-pack-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["dungeoneers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
+    "key": "sorcerer-equipment-pack-b",
+    "label": {
+      "en": "Pack B",
+      "fr": "Pack B",
+      "es": "Paquete B"
+    },
+    "parentKey": "sorcerer",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "Any simple weapon · An arcane focus · Explorer's pack · Dagger ×2",
+        "fr": "Une arme courante · Un focaliseur arcanique · Sac d'explorateur · Dague ×2",
+        "es": "Un arma sencilla · Un canalizador arcano · Equipo de explorador · Daga ×2"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 2,
+            "key": "dagger"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["dagger"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "sorcerer-equipment-weapon-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["sorcerer-equipment-simple"]
+        },
+        "count": 1
+      },
+      {
+        "id": "sorcerer-equipment-focus-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Spellcasting focus",
+          "fr": "Focaliseur",
+          "es": "Canalizador"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["sorcerer-equipment-focus"]
+        },
+        "count": 1
+      },
+      {
+        "id": "sorcerer-pack-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["explorers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
     "key": "sorcerer-starting-equipment",
     "label": {
-      "en": "Starting equipment",
-      "fr": "Équipement de départ",
-      "es": "Equipo inicial"
+      "en": "Manual choice",
+      "fr": "Choix manuel",
+      "es": "Elección manual"
     },
     "parentKey": "sorcerer",
     "description": {
@@ -2861,7 +4789,13 @@
       "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
     },
     "tags": [],
-    "data": {},
+    "data": {
+      "contents": {
+        "en": "Choose every line yourself.",
+        "fr": "Choisis chaque ligne toi-même.",
+        "es": "Elige cada línea tú mismo."
+      }
+    },
     "effects": [
       {
         "op": "grant",
@@ -3111,11 +5045,303 @@
   },
   {
     "type": "equipment-pack",
+    "key": "warlock-equipment-pack-a",
+    "label": {
+      "en": "Pack A",
+      "fr": "Pack A",
+      "es": "Paquete A"
+    },
+    "parentKey": "warlock",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A light crossbow and 20 bolts · A component pouch · Scholar's pack · Extra simple weapon (your choice) · Leather armor · Dagger ×2",
+        "fr": "Une arbalète légère et 20 carreaux · Une sacoche à composantes · Sac d'érudit · Arme courante supplémentaire au choix · Armure de cuir · Dague ×2",
+        "es": "Una ballesta ligera y 20 virotes · Una bolsa de componentes · Equipo de erudito · Arma sencilla adicional a elegir · Armadura de cuero · Daga ×2"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "leather-armor"
+          },
+          {
+            "quantity": 2,
+            "key": "dagger"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["dagger"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "warlock-equipment-weapon-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["warlock-equipment-crossbow"]
+        },
+        "count": 1
+      },
+      {
+        "id": "warlock-equipment-focus-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Spellcasting focus",
+          "fr": "Focaliseur",
+          "es": "Canalizador"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["warlock-equipment-pouch"]
+        },
+        "count": 1
+      },
+      {
+        "id": "warlock-pack-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["scholars-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "warlock-extra-simple",
+        "kind": "choose",
+        "label": {
+          "en": "Extra simple weapon",
+          "fr": "Arme courante supplémentaire",
+          "es": "Arma sencilla adicional"
+        },
+        "description": {
+          "en": "The chosen weapon is added to your equipment.",
+          "fr": "L'arme choisie s'ajoute à ton équipement.",
+          "es": "El arma elegida se añade a tu equipo."
+        },
+        "from": {
+          "type": "weapon",
+          "keys": [
+            "club",
+            "dagger",
+            "greatclub",
+            "handaxe",
+            "javelin",
+            "light-hammer",
+            "mace",
+            "quarterstaff",
+            "sickle",
+            "spear",
+            "light-crossbow",
+            "dart",
+            "shortbow",
+            "sling"
+          ]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "op": "grant",
+            "target": "attackWeapons",
+            "value": ["{key}"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
+    "key": "warlock-equipment-pack-b",
+    "label": {
+      "en": "Pack B",
+      "fr": "Pack B",
+      "es": "Paquete B"
+    },
+    "parentKey": "warlock",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "Any simple weapon · An arcane focus · Dungeoneer's pack · Extra simple weapon (your choice) · Leather armor · Dagger ×2",
+        "fr": "Une arme courante · Un focaliseur arcanique · Sac d'exploration souterraine · Arme courante supplémentaire au choix · Armure de cuir · Dague ×2",
+        "es": "Un arma sencilla · Un canalizador arcano · Equipo de explorador de mazmorras · Arma sencilla adicional a elegir · Armadura de cuero · Daga ×2"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "leather-armor"
+          },
+          {
+            "quantity": 2,
+            "key": "dagger"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["dagger"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "warlock-equipment-weapon-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["warlock-equipment-simple"]
+        },
+        "count": 1
+      },
+      {
+        "id": "warlock-equipment-focus-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Spellcasting focus",
+          "fr": "Focaliseur",
+          "es": "Canalizador"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["warlock-equipment-focus"]
+        },
+        "count": 1
+      },
+      {
+        "id": "warlock-pack-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["dungeoneers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "warlock-extra-simple",
+        "kind": "choose",
+        "label": {
+          "en": "Extra simple weapon",
+          "fr": "Arme courante supplémentaire",
+          "es": "Arma sencilla adicional"
+        },
+        "description": {
+          "en": "The chosen weapon is added to your equipment.",
+          "fr": "L'arme choisie s'ajoute à ton équipement.",
+          "es": "El arma elegida se añade a tu equipo."
+        },
+        "from": {
+          "type": "weapon",
+          "keys": [
+            "club",
+            "dagger",
+            "greatclub",
+            "handaxe",
+            "javelin",
+            "light-hammer",
+            "mace",
+            "quarterstaff",
+            "sickle",
+            "spear",
+            "light-crossbow",
+            "dart",
+            "shortbow",
+            "sling"
+          ]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "op": "grant",
+            "target": "attackWeapons",
+            "value": ["{key}"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
     "key": "warlock-starting-equipment",
     "label": {
-      "en": "Starting equipment",
-      "fr": "Équipement de départ",
-      "es": "Equipo inicial"
+      "en": "Manual choice",
+      "fr": "Choix manuel",
+      "es": "Elección manual"
     },
     "parentKey": "warlock",
     "description": {
@@ -3124,7 +5350,13 @@
       "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
     },
     "tags": [],
-    "data": {},
+    "data": {
+      "contents": {
+        "en": "Choose every line yourself.",
+        "fr": "Choisis chaque ligne toi-même.",
+        "es": "Elige cada línea tú mismo."
+      }
+    },
     "effects": [
       {
         "op": "grant",
@@ -3429,11 +5661,191 @@
   },
   {
     "type": "equipment-pack",
+    "key": "wizard-equipment-pack-a",
+    "label": {
+      "en": "Pack A",
+      "fr": "Pack A",
+      "es": "Paquete A"
+    },
+    "parentKey": "wizard",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A quarterstaff · A component pouch · Scholar's pack · Spellbook",
+        "fr": "Un bâton · Une sacoche à composantes · Sac d'érudit · Grimoire",
+        "es": "Un bastón · Una bolsa de componentes · Equipo de erudito · Libro de conjuros"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "label": {
+              "en": "Spellbook",
+              "fr": "Grimoire",
+              "es": "Libro de conjuros"
+            }
+          }
+        ]
+      }
+    ],
+    "grants": [
+      {
+        "id": "wizard-equipment-weapon-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["wizard-equipment-quarterstaff"]
+        },
+        "count": 1
+      },
+      {
+        "id": "wizard-equipment-focus-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Spellcasting focus",
+          "fr": "Focaliseur",
+          "es": "Canalizador"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["wizard-equipment-pouch"]
+        },
+        "count": 1
+      },
+      {
+        "id": "wizard-pack-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["scholars-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
+    "key": "wizard-equipment-pack-b",
+    "label": {
+      "en": "Pack B",
+      "fr": "Pack B",
+      "es": "Paquete B"
+    },
+    "parentKey": "wizard",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "A dagger · An arcane focus · Explorer's pack · Spellbook",
+        "fr": "Une dague · Un focaliseur arcanique · Sac d'explorateur · Grimoire",
+        "es": "Una daga · Un canalizador arcano · Equipo de explorador · Libro de conjuros"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "label": {
+              "en": "Spellbook",
+              "fr": "Grimoire",
+              "es": "Libro de conjuros"
+            }
+          }
+        ]
+      }
+    ],
+    "grants": [
+      {
+        "id": "wizard-equipment-weapon-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["wizard-equipment-dagger"]
+        },
+        "count": 1
+      },
+      {
+        "id": "wizard-equipment-focus-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Spellcasting focus",
+          "fr": "Focaliseur",
+          "es": "Canalizador"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["wizard-equipment-focus"]
+        },
+        "count": 1
+      },
+      {
+        "id": "wizard-pack-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["explorers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
     "key": "wizard-starting-equipment",
     "label": {
-      "en": "Starting equipment",
-      "fr": "Équipement de départ",
-      "es": "Equipo inicial"
+      "en": "Manual choice",
+      "fr": "Choix manuel",
+      "es": "Elección manual"
     },
     "parentKey": "wizard",
     "description": {
@@ -3442,7 +5854,13 @@
       "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
     },
     "tags": [],
-    "data": {},
+    "data": {
+      "contents": {
+        "en": "Choose every line yourself.",
+        "fr": "Choisis chaque ligne toi-même.",
+        "es": "Elige cada línea tú mismo."
+      }
+    },
     "effects": [
       {
         "op": "grant",
@@ -3647,11 +6065,291 @@
   },
   {
     "type": "equipment-pack",
+    "key": "artificer-equipment-pack-a",
+    "label": {
+      "en": "Pack A",
+      "fr": "Pack A",
+      "es": "Paquete A"
+    },
+    "parentKey": "artificer",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "Weapon (your choice) · Studded leather armor · Dungeoneer's pack · Light crossbow · Crossbow bolts ×20 · Thieves' tools",
+        "fr": "Arme au choix · Armure de cuir clouté · Sac d'exploration souterraine · Arbalète légère · Carreaux d'arbalète ×20 · Outils de voleur",
+        "es": "Arma a elegir · Armadura de cuero tachonado · Equipo de explorador de mazmorras · Ballesta ligera · Virotes ×20 · Herramientas de ladrón"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "light-crossbow"
+          },
+          {
+            "quantity": 20,
+            "label": {
+              "en": "Crossbow bolts",
+              "fr": "Carreaux d'arbalète",
+              "es": "Virotes"
+            }
+          },
+          {
+            "quantity": 1,
+            "key": "thieves-tools"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["light-crossbow"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "artificer-simple",
+        "kind": "choose",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "description": {
+          "en": "The chosen weapon is added to your equipment.",
+          "fr": "L'arme choisie s'ajoute à ton équipement.",
+          "es": "El arma elegida se añade a tu equipo."
+        },
+        "from": {
+          "type": "weapon",
+          "keys": [
+            "club",
+            "dagger",
+            "greatclub",
+            "handaxe",
+            "javelin",
+            "light-hammer",
+            "mace",
+            "quarterstaff",
+            "sickle",
+            "spear",
+            "light-crossbow",
+            "dart",
+            "shortbow",
+            "sling"
+          ]
+        },
+        "count": 2,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "op": "grant",
+            "target": "attackWeapons",
+            "value": ["{key}"]
+          }
+        ]
+      },
+      {
+        "id": "artificer-equipment-armor-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Armor",
+          "fr": "Armure",
+          "es": "Armadura"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["artificer-equipment-studded"]
+        },
+        "count": 1
+      },
+      {
+        "id": "artificer-pack-pack-a",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["dungeoneers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
+    "key": "artificer-equipment-pack-b",
+    "label": {
+      "en": "Pack B",
+      "fr": "Pack B",
+      "es": "Paquete B"
+    },
+    "parentKey": "artificer",
+    "tags": [],
+    "data": {
+      "contents": {
+        "en": "Weapon (your choice) · Scale mail · Dungeoneer's pack · Light crossbow · Crossbow bolts ×20 · Thieves' tools",
+        "fr": "Arme au choix · Armure d'écailles · Sac d'exploration souterraine · Arbalète légère · Carreaux d'arbalète ×20 · Outils de voleur",
+        "es": "Arma a elegir · Cota de escamas · Equipo de explorador de mazmorras · Ballesta ligera · Virotes ×20 · Herramientas de ladrón"
+      }
+    },
+    "effects": [
+      {
+        "op": "grant",
+        "target": "equipment",
+        "value": [
+          {
+            "quantity": 1,
+            "key": "light-crossbow"
+          },
+          {
+            "quantity": 20,
+            "label": {
+              "en": "Crossbow bolts",
+              "fr": "Carreaux d'arbalète",
+              "es": "Virotes"
+            }
+          },
+          {
+            "quantity": 1,
+            "key": "thieves-tools"
+          }
+        ]
+      },
+      {
+        "op": "grant",
+        "target": "attackWeapons",
+        "value": ["light-crossbow"]
+      }
+    ],
+    "grants": [
+      {
+        "id": "artificer-simple",
+        "kind": "choose",
+        "label": {
+          "en": "Weapon",
+          "fr": "Arme",
+          "es": "Arma"
+        },
+        "description": {
+          "en": "The chosen weapon is added to your equipment.",
+          "fr": "L'arme choisie s'ajoute à ton équipement.",
+          "es": "El arma elegida se añade a tu equipo."
+        },
+        "from": {
+          "type": "weapon",
+          "keys": [
+            "club",
+            "dagger",
+            "greatclub",
+            "handaxe",
+            "javelin",
+            "light-hammer",
+            "mace",
+            "quarterstaff",
+            "sickle",
+            "spear",
+            "light-crossbow",
+            "dart",
+            "shortbow",
+            "sling"
+          ]
+        },
+        "count": 2,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "op": "grant",
+            "target": "attackWeapons",
+            "value": ["{key}"]
+          }
+        ]
+      },
+      {
+        "id": "artificer-equipment-armor-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Armor",
+          "fr": "Armure",
+          "es": "Armadura"
+        },
+        "from": {
+          "type": "equipment-option",
+          "keys": ["artificer-equipment-scale-mail"]
+        },
+        "count": 1
+      },
+      {
+        "id": "artificer-pack-pack-b",
+        "kind": "give",
+        "label": {
+          "en": "Adventuring pack",
+          "fr": "Sac d'équipement",
+          "es": "Paquete de equipo"
+        },
+        "from": {
+          "type": "adventuring-pack",
+          "keys": ["dungeoneers-pack"]
+        },
+        "count": 1,
+        "effects": [
+          {
+            "op": "grant",
+            "target": "equipment",
+            "value": [
+              {
+                "key": "{key}",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "equipment-pack",
     "key": "artificer-starting-equipment",
     "label": {
-      "en": "Starting equipment",
-      "fr": "Équipement de départ",
-      "es": "Equipo inicial"
+      "en": "Manual choice",
+      "fr": "Choix manuel",
+      "es": "Elección manual"
     },
     "parentKey": "artificer",
     "description": {
@@ -3660,7 +6358,13 @@
       "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
     },
     "tags": [],
-    "data": {},
+    "data": {
+      "contents": {
+        "en": "Choose every line yourself.",
+        "fr": "Choisis chaque ligne toi-même.",
+        "es": "Elige cada línea tú mismo."
+      }
+    },
     "effects": [
       {
         "op": "grant",

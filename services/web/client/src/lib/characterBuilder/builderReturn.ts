@@ -5,6 +5,8 @@
  * @see FR-ruleset-character-builder — Web builder UI (End of the builder)
  */
 
+import { locales } from "@/i18n/request";
+
 type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 export const BUILDER_RETURN_KEY = "chariot:character-builder:return";
@@ -37,4 +39,15 @@ export function takeBuilderReturnPath(storage: StorageLike | undefined): string 
   } catch {
     return null;
   }
+}
+
+const LOCALE_PREFIX = new RegExp(`^/(?:${locales.join("|")})(?=[/?#]|$)`);
+
+/**
+ * The saved page without its locale prefix (`/fr/characters/abc` → `/characters/abc`), for the locale-aware router
+ * that adds the locale itself (else `/fr/fr/…`, a page not found).
+ */
+export function withoutLocalePrefix(path: string): string {
+  const rest = path.replace(LOCALE_PREFIX, "");
+  return rest.startsWith("/") ? rest : `/${rest}`;
 }

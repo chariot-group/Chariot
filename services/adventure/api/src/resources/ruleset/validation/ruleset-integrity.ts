@@ -1,6 +1,7 @@
 import {
   GENERIC_STATE_KEYS,
   IDENTIFIER_PATTERN,
+  LEVEL_GAIN_FACT_FORMATS,
   RESERVED_VAR_ROOTS,
 } from '@/resources/ruleset/constants/ruleset.constant';
 import {
@@ -36,13 +37,18 @@ type FieldLike = {
   requiredWhen?: Expression;
   default?: Expression;
   optionsFilter?: Expression;
+  optionsEnabled?: Expression;
   validation?: Expression;
   spellGroup?: Expression;
 };
 
 type StepLike = {
   id: string;
-  cards?: { id: string; fields: string[] }[];
+  cards?: {
+    id: string;
+    fields: string[];
+    selectSlots?: { select: string; fields: string[] }[];
+  }[];
   visibleWhen?: Expression;
   repeat?: { from: Expression; to: Expression };
   fields?: FieldLike[];
@@ -78,9 +84,12 @@ export type RulesetLike = {
 type EffectLike = { target: string; when?: Expression };
 type GrantLike = {
   id: string;
+  kind?: string;
+  from?: { keys?: string[] };
   count: Expression;
   default?: Expression;
   when?: Expression;
+  optionsFilter?: Expression;
   effects?: EffectLike[];
 };
 
@@ -98,6 +107,7 @@ const FIELD_EXPRESSION_KEYS = [
   'requiredWhen',
   'default',
   'optionsFilter',
+  'optionsEnabled',
   'validation',
 ] as const;
 
@@ -215,6 +225,15 @@ export function validateRulesetIntegrity(ruleset: RulesetLike): string[] {
         ),
     );
 
+    (step.cards ?? []).forEach((card, ci) =>
+      checkSelectSlots(
+        card,
+        step.fields ?? [],
+        `${stepPath}.cards[${ci}]`,
+        errors,
+      ),
+    );
+
     (step.fields ?? []).forEach((field, fi) => {
       const path = `${stepPath}.fields[${fi}]`;
       FIELD_EXPRESSION_KEYS.forEach((key) =>
@@ -244,6 +263,14 @@ export function validateRulesetIntegrity(ruleset: RulesetLike): string[] {
         field.type !== 'text'
       ) {
         errors.push(`${path}.placeholder is only allowed for number and text`);
+      }
+      // The builder photo is never required nor valued by the ruleset (FR-ruleset-character-builder — avatar).
+      if (field.type === 'avatar') {
+        for (const key of ['requiredWhen', 'default', 'validation'] as const) {
+          if (field[key] !== undefined) {
+            errors.push(`${path}.${key} is not allowed for avatar`);
+          }
+        }
       }
       if (field.type === 'computed' && field.formula === undefined) {
         errors.push(`${path}.formula is required for computed`);
@@ -281,7 +308,11 @@ export function validateRulesetIntegrity(ruleset: RulesetLike): string[] {
             `${path}.config.optionTypes must be a list of entry types`,
           );
         }
-        for (const key of ['minGrantLevel', 'level'] as const) {
+        for (const key of [
+          'minGrantLevel',
+          'level',
+          'excludeOptionTypes',
+        ] as const) {
           checkExpression(
             field.config?.[key],
             `${path}.config.${key}`,
@@ -293,6 +324,9 @@ export function validateRulesetIntegrity(ruleset: RulesetLike): string[] {
         errors.push(
           `${path}.fromFields is only allowed for grantedChoices and entryOverview`,
         );
+      }
+      if (field.type === 'levelGains') {
+        checkLevelGains(field, path, fieldsById, roots, errors);
       }
       if (
         field.type === 'masteryList' &&
@@ -460,9 +494,19 @@ export function validateEntryIntegrity(
     errors,
   );
   (entry.grants ?? []).forEach((grant, i) => {
+    // A `give` grant gives a known list, never a whole type (FR-ruleset-character-builder — grants).
+    if (grant.kind === 'give' && !grant.from?.keys?.length) {
+      errors.push(`grants[${i}] of kind "give" requires from.keys`);
+    }
     checkExpression(grant.count, `grants[${i}].count`, roots, errors);
     checkExpression(grant.default, `grants[${i}].default`, roots, errors);
     checkExpression(grant.when, `grants[${i}].when`, roots, errors);
+    checkExpression(
+      grant.optionsFilter,
+      `grants[${i}].optionsFilter`,
+      roots,
+      errors,
+    );
     (grant.effects ?? []).forEach((effect, j) =>
       checkExpression(
         effect.when,
@@ -509,6 +553,108 @@ function validateEntryFacts(ruleset: RulesetLike, errors: string[]) {
     if ((fact.source?.children !== undefined) !== (fact.format === 'labels')) {
       errors.push(
         `${path}.format labels goes with a children source, and only with it`,
+      );
+    }
+  });
+}
+
+/**
+ * A `selectSlots` card: every slot select is an `entitySelect` of the card, every slot field belongs to the card, no
+ * field is in two slots and every slot has as many fields (unchecking shifts the answers slot by slot).
+ * @see FR-ruleset-character-builder — Multiclass in creation
+ */
+/**
+ * `levelGains`: optional `from` select field, `config.featureTypes` entry types, `config.facts[]` progression facts
+ * (`{ id, label, format, value, previous? }`). @see FR-ruleset-character-builder — Web builder UI (levelGains)
+ */
+function checkLevelGains(
+  field: FieldLike,
+  path: string,
+  fieldsById: Map<string, FieldLike>,
+  roots: Set<string>,
+  errors: string[],
+) {
+  if (field.from !== undefined) {
+    const target = fieldsById.get(field.from);
+    if (!target || !SELECT_TYPES.includes(target.type)) {
+      errors.push(
+        `${path}.from must reference an entitySelect or multiSelect field`,
+      );
+    }
+  }
+  const featureTypes = field.config?.featureTypes;
+  if (
+    featureTypes !== undefined &&
+    (!Array.isArray(featureTypes) ||
+      !featureTypes.every((type) => typeof type === 'string'))
+  ) {
+    errors.push(`${path}.config.featureTypes must be a list of entry types`);
+  }
+  const facts = field.config?.facts;
+  if (facts === undefined) return;
+  if (!Array.isArray(facts)) {
+    errors.push(`${path}.config.facts must be a list`);
+    return;
+  }
+  facts.forEach((fact: unknown, index) => {
+    const factPath = `${path}.config.facts[${index}]`;
+    const record = (fact && typeof fact === 'object' ? fact : {}) as Record<
+      string,
+      unknown
+    >;
+    if (typeof record.id !== 'string' || !record.id) {
+      errors.push(`${factPath}.id is required`);
+    }
+    if (!record.label || typeof record.label !== 'object') {
+      errors.push(`${factPath}.label is required`);
+    }
+    if (
+      !(LEVEL_GAIN_FACT_FORMATS as readonly unknown[]).includes(record.format)
+    ) {
+      errors.push(
+        `${factPath}.format must be one of ${LEVEL_GAIN_FACT_FORMATS.join(', ')}`,
+      );
+    }
+    if (record.value === undefined) {
+      errors.push(`${factPath}.value is required`);
+    }
+    checkExpression(record.value, `${factPath}.value`, roots, errors);
+    checkExpression(record.previous, `${factPath}.previous`, roots, errors);
+  });
+}
+
+function checkSelectSlots(
+  card: {
+    fields: string[];
+    selectSlots?: { select: string; fields: string[] }[];
+  },
+  stepFields: FieldLike[],
+  path: string,
+  errors: string[],
+) {
+  const slots = card.selectSlots;
+  if (!slots) return;
+  if (slots.length < 2)
+    errors.push(`${path}.selectSlots needs at least two slots`);
+  const slotFieldIds = slots.flatMap((slot) => [slot.select, ...slot.fields]);
+  pushDuplicates(slotFieldIds, `${path}.selectSlots field`, errors);
+  slotFieldIds
+    .filter((fieldId) => !card.fields.includes(fieldId))
+    .forEach((fieldId) =>
+      errors.push(
+        `${path}.selectSlots references field "${fieldId}" outside the card`,
+      ),
+    );
+  slots.forEach((slot, si) => {
+    const select = stepFields.find((field) => field.id === slot.select);
+    if (select && select.type !== 'entitySelect') {
+      errors.push(
+        `${path}.selectSlots[${si}].select "${slot.select}" must be an entitySelect`,
+      );
+    }
+    if (slot.fields.length !== slots[0].fields.length) {
+      errors.push(
+        `${path}.selectSlots[${si}] must have as many fields as the first slot`,
       );
     }
   });

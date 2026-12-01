@@ -73,7 +73,7 @@ describe("builder entry facts — FR-ruleset-character-builder (entryFacts)", ()
   });
 
   it("edge: a background shows its skills, equipment and gold; empty sources are left out", () => {
-    const acolyte = factsOf({ race: "human", class: "fighter", targetLevel: 1 }, "choices", "acolyte");
+    const acolyte = factsOf({ race: "human", class: "fighter", classLevels: 1 }, "choices", "acolyte");
 
     expect(acolyte.Compétences).toBe("Perspicacité, Religion");
     expect(acolyte["Or (po)"]).toBe("15");
@@ -128,7 +128,7 @@ describe("builder class overview — FR-ruleset-character-builder (entryOverview
   };
 
   it("nominal: after « Guerrier » level 3, the page explains the class: facts then features up to level 3", () => {
-    const { page, block } = overview({ race: "human", class: "fighter", targetLevel: 3 });
+    const { page, block } = overview({ race: "human", class: "fighter", classLevels: 3 });
     const facts = Object.fromEntries((block?.facts ?? []).map((fact) => [fact.label, formatEntryFact(fact, meters)]));
     const levels = (block?.features ?? []).map((feature) => feature.level ?? 0);
 
@@ -147,7 +147,7 @@ describe("builder class overview — FR-ruleset-character-builder (entryOverview
   });
 
   it("edge: at level 1 only the level-1 features are listed", () => {
-    const { block } = overview({ race: "human", class: "fighter", targetLevel: 1 });
+    const { block } = overview({ race: "human", class: "fighter", classLevels: 1 });
     const features = block?.features ?? [];
 
     expect(features.length).toBeGreaterThan(0);
@@ -171,5 +171,78 @@ describe("builder class overview — FR-ruleset-character-builder (entryOverview
 
     expect(block).toBeUndefined();
     expect(blocks.map((candidate) => candidate.entry.key)).toEqual(["human"]);
+  });
+});
+
+/** Options of a page field and of its grants. */
+const pageOptions = (answers: BuilderAnswers, pageKey: string, testEntries = entries) => {
+  const result = evaluateBuilder({
+    ruleset,
+    entries: testEntries,
+    answers,
+    context: { mode: "creation", locale: "fr" },
+  });
+  const fields = result.pages.find((page) => page.key === pageKey)?.fields ?? [];
+  return fields.flatMap((field) => [
+    ...(field.options ?? []),
+    ...(field.grants ?? []).flatMap((grant) => grant.options),
+  ]);
+};
+
+describe("builder skill icons in facts — FR-ruleset-character-builder (Skill icons in facts)", () => {
+  const acolyteFact = (label: string) => {
+    const result = evaluateBuilder({
+      ruleset,
+      entries,
+      answers: { race: "human", class: "fighter", classLevels: 1 },
+      context: { mode: "creation", locale: "fr" },
+    });
+    const option = (result.pages.find((page) => page.key === "choices")?.fields ?? [])
+      .flatMap((field) => field.options ?? [])
+      .find((candidate) => candidate.key === "acolyte");
+    return option?.facts?.find((fact) => fact.label === label);
+  };
+
+  it("nominal: the Acolyte skills carry their sheet key, for the sheet icon", () => {
+    expect(acolyteFact("Compétences")?.items).toEqual([
+      { label: "Perspicacité", sheetKey: "insight" },
+      { label: "Religion", sheetKey: "religion" },
+    ]);
+  });
+
+  it("edge: a fact without skills (equipment) carries no sheet key", () => {
+    const equipment = acolyteFact("Équipement");
+    expect(equipment?.items.length).toBeGreaterThan(0);
+    expect(equipment?.items.every((item) => item.sheetKey === undefined)).toBe(true);
+  });
+});
+
+describe("builder option sections — FR-ruleset-character-builder (Option sections)", () => {
+  it("nominal: the Monk tool choice gives each tool the label of its category", () => {
+    const tools = pageOptions({ race: "human", class: "monk", classLevels: 1 }, "proficiencies").filter(
+      (option) => option.type === "tool",
+    );
+
+    expect(tools.find((option) => option.key === "brewers-supplies")?.section).toBe("Outils d'artisan");
+    expect(tools.find((option) => option.key === "lute")?.section).toBe("Instruments de musique");
+  });
+
+  it("edge: subraces all share the section of their race", () => {
+    const subraces = pageOptions({ race: "elf" }, "choices").filter((option) => option.type === "subrace");
+
+    expect(subraces.length).toBeGreaterThan(1);
+    expect(new Set(subraces.map((option) => option.section))).toEqual(new Set(["Elfe"]));
+  });
+
+  it("failure: an option whose parentKey names no catalog entry gets no section", () => {
+    const orphanEntries = entries.map((entry) =>
+      entry.type === "tool" && entry.key === "lute" ? { ...entry, parentKey: "unknown-category" } : entry,
+    );
+    const lute = pageOptions({ race: "human", class: "monk", classLevels: 1 }, "proficiencies", orphanEntries).find(
+      (option) => option.key === "lute",
+    );
+
+    expect(lute).toBeDefined();
+    expect(lute?.section).toBeUndefined();
   });
 });

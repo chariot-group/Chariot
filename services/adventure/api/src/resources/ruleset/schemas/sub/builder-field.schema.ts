@@ -161,6 +161,18 @@ export class BuilderField {
   @Prop({ type: mongoose.Schema.Types.Mixed })
   optionsFilter?: unknown;
 
+  @ApiProperty({
+    required: false,
+    description:
+      'JSON Logic with `option`: options failing it are shown disabled',
+  })
+  @Prop({ type: mongoose.Schema.Types.Mixed })
+  optionsEnabled?: unknown;
+
+  @ApiProperty({ type: TranslatedLabel, required: false })
+  @Prop({ type: TranslatedLabelSchema })
+  validationMessage?: TranslatedLabel;
+
   @ApiProperty({ required: false, description: 'JSON Logic' })
   @Prop({ type: mongoose.Schema.Types.Mixed })
   validation?: unknown;

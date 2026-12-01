@@ -841,7 +841,9 @@
   "characterCreate": {
     "cancel": "Cancel",
     "create": "Create",
-    "saving": "Creating..."
+    "saving": "Creating...",
+    "photoAlt": "Character photo",
+    "photoUploadError": "Character created, but its photo could not be saved. You can add it from the sheet."
   },
   "characterForm": {
     "createSuccess": "Character created successfully",
@@ -2037,6 +2039,7 @@
     "createCharacter": "Create a character"
   },
   "characterBuilder": {
+    "warning": "Warning",
     "title": "Creation assistant",
     "rulesetName": "Rules: {name}",
     "loading": "Loading the creation rules…",
@@ -2061,6 +2064,16 @@
     "next": "Next",
     "continue": "Continue to the sheet",
     "cancel": "Cancel",
+    "methodTitle": "Allocation method",
+    "methodIntro": "Three ways to set your base scores: pick one.",
+    "pointsGauge": "{spent, number} / {budget, number} points spent · {remaining, number} left",
+    "nextPointCost": "+1: {cost, plural, =0 {free} one {# pt} other {# pts}}",
+    "scoreAtMax": "maximum",
+    "scoreCost": "cost {cost, plural, =0 {0} one {# pt} other {# pts}}",
+    "decreaseScore": "Lower {ability}",
+    "increaseScore": "Raise {ability}",
+    "arrayValues": "Values to place",
+    "arrayValueFree": "free",
     "alreadyAcquired": "Already acquired: {sources}",
     "masteryLevel": "Mastery level {level}",
     "overview": {
@@ -2068,6 +2081,10 @@
       "level": "Level {level}",
       "via": "via {name}",
       "empty": "Choose an option on the previous page first."
+    },
+    "levelGains": {
+      "newEntry": "New class: {name}",
+      "empty": "Nothing new at this level, apart from your hit points."
     },
     "cancelConfirm": {
       "title": "Abandon the creation?",
@@ -2101,6 +2118,8 @@
     },
     "counter": "{count, number} / {expected, number}",
     "counterLabel": "{count, number} of {expected, number} suggested choices",
+    "resetChoice": "Reset",
+    "resetChoiceAriaLabel": "Reset: {title}",
     "grantFrom": "via {owner}",
     "noOption": "No option available.",
     "searchPlaceholder": "Search…",
@@ -2161,6 +2180,13 @@
     },
     "chooseCount": "choose {count, number}",
     "pointCostOption": "{score, number} ({cost, plural, =0 {free} one {# pt} other {# pts}})",
-    "pointCostPair": "{score, number} = {cost, number}"
+    "pointCostPair": "{score, number} = {cost, number}",
+    "photo": {
+      "choose": "Choose a photo",
+      "change": "Change the photo",
+      "remove": "Remove the photo",
+      "preview": "Character photo",
+      "none": "No photo"
+    }
   }
 }

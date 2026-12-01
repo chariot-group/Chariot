@@ -1,6 +1,8 @@
 "use client";
 
+import { Minus, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import { NumberInput } from "@/components/ui/number-input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RADIO_INPUT_CLASS } from "@/components/ui/radio";
@@ -15,10 +17,12 @@ import {
   changeAllocationMethod,
   pointBuyCost,
   pointBuyRemaining,
+  pointBuyStep,
   pointBuyValues,
   readAllocationAnswer,
   readAllocationConfig,
   setAllocationScore,
+  standardArrayUse,
 } from "@/lib/characterBuilder/abilityAllocation";
 import type { AbilityAllocationMethod } from "@/lib/rulesetEngine/types";
 
@@ -28,9 +32,11 @@ const NO_SCORE = "none";
 const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
 
 /**
- * `abilityAllocation`: the method (explained from its config), then one table row per ability with the base score
- * control, the bonus and the total (`config.totals` → computed fields of the page). No value is ever rolled.
- * @see FR-ruleset-character-builder — Web builder UI (Fields), Seed (no virtual dice)
+ * `abilityAllocation`: the methods as radio cards (three ways to set the base scores, each keeping its own scores), the
+ * method explained from its config, then one table row per ability with the base score control, the bonus and the
+ * total (`config.totals` → computed fields of the page). Point buy: budget gauge and − / + steppers with the cost of
+ * the next point; standard array: value chips showing what is placed. No value is ever rolled.
+ * @see FR-ruleset-character-builder — Web builder UI (Fields: abilityAllocation), Seed (no virtual dice)
  */
 export function AbilityAllocationField({
   field,
@@ -86,12 +92,49 @@ export function AbilityAllocationField({
     const id = `${domId}-${ability}`;
     const value = scores[ability];
     const scoreInvalid = invalid && (otherErrors || typeof value !== "number");
+    if (current.method === "pointBuy" && config.pointBuy) {
+      const step = pointBuyStep(config.pointBuy, value);
+      const affordable = step.nextCost !== undefined && (remaining === null || remaining >= step.nextCost);
+      return (
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+          <Button
+            type="button"
+            variant="secondary"
+            size="icon-sm"
+            aria-label={t("decreaseScore", { ability: label })}
+            aria-describedby={describedBy}
+            disabled={step.previous === undefined}
+            onClick={() => onAnswer(setAllocationScore(current, ability, step.previous ?? null))}>
+            <Minus aria-hidden="true" />
+          </Button>
+          <span
+            id={id}
+            className={cn("w-7 text-center text-base font-semibold text-white", scoreInvalid && "text-destructive")}>
+            <span className="sr-only">{t("baseOf", { ability: label })} : </span>
+            {typeof value === "number" ? value : "—"}
+          </span>
+          <Button
+            type="button"
+            variant="secondary"
+            size="icon-sm"
+            aria-label={t("increaseScore", { ability: label })}
+            aria-describedby={describedBy}
+            disabled={!affordable}
+            onClick={() => onAnswer(setAllocationScore(current, ability, step.next ?? null))}>
+            <Plus aria-hidden="true" />
+          </Button>
+          <span className="text-xs text-muted-foreground">
+            {step.nextCost === undefined ? t("scoreAtMax") : t("nextPointCost", { cost: step.nextCost })}
+            {" · "}
+            {t("scoreCost", { cost: step.cost })}
+          </span>
+        </div>
+      );
+    }
     const selectValues =
       current.method === "standardArray" && config.standardArray
         ? availableArrayValues(config.standardArray, scores, ability)
-        : current.method === "pointBuy"
-          ? buyValues
-          : null;
+        : null;
     if (selectValues) {
       return (
         <Select
@@ -113,9 +156,7 @@ export function AbilityAllocationField({
               <SelectItem
                 key={score}
                 value={String(score)}>
-                {current.method === "pointBuy"
-                  ? t("pointCostOption", { score, cost: pointBuyCost(config.pointBuy, score) })
-                  : score}
+                {score}
               </SelectItem>
             ))}
           </SelectContent>
@@ -126,6 +167,7 @@ export function AbilityAllocationField({
       <NumberInput
         id={id}
         inputMode="numeric"
+        digitsOnly
         min={config.roll?.min}
         max={config.roll?.max}
         aria-label={t("baseOf", { ability: label })}
@@ -152,42 +194,75 @@ export function AbilityAllocationField({
             label={t("required")}
           />
         </>
-      }
-      aside={
-        remaining !== null ? <span aria-live="polite">{t("pointsRemaining", { points: remaining })}</span> : undefined
       }>
-      <div
-        role="radiogroup"
-        aria-label={t("methodLabel")}
-        className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-        {methods.map((method) => {
-          const id = `${domId}-method-${method}`;
-          const checked = current.method === method;
-          return (
-            <div
-              key={method}
-              className={cn(
-                "relative flex items-center gap-2 rounded-[13px] border border-input bg-gray-middle-light px-3 py-2 transition-colors hover:border-ring hover:bg-gray has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring",
-                checked && "border-primary-light bg-primary/15",
-              )}>
-              <input
-                id={id}
-                type="radio"
-                name={`${domId}-method`}
-                checked={checked}
-                onChange={() => onAnswer(changeAllocationMethod(current, method as AbilityAllocationMethod))}
-                className={RADIO_INPUT_CLASS}
-              />
-              <label
-                htmlFor={id}
-                className="cursor-pointer text-sm font-medium text-white after:absolute after:inset-0 after:rounded-[13px] after:content-['']">
-                {t(`method.${method}`)}
-              </label>
-            </div>
-          );
-        })}
+      <div className="flex min-w-0 flex-col gap-2">
+        <p className="text-sm font-semibold text-white">{t("methodTitle")}</p>
+        <p className="text-sm text-muted-foreground">{t("methodIntro")}</p>
+        <div
+          role="radiogroup"
+          aria-label={t("methodTitle")}
+          className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {methods.map((method) => {
+            const id = `${domId}-method-${method}`;
+            const checked = current.method === method;
+            return (
+              <div
+                key={method}
+                className={cn(
+                  "relative flex items-center gap-2 rounded-[13px] border border-input bg-gray-middle-light px-3 py-2 transition-colors hover:border-ring hover:bg-gray has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring",
+                  checked && "border-primary-light bg-primary/15",
+                )}>
+                <input
+                  id={id}
+                  type="radio"
+                  name={`${domId}-method`}
+                  checked={checked}
+                  onChange={() => onAnswer(changeAllocationMethod(current, method as AbilityAllocationMethod, config))}
+                  className={RADIO_INPUT_CLASS}
+                />
+                <label
+                  htmlFor={id}
+                  className="cursor-pointer text-sm font-medium text-white after:absolute after:inset-0 after:rounded-[13px] after:content-['']">
+                  {t(`method.${method}`)}
+                </label>
+              </div>
+            );
+          })}
+        </div>
       </div>
       <p className="text-sm text-muted-foreground">{methodHelp()}</p>
+      {current.method === "pointBuy" && config.pointBuy?.budget !== undefined && remaining !== null ? (
+        <PointBudget
+          budget={config.pointBuy.budget}
+          remaining={remaining}
+          label={t("pointsGauge", {
+            spent: config.pointBuy.budget - remaining,
+            budget: config.pointBuy.budget,
+            remaining,
+          })}
+        />
+      ) : null}
+      {current.method === "standardArray" && config.standardArray ? (
+        <ul
+          aria-label={t("arrayValues")}
+          className="flex flex-wrap gap-2">
+          {standardArrayUse(config.standardArray, scores).map(({ value, ability }, index) => (
+            <li
+              key={`${value}-${index}`}
+              className={cn(
+                "rounded-full border border-input bg-gray-middle-light px-3 py-0.5 text-sm font-semibold text-white",
+                ability && "text-muted-foreground opacity-60",
+              )}>
+              <span className={cn(ability && "line-through")}>{value}</span>
+              {ability ? (
+                <span className="ml-1 text-xs font-normal">· {entryLabel(ability)}</span>
+              ) : (
+                <span className="sr-only"> ({t("arrayValueFree")})</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       {current.method ? (
         <table className="w-full table-fixed text-sm">
@@ -257,5 +332,32 @@ export function AbilityAllocationField({
         issues={issues}
       />
     </BuilderFieldFrame>
+  );
+}
+
+/** Point-buy budget gauge: points spent over the budget, red when over budget. */
+function PointBudget({ budget, remaining, label }: { budget: number; remaining: number; label: string }) {
+  const spent = budget - remaining;
+  const ratio = budget > 0 ? Math.min(Math.max(spent / budget, 0), 1) : 0;
+  return (
+    <div className="flex min-w-0 flex-col gap-1">
+      <p
+        aria-live="polite"
+        className={cn("text-sm font-medium text-white", remaining < 0 && "text-destructive")}>
+        {label}
+      </p>
+      <div
+        role="progressbar"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={budget}
+        aria-valuenow={spent}
+        className="h-2 w-full overflow-hidden rounded-full bg-gray-middle-light">
+        <div
+          className={cn("h-full rounded-full transition-[width]", remaining < 0 ? "bg-destructive" : "bg-primary")}
+          style={{ width: `${ratio * 100}%` }}
+        />
+      </div>
+    </div>
   );
 }

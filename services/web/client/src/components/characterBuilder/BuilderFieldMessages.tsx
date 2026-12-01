@@ -29,6 +29,8 @@ export function BuilderFieldMessages({
     if (counts && issue.code === "count-exceeded") {
       return t("issue.countExtra", { extra: counts.count - counts.expected, expected: counts.expected });
     }
+    // A ruleset `validationMessage` says what is wrong (« Multiclasse : Roublard nécessite 13 en Dextérité »).
+    if (issue.code === "validation-failed" && issue.message) return issue.message;
     return t(`issue.${issue.code}`);
   };
   const unique = issues.filter(

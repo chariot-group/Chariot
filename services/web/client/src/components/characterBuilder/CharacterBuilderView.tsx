@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { BuilderBreadcrumb } from "@/components/characterBuilder/BuilderBreadcrumb";
 import { BuilderPageFields } from "@/components/characterBuilder/BuilderPageFields";
+import { BuilderPhotoContext } from "@/components/characterBuilder/BuilderPhotoContext";
 import { BuilderCancelButton } from "@/components/characterBuilder/BuilderCancelButton";
 import { useCharacterBuilder, type UseCharacterBuilderOptions } from "@/hooks/useCharacterBuilder";
 import { adjacentPageKey, droppedAnswerIssues, pageErrorFields } from "@/lib/characterBuilder/builderNavigation";
@@ -180,14 +181,16 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
           </h2>
           {currentPage.description ? <p className="text-sm text-muted-foreground">{currentPage.description}</p> : null}
         </div>
-        <BuilderPageFields
-          page={currentPage}
-          evaluation={evaluation}
-          answers={builder.answers}
-          onAnswersChange={builder.setAnswers}
-          entryLabel={builder.entryLabel}
-          onGoToPage={builder.goTo}
-        />
+        <BuilderPhotoContext.Provider value={{ photo: builder.photo, setPhotoFile: builder.setPhotoFile }}>
+          <BuilderPageFields
+            page={currentPage}
+            evaluation={evaluation}
+            answers={builder.answers}
+            onAnswersChange={builder.setAnswers}
+            entryLabel={builder.entryLabel}
+            onGoToPage={builder.goTo}
+          />
+        </BuilderPhotoContext.Provider>
       </div>
 
       {!hasNext && blockingPages.length ? (

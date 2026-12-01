@@ -1,7 +1,7 @@
 {
   "key": "dnd5e-2014",
   "gameSystem": "DND_5E",
-  "version": 13,
+  "version": 23,
   "status": "published",
   "name": {
     "en": "Dungeons & Dragons 5e (2014)",
@@ -72,9 +72,7 @@
           "fr": "Choisis ta race, ta classe et ton historique : les pages suivantes expliquent ce qu'ils t'apportent.",
           "es": "Elige tu raza, tu clase y tu trasfondo: las páginas siguientes explican lo que te aportan."
         },
-        "modes": [
-          "creation"
-        ],
+        "modes": ["creation"],
         "fields": [
           {
             "id": "race",
@@ -103,25 +101,26 @@
             "requiredWhen": true
           },
           {
-            "id": "targetLevel",
+            "id": "classLevels",
             "type": "number",
             "label": {
-              "en": "Character level",
-              "fr": "Niveau du personnage",
-              "es": "Nivel del personaje"
+              "en": "Levels in this class",
+              "fr": "Niveaux dans cette classe",
+              "es": "Niveles en esta clase"
             },
             "default": 1,
             "requiredWhen": true,
             "config": {
               "min": 1,
-              "max": 20
+              "max": 20,
+              "hideSuggestion": true
             },
             "validation": {
               "and": [
                 {
                   ">=": [
                     {
-                      "var": "targetLevel"
+                      "var": "classLevels"
                     },
                     1
                   ]
@@ -129,12 +128,128 @@
                 {
                   "<=": [
                     {
-                      "var": "targetLevel"
+                      "var": "classLevels"
                     },
                     20
                   ]
                 }
               ]
+            }
+          },
+          {
+            "id": "secondClass",
+            "type": "entitySelect",
+            "label": {
+              "en": "Second class",
+              "fr": "Deuxième classe",
+              "es": "Segunda clase"
+            },
+            "source": {
+              "type": "class"
+            },
+            "optionsFilter": {
+              "!=": [
+                {
+                  "var": "option.key"
+                },
+                {
+                  "var": "class"
+                }
+              ]
+            },
+            "config": {
+              "noEffects": true,
+              "optionHint": "multiclassPrerequisite"
+            }
+          },
+          {
+            "id": "secondClassLevels",
+            "type": "number",
+            "label": {
+              "en": "Levels in this class",
+              "fr": "Niveaux dans cette classe",
+              "es": "Niveles en esta clase"
+            },
+            "default": 1,
+            "visibleWhen": {
+              "!!": [
+                {
+                  "var": "secondClass"
+                }
+              ]
+            },
+            "requiredWhen": {
+              "!!": [
+                {
+                  "var": "secondClass"
+                }
+              ]
+            },
+            "config": {
+              "min": 1,
+              "max": 19,
+              "hideSuggestion": true
+            },
+            "validation": {
+              "and": [
+                {
+                  ">=": [
+                    {
+                      "var": "secondClassLevels"
+                    },
+                    1
+                  ]
+                },
+                {
+                  "<=": [
+                    {
+                      "var": "secondClassLevels"
+                    },
+                    19
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "targetLevel",
+            "type": "computed",
+            "label": {
+              "en": "Total level",
+              "fr": "Niveau total",
+              "es": "Nivel total"
+            },
+            "formula": {
+              "+": [
+                {
+                  "var": ["classLevels", 1]
+                },
+                {
+                  "if": [
+                    {
+                      "var": "secondClass"
+                    },
+                    {
+                      "var": ["secondClassLevels", 0]
+                    },
+                    0
+                  ]
+                }
+              ]
+            },
+            "locked": true,
+            "validation": {
+              "<=": [
+                {
+                  "var": "targetLevel"
+                },
+                20
+              ]
+            },
+            "validationMessage": {
+              "en": "The total level cannot exceed 20.",
+              "fr": "Le niveau total ne peut pas dépasser 20.",
+              "es": "El nivel total no puede superar 20."
             }
           },
           {
@@ -158,11 +273,7 @@
               "fr": "Précisions",
               "es": "Precisiones"
             },
-            "fromFields": [
-              "race",
-              "class",
-              "background"
-            ],
+            "fromFields": ["race", "class", "background"],
             "config": {
               "optionTypes": [
                 "subrace",
@@ -175,15 +286,33 @@
         ],
         "cards": [
           {
-            "id": "classAndLevel",
+            "id": "classesAndLevels",
             "title": {
-              "en": "Class and level",
-              "fr": "Classe et niveau",
-              "es": "Clase y nivel"
+              "en": "Classes and levels",
+              "fr": "Classes et niveaux",
+              "es": "Clases y niveles"
+            },
+            "description": {
+              "en": "Check your class. To multiclass, check a second one: the first class checked is the starting class.",
+              "fr": "Coche ta classe. Pour multiclasser, coches-en une deuxième : la première cochée est ta classe de départ.",
+              "es": "Marca tu clase. Para multiclasear, marca una segunda: la primera marcada es tu clase inicial."
             },
             "fields": [
               "class",
+              "classLevels",
+              "secondClass",
+              "secondClassLevels",
               "targetLevel"
+            ],
+            "selectSlots": [
+              {
+                "select": "class",
+                "fields": ["classLevels"]
+              },
+              {
+                "select": "secondClass",
+                "fields": ["secondClassLevels"]
+              }
             ]
           }
         ]
@@ -206,9 +335,7 @@
           "fr": "Tout ce que ta race, ta classe et ton historique t'apportent jusqu'à ton niveau. Rien à remplir.",
           "es": "Todo lo que tu raza, tu clase y tu trasfondo te aportan hasta tu nivel. Nada que rellenar."
         },
-        "modes": [
-          "creation"
-        ],
+        "modes": ["creation"],
         "fields": [
           {
             "id": "choicesOverview",
@@ -218,327 +345,24 @@
               "fr": "Tes choix",
               "es": "Tus elecciones"
             },
-            "fromFields": [
-              "race",
-              "class",
-              "background"
-            ],
+            "fromFields": ["race", "class", "secondClass", "background"],
             "config": {
               "level": {
-                "var": "targetLevel"
-              }
-            }
-          }
-        ]
-      },
-      {
-        "id": "level-up",
-        "order": 3,
-        "modes": [
-          "creation",
-          "levelUp"
-        ],
-        "title": {
-          "en": "Level up",
-          "fr": "Montée de niveau",
-          "es": "Subida de nivel"
-        },
-        "breadcrumb": {
-          "en": "Level {repeat.index}",
-          "fr": "Niveau {repeat.index}",
-          "es": "Nivel {repeat.index}"
-        },
-        "repeat": {
-          "from": {
-            "if": [
-              {
-                "==": [
-                  {
-                    "var": "context.mode"
-                  },
-                  "levelUp"
-                ]
+                "var": "classLevels"
               },
-              {
-                "+": [
-                  {
-                    "var": "context.currentLevel"
-                  },
-                  1
-                ]
-              },
-              2
-            ]
-          },
-          "to": {
-            "var": "characterLevel"
-          }
-        },
-        "fields": [
-          {
-            "id": "levelClass",
-            "type": "entitySelect",
-            "label": {
-              "en": "Class gaining the level",
-              "fr": "Classe qui gagne le niveau",
-              "es": "Clase que gana el nivel"
-            },
-            "source": {
-              "type": "class"
-            },
-            "default": {
-              "var": "class"
-            },
-            "requiredWhen": true,
-            "validation": {
-              "or": [
-                {
-                  ">": [
-                    {
-                      "var": [
-                        {
-                          "cat": [
-                            "state.classes.of.",
-                            {
-                              "var": "levelClass"
-                            }
-                          ]
-                        },
-                        0
-                      ]
-                    },
-                    1
-                  ]
-                },
-                {
-                  "and": [
-                    {
-                      "<=": [
-                        {
-                          "var": [
-                            "state.classes.distinct",
-                            0
-                          ]
-                        },
-                        2
-                      ]
-                    },
-                    {
-                      "var": [
-                        "state.entries.levelClass.values.multiclassAllowed",
-                        false
-                      ]
-                    },
-                    {
-                      "var": [
-                        "state.entries.class.values.multiclassAllowed",
-                        false
-                      ]
-                    }
-                  ]
+              "levelByField": {
+                "secondClass": {
+                  "var": ["secondClassLevels", 1]
                 }
-              ]
-            }
-          },
-          {
-            "id": "hitPoints",
-            "type": "number",
-            "label": {
-              "en": "Hit points gained",
-              "fr": "Points de vie gagnés",
-              "es": "Puntos de golpe ganados"
-            },
-            "help": {
-              "en": "Roll your class hit die with your own dice and add your Constitution modifier, or keep the suggested average.",
-              "fr": "Lance le dé de vie de ta classe avec tes propres dés et ajoute ton modificateur de Constitution, ou garde la moyenne suggérée.",
-              "es": "Tira el dado de golpe de tu clase con tus propios dados y suma tu modificador de Constitución, o conserva la media sugerida."
-            },
-            "default": {
-              "max": [
-                1,
-                {
-                  "+": [
-                    {
-                      "/": [
-                        {
-                          "var": "levelHitDie"
-                        },
-                        2
-                      ]
-                    },
-                    1,
-                    {
-                      "var": "constitutionModifier"
-                    }
-                  ]
-                }
-              ]
-            },
-            "requiredWhen": true
-          },
-          {
-            "id": "levelChoices",
-            "type": "grantedChoices",
-            "label": {
-              "en": "New features and choices",
-              "fr": "Nouvelles aptitudes et choix",
-              "es": "Nuevos rasgos y elecciones"
-            },
-            "from": "levelClass",
-            "config": {
-              "minGrantLevel": {
-                "if": [
-                  {
-                    "==": [
-                      {
-                        "var": "context.mode"
-                      },
-                      "creation"
-                    ]
-                  },
-                  2,
-                  0
-                ]
               }
-            }
-          },
-          {
-            "id": "levelFeatSpells",
-            "type": "spellSelect",
-            "label": {
-              "en": "Feat spells",
-              "fr": "Sorts de don",
-              "es": "Conjuros de dote"
-            },
-            "visibleWhen": {
-              "!!": [
-                {
-                  "var": "state.page.featSpell"
-                }
-              ]
-            },
-            "count": {
-              "var": [
-                "state.page.featSpell.count",
-                0
-              ]
-            },
-            "spellFilter": {
-              "className": {
-                "var": "state.page.featSpell.className"
-              },
-              "minLevel": 1,
-              "maxLevel": {
-                "var": [
-                  "state.page.featSpell.level",
-                  1
-                ]
-              }
-            },
-            "spellGroup": "feat"
-          },
-          {
-            "id": "levelSubclassCantrip",
-            "type": "spellSelect",
-            "label": {
-              "en": "Subclass cantrip",
-              "fr": "Sort mineur de sous-classe",
-              "es": "Truco de subclase"
-            },
-            "visibleWhen": {
-              "!!": [
-                {
-                  "var": "state.page.subclassCantrip"
-                }
-              ]
-            },
-            "count": {
-              "var": [
-                "state.page.subclassCantrip.count",
-                0
-              ]
-            },
-            "spellFilter": {
-              "className": {
-                "var": "state.page.subclassCantrip.className"
-              },
-              "minLevel": 0,
-              "maxLevel": 0
-            },
-            "spellGroup": {
-              "var": "levelClass"
-            }
-          },
-          {
-            "id": "levelCantrips",
-            "type": "spellSelect",
-            "label": {
-              "en": "New cantrips",
-              "fr": "Nouveaux sorts mineurs",
-              "es": "Nuevos trucos"
-            },
-            "visibleWhen": {
-              ">": [
-                {
-                  "var": "levelNewCantrips"
-                },
-                0
-              ]
-            },
-            "count": {
-              "var": "levelNewCantrips"
-            },
-            "spellFilter": {
-              "className": {
-                "var": "levelClass"
-              },
-              "minLevel": 0,
-              "maxLevel": 0
-            },
-            "spellGroup": {
-              "var": "levelClass"
-            }
-          },
-          {
-            "id": "levelSpells",
-            "type": "spellSelect",
-            "label": {
-              "en": "New spells",
-              "fr": "Nouveaux sorts",
-              "es": "Nuevos conjuros"
-            },
-            "visibleWhen": {
-              ">": [
-                {
-                  "var": "levelMaxSpellLevel"
-                },
-                0
-              ]
-            },
-            "count": {
-              "var": "levelNewSpells"
-            },
-            "spellFilter": {
-              "className": {
-                "var": "levelClass"
-              },
-              "minLevel": 1,
-              "maxLevel": {
-                "var": "levelMaxSpellLevel"
-              }
-            },
-            "spellGroup": {
-              "var": "levelClass"
             }
           }
         ]
       },
       {
         "id": "ability-scores",
-        "order": 4,
-        "modes": [
-          "creation"
-        ],
+        "order": 3,
+        "modes": ["creation"],
         "title": {
           "en": "Ability scores",
           "fr": "Caractéristiques",
@@ -563,16 +387,9 @@
               "fr": "Bonus au choix",
               "es": "Bonificadores a elegir"
             },
-            "fromFields": [
-              "race",
-              "class",
-              "background",
-              "levelClass"
-            ],
+            "fromFields": ["race", "class", "background", "levelClass"],
             "config": {
-              "optionTypes": [
-                "ability"
-              ]
+              "optionTypes": ["ability"]
             }
           },
           {
@@ -583,11 +400,7 @@
               "fr": "Valeurs de base",
               "es": "Puntuaciones base"
             },
-            "methods": [
-              "pointBuy",
-              "standardArray",
-              "roll"
-            ],
+            "methods": ["pointBuy", "standardArray", "roll"],
             "requiredWhen": true,
             "config": {
               "abilities": [
@@ -613,14 +426,7 @@
                   "15": 9
                 }
               },
-              "standardArray": [
-                15,
-                14,
-                13,
-                12,
-                10,
-                8
-              ],
+              "standardArray": [15, 14, 13, 12, 10, 8],
               "roll": {
                 "dice": "4d6",
                 "dropLowest": 1,
@@ -637,7 +443,38 @@
                 "wisdom": "wisdomTotal",
                 "charisma": "charismaTotal"
               },
-              "bonusPath": "abilityBonuses"
+              "bonusPath": "abilityBonuses",
+              "validationSeverity": "warning"
+            },
+            "validation": {
+              "or": [
+                {
+                  "!": {
+                    "var": "secondClass"
+                  }
+                },
+                {
+                  "and": [
+                    {
+                      "var": [
+                        "state.entries.class.values.multiclassAllowed",
+                        false
+                      ]
+                    },
+                    {
+                      "var": [
+                        "state.entries.secondClass.values.multiclassAllowed",
+                        false
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "validationMessage": {
+              "en": "Multiclass: {var:state.entries.class.label}: {var:state.entries.class.data.multiclassPrerequisite} · {var:state.entries.secondClass.label}: {var:state.entries.secondClass.data.multiclassPrerequisite}.",
+              "fr": "Multiclasse : {var:state.entries.class.label} : {var:state.entries.class.data.multiclassPrerequisite} · {var:state.entries.secondClass.label} : {var:state.entries.secondClass.data.multiclassPrerequisite}.",
+              "es": "Multiclase: {var:state.entries.class.label}: {var:state.entries.class.data.multiclassPrerequisite} · {var:state.entries.secondClass.label}: {var:state.entries.secondClass.data.multiclassPrerequisite}."
             }
           },
           {
@@ -715,6 +552,626 @@
         ]
       },
       {
+        "id": "level-up",
+        "order": 4,
+        "modes": ["creation", "levelUp"],
+        "title": {
+          "en": "Level up to {repeat.index}",
+          "fr": "Montée au niveau {repeat.index}",
+          "es": "Subida al nivel {repeat.index}"
+        },
+        "breadcrumb": {
+          "en": "Level {repeat.index}",
+          "fr": "Niveau {repeat.index}",
+          "es": "Nivel {repeat.index}"
+        },
+        "repeat": {
+          "from": {
+            "if": [
+              {
+                "==": [
+                  {
+                    "var": "context.mode"
+                  },
+                  "levelUp"
+                ]
+              },
+              {
+                "+": [
+                  {
+                    "var": "context.currentLevel"
+                  },
+                  1
+                ]
+              },
+              2
+            ]
+          },
+          "to": {
+            "var": "characterLevel"
+          }
+        },
+        "fields": [
+          {
+            "id": "levelGains",
+            "type": "levelGains",
+            "label": {
+              "en": "What you gain at level {repeat.index}",
+              "fr": "Ce que tu gagnes au niveau {repeat.index}",
+              "es": "Lo que ganas en el nivel {repeat.index}"
+            },
+            "from": "levelClass",
+            "config": {
+              "facts": [
+                {
+                  "id": "proficiencyBonus",
+                  "label": {
+                    "en": "Proficiency bonus",
+                    "fr": "Bonus de maîtrise",
+                    "es": "Bonificador de competencia"
+                  },
+                  "format": "bonus",
+                  "value": {
+                    "+": [
+                      2,
+                      {
+                        "/": [
+                          {
+                            "-": [
+                              {
+                                "-": [
+                                  {
+                                    "var": "repeat.index"
+                                  },
+                                  1
+                                ]
+                              },
+                              {
+                                "%": [
+                                  {
+                                    "-": [
+                                      {
+                                        "var": "repeat.index"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          },
+                          4
+                        ]
+                      }
+                    ]
+                  },
+                  "previous": {
+                    "+": [
+                      2,
+                      {
+                        "/": [
+                          {
+                            "-": [
+                              {
+                                "-": [
+                                  {
+                                    "var": "repeat.index"
+                                  },
+                                  2
+                                ]
+                              },
+                              {
+                                "%": [
+                                  {
+                                    "-": [
+                                      {
+                                        "var": "repeat.index"
+                                      },
+                                      2
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          },
+                          4
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "hitDie",
+                  "label": {
+                    "en": "Hit die",
+                    "fr": "Dé de vie",
+                    "es": "Dado de golpe"
+                  },
+                  "format": "die",
+                  "value": {
+                    "var": "levelHitDie"
+                  }
+                },
+                {
+                  "id": "maxSpellLevel",
+                  "label": {
+                    "en": "Highest spell level",
+                    "fr": "Niveau de sort maximal",
+                    "es": "Nivel máximo de conjuro"
+                  },
+                  "format": "value",
+                  "value": {
+                    "if": [
+                      {
+                        ">": [
+                          {
+                            "var": "levelMaxSpellLevel"
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "var": "levelMaxSpellLevel"
+                      },
+                      null
+                    ]
+                  },
+                  "previous": {
+                    "var": [
+                      {
+                        "cat": [
+                          "levelSpellcasting.maxSpellLevelByLevel.",
+                          {
+                            "-": [
+                              {
+                                "var": "levelClassLevel"
+                              },
+                              2
+                            ]
+                          }
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "levelClass",
+            "type": "entitySelect",
+            "label": {
+              "en": "Class gaining the level",
+              "fr": "Classe qui gagne le niveau",
+              "es": "Clase que gana el nivel"
+            },
+            "source": {
+              "type": "class"
+            },
+            "default": {
+              "if": [
+                {
+                  "<=": [
+                    {
+                      "var": "repeat.index"
+                    },
+                    {
+                      "var": ["classLevels", 1]
+                    }
+                  ]
+                },
+                {
+                  "var": "class"
+                },
+                {
+                  "if": [
+                    {
+                      "var": "secondClass"
+                    },
+                    {
+                      "var": "secondClass"
+                    },
+                    {
+                      "var": "class"
+                    }
+                  ]
+                }
+              ]
+            },
+            "requiredWhen": true,
+            "optionsEnabled": {
+              "or": [
+                {
+                  ">": [
+                    {
+                      "-": [
+                        {
+                          "var": [
+                            {
+                              "cat": [
+                                "state.classes.of.",
+                                {
+                                  "var": "option.key"
+                                }
+                              ]
+                            },
+                            0
+                          ]
+                        },
+                        {
+                          "if": [
+                            {
+                              "==": [
+                                {
+                                  "var": "option.key"
+                                },
+                                {
+                                  "var": "levelClass"
+                                }
+                              ]
+                            },
+                            1,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    0
+                  ]
+                },
+                {
+                  "==": [
+                    {
+                      "var": "option.key"
+                    },
+                    {
+                      "var": "class"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": ["option.values.multiclassAllowed", false]
+                    },
+                    {
+                      "var": [
+                        "state.entries.class.values.multiclassAllowed",
+                        false
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "config": {
+              "disabledReason": "multiclassPrerequisite",
+              "optionsEnabledSeverity": "warning"
+            },
+            "optionsFilter": {
+              "or": [
+                {
+                  ">": [
+                    {
+                      "-": [
+                        {
+                          "var": [
+                            {
+                              "cat": [
+                                "state.classes.of.",
+                                {
+                                  "var": "option.key"
+                                }
+                              ]
+                            },
+                            0
+                          ]
+                        },
+                        {
+                          "if": [
+                            {
+                              "==": [
+                                {
+                                  "var": "option.key"
+                                },
+                                {
+                                  "var": "levelClass"
+                                }
+                              ]
+                            },
+                            1,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    0
+                  ]
+                },
+                {
+                  "==": [
+                    {
+                      "var": "option.key"
+                    },
+                    {
+                      "var": "class"
+                    }
+                  ]
+                },
+                {
+                  "==": [
+                    {
+                      "var": "option.key"
+                    },
+                    {
+                      "var": "secondClass"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "!": {
+                        "var": "secondClass"
+                      }
+                    },
+                    {
+                      "<": [
+                        {
+                          "-": [
+                            {
+                              "var": ["state.classes.distinct", 0]
+                            },
+                            {
+                              "if": [
+                                {
+                                  "==": [
+                                    {
+                                      "var": [
+                                        {
+                                          "cat": [
+                                            "state.classes.of.",
+                                            {
+                                              "var": "levelClass"
+                                            }
+                                          ]
+                                        },
+                                        0
+                                      ]
+                                    },
+                                    1
+                                  ]
+                                },
+                                1,
+                                0
+                              ]
+                            }
+                          ]
+                        },
+                        2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "hitPoints",
+            "type": "number",
+            "label": {
+              "en": "Hit points gained",
+              "fr": "Points de vie gagnés",
+              "es": "Puntos de golpe ganados"
+            },
+            "help": {
+              "en": "Roll your class hit die with your own dice and add your Constitution modifier, or keep the suggested average.",
+              "fr": "Lance le dé de vie de ta classe avec tes propres dés et ajoute ton modificateur de Constitution, ou garde la moyenne suggérée.",
+              "es": "Tira el dado de golpe de tu clase con tus propios dados y suma tu modificador de Constitución, o conserva la media sugerida."
+            },
+            "default": {
+              "max": [
+                1,
+                {
+                  "+": [
+                    {
+                      "/": [
+                        {
+                          "var": "levelHitDie"
+                        },
+                        2
+                      ]
+                    },
+                    1,
+                    {
+                      "var": "constitutionModifier"
+                    }
+                  ]
+                }
+              ]
+            },
+            "requiredWhen": true
+          },
+          {
+            "id": "levelChoices",
+            "type": "grantedChoices",
+            "label": {
+              "en": "New features and choices",
+              "fr": "Nouvelles aptitudes et choix",
+              "es": "Nuevos rasgos y elecciones"
+            },
+            "from": "levelClass",
+            "config": {
+              "minGrantLevel": {
+                "if": [
+                  {
+                    "==": [
+                      {
+                        "var": "context.mode"
+                      },
+                      "creation"
+                    ]
+                  },
+                  2,
+                  0
+                ]
+              },
+              "excludeOptionTypes": {
+                "if": [
+                  {
+                    "==": [
+                      {
+                        "var": "context.mode"
+                      },
+                      "creation"
+                    ]
+                  },
+                  ["skill"],
+                  []
+                ]
+              }
+            }
+          },
+          {
+            "id": "levelFeatSpells",
+            "type": "spellSelect",
+            "label": {
+              "en": "Feat spells",
+              "fr": "Sorts de don",
+              "es": "Conjuros de dote"
+            },
+            "visibleWhen": {
+              ">": [
+                {
+                  "var": ["state.page.featSpell.count", 0]
+                },
+                0
+              ]
+            },
+            "count": {
+              "var": ["state.page.featSpell.count", 0]
+            },
+            "spellFilter": {
+              "className": {
+                "var": "state.page.featSpell.className"
+              },
+              "minLevel": 1,
+              "maxLevel": {
+                "var": ["state.page.featSpell.level", 1]
+              }
+            },
+            "spellGroup": "feat"
+          },
+          {
+            "id": "levelSubclassCantrip",
+            "type": "spellSelect",
+            "label": {
+              "en": "Subclass cantrip",
+              "fr": "Sort mineur de sous-classe",
+              "es": "Truco de subclase"
+            },
+            "visibleWhen": {
+              ">": [
+                {
+                  "var": ["state.page.subclassCantrip.count", 0]
+                },
+                0
+              ]
+            },
+            "count": {
+              "var": ["state.page.subclassCantrip.count", 0]
+            },
+            "spellFilter": {
+              "className": {
+                "var": "state.page.subclassCantrip.className"
+              },
+              "minLevel": 0,
+              "maxLevel": 0
+            },
+            "spellGroup": {
+              "var": "levelClass"
+            }
+          },
+          {
+            "id": "levelCantrips",
+            "type": "spellSelect",
+            "label": {
+              "en": "New cantrips",
+              "fr": "Nouveaux sorts mineurs",
+              "es": "Nuevos trucos"
+            },
+            "visibleWhen": {
+              ">": [
+                {
+                  "var": "levelNewCantrips"
+                },
+                0
+              ]
+            },
+            "count": {
+              "var": "levelNewCantrips"
+            },
+            "spellFilter": {
+              "className": {
+                "var": "levelClass"
+              },
+              "minLevel": 0,
+              "maxLevel": 0
+            },
+            "spellGroup": {
+              "var": "levelClass"
+            }
+          },
+          {
+            "id": "levelSpells",
+            "type": "spellSelect",
+            "label": {
+              "en": "New spells",
+              "fr": "Nouveaux sorts",
+              "es": "Nuevos conjuros"
+            },
+            "visibleWhen": {
+              "and": [
+                {
+                  ">": [
+                    {
+                      "var": "levelMaxSpellLevel"
+                    },
+                    0
+                  ]
+                },
+                {
+                  ">": [
+                    {
+                      "var": "levelNewSpells"
+                    },
+                    0
+                  ]
+                }
+              ]
+            },
+            "count": {
+              "var": "levelNewSpells"
+            },
+            "spellFilter": {
+              "className": {
+                "var": "levelClass"
+              },
+              "minLevel": 1,
+              "maxLevel": {
+                "var": "levelMaxSpellLevel"
+              }
+            },
+            "spellGroup": {
+              "var": "levelClass"
+            }
+          }
+        ]
+      },
+      {
         "id": "skills",
         "order": 5,
         "title": {
@@ -732,9 +1189,7 @@
           "fr": "Choisis les compétences que ta classe, ta race et ton historique te laissent maîtriser ; la liste montre celles que tu as déjà et d'où elles viennent.",
           "es": "Elige las habilidades que tu clase, raza y trasfondo te permiten dominar; la lista muestra las que ya tienes y de dónde vienen."
         },
-        "modes": [
-          "creation"
-        ],
+        "modes": ["creation"],
         "fields": [
           {
             "id": "skillChoices",
@@ -744,16 +1199,9 @@
               "fr": "Compétences à choisir",
               "es": "Habilidades a elegir"
             },
-            "fromFields": [
-              "race",
-              "class",
-              "background",
-              "levelClass"
-            ],
+            "fromFields": ["race", "class", "background", "levelClass"],
             "config": {
-              "optionTypes": [
-                "skill"
-              ]
+              "optionTypes": ["skill"]
             }
           },
           {
@@ -790,9 +1238,7 @@
           "fr": "Les outils et langues que tes choix te laissent choisir.",
           "es": "Las herramientas e idiomas que tus elecciones te permiten elegir."
         },
-        "modes": [
-          "creation"
-        ],
+        "modes": ["creation"],
         "fields": [
           {
             "id": "toolLanguageChoices",
@@ -802,17 +1248,9 @@
               "fr": "Outils et langues à choisir",
               "es": "Herramientas e idiomas a elegir"
             },
-            "fromFields": [
-              "race",
-              "class",
-              "background",
-              "levelClass"
-            ],
+            "fromFields": ["race", "class", "background", "levelClass"],
             "config": {
-              "optionTypes": [
-                "tool",
-                "language"
-              ]
+              "optionTypes": ["tool", "language"]
             }
           }
         ],
@@ -836,9 +1274,7 @@
           "fr": "Les autres choix que t'offrent ta classe, ta race ou ton historique.",
           "es": "Las demás elecciones que te ofrecen tu clase, raza o trasfondo."
         },
-        "modes": [
-          "creation"
-        ],
+        "modes": ["creation"],
         "hideWhenEmpty": true,
         "fields": [
           {
@@ -849,21 +1285,14 @@
               "fr": "Options",
               "es": "Opciones"
             },
-            "fromFields": [
-              "race",
-              "class",
-              "background",
-              "levelClass"
-            ]
+            "fromFields": ["race", "class", "background", "levelClass"]
           }
         ]
       },
       {
         "id": "equipment",
         "order": 8,
-        "modes": [
-          "creation"
-        ],
+        "modes": ["creation"],
         "title": {
           "en": "Starting equipment",
           "fr": "Équipement de départ",
@@ -895,6 +1324,17 @@
                   "var": "class"
                 }
               ]
+            },
+            "default": {
+              "cat": [
+                {
+                  "var": "class"
+                },
+                "-equipment-pack-a"
+              ]
+            },
+            "config": {
+              "optionHint": "contents"
             }
           },
           {
@@ -940,9 +1380,7 @@
             }
           ]
         },
-        "modes": [
-          "creation"
-        ],
+        "modes": ["creation"],
         "title": {
           "en": "Spells",
           "fr": "Sorts",
@@ -968,17 +1406,15 @@
               "es": "Truco racial"
             },
             "visibleWhen": {
-              "!!": [
+              ">": [
                 {
-                  "var": "state.racialCantrip"
-                }
+                  "var": ["state.racialCantrip.count", 0]
+                },
+                0
               ]
             },
             "count": {
-              "var": [
-                "state.racialCantrip.count",
-                0
-              ]
+              "var": ["state.racialCantrip.count", 0]
             },
             "spellFilter": {
               "className": {
@@ -998,17 +1434,15 @@
               "es": "Conjuros de dote"
             },
             "visibleWhen": {
-              "!!": [
+              ">": [
                 {
-                  "var": "state.featSpell"
-                }
+                  "var": ["state.featSpell.count", 0]
+                },
+                0
               ]
             },
             "count": {
-              "var": [
-                "state.featSpell.count",
-                0
-              ]
+              "var": ["state.featSpell.count", 0]
             },
             "spellFilter": {
               "className": {
@@ -1016,10 +1450,7 @@
               },
               "minLevel": 1,
               "maxLevel": {
-                "var": [
-                  "state.featSpell.level",
-                  1
-                ]
+                "var": ["state.featSpell.level", 1]
               }
             },
             "spellGroup": "feat"
@@ -1033,17 +1464,15 @@
               "es": "Truco de subclase"
             },
             "visibleWhen": {
-              "!!": [
+              ">": [
                 {
-                  "var": "state.subclassCantrip"
-                }
+                  "var": ["state.subclassCantrip.count", 0]
+                },
+                0
               ]
             },
             "count": {
-              "var": [
-                "state.subclassCantrip.count",
-                0
-              ]
+              "var": ["state.subclassCantrip.count", 0]
             },
             "spellFilter": {
               "className": {
@@ -1116,6 +1545,14 @@
                     },
                     0
                   ]
+                },
+                {
+                  ">": [
+                    {
+                      "var": "spellsKnown"
+                    },
+                    0
+                  ]
                 }
               ]
             },
@@ -1137,9 +1574,7 @@
       {
         "id": "details",
         "order": 10,
-        "modes": [
-          "creation"
-        ],
+        "modes": ["creation"],
         "title": {
           "en": "Character details",
           "fr": "Détails du personnage",
@@ -1151,6 +1586,20 @@
           "es": "Detalles"
         },
         "fields": [
+          {
+            "id": "avatar",
+            "type": "avatar",
+            "label": {
+              "en": "Photo",
+              "fr": "Photo",
+              "es": "Foto"
+            },
+            "help": {
+              "en": "Optional: a portrait of your character, shown on the sheet and in the lists.",
+              "fr": "Facultatif : un portrait de ton personnage, affiché sur sa fiche et dans les listes.",
+              "es": "Opcional: un retrato de tu personaje, mostrado en su hoja y en las listas."
+            }
+          },
           {
             "id": "firstname",
             "type": "text",
@@ -1428,12 +1877,7 @@
               "fr": "Identité",
               "es": "Identidad"
             },
-            "fields": [
-              "firstname",
-              "lastname",
-              "surname",
-              "alignment"
-            ]
+            "fields": ["avatar", "firstname", "lastname", "surname", "alignment"]
           },
           {
             "id": "personality",
@@ -1447,12 +1891,7 @@
               "fr": "Choisis une suggestion de ton historique ou écris la tienne.",
               "es": "Elige una sugerencia de tu trasfondo o escribe la tuya."
             },
-            "fields": [
-              "personalityTraits",
-              "ideals",
-              "bonds",
-              "flaws"
-            ]
+            "fields": ["personalityTraits", "ideals", "bonds", "flaws"]
           },
           {
             "id": "appearance",
@@ -1478,20 +1917,14 @@
               "fr": "Histoire",
               "es": "Historia"
             },
-            "fields": [
-              "backstory",
-              "alliesAndOrgs"
-            ]
+            "fields": ["backstory", "alliesAndOrgs"]
           }
         ]
       },
       {
         "id": "summary",
         "order": 11,
-        "modes": [
-          "creation",
-          "levelUp"
-        ],
+        "modes": ["creation", "levelUp"],
         "title": {
           "en": "Summary",
           "fr": "Récapitulatif",
@@ -1856,23 +2289,28 @@
     {
       "id": "characterLevel",
       "expression": {
-        "if": [
+        "min": [
+          20,
           {
-            "==": [
+            "if": [
               {
-                "var": "context.mode"
+                "==": [
+                  {
+                    "var": "context.mode"
+                  },
+                  "levelUp"
+                ]
               },
-              "levelUp"
-            ]
-          },
-          {
-            "var": "context.targetLevel"
-          },
-          {
-            "var": [
-              "context.targetLevel",
               {
-                "var": ["targetLevel", 1]
+                "var": "context.targetLevel"
+              },
+              {
+                "var": [
+                  "context.targetLevel",
+                  {
+                    "var": ["targetLevel", 1]
+                  }
+                ]
               }
             ]
           }
@@ -7013,48 +7451,34 @@
   "entryFacts": [
     {
       "id": "traits",
-      "types": [
-        "race",
-        "subrace"
-      ],
+      "types": ["race", "subrace"],
       "label": {
         "en": "Features and traits",
         "fr": "Capacités et traits",
         "es": "Rasgos y atributos"
       },
       "source": {
-        "children": [
-          "racial-trait"
-        ]
+        "children": ["racial-trait"]
       },
       "format": "labels"
     },
     {
       "id": "features",
-      "types": [
-        "class"
-      ],
+      "types": ["class"],
       "label": {
         "en": "Features and traits",
         "fr": "Capacités et traits",
         "es": "Rasgos y atributos"
       },
       "source": {
-        "children": [
-          "class-feature"
-        ]
+        "children": ["class-feature"]
       },
       "format": "labels",
-      "shownIn": [
-        "details"
-      ]
+      "shownIn": ["details"]
     },
     {
       "id": "abilityBonuses",
-      "types": [
-        "race",
-        "subrace"
-      ],
+      "types": ["race", "subrace"],
       "label": {
         "en": "Ability scores",
         "fr": "Caractéristiques",
@@ -7068,10 +7492,7 @@
     },
     {
       "id": "size",
-      "types": [
-        "race",
-        "subrace"
-      ],
+      "types": ["race", "subrace"],
       "label": {
         "en": "Size",
         "fr": "Taille",
@@ -7096,10 +7517,7 @@
     },
     {
       "id": "speed",
-      "types": [
-        "race",
-        "subrace"
-      ],
+      "types": ["race", "subrace"],
       "label": {
         "en": "Speed",
         "fr": "Vitesse",
@@ -7112,10 +7530,7 @@
     },
     {
       "id": "senses",
-      "types": [
-        "race",
-        "subrace"
-      ],
+      "types": ["race", "subrace"],
       "label": {
         "en": "Senses",
         "fr": "Sens",
@@ -7129,9 +7544,7 @@
     },
     {
       "id": "hitDie",
-      "types": [
-        "class"
-      ],
+      "types": ["class"],
       "label": {
         "en": "Hit die",
         "fr": "Dé de vie",
@@ -7144,9 +7557,7 @@
     },
     {
       "id": "primaryAbilities",
-      "types": [
-        "class"
-      ],
+      "types": ["class"],
       "label": {
         "en": "Primary abilities",
         "fr": "Caractéristiques principales",
@@ -7157,15 +7568,11 @@
       },
       "format": "keys",
       "labelsFrom": "ability",
-      "shownIn": [
-        "overview"
-      ]
+      "shownIn": ["overview"]
     },
     {
       "id": "savingThrows",
-      "types": [
-        "class"
-      ],
+      "types": ["class"],
       "label": {
         "en": "Saving throws",
         "fr": "Jets de sauvegarde",
@@ -7176,16 +7583,11 @@
       },
       "format": "keys",
       "labelsFrom": "ability",
-      "shownIn": [
-        "overview"
-      ]
+      "shownIn": ["overview"]
     },
     {
       "id": "languages",
-      "types": [
-        "race",
-        "subrace"
-      ],
+      "types": ["race", "subrace"],
       "label": {
         "en": "Languages",
         "fr": "Langues",
@@ -7199,11 +7601,7 @@
     },
     {
       "id": "skills",
-      "types": [
-        "race",
-        "subrace",
-        "background"
-      ],
+      "types": ["race", "subrace", "background"],
       "label": {
         "en": "Skills",
         "fr": "Compétences",
@@ -7217,10 +7615,7 @@
     },
     {
       "id": "resistances",
-      "types": [
-        "race",
-        "subrace"
-      ],
+      "types": ["race", "subrace"],
       "label": {
         "en": "Resistances",
         "fr": "Résistances",
@@ -7234,11 +7629,7 @@
     },
     {
       "id": "armors",
-      "types": [
-        "race",
-        "subrace",
-        "class"
-      ],
+      "types": ["race", "subrace", "class"],
       "label": {
         "en": "Armor",
         "fr": "Armures",
@@ -7251,11 +7642,7 @@
     },
     {
       "id": "weapons",
-      "types": [
-        "race",
-        "subrace",
-        "class"
-      ],
+      "types": ["race", "subrace", "class"],
       "label": {
         "en": "Weapons",
         "fr": "Armes",
@@ -7268,12 +7655,7 @@
     },
     {
       "id": "tools",
-      "types": [
-        "race",
-        "subrace",
-        "class",
-        "background"
-      ],
+      "types": ["race", "subrace", "class", "background"],
       "label": {
         "en": "Tools",
         "fr": "Outils",
@@ -7286,9 +7668,7 @@
     },
     {
       "id": "equipment",
-      "types": [
-        "background"
-      ],
+      "types": ["background"],
       "label": {
         "en": "Equipment",
         "fr": "Équipement",
@@ -7301,9 +7681,7 @@
     },
     {
       "id": "gold",
-      "types": [
-        "background"
-      ],
+      "types": ["background"],
       "label": {
         "en": "Gold (gp)",
         "fr": "Or (po)",
@@ -7316,18 +7694,14 @@
     },
     {
       "id": "backgroundFeature",
-      "types": [
-        "background"
-      ],
+      "types": ["background"],
       "label": {
         "en": "Feature",
         "fr": "Aptitude",
         "es": "Rasgo"
       },
       "source": {
-        "children": [
-          "background-feature"
-        ]
+        "children": ["background-feature"]
       },
       "format": "labels"
     }

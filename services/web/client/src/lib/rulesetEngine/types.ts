@@ -28,7 +28,10 @@ export type FieldType =
   | "summary"
   | "spellSelect"
   | "entryOverview"
-  | "masteryList";
+  | "masteryList"
+  | "levelGains"
+  /** Optional character photo: kept by the web client, never valued by the engine. */
+  | "avatar";
 
 export type AbilityAllocationMethod = "pointBuy" | "standardArray" | "roll";
 
@@ -58,6 +61,10 @@ export type BuilderField = {
   requiredWhen?: Expression;
   default?: Expression;
   optionsFilter?: Expression;
+  /** JSON Logic with `option`: the options failing it stay listed but disabled. */
+  optionsEnabled?: Expression;
+  /** Message of a failed `validation`, `{var:path}` tokens resolved. */
+  validationMessage?: TranslatedText;
   validation?: Expression;
   config?: Record<string, unknown>;
 };
@@ -78,10 +85,32 @@ export type BuilderStep = {
   hideWhenEmpty?: boolean;
 };
 
-export type StepCard = { id: string; title: TranslatedText; description?: TranslatedText; fields: string[] };
+export type StepCard = {
+  id: string;
+  title: TranslatedText;
+  description?: TranslatedText;
+  fields: string[];
+  /**
+   * Slot selects shown as one checkbox list, filled in slot order (the first checked option goes to the first slot);
+   * each filled slot shows its `fields` under the list. Unchecking shifts the next slots' answers up.
+   */
+  selectSlots?: StepCardSelectSlot[];
+};
+
+/** Slot of a `selectSlots` card. @see FR-ruleset-character-builder — Multiclass in creation */
+export type StepCardSelectSlot = { select: string; fields: string[] };
+
+/** Slot of a `selectSlots` card once evaluated. */
+export type EvaluatedSelectSlot = StepCardSelectSlot;
 
 /** Card of a page with its texts in the user's locale. */
-export type EvaluatedCard = { id: string; title: string; description?: string; fields: string[] };
+export type EvaluatedCard = {
+  id: string;
+  title: string;
+  description?: string;
+  fields: string[];
+  selectSlots?: EvaluatedSelectSlot[];
+};
 
 export type RulesetFormula = { id: string; expression: Expression };
 export type RulesetProjection = { source: Expression; target: string };
@@ -159,12 +188,40 @@ export type OverviewFeature = {
 /** What a chosen entry implies, shown by an `entryOverview` field. */
 export type EntryOverview = { entry: ResolvedEntry; facts: EntryFact[]; features: OverviewFeature[] };
 
+/** Display format of a `levelGains` progression fact: plain value, hit die (« d10 ») or signed bonus (« +3 »). */
+export type LevelGainFactFormat = "value" | "die" | "bonus";
+
+/** Progression fact of a `levelGains` field, as declared in `config.facts`. */
+export type RulesetLevelGainFact = {
+  id: string;
+  label: TranslatedText;
+  format: LevelGainFactFormat;
+  value: Expression;
+  previous?: Expression;
+};
+
+/** Evaluated progression fact: shown « previous → value » when `previous` is set. */
+export type LevelGainFact = {
+  id: string;
+  label: string;
+  format: LevelGainFactFormat;
+  value: number | string;
+  previous?: number | string;
+};
+
+/**
+ * What a level page brings (`levelGains`): features attached for the first time on the page, the entry of the `from`
+ * field when it is selected for the first time (a new class), and the progression facts that change.
+ */
+export type LevelGains = { entries: EntryOverview[]; features: OverviewFeature[]; facts: LevelGainFact[] };
+
 /** Evaluated fact: `label` names the line; each item has a text (`label`) and/or a number (`value`, feet for distances). */
 export type EntryFact = {
   id: string;
   label: string;
   format: EntryFactFormat;
-  items: { label?: string; value?: number }[];
+  /** `sheetKey` of the catalog entry behind an item (e.g. a skill), so the UI can show its sheet icon. */
+  items: { label?: string; value?: number; sheetKey?: string }[];
 };
 
 export type EffectOp = "add" | "set" | "grant" | "remove" | "max";
@@ -173,7 +230,11 @@ export type EntryEffect = { op: EffectOp; target: string; value?: unknown; when?
 
 export type EntryGrant = {
   id: string;
-  kind: "choose";
+  /**
+   * `choose`: the player picks `count` options; `give`: every option of `from.keys` is given, no choice card, `count`
+   * ignored. @see FR-ruleset-character-builder — Collection ruleset_entries (grants)
+   */
+  kind: "choose" | "give";
   /** Name of the choice for the player (e.g. « Sous-race »). */
   label?: TranslatedText;
   /** What the choice is and what it implies. */
@@ -184,6 +245,11 @@ export type EntryGrant = {
   count: Expression;
   level?: number;
   when?: Expression;
+  /**
+   * JSON Logic with `option`: only the options passing it are offered, evaluated on the state as it was when the grant
+   * is offered (never the effects of its own choices). @see FR-ruleset-character-builder — Builder engine (Grant optionsFilter)
+   */
+  optionsFilter?: Expression;
   effects?: EntryEffect[];
 };
 
@@ -214,8 +280,20 @@ export type ResolvedEntry = {
   data: Record<string, unknown>;
   /** Evaluated `values` (options shown in the field output only). */
   values?: Record<string, unknown>;
+  /**
+   * Label of the catalog entry named by `parentKey` (e.g. « Outils d'artisan » for a tool): the option section in a
+   * choice list (options shown in the field output only). @see FR-ruleset-character-builder — Option sections
+   */
+  section?: string;
   /** Technical summary (options shown in the field output only, when the ruleset declares `entryFacts`). */
   facts?: EntryFact[];
+  /** Text under the option label (`config.optionHint`, a data path, e.g. a multiclass prerequisite). */
+  hint?: string;
+  /** The option is listed but cannot be chosen (`optionsEnabled`), with why (`config.disabledReason`). */
+  disabled?: boolean;
+  disabledReason?: string;
+  /** The option is selectable but not advised (`config.optionsEnabledSeverity: "warning"`), with why. */
+  warning?: string;
 };
 
 /** One answer per field id; a field of a repeated step holds `{ [repeatIndex]: value }`. */
@@ -225,7 +303,13 @@ export type BuilderAnswers = Record<string, unknown>;
 export type GrantedChoicesAnswer = Record<string, string[]>;
 
 /** Answer of an `abilityAllocation` field. */
-export type AbilityAllocationAnswer = { method?: AbilityAllocationMethod; scores?: Record<string, number | null> };
+export type AbilityAllocationAnswer = {
+  method?: AbilityAllocationMethod;
+  /** Scores of the active method (the ones in effect). */
+  scores?: Record<string, number | null>;
+  /** Scores entered with each method, kept when switching tab (the active one mirrors `scores`). */
+  byMethod?: Partial<Record<AbilityAllocationMethod, Record<string, number | null>>>;
+};
 
 /** Spell picked in a `spellSelect` field, from the Codex or entered manually. */
 export type SpellChoice = { source: "codex" | "manual"; name: string; level: number; codexId?: string } & Record<
@@ -328,6 +412,8 @@ export type EvaluatedField = {
   config?: Record<string, unknown>;
   /** `entryOverview`: one block per entry chosen in the `from` field. */
   overview?: EntryOverview[];
+  /** `levelGains`: what the level page brings. */
+  gains?: LevelGains;
   /** `masteryList`: every catalog entry of the configured type with its mastery level and sources. */
   masteries?: MasteryRow[];
 };

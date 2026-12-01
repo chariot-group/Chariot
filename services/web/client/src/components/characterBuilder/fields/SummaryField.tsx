@@ -4,6 +4,9 @@ import { Pencil } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { BuilderCard } from "@/components/characterBuilder/BuilderCard";
+import { useBuilderPhoto } from "@/components/characterBuilder/BuilderPhotoContext";
+import { MediaAvatar } from "@/components/media/MediaAvatar";
+import { BUILDER_PHOTO_ENTITY } from "@/lib/characterBuilder/builderPhoto";
 import type { BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
 import { pageRecap, summaryAbilities } from "@/lib/characterBuilder/summaryRecap";
 import type { Player } from "@/types/character";
@@ -18,6 +21,8 @@ const READ_ONLY_FIELD_TYPES: readonly string[] = ["summary", "entryOverview", "m
  */
 export function SummaryField({ evaluation, page: summaryPage, entryLabel, onGoToPage }: BuilderFieldProps) {
   const t = useTranslations("characterBuilder.summary");
+  const tPhoto = useTranslations("characterBuilder.photo");
+  const { photo } = useBuilderPhoto();
   const sheet = evaluation.sheet as Partial<Player> & Record<string, unknown>;
   const stats = (sheet.stats ?? {}) as Partial<Player["stats"]> & Record<string, unknown>;
   const scores = (stats.abilityScores ?? {}) as Record<string, number>;
@@ -34,6 +39,8 @@ export function SummaryField({ evaluation, page: summaryPage, entryLabel, onGoTo
         )
         .map((page) => {
           const rows = pageRecap(page, entryLabel);
+          // The photo is a file kept by the builder, not an answer: recalled apart from the rows.
+          const avatarField = page.fields.find((field) => field.type === "avatar");
           const headingId = `builder-summary-${page.key.replace(/[^A-Za-z0-9_-]/g, "-")}`;
           return (
             <BuilderCard
@@ -51,6 +58,29 @@ export function SummaryField({ evaluation, page: summaryPage, entryLabel, onGoTo
                   {t("modify")}
                 </Button>
               }>
+              {avatarField ? (
+                <dl className="text-sm">
+                  <div className="grid min-w-0 grid-cols-1 items-center gap-x-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                    <dt className="text-muted-foreground">{avatarField.label}</dt>
+                    <dd className="flex min-w-0 items-center gap-3">
+                      {photo ? (
+                        <MediaAvatar
+                          scope="character"
+                          entityId={BUILDER_PHOTO_ENTITY}
+                          size="sheet"
+                          enabled={false}
+                          overrideSrc={photo.previewUrl}
+                          alt={tPhoto("preview")}
+                          fillContainer
+                          className="aspect-[4/5] w-12 shrink-0"
+                        />
+                      ) : (
+                        <span className="text-muted-foreground">{tPhoto("none")}</span>
+                      )}
+                    </dd>
+                  </div>
+                </dl>
+              ) : null}
               {rows.length ? (
                 <dl className="flex flex-col gap-1.5 text-sm">
                   {rows.map((row) => (
@@ -62,7 +92,7 @@ export function SummaryField({ evaluation, page: summaryPage, entryLabel, onGoTo
                     </div>
                   ))}
                 </dl>
-              ) : (
+              ) : avatarField ? null : (
                 <p className="text-sm text-muted-foreground">{t("noAnswer")}</p>
               )}
             </BuilderCard>

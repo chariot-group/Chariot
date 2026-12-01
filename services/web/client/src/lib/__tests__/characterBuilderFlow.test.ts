@@ -35,7 +35,7 @@ const drowFighter: BuilderAnswers = {
   race: "elf",
   identityChoices: { "elf-subrace": ["drow"] },
   class: "fighter",
-  targetLevel: 1,
+  classLevels: 1,
   background: "acolyte",
 };
 
@@ -81,18 +81,18 @@ describe("builder creation flow — FR-ruleset-character-builder (Creation flow,
     expect(skills).toHaveLength(18);
   });
 
-  it("edge: at level 4 the level pages come before Ability scores, the improvement applies to the score", () => {
+  it("edge: at level 4 the level pages come right after Ability scores, the improvement applies to the score", () => {
     const result = evaluate({
       race: "human",
       class: "fighter",
-      targetLevel: 4,
+      classLevels: 4,
       background: "soldier",
       levelChoices: { "4": { "fighter-asi-4": ["asi-plus-two"], "asi-plus-two-ability": ["strength"] } },
     });
     const keys = result.pages.map((page) => page.key);
 
-    expect(keys.indexOf("level-up:4")).toBeLessThan(keys.indexOf("ability-scores"));
-    expect(keys.indexOf("choices-overview")).toBeLessThan(keys.indexOf("level-up:2"));
+    expect(keys.indexOf("ability-scores")).toBeLessThan(keys.indexOf("level-up:2"));
+    expect(keys.indexOf("level-up:4")).toBeLessThan(keys.indexOf("skills"));
     expect(result.state.abilityBonuses).toMatchObject({ strength: 2 });
     // The level-1 fighter grants stay on their thematic pages, not on the level pages.
     expect(grantsByPage(result)["level-up:2"]).toBeUndefined();
@@ -100,7 +100,7 @@ describe("builder creation flow — FR-ruleset-character-builder (Creation flow,
   });
 
   it("edge: a class without option choices has no Class options page; the subrace stays on Choices", () => {
-    const result = evaluate({ race: "dwarf", class: "wizard", targetLevel: 1, background: "sage" });
+    const result = evaluate({ race: "dwarf", class: "wizard", classLevels: 1, background: "sage" });
 
     expect(result.pages.map((page) => page.key)).not.toContain("options");
     expect(grantsByPage(result).choices).toEqual(["dwarf-subrace"]);
@@ -109,8 +109,8 @@ describe("builder creation flow — FR-ruleset-character-builder (Creation flow,
   it("failure: no race, class nor background grant is offered twice or lost", () => {
     for (const answers of [
       drowFighter,
-      { race: "half-elf", class: "rogue", targetLevel: 1, background: "criminal" },
-      { race: "human", class: "ranger", targetLevel: 1, background: "outlander" },
+      { race: "half-elf", class: "rogue", classLevels: 1, background: "criminal" },
+      { race: "human", class: "ranger", classLevels: 1, background: "outlander" },
     ] as BuilderAnswers[]) {
       const result = evaluate(answers);
       const offered = Object.values(grantsByPage(result)).flat();
@@ -130,7 +130,7 @@ describe("builder creation flow — FR-ruleset-character-builder (Creation flow,
 });
 
 describe("builder imposed counts — FR-ruleset-character-builder (Suggested values, counts)", () => {
-  const soldier: BuilderAnswers = { race: "human", class: "fighter", targetLevel: 1, background: "soldier" };
+  const soldier: BuilderAnswers = { race: "human", class: "fighter", classLevels: 1, background: "soldier" };
   const toolsPage = (answers: BuilderAnswers) => evaluate(answers).pages.find((page) => page.key === "proficiencies");
 
   it("nominal: once every tool and language is chosen, the page is complete", () => {
@@ -199,7 +199,7 @@ describe("builder ability choices — FR-ruleset-character-builder (Ability scor
     const result = evaluate({
       race: "half-elf",
       class: "fighter",
-      targetLevel: 1,
+      classLevels: 1,
       background: "soldier",
       abilityChoices: { "half-elf-abilities": ["strength", "constitution"] },
     });
@@ -207,5 +207,114 @@ describe("builder ability choices — FR-ruleset-character-builder (Ability scor
 
     expect(page?.fields.map((candidate) => candidate.id).slice(0, 2)).toEqual(["abilityChoices", "abilityScores"]);
     expect(result.state.abilityBonuses).toMatchObject({ charisma: 2, strength: 1, constitution: 1 });
+  });
+});
+
+describe("builder multiclass from Choices — FR-ruleset-character-builder (Multiclass in creation)", () => {
+  const scores = (dexterity: number, wisdom: number) => ({
+    method: "standardArray",
+    scores: { strength: 15, dexterity, constitution: 12, intelligence: 10, wisdom, charisma: 8 },
+  });
+  const fighterRogue: BuilderAnswers = {
+    race: "human",
+    class: "fighter",
+    classLevels: 3,
+    secondClass: "rogue",
+    secondClassLevels: 2,
+    background: "soldier",
+    abilityScores: scores(14, 13),
+  };
+  const levelClass = (result: BuilderEvaluation, level: number) =>
+    field(result, `level-up:${level}`, "levelClass")?.value;
+
+  it("nominal: Guerrier 3 + Roublard 2 gives level 5, pre-filled level pages and a Roublard overview block", () => {
+    const result = evaluate(fighterRogue);
+
+    expect(field(result, "choices", "targetLevel")?.value).toBe(5);
+    expect([2, 3, 4, 5].map((level) => levelClass(result, level))).toEqual(["fighter", "fighter", "rogue", "rogue"]);
+    expect(field(result, "choices-overview", "choicesOverview")?.overview?.map((block) => block.entry.key)).toContain(
+      "rogue",
+    );
+    // The planned second class applies through its levels only: two rogue levels, no more.
+    expect(result.state.classes).toMatchObject({ of: { fighter: 3, rogue: 2 } });
+    expect(field(result, "choices", "secondClass")?.options?.find((option) => option.key === "rogue")?.hint).toBe(
+      "Nécessite 13 en Dextérité",
+    );
+  });
+
+  it("edge: with 8 in Wisdom, Druide stays selectable on a level page with its prerequisite as a warning", () => {
+    const result = evaluate({
+      ...fighterRogue,
+      secondClass: undefined,
+      secondClassLevels: undefined,
+      abilityScores: scores(14, 8),
+    });
+    const druid = field(result, "level-up:2", "levelClass")?.options?.find((option) => option.key === "druid");
+
+    expect(field(result, "choices", "targetLevel")?.value).toBe(3);
+    expect(druid?.disabled).toBeUndefined();
+    expect(druid?.warning).toBe("Nécessite 13 en Sagesse");
+    // Fighter alone: every class is offered (raise the fighter or add a class).
+    expect(field(result, "level-up:2", "levelClass")?.options?.length).toBeGreaterThan(2);
+  });
+
+  const levelPages = (result: BuilderEvaluation) =>
+    result.pages.filter((page) => page.stepId === "level-up").map((page) => page.index);
+
+  it("nominal: a total level above 20 stops the level pages at 20", () => {
+    const result = evaluate({ ...fighterRogue, classLevels: 15, secondClassLevels: 8 });
+
+    expect(field(result, "choices", "targetLevel")?.value).toBe(23);
+    expect(levelPages(result).at(-1)).toBe(20);
+  });
+
+  it("edge: 25 typed by hand in a single class still stops the level pages at 20", () => {
+    const result = evaluate({ ...fighterRogue, secondClass: undefined, secondClassLevels: undefined, classLevels: 25 });
+
+    expect(field(result, "choices", "targetLevel")?.value).toBe(25);
+    expect(levelPages(result).at(-1)).toBe(20);
+    expect(result.pages.find((page) => page.key === "choices")?.complete).toBe(false);
+  });
+
+  it("edge: a total level of exactly 20 gives the level pages 2 to 20", () => {
+    const result = evaluate({ ...fighterRogue, classLevels: 12, secondClassLevels: 8 });
+
+    expect(levelPages(result)).toEqual(Array.from({ length: 19 }, (_, i) => i + 2));
+  });
+
+  it("failure: a total level above 20 keeps its error on Choices", () => {
+    const result = evaluate({ ...fighterRogue, classLevels: 15, secondClassLevels: 8 });
+
+    expect(result.issues).toContainEqual(
+      expect.objectContaining({
+        fieldId: "targetLevel",
+        severity: "error",
+        message: "Le niveau total ne peut pas dépasser 20.",
+      }),
+    );
+    expect(result.pages.find((page) => page.key === "choices")?.complete).toBe(false);
+  });
+
+  it("edge: with two classes planned, the level pages offer only those two classes", () => {
+    const result = evaluate(fighterRogue);
+
+    expect(
+      field(result, "level-up:2", "levelClass")
+        ?.options?.map((option) => option.key)
+        .sort(),
+    ).toEqual(["fighter", "rogue"]);
+  });
+
+  it("failure: Roublard planned with 10 in Dexterity warns on Ability scores without blocking « Next »", () => {
+    const result = evaluate({ ...fighterRogue, abilityScores: scores(10, 13) });
+    const issue = result.issues.find(
+      (candidate) => candidate.fieldId === "abilityScores" && candidate.code === "validation-failed",
+    );
+
+    expect(issue?.message).toBe(
+      "Multiclasse : Guerrier : Nécessite 13 en Force ou en Dextérité · Roublard : Nécessite 13 en Dextérité.",
+    );
+    expect(issue?.severity).toBe("warning");
+    expect(result.pages.find((page) => page.key === "ability-scores")?.complete).toBe(true);
   });
 });

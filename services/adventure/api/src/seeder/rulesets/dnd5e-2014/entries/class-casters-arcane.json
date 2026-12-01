@@ -14,6 +14,7 @@
     },
     "tags": ["class"],
     "data": {
+      "multiclassPrerequisite": {"en": "Requires 13 Charisma", "fr": "Nécessite 13 en Charisme", "es": "Requiere 13 de Carisma"},
       "sheetName": "Sorcerer",
       "hitDie": 6,
       "primaryAbilities": ["charisma"],
@@ -559,6 +560,7 @@
     },
     "tags": ["class"],
     "data": {
+      "multiclassPrerequisite": {"en": "Requires 13 Charisma", "fr": "Nécessite 13 en Charisme", "es": "Requiere 13 de Carisma"},
       "sheetName": "Warlock",
       "hitDie": 8,
       "primaryAbilities": ["charisma"],
@@ -1293,6 +1295,7 @@
     },
     "tags": ["class"],
     "data": {
+      "multiclassPrerequisite": {"en": "Requires 13 Intelligence", "fr": "Nécessite 13 en Intelligence", "es": "Requiere 13 de Inteligencia"},
       "sheetName": "Wizard",
       "hitDie": 6,
       "primaryAbilities": ["intelligence"],

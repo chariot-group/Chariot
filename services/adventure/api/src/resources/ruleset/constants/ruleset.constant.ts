@@ -18,6 +18,9 @@ export const FIELD_TYPES = [
   'spellSelect',
   'entryOverview',
   'masteryList',
+  'levelGains',
+  /** Optional character photo picked in the builder, uploaded by the web client after creation. */
+  'avatar',
 ] as const;
 export type FieldType = (typeof FIELD_TYPES)[number];
 
@@ -41,6 +44,10 @@ export const ENTRY_FACT_FORMATS = [
 ] as const;
 export type EntryFactFormat = (typeof ENTRY_FACT_FORMATS)[number];
 
+/** Display formats of the `levelGains` progression facts (`config.facts`). @see FR-ruleset-character-builder */
+export const LEVEL_GAIN_FACT_FORMATS = ['value', 'die', 'bonus'] as const;
+export type LevelGainFactFormat = (typeof LEVEL_GAIN_FACT_FORMATS)[number];
+
 /** Where an entry fact is shown: option details (ⓘ) and/or the `entryOverview` page. */
 export const ENTRY_FACT_PLACES = ['details', 'overview'] as const;
 export type EntryFactPlace = (typeof ENTRY_FACT_PLACES)[number];
@@ -48,7 +55,8 @@ export type EntryFactPlace = (typeof ENTRY_FACT_PLACES)[number];
 export const EFFECT_OPS = ['add', 'set', 'grant', 'remove', 'max'] as const;
 export type EffectOp = (typeof EFFECT_OPS)[number];
 
-export const GRANT_KINDS = ['choose'] as const;
+/** `choose`: the player picks options; `give`: every option of `from.keys` is given (equipment pack lines). */
+export const GRANT_KINDS = ['choose', 'give'] as const;
 export type GrantKind = (typeof GRANT_KINDS)[number];
 
 /** Locales supported by Chariot (aligned with the web client i18n config). */

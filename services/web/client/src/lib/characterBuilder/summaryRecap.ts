@@ -71,6 +71,9 @@ function fieldRows(
     case "summary":
     case "entryOverview":
     case "masteryList":
+    case "levelGains":
+    // The photo is recalled by the summary card itself (a file, not an answer).
+    case "avatar":
       return [];
     default:
       return field.value === null || field.value === undefined || field.value === ""

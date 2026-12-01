@@ -18,6 +18,8 @@ import {
 import {
   availableArrayValues,
   changeAllocationMethod,
+  pointBuyStep,
+  standardArrayUse,
   pointBuyRemaining,
   pointBuyValues,
   readAllocationConfig,
@@ -195,11 +197,36 @@ describe("ability allocation UI — FR-ruleset-character-builder (Fields)", () =
     expect(availableArrayValues(config.standardArray ?? [], scores, "strength")).toEqual([15, 13]);
   });
 
-  it("failure guard: changing the method drops the scores of the previous method", () => {
-    expect(changeAllocationMethod({ method: "pointBuy", scores: { strength: 15 } }, "roll")).toEqual({
-      method: "roll",
-      scores: {},
+  it("edge: each method keeps its scores when switching tab, a new point buy starts at the minimum", () => {
+    const config = { abilities: ["strength", "dexterity"], pointBuy: { costs: { "8": 0, "9": 1, "15": 9 } } };
+    const toRoll = changeAllocationMethod(
+      { method: "pointBuy", scores: { strength: 15, dexterity: 8 } },
+      "roll",
+      config,
+    );
+
+    expect(toRoll).toEqual({ method: "roll", scores: {}, byMethod: { pointBuy: { strength: 15, dexterity: 8 } } });
+    expect(changeAllocationMethod({ ...toRoll, scores: { strength: 12 } }, "pointBuy", config)).toEqual({
+      method: "pointBuy",
+      scores: { strength: 15, dexterity: 8 },
+      byMethod: { pointBuy: { strength: 15, dexterity: 8 }, roll: { strength: 12 } },
     });
+    expect(changeAllocationMethod({}, "pointBuy", config).scores).toEqual({ strength: 8, dexterity: 8 });
+  });
+
+  it("nominal: the point-buy step gives the next value and what it costs", () => {
+    const pointBuy = { costs: { "8": 0, "13": 5, "14": 7, "15": 9 } };
+
+    expect(pointBuyStep(pointBuy, 13)).toEqual({ next: 14, previous: 8, nextCost: 2, cost: 5 });
+    expect(pointBuyStep(pointBuy, 15)).toEqual({ next: undefined, previous: 14, nextCost: undefined, cost: 9 });
+    expect(standardArrayUse([15, 14, 13], { strength: 14 })).toEqual([
+      { value: 15, ability: null },
+      { value: 14, ability: "strength" },
+      { value: 13, ability: null },
+    ]);
+  });
+
+  it("failure guard: without config the helpers stay empty", () => {
     expect(readAllocationConfig(undefined)).toEqual({
       abilities: [],
       totals: {},

@@ -90,6 +90,11 @@ export function builderFieldDomId(pageKey: string, fieldId: string): string {
   return `builder-${pageKey.replace(/[^A-Za-z0-9_-]/g, "-")}-${fieldId}`;
 }
 
+/** DOM id of the heading of a step card on a page. */
+export function builderCardHeadingId(pageKey: string, cardId: string): string {
+  return builderFieldDomId(pageKey, `card-${cardId}`);
+}
+
 export type PageErrorField = { fieldId: string; label: string; domId: string };
 
 /**

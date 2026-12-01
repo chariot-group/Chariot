@@ -28,8 +28,11 @@ import {
   type EvaluatedField,
   type EvaluatedGrant,
   type EvaluatedPage,
+  type LevelGainFact,
   type OverviewFeature,
+  type RulesetLevelGainFact,
   type StateSource,
+  type TranslatedText,
   type ResolvedEntry,
   type RulesetAttachment,
   type RulesetCollection,
@@ -117,7 +120,7 @@ function record<T>(list: Recorded<T>[] | undefined, index: number | undefined, v
 }
 
 /** Field types that only display: a `hideWhenEmpty` page made of them and of empty choices is not shown. */
-const READ_ONLY_FIELD_TYPES = new Set<string>(["masteryList", "entryOverview", "summary"]);
+const READ_ONLY_FIELD_TYPES = new Set<string>(["masteryList", "entryOverview", "summary", "levelGains"]);
 
 /** Source fields of a `grantedChoices` / `entryOverview` field: `from` or `fromFields`. */
 const fieldSources = (field: BuilderField) => [...(field.from ? [field.from] : []), ...(field.fromFields ?? [])];
@@ -274,6 +277,7 @@ class BuilderEngine {
     if (!result) return;
     this.progress = result.progress;
     if (!shown) return;
+    this.fillLevelGains(page, context, base, result);
     // Nothing to choose: its choice fields offer nothing and the others only display (e.g. the skills list).
     if (
       page.step.hideWhenEmpty &&
@@ -301,6 +305,11 @@ class BuilderEngine {
         title: translate(card.title, this.locale, page.repeat) ?? card.id,
         ...(card.description ? { description: translate(card.description, this.locale, page.repeat) } : {}),
         fields: card.fields,
+        ...(card.selectSlots
+          ? {
+              selectSlots: card.selectSlots.map((slot) => ({ select: slot.select, fields: slot.fields })),
+            }
+          : {}),
       })),
       complete: !pageIssues.some((issue) => issue.severity === "error"),
     });
@@ -366,7 +375,10 @@ class BuilderEngine {
         !isEmpty(evaluated.value) &&
         !isTruthy(evaluate(field.id, field.validation))
       ) {
-        issue(field.id, "validation-failed", "error");
+        const message = this.validationMessage(field, scope);
+        // `config.validationSeverity: "warning"`: advised, never blocking (e.g. the multiclass prerequisites).
+        const severity = field.config?.validationSeverity === "warning" ? "warning" : "error";
+        issue(field.id, "validation-failed", severity, message ? { message } : {});
       }
     }
     this.attachReachedChildren(work, scope);
@@ -423,8 +435,36 @@ class BuilderEngine {
       case "entitySelect":
       case "multiSelect": {
         const options = this.fieldOptions(field, scope, evaluate);
-        evaluated.options = options.map((option) => this.withValues(option, scope, { field: field.id }));
-        const optionKeys = new Set(options.map((option) => option.key));
+        // Options failing `optionsEnabled` stay listed, disabled with their reason, and cannot be chosen; with
+        // `config.optionsEnabledSeverity: "warning"` they stay selectable, the reason shown as a warning.
+        const failingKeys = new Set(
+          field.optionsEnabled === undefined
+            ? []
+            : options
+                .filter((option) => !this.optionPasses(field.optionsEnabled, option, scope, field.id, evaluate))
+                .map((option) => option.key),
+        );
+        const warnOnly = field.config?.optionsEnabledSeverity === "warning";
+        const disabledKeys = warnOnly ? new Set<string>() : failingKeys;
+        evaluated.options = options.map((option) =>
+          this.decorateOption(
+            this.withValues(option, scope, { field: field.id }),
+            field,
+            failingKeys.has(option.key) ? (warnOnly ? "warning" : "disabled") : undefined,
+          ),
+        );
+        // A chosen option not advised: a warning naming it and its reason (« Roublard : Nécessite 13 en Dextérité »).
+        const warnChosen = (keys: string[]) =>
+          keys
+            .filter((key) => warnOnly && failingKeys.has(key))
+            .forEach((key) => {
+              const option = evaluated.options?.find((candidate) => candidate.key === key);
+              const message = [option?.label, option?.warning].filter(Boolean).join(" : ");
+              issue(field.id, "validation-failed", "warning", message ? { message } : {});
+            });
+        const optionKeys = new Set(
+          options.filter((option) => !disabledKeys.has(option.key)).map((option) => option.key),
+        );
         const check = (key: unknown, report: boolean): ResolvedEntry | null => {
           if (typeof key !== "string") {
             if (report) issue(field.id, "invalid-value", "error");
@@ -444,14 +484,17 @@ class BuilderEngine {
           const entry =
             (answered ? check(raw, true) : null) ?? (fallback !== undefined ? check(fallback, false) : null);
           evaluated.value = entry?.key ?? null;
+          if (entry) warnChosen([entry.key]);
           pass.pageEntries.set(field.id, entry);
-          if (entry) this.applyEntry(entry, work, scope, { field: field.id });
+          // `config.noEffects`: a planned choice (e.g. the second class of a multiclass, applied through its levels).
+          if (entry && field.config?.noEffects !== true) this.applyEntry(entry, work, scope, { field: field.id });
         } else {
           const keys = answered ? (Array.isArray(raw) ? raw : [raw]) : Array.isArray(suggestion) ? suggestion : [];
           const chosen = keys
             .map((key) => check(key, answered))
             .filter((entry): entry is ResolvedEntry => entry !== null);
           evaluated.value = chosen.map((entry) => entry.key);
+          warnChosen(evaluated.value as string[]);
           pass.pageEntries.set(field.id, chosen);
           chosen.forEach((entry) => this.applyEntry(entry, work, scope, { field: field.id }));
           this.countIssues(field, evaluated, chosen.length, evaluate, issue);
@@ -463,6 +506,13 @@ class BuilderEngine {
         // Grouped choices: only the grants whose options are of these types (all the others when absent), and on
         // level pages only the grants of a level from `minGrantLevel` (the level-1 ones go to the thematic pages).
         const optionTypes = Array.isArray(field.config?.optionTypes) ? (field.config.optionTypes as string[]) : null;
+        // Grants left to a later thematic page (e.g. skill choices of the level pages in creation).
+        const excludedTypes =
+          field.config?.excludeOptionTypes === undefined
+            ? []
+            : [evaluate(field.id, field.config.excludeOptionTypes)]
+                .flat()
+                .filter((type): type is string => typeof type === "string");
         const minGrantLevel =
           field.config?.minGrantLevel === undefined
             ? undefined
@@ -488,10 +538,39 @@ class BuilderEngine {
             }
             if (grant.level !== undefined && ownerLevel !== undefined && ownerLevel < grant.level) continue;
             if (optionTypes && !optionTypes.includes(grant.from.type)) continue;
+            if (excludedTypes.includes(grant.from.type)) continue;
             if (minGrantLevel !== undefined && grant.level !== undefined && grant.level < minGrantLevel) continue;
             if (grant.when !== undefined && !isTruthy(evaluate(field.id, grant.when, ownerScope))) continue;
             work.offered.push(offerKey);
-            const options = this.grantOptions(grant.from);
+            // `optionsFilter` reads the state as it is now (previous pages, then what this pass applied before the
+            // grant), so a choice never validates itself through its own effects (e.g. expertise on a mastered skill).
+            const filterScope =
+              grant.optionsFilter === undefined
+                ? undefined
+                : this.withRoot(ownerScope, "state", this.composeState(work, page, pass.pageEntries));
+            const options = this.grantOptions(grant.from).filter(
+              (option) =>
+                !filterScope || this.optionPasses(grant.optionsFilter, option, filterScope, field.id, evaluate),
+            );
+            // Source of what an option writes; on a level page the level names it (« +2 à une caractéristique · Niveau 4 »).
+            const sourceLabel =
+              page.index !== undefined
+                ? `${owner.label} · ${translate(page.step.breadcrumb, this.locale, page.repeat) ?? page.index}`
+                : grant.label
+                  ? `${owner.label} (${translate(grant.label, this.locale)})`
+                  : owner.label;
+            const take = (option: ResolvedEntry) => {
+              this.applyEffects(replaceKeyPlaceholder(grant.effects ?? [], option.key), work, ownerScope, sourceLabel);
+              this.applyEntry(option, work, scope, { field: field.id, grant: grant.id });
+              visit(option, depth + 1, offerKey);
+            };
+            if (grant.kind === "give") {
+              // Given, not chosen (equipment pack lines): applied like a choice, never shown, no count.
+              work.choices[grant.id] = options;
+              work.offers[offerKey] = options;
+              options.forEach(take);
+              continue;
+            }
             const expectedCount = toCount(evaluate(field.id, grant.count, ownerScope)) ?? 0;
             const rawChoice = answer[grant.id];
             const suggestedKeys = this.grantSuggestion(grant, options, expectedCount, (expression) =>
@@ -538,21 +617,7 @@ class BuilderEngine {
               expectedCount,
               chosen: value[grant.id],
             });
-            for (const option of chosen) {
-              this.applyEffects(
-                replaceKeyPlaceholder(grant.effects ?? [], option.key),
-                work,
-                ownerScope,
-                // On a level page the level names the source (« +2 à une caractéristique · Niveau 4 »).
-                page.index !== undefined
-                  ? `${owner.label} · ${translate(page.step.breadcrumb, this.locale, page.repeat) ?? page.index}`
-                  : grant.label
-                    ? `${owner.label} (${translate(grant.label, this.locale)})`
-                    : owner.label,
-              );
-              this.applyEntry(option, work, scope, { field: field.id, grant: grant.id });
-              visit(option, depth + 1, offerKey);
-            }
+            chosen.forEach(take);
           }
           this.attachedChildren(owner, work).forEach((child) => visit(child, depth + 1, ownerChain));
         };
@@ -609,6 +674,8 @@ class BuilderEngine {
         break;
       }
       case "summary":
+      // The photo stays in the browser (a file, not an answer): nothing to evaluate nor project.
+      case "avatar":
         break;
       case "masteryList": {
         const path = String(field.config?.path ?? "");
@@ -624,26 +691,33 @@ class BuilderEngine {
         });
         break;
       }
-      case "entryOverview":
-        evaluated.overview = this.overviewOwners(
-          this.ownersOf(fieldSources(field), page, pass, previousEntries),
-          work,
-        ).map((owner) => ({
-          entry: owner,
-          facts: this.optionFacts(
-            owner,
-            scope,
-            work.sources[entryId(owner)] ?? { field: field.from ?? "" },
-            "overview",
-          ),
-          features: this.overviewFeatures(
-            owner,
-            work,
-            scope,
-            toCount(field.config?.level === undefined ? undefined : evaluate(field.id, field.config.level)),
-          ),
-        }));
+      case "levelGains": {
+        // Progression facts here (expressions of the page); features and new entries once the page is stable.
+        evaluated.gains = { entries: [], features: [], facts: this.levelGainFacts(field, scope, page) };
         break;
+      }
+      case "entryOverview": {
+        // Features up to a level per source field (`config.levelByField`, e.g. the levels of the second class), else
+        // `config.level`.
+        const levelOf = (fieldId: string) => {
+          const byField = isPlainObject(field.config?.levelByField)
+            ? (field.config.levelByField as Record<string, unknown>)[fieldId]
+            : undefined;
+          const expression = byField ?? field.config?.level;
+          return toCount(expression === undefined ? undefined : evaluate(field.id, expression));
+        };
+        const seen = new Set<string>();
+        evaluated.overview = fieldSources(field).flatMap((sourceField) =>
+          this.overviewOwners(this.ownersOf([sourceField], page, pass, previousEntries), work)
+            .filter((owner) => !seen.has(entryId(owner)) && Boolean(seen.add(entryId(owner))))
+            .map((owner) => ({
+              entry: owner,
+              facts: this.optionFacts(owner, scope, work.sources[entryId(owner)] ?? { field: sourceField }, "overview"),
+              features: this.overviewFeatures(owner, work, scope, levelOf(sourceField)),
+            })),
+        );
+        break;
+      }
     }
     evaluated.answered = answered && evaluated.value !== null;
     return evaluated;
@@ -677,12 +751,65 @@ class BuilderEngine {
     );
     return candidates
       .map((entry) => this.catalog.resolve(entry))
-      .filter((option) => {
-        if (field.optionsFilter === undefined) return true;
-        const optionScope = Object.create(scope) as JsonObject;
-        optionScope.option = this.expose(option, scope);
-        return isTruthy(evaluate(field.id, field.optionsFilter, optionScope));
-      });
+      .filter(
+        (option) =>
+          field.optionsFilter === undefined ||
+          this.optionPasses(field.optionsFilter, option, scope, field.id, evaluate),
+      );
+  }
+
+  private optionPasses(
+    expression: unknown,
+    option: ResolvedEntry,
+    scope: object,
+    fieldId: string,
+    evaluate: (fieldId: string, expression: unknown, data?: object) => unknown,
+  ) {
+    const optionScope = Object.create(scope) as JsonObject;
+    optionScope.option = this.expose(option, scope);
+    return isTruthy(evaluate(fieldId, expression, optionScope));
+  }
+
+  /**
+   * Option of a select field with its hint (`config.optionHint`) and, when failing `optionsEnabled`, its reason
+   * (`config.disabledReason`): disabled, or only a warning (`config.optionsEnabledSeverity: "warning"`).
+   */
+  private decorateOption(
+    option: ResolvedEntry,
+    field: BuilderField,
+    failing: "disabled" | "warning" | undefined,
+  ): ResolvedEntry {
+    const text = (path: unknown) =>
+      typeof path === "string" ? this.localizedText(getPath(option.data, path)) : undefined;
+    const hint = text(field.config?.optionHint);
+    const reason = failing ? text(field.config?.disabledReason) : undefined;
+    return {
+      ...option,
+      ...(hint ? { hint } : {}),
+      ...(failing === "disabled" ? { disabled: true } : {}),
+      ...(failing === "disabled" && reason ? { disabledReason: reason } : {}),
+      ...(failing === "warning" && reason ? { warning: reason } : {}),
+    };
+  }
+
+  /** A string, or a translated object in the user's locale. */
+  private localizedText(value: unknown): string | undefined {
+    if (typeof value === "string") return value;
+    if (isPlainObject(value)) return translate(value as TranslatedText, this.locale) || undefined;
+    return undefined;
+  }
+
+  /** `validationMessage` with its `{var:path}` tokens resolved in the field scope. */
+  private validationMessage(field: BuilderField, scope: object): string | undefined {
+    const text = translate(field.validationMessage, this.locale);
+    if (!text) return undefined;
+    return text.replace(/\{var:([^}]+)\}/g, (_, path: string) => {
+      const result = evaluateExpression({ var: path.trim() }, scope);
+      return (
+        (result.ok ? this.localizedText(result.value) : undefined) ??
+        (result.ok && result.value != null ? String(result.value) : "")
+      );
+    });
   }
 
   /**
@@ -867,6 +994,93 @@ class BuilderEngine {
   }
 
   /**
+   * Progression facts of a `levelGains` field (`config.facts`): omitted when the value is null, or unchanged since
+   * `previous`. @see FR-ruleset-character-builder — Web builder UI (Fields: levelGains)
+   */
+  private levelGainFacts(field: BuilderField, scope: object, page: PageRef): LevelGainFact[] {
+    const declared = Array.isArray(field.config?.facts) ? (field.config.facts as RulesetLevelGainFact[]) : [];
+    const scalar = (expression: unknown): number | string | undefined => {
+      if (expression === undefined) return undefined;
+      const result = evaluateExpression(expression, scope);
+      return result.ok && (typeof result.value === "number" || typeof result.value === "string")
+        ? result.value
+        : undefined;
+    };
+    return declared.flatMap((fact) => {
+      const value = scalar(fact.value);
+      if (value === undefined) return [];
+      const previous = scalar(fact.previous);
+      if (fact.previous !== undefined && previous === value) return [];
+      return [
+        {
+          id: fact.id,
+          label: translate(fact.label, this.locale, page.repeat) ?? fact.id,
+          format: fact.format,
+          value,
+          ...(previous !== undefined ? { previous } : {}),
+        },
+      ];
+    });
+  }
+
+  /**
+   * Features attached for the first time on a page and the entry of the `from` field selected for the first time
+   * (e.g. a class taken in multiclass), for its `levelGains` fields, compared with the progress before the page.
+   */
+  private fillLevelGains(page: PageRef, context: BuilderContext, base: Progress, result: PassResult) {
+    const fields = result.fields.filter((field) => field.type === "levelGains" && field.gains);
+    if (!fields.length) return;
+    const isNew = (entry: ResolvedEntry) => !base.applied.includes(entryId(entry));
+    const scope = this.createScope({
+      state: this.composeState(result.progress, page, result.pageEntries),
+      context,
+      repeat: page.repeat,
+    });
+    const selected = Object.values(result.progress.selected).flat();
+    const byKey = new Map(selected.map((entry) => [entry.key, entry]));
+    const childTypes = (this.input.ruleset.attachments ?? []).map((attachment) => attachment.childType);
+    for (const evaluated of fields) {
+      const declaration = page.step.fields.find((field) => field.id === evaluated.id);
+      const configured = declaration?.config?.featureTypes;
+      const types = new Set(
+        Array.isArray(configured) ? configured.filter((type): type is string => typeof type === "string") : childTypes,
+      );
+      const fromEntries = declaration?.from ? [result.pageEntries.get(declaration.from) ?? []].flat() : [];
+      const newEntries = fromEntries.filter((entry): entry is ResolvedEntry => Boolean(entry) && isNew(entry));
+      const fromKeys = new Set(fromEntries.map((entry) => entry?.key));
+      const features: OverviewFeature[] = selected
+        .filter((entry) => types.has(entry.type) && isNew(entry))
+        .map((entry, index) => ({ entry, index }))
+        .sort((a, b) => (a.entry.level ?? 0) - (b.entry.level ?? 0) || a.index - b.index)
+        .map(({ entry }) => {
+          const parent = entry.parentKey ? byKey.get(entry.parentKey) : undefined;
+          return {
+            key: entry.key,
+            type: entry.type,
+            label: entry.label,
+            ...(entry.description ? { description: entry.description } : {}),
+            ...(entry.level !== undefined ? { level: entry.level } : {}),
+            ...(parent && !fromKeys.has(parent.key) ? { via: parent.label } : {}),
+          };
+        });
+      evaluated.gains = {
+        entries: newEntries.map((entry) => ({
+          entry,
+          facts: this.optionFacts(
+            entry,
+            scope,
+            result.progress.sources[entryId(entry)] ?? { field: declaration?.from ?? "" },
+            "overview",
+          ),
+          features: [],
+        })),
+        features,
+        facts: evaluated.gains?.facts ?? [],
+      };
+    }
+  }
+
+  /**
    * Blocks of an `entryOverview` page: each owner, then its chosen descendants that have their own overview facts
    * (e.g. the subrace of the race).
    */
@@ -927,9 +1141,14 @@ class BuilderEngine {
   private withValues(option: ResolvedEntry, scope: object, selection: SelectionSource): ResolvedEntry {
     const source = this.catalog.get(option.type, option.key);
     const facts = this.optionFacts(option, scope, selection, "details");
-    if (!source?.values) return facts.length ? { ...option, facts } : option;
+    const parent = option.parentKey ? this.catalog.byKey.get(option.parentKey) : undefined;
+    const extra = {
+      ...(facts.length ? { facts } : {}),
+      ...(parent ? { section: this.catalog.resolve(parent).label } : {}),
+    };
+    if (!source?.values) return Object.keys(extra).length ? { ...option, ...extra } : option;
     const exposed = this.expose(option, scope);
-    return { ...option, values: cloneJson({ ...(exposed.values as JsonObject) }), ...(facts.length ? { facts } : {}) };
+    return { ...option, values: cloneJson({ ...(exposed.values as JsonObject) }), ...extra };
   }
 
   /**

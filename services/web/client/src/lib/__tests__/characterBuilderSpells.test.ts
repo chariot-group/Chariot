@@ -40,7 +40,7 @@ describe("builder spell choices — FR-ruleset-character-builder (Spells, lot B)
       answers: {
         race: "human",
         class: "wizard",
-        targetLevel: 1,
+        classLevels: 1,
         abilityScores: {
           method: "standardArray",
           scores: { strength: 8, dexterity: 14, constitution: 13, intelligence: 15, wisdom: 12, charisma: 10 },

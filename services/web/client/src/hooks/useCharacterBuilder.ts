@@ -26,7 +26,9 @@ import {
 } from "@/lib/characterBuilder/builderNavigation";
 import { clearBuilderProgress, loadBuilderProgress, saveBuilderProgress } from "@/lib/characterBuilder/builderProgress";
 import { buildPlayerDraftFromSheet } from "@/lib/characterBuilder/builderDraft";
-import { takeBuilderReturnPath } from "@/lib/characterBuilder/builderReturn";
+import { handOffBuilderPhoto } from "@/lib/characterBuilder/builderPhoto";
+import { useBuilderPhotoState } from "@/hooks/useBuilderPhotoState";
+import { takeBuilderReturnPath, withoutLocalePrefix } from "@/lib/characterBuilder/builderReturn";
 
 /**
  * State of the step-by-step character builder: ruleset loading, answers, engine evaluation, navigation,
@@ -70,6 +72,8 @@ export function useCharacterBuilder({ scope, campaignId, groupId, formPath, canc
   const [wantedPageKey, setWantedPageKey] = useState<string | null>(null);
   const [visited, setVisited] = useState<string[]>([]);
   const [reloadToken, setReloadToken] = useState(0);
+  // Photo of the `avatar` field: a file kept in memory only (a reload drops it), handed to the creation form.
+  const { photo, setPhotoFile } = useBuilderPhotoState();
   const restored = useRef(false);
 
   // Published rulesets (only the campaign one in a campaign); a saved progress or a single ruleset starts directly.
@@ -189,22 +193,26 @@ export function useCharacterBuilder({ scope, campaignId, groupId, formPath, canc
   const finish = useCallback(() => {
     if (!evaluation || blockingPages.length) return;
     dispatch(setPlayerCodexDraft(buildPlayerDraftFromSheet(evaluation.sheet, groupId, rulesetId)));
+    handOffBuilderPhoto(photo?.file ?? null);
     clearBuilderProgress(sessionStore(), scope);
     // Replace the builder in the history: cancelling the form goes back to the page shown before the builder.
     router.replace(formPath);
-  }, [evaluation, blockingPages, dispatch, groupId, rulesetId, scope, router, formPath]);
+  }, [evaluation, blockingPages, dispatch, groupId, rulesetId, photo, scope, router, formPath]);
 
   const cancel = useCallback(() => {
     clearBuilderProgress(sessionStore(), scope);
-    router.replace(takeBuilderReturnPath(sessionStore()) ?? cancelPath);
+    const returnPath = takeBuilderReturnPath(sessionStore());
+    // The saved page holds the locale (`window.location`); this router adds it itself.
+    router.replace(returnPath ? withoutLocalePrefix(returnPath) : cancelPath);
   }, [scope, router, cancelPath]);
 
   const chooseRuleset = useCallback((id: string) => {
     setAnswers({});
+    setPhotoFile(null);
     setVisited([]);
     setWantedPageKey(null);
     setRulesetId(id);
-  }, []);
+  }, [setPhotoFile]);
 
   const retry = useCallback(() => setReloadToken((token) => token + 1), []);
 
@@ -225,6 +233,8 @@ export function useCharacterBuilder({ scope, campaignId, groupId, formPath, canc
     goToAdjacent,
     finish,
     cancel,
+    photo,
+    setPhotoFile,
     chooseRuleset,
     retry,
   };

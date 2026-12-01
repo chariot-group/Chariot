@@ -16,6 +16,11 @@ import { useMemo, useRef } from "react";
 import { useFormState } from "react-hook-form";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { takeBuilderReturnPath } from "@/lib/characterBuilder/builderReturn";
+import { takeBuilderPhoto } from "@/lib/characterBuilder/builderPhoto";
+import { useBuilderPhotoState } from "@/hooks/useBuilderPhotoState";
+import { MediaAvatarUpload } from "@/components/media/MediaAvatarUpload";
+import MediaService from "@/services/MediaService";
+import { invalidateMediaAvatarCache } from "@/lib/mediaAvatarCache";
 import { clearNpcCodexDraft, clearPlayerCodexDraft, selectNpcCodexDraft, selectPlayerCodexDraft } from "@/store/slices/codexDraftSlice";
 import { selectCharactersWithoutGroup, upsertCharacterWithoutGroup, upsertPlayerSpaceNpc } from "@/store/slices/characterSlice";
 import { isPlayer } from "@/utils/global.utils";
@@ -95,6 +100,21 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
   const campaignId = params.idCampaign as string;
   const hasPlayerSpaceCharacter = useAppSelector(selectCharactersWithoutGroup).length > 0;
   const resolvedGroupId = groupId || (params.idGroup as string);
+
+  const fromBuilder = searchParams.get("fromBuilder") === "1";
+
+  // Photo picked in the character builder: shown in the « Personnage » card, uploaded once the character exists.
+  // @see FR-ruleset-character-builder — End of the builder (Photo)
+  const [hasBuilderPhotoBlock, setHasBuilderPhotoBlock] = React.useState(false);
+  const { photo: builderPhoto, setPhotoFile: setBuilderPhotoFile } = useBuilderPhotoState();
+  useEffect(() => {
+    if (!fromBuilder || characterType !== "players") return;
+    // Taken once (a second StrictMode run finds nothing and keeps the photo already taken).
+    const file = takeBuilderPhoto();
+    if (!file) return;
+    setHasBuilderPhotoBlock(true);
+    setBuilderPhotoFile(file);
+  }, [fromBuilder, characterType, setBuilderPhotoFile]);
 
   // Lire l'onglet actif depuis l'URL (ou "general" par défaut)
   const activeTab = (searchParams.get("tab") as CharacterTab) || "general";
@@ -236,9 +256,20 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
     characterId: null,
     type: characterType,
     defaultValues,
-    onSuccess: (createdCharacter) => {
+    onSuccess: async (created) => {
+      let createdCharacter = created;
       // The page saved by the character builder is no longer needed once the character exists.
       takeBuilderReturnPath(window.sessionStorage);
+      if (builderPhoto) {
+        // The character stays created when the photo fails: it can be added from the sheet.
+        try {
+          const { avatar } = await MediaService.uploadCharacterAvatar(createdCharacter._id, builderPhoto.file);
+          invalidateMediaAvatarCache("character", createdCharacter._id);
+          createdCharacter = { ...createdCharacter, avatar };
+        } catch {
+          toast.error(tCreate("photoUploadError"));
+        }
+      }
       // Redirect to the newly created character's page
       if (campaignId && resolvedGroupId) {
         dispatch(
@@ -496,8 +527,6 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
           profile: { alignment: "True Neutral", type: "", subtype: "" },
         } as NPC);
 
-  const fromBuilder = searchParams.get("fromBuilder") === "1";
-
   const handleCancel = useCallback(() => {
     onCancel();
     // Opened by the character builder: go back to the page shown before the builder, never to the builder.
@@ -621,6 +650,22 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
               character={placeholderCharacter}
               form={form}
               isEditing={true}
+              generalAvatar={
+                hasBuilderPhotoBlock ? (
+                  <MediaAvatarUpload
+                    scope="character"
+                    entityId="new-character"
+                    storedValue=""
+                    size="sheet"
+                    alt={tCreate("photoAlt")}
+                    deferUpload
+                    previewUrl={builderPhoto?.previewUrl ?? null}
+                    onPendingFile={setBuilderPhotoFile}
+                    onPendingRemove={() => setBuilderPhotoFile(null)}
+                    disabled={isSaving}
+                  />
+                ) : undefined
+              }
             />
           </div>
         </Tabs>

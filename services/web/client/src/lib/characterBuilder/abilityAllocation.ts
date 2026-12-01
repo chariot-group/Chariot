@@ -42,7 +42,8 @@ export function readAllocationConfig(config: Record<string, unknown> | undefined
 export function readAllocationAnswer(answer: unknown): AbilityAllocationAnswer {
   if (!isRecord(answer)) return {};
   const scores = isRecord(answer.scores) ? (answer.scores as Record<string, number | null>) : {};
-  return { method: answer.method as AbilityAllocationMethod | undefined, scores };
+  const byMethod = isRecord(answer.byMethod) ? (answer.byMethod as AbilityAllocationAnswer["byMethod"]) : undefined;
+  return { method: answer.method as AbilityAllocationMethod | undefined, scores, ...(byMethod ? { byMethod } : {}) };
 }
 
 /** Points left in the point-buy budget (`null` without budget). */
@@ -85,12 +86,49 @@ export function availableArrayValues(
   return [...new Set(remaining)].sort((a, b) => b - a);
 }
 
-/** New answer after a method change: scores are kept only when they still fit the new method. */
+/**
+ * New answer after a tab change: the scores of the method left are kept in `byMethod`, those of the new method are
+ * restored. A point buy never started begins with every ability at its minimum value (cost 0).
+ * @see FR-ruleset-character-builder — Fields (abilityAllocation: methods as tabs)
+ */
 export function changeAllocationMethod(
   answer: AbilityAllocationAnswer,
   method: AbilityAllocationMethod,
+  config?: Pick<AllocationConfig, "abilities" | "pointBuy">,
 ): AbilityAllocationAnswer {
-  return method === answer.method ? answer : { method, scores: {} };
+  if (method === answer.method) return answer;
+  const byMethod = { ...(answer.byMethod ?? {}), ...(answer.method ? { [answer.method]: answer.scores ?? {} } : {}) };
+  const saved = byMethod[method];
+  const start =
+    method === "pointBuy" && config
+      ? Object.fromEntries(config.abilities.map((ability) => [ability, pointBuyValues(config.pointBuy)[0] ?? null]))
+      : {};
+  return { method, scores: saved ?? start, byMethod };
+}
+
+/** Next and previous point-buy values of a score, and the points the next step costs. */
+export function pointBuyStep(pointBuy: PointBuyConfig | undefined, score: number | null | undefined) {
+  const values = pointBuyValues(pointBuy);
+  const index = typeof score === "number" ? values.indexOf(score) : -1;
+  const next = index >= 0 ? values[index + 1] : values[0];
+  const previous = index > 0 ? values[index - 1] : undefined;
+  const current = typeof score === "number" ? pointBuyCost(pointBuy, score) : 0;
+  return {
+    next,
+    previous,
+    nextCost: next === undefined ? undefined : pointBuyCost(pointBuy, next) - current,
+    cost: current,
+  };
+}
+
+/** Standard-array values with the ability each one is placed on (`null` while free), in the config order. */
+export function standardArrayUse(array: readonly number[], scores: Record<string, number | null>) {
+  const placed = Object.entries(scores).filter((entry): entry is [string, number] => typeof entry[1] === "number");
+  return array.map((value) => {
+    const index = placed.findIndex(([, score]) => score === value);
+    const ability = index >= 0 ? placed.splice(index, 1)[0][0] : null;
+    return { value, ability };
+  });
 }
 
 export function setAllocationScore(

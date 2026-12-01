@@ -28,6 +28,24 @@ export class StepRepeat {
 
 export const StepRepeatSchema = SchemaFactory.createForClass(StepRepeat);
 
+/**
+ * Slot of a `selectSlots` card: a select field and the fields shown under its option once chosen.
+ * @see FR-ruleset-character-builder — Multiclass in creation
+ */
+@Schema({ _id: false })
+export class StepCardSelectSlot {
+  @ApiProperty({ example: 'class' })
+  @Prop({ required: true })
+  select: string;
+
+  @ApiProperty({ example: ['classLevels'] })
+  @Prop({ type: [String], required: true })
+  fields: string[];
+}
+
+export const StepCardSelectSlotSchema =
+  SchemaFactory.createForClass(StepCardSelectSlot);
+
 /** Card grouping fields of a step under one title. @see FR-ruleset-character-builder — Flow */
 @Schema({ _id: false })
 export class StepCard {
@@ -46,6 +64,10 @@ export class StepCard {
   @ApiProperty({ example: ['firstname', 'lastname'] })
   @Prop({ type: [String], required: true })
   fields: string[];
+
+  @ApiProperty({ type: () => [StepCardSelectSlot], required: false })
+  @Prop({ type: [StepCardSelectSlotSchema], default: undefined })
+  selectSlots?: StepCardSelectSlot[];
 }
 
 export const StepCardSchema = SchemaFactory.createForClass(StepCard);

@@ -849,7 +849,9 @@
   "characterCreate": {
     "cancel": "Cancelar",
     "create": "Crear",
-    "saving": "Creando..."
+    "saving": "Creando...",
+    "photoAlt": "Foto del personaje",
+    "photoUploadError": "Personaje creado, pero no se pudo guardar su foto. Puedes añadirla desde su hoja."
   },
   "zodErrors": {
     "invalidTypeReceived": "Entrada inválida",
@@ -2037,6 +2039,7 @@
     "createCharacter": "Crear un personaje"
   },
   "characterBuilder": {
+    "warning": "Advertencia",
     "title": "Asistente de creación",
     "rulesetName": "Reglas: {name}",
     "loading": "Cargando las reglas de creación…",
@@ -2061,6 +2064,16 @@
     "next": "Siguiente",
     "continue": "Continuar a la hoja",
     "cancel": "Cancelar",
+    "methodTitle": "Método de reparto",
+    "methodIntro": "Tres formas de asignar tus puntuaciones base: elige una.",
+    "pointsGauge": "{spent, number} / {budget, number} puntos gastados · {remaining, plural, one {# restante} other {# restantes}}",
+    "nextPointCost": "+1: {cost, plural, =0 {gratis} one {# pt} other {# pts}}",
+    "scoreAtMax": "máximo",
+    "scoreCost": "coste {cost, plural, =0 {0} one {# pt} other {# pts}}",
+    "decreaseScore": "Bajar {ability}",
+    "increaseScore": "Subir {ability}",
+    "arrayValues": "Valores por colocar",
+    "arrayValueFree": "libre",
     "alreadyAcquired": "Ya adquirido: {sources}",
     "masteryLevel": "Nivel de competencia {level}",
     "overview": {
@@ -2068,6 +2081,10 @@
       "level": "Nivel {level}",
       "via": "vía {name}",
       "empty": "Elige primero una opción en la página anterior."
+    },
+    "levelGains": {
+      "newEntry": "Nueva clase: {name}",
+      "empty": "Nada nuevo en este nivel, salvo tus puntos de golpe."
     },
     "cancelConfirm": {
       "title": "¿Abandonar la creación?",
@@ -2101,6 +2118,8 @@
     },
     "counter": "{count, number} / {expected, number}",
     "counterLabel": "{count, number} de {expected, number} elecciones sugeridas",
+    "resetChoice": "Restablecer",
+    "resetChoiceAriaLabel": "Restablecer: {title}",
     "grantFrom": "vía {owner}",
     "noOption": "No hay opciones disponibles.",
     "searchPlaceholder": "Buscar…",
@@ -2161,6 +2180,13 @@
     },
     "chooseCount": "elige {count, number}",
     "pointCostOption": "{score, number} ({cost, plural, =0 {gratis} one {# pt} other {# pts}})",
-    "pointCostPair": "{score, number} = {cost, number}"
+    "pointCostPair": "{score, number} = {cost, number}",
+    "photo": {
+      "choose": "Elegir una foto",
+      "change": "Cambiar la foto",
+      "remove": "Quitar la foto",
+      "preview": "Foto del personaje",
+      "none": "Sin foto"
+    }
   }
 }
