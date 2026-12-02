@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   consumeEmailValidationToastKey,
   hasEmailValidatedMarker,
+  isFirstConnectionJustValidated,
   markEmailChanged,
   stripEmailValidatedMarker,
 } from "@/lib/emailValidationToast";
@@ -67,5 +68,20 @@ describe("emailValidationToast — wording", () => {
 
     expect(() => markEmailChanged()).not.toThrow();
     expect(consumeEmailValidationToastKey()).toBe("validated");
+  });
+});
+
+describe("emailValidationToast — first connection flag", () => {
+  it("nominal: the API flag of a just-validated first connection asks for the toast", () => {
+    expect(isFirstConnectionJustValidated({ accountStatus: { justValidated: true } })).toBe(true);
+  });
+
+  it("edge: later connections (no flag) show nothing", () => {
+    expect(isFirstConnectionJustValidated({ accountStatus: {} })).toBe(false);
+    expect(isFirstConnectionJustValidated({})).toBe(false);
+  });
+
+  it("failure: no loaded user shows nothing", () => {
+    expect(isFirstConnectionJustValidated(null)).toBe(false);
   });
 });

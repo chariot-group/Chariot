@@ -20,6 +20,16 @@ export function hasEmailValidatedMarker(searchParams: URLSearchParams): boolean 
   return searchParams.get(EMAIL_VALIDATED_PARAM) === "1";
 }
 
+/**
+ * API flag of the first connection of an account already validated: the registration was completed
+ * in this browser, so no landing marker reached the URL.
+ */
+export function isFirstConnectionJustValidated(
+  user: { accountStatus?: { justValidated?: boolean } } | null | undefined,
+): boolean {
+  return user?.accountStatus?.justValidated === true;
+}
+
 /** Same URL without the landing marker, so a reload or a shared link shows no second toast. */
 export function stripEmailValidatedMarker(pathname: string, searchParams: URLSearchParams): string {
   const params = new URLSearchParams(searchParams.toString());

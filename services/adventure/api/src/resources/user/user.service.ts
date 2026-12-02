@@ -213,7 +213,11 @@ export class UserService {
       }
 
       let user = await this.userModel.findOne({ keycloakId: id }).exec();
+      // First connection of an account already validated: Keycloak finished the registration in
+      // this browser without the landing marker, so the client needs this to show the toast.
+      let justValidated = false;
       if (!user) {
+        justValidated = keycloakUser.emailVerified === true;
         this.logger.debug(
           `User #${id} not found in database, creating new user`,
           this.SERVICE_NAME,
@@ -253,7 +257,10 @@ export class UserService {
         showBothUnits: user.showBothUnits,
         newsletterOptIn: user.newsletterOptIn === true,
         newsletterConsentAt: user.newsletterConsentAt ?? null,
-        accountStatus: computeAccountStatus(keycloakUser, user),
+        accountStatus: {
+          ...computeAccountStatus(keycloakUser, user),
+          ...(justValidated ? { justValidated: true } : {}),
+        },
       };
 
       const message: string = `User #${id} found in ${end - start}ms`;

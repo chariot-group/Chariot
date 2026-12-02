@@ -27,6 +27,8 @@ export interface AccountStatus {
     emailVerified?: boolean;
     /** Last verification e-mail sent (ISO date), drives the resend cooldown. */
     verificationEmailSentAt?: string | null;
+    /** First connection of an account already validated: show the « validated » toast once. */
+    justValidated?: boolean;
 }
 
 export type VerificationEmailOutcome =

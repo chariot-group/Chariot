@@ -714,3 +714,71 @@ describe('UserService - newsletter consent (FR-profile-gdpr)', () => {
     ).rejects.toThrow();
   });
 });
+
+describe('UserService - first connection after validation (FR-user-email-verification: Link landing)', () => {
+  let service: UserService;
+  let userModel: { findOne: jest.Mock; create: jest.Mock };
+  const keycloakId = '11111111-1111-4111-8111-111111111111';
+
+  const setup = async (emailVerified: boolean) => {
+    userModel = { findOne: jest.fn(), create: jest.fn() };
+    const keycloakService = {
+      updateUser: jest.fn().mockResolvedValue(undefined),
+      sendVerifyEmail: jest.fn().mockResolvedValue(undefined),
+      getUserById: jest.fn().mockResolvedValue({
+        id: keycloakId,
+        email: 'user@example.com',
+        username: 'player',
+        firstName: 'Jean',
+        lastName: 'Dupont',
+        emailVerified,
+        attributes: {},
+      }),
+    };
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        UserService,
+        { provide: getModelToken(User.name), useValue: userModel },
+        { provide: KeycloakService, useValue: keycloakService },
+      ],
+    }).compile();
+    service = module.get<UserService>(UserService);
+  };
+
+  it('nominal: the first connection of a validated account is flagged once', async () => {
+    await setup(true);
+    userModel.findOne.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(null),
+    });
+    userModel.create.mockImplementation(async (doc) => doc);
+
+    const response = await service.findOne(keycloakId);
+
+    expect(response.data.accountStatus.justValidated).toBe(true);
+  });
+
+  it('edge: later connections are not flagged', async () => {
+    await setup(true);
+    userModel.findOne.mockReturnValue({
+      exec: jest
+        .fn()
+        .mockResolvedValue({ keycloakId, balance: 1, history: [] }),
+    });
+
+    const response = await service.findOne(keycloakId);
+
+    expect(response.data.accountStatus.justValidated).toBeUndefined();
+  });
+
+  it('failure: an unvalidated first connection is never flagged', async () => {
+    await setup(false);
+    userModel.findOne.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(null),
+    });
+    userModel.create.mockImplementation(async (doc) => doc);
+
+    const response = await service.findOne(keycloakId);
+
+    expect(response.data.accountStatus.justValidated).toBeUndefined();
+  });
+});

@@ -34,6 +34,13 @@ export class AccountStatusDto {
     example: '2026-11-26T14:00:00.000Z',
   })
   verificationEmailSentAt?: string | null;
+
+  @ApiProperty({
+    description:
+      'True only on the first GET /user/me of an account already validated (registration completed in the same browser): the client shows the « validated » toast once (FR-user-email-verification: Link landing)',
+    required: false,
+  })
+  justValidated?: boolean;
 }
 
 export function computeAccountStatus(
