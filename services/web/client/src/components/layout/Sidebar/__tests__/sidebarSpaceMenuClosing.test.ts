@@ -121,6 +121,21 @@ describe("GM space menu — closing after an action", () => {
       await expect(deleteCampaignFromSpaceMenu(deps)).resolves.toBe("last-campaign");
     });
 
+    it("failure: a redirection error after a successful deletion keeps the menu closed and is logged", async () => {
+      const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+      const { deps } = makeDeletionDeps({
+        isDisplayed: true,
+        leaveDeletedCampaign: vi.fn(async () => {
+          throw new Error("navigation");
+        }),
+      });
+
+      await expect(deleteCampaignFromSpaceMenu(deps)).resolves.toBe("left-deleted-campaign");
+
+      expect(deps.onDeleted).toHaveBeenCalledOnce();
+      expect(logged).toHaveBeenCalledWith("Error leaving deleted campaign:", expect.any(Error));
+    });
+
     it("failure: a deletion error closes nothing so the GM can retry or cancel", async () => {
       vi.spyOn(console, "error").mockImplementation(() => {});
       const { deps } = makeDeletionDeps({

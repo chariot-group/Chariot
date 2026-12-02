@@ -125,18 +125,23 @@ export default function SidebarEnvironment() {
     return () => window.clearTimeout(timer);
   }, [restoreFocusRequest]);
 
-  const switchToPlayer = async () => {
-    dispatch(setContextMode("player"));
-    dispatch(setSelectedCampaign(null));
+  /** Player space with no selected campaign; `replace` when leaving a page that no longer exists. */
+  const goToPlayerSpace = React.useCallback(
+    async (navigate: "push" | "replace") => {
+      dispatch(setContextMode("player"));
+      dispatch(clearSelectedCampaign());
+      const destination = await NavigationService.determinePlayerSpaceDestination(
+        locale,
+        dispatch,
+        store.getState.bind(store),
+      );
+      router[navigate](destination.path);
+      toast.info(t("environmentChanged", { space: t("playerSpace").toLocaleLowerCase() }));
+    },
+    [dispatch, locale, router, store, t],
+  );
 
-    const destination = await NavigationService.determinePlayerSpaceDestination(
-      locale,
-      dispatch,
-      store.getState.bind(store),
-    );
-    router.push(destination.path);
-    toast.info(t("environmentChanged", { space: t("playerSpace").toLocaleLowerCase() }));
-  };
+  const switchToPlayer = () => goToPlayerSpace("push");
 
   const handleCampaignSelect = async (campaignId: string) => {
     closeSpaceMenu();
@@ -171,7 +176,6 @@ export default function SidebarEnvironment() {
     if (!campaignPendingDelete || isDeletingCampaign) return;
 
     const deletedId = campaignPendingDelete._id;
-    const getState = store.getState.bind(store);
 
     setIsDeletingCampaign(true);
     try {
@@ -183,16 +187,14 @@ export default function SidebarEnvironment() {
           setCampaignPendingDelete(null);
           closeSpaceMenu();
         },
-        switchToPlayerSpace: async () => {
-          dispatch(setContextMode("player"));
-          dispatch(clearSelectedCampaign());
-          const destination = await NavigationService.determinePlayerSpaceDestination(locale, dispatch, getState);
-          router.replace(destination.path);
-          toast.info(t("environmentChanged", { space: t("playerSpace").toLocaleLowerCase() }));
-        },
+        switchToPlayerSpace: () => goToPlayerSpace("replace"),
         leaveDeletedCampaign: async () => {
           dispatch(clearSelectedCampaign());
-          const destination = await NavigationService.determinePostLoginDestination(locale, dispatch, getState);
+          const destination = await NavigationService.determinePostLoginDestination(
+            locale,
+            dispatch,
+            store.getState.bind(store),
+          );
           router.replace(destination.path);
         },
       });
@@ -204,6 +206,7 @@ export default function SidebarEnvironment() {
     closeSpaceMenu,
     deleteCampaign,
     dispatch,
+    goToPlayerSpace,
     isDeletingCampaign,
     locale,
     pathname,
@@ -211,7 +214,6 @@ export default function SidebarEnvironment() {
     router,
     selectedCampaignId,
     store,
-    t,
   ]);
 
   const joueurActive = !isGmMode;

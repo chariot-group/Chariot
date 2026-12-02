@@ -70,13 +70,14 @@ export async function deleteCampaignFromSpaceMenu(deps: CampaignDeletionDeps): P
 
   deps.onDeleted();
 
-  if ((remaining?.length ?? 0) === 0) {
-    await deps.switchToPlayerSpace();
-    return "last-campaign";
+  const outcome: CampaignDeletionOutcome =
+    (remaining?.length ?? 0) === 0 ? "last-campaign" : deps.isDisplayed ? "left-deleted-campaign" : "kept-view";
+  try {
+    if (outcome === "last-campaign") await deps.switchToPlayerSpace();
+    else if (outcome === "left-deleted-campaign") await deps.leaveDeletedCampaign();
+  } catch (error) {
+    // The campaign is gone and the menu already closed: only the redirection failed.
+    console.error("Error leaving deleted campaign:", error);
   }
-  if (deps.isDisplayed) {
-    await deps.leaveDeletedCampaign();
-    return "left-deleted-campaign";
-  }
-  return "kept-view";
+  return outcome;
 }
