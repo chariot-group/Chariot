@@ -116,6 +116,23 @@
                 </div>
             </div>
 
+            <#-- Optional newsletter consent, unchecked by default; unchecked sends nothing (FR-profile-gdpr). -->
+            <div class="register-newsletter">
+                <input type="checkbox" id="newsletterOptIn" name="newsletterOptIn" value="true"
+                    <#if (register.formData.newsletterOptIn!'') == 'true'>checked</#if>
+                    aria-describedby="newsletterOptIn-hint"
+                />
+                <div>
+                    <label for="newsletterOptIn">${msg('register.newsletter')}</label>
+                    <p id="newsletterOptIn-hint" class="register-newsletter__hint">
+                        ${msg('register.newsletterHint')}
+                        <#if (properties.privacyPolicyUrl!'')?has_content>
+                            <a href="${properties.privacyPolicyUrl}" target="_blank" rel="noopener noreferrer">${msg('register.privacyPolicy')}</a>
+                        </#if>
+                    </p>
+                </div>
+            </div>
+
             <div class="form-submit">
                 <input class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonBlockClass!} ${properties.kcButtonLargeClass!}" type="submit" value="${msg('doRegister')}"/>
                     

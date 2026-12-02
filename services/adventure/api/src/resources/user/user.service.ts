@@ -22,6 +22,12 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import UserRepresentation from '@keycloak/keycloak-admin-client/lib/defs/userRepresentation';
 import { AddHistoryDto } from '@/resources/user/dto/add-history.dto';
+import {
+  NEWSLETTER_ATTRIBUTE,
+  initialNewsletterConsent,
+  nextNewsletterConsent,
+  readRegistrationNewsletterChoice,
+} from '@/resources/user/newsletter-consent';
 
 export const TOKEN_PURCHASE_CAMPAIGN_NAME = 'Shop';
 
@@ -216,6 +222,10 @@ export class UserService {
           keycloakId: id,
           balance: 1,
           history: [],
+          // Registration choice carried by the Keycloak attribute (FR-profile-gdpr)
+          ...initialNewsletterConsent(
+            readRegistrationNewsletterChoice(keycloakUser),
+          ),
         });
         // First connection: names typed at registration are only normalized client-side
         await this.syncNameCaseOnFirstConnection(id, keycloakUser);
@@ -241,6 +251,8 @@ export class UserService {
         preferredLocale: user.preferredLocale,
         preferredMeasurementUnit: user.preferredMeasurementUnit,
         showBothUnits: user.showBothUnits,
+        newsletterOptIn: user.newsletterOptIn === true,
+        newsletterConsentAt: user.newsletterConsentAt ?? null,
         accountStatus: computeAccountStatus(keycloakUser, user),
       };
 
@@ -363,6 +375,7 @@ export class UserService {
       preferredLocale?: string;
       preferredMeasurementUnit?: string;
       showBothUnits?: boolean;
+      newsletterOptIn?: boolean;
     },
   ): Promise<IResponse<UserInfoDto>> {
     try {
@@ -372,6 +385,7 @@ export class UserService {
         preferredLocale,
         preferredMeasurementUnit,
         showBothUnits,
+        newsletterOptIn,
         ...keycloakUpdateData
       } = updateData;
 
@@ -456,10 +470,20 @@ export class UserService {
       if (showBothUnits !== undefined) {
         user.showBothUnits = showBothUnits;
       }
+      if (newsletterOptIn !== undefined) {
+        // Keycloak first (other attributes kept): if it fails, nothing is saved (FR-profile-gdpr)
+        await this.keycloakService.updateUserAttributes(keycloakId, {
+          [NEWSLETTER_ATTRIBUTE]: [String(newsletterOptIn)],
+        });
+        const consent = nextNewsletterConsent(user, newsletterOptIn);
+        user.newsletterOptIn = consent.newsletterOptIn;
+        user.newsletterConsentAt = consent.newsletterConsentAt;
+      }
       if (
         preferredLocale !== undefined ||
         preferredMeasurementUnit !== undefined ||
-        showBothUnits !== undefined
+        showBothUnits !== undefined ||
+        newsletterOptIn !== undefined
       ) {
         await user.save();
       }
@@ -478,6 +502,8 @@ export class UserService {
         preferredLocale: user.preferredLocale,
         preferredMeasurementUnit: user.preferredMeasurementUnit,
         showBothUnits: user.showBothUnits,
+        newsletterOptIn: user.newsletterOptIn === true,
+        newsletterConsentAt: user.newsletterConsentAt ?? null,
         accountStatus: computeAccountStatus(keycloakUser, user),
       };
 
@@ -551,6 +577,8 @@ export class UserService {
         preferredLocale: user.preferredLocale,
         preferredMeasurementUnit: user.preferredMeasurementUnit,
         showBothUnits: user.showBothUnits,
+        newsletterOptIn: user.newsletterOptIn === true,
+        newsletterConsentAt: user.newsletterConsentAt ?? null,
         accountStatus: computeAccountStatus(keycloakUser, user),
       };
 

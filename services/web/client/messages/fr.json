@@ -743,7 +743,11 @@
       "email": "Email",
       "updateProfile": "Mettre à jour le profil",
       "cancelUpdate": "Annuler",
-      "formLabel": "Formulaire de modification du profil"
+      "formLabel": "Formulaire de modification du profil",
+      "newsletterOptIn": "Recevoir la newsletter",
+      "newsletterStatus": "Newsletter : {status}",
+      "newsletterSubscribed": "inscrit",
+      "newsletterNotSubscribed": "non inscrit"
     },
     "referral": {
       "yourCode": "Lien de parrainage",

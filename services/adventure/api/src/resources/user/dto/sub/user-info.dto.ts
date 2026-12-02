@@ -81,6 +81,22 @@ export class UserInfoDto {
   showBothUnits?: boolean;
 
   @ApiProperty({
+    description: 'Newsletter consent (FR-profile-gdpr)',
+    example: false,
+  })
+  newsletterOptIn: boolean;
+
+  @ApiProperty({
+    description:
+      'Date of the last newsletter consent change, null if never opted in',
+    example: null,
+    required: false,
+    nullable: true,
+    type: Date,
+  })
+  newsletterConsentAt: Date | null;
+
+  @ApiProperty({
     description:
       'Account gate conditions (FR-user-profile-keycloak: Irregular account regularization)',
     type: AccountStatusDto,

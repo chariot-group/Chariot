@@ -8,16 +8,11 @@ import { useAppDispatch } from '@/store/hooks';
 import { updateUser } from '@/store/slices/userSlice';
 import { useToast } from '@/hooks/useToast';
 import { useTranslations } from 'next-intl';
-import { UpdateUserDto } from '@/types/user';
+import { buildProfileUpdate, toProfileFormValues, type ProfileFormData } from '@/lib/profileForm';
 import { makeZodMessages } from '@/lib/zodErrorMap';
 import { getPersonNameIssue } from '@/lib/personName';
 
-// Type definition for profile form data
-export type ProfileFormData = {
-    firstName: string;
-    lastName: string;
-    email: string;
-};
+export type { ProfileFormData } from '@/lib/profileForm';
 
 export function useProfileForm() {
     const { user, loading: isLoading } = useUser({ autoFetch: true });
@@ -41,26 +36,19 @@ export function useProfileForm() {
             firstName: z.string({ message: zm.required() }).superRefine(personNameCheck),
             lastName: z.string({ message: zm.required() }).superRefine(personNameCheck),
             email: z.string({ message: zm.required() }).email({ message: zm.email() }),
+            newsletterOptIn: z.boolean(),
         });
     }, [zm]);
 
     const form = useForm<ProfileFormData>({
         resolver: zodResolver(profileSchema),
-        defaultValues: {
-            firstName: '',
-            lastName: '',
-            email: '',
-        },
+        defaultValues: toProfileFormValues(null),
     });
 
     // Reset form when user data is loaded
     useEffect(() => {
         if (user) {
-            form.reset({
-                firstName: user.firstName || '',
-                lastName: user.lastName || '',
-                email: user.email || '',
-            });
+            form.reset(toProfileFormValues(user));
         }
     }, [user, form]);
 
@@ -69,23 +57,13 @@ export function useProfileForm() {
      */
     const onUpdate = useCallback(async (data: ProfileFormData) => {
         try {
-            const updateData: UpdateUserDto = {
-                firstName: data.firstName,
-                lastName: data.lastName,
-                email: data.email,
-            };
-
-            const updatedUser = await UserService.updateCurrentUser(updateData);
+            const updatedUser = await UserService.updateCurrentUser(buildProfileUpdate(data));
 
             // Update Redux store with new user data
             dispatch(updateUser(updatedUser));
 
             // Reset form with new values
-            form.reset({
-                firstName: updatedUser.firstName || '',
-                lastName: updatedUser.lastName || '',
-                email: updatedUser.email || '',
-            });
+            form.reset(toProfileFormValues(updatedUser));
 
             setIsUpdating(false);
             toast.success(t('successMessage'));
@@ -119,11 +97,7 @@ export function useProfileForm() {
      */
     const onCancel = useCallback(() => {
         if (user) {
-            form.reset({
-                firstName: user.firstName || '',
-                lastName: user.lastName || '',
-                email: user.email || '',
-            });
+            form.reset(toProfileFormValues(user));
             setIsUpdating(false);
         }
     }, [user, form]);

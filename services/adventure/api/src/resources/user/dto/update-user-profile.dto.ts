@@ -118,4 +118,14 @@ export class UpdateUserProfileDto {
   @IsOptional()
   @IsBoolean()
   showBothUnits?: boolean;
+
+  @ApiProperty({
+    description:
+      'Newsletter consent (FR-profile-gdpr); any change is dated server-side',
+    example: true,
+    required: false,
+  })
+  @IsOptional()
+  @IsBoolean()
+  newsletterOptIn?: boolean;
 }

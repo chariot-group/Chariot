@@ -561,3 +561,156 @@ describe('UserService - e-mail verification', () => {
     });
   });
 });
+
+describe('UserService - newsletter consent (FR-profile-gdpr)', () => {
+  let service: UserService;
+  let userModel: { findOne: jest.Mock; create: jest.Mock };
+  let keycloakService: {
+    updateUser: jest.Mock;
+    getUserById: jest.Mock;
+    updateUserAttributes: jest.Mock;
+  };
+  const keycloakId = '11111111-1111-4111-8111-111111111111';
+
+  const setup = async (attributes: Record<string, string[]>) => {
+    userModel = { findOne: jest.fn(), create: jest.fn() };
+    keycloakService = {
+      updateUser: jest.fn().mockResolvedValue(undefined),
+      updateUserAttributes: jest.fn().mockResolvedValue(undefined),
+      getUserById: jest.fn().mockResolvedValue({
+        id: keycloakId,
+        email: 'user@example.com',
+        username: 'player',
+        firstName: 'Jean',
+        lastName: 'Dupont',
+        emailVerified: true,
+        attributes,
+      }),
+    };
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        UserService,
+        { provide: getModelToken(User.name), useValue: userModel },
+        { provide: KeycloakService, useValue: keycloakService },
+      ],
+    }).compile();
+    service = module.get<UserService>(UserService);
+  };
+
+  const firstConnection = () => {
+    userModel.findOne.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(null),
+    });
+    userModel.create.mockImplementation(async (doc) => doc);
+  };
+
+  it('nominal: a first connection records the ticked registration box, dated', async () => {
+    await setup({ newsletterOptIn: ['true'] });
+    firstConnection();
+
+    const response = await service.findOne(keycloakId);
+
+    expect(userModel.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        newsletterOptIn: true,
+        newsletterConsentAt: expect.any(Date),
+      }),
+    );
+    expect(response.data.newsletterOptIn).toBe(true);
+    expect(response.data.newsletterConsentAt).toBeInstanceOf(Date);
+  });
+
+  it('edge: an untouched box records false without date; an existing user without fields reads false', async () => {
+    await setup({});
+    firstConnection();
+    const created = await service.findOne(keycloakId);
+    expect(created.data.newsletterOptIn).toBe(false);
+    expect(created.data.newsletterConsentAt).toBeNull();
+
+    userModel.findOne.mockReturnValue({
+      exec: jest
+        .fn()
+        .mockResolvedValue({ keycloakId, balance: 1, history: [] }),
+    });
+    const existing = await service.findOne(keycloakId);
+    expect(existing.data.newsletterOptIn).toBe(false);
+    expect(existing.data.newsletterConsentAt).toBeNull();
+  });
+
+  it('nominal: opting out writes Keycloak first, then saves and dates the consent', async () => {
+    await setup({});
+    const earlier = new Date('2026-11-01T12:00:00Z');
+    const save = jest.fn().mockResolvedValue(undefined);
+    const user = {
+      keycloakId,
+      balance: 1,
+      history: [],
+      newsletterOptIn: true,
+      newsletterConsentAt: earlier,
+      save,
+    };
+    userModel.findOne.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(user),
+    });
+
+    const response = await service.updateUser(keycloakId, {
+      newsletterOptIn: false,
+    });
+
+    expect(keycloakService.updateUserAttributes).toHaveBeenCalledWith(
+      keycloakId,
+      { newsletterOptIn: ['false'] },
+    );
+    expect(save).toHaveBeenCalled();
+    expect(
+      keycloakService.updateUserAttributes.mock.invocationCallOrder[0],
+    ).toBeLessThan(save.mock.invocationCallOrder[0]);
+    expect(response.data.newsletterOptIn).toBe(false);
+    expect(response.data.newsletterConsentAt).not.toEqual(earlier);
+  });
+
+  it('failure: a Keycloak error saves nothing in Mongo', async () => {
+    await setup({});
+    const save = jest.fn().mockResolvedValue(undefined);
+    const user = {
+      keycloakId,
+      balance: 1,
+      history: [],
+      newsletterOptIn: false,
+      newsletterConsentAt: null,
+      save,
+    };
+    userModel.findOne.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(user),
+    });
+    keycloakService.updateUserAttributes.mockRejectedValue(
+      new Error('keycloak down'),
+    );
+
+    await expect(
+      service.updateUser(keycloakId, { newsletterOptIn: true }),
+    ).rejects.toThrow();
+    expect(save).not.toHaveBeenCalled();
+    expect(user.newsletterOptIn).toBe(false);
+    expect(user.newsletterConsentAt).toBeNull();
+  });
+
+  it('failure: a failed save surfaces as an error', async () => {
+    await setup({});
+    const user = {
+      keycloakId,
+      balance: 1,
+      history: [],
+      newsletterOptIn: false,
+      newsletterConsentAt: null,
+      save: jest.fn().mockRejectedValue(new Error('mongo down')),
+    };
+    userModel.findOne.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(user),
+    });
+
+    await expect(
+      service.updateUser(keycloakId, { newsletterOptIn: true }),
+    ).rejects.toThrow();
+  });
+});

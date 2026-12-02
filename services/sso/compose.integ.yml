@@ -54,7 +54,9 @@ services:
       KC_PROXY: edge
       KC_LOG_LEVEL: info
       # PNG logo of the mails, served by the web app (theme property logoUrl).
-      CHARIOT_EMAIL_LOGO_URL: ${CHARIOT_EMAIL_LOGO_URL:-https://chariot.tools/assets/email/logo.png}
+      CHARIOT_EMAIL_LOGO_URL: ${CHARIOT_EMAIL_LOGO_URL:-https://integ.app.chariot.tools/assets/email/logo.png}
+      # Privacy policy link of the registration newsletter checkbox; hidden when empty (FR-profile-gdpr).
+      CHARIOT_PRIVACY_POLICY_URL: ${CHARIOT_PRIVACY_POLICY_URL:-}
     volumes:
       - ./keycloak/realm-export.integ.json:/opt/keycloak/data/import/realm-export.json:ro
       - ./keycloak/themes:/opt/keycloak/themes:ro

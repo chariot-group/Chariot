@@ -61,11 +61,17 @@ export default function ReadProfile({ user, onEdit, isLoading = false }: Props) 
         </div>
       </div>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 min-w-0">
-        <p
-          className="text-sm text-muted-foreground break-all min-w-0"
-          aria-label="Email address">
-          {user?.email}
-        </p>
+        <div className="flex flex-col gap-1 min-w-0">
+          <p
+            className="text-sm text-muted-foreground break-all min-w-0"
+            aria-label="Email address">
+            {user?.email}
+          </p>
+          {/* Newsletter consent, edited with the profile form (FR-profile-gdpr). */}
+          <p className="text-sm text-muted-foreground">
+            {tEdit("newsletterStatus", { status: tEdit(user?.newsletterOptIn ? "newsletterSubscribed" : "newsletterNotSubscribed") })}
+          </p>
+        </div>
         <Button
           type="button"
           onClick={onEdit}

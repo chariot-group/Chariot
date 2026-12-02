@@ -2625,9 +2625,10 @@ Each initiative tracker row carries:
 
 ### Newsletter consent
 
-- **Registration**: the Keycloak registration form shows an optional newsletter checkbox, **unchecked by default**, never required, with a short translated label (fr/en/es) and a link to the privacy policy when `NEXT_PUBLIC_PRIVACY_POLICY_URL` is set.
-- **Storage**: consent is stored on the Mongo `User` as `newsletterOptIn` (boolean, default `false`) and `newsletterConsentAt` (date of the last change, `null` if never opted in). It is recorded server-side from the registration choice, not by the client alone. Existing users are migrated to `false`; they are never opted in implicitly.
-- **Unsubscribe**: the Security/profile section MUST expose a switch to opt in or out at any time, persisted through the API; opting out sets `newsletterOptIn=false` and updates `newsletterConsentAt`. It is exposed in `GET /user/me` and MUST appear in the profile data export (it is personal data).
+- **Registration**: the Keycloak registration form shows an optional newsletter checkbox, **unchecked by default**, never required, with a short translated label (fr/en/es) and a link to the privacy policy when the SSO variable `CHARIOT_PRIVACY_POLICY_URL` is set (the Keycloak theme cannot read the web client's `NEXT_PUBLIC_PRIVACY_POLICY_URL`). The choice travels as the Keycloak user attribute `newsletterOptIn` (absent when unchecked).
+- **Storage**: consent is stored on the Mongo `User` as `newsletterOptIn` (boolean, default `false`) and `newsletterConsentAt` (date of the last change, `null` if never opted in). It is recorded server-side from the registration choice (the API copies the Keycloak attribute when it creates the Mongo user on first connection), not by the client alone. Existing users read as `false` with no date (schema default, no migration script); they are never opted in implicitly.
+- **Unsubscribe**: the profile edit form (« Edit profile », with first name, last name and e-mail) MUST expose a « Receive the newsletter » checkbox, saved with the form through `PUT /user/me`, to opt in or out at any time; the read-only profile shows « Newsletter: subscribed / not subscribed ». Any change of value updates `newsletterConsentAt` (an unchanged value keeps the date).
+- **Keycloak kept in sync**: every change also writes the Keycloak attribute `newsletterOptIn` (`true` / `false`, other attributes kept) before Mongo; if Keycloak fails, nothing is saved and an error is shown. Mongo stays the source of truth. It is exposed in `GET /user/me` and MUST appear in the profile data export (it is personal data).
 - **Out of scope**: sending newsletters and synchronizing with an emailing tool; a future tool MUST read this consent as the source of truth.
 
 **Accessibility**:
@@ -2657,6 +2658,8 @@ Each initiative tracker row carries:
 **References**:
 
 - `services/web/client/src/components/profile/ProfileGdprActions.tsx`
+- `services/web/client/src/components/profile/UpdateProfile.tsx`, `ReadProfile.tsx` (newsletter choice)
+- `services/adventure/api/src/resources/user/newsletter-consent.ts`
 - `services/web/client/src/lib/gdpr.ts`
 - `services/web/client/src/app/[locale]/profile/page.tsx`
 - `services/web/client/messages/{en,fr,es}.json`
@@ -6658,7 +6661,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 **Requirements**:
 
 - **Source of truth**: Keycloak `emailVerified` (`verified` / `unverified`). The Keycloak `VERIFY_EMAIL` required action is enabled and applied to new registrations; verification is by link sent by e-mail (themed fr/en/es, reusing the realm SMTP configuration).
-- **New accounts (two-step registration in the SSO)**: registration is a two-step form in the Keycloak theme. Step 1 is the registration form; step 2 is the Keycloak verification screen, which states that access is locked until the address is verified, shows to which address the mail was sent, and offers a « Resend e-mail » action. Each screen shows its position (« Step 1 of 2 », « Step 2 of 2 »). The verification e-mail is sent on submitting step 1. Keycloak issues no token before the link is used, so a new account never reaches the application unverified. Technically, the `VERIFY_EMAIL` required action is enabled and set as a default action for new accounts, while the realm-wide « verify e-mail » login check stays off so existing accounts are not caught by the SSO screen. The password stays on step 1 (Keycloak 26.8 would otherwise move it after the verification: the registration Password Validation execution keeps `always_set_password_on_register_form=true`). Resending from step 2 follows Keycloak's own cooldown. When the link is opened in another browser or after the registration session expired, the validation goes through without an intermediate page (see « Link landing »).
+- **New accounts (two-step registration in the SSO)**: registration is a two-step form in the Keycloak theme. Step 1 is the registration form; step 2 is the Keycloak verification screen: under its title, a single text level states to which address the link was sent and that opening it gives access to Chariot, then one muted hint (spam folder), a centered « Resend e-mail » button, and « Wrong address? Back to sign in ». « Back to sign in » always lands on the sign-in screen: it first ends any session opened meanwhile (for example by validating the link in another tab), so it never signs the user in directly. Each screen shows its position (« Step 1 of 2 », « Step 2 of 2 »). The verification e-mail is sent on submitting step 1. Keycloak issues no token before the link is used, so a new account never reaches the application unverified. Technically, the `VERIFY_EMAIL` required action is enabled and set as a default action for new accounts, while the realm-wide « verify e-mail » login check stays off so existing accounts are not caught by the SSO screen. The password stays on step 1 (Keycloak 26.8 would otherwise move it after the verification: the registration Password Validation execution keeps `always_set_password_on_register_form=true`). Resending from step 2 follows Keycloak's own cooldown. When the link is opened in another browser or after the registration session expired, the validation goes through without an intermediate page (see « Link landing »).
 - **Existing accounts (migration)**: a one-off migration sets every existing account to `unverified` (no address is trusted because it was already stored). No e-mail is sent by the migration itself.
 - **Existing users on next login**: they get the blocking account gate (shared with the name step, see FR-user-profile-keycloak) with a validation step that explains why validation is required (security and communication) without presenting it as a change, shows the address, offers « Send me the validation e-mail » (as long as no mail was sent) then « Resend the e-mail », and offers to correct the address if wrong. Logout stays available.
 - **Resend**: possible at any time from the waiting screen or gate step; rate-limited server-side (at least 60 seconds between sends per account) with a visible cooldown shown in the disabled send button's label (« Resend the e-mail (31 s) ») until it re-enables, no separate countdown text, and a neutral confirmation message.
@@ -6698,7 +6701,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 **References**:
 
 - `services/sso/keycloak-config.sh`, `services/sso/keycloak/realm-export*.json`
-- `services/sso/keycloak/themes/chariot/email/`, `services/sso/keycloak/themes/chariot/login/` (`register.ftl` step 1, `login-verify-email.ftl` step 2, `info.ftl` link confirmation)
+- `services/sso/keycloak/themes/chariot/email/`, `services/sso/keycloak/themes/chariot/login/` (`register.ftl` step 1, `login-verify-email.ftl` step 2, `info.ftl` link confirmation, `logout-confirm.ftl` « Back to sign in »)
 - `services/adventure/api/src/resources/user/` (controller, service, `keycloak.service.ts`)
 - `services/web/client/src/providers/KeycloakProvider.tsx`
 - `services/web/client/messages/{en,fr,es}.json`

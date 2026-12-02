@@ -10,6 +10,10 @@ export interface User {
     preferredLocale?: 'fr' | 'en' | 'es';
     preferredMeasurementUnit?: 'metric' | 'imperial';
     showBothUnits?: boolean;
+    /** Newsletter consent, recorded server-side (FR-profile-gdpr). */
+    newsletterOptIn?: boolean;
+    /** Date of the last consent change (ISO), null if never opted in. */
+    newsletterConsentAt?: string | null;
     /** Account gate conditions computed by the API (FR-user-profile-keycloak). */
     accountStatus?: AccountStatus;
 }
@@ -44,6 +48,7 @@ export interface UpdateUserDto {
     preferredLocale?: 'fr' | 'en' | 'es';
     preferredMeasurementUnit?: 'metric' | 'imperial';
     showBothUnits?: boolean;
+    newsletterOptIn?: boolean;
 }
 
 export interface UserState {

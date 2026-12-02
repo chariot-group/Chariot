@@ -742,7 +742,11 @@
       "email": "Correo electrónico",
       "updateProfile": "Actualizar perfil",
       "cancelUpdate": "Cancelar",
-      "formLabel": "Formulario de actualización de perfil"
+      "formLabel": "Formulario de actualización de perfil",
+      "newsletterOptIn": "Recibir la newsletter",
+      "newsletterStatus": "Newsletter: {status}",
+      "newsletterSubscribed": "suscrito",
+      "newsletterNotSubscribed": "no suscrito"
     },
     "referral": {
       "yourCode": "Enlace de referido",

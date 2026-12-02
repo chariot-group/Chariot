@@ -46,6 +46,22 @@ describe("gdpr helpers", () => {
     });
   });
 
+  it("keeps the newsletter consent in the export: it is personal data (FR-profile-gdpr)", () => {
+    const payload = buildProfileExportPayload({
+      keycloakId: "abc-123",
+      email: "user@example.com",
+      username: "adventurer",
+      balance: 0,
+      history: [],
+      newsletterOptIn: true,
+      newsletterConsentAt: "2026-12-01T12:00:00.000Z",
+    });
+
+    expect(payload.profile.newsletterOptIn).toBe(true);
+    expect(payload.profile.newsletterConsentAt).toBe("2026-12-01T12:00:00.000Z");
+    expect(payload.profile).not.toHaveProperty("keycloakId");
+  });
+
   it("sanitizes nested sensitive keys recursively", () => {
     const sanitized = sanitizeForGdprExport({
       keycloakId: "secret",

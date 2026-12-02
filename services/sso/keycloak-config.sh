@@ -202,6 +202,19 @@ cat > /tmp/user-profile-update.json <<'PROFILE_EOF'
         "edit": ["admin", "user"]
       },
       "multivalued": false
+    },
+    {
+      "name": "newsletterOptIn",
+      "displayName": "${register.newsletter}",
+      "validations": {
+        "options": { "options": ["true", "false"] }
+      },
+      "annotations": {},
+      "permissions": {
+        "view": ["admin", "user"],
+        "edit": ["admin", "user"]
+      },
+      "multivalued": false
     }
   ],
   "groups": [
@@ -214,7 +227,8 @@ cat > /tmp/user-profile-update.json <<'PROFILE_EOF'
 }
 PROFILE_EOF
 
-echo "Updating user profile with avatar attribute..."
+echo "Updating user profile with avatar and newsletter attributes..."
+# newsletterOptIn: registration choice, copied by the API on first connection (FR-profile-gdpr).
 /opt/keycloak/bin/kcadm.sh update realms/chariot/users/profile -f /tmp/user-profile-update.json
 
 echo "User profile configuration completed!"

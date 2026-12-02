@@ -742,7 +742,11 @@
       "email": "Email",
       "updateProfile": "Update profile",
       "cancelUpdate": "Cancel",
-      "formLabel": "Profile update form"
+      "formLabel": "Profile update form",
+      "newsletterOptIn": "Receive the newsletter",
+      "newsletterStatus": "Newsletter: {status}",
+      "newsletterSubscribed": "subscribed",
+      "newsletterNotSubscribed": "not subscribed"
     },
     "referral": {
       "yourCode": "Referral link",

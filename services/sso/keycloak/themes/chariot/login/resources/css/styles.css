@@ -784,14 +784,27 @@ span[id^="input-error"] {
   line-height: 1.5;
 }
 
-.login-pf-page .card-pf .verify-email__lead,
-.login-pf-page .card-pf .verify-email__address {
+.login-pf-page .card-pf .verify-email__lead {
   color: #FFFFFF;
   font-size: 1rem;
+  text-align: center;
 }
 
-.verify-email__address strong {
-  word-break: break-all;
+/* The address moves to its own line first; it only breaks inside when longer than the line. */
+.verify-email__lead strong {
+  overflow-wrap: anywhere;
+}
+
+/* Centered action, same width as the text block. */
+.verify-email__actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.verify-email__actions input[type="submit"] {
+  width: 100%;
 }
 
 .login-pf-page .card-pf .verify-email__hint {
@@ -818,4 +831,42 @@ a.btn.info-action {
   justify-content: center;
   height: 40px;
   text-decoration: none;
+}
+
+/* Optional newsletter consent of the registration form (FR-profile-gdpr). */
+.register-newsletter {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  text-align: left;
+}
+
+.register-newsletter input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.125rem 0 0;
+  cursor: pointer;
+  accent-color: #4e00de;
+}
+
+.register-newsletter label {
+  margin: 0;
+  cursor: pointer;
+  color: #f7f7f7;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.login-pf-page .card-pf .register-newsletter__hint {
+  margin: 0.25rem 0 0;
+  color: #b3b3b3;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.register-newsletter__hint a {
+  color: #a98bff;
+  text-decoration: underline;
 }
