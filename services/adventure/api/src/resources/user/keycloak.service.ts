@@ -194,9 +194,12 @@ export class KeycloakService {
       throw new NotFoundException(`User not found: ${keycloakId}`);
     }
 
+    // Full representation back: with the declarative user profile, firstName, lastName and email
+    // are attributes too, so an `attributes`-only update would erase them.
     await this.adminClient.users.update(
       { realm, id: keycloakId },
       {
+        ...existing,
         attributes: {
           ...(existing.attributes ?? {}),
           ...attributes,

@@ -64,6 +64,18 @@ export class ChariotApi {
     await this.request("DELETE", `/campaigns/${campaignId}`);
   }
 
+  async getMe(): Promise<{ newsletterOptIn?: boolean; newsletterConsentAt?: string | null }> {
+    const res = await this.request<Envelope<{ newsletterOptIn?: boolean; newsletterConsentAt?: string | null }>>(
+      "GET",
+      "/user/me",
+    );
+    return res.data;
+  }
+
+  async updateMe(body: Record<string, unknown>): Promise<void> {
+    await this.request("PUT", "/user/me", body);
+  }
+
   async leaveSession(code: string): Promise<void> {
     await this.request("POST", `/session/sessions/${code}/leave`);
   }

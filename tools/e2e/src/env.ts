@@ -30,9 +30,12 @@ export const env = {
   keycloakAdminUser: process.env.KEYCLOAK_ADMIN_USER?.trim() ?? "",
   keycloakAdminPassword: process.env.KEYCLOAK_ADMIN_PASSWORD?.trim() ?? "",
   locale: read("LOCALE", "fr"),
+  /** Mailpit (dev mail catcher). Empty: scenarios that read mails are skipped (integ, prod). */
+  mailpitUrl: stripTrailingSlash(process.env.MAILPIT_URL?.trim() ?? ""),
   users: {
-    gm: { username: read("E2E_GM_USERNAME", "e2e-gm"), firstName: "E2E", lastName: "MJ" },
-    player: { username: read("E2E_PLAYER_USERNAME", "e2e-player"), firstName: "E2E", lastName: "Joueur" },
+    // Names follow the person name rules (FR-user-profile-keycloak: letters only), or the account is « irrégulier ».
+    gm: { username: read("E2E_GM_USERNAME", "e2e-gm"), firstName: "Test", lastName: "Meneur" },
+    player: { username: read("E2E_PLAYER_USERNAME", "e2e-player"), firstName: "Test", lastName: "Joueur" },
   } satisfies Record<Role, { username: string; firstName: string; lastName: string }>,
   password: read("E2E_USER_PASSWORD", "e2e-Chariot-dev-1!"),
 };

@@ -17,3 +17,15 @@ export async function loginThroughKeycloak(page: Page, role: Role): Promise<void
 
   await page.waitForURL((url) => url.href.startsWith(env.webUrl), { timeout: 30_000 });
 }
+
+/** Connexion via le formulaire Keycloak avec des identifiants donnés (comptes jetables). */
+export async function loginWithCredentials(page: Page, username: string, password: string): Promise<void> {
+  await page.goto(`/${env.locale}`);
+  await page.waitForURL((url) => url.href.startsWith(env.keycloakUrl), { timeout: 30_000 });
+
+  await page.locator("#username").fill(username);
+  await page.locator("#password").fill(password);
+  await page.locator("#kc-login").click();
+
+  await page.waitForURL((url) => url.href.startsWith(env.webUrl), { timeout: 30_000 });
+}
