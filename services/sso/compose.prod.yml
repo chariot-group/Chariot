@@ -46,7 +46,7 @@ services:
       KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
       # Hostname
       # Full public URL: links in mails sent through the admin API must not inherit the internal port (FR-user-email-verification).
-      KC_HOSTNAME: https://${KEYCLOAK_HOSTNAME}/auth
+      KC_HOSTNAME: https://${KEYCLOAK_HOSTNAME}
       KC_HOSTNAME_STRICT: false
       KC_HOSTNAME_STRICT_HTTPS: false
       KC_HTTP_ENABLED: true
