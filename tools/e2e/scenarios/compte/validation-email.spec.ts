@@ -46,7 +46,7 @@ test.describe("Validation de l'e-mail d'un compte existant", () => {
   });
 
   test("étape « E-mail » : adresse modifiable sur place, envoi dans le pied, libération automatique", async ({ page }) => {
-    await loginWithCredentials(page, user!.username, user!.password);
+    await loginWithCredentials(page, user!.username, user!.password, undefined, { waitForLanding: false });
 
     const gate = page.getByRole("dialog", { name: "Validez votre adresse e-mail" });
     const address = gate.locator("#account-gate-email");

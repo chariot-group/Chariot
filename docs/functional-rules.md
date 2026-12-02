@@ -326,6 +326,7 @@ When adding a rule:
 - Authenticated user already on a valid page does not get redirected
 - Locale is preserved in all redirect URLs
 - Navigation logic executes only once per authentication
+- E2E (`tools/e2e/scenarios/profil/inscription.spec.ts`): an account created through the Keycloak registration page lands on the welcome page; registering with a taken username keeps the user on Keycloak with a field error
 
 **References**:
 
@@ -920,6 +921,14 @@ When adding a rule:
 - Hook displays specific error message on failure
 - Hook returns react-hook-form instance
 
+**E2E Tests (Playwright, `tools/e2e/scenarios/profil/profil.spec.ts`)**:
+
+- Nominal: changing the password shows the success toast, empties the three fields and keeps the user signed in; Keycloak then accepts the new password and refuses the old one, and a fresh SSO login with the new password succeeds; no password appears in `localStorage`, `sessionStorage`, cookies or the URL
+- Failure: a wrong current password shows `incorrectPassword` on the current-password field, sends exactly one `PUT /users/me/password` (a replayed 401 would trigger the Keycloak quick-login lockout) and leaves the password unchanged
+- Failure: empty fields, a new password shorter than 8 characters and a mismatched confirmation show field errors and send no request
+- Failure: a 403 policy response (simulated, no policy in the local realm) shows `complexityError` on the new-password field; the submit button is `aria-busy` and disabled while the request is pending
+- Edge: the show / hide buttons toggle `aria-pressed` and the input type of the new and confirmation fields
+
 **References**:
 
 - `services/adventure/api/src/resources/user/dto/change-password.dto.ts` - Backend DTO
@@ -1081,6 +1090,12 @@ Applies to registration (Keycloak form), `PUT /users/me`, and every profile form
   - Nominal: an account with `Jean2` sees the blocking modal, corrects it, the modal closes without reload.
   - Edge: only the invalid field is editable; closing via Escape/backdrop does nothing; an account valid on names never sees the name step.
   - Failure: the correction is rejected (400) → field-level message, modal stays; script dry-run changes nothing and lists the irregular accounts; script never modifies a value containing digits or special characters.
+- **E2E (Playwright, `tools/e2e/scenarios/profil/profil.spec.ts`)**:
+  - Nominal: the profile page shows username, full name and email of the signed-in account
+  - Nominal: editing first name, last name and email shows the success toast, and the new values persist after reload
+  - Edge: Cancel restores the last loaded values without saving
+  - Failure: a one-character first name or an invalid email shows a field error and saves nothing
+  - Failure: an email already used by another account shows the `emailAlreadyInUse` field error
 
 **References**:
 
@@ -1251,6 +1266,43 @@ Applies to registration (Keycloak form), `PUT /users/me`, and every profile form
 - `services/payment/api/src/resources/stripe/stripe.service.ts`
 - `services/web/client/src/lib/checkout-utils.ts`
 - `services/web/client/src/components/checkout/CheckoutForm.tsx`
+
+---
+
+### Checkout Outcomes (Success, Failure, Cancel)
+
+**Rule**: Every checkout ends in exactly one of three outcomes. Only a confirmed payment (Stripe `payment_intent.succeeded` webhook, or a free order) credits tokens and consumes discounts.
+
+**Requirements**:
+
+- **Success**: the return page shows the success state; the balance is credited with `token_number × quantity` of the pack; the token history gains one purchase entry for that amount
+- **Failure** (card declined, insufficient funds, 3-D Secure authentication failed): the error is shown on the checkout page (`role="alert"`), the user stays on the checkout and can retry; no tokens are credited
+- **Cancel** (the user leaves the checkout with « Retour » before paying): no tokens are credited
+- The return page MUST show the failure state for any `redirect_status` other than `succeeded` or `processing`, and when no status can be determined
+- Promo code usage, affiliation usage and referral discounts (referee 15 %, referrer tier) are consumed only on a confirmed payment; after a failure or a cancel, the same code or referral discount MUST still be available on the next checkout
+- A referee is validated (counted toward the referrer's tier) only on a confirmed payment
+- When a referral discount applies, the manual code field is disabled and the « Non cumulable » notice is shown
+
+**Prohibitions**:
+
+- Crediting tokens, recording a promo/affiliation usage or consuming a referral discount when the payment failed or was cancelled
+- Showing an empty return page (neither success nor failure state)
+
+**Tests**:
+
+- Return page: `redirect_status=succeeded` → success; `redirect_status=failed` → failure; no parameter → failure
+- E2E coverage (`tools/e2e/scenarios/boutique/`):
+  - `packs.spec.ts`: success, failure (declined card) and cancel for each pack of the catalog (Explorateur, Aventurier, Légendaire, pay per unit); 3-D Secure accepted / failed / abandoned, insufficient funds, retry after a decline credited once, quantity 2; return page states
+  - `codes-promo.spec.ts`: percentage promo code success (then consumed) / failure / cancel (code still usable), 100 % code free order, « Cadeau » line below the Stripe minimum, unknown / inactive / first-order-only / minimum-order / exhausted codes, code removal
+  - `affiliation.spec.ts`: affiliation code success (one usage recorded) / failure / cancel (no usage recorded, code still usable), inactive code
+  - `parrainage.spec.ts`: referee 15 % success / failure / cancel (discount still available and referee not validated after failure or cancel), discount consumed after the first payment, referrer 10 % once the referee paid and tier reset after use, referrer discount kept after a declined card, not cumulative with a manual code (field disabled), own referral code refused
+
+**References**:
+
+- `services/web/client/src/app/[locale]/checkout/return/page.tsx`
+- `services/web/client/src/components/checkout/CheckoutForm.tsx`
+- `services/payment/api/src/resources/stripe/stripe.service.ts`
+- `tools/e2e/scenarios/boutique/`
 
 ---
 
@@ -1545,6 +1597,8 @@ Applies to registration (Keycloak form), `PUT /users/me`, and every profile form
 
 - In-session tracker HP cell opens session health dialog
 - Saving HP updates both backend character state (through session flow) and tracker row mirror (`hitPoints`, `maxHitPoints`, `tempHitPoints`)
+- The HP dialog follows the sectioned dialog style (see Tracker Table Layout): its sections (current HP, temporary HP, death saves) are separated by spacing only, never by framed / bordered boxes.
+- **Death saving throws (GM)**: for a player character row, the tracker HP dialog MUST also let the GM enter the death saves (3 successes, 3 failures, each toggleable, plus a reset). Each change is saved to the character (`deathSaves`, through the session flow) and refreshes the row mirror (`deathSavesFailures`), so the vital status (FR-tracker-vital-status) updates at once. The dialog MUST stay open and still during these changes: no close / reopen, no loader flash, no reload of the character (it is fetched again only when the dialog opens or targets another character). On opening, the dialog MUST appear at once with the values the row already mirrors (HP, max, temporary HP, death save failures, last known successes), its controls disabled until the full character is loaded: no separate loader dialog. The death saves section MUST appear only while the player character is at **0 HP** (current HP ≤ 0, as shown in the dialog); above 0 HP it is not rendered. NPC rows show no death saves section. The player tracker stays read-only (FR-session-combat-navigation): players do not open this dialog.
 
 **Mid-Combat Roster (GM)**:
 
@@ -1573,6 +1627,26 @@ Applies to registration (Keycloak form), `PUT /users/me`, and every profile form
   - a counter shows how many initiatives remain to be entered (e.g. "3 initiatives à saisir");
   - the start-combat control states what remains to be done.
 - Starting combat with missing initiatives is allowed but MUST require an explicit confirmation that names the number of missing initiatives.
+
+### Tracker Table Layout (GM and player)
+
+- The tracker is **one table card** (`bg-card`): a header, then the column headings, then the rows, then a footer. Rows are never separate cards.
+- **Header** (top bar of the card, constant height so the rows never move): selection tools on the left (FR-tracker-bulk-actions), GM roster actions (add combatants / remove a group) on the right. The round number is not shown in the header.
+- **Tones**: header and footer sit on the card surface; the rows area uses a distinct, lighter gray (raised level) so the content reads apart from the header and footer; fields inside rows use the next lighter gray so they stay visible.
+- **Rows**: square (no radius), separated by a very thin gray line (`border-border`). A colored row (active turn, dead, unconscious) changes its **background only**: no ring, border or outline on the row. The only exception is the temporary reveal halo of FR-tracker-combatant-reveal.
+- **Columns**: order is selection, show, initiative, character, armor class, hit points, conditions, group. Every value and heading is left-aligned, except the hit points value, centered inside its button; the selection, show and initiative columns are narrow; a single gap is used between all columns, with the spacing scale of the app (not cramped). The conditions column MUST always fit at least one full condition pill next to its edit button: its minimum width is raised, and when space runs short the group column gives up width first. Condition badges are never collapsed to an icon, hidden behind a "…" counter, or moved to an extra expandable line: there is no chevron / second details line on the desktop or tablet table (badges wrap inside the cell).
+- Every character row shows an avatar bubble before the name: the character image when it has one, otherwise a neutral profile placeholder (decorative, same size and shape). A hidden identity in the player view also gets the placeholder, never the image.
+- Character name and group label show at most **20 characters**, then `…`; the full value stays available as tooltip and accessible name.
+- A read-only initiative (locked, or another combatant's in the player view) is plain text without a field frame; only the editable initiative input keeps its frame.
+- Buttons inside a row (show, conditions, concentration) look like real buttons (secondary fill and border), icon only (accessible name kept), with their current icon colors. Exception: the mobile expand-details toggle is a ghost button (no box), like the other disclosure toggles of the app.
+- **Leave initiative** (selection toolbar, per-row and grouped display configuration dialogs) is the standard danger button (`destructive`), at the size of its context.
+- **Condition badges** carry no help icon: the condition (or custom effect) help appears when the badge is hovered for about 0.5 s, focused with the keyboard, or clicked / tapped (click toggles it).
+- **Tracker dialogs** (add combatants, remove a group, per-row display, grouped display) follow the sectioned dialog style: header and footer separated from the body by the structural layout line. The header holds the title only; a description or hint is the first element of the body. The body uses no framed box (the display field list is a plain labelled group).
+- **Footer** (GM): before combat start, the preparation status on the left and **Cancel combat** / **Start combat** on the right; once started, one joined control `previous | Round N | next` centered in the footer and **End combat** on the right. On mobile (below `sm`) the joined control sits on the left (previous / next icon only) and End combat on the right with a short label (e.g. « Clôturer »), so the footer stays on one line. The player footer shows the read-only round number once combat has started.
+- **Fixed header and footer, scrolling rows**: when the rows do not fit the screen, the card fits the available height: its header (toolbar + column headings) and footer stay in place with their rounded corners, and only the rows area scrolls (its own scrollbar, nothing passes behind the header or footer), at every width. On very short screens (height below `30rem`, e.g. phone landscape) the whole page scrolls instead so the rows keep usable space.
+- **Very large screens** (`2xl`): the table, capped in width, is centered horizontally and vertically in the page when it is shorter than the screen.
+- **Mobile** (below `md`): same single card, header and footer; each combatant is a thin stacked block separated from the next by the same thin line; the parts of one block are separated by spacing only, never by a line. **Collapsed line**: selection checkbox, small avatar bubble + name (remaining width), the hit points value (fixed width sized for `000/000` plus the status icon, clickable for the GM, no visible label) and the expand chevron. **Expandable only when useful**: the chevron (and the expanded block) MUST be offered only when the viewer has access to at least one piece of information of the expanded block (initiative, armor class, group, conditions / concentration, or the display configuration button for the GM); in the player view, a row whose expanded fields are all hidden by the GM shows no chevron and cannot be expanded (hidden placeholders do not count as information). The chevron's room MUST stay reserved even when the chevron is not shown, so the hit points column sits at the same place on every row; in the player view the hit points column is right-aligned against the chevron slot, and a hidden hit points value shows its hidden icon on that same right edge. The own character badge ("You") is aligned to the right of the name area, leaving the room to the name. **Expanded**: a second line with initiative, armor class and group, each with its visible label (the group shows its name only, no group icon on mobile); each label sits right above its value with the same tight spacing as the character sheet label / value cells (FR-character-statistics-card), read-only values carry no field height; a third line with the display configuration button (GM) and the condition editor button followed by the badges, both icon only (accessible names kept) and vertically centered on the same line. The active turn is marked by the row background and its accessible label only: no "active turn" pill.
+- **Active turn scroll**: when the active turn changes (next / previous, combat start), the rows area scrolls so the active combatant sits in the **second** visible position (the previous combatant stays visible above it), at every width; when the active combatant is the first row, the list is scrolled to the top. The scroll is smooth unless the user prefers reduced motion.
 
 **Row Context Menu (GM)**:
 
@@ -1639,7 +1713,20 @@ Applies to registration (Keycloak form), `PUT /users/me`, and every profile form
 - Add-combatants hidden when no campaign group/member remains to add
 - Pre-combat: missing-initiative rows highlighted, counter accurate, start with missing initiatives requires confirmation
 - Context menu: only leave-initiative for the clicked row, no selection side effect, keyboard opening
+- Table layout — nominal: footer shows `previous | Round N | next` and End combat once started, Cancel / Start before; header has no round indicator
+- Table layout — edge: name and group longer than 20 characters are cut with `…` and keep the full value as tooltip / accessible name; exactly 20 characters is not cut
+- Table layout — guard: colored rows (active, dead, unconscious) carry no ring; locked initiative has no field frame
+- Table layout — nominal: armor class column before hit points; hit points value centered in its button; condition help opens on click without help icon
+- Table layout — guard: leave initiative uses the destructive button in toolbar and configuration dialogs; display dialogs have no bordered box in their body; mobile expand toggle is ghost
+- Table layout — nominal: header and footer fixed while only the rows area scrolls, except on very short screens where the page scrolls
+- Table layout — edge: mobile footer has navigation left and a short End combat label right
+- Table layout — guard: on mobile, the expanded details of a row carry no separator line
+- Table layout — guard: from `md`, a row with several conditions shows no expand chevron nor tablet details line and every badge keeps its text; conditions column minimum ≥ one pill, group column narrower first
+- Table layout — edge: a character without image (or with a hidden identity for players) shows the profile placeholder bubble, never an empty slot
 - Initiative edit: order frozen while the field is focused, re-sorted on blur, and on combat start
+- Active turn scroll — nominal: on next turn the rows area scrolls so the active row is second; edge: first row active scrolls to top; guard: no scroll without an active row
+- Mobile rows — nominal: collapsed line shows checkbox, name, HP without label and chevron only (no initiative, AC, group, display or conditions buttons, no active-turn pill); edge: expanded block shows initiative / AC / group with labels, then display and condition buttons without labels; guard: player view has no display button; edge: mobile group cell shows the group name without the group icon; guard: player view where initiative, AC, group and conditions are all hidden shows no chevron and no expanded block; nominal: player view with at least one of them visible keeps the chevron; guard: a row without chevron keeps an empty slot of the chevron's size; edge: player view HP value and hidden HP icon are right-aligned in the column; nominal: mobile initiative / AC / group cells use the sheet label / value cell spacing and read-only values have no field height
+- HP dialog — nominal: player row shows the death saves section and a toggle saves `deathSaves` and refreshes `deathSavesFailures`; edge: NPC row has no death saves section; failure: save error shows the error toast and keeps the previous values; guard: no bordered section box; edge: a player row above 0 HP shows no death saves section, at 0 HP it does; guard: a death save change does not refetch the character nor show the loader (dialog stays open); edge: on opening, the dialog shows the row values with disabled controls until the character is loaded
 
 **References**:
 
@@ -1671,7 +1758,7 @@ Applies to registration (Keycloak form), `PUT /users/me`, and every profile form
 - Locked / started combat display shows the **total** (`initiative`), not the raw roll alone.
 - **Hidden once combat has started**: after combat start, the initiative cell shows the total only — no dice icon, no bonus, no tooltip, and the accessible name of the cell does not mention the bonus (GM and player alike). Before start, a locked field (e.g. player not yet allowed to enter their initiative) still shows the bonus.
 - Placement: adjacent to the initiative input (including locked total display before combat start), visually secondary to the score, without breaking the compact tracker grid on mobile.
-- Mobile card layout: single-line header (selection, character, visibility, expand), three equal stat cells (short visible labels `Init.` / `PV` / `CA`, full names kept for assistive tech) with plain read-only values and no nested card backgrounds; interactive controls (initiative input, GM hit points button) keep their field frame so they read as clickable.
+- Mobile row layout (stacked block inside the single tracker card, see Tracker Table Layout): single-line header (selection, character, visibility, expand), three equal stat cells (short visible labels `Init.` / `PV` / `CA`, full names kept for assistive tech) with plain read-only values and no nested card backgrounds; interactive controls (initiative input, GM hit points button) keep their field frame so they read as clickable.
 - The modifier MUST be paired with the same initiative dice icon used on the character sheet, and MUST expose a tooltip (hover/focus) using the accessible modifier label (e.g. “bonus d'initiative +2”).
 - Accessibility: the modifier MUST be exposed to assistive tech (input `aria-label` and a keyboard-focusable tooltip trigger). The signed numeric modifier remains visible; the icon MUST NOT replace the number.
 - GM sees the modifier for every editable row. A player sees the modifier only on their own editable row (other combatants’ modifiers MUST NOT be shown to players).
@@ -1785,13 +1872,13 @@ Applies to registration (Keycloak form), `PUT /users/me`, and every profile form
 **Visual Treatment (FR-frontend-design compliance)**:
 
 - Dead row:
-  - Background: explicit red surface using the project palette (`--red`, e.g. `bg-red/35` with `ring-2 ring-red/60` on the row container) preserving WCAG AA contrast against white text.
+  - Background: explicit red surface using the project palette (`--red`, e.g. `bg-red/35`, background only: no ring on the row, FR-combat-initiative-tracker table layout) preserving WCAG AA contrast against white text.
   - A `Skull` icon (lucide-react) is rendered immediately after the HP value inside the HP cell of the tracker row, with `aria-hidden="true"`. Status text is exposed at the row level for screen readers.
 - Unconscious row:
-  - Background: explicit yellow/amber surface using the project palette (`--yellow`, e.g. `bg-yellow/30` with `ring-2 ring-yellow/60`) preserving WCAG AA contrast against white text.
+  - Background: explicit yellow/amber surface using the project palette (`--yellow`, e.g. `bg-yellow/30`, background only) preserving WCAG AA contrast against white text.
   - A `HeartCrack` icon (lucide-react) is rendered immediately after the HP value inside the HP cell of the tracker row, with `aria-hidden="true"`. Status text is exposed at the row level.
 - Alive row keeps the current visual baseline (no extra icon).
-- Active turn highlight (current FR-combat-initiative-tracker styling) MUST remain visible on top of dead/unconscious states (combined ring/background, never replaced).
+- Active turn highlight (blue background, FR-combat-initiative-tracker styling) takes precedence over the dead/unconscious background; the vital status then stays perceivable through the HP cell icon and the row's accessible status text.
 - Status MUST never be conveyed by color alone: an icon (skull/heart-crack) and an accessible label are mandatory companion channels.
 
 **Turn Order Behavior**:
@@ -1938,8 +2025,12 @@ Applies to registration (Keycloak form), `PUT /users/me`, and every profile form
 
 - When a character sheet displays both character edit actions and active combat controls, the bottom area MUST avoid stacking two full-height footers.
 - The character edit actions and the combat controls MUST be composed into one compact bottom bar or into a single shared footer region.
-- The merged footer MUST keep all existing accessible names and keyboard interactions for edit/save/cancel, previous turn, next turn, combatant stat expansion, and visible stat links.
-- The merged footer MUST preserve GM-only turn controls and player read-only constraints from FR-combat-initiative-tracker and FR-session-combat-navigation.
+- The merged footer MUST keep all existing accessible names and keyboard interactions for edit/save/cancel and the combatant chips.
+- The merged footer MUST preserve player read-only constraints from FR-combat-initiative-tracker and FR-session-combat-navigation.
+- The sheet combat footer does **not** drive the combat: it shows no previous / next turn control and no round number (turns are handled on the initiative tracker only). It shows the combatant strip in initiative order (active combatant kept in view, sky-blue ring around its bubble; the character whose sheet is on screen is the selected chip, with the box), a "your turn" indicator for the player on their turn only (no "turn of X" text: the highlight is enough) and the edit actions. Chip names show at most 10 characters, then `…` (full name as tooltip). A combatant chip does not expand any stats: it is a link that opens that combatant's session character sheet (any combatant for the GM; for a player only their own character, other chips are not interactive).
+- The footer follows the Chariot design baseline (docs/design.md): same frame and horizontal padding as the sheet edit footer (structural line on top), the app's spacing scale (no cramped `px` paddings), design tokens for text and states (muted text instead of opacity, `primary-light` for "your turn"); it stays on one compact line from `sm` (mobile: the edit actions sit under the strip; below `480px` each footer button (e.g. Export and Edit) takes an equal share of the width, from `480px` they are right-aligned at their natural width).
+- While another sheet loads (e.g. after clicking a chip), the combat footer MUST stay on screen in place of the skeleton footer, so it does not disappear and come back.
+- The strip MUST NOT scroll when a sheet is selected: it keeps its position across sheet navigations and only scrolls (to center the active combatant) when the active turn changes.
 - The merged footer MUST preserve mobile content visibility by keeping the vertical footprint compact and preventing horizontal overflow with long translated labels or combatant names.
 
 **Last Consulted Sheet Tracking**:
@@ -1950,7 +2041,7 @@ Applies to registration (Keycloak form), `PUT /users/me`, and every profile form
 - When the session is active, the stored path MUST include the `sessionCode` query parameter so that sheets not owned by the GM (player roster / guest characters) remain readable after navigation back from the initiative tracker (including after cancel/end combat).
 - Cleared when the session ends (`clearCurrentSession`).
 - Navigation consumers (sidebar **Return to Character Sheet**, post-combat redirect) MUST ensure `sessionCode` is present on the target URL while the session is still active.
-- Combat name links (initiative tracker rows, combat footer “view sheet”) MUST navigate with `sessionCode` while the session is active and MUST use locale-aware navigation (`@/i18n/navigation`).
+- Combat name links (initiative tracker rows, combat footer chips) MUST navigate with `sessionCode` while the session is active and MUST use locale-aware navigation (`@/i18n/navigation`).
 - Character sheet pages MUST resolve session read context as URL `sessionCode` **or** the active Redux session code (same precedence as `useActiveSessionCode`) so a soft-navigation race without query hydration does not 403 roster sheets.
 - Sheet routes MUST redirect away (welcome / fallback) only on definitive access denial (HTTP 403/404). Transient fetch failures MUST NOT permanently lock or kick the user off the sheet; a 403/404 that occurred without session context MUST be retried when `sessionCode` becomes available.
 
@@ -1999,7 +2090,7 @@ Each initiative tracker row carries:
 - Once combat has started, the player tracker remains read-only: no HP edit dialog, no condition edit, no initiative edit, no turn controls, no visibility column.
 - Before combat start, rows are limited to the player’s own row; after combat start, rows are filtered to `visible === true`, plus any row in the session participants group (always shown to connected players).
 - Field values masked when the corresponding `playerFieldVisibility` flag is `false` (display placeholder `—`; hidden name displays a generic hidden label).
-- Active turn highlight and round indicator reflect GM broadcast state.
+- Active turn highlight and round indicator (table footer, read-only) reflect GM broadcast state.
 - Player-visible row ordering MUST match the GM initiative order even when initiative values are hidden from players.
 - Vital status visuals (FR-tracker-vital-status) apply on visible HP when HP is shown.
 - The player’s own row MUST have a dedicated visual indicator and accessible label so the player can immediately identify their character within the initiative order.
@@ -2042,10 +2133,12 @@ Each initiative tracker row carries:
   - own player row renders a dedicated indicator and accessible label
 - `applyRemoteBattleState` replaces battle fields without touching `turnsWithActions`.
 - Rehydration adds default `playerFieldVisibility` to legacy rows.
+- Sheet combat footer — nominal: combatant strip and edit actions shown, no previous / next turn control nor round number (GM and player); GM chips link to each sheet (with `sessionCode`), no stats panel; edge: player sees "your turn" on their turn and only their own chip is a link; names cut after 10 characters; no "turn of X" text; guard: no combat strip before combat start (edit actions only); loading another sheet in session keeps the combat footer (no skeleton footer); selecting another sheet does not scroll the strip; below 480px the footer buttons share the width equally.
 
 **References**:
 
 - `services/web/client/src/components/layout/Sidebar/ActionButton.tsx`
+- `services/web/client/src/components/character/CombatBanner.tsx`
 - `services/web/client/src/components/initiativeTracker/InitiativeTrackerVisibilityDialog.tsx`
 - `services/web/client/src/lib/sessionBattleSyncBridge.ts`
 - `services/web/client/src/store/slices/sessionSlice.ts`
@@ -2167,6 +2260,7 @@ Each initiative tracker row carries:
 - The GM can select multiple tracker rows and apply shared player-facing display parameters in one action.
 - Bulk display configuration must support the same player-facing visibility fields as the per-row display configuration defined in FR-session-combat-navigation.
 - Bulk display configuration must support assigning a shared player-facing name/alias to all selected rows.
+- The grouped display configuration dialog is validated with an **Accept** button (text only, no icon).
 - The shared name/alias input is empty by default and must be clearly identified as applying the same name to all selected characters.
 - If the shared name/alias input is left empty, existing row aliases must not be overwritten.
 - Bulk actions that remove rows from initiative must follow the "leave initiative" behavior from FR-combat-initiative-tracker and must not end the battle.
@@ -2210,7 +2304,10 @@ Each initiative tracker row carries:
 **Requirements**:
 
 - Every tracker row MUST display a permanently visible selection checkbox; a "select all" control MUST be available. There is no separate per-action selection mode.
-- As soon as at least one row is selected, a selection action bar MUST appear showing the selected count, a clear-selection control, and the actions applicable to the selection: grouped initiative edit (before combat start only), grouped display configuration, leave initiative.
+- As soon as at least one row is selected, the selection tools MUST appear showing the selected count, a clear-selection control, and the actions applicable to the selection: grouped initiative edit (before combat start only), grouped display configuration, leave initiative.
+- While at least one row is selected, a click (or tap) anywhere on a row toggles its selection, except on the row's own interactive controls (buttons, fields, links, which keep their action). With no row selected, a click on the row does nothing (the checkbox is the only way to start a selection).
+- On mobile the selected count is shortened to the number alone (full label kept for assistive tech) so the header toolbar stays on one line.
+- The selection tools are placed in the top bar of the tracker card header, left-aligned (roster actions stay on the right); showing or hiding them MUST NOT shift the rows. The grouped display configuration action uses the same icon as the per-row show button.
 - Actions unavailable in the current state (e.g. initiative after start) are hidden or disabled with an explanation.
 - The pattern MUST be identical on desktop and mobile layouts.
 - When the GM reopens grouped display configuration for a current multi-selection:
@@ -2235,6 +2332,8 @@ Each initiative tracker row carries:
 - Reopening grouped display configuration for rows sharing the same display settings preloads those settings.
 - Reopening grouped display configuration for rows with different settings shows a mixed state and preserves untouched values on save.
 - Checkboxes always visible; selecting rows shows the action bar with count, clear, and state-aware actions on desktop and mobile.
+- Selecting a row shows the tools in the header top bar without moving the rows; configure uses the show icon.
+- Row click — nominal: with a selection, clicking a row toggles it; edge: clicking a button / field inside the row does not toggle; guard: with no selection, a row click does not select.
 - Keyboard and screen-reader coverage includes active mode, selected count, and mixed-state announcements.
 
 **References**:
@@ -2654,6 +2753,8 @@ Each initiative tracker row carries:
 - Newsletter — nominal: registering with the box ticked stores `newsletterOptIn=true` and a consent date; the profile switch turns it off and updates the date.
 - Newsletter — edge: registering without touching the box stores `false`; migrated existing users are `false` with no date.
 - Newsletter — failure: the opt-in/out API call fails → switch reverts and an error toast is shown; export JSON contains the newsletter fields.
+- E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): export downloads `chariot-profile-YYYY-MM-DD.json` from a fresh `GET /user/me` (account profile fields, no internal auth identifiers at any depth) with a success toast; a failing `GET /user/me` shows `aria-busy` then the error toast, downloads nothing and re-enables the button; "Request all my data" opens a `mailto:` to the privacy contact with the account email and no internal auth identifiers
+- E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): the delete dialog shows its warning; Cancel closes it without any request; Confirm opens a `mailto:` to the privacy contact without internal auth identifiers, and the account stays usable
 
 **References**:
 
@@ -2822,6 +2923,7 @@ Each initiative tracker row carries:
 - API: `preferredLocale` validation and persistence on `PUT /user/me`
 - Component: locale select renders with label and accessible name
 - Component: all supported locales appear as options
+- E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): choosing English sends `PUT /user/me` `{ preferredLocale: "en" }`, moves to `/en/profile` in English, stores `user-preferred-locale` and survives a reload; a fresh SSO login applies the account locale and lands on the post-auth page under `/en`; the select opens with the keyboard, lists the three locales and closes on Escape; a failing `PUT` shows the error toast and keeps `/fr/profile`
 
 **References**:
 
@@ -2914,7 +3016,7 @@ Each initiative tracker row carries:
 - Le halo utilise exclusivement le token `--green` du projet (FR-frontend-design). Aucune couleur hardcodée n'est autorisée.
 - La révélation ne doit pas être signalée par la couleur seule : une région `aria-live="polite"` doit annoncer le nom du combattant nouvellement révélé aux lecteurs d'écran.
 - La détection de transition est réalisée côté client par comparaison des IDs de lignes visibles entre les rendus successifs (hook dédié `useNewlyRevealedRows`).
-- Le halo s'applique au conteneur de la ligne dans le tracker, et au chip du carrousel dans la CombatBanner.
+- Le halo s'applique au conteneur de la ligne dans le tracker, et au chip du carrousel dans la CombatBanner. C'est la seule exception à la règle « fond seulement, sans anneau » des lignes du tracker (FR-combat-initiative-tracker, Tracker Table Layout).
 - Un combattant révélé plusieurs fois (masqué puis révélé à nouveau) doit déclencher le halo à chaque nouvelle révélation.
 
 **Prohibitions**:
@@ -3222,6 +3324,7 @@ Each initiative tracker row carries:
 
 - The profile page exposes a "Voir les nouveautés" button (localized) that opens the same `ReleaseNotesModal`.
 - When opened from the profile page, closing does NOT dispatch `markVersionSeen` (`readOnly={true}`).
+- A checkbox « Ne plus afficher les nouveautés automatiquement à la connexion » (own `aria-label`) mutes the auto-detection modal for the signed-in account: checked, `ReleaseNotesProvider` never opens the modal automatically, even for an unseen version; unchecked, the auto-detection applies again. The choice is stored per account in client storage (`chariot_release_notes_muted_<userId>`), not on the user record; the profile button keeps opening the notes either way.
 
 **Accessibility Requirements (FR-frontend-design)**:
 
@@ -3251,6 +3354,7 @@ Each initiative tracker row carries:
 - `ReleaseNotesModal`: switching Select updates displayed content without closing.
 - `ReleaseNotesModal`: mobile `Select` defaults to `CURRENT_APP_VERSION`; side navigation marks only the selected version with `aria-current`; an unknown selected version falls back to the latest note.
 - `getReleaseNoteByVersion`: returns correct note for known version; returns `undefined` for unknown.
+- E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): the profile button opens the notes and closing does not write the seen version; on a first login the modal opens automatically; once « Ne plus afficher » is checked an unseen version does not reopen it, and unchecking it brings the automatic opening back; `Chariot vX.Y.Z` shows in the Preferences section when the version is exposed
 
 **References**:
 
@@ -3310,6 +3414,7 @@ Each initiative tracker row carries:
 - Change is saved immediately (same pattern as `preferredLocale`)
 - Exposed in all user DTOs (`UpdateUserProfileDto`, `UserInfoDto`) and the frontend `User` / `UpdateUserDto` types
 - The stored preference is available globally for any future display formatting of size/weight values
+- **Show both units** (`showBothUnits`, boolean, default `false`): a checkbox « Afficher les deux unités » in the same Preferences section, with an info tooltip, saved immediately via `PUT /user/me` (same pattern); when enabled, distances also show the secondary unit next to the preferred one (`useDistanceUnit`). The checkbox is disabled while saving; an API error shows the `editProfile.errorMessage` toast and leaves the stored value unchanged
 
 **Prohibitions**:
 
@@ -3320,6 +3425,7 @@ Each initiative tracker row carries:
 - Nominal: selecting `imperial` calls `updateCurrentUser` with `preferredMeasurementUnit: 'imperial'` and dispatches `updateUser`
 - Edge: selecting the already-active unit does nothing (no API call)
 - Failure: API error shows an error toast and does not change the stored preference
+- E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): choosing `imperial` (keyboard-opened select) sends `{ preferredMeasurementUnit: "imperial" }` and survives a reload; choosing the active unit sends nothing; a failing `PUT` shows the error toast and keeps « Mètres »; checking then unchecking « Afficher les deux unités » sends `showBothUnits` `true` / `false`, each surviving a reload; a failing `PUT` shows the error toast and leaves the box unchecked
 
 **References**:
 
@@ -3396,6 +3502,8 @@ Each initiative tracker row carries:
 | Archives section header | Delete all archived groups (only when at least one archived group exists) |
 | Campaign | Edit (rename), Delete |
 
+- **Delete campaign** (decision 2026-11-20): when the deleted campaign is the one selected or displayed, the app MUST leave its URL and resolve the post-login destination (FR-post-auth-navigation) among the remaining campaigns. When it was the user's **last** campaign, the app MUST switch to the Player space (`contextMode = "player"`, no selected campaign), navigate to the Player space destination (FR-welcome-onboarding-fallbacks) with `router.replace`, and show the « space changed » info toast. Deleting another campaign MUST NOT change the current view.
+
 - **Delete all archived groups** (archives section header) MUST open a confirmation dialog stating the number of groups to delete; on confirm, MUST permanently delete every archived group in the current campaign (full campaign archived list, not only the currently loaded sidebar page); MUST refresh sidebar group data once after completion; MUST redirect navigation when the user is viewing a deleted archived group (same rules as single group delete).
 
 - **Edit character** MUST navigate to the character sheet with `?mode=edit` (existing CharacterDetailView behavior).
@@ -3410,6 +3518,15 @@ Each initiative tracker row carries:
 - Campaign items inside the environment dropdown MUST use the same overflow control pattern (swipe is prohibited in scrollable containers).
 - Tapping the row still performs primary navigation; the overflow control MUST NOT block navigation.
 - Desktop viewports (`lg` and above) MUST keep right-click context menu as the primary secondary-action entry point.
+
+**GM space menu closing** (environment selector « Espace maître du jeu », decision 2026-12-02):
+
+- Choosing a campaign (click, Enter, Space) MUST close the menu.
+- Creating, editing or deleting a campaign from this menu MUST close the menu once the create / edit dialog or the delete confirmation is closed after success, including when the app then changes page or space (displayed campaign or last campaign deleted).
+- Cancelling a dialog (Escape, Cancel) or a failed deletion MUST leave the menu usable (no stuck state; on failure the confirmation stays open so the GM can retry or cancel).
+- After closing, the trigger MUST expose `aria-expanded="false"`, the rest of the page MUST no longer be hidden to assistive technologies (no leftover modal `aria-hidden`), and focus MUST land on a visible element (the trigger when it is still rendered).
+- Applies on desktop and mobile (sidebar drawer), Chrome, Firefox and Safari.
+- Tests: nominal (selection closes the menu), edge (deleting the displayed / last campaign closes it), failure (deletion error keeps the menu usable).
 
 **Truncated group names** (functional decision 2026-11-13):
 
@@ -3448,6 +3565,7 @@ Each initiative tracker row carries:
 - Touch: overflow menu reveals actions and triggers the same handler as context menu.
 - Confirmation: Enter confirms, Escape cancels on delete dialogs.
 - Edge: move character excludes current group; delete redirects when viewing deleted entity.
+- Edge: deleting the selected campaign leaves its URL; deleting the last campaign switches to the Player space with the « space changed » toast; deleting another campaign keeps the current view.
 - Failure: confirm dialog ignores Enter while `isDeleting` / async in progress.
 - Truncated group names — nominal: a cut group name is shown in full as the first label of the group menu.
 - Truncated group names — edge: hovering the header never shows the name; a collapsed group holding the displayed sheet shows the active indication in the app tooltip (no native `title`).
@@ -4440,26 +4558,43 @@ Each initiative tracker row carries:
 
 - **Page 1 — Core sheet** (always):
   - Header identity block: avatar thumbnail (when resolvable via presigned read, variant `main`), QR code encoding the absolute character sheet URL (`{origin}/{locale}/characters/{characterId}`), character name, race/type, class & level (PJ) or CR & XP (PNJ), background or creature type, alignment, XP (PJ), player name when resolvable (PJ, optional). Header cards MUST size to content (no uniform min-height); header padding MUST stay compact so content starts near the top margin.
+    - Header layout (PJ): three text columns between the avatar and the QR code, separated by the same space: (1) character name with class & level under it (no label), vertically centered; (2) XP and race; (3) background and alignment. The QR code sits slightly further from the right edge than its inset above and below it, so it stays clear of the card's rounded corners. Clicking the QR code in the PDF opens the same character page as scanning it. The header is separated from the body by a section gap larger than the gap between cards.
   - Features & traits (`abilities`) MUST render as a structured list: each entry on its own block with the ability name emphasized and description on following line(s), not a single bullet-separated run-on paragraph.
   - Six ability scores with modifiers, inspiration (PJ), proficiency bonus, saving throws, skills (with computed bonuses), passive perception
+    - Passive perception closes the ability scores column (last tile, label in the General accent color); that column matches the height of the skills column next to it
+    - Inspiration, proficiency bonus and the cards below them use the same gap as every other card; the two skill columns are visibly separated
+    - The body is split in two equal halves: ability scores and skills columns on the left half, combat and narrative columns (same width) on the right half
   - Combat block: AC, initiative, speed, current/max/temp HP, hit dice (PJ) or HP roll notation (PNJ)
   - Death saves (PJ only), attacks & spell attacks, equipment & treasure currencies, proficiencies/languages, features & traits (`abilities`)
+  - Hit dice (PJ): a « remaining hit dice » line left blank, then one pill per class (class + total dice notation), a single class included
+  - Column heights: in the combat column, attacks & spellcasting and equipment share the height left under hit points equally (50/50) down to the bottom of the page; in the narrative column, features & traits always takes the height left under the narrative cards
+  - Attacks table: the rows fill the attacks card, empty rows included, each row two text lines high with a bottom separator and its text vertically centered; the damage type sits under the damage dice. An attack name takes up to two lines then ends with `…`; a single word too long for its column is cut so it never runs over the next columns
 - **Page 2 — Biography** (always):
   - Appearance (age, height, weight, eyes, skin, hair, description)
   - Personality traits, ideals, bonds, flaws, allies & organizations, backstory (PJ) or equivalent narrative fields
-  - Continuation of features & traits when page 1 overflow occurs (same structured list format)
+  - Treasure card (last card of the biography page): its text, then blank space down to the bottom of the page (never less than a few lines) for items added by hand; the card is never split across pages
+  - Continuation of features & traits when page 1 overflow occurs (same structured list format). Features MUST stay on page 1 as long as they fit in the space left at the bottom of the narrative column (measured from the actual page 1 layout: header height, narrative cards above); only the features that do not fit move to the continuation
 - **Page 3 — Spellcasting** (conditional):
   - Included only when `spellcasting` has at least one entry with spells or slots
   - Per class block: spellcasting ability, save DC, attack bonus, cantrips, prepared/known spells by level, slot usage grid (PJ) or innate/uses-per-day grid (PNJ innate)
+  - Spell overview sheet: header facts (class, ability, prepared count, save DC, attack bonus) share one neutral style (no accent color on the class), each label on a single line, the facts spread with the same horizontal space between them. Levels sit in three equal-width columns — cantrips, 1, 2 | 3, 4, 5 | 6, 7, 8, 9 — whose level cards fill the column height (no empty space at the bottom). Lines fill each card, every line including the last has a bottom separator, and every line of levels 1–9 has a prepared checkbox (PJ), never filled (ticked by hand)
+  - Spell detail cards (after the overview): two per row, a card MUST NOT exceed half of the page content height. A description longer than the card allows MUST be cut with an ellipsis (`…`); the rest MUST NOT be rendered anywhere (no continuation page, no card split across pages)
 
 **Visual treatment** (FR-frontend-design):
 
 - The user MUST choose between two export themes before download:
-  - **Dark** (Chariot app): background `--card` (`#19191c`) / `--background` (`#0c0c0c`), body text `--foreground` / `--gray-light`, borders `white/10` or `--gray`
-  - **Light** (print-friendly): background white (`#ffffff`), body text dark (`#1a1a1a`), borders `#d6d6d6`
-- Both themes share the same section accent colors: General `blue`, Combat `red`, Magic `pink`, Inventory `yellow`, History `green`
-- Rounded corners on field boxes (`rounded-[15px]` equivalent in PDF units)
-- Chariot wordmark or app name in PDF footer on each page
+  - **Dark** (Chariot app): page `--background` (`#0c0c0f`), cards `--card` (`#17171a`), pills / raised rows `--gray-middle-light` (`#1f1f22`), text `--card-foreground` (`#f7f7f7`), secondary text `--muted-foreground` (`#98989c`), minor separators `--border` (`#353538`)
+  - **Light** (print-friendly): page white (`#ffffff`), cards and raised rows in the same cool-tinted neutral scale (no pure grays), dark text, secondary text and separators meeting the contrast rule below
+- Both themes share the same section accent colors: General `blue`, Combat `red`, Magic `pink`, Inventory `yellow`, History `green`; the light theme uses darker shades of the same hues so they stay readable as text
+- Cards follow the app's sober card style (`docs/design.md` §5.3): no border, rounded corners and padding equivalent to the app `Card` scaled to PDF units, consistent gaps between cards; pills have no border (raised fill only); lines inside a card are limited to minor separators (table rows, sub-sections)
+- Each card holds its own title (no pill/badge above the card): title text in the section accent color, bold, a size step above the card body text
+- No tinted box nested in a card: label/value cells are fact cells (no background, no vertical rule)
+- Chariot wordmark or app name in PDF footer on each page; the footer shows the site address as `www.chariot.tools`, a clickable link to `https://www.chariot.tools`
+
+**Hand-filled values** (play-time state the player writes on the printout or the PDF):
+
+- The PDF MUST NOT print the value of: current HP, temporary HP, death save successes and failures, inspiration, prepared spells (overview checkboxes and prepared count) and remaining spell slots; their labels, boxes, dots, checkboxes or pips stay, empty
+- A value left blank for the player to write in MUST show a bottom line to write on (current HP, temporary HP, remaining hit dice, prepared count)
 - Contrast MUST meet WCAG AA (4.5:1) for normal text in both themes
 
 **Data mapping**:
@@ -4493,6 +4628,17 @@ Each initiative tracker row carries:
 - Nominal: NPC sheet / sidebar row → export control disabled with coming-soon tooltip; no PDF generated
 - Edge: Character without spellcasting → 2 pages only (Player)
 - Edge: Long text fields truncated or wrapped without layout overflow crash
+- Edge: Features that fit in the free space of the page 1 narrative column stay on page 1 (no continuation page); short narrative texts leave more room for features than long ones
+- Edge: Spell with a very long description → its card is capped at half the page height, the description ends with `…`, and no extra page is added for it
+- Nominal: character with current HP, temp HP, death saves, inspiration and prepared spells set → none of these values appear in the PDF; their write-in lines, dots and checkboxes are empty
+- Nominal: single-class character → hit dice shown in a pill, followed by an empty « remaining hit dice » write-in line
+- Edge: no attack → the attacks card still fills its half of the column with empty ruled rows; an attack with a damage type shows the type under the dice
+- Unit: footer link points to `https://www.chariot.tools` and reads `www.chariot.tools`
+- Unit: the QR code is a link to the character page URL it encodes; no QR code, no link
+- Edge: an attack name of one long word is cut to fit its column, on two lines at most
+- Nominal: the treasure card ends with blank space and moves whole to the next page when the biography page is full
+- Unit: cards have no border and render their title inside the card in the accent color; light-theme accent and muted text colors reach 4.5:1 on the card background
+- Unit: spell overview columns hold levels 0–2, 3–5 and 6–9; every card gets at least as many lines as listed spells, and a level with more spells than fit is capped so the sheet stays on one LETTER page
 - Failure: Avatar fetch failure → PDF still generated without image
 - Unit: export filename builder strips unsafe characters
 - Unit: skill bonus mapping matches `calculateSkillBonus` for sample stats
@@ -5310,6 +5456,7 @@ Each initiative tracker row carries:
 - Normalized name: trimmed, uniqueness case-insensitive. A create with a matching name MUST reuse the existing catalog entry (MUST NOT duplicate).
 - Empty name MUST be rejected and MUST NOT create a catalog entry or row instance.
 - Name max length: 40 characters. Description max length: 280 characters.
+- The description field has a fixed height and is not resizable by the user.
 - The catalog MUST persist for the current session (Redux persist) across combat end, tracker reset, and round changes.
 - The catalog MUST be cleared when the session ends (`clearCurrentSession`) or when the session code changes.
 
@@ -5433,7 +5580,7 @@ Each initiative tracker row carries:
 
 **Shape and content**:
 
-- Corner radius: `rounded-[13px]` for `default`, `sm` and their icon sizes (same as the Player / GM selector and the character sheet tabs); `rounded-[15px]` for `lg` / `icon-lg` (the app's card radius, slightly rounder for taller buttons) (`docs/design.md` section 2.4). No button may be pill-shaped or use another radius, except the documented joined group of the character sheet tabs.
+- Corner radius: `rounded-[13px]` for `default`, `sm` and their icon sizes (same as the Player / GM selector and the character sheet tabs); `rounded-[15px]` for `lg` / `icon-lg` (the app's card radius, slightly rounder for taller buttons) (`docs/design.md` section 2.4). No button may be pill-shaped or use another radius, except the documented joined groups: the character sheet tabs and the initiative tracker `previous | round | next` control (square inner segments, `docs/design.md` section 5.7).
 - Content is centered by default; `align="start"` left-aligns it when the layout requires it (sidebar lists, full-width rows).
 - An icon is optional and MUST be placed on the **left** of the label. The only trailing glyphs allowed are the disclosure chevron of a menu trigger and the forward arrow of a "next" action (e.g. tracker « Suivant »).
 
@@ -6616,6 +6763,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - **NPC sheet**: a « Repos long » button is shown to the GM (sheet editor) **in and out of session**.
 - **PC sheet, GM space**: the « Repos long » button is shown to the GM **in and out of session** for the GM's own PCs.
 - **PC sheet, player space**: unchanged — a PC owned by a player space MUST NEVER get any rest (short or long) out of session, from any surface; the existing « session only » note stays.
+- **NPC sheet, player space** (decision 2026-11-20): an NPC viewed in player space (`contextMode = "player"`, own NPCs and companions) MUST NEVER get any rest, in or out of session; the sheet shows no rest control. The session GM rests a player's companion from GM space (FR-session-player-companion-combatants).
 - Being in the lobby only (not launched) counts as out of session (FR-session-lobby-navigation); the GM-space long rest is allowed there as an out-of-session action.
 
 ### Group (sidebar)
@@ -6640,6 +6788,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - Edge (race): a rested character updated in session is broadcast once; a reconnecting client gets the rested values.
 - Failure: one character update rejected (403 / network) → others are rested, toast reports « 1 ignoré »; dialog cannot be closed by Escape while running.
 - Failure: player space out of session → no long rest button; group rest out of session skips a player-space PC (counted as ignored).
+- Failure: NPC sheet in player space → no rest control (long or short), in or out of session.
 - Nominal: checking the short rest flag checks the long rest flag; Edge: checking the long rest flag leaves the short rest flag unchanged.
 
 **References**:
