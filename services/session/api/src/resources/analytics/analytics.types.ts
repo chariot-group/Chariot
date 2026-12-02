@@ -45,3 +45,9 @@ export interface SessionBusinessAnalytics {
     gmTableCounts: GmTableCount[];
     firstLaunchByUser: UserTimestamp[];
 }
+
+/** @see FR-admin-business-kpis (Acquired Accounts Drill-Down) */
+export interface SessionUserActivity {
+    userId: string;
+    launchedTables: number;
+}

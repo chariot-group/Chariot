@@ -25,3 +25,27 @@ export interface AdventureBusinessAnalytics {
     campaignIdsCreated: string[];
   };
 }
+
+export type AccountIdentityStatus = 'ok' | 'deleted' | 'unavailable';
+
+/** @see FR-admin-business-kpis (Acquired Accounts Drill-Down) */
+export interface AcquiredAccount {
+  keycloakId: string;
+  createdAt: string | null;
+  lastSeenAt: string | null;
+  balance: number;
+  identity: AccountIdentityStatus;
+  username: string | null;
+  firstName: string | null;
+  lastName: string | null;
+  email: string | null;
+}
+
+export interface AcquiredAccountsPage {
+  data: AcquiredAccount[];
+  /** Listed accounts (deleted ones excluded unless includeDeleted) */
+  total: number;
+  /** Period accounts deleted in Keycloak; null when Keycloak could not be read */
+  deletedCount: number | null;
+  includeDeleted: boolean;
+}

@@ -1,3 +1,4 @@
+import { InternalServerErrorException } from '@nestjs/common';
 import { ParticipantStatus, SessionStatus } from '@prisma/client';
 import { AnalyticsService } from '@/resources/analytics/analytics.service';
 
@@ -89,4 +90,48 @@ describe('FR-admin-business-kpis — Session AnalyticsService.compute', () => {
     expect(result.lobby.openLobbies).toBe(1);
     expect(result.funnel.activation).toBe(0);
   });
+});
+
+describe('FR-admin-business-kpis — Session AnalyticsService.getUsersActivity', () => {
+    const groupBy = jest.fn();
+    const service = new AnalyticsService({ sessionParticipant: { groupBy } } as never);
+
+    beforeEach(() => groupBy.mockReset());
+
+    it('nominal: counts launched tables per user in request order', async () => {
+        groupBy.mockResolvedValue([
+            { userId: 'u2', _count: { _all: 1 } },
+            { userId: 'u1', _count: { _all: 2 } },
+        ]);
+
+        const result = await service.getUsersActivity(['u1', 'u2']);
+
+        expect(result.users).toEqual([
+            { userId: 'u1', launchedTables: 2 },
+            { userId: 'u2', launchedTables: 1 },
+        ]);
+        expect(groupBy.mock.calls[0][0].where).toEqual({
+            userId: { in: ['u1', 'u2'] },
+            session: { launchedAt: { not: null } },
+        });
+    });
+
+    it('edge: unknown users get zero and empty input skips the query', async () => {
+        groupBy.mockResolvedValue([]);
+
+        expect((await service.getUsersActivity(['u3', 'u3'])).users).toEqual([
+            { userId: 'u3', launchedTables: 0 },
+        ]);
+        groupBy.mockClear();
+        expect(await service.getUsersActivity([])).toEqual({ users: [] });
+        expect(groupBy).not.toHaveBeenCalled();
+    });
+
+    it('failure: wraps repository errors', async () => {
+        groupBy.mockRejectedValue(new Error('db down'));
+
+        await expect(service.getUsersActivity(['u1'])).rejects.toBeInstanceOf(
+            InternalServerErrorException,
+        );
+    });
 });

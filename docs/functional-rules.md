@@ -1341,6 +1341,9 @@ When adding a rule:
 - Links include an accessible indication that they open a new tab (`aria-label` with supplementary text)
 - Visible focus indicators on all interactive link elements
 
+**Pre-filtered user view**:
+- `/payments?userId={keycloakId}` opens the payments list with the user filter pre-filled from the query parameter (all statuses); clearing the filter field lists every payment again. Used by the acquired accounts list (FR-admin-business-kpis, Acquired Accounts Drill-Down)
+
 **Scope**:
 - Paiements: user Keycloak ID and Stripe order ID
 - Parrainage: user Keycloak ID
@@ -1358,6 +1361,7 @@ When adding a rule:
 - URL builder returns correct Stripe checkout session and payment intent paths
 - URL builder falls back to Stripe dashboard search for unknown ID prefixes
 - URL builder returns null when Stripe dashboard URL is missing
+- Opening `/payments?userId=X` pre-fills the user filter with X; without the parameter the filter is empty
 
 **References**:
 - `services/admin/client/src/lib/external-links.ts`
@@ -4773,6 +4777,54 @@ Each initiative tracker row carries:
 - `services/payment/api/src/resources/analytics/analytics.service.ts`
 - `docs/functional-rules.md` — FR-frontend-design, FR-tooltip-accessibility, FR-user-balance-history, FR-session-lobby-wheel-deposit
 - `docs/design.md`
+
+### Acquired Accounts Drill-Down
+
+**Rule**: The Acquisition count ("Comptes créés") MUST be clickable and open the list of the accounts it counts, so the admin can inspect who signed up over the selected period.
+
+**Requirements**:
+
+- On `/business`, the Acquisition funnel step and the acquisition KPI are links to `/business/accounts`, which uses the same persisted period (see Admin KPI Period Filter Persistence) and exposes the same period controls
+- The list is drawn from the users counted as Acquisition (Adventure `User.createdAt` within the period)
+- Accounts deleted in Keycloak are **hidden by default**; a checkbox "Inclure les comptes supprimés" (unchecked by default, resets to page 1) shows them. When hidden, the page states how many were hidden, so that listed + hidden equals the funnel Acquisition count. The funnel Acquisition count itself is unchanged
+- Deletion is determined against the whole period, not per page, so pagination and total stay consistent
+- Columns: creation date, pseudo (Keycloak `username`), first name, last name, email, wheels balance (`User.balance`), last connection, games played (header « Parties jouées » with an Info tooltip: number of launched tables the account took part in, as GM or player, all time — 0 means not activated per the funnel Activation definition), purchases (total amount of `COMPLETED` payments, all time, only the amount), Keycloak ID (deep link per FR-admin-table-deep-links)
+- Last connection is the most recent of Adventure `User.lastSeenAt` (refreshed when the authenticated user loads their profile, `GET /user/me`, i.e. each app load; writes throttled to at most one every 5 minutes per user) and the `lastAccess` of the user's active Keycloak sessions (all clients, read at request time). Users with neither show "—"; a Keycloak session read failure falls back to `lastSeenAt` only
+- The purchases amount is a link to `/payments?userId={keycloakId}`, which opens the admin payments list filtered on that user (accessible name states the user and that it opens their payments)
+- Activation comes from Session and purchases from Payment; the admin UI composes them client-side for every listed account of the period, in batches (≤ 1000 user IDs per call). If any batch of Session or Payment fails, that domain's columns show "—" with a text notice; the rest of the table renders
+- Default sort: most recent creation first. Columns « Créé le » (default, descending; a click toggles to ascending), « Solde (wheels) », « Dernière connexion », « Parties jouées » and « Achats » are sortable: first click sorts descending, second ascending; empty values ("—") always come last; ties keep the most recent creation first. Sorting applies to the whole listed period, not only the visible page, and returns to page 1
+- Sorting and pagination (page size 25) are done client-side over the full period list returned by Adventure
+- Sortable headers are buttons with an accessible name, visible focus and `cursor-pointer`; the active column exposes `aria-sort`
+- Identity fields (pseudo, names, email) are read from Keycloak at request time and MUST NOT be copied into the Adventure database
+- When shown, a deleted account displays "Compte supprimé" in the identity columns. If Keycloak cannot be read, the list falls back to all period accounts with "Identité indisponible" and a text notice that deleted accounts could not be filtered; it never fails the whole list
+- Data contract: Adventure `GET /analytics/business/accounts?from&to&includeDeleted` returns every listed account of the period (response includes `total` and `deletedCount`, `null` when unknown); Session and Payment `POST /analytics/business/users-activity` with body `{ userIds }` (max 1000 UUIDs); all guarded by `@IsAdmin()`
+- Loading, empty ("Aucun compte créé sur la période") and error states are announced in text; the table has headers and a caption; pagination controls have accessible names and visible focus; a back link returns to `/business`
+
+**Prohibitions**:
+
+- Listing users outside the selected period; listed + hidden deleted accounts differing from the funnel Acquisition count
+- Showing deleted accounts when the checkbox is unchecked
+- Persisting Keycloak identity data (pseudo, names, email) in Adventure
+- Writing `lastSeenAt` on every authenticated request (only the throttled profile load)
+- Exposing the accounts or users-activity endpoints without the admin role guard
+
+**Tests**:
+
+- Nominal: the endpoint returns users created in the period, newest first, with balance, last connection (max of `lastSeenAt` and Keycloak session `lastAccess`) and Keycloak identity fields, deleted accounts are excluded by default with `deletedCount` reported, and `total` equals the acquisition count with `includeDeleted=true`; users-activity returns launched-table counts (Session) and completed purchase count/total (Payment) per requested user
+- Edge: empty period returns `total: 0` and an empty list; with `includeDeleted=true` a user deleted in Keycloak returns "deleted" identity; sorting by purchases puts accounts whose Payment data failed last and keeps creation order on ties; users-activity returns zeros for unknown users; `lastSeenAt` is not rewritten within 5 minutes
+- Failure: non-admin JWT receives 403; a Keycloak failure returns all period accounts as "unavailable" with `deletedCount: null`; users-activity rejects more than 1000 or non-UUID IDs (400)
+
+**References**:
+
+- `services/adventure/api/src/resources/analytics/analytics.controller.ts`
+- `services/adventure/api/src/resources/analytics/analytics.service.ts`
+- `services/adventure/api/src/resources/user/keycloak.service.ts`
+- `services/adventure/api/src/resources/user/user.service.ts`
+- `services/session/api/src/resources/analytics/analytics.service.ts`
+- `services/payment/api/src/resources/analytics/analytics.service.ts`
+- `services/admin/client/src/app/business/accounts/page.tsx`
+- `services/admin/client/src/app/business/page.tsx`
+- `services/admin/client/src/lib/acquiredAccounts.ts`
 
 ### Admin KPI Period Filter Persistence (formerly FR-admin-kpi-period-persistence)
 

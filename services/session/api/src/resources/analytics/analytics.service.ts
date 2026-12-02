@@ -8,6 +8,7 @@ import { PrismaService } from '@/prisma/prisma.service';
 import {
     Period,
     SessionBusinessAnalytics,
+    SessionUserActivity,
 } from '@/resources/analytics/analytics.types';
 import {
     bucketCounts,
@@ -35,6 +36,39 @@ export class AnalyticsService {
     private readonly SERVICE_NAME = AnalyticsService.name;
 
     constructor(private readonly prisma: PrismaService) {}
+
+    /**
+     * Launched tables played (any role, all time) per requested user, in request order.
+     * @see FR-admin-business-kpis (Acquired Accounts Drill-Down)
+     */
+    async getUsersActivity(userIds: string[]): Promise<{ users: SessionUserActivity[] }> {
+        const unique = [...new Set(userIds)];
+        if (unique.length === 0) {
+            return { users: [] };
+        }
+        try {
+            const groups = await this.prisma.sessionParticipant.groupBy({
+                by: ['userId'],
+                where: { userId: { in: unique }, session: { launchedAt: { not: null } } },
+                _count: { _all: true },
+            });
+            const countByUser = new Map(groups.map((group) => [group.userId, group._count._all]));
+
+            return {
+                users: unique.map((userId) => ({
+                    userId,
+                    launchedTables: countByUser.get(userId) ?? 0,
+                })),
+            };
+        } catch (error) {
+            this.logger.error(
+                `Failed to compute users activity: ${(error as Error).message}`,
+                undefined,
+                this.SERVICE_NAME,
+            );
+            throw new InternalServerErrorException('Unable to compute users activity');
+        }
+    }
 
     async getBusiness(
         period: Period,

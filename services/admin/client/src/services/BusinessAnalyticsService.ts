@@ -1,14 +1,20 @@
-import {
-  getAdventureApiClient,
-  getPaymentApiClient,
-  getSessionApiClient,
-} from "@/services/ApiService";
+import { getAdventureApiClient, getPaymentApiClient, getSessionApiClient } from "@/services/ApiService";
 import type {
   AdventureBusinessAnalytics,
   PaymentBusinessAnalytics,
   Period,
   SessionBusinessAnalytics,
 } from "@/lib/businessKpis.types";
+import {
+  ACTIVITY_BATCH_SIZE,
+  chunk,
+  mergeAccountsActivity,
+  type AccountsActivityDomain,
+  type AcquiredAccountRow,
+  type AcquiredAccountsPage,
+  type PaymentUserActivity,
+  type SessionUserActivity,
+} from "@/lib/acquiredAccounts";
 
 type Range = { period: Period; from: string; to: string };
 
@@ -58,6 +64,62 @@ export async function fetchBusinessDashboard(range: Range): Promise<BusinessDash
     adventure: adventure.status === "fulfilled" ? adventure.value : null,
     session: session.status === "fulfilled" ? session.value : null,
     payment: payment.status === "fulfilled" ? payment.value : null,
+    failed,
+  };
+}
+
+export type AcquiredAccountsBundle = {
+  rows: AcquiredAccountRow[];
+  total: number;
+  deletedCount: number | null;
+  includeDeleted: boolean;
+  failed: AccountsActivityDomain[];
+};
+
+async function fetchActivityInBatches<T>(
+  client: ReturnType<typeof getSessionApiClient>,
+  userIds: string[],
+): Promise<T[]> {
+  const batches = await Promise.all(
+    chunk(userIds, ACTIVITY_BATCH_SIZE).map((ids) =>
+      client.post<{ users: T[] }>("/analytics/business/users-activity", { userIds: ids }).then((r) => r.data.users),
+    ),
+  );
+  return batches.flat();
+}
+
+/**
+ * Every listed account of the period, enriched with Session and Payment activity (batched).
+ * Adventure failure rejects; a Session/Payment failure only blanks its columns.
+ * @see FR-admin-business-kpis (Acquired Accounts Drill-Down)
+ */
+export async function fetchAcquiredAccounts(params: {
+  from: string;
+  to: string;
+  includeDeleted: boolean;
+}): Promise<AcquiredAccountsBundle> {
+  const res = await getAdventureApiClient().get<AcquiredAccountsPage>("/analytics/business/accounts", { params });
+  const accounts = res.data;
+  const userIds = accounts.data.map((account) => account.keycloakId);
+
+  const [session, payment] = await Promise.allSettled([
+    fetchActivityInBatches<SessionUserActivity>(getSessionApiClient(), userIds),
+    fetchActivityInBatches<PaymentUserActivity>(getPaymentApiClient(), userIds),
+  ]);
+
+  const failed: AccountsActivityDomain[] = [];
+  if (session.status === "rejected") failed.push("session");
+  if (payment.status === "rejected") failed.push("payment");
+
+  return {
+    rows: mergeAccountsActivity(
+      accounts.data,
+      session.status === "fulfilled" ? session.value : null,
+      payment.status === "fulfilled" ? payment.value : null,
+    ),
+    total: accounts.total,
+    deletedCount: accounts.deletedCount,
+    includeDeleted: accounts.includeDeleted,
     failed,
   };
 }

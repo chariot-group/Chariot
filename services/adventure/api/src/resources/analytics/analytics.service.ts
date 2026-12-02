@@ -16,12 +16,18 @@ import {
   CharacterDocument,
 } from '@/resources/character/core/schemas/character.schema';
 import { TOKEN_PURCHASE_CAMPAIGN_NAME } from '@/resources/user/user.service';
+import type UserRepresentation from '@keycloak/keycloak-admin-client/lib/defs/userRepresentation';
 import {
+  AccountIdentityStatus,
+  AcquiredAccount,
+  AcquiredAccountsPage,
   AdventureBusinessAnalytics,
   Period,
 } from '@/resources/analytics/analytics.types';
+import { KeycloakService } from '@/resources/user/keycloak.service';
 import {
   bucketCounts,
+  latestDate,
   median,
   resolveDateRange,
   spentGiftNeverBoughtFilter,
@@ -50,7 +56,105 @@ export class AnalyticsService {
     private readonly campaignModel: Model<CampaignDocument>,
     @InjectModel(Character.name)
     private readonly characterModel: Model<CharacterDocument>,
+    private readonly keycloakService: KeycloakService,
   ) {}
+
+  /**
+   * Every listed account of the period, newest first, enriched with Keycloak identity (sorting/pagination are client-side).
+   * @see FR-admin-business-kpis (Acquired Accounts Drill-Down)
+   */
+  async getAccounts(
+    from?: Date,
+    to?: Date,
+    includeDeleted = false,
+  ): Promise<AcquiredAccountsPage> {
+    try {
+      const range = resolveDateRange(from, to);
+
+      const periodUsersQuery = this.userModel
+        .find(
+          { createdAt: { $gte: range.from, $lte: range.to } },
+          { keycloakId: 1, createdAt: 1, lastSeenAt: 1, balance: 1 },
+        )
+        .sort({ createdAt: -1, _id: -1 })
+        .lean<
+          Array<{
+            keycloakId: string;
+            createdAt?: Date;
+            lastSeenAt?: Date;
+            balance?: number;
+          }>
+        >()
+        .exec();
+
+      // Mongo and Keycloak reads are independent: run them together.
+      const [periodUsers, [realmResult, sessionsResult]] = await Promise.all([
+        periodUsersQuery,
+        Promise.allSettled([
+          this.keycloakService.listRealmUsers(),
+          this.keycloakService.listLastSessionAccess(),
+        ]),
+      ]);
+      const realmUsers: Map<string, UserRepresentation> | null =
+        realmResult.status === 'fulfilled' ? realmResult.value : null;
+      const sessionAccess =
+        sessionsResult.status === 'fulfilled'
+          ? sessionsResult.value
+          : new Map<string, Date>();
+      for (const failure of [realmResult, sessionsResult]) {
+        if (failure.status === 'rejected') {
+          this.logger.warn(
+            `Keycloak unavailable for acquired accounts: ${(failure.reason as Error)?.message}`,
+          );
+        }
+      }
+
+      const deletedCount = realmUsers
+        ? periodUsers.filter((user) => !realmUsers.has(user.keycloakId)).length
+        : null;
+      const visible =
+        includeDeleted || !realmUsers
+          ? periodUsers
+          : periodUsers.filter((user) => realmUsers.has(user.keycloakId));
+
+      const data: AcquiredAccount[] = visible.map((user) => {
+        const identity = realmUsers?.get(user.keycloakId) ?? null;
+        const status: AccountIdentityStatus = !realmUsers
+          ? 'unavailable'
+          : identity
+            ? 'ok'
+            : 'deleted';
+        return {
+          keycloakId: user.keycloakId,
+          createdAt: user.createdAt ? user.createdAt.toISOString() : null,
+          lastSeenAt: latestDate(
+            user.lastSeenAt,
+            sessionAccess.get(user.keycloakId),
+          ),
+          balance: user.balance ?? 0,
+          identity: status,
+          username: identity?.username ?? null,
+          firstName: identity?.firstName ?? null,
+          lastName: identity?.lastName ?? null,
+          email: identity?.email ?? null,
+        };
+      });
+
+      return {
+        data,
+        total: visible.length,
+        deletedCount,
+        includeDeleted,
+      };
+    } catch (error) {
+      this.logger.error(
+        `Failed to compute acquired accounts: ${(error as Error).message}`,
+      );
+      throw new InternalServerErrorException(
+        'Unable to compute acquired accounts',
+      );
+    }
+  }
 
   async getBusiness(
     period: Period,
