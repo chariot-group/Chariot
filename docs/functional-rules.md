@@ -3471,6 +3471,15 @@ Each initiative tracker row carries:
 - Tapping the row still performs primary navigation; the overflow control MUST NOT block navigation.
 - Desktop viewports (`lg` and above) MUST keep right-click context menu as the primary secondary-action entry point.
 
+**GM space menu closing** (environment selector « Espace maître du jeu », decision 2026-12-02):
+
+- Choosing a campaign (click, Enter, Space) MUST close the menu.
+- Creating, editing or deleting a campaign from this menu MUST close the menu once the create / edit dialog or the delete confirmation is closed after success, including when the app then changes page or space (displayed campaign or last campaign deleted).
+- Cancelling a dialog (Escape, Cancel) or a failed deletion MUST leave the menu usable (no stuck state; on failure the confirmation stays open so the GM can retry or cancel).
+- After closing, the trigger MUST expose `aria-expanded="false"`, the rest of the page MUST no longer be hidden to assistive technologies (no leftover modal `aria-hidden`), and focus MUST land on a visible element (the trigger when it is still rendered).
+- Applies on desktop and mobile (sidebar drawer), Chrome, Firefox and Safari.
+- Tests: nominal (selection closes the menu), edge (deleting the displayed / last campaign closes it), failure (deletion error keeps the menu usable).
+
 **Truncated group names** (functional decision 2026-11-13):
 
 - A group name is always shown on one line in the sidebar header (`truncate`), on every screen size, in the active and archived sections.

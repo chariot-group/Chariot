@@ -2,8 +2,8 @@ import type { ChariotApi, CreatedCampaign } from "@/api";
 import { E2E_PREFIX, uniqueLabel } from "@/env";
 import {
   campaignButton,
-  closeSpaceMenu,
   deleteCampaignWithGroups,
+  expectSpaceMenuClosed,
   ensureSidebarOpen,
   gmSpaceButton,
   openCampaignActions,
@@ -61,7 +61,7 @@ test.describe("Gestion des campagnes", () => {
         await dialog.getByRole("button", { name: "Sauvegarder" }).click();
         await expect(gm.page.getByText(`Campagne ${label} créée avec succès !`)).toBeVisible();
         await expect(dialog).toBeHidden();
-        await closeSpaceMenu(gm.page);
+        await expectSpaceMenuClosed(gm.page);
         await ensureSidebarOpen(gm.page);
         await expect(gmSpaceButton(gm.page)).toHaveAttribute("aria-pressed", "true");
         await expect(nav.getByRole("heading", { name: label })).toBeVisible();
@@ -135,7 +135,7 @@ test.describe("Gestion des campagnes", () => {
       await dialog.getByRole("button", { name: "Sauvegarder" }).click();
       await expect(gm.page.getByText(`Campagne ${renamed} mise à jour avec succès !`)).toBeVisible();
       await expect(dialog).toBeHidden();
-      await closeSpaceMenu(gm.page);
+      await expectSpaceMenuClosed(gm.page);
     });
 
     await test.step("le nouveau nom remplace l'ancien dans la sidebar, le menu et l'API", async () => {
@@ -165,20 +165,23 @@ test.describe("Gestion des campagnes", () => {
       expect(await campaignLabels(gm.api)).toContain(other.label);
     });
 
-    await test.step("Supprimer confirme : la campagne disparaît du menu et de l'API", async () => {
-      await closeSpaceMenu(gm.page);
-      await ensureSidebarOpen(gm.page);
-      const menu = await openSpaceMenu(gm.page);
+    await test.step("Supprimer confirme : le menu se ferme, la campagne disparaît du menu et de l'API", async () => {
+      // Annuler laisse le menu ouvert et utilisable : on peut enchaîner sur la même campagne.
+      const menu = gm.page.getByRole("menu", { name: "Espace maître du jeu" });
+      await expect(menu).toBeVisible();
       const actions = await openCampaignActions(gm.page, menu, other.label);
       await actions.getByRole("menuitem", { name: "Supprimer" }).click();
       await confirm.getByRole("button", { name: "Supprimer" }).click();
       await expect(confirm).toBeHidden();
-      await expect(campaignButton(menu, other.label)).toHaveCount(0);
+      await expectSpaceMenuClosed(gm.page);
       await expect.poll(() => campaignLabels(gm.api)).not.toContain(other.label);
+      await ensureSidebarOpen(gm.page);
+      await expect(campaignButton(await openSpaceMenu(gm.page), other.label)).toHaveCount(0);
+      await gm.page.keyboard.press("Escape");
+      await expectSpaceMenuClosed(gm.page);
     });
 
     await test.step("la campagne affichée reste ouverte", async () => {
-      await closeSpaceMenu(gm.page);
       await expect(gm.page).toHaveURL(new RegExp(`/campaigns/${current._id}`));
       await ensureSidebarOpen(gm.page);
       await expect(nav.getByRole("heading", { name: current.label })).toBeVisible();
@@ -203,7 +206,7 @@ test.describe("Gestion des campagnes", () => {
     await test.step("l'application quitte la campagne supprimée, qui n'est plus proposée", async () => {
       await expect(gm.page).not.toHaveURL(new RegExp(`/campaigns/${current._id}`));
       await expect.poll(() => campaignLabels(gm.api)).not.toContain(current.label);
-      await closeSpaceMenu(gm.page);
+      await expectSpaceMenuClosed(gm.page);
       await ensureSidebarOpen(gm.page);
       const menu = await openSpaceMenu(gm.page);
       await expect(campaignButton(menu, other.label)).toBeVisible();
@@ -234,7 +237,7 @@ test.describe("Gestion des campagnes", () => {
     await test.step("l'espace joueur est affiché, avec le message de changement d'espace", async () => {
       await expect(gm.page.getByText("Vous êtes maintenant dans l'espace joueur.")).toBeVisible();
       await expect(gm.page).not.toHaveURL(new RegExp(`/campaigns/${last._id}`));
-      await closeSpaceMenu(gm.page);
+      await expectSpaceMenuClosed(gm.page);
       await ensureSidebarOpen(gm.page);
       await expect(gm.page.getByRole("button", { name: "Espace joueur" })).toHaveAttribute("aria-pressed", "true");
       await expect(gmSpaceButton(gm.page)).toHaveAttribute("aria-pressed", "false");

@@ -86,18 +86,12 @@ export async function openSpaceMenu(page: Page): Promise<Locator> {
 }
 
 /**
- * Ferme le menu « Espace maître du jeu ». Il reste ouvert après le choix ou la suppression d'une campagne
- * (modal : il masque le reste de la page aux technologies d'assistance), parfois sans contenu visible
- * pendant la navigation qui suit. On se fie donc à l'état de son déclencheur (`aria-expanded`), lu hors arbre
- * d'accessibilité puisque le menu modal le masque. Sous Firefox / WebKit, un Échap envoyé pendant
- * la navigation peut être perdu : on réessaie.
+ * Vérifie que le menu « Espace maître du jeu » s'est refermé de lui-même après une action terminée
+ * (choix, création, modification ou suppression d'une campagne — FR-sidebar-context-actions). On lit
+ * l'état de son déclencheur (`aria-expanded`) : un menu modal resté ouvert masquerait le reste de la page.
  */
-export async function closeSpaceMenu(page: Page): Promise<void> {
-  const openTrigger = page.locator(`button[aria-haspopup="menu"][aria-expanded="true"][aria-label="Espace maître du jeu"]`);
-  await expect(async () => {
-    if ((await openTrigger.count()) > 0) await page.keyboard.press("Escape");
-    await expect(openTrigger).toHaveCount(0, { timeout: 1_000 });
-  }).toPass();
+export async function expectSpaceMenuClosed(page: Page): Promise<void> {
+  await expect(gmSpaceButton(page)).toHaveAttribute("aria-expanded", "false");
 }
 
 /**
@@ -114,7 +108,7 @@ export async function openCampaignSidebar(page: Page, campaign: CreatedCampaign)
   if ((await gmSpace.getAttribute("aria-pressed")) !== "true") {
     const menu = await openSpaceMenu(page);
     await campaignButton(menu, campaign.label).click();
-    await closeSpaceMenu(page);
+    await expectSpaceMenuClosed(page);
     await expect(gmSpace).toHaveAttribute("aria-pressed", "true");
   }
   await expect(nav.getByRole("heading", { name: campaign.label })).toBeVisible();
