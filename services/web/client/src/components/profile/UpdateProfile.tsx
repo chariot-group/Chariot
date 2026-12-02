@@ -23,8 +23,6 @@ import {
   profileNameFieldsClassName,
   profileUsernameClassName,
 } from "@/components/profile/profileCardLayout";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 
 interface Props {
   user: User | null;
@@ -338,29 +336,6 @@ export default function UpdateProfile({
                       />
                     )}
                   </Field>
-                )}
-              />
-              {/* Newsletter consent, saved with the form (FR-profile-gdpr: Newsletter consent). */}
-              <Controller
-                name="newsletterOptIn"
-                control={form.control}
-                render={({ field }) => (
-                  <div className="flex items-center gap-2">
-                    <Checkbox
-                      id="newsletterOptIn"
-                      checked={field.value}
-                      onCheckedChange={(checked) => field.onChange(checked === true)}
-                      onBlur={field.onBlur}
-                      ref={field.ref}
-                      name={field.name}
-                      disabled={isBusy}
-                    />
-                    <Label
-                      htmlFor="newsletterOptIn"
-                      className="text-sm font-medium cursor-pointer">
-                      {tEdit("newsletterOptIn")}
-                    </Label>
-                  </div>
                 )}
               />
               <div className={profileActionsClassName}>

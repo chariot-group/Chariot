@@ -7,6 +7,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { Reflector } from '@nestjs/core';
 import { UserController } from '@/resources/user/user.controller';
 import { UserService } from '@/resources/user/user.service';
+import { NewsletterService } from '@/resources/user/newsletter.service';
 import { SessionAccessService } from '@/common/session/session-access.service';
 import { ALLOW_UNVERIFIED_EMAIL_KEY } from '@/common/decorators/allow-unverified-email.decorator';
 
@@ -34,6 +35,7 @@ describe('UserController - e-mail verification', () => {
       controllers: [UserController],
       providers: [
         { provide: UserService, useValue: userService },
+        { provide: NewsletterService, useValue: {} },
         { provide: SessionAccessService, useValue: {} },
       ],
     }).compile();

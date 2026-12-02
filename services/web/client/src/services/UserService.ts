@@ -1,5 +1,6 @@
 import apiClient from '@/services/ApiService';
 import { User, PasswordChangeDto, UpdateUserDto, VerificationEmailOutcome } from '@/types/user';
+import type { NewsletterFeedbackEntry, NewsletterUpdateDto } from '@/lib/newsletter';
 
 interface IResponse<T> {
     message: string;
@@ -64,6 +65,23 @@ class UserService {
             console.error('Error updating current user:', error);
             throw new Error('Failed to update profile');
         }
+    }
+
+    /**
+     * Subscribes to or unsubscribes from the newsletter (opt-out reasons optional).
+     * @see FR-profile-gdpr: Newsletter consent
+     */
+    async updateNewsletter(update: NewsletterUpdateDto): Promise<User> {
+        const response = await apiClient().put<IResponse<User>>(`${this.BASE_PATH}/me/newsletter`, update);
+        return response.data.data;
+    }
+
+    /** Opt-out reasons given by the current user, newest first (profile export). */
+    async getNewsletterFeedback(): Promise<NewsletterFeedbackEntry[]> {
+        const response = await apiClient().get<IResponse<NewsletterFeedbackEntry[]>>(
+            `${this.BASE_PATH}/me/newsletter/feedback`,
+        );
+        return response.data.data;
     }
 
     /**

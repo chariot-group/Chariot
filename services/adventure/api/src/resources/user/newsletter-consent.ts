@@ -45,3 +45,72 @@ export function nextNewsletterConsent(
   }
   return { newsletterOptIn: requested, newsletterConsentAt: now };
 }
+
+/** Reasons a user can tick when unsubscribing from the profile (FR-profile-gdpr). */
+export const NEWSLETTER_UNSUBSCRIBE_REASONS = [
+  'too-many-emails',
+  'not-relevant',
+  'never-subscribed',
+  'no-longer-using',
+  'other',
+] as const;
+
+export type NewsletterUnsubscribeReason =
+  (typeof NEWSLETTER_UNSUBSCRIBE_REASONS)[number];
+
+/** Maximum length of the « Other » comment, after trimming. */
+export const NEWSLETTER_COMMENT_MAX_LENGTH = 500;
+
+export interface NewsletterChangeRequest {
+  optIn: boolean;
+  reasons?: string[];
+  comment?: string | null;
+}
+
+export interface UnsubscribeFeedback {
+  reasons: NewsletterUnsubscribeReason[];
+  comment: string | null;
+}
+
+/**
+ * Checks the optional opt-out feedback and returns it normalized (deduplicated reasons, trimmed
+ * comment), or the reason it is refused. Feedback is only accepted with an opt-out; « other »
+ * needs a comment and a comment needs « other ».
+ */
+export function parseUnsubscribeFeedback(
+  request: NewsletterChangeRequest,
+): { feedback: UnsubscribeFeedback } | { error: string } {
+  const reasons = [...new Set(request.reasons ?? [])];
+  const comment = request.comment?.trim() || null;
+
+  if (request.optIn) {
+    return reasons.length > 0 || comment
+      ? { error: 'Unsubscribe reasons are only accepted when opting out' }
+      : { feedback: { reasons: [], comment: null } };
+  }
+  const unknown = reasons.filter(
+    (reason) =>
+      !(NEWSLETTER_UNSUBSCRIBE_REASONS as readonly string[]).includes(reason),
+  );
+  if (unknown.length > 0) {
+    return { error: `Unknown unsubscribe reason: ${unknown.join(', ')}` };
+  }
+  const hasOther = reasons.includes('other');
+  if (hasOther && !comment) {
+    return { error: 'The « other » reason requires a comment' };
+  }
+  if (!hasOther && comment) {
+    return { error: 'A comment is only accepted with the « other » reason' };
+  }
+  if (comment && comment.length > NEWSLETTER_COMMENT_MAX_LENGTH) {
+    return {
+      error: `The comment must not exceed ${NEWSLETTER_COMMENT_MAX_LENGTH} characters`,
+    };
+  }
+  return {
+    feedback: {
+      reasons: reasons as NewsletterUnsubscribeReason[],
+      comment,
+    },
+  };
+}

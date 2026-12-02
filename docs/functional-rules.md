@@ -2724,9 +2724,13 @@ Each initiative tracker row carries:
 
 ### Newsletter consent
 
-- **Registration**: the Keycloak registration form shows an optional newsletter checkbox, **unchecked by default**, never required, with a short translated label (fr/en/es) and a link to the privacy policy when the SSO variable `CHARIOT_PRIVACY_POLICY_URL` is set (the Keycloak theme cannot read the web client's `NEXT_PUBLIC_PRIVACY_POLICY_URL`). The choice travels as the Keycloak user attribute `newsletterOptIn` (absent when unchecked).
+- **Registration**: the Keycloak registration form shows an optional newsletter checkbox, **unchecked by default**, never required, with a short translated label (fr/en/es) and a link to the privacy policy when the SSO variable `CHARIOT_PRIVACY_POLICY_URL` is set (the Keycloak theme cannot read the web client's `NEXT_PUBLIC_PRIVACY_POLICY_URL`). The choice travels as the Keycloak user attribute `newsletterOptIn` (absent when unchecked). The hint under the label MUST NOT carry an « Optional » mention (the unchecked box already says so); it keeps « you can unsubscribe at any time from your profile ». The checkbox block is aligned with the form fields at every width (the checkbox lines up with the text inside the inputs), placed right under the last field, not centered above the submit button.
 - **Storage**: consent is stored on the Mongo `User` as `newsletterOptIn` (boolean, default `false`) and `newsletterConsentAt` (date of the last change, `null` if never opted in). It is recorded server-side from the registration choice (the API copies the Keycloak attribute when it creates the Mongo user on first connection), not by the client alone. Existing users read as `false` with no date (schema default, no migration script); they are never opted in implicitly.
-- **Unsubscribe**: the profile edit form (« Edit profile », with first name, last name and e-mail) MUST expose a « Receive the newsletter » checkbox, saved with the form through `PUT /user/me`, to opt in or out at any time; the read-only profile shows « Newsletter: subscribed / not subscribed ». Any change of value updates `newsletterConsentAt` (an unchanged value keeps the date).
+- **Subscribe / unsubscribe from the profile**: the profile **Preferences** card shows a « Receive the newsletter » switch reflecting `newsletterOptIn`, in its own sub-section (« E-mails », divided like the release-notes sub-section) right under the language / units row; it is usable **without entering « Edit profile »**. The profile edit form no longer contains a newsletter checkbox and `PUT /user/me` no longer changes the consent. The switch calls a dedicated endpoint `PUT /user/me/newsletter` (`{ optIn, reasons?, comment? }`). Any change of value updates `newsletterConsentAt` (an unchanged value keeps the date).
+  - **Opt in** (off → on): applied immediately, no dialog, success toast.
+  - **Opt out** (on → off): opens a confirmation dialog first; the switch only changes after confirmation. The dialog asks, optionally, why: multiple checkboxes « Too many e-mails » (`too-many-emails`), « Content not relevant » (`not-relevant`), « I never signed up » (`never-subscribed`), « I no longer use Chariot » (`no-longer-using`), « Other (please specify) » (`other`). Ticking « Other » reveals a text field that then becomes required (trimmed, 1–500 characters) and cannot be resized by the user; other reasons need no text. Confirming without any reason is allowed. Cancel / Escape closes the dialog, sends nothing and keeps the subscription.
+  - **Feedback history**: each confirmed opt-out stores one entry in a dedicated Mongo collection (user reference, date, reason codes, optional comment), never overwritten. The API validates reason codes against the list above and rejects `other` without a comment, or a comment without `other` (400). Entries are returned by `GET /user/me/newsletter/feedback`, included in the profile data export, and are personal data deleted with the account.
+  - **Failure**: if the call fails, the switch keeps its previous value and an error toast is shown; the dialog stays open on an opt-out failure so the user can retry.
 - **Keycloak kept in sync**: every change also writes the Keycloak attribute `newsletterOptIn` (`true` / `false`, other attributes kept) before Mongo; if Keycloak fails, nothing is saved and an error is shown. Mongo stays the source of truth. It is exposed in `GET /user/me` and MUST appear in the profile data export (it is personal data).
 - **Out of scope**: sending newsletters and synchronizing with an emailing tool; a future tool MUST read this consent as the source of truth.
 
@@ -2734,6 +2738,7 @@ Each initiative tracker row carries:
 
 - Each action control has an accessible name (`aria-label` or visible label)
 - The newsletter switch/checkbox has a visible label, is keyboard-operable and announces its state
+- The opt-out dialog uses the Dialog primitive (focus trap, Escape closes, focus returns to the switch); reasons are a labelled checkbox group (`fieldset`/`legend`); the « Other » field is labelled and its required error is announced
 - Delete confirmation dialog is keyboard-operable and traps focus per existing Dialog primitive
 - Export loading state communicated with `aria-busy`
 
@@ -2753,14 +2758,19 @@ Each initiative tracker row carries:
 - Newsletter — nominal: registering with the box ticked stores `newsletterOptIn=true` and a consent date; the profile switch turns it off and updates the date.
 - Newsletter — edge: registering without touching the box stores `false`; migrated existing users are `false` with no date.
 - Newsletter — failure: the opt-in/out API call fails → switch reverts and an error toast is shown; export JSON contains the newsletter fields.
+- Newsletter profile switch — nominal: off → on subscribes immediately with a toast; on → off opens the dialog, confirming with reasons stores one feedback entry and turns the switch off.
+- Newsletter profile switch — edge: cancelling the dialog sends nothing and keeps the switch on; ticking « Other » with an empty text blocks confirmation; confirming with no reason is accepted.
+- Newsletter API — failure/guard: unknown reason code, `other` without comment, or comment over 500 characters → 400 and nothing saved.
+- Registration page: the hint has no « Optional » wording; the newsletter block is aligned with the inputs.
 - E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): export downloads `chariot-profile-YYYY-MM-DD.json` from a fresh `GET /user/me` (account profile fields, no internal auth identifiers at any depth) with a success toast; a failing `GET /user/me` shows `aria-busy` then the error toast, downloads nothing and re-enables the button; "Request all my data" opens a `mailto:` to the privacy contact with the account email and no internal auth identifiers
 - E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): the delete dialog shows its warning; Cancel closes it without any request; Confirm opens a `mailto:` to the privacy contact without internal auth identifiers, and the account stays usable
 
 **References**:
 
 - `services/web/client/src/components/profile/ProfileGdprActions.tsx`
-- `services/web/client/src/components/profile/UpdateProfile.tsx`, `ReadProfile.tsx` (newsletter choice)
-- `services/adventure/api/src/resources/user/newsletter-consent.ts`
+- `services/web/client/src/components/profile/ProfilePreferencesSection.tsx`, `ProfileNewsletterSwitch.tsx`, `NewsletterUnsubscribeDialog.tsx`, `services/web/client/src/lib/newsletter.ts` (newsletter switch and opt-out dialog)
+- `services/adventure/api/src/resources/user/newsletter-consent.ts`, `newsletter.service.ts`, `schemas/newsletter-feedback.schema.ts`
+- `services/sso/keycloak/themes/chariot/login/register.ftl` (registration checkbox)
 - `services/web/client/src/lib/gdpr.ts`
 - `services/web/client/src/app/[locale]/profile/page.tsx`
 - `services/web/client/messages/{en,fr,es}.json`

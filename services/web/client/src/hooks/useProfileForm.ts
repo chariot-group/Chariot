@@ -36,7 +36,6 @@ export function useProfileForm() {
             firstName: z.string({ message: zm.required() }).superRefine(personNameCheck),
             lastName: z.string({ message: zm.required() }).superRefine(personNameCheck),
             email: z.string({ message: zm.required() }).email({ message: zm.email() }),
-            newsletterOptIn: z.boolean(),
         });
     }, [zm]);
 

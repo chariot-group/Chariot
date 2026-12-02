@@ -742,11 +742,31 @@
       "email": "Correo electrónico",
       "updateProfile": "Actualizar perfil",
       "cancelUpdate": "Cancelar",
-      "formLabel": "Formulario de actualización de perfil",
-      "newsletterOptIn": "Recibir la newsletter",
-      "newsletterStatus": "Newsletter: {status}",
-      "newsletterSubscribed": "suscrito",
-      "newsletterNotSubscribed": "no suscrito"
+      "formLabel": "Formulario de actualización de perfil"
+    },
+    "newsletter": {
+      "sectionLabel": "Correos electrónicos",
+      "switchLabel": "Recibir la newsletter",
+      "subscribedToast": "Te has suscrito a la newsletter.",
+      "unsubscribedToast": "Te has dado de baja de la newsletter.",
+      "errorToast": "No se pudo actualizar tu suscripción a la newsletter. Inténtalo de nuevo.",
+      "unsubscribeTitle": "¿Darte de baja de la newsletter?",
+      "unsubscribeDescription": "Ya no recibirás la newsletter de Chariot. Podrás volver a suscribirte en cualquier momento desde tu perfil.",
+      "reasonsLegend": "¿Por qué? (opcional)",
+      "reasons": {
+        "too-many-emails": "Recibo demasiados correos",
+        "not-relevant": "El contenido no me interesa",
+        "never-subscribed": "No me suscribí",
+        "no-longer-using": "Ya no uso Chariot",
+        "other": "Otro (especifica)"
+      },
+      "otherLabel": "Indica el motivo",
+      "errors": {
+        "otherRequired": "Indica el motivo o desmarca « Otro ».",
+        "otherTooLong": "{max} caracteres como máximo."
+      },
+      "cancel": "Cancelar",
+      "confirmUnsubscribe": "Darme de baja"
     },
     "referral": {
       "yourCode": "Enlace de referido",

@@ -50,7 +50,6 @@ export interface UpdateUserDto {
     preferredLocale?: 'fr' | 'en' | 'es';
     preferredMeasurementUnit?: 'metric' | 'imperial';
     showBothUnits?: boolean;
-    newsletterOptIn?: boolean;
 }
 
 export interface UserState {

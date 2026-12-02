@@ -116,20 +116,24 @@
                 </div>
             </div>
 
-            <#-- Optional newsletter consent, unchecked by default; unchecked sends nothing (FR-profile-gdpr). -->
-            <div class="register-newsletter">
-                <input type="checkbox" id="newsletterOptIn" name="newsletterOptIn" value="true"
-                    <#if (register.formData.newsletterOptIn!'') == 'true'>checked</#if>
-                    aria-describedby="newsletterOptIn-hint"
-                />
-                <div>
-                    <label for="newsletterOptIn">${msg('register.newsletter')}</label>
-                    <p id="newsletterOptIn-hint" class="register-newsletter__hint">
-                        ${msg('register.newsletterHint')}
-                        <#if (properties.privacyPolicyUrl!'')?has_content>
-                            <a href="${properties.privacyPolicyUrl}" target="_blank" rel="noopener noreferrer">${msg('register.privacyPolicy')}</a>
-                        </#if>
-                    </p>
+            <#-- Optional newsletter consent, unchecked by default; unchecked sends nothing. Wrapped in the same row / column / group structure as the fields so it shares their edges at every width (FR-profile-gdpr). -->
+            <div class="form-fields-row register-newsletter-row">
+                <div class="form-column">
+                    <div class="form-group register-newsletter">
+                        <input type="checkbox" id="newsletterOptIn" name="newsletterOptIn" value="true"
+                            <#if (register.formData.newsletterOptIn!'') == 'true'>checked</#if>
+                            aria-describedby="newsletterOptIn-hint"
+                        />
+                        <div>
+                            <label for="newsletterOptIn">${msg('register.newsletter')}</label>
+                            <p id="newsletterOptIn-hint" class="register-newsletter__hint">
+                                ${msg('register.newsletterHint')}
+                                <#if (properties.privacyPolicyUrl!'')?has_content>
+                                    <a href="${properties.privacyPolicyUrl}" target="_blank" rel="noopener noreferrer">${msg('register.privacyPolicy')}</a>
+                                </#if>
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
 

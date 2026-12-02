@@ -742,11 +742,31 @@
       "email": "Email",
       "updateProfile": "Update profile",
       "cancelUpdate": "Cancel",
-      "formLabel": "Profile update form",
-      "newsletterOptIn": "Receive the newsletter",
-      "newsletterStatus": "Newsletter: {status}",
-      "newsletterSubscribed": "subscribed",
-      "newsletterNotSubscribed": "not subscribed"
+      "formLabel": "Profile update form"
+    },
+    "newsletter": {
+      "sectionLabel": "E-mails",
+      "switchLabel": "Receive the newsletter",
+      "subscribedToast": "You are subscribed to the newsletter.",
+      "unsubscribedToast": "You are unsubscribed from the newsletter.",
+      "errorToast": "Your newsletter subscription could not be updated. Please try again.",
+      "unsubscribeTitle": "Unsubscribe from the newsletter?",
+      "unsubscribeDescription": "You will no longer receive the Chariot newsletter. You can subscribe again at any time from your profile.",
+      "reasonsLegend": "Why? (optional)",
+      "reasons": {
+        "too-many-emails": "I get too many e-mails",
+        "not-relevant": "The content is not relevant to me",
+        "never-subscribed": "I never signed up",
+        "no-longer-using": "I no longer use Chariot",
+        "other": "Other (please specify)"
+      },
+      "otherLabel": "Tell us why",
+      "errors": {
+        "otherRequired": "Tell us why or untick « Other ».",
+        "otherTooLong": "{max} characters maximum."
+      },
+      "cancel": "Cancel",
+      "confirmUnsubscribe": "Unsubscribe"
     },
     "referral": {
       "yourCode": "Referral link",

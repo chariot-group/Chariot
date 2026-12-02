@@ -67,10 +67,6 @@ export default function ReadProfile({ user, onEdit, isLoading = false }: Props) 
             aria-label="Email address">
             {user?.email}
           </p>
-          {/* Newsletter consent, edited with the profile form (FR-profile-gdpr). */}
-          <p className="text-sm text-muted-foreground">
-            {tEdit("newsletterStatus", { status: tEdit(user?.newsletterOptIn ? "newsletterSubscribed" : "newsletterNotSubscribed") })}
-          </p>
         </div>
         <Button
           type="button"

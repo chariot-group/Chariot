@@ -28,6 +28,8 @@ import { UserService } from '@/resources/user/user.service';
 import { UserInfoDto } from '@/resources/user/dto/sub/user-info.dto';
 import { PublicUserInfoDto } from '@/resources/user/dto/sub/public-user-info.dto';
 import { UpdateUserProfileDto } from '@/resources/user/dto/update-user-profile.dto';
+import { UpdateNewsletterDto } from '@/resources/user/dto/update-newsletter.dto';
+import { NewsletterService } from '@/resources/user/newsletter.service';
 import { IResponse } from '@/common/dtos/reponse.dto';
 import { ChangePasswordDto } from '@/resources/user/dto/change-password.dto';
 import { AddHistoryDto } from '@/resources/user/dto/add-history.dto';
@@ -39,6 +41,7 @@ import { SessionAccessService } from '@/common/session/session-access.service';
   PublicUserInfoDto,
   ChangePasswordDto,
   UpdateUserProfileDto,
+  UpdateNewsletterDto,
   AddHistoryDto,
 )
 @ApiTags('User')
@@ -46,6 +49,7 @@ import { SessionAccessService } from '@/common/session/session-access.service';
 export class UserController {
   constructor(
     private readonly userService: UserService,
+    private readonly newsletterService: NewsletterService,
     private readonly sessionAccessService: SessionAccessService,
   ) {}
 
@@ -282,6 +286,45 @@ export class UserController {
       request.user.keycloakId,
       updateUserProfileDto,
     );
+  }
+
+  @Put('me/newsletter')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary:
+      'Subscribe to or unsubscribe from the newsletter, with optional opt-out reasons (FR-profile-gdpr)',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Subscription updated; returns the user information',
+    schema: {
+      allOf: [
+        { $ref: getSchemaPath(IResponse) },
+        { properties: { data: { $ref: getSchemaPath(UserInfoDto) } } },
+      ],
+    },
+  })
+  @ApiResponse({
+    status: 400,
+    description:
+      'Unknown reason, « other » without comment, comment without « other », or reasons on opt-in',
+  })
+  @ApiResponse({ status: 500, description: 'Keycloak or database failure' })
+  async updateNewsletter(@Req() request, @Body() body: UpdateNewsletterDto) {
+    return this.newsletterService.updateSubscription(
+      request.user.keycloakId,
+      body,
+    );
+  }
+
+  @Get('me/newsletter/feedback')
+  @ApiOperation({
+    summary:
+      'Newsletter opt-out reasons given by the current user, newest first (profile export)',
+  })
+  @ApiResponse({ status: 200, description: 'Feedback entries' })
+  async findNewsletterFeedback(@Req() request) {
+    return this.newsletterService.findFeedback(request.user.keycloakId);
   }
 
   @Get('internal/:userId/balance')

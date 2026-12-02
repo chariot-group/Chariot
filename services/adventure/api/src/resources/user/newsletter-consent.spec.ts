@@ -1,6 +1,7 @@
 import {
   initialNewsletterConsent,
   nextNewsletterConsent,
+  parseUnsubscribeFeedback,
   readRegistrationNewsletterChoice,
 } from '@/resources/user/newsletter-consent';
 
@@ -62,5 +63,40 @@ describe('newsletter consent', () => {
       newsletterOptIn: true,
       newsletterConsentAt: now,
     });
+  });
+});
+
+// @see FR-profile-gdpr: Newsletter consent (opt-out reasons)
+describe('parseUnsubscribeFeedback', () => {
+  it('nominal: keeps known reasons, deduplicated, and the trimmed « other » comment', () => {
+    expect(
+      parseUnsubscribeFeedback({
+        optIn: false,
+        reasons: ['not-relevant', 'other', 'not-relevant'],
+        comment: '  Trop générique ',
+      }),
+    ).toEqual({
+      feedback: {
+        reasons: ['not-relevant', 'other'],
+        comment: 'Trop générique',
+      },
+    });
+  });
+
+  it('edge: no reason at all is a valid opt-out', () => {
+    expect(parseUnsubscribeFeedback({ optIn: false })).toEqual({
+      feedback: { reasons: [], comment: null },
+    });
+  });
+
+  it.each([
+    [{ optIn: false, reasons: ['spam'] }],
+    [{ optIn: false, reasons: ['other'] }],
+    [{ optIn: false, reasons: ['other'], comment: '   ' }],
+    [{ optIn: false, reasons: ['not-relevant'], comment: 'texte' }],
+    [{ optIn: false, reasons: ['other'], comment: 'a'.repeat(501) }],
+    [{ optIn: true, reasons: ['other'], comment: 'texte' }],
+  ])('failure: refuses %j', (request) => {
+    expect(parseUnsubscribeFeedback(request)).toHaveProperty('error');
   });
 });

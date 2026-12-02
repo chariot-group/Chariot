@@ -833,13 +833,40 @@ a.btn.info-action {
   text-decoration: none;
 }
 
-/* Optional newsletter consent of the registration form (FR-profile-gdpr). */
-.register-newsletter {
+/* Optional newsletter consent of the registration form (FR-profile-gdpr). It sits in its own
+   fields row / column / form group, so it shares the inputs' edges (max width, -20px group
+   margins) at every width; the checkbox lines up with the text inside the rounded inputs. */
+.form-fields-row:has(+ .register-newsletter-row),
+.register-newsletter-row {
+  /* The fields rows grow by default (flex: 1): keep them to their content so the block sits right
+     under the last field and the free space goes below it. */
+  flex: 0 0 auto;
+}
+
+.register-newsletter-row {
+  margin-bottom: 1.5rem;
+}
+
+/* Some widths cap each column (two side by side); the single newsletter column spans the row,
+   so it starts at the left edge of the first input instead of being centered. */
+.register-newsletter-row > .form-column {
+  max-width: none;
+}
+
+.form-column > .form-group.register-newsletter {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  margin: 0 0 1.5rem;
+  box-sizing: border-box;
+  margin-bottom: 0;
+  padding: 0 1rem;
   text-align: left;
+}
+
+/* The base theme's .form-group clearfix pseudo-elements would become flex items (and add a gap). */
+.form-column > .form-group.register-newsletter::before,
+.form-column > .form-group.register-newsletter::after {
+  content: none;
 }
 
 .register-newsletter input[type="checkbox"] {

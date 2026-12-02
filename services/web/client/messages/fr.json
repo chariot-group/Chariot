@@ -743,11 +743,31 @@
       "email": "Email",
       "updateProfile": "Mettre à jour le profil",
       "cancelUpdate": "Annuler",
-      "formLabel": "Formulaire de modification du profil",
-      "newsletterOptIn": "Recevoir la newsletter",
-      "newsletterStatus": "Newsletter : {status}",
-      "newsletterSubscribed": "inscrit",
-      "newsletterNotSubscribed": "non inscrit"
+      "formLabel": "Formulaire de modification du profil"
+    },
+    "newsletter": {
+      "sectionLabel": "E-mails",
+      "switchLabel": "Recevoir la newsletter",
+      "subscribedToast": "Vous êtes inscrit·e à la newsletter.",
+      "unsubscribedToast": "Vous êtes désinscrit·e de la newsletter.",
+      "errorToast": "Impossible de mettre à jour votre inscription à la newsletter. Réessayez.",
+      "unsubscribeTitle": "Se désinscrire de la newsletter ?",
+      "unsubscribeDescription": "Vous ne recevrez plus la newsletter de Chariot. Vous pourrez vous réinscrire à tout moment depuis votre profil.",
+      "reasonsLegend": "Pourquoi ? (facultatif)",
+      "reasons": {
+        "too-many-emails": "Je reçois trop d'e-mails",
+        "not-relevant": "Le contenu ne m'intéresse pas",
+        "never-subscribed": "Je ne me suis pas inscrit·e",
+        "no-longer-using": "Je n'utilise plus Chariot",
+        "other": "Autre (précisez)"
+      },
+      "otherLabel": "Précisez la raison",
+      "errors": {
+        "otherRequired": "Précisez la raison ou décochez « Autre ».",
+        "otherTooLong": "{max} caractères maximum."
+      },
+      "cancel": "Annuler",
+      "confirmUnsubscribe": "Me désinscrire"
     },
     "referral": {
       "yourCode": "Lien de parrainage",
