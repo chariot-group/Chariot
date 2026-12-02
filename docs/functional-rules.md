@@ -6836,6 +6836,11 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - **Verification e-mail layout**: the verification and password-reset e-mails follow the design baseline (`docs/design.md`): the Chariot logo as a PNG (mail clients block SVG) hosted at a public URL set per environment, dark background and card, a solid primary button, links in primary-light, secondary text muted, no gradient and no warning box. The layout uses tables and inline styles so that common mail clients render it.
 - **Link host**: every link Keycloak puts in a mail points to the public SSO URL, including mails sent from the API through the admin API (Keycloak's hostname is configured as a full URL, never inferred from the internal request).
 - **Irregular accounts**: Keycloak refuses any update of an account whose names break the person name rules (FR-user-profile-keycloak), so the migration cannot reset them. Such an account predates the rules, so the API resets its status to `unverified` in the same update that fixes the names through the gate.
+- **E-mail language**: every e-mail sent to a user (verification, password reset, any other Keycloak action e-mail) is written in one language, resolved as follows.
+  - **Known account**: the account language (`preferredLocale`, FR-profile-language-preference); else the language the account was registered in (Keycloak `locale` attribute); else the site language at the time of sending. The realm default language (English) is only the last resort when none is known.
+  - **No account yet** (registration step 1, password reset requested for an unknown address): the site language at the time of sending (the SSO page locale passed by the web client, FR-profile-language-preference « Keycloak SSO sync »).
+  - **Site language** = the locale prefix of the page the user is on; the web client sends it with every API call (`Accept-Language`), so mails sent by the API on behalf of the user (resend from the gate, first connection, address change) use it as fallback.
+  - **Keycloak kept in sync**: Keycloak picks a mail's language from the account's `locale` attribute. Before the API sends a Keycloak e-mail, it writes the resolved language there (other attributes kept) when it differs; changing the language in the profile also writes it, so mails sent by Keycloak itself (« forgot password » from the sign-in page) follow the account language. A failure to write the attribute never blocks the send nor the profile change: it is logged and corrected at the next send.
 - **Flows held behind the gate**: the post-authentication navigation (FR-post-auth-navigation) and the release notes wait until the user is loaded and the gate is closed; a failed user fetch does not hold them.
 
 **Prohibitions**:
@@ -6856,10 +6861,14 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - Nominal: opening the link lands on Chariot with the « validated » toast and no Keycloak page; edge: after an address change in this browser the toast says « changed and validated », and a single toast shows per validation; failure: a missing or unknown landing marker shows no toast.
 - Nominal: a mail sent from the in-app step links to the public SSO URL, not to the internal port.
 - Failure: e-mail sending fails → error message with retry, no state change; a direct API call with an unverified account returns 403 except on gate endpoints; an expired/invalid link shows a message with a resend action.
+- E-mail language — nominal: an account whose language is French gets the resend from the in-app gate in French, even when the browser or the realm default is English; changing the profile language to Spanish makes the next « forgot password » mail Spanish.
+- E-mail language — edge: an account without a language preference gets mails in its registration language, else in the site language of the page it is on.
+- E-mail language — failure: writing the Keycloak `locale` attribute fails → the e-mail is still sent and the profile change still saved, and the error is logged.
 
 **References**:
 
 - `services/sso/keycloak-config.sh`, `services/sso/keycloak/realm-export*.json`
+- `services/adventure/api/src/resources/user/email-locale.ts` (e-mail language)
 - `services/sso/keycloak/themes/chariot/email/`, `services/sso/keycloak/themes/chariot/login/` (`register.ftl` step 1, `login-verify-email.ftl` step 2, `info.ftl` link confirmation, `logout-confirm.ftl` « Back to sign in »)
 - `services/adventure/api/src/resources/user/` (controller, service, `keycloak.service.ts`)
 - `services/web/client/src/providers/KeycloakProvider.tsx`

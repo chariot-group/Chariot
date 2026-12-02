@@ -26,6 +26,11 @@ import {
   initialNewsletterConsent,
   readRegistrationNewsletterChoice,
 } from '@/resources/user/newsletter-consent';
+import {
+  EmailLocale,
+  KEYCLOAK_LOCALE_ATTRIBUTE,
+  resolveEmailLocale,
+} from '@/resources/user/email-locale';
 
 export const TOKEN_PURCHASE_CAMPAIGN_NAME = 'Shop';
 
@@ -88,6 +93,7 @@ export class UserService {
    */
   async sendVerificationEmail(
     keycloakId: string,
+    siteLocale?: string | string[],
   ): Promise<IResponse<VerificationEmailResult>> {
     const keycloakUser = await this.keycloakService.getUserById(keycloakId);
     if (!keycloakUser) {
@@ -144,10 +150,18 @@ export class UserService {
       );
     }
 
+    // Keycloak writes the mail in the account's `locale` attribute (FR-user-email-verification)
+    const locale = resolveEmailLocale({
+      accountLocale: user.preferredLocale,
+      registrationLocale: keycloakUser.attributes?.[KEYCLOAK_LOCALE_ATTRIBUTE],
+      siteLocale,
+    });
+    await this.syncKeycloakLocale(keycloakId, keycloakUser, locale);
+
     try {
       await this.keycloakService.sendVerifyEmail(
         keycloakId,
-        user.preferredLocale,
+        locale ?? undefined,
       );
     } catch (error) {
       // Release the window: a failed send is not a send
@@ -187,10 +201,41 @@ export class UserService {
     };
   }
 
-  /** Best effort: a send failure is logged and never blocks the caller (the user can resend). */
-  private async trySendVerificationEmail(keycloakId: string): Promise<void> {
+  /**
+   * Writes the mail language on the Keycloak account (other attributes kept) when it differs.
+   * Best effort: a failure is logged and never blocks the send or the profile change; the next
+   * send writes it again (FR-user-email-verification: E-mail language).
+   */
+  private async syncKeycloakLocale(
+    keycloakId: string,
+    keycloakUser: Pick<UserRepresentation, 'attributes'> | null,
+    locale: EmailLocale | null,
+  ): Promise<void> {
+    if (
+      !locale ||
+      keycloakUser?.attributes?.[KEYCLOAK_LOCALE_ATTRIBUTE]?.[0] === locale
+    ) {
+      return;
+    }
     try {
-      await this.sendVerificationEmail(keycloakId);
+      await this.keycloakService.updateUserAttributes(keycloakId, {
+        [KEYCLOAK_LOCALE_ATTRIBUTE]: [locale],
+      });
+    } catch (error) {
+      this.logger.warn(
+        `Could not set the e-mail language of user #${keycloakId}: ${error.message}`,
+        this.SERVICE_NAME,
+      );
+    }
+  }
+
+  /** Best effort: a send failure is logged and never blocks the caller (the user can resend). */
+  private async trySendVerificationEmail(
+    keycloakId: string,
+    siteLocale?: string | string[],
+  ): Promise<void> {
+    try {
+      await this.sendVerificationEmail(keycloakId, siteLocale);
     } catch (error) {
       this.logger.warn(
         `Automatic verification e-mail skipped for user #${keycloakId}: ${error.message}`,
@@ -199,7 +244,10 @@ export class UserService {
     }
   }
 
-  async findOne(id: string): Promise<IResponse<UserInfoDto>> {
+  async findOne(
+    id: string,
+    siteLocale?: string | string[],
+  ): Promise<IResponse<UserInfoDto>> {
     try {
       const start: number = Date.now();
       const keycloakUser: UserRepresentation =
@@ -233,7 +281,7 @@ export class UserService {
         await this.syncNameCaseOnFirstConnection(id, keycloakUser);
         // New account: the verification e-mail leaves right away (FR-user-email-verification)
         if (keycloakUser.emailVerified !== true) {
-          await this.trySendVerificationEmail(id);
+          await this.trySendVerificationEmail(id, siteLocale);
           // Pick up the send date so the gate shows the mail as already sent
           user =
             (await this.userModel.findOne({ keycloakId: id }).exec()) ?? user;
@@ -381,6 +429,7 @@ export class UserService {
       preferredMeasurementUnit?: string;
       showBothUnits?: boolean;
     },
+    siteLocale?: string | string[],
   ): Promise<IResponse<UserInfoDto>> {
     try {
       const start: number = Date.now();
@@ -438,7 +487,7 @@ export class UserService {
         await this.userModel
           .updateOne({ keycloakId }, { $unset: { verificationEmailSentAt: 1 } })
           .exec();
-        await this.trySendVerificationEmail(keycloakId);
+        await this.trySendVerificationEmail(keycloakId, siteLocale);
       }
 
       // Fetch updated user data from Keycloak
@@ -479,6 +528,14 @@ export class UserService {
         showBothUnits !== undefined
       ) {
         await user.save();
+      }
+      if (preferredLocale !== undefined) {
+        // Mails sent by Keycloak itself (forgot password) follow the account language
+        await this.syncKeycloakLocale(
+          keycloakId,
+          keycloakUser,
+          resolveEmailLocale({ accountLocale: preferredLocale }),
+        );
       }
 
       const end: number = Date.now();

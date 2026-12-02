@@ -86,6 +86,7 @@ describe('UserService - updateUser preferredLocale', () => {
   let keycloakService: {
     updateUser: jest.Mock;
     getUserById: jest.Mock;
+    updateUserAttributes: jest.Mock;
   };
 
   const keycloakId = '11111111-1111-4111-8111-111111111111';
@@ -97,6 +98,7 @@ describe('UserService - updateUser preferredLocale', () => {
     };
     keycloakService = {
       updateUser: jest.fn().mockResolvedValue(undefined),
+      updateUserAttributes: jest.fn().mockResolvedValue(undefined),
       getUserById: jest.fn().mockResolvedValue({
         id: keycloakId,
         email: 'user@example.com',
@@ -199,6 +201,36 @@ describe('UserService - updateUser preferredLocale', () => {
 
     expect(save).not.toHaveBeenCalled();
     expect(response.data.preferredLocale).toBe('fr');
+  });
+
+  // @see FR-user-email-verification: E-mail language (Keycloak kept in sync)
+  it('nominal: a language change is also written on Keycloak for its own mails', async () => {
+    const user = { keycloakId, balance: 1, history: [], save: jest.fn() };
+    userModel.findOne.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(user),
+    });
+
+    await service.updateUser(keycloakId, { preferredLocale: 'es' });
+
+    expect(keycloakService.updateUserAttributes).toHaveBeenCalledWith(
+      keycloakId,
+      { locale: ['es'] },
+    );
+  });
+
+  it('failure: a Keycloak locale error never fails the language change', async () => {
+    const user = { keycloakId, balance: 1, history: [], save: jest.fn() };
+    userModel.findOne.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(user),
+    });
+    keycloakService.updateUserAttributes.mockRejectedValue(new Error('down'));
+
+    const response = await service.updateUser(keycloakId, {
+      preferredLocale: 'en',
+    });
+
+    expect(user.save).toHaveBeenCalled();
+    expect(response.data.preferredLocale).toBe('en');
   });
 });
 
@@ -397,6 +429,7 @@ describe('UserService - e-mail verification', () => {
     updateUser: jest.Mock;
     getUserById: jest.Mock;
     sendVerifyEmail: jest.Mock;
+    updateUserAttributes: jest.Mock;
   };
   const keycloakId = '11111111-1111-4111-8111-111111111111';
   const exec = (value: unknown) => ({
@@ -427,6 +460,7 @@ describe('UserService - e-mail verification', () => {
         ...keycloakUser,
       }),
       sendVerifyEmail: jest.fn().mockResolvedValue(undefined),
+      updateUserAttributes: jest.fn().mockResolvedValue(undefined),
     };
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -559,6 +593,63 @@ describe('UserService - e-mail verification', () => {
       email: 'USER@example.com',
       firstName: 'Paul',
     });
+  });
+
+  // @see FR-user-email-verification: E-mail language
+  const withMongoUser = (fields: Record<string, unknown>) =>
+    userModel.findOne.mockReturnValue(
+      exec({ keycloakId, balance: 1, history: [], ...fields }),
+    );
+
+  it('nominal (language): writes the account language on Keycloak before sending', async () => {
+    await setup({ attributes: { locale: ['en'], avatar: ['a.png'] } });
+
+    await service.sendVerificationEmail(keycloakId, 'fr-FR,fr;q=0.9');
+
+    expect(keycloakService.updateUserAttributes).toHaveBeenCalledWith(
+      keycloakId,
+      { locale: ['es'] },
+    );
+    expect(
+      keycloakService.updateUserAttributes.mock.invocationCallOrder[0],
+    ).toBeLessThan(keycloakService.sendVerifyEmail.mock.invocationCallOrder[0]);
+    expect(keycloakService.sendVerifyEmail).toHaveBeenCalledWith(
+      keycloakId,
+      'es',
+    );
+  });
+
+  it('edge (language): no account language → registration language, else the site language', async () => {
+    await setup({ attributes: { locale: ['fr'] } });
+    withMongoUser({});
+
+    await service.sendVerificationEmail(keycloakId, 'en');
+    expect(keycloakService.updateUserAttributes).not.toHaveBeenCalled();
+    expect(keycloakService.sendVerifyEmail).toHaveBeenCalledWith(
+      keycloakId,
+      'fr',
+    );
+
+    await setup({ attributes: {} });
+    withMongoUser({});
+    await service.sendVerificationEmail(keycloakId, 'es');
+    expect(keycloakService.updateUserAttributes).toHaveBeenCalledWith(
+      keycloakId,
+      { locale: ['es'] },
+    );
+  });
+
+  it('failure (language): a Keycloak attribute error still sends the e-mail', async () => {
+    await setup({});
+    keycloakService.updateUserAttributes.mockRejectedValue(new Error('down'));
+
+    await expect(
+      service.sendVerificationEmail(keycloakId),
+    ).resolves.toMatchObject({ data: { alreadyVerified: false } });
+    expect(keycloakService.sendVerifyEmail).toHaveBeenCalledWith(
+      keycloakId,
+      'es',
+    );
   });
 });
 

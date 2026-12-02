@@ -76,7 +76,11 @@ export class UserController {
     description: 'User not authenticated',
   })
   async findOne(@Req() request) {
-    return this.userService.findOne(request.user.keycloakId);
+    // Site language of the page, for a verification mail sent on first connection
+    return this.userService.findOne(
+      request.user.keycloakId,
+      request.headers?.['accept-language'],
+    );
   }
 
   @Get(':id')
@@ -240,7 +244,10 @@ export class UserController {
       'The e-mail could not be sent (code VERIFICATION_EMAIL_FAILED)',
   })
   async sendVerificationEmail(@Req() request) {
-    return this.userService.sendVerificationEmail(request.user.keycloakId);
+    return this.userService.sendVerificationEmail(
+      request.user.keycloakId,
+      request.headers?.['accept-language'],
+    );
   }
 
   @Put('me')
@@ -285,6 +292,7 @@ export class UserController {
     return this.userService.updateUser(
       request.user.keycloakId,
       updateUserProfileDto,
+      request.headers?.['accept-language'],
     );
   }
 

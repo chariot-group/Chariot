@@ -1,6 +1,6 @@
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from "axios";
 import Keycloak from "keycloak-js";
-import { buildKeycloakAuthOptions } from "@/hooks/useLocalePreference";
+import { buildKeycloakAuthOptions, getSiteLocale } from "@/hooks/useLocalePreference";
 import { reportClientIssue } from "@/logger/reportClientIssue";
 import { getKeycloakInstance } from "@/lib/keycloakInstance";
 import { createDedupeInFlightGetAdapter } from "@/lib/http/dedupeInFlightGetAdapter";
@@ -56,6 +56,11 @@ const createApiClient = (): AxiosInstance => {
       if (typeof window !== 'undefined' && !getKeycloakInstance()) {
         // Wait briefly for Keycloak to initialize
         await new Promise(resolve => setTimeout(resolve, 100));
+      }
+
+      // Site language, fallback language of the mails the API sends (FR-user-email-verification)
+      if (typeof window !== 'undefined') {
+        config.headers['Accept-Language'] = getSiteLocale(window.location.pathname);
       }
 
       // Get token directly from Keycloak instance

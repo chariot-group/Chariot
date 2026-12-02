@@ -148,6 +148,15 @@ export function resolveAuthLocale(pathname?: string): Locale {
 }
 
 /**
+ * Language of the site at this moment: the locale prefix of the page, else the auth locale.
+ * Sent to the API so mails it sends on the user's behalf fall back to it
+ * (FR-user-email-verification: E-mail language).
+ */
+export function getSiteLocale(pathname: string): Locale {
+    return getLocaleFromPathname(pathname) ?? resolveAuthLocale(pathname);
+}
+
+/**
  * Builds Keycloak login/register options aligned with the user's locale preference.
  */
 export function buildKeycloakAuthOptions(pathname: string): { locale: Locale; redirectUri: string } {
