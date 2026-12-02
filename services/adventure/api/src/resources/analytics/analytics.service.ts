@@ -20,6 +20,7 @@ import type UserRepresentation from '@keycloak/keycloak-admin-client/lib/defs/us
 import {
   AccountIdentityStatus,
   AcquiredAccount,
+  AdminLookupResult,
   AcquiredAccountsPage,
   AdventureBusinessAnalytics,
   Period,
@@ -153,6 +154,111 @@ export class AnalyticsService {
       throw new InternalServerErrorException(
         'Unable to compute acquired accounts',
       );
+    }
+  }
+
+  /**
+   * Resolves pseudos, character names and campaign labels by ID for admin views; nothing is copied.
+   * Keycloak failure marks users as `unavailable` instead of failing the lookup.
+   * @see FR-admin-business-kpis (Launched Sessions Drill-Down)
+   */
+  async lookup(input: {
+    userIds?: string[];
+    characterIds?: string[];
+    campaignIds?: string[];
+  }): Promise<AdminLookupResult> {
+    const userIds = [...new Set(input.userIds ?? [])];
+    const characterIds = [...new Set(input.characterIds ?? [])];
+    const campaignIds = [...new Set(input.campaignIds ?? [])];
+    try {
+      const [realmResult, characters, campaigns] = await Promise.all([
+        userIds.length > 0
+          ? this.keycloakService
+              .listRealmUsers()
+              .then((value) => ({ ok: true as const, value }))
+              .catch((error: Error) => {
+                this.logger.warn(
+                  `Keycloak unavailable for admin lookup: ${error?.message}`,
+                );
+                return { ok: false as const };
+              })
+          : Promise.resolve({
+              ok: true as const,
+              value: new Map<string, UserRepresentation>(),
+            }),
+        characterIds.length > 0
+          ? this.characterModel
+              .find(
+                { _id: { $in: characterIds } },
+                { firstname: 1, lastname: 1, surname: 1, deletedAt: 1 },
+              )
+              .lean<
+                Array<{
+                  _id: unknown;
+                  firstname?: string;
+                  lastname?: string;
+                  surname?: string;
+                  deletedAt?: Date | null;
+                }>
+              >()
+              .exec()
+          : Promise.resolve([]),
+        campaignIds.length > 0
+          ? this.campaignModel
+              .find({ _id: { $in: campaignIds } }, { label: 1, deletedAt: 1 })
+              .lean<
+                Array<{ _id: unknown; label?: string; deletedAt?: Date | null }>
+              >()
+              .exec()
+          : Promise.resolve([]),
+      ]);
+
+      const result: AdminLookupResult = {
+        users: {},
+        characters: {},
+        campaigns: {},
+      };
+      for (const id of userIds) {
+        if (!realmResult.ok) {
+          result.users[id] = { status: 'unavailable', username: null };
+          continue;
+        }
+        const identity = realmResult.value.get(id);
+        result.users[id] = identity
+          ? { status: 'ok', username: identity.username ?? null }
+          : { status: 'deleted', username: null };
+      }
+
+      const characterById = new Map(characters.map((c) => [String(c._id), c]));
+      for (const id of characterIds) {
+        const character = characterById.get(id);
+        const name = character
+          ? [character.firstname, character.lastname]
+              .filter(Boolean)
+              .join(' ') ||
+            character.surname ||
+            null
+          : null;
+        result.characters[id] = {
+          status: character && !character.deletedAt ? 'ok' : 'deleted',
+          name,
+        };
+      }
+
+      const campaignById = new Map(campaigns.map((c) => [String(c._id), c]));
+      for (const id of campaignIds) {
+        const campaign = campaignById.get(id);
+        result.campaigns[id] = {
+          status: campaign && !campaign.deletedAt ? 'ok' : 'deleted',
+          label: campaign?.label ?? null,
+        };
+      }
+      return result;
+    } catch (error) {
+      this.logger.error(
+        `Failed to resolve admin lookup: ${(error as Error).message}`,
+      );
+      throw new InternalServerErrorException('Unable to resolve admin lookup');
     }
   }
 

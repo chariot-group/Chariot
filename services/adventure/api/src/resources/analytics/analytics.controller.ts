@@ -1,8 +1,17 @@
-import { Controller, Get, ParseBoolPipe, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  ParseBoolPipe,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiQuery } from '@nestjs/swagger';
 import { AnalyticsService } from '@/resources/analytics/analytics.service';
 import { Period } from '@/resources/analytics/analytics.types';
 import { IsAdmin } from '@/common/decorators/is-admin.decorator';
+import { AdminLookupDto } from '@/resources/analytics/admin-lookup.dto';
 
 @ApiTags('Analytics (Admin)')
 @IsAdmin()
@@ -76,5 +85,19 @@ export class AnalyticsController {
       toDate,
       includeDeleted ?? false,
     );
+  }
+
+  /** @see FR-admin-business-kpis (Launched Sessions Drill-Down) */
+  @Post('business/lookup')
+  @HttpCode(200)
+  @ApiOperation({
+    summary:
+      '[Admin] Résout pseudos, noms de personnages et de campagnes par ID',
+  })
+  @ApiResponse({ status: 200, description: 'Noms résolus' })
+  @ApiResponse({ status: 400, description: 'Plus de 1000 IDs ou ID invalide' })
+  @ApiResponse({ status: 403, description: 'Accès admin requis' })
+  async lookup(@Body() body: AdminLookupDto) {
+    return this.analyticsService.lookup(body);
   }
 }

@@ -93,15 +93,27 @@ describe('FR-admin-business-kpis — Session AnalyticsService.compute', () => {
 });
 
 describe('FR-admin-business-kpis — Session AnalyticsService.getUsersActivity', () => {
-    const groupBy = jest.fn();
-    const service = new AnalyticsService({ sessionParticipant: { groupBy } } as never);
+    const participantFind = jest.fn();
+    const launchMemberFind = jest.fn();
+    const service = new AnalyticsService({
+        sessionParticipant: { findMany: participantFind },
+        sessionLaunchMember: { findMany: launchMemberFind },
+    } as never);
 
-    beforeEach(() => groupBy.mockReset());
+    beforeEach(() => {
+        participantFind.mockReset();
+        launchMemberFind.mockReset();
+    });
 
-    it('nominal: counts launched tables per user in request order', async () => {
-        groupBy.mockResolvedValue([
-            { userId: 'u2', _count: { _all: 1 } },
-            { userId: 'u1', _count: { _all: 2 } },
+    it('nominal: counts distinct launched tables per user in request order', async () => {
+        participantFind.mockResolvedValue([
+            { userId: 'u2', sessionId: 's1' },
+            { userId: 'u1', sessionId: 's1' },
+            { userId: 'u1', sessionId: 's2' },
+        ]);
+        launchMemberFind.mockResolvedValue([
+            { userId: 'u1', sessionId: 's1' },
+            { userId: 'u2', sessionId: 's1' },
         ]);
 
         const result = await service.getUsersActivity(['u1', 'u2']);
@@ -110,25 +122,36 @@ describe('FR-admin-business-kpis — Session AnalyticsService.getUsersActivity',
             { userId: 'u1', launchedTables: 2 },
             { userId: 'u2', launchedTables: 1 },
         ]);
-        expect(groupBy.mock.calls[0][0].where).toEqual({
+        expect(participantFind.mock.calls[0][0].where).toEqual({
             userId: { in: ['u1', 'u2'] },
             session: { launchedAt: { not: null } },
         });
     });
 
+    it('edge: a member who left after launch still counts through the launch snapshot', async () => {
+        participantFind.mockResolvedValue([]);
+        launchMemberFind.mockResolvedValue([{ userId: 'u1', sessionId: 's9' }]);
+
+        expect((await service.getUsersActivity(['u1'])).users).toEqual([
+            { userId: 'u1', launchedTables: 1 },
+        ]);
+    });
+
     it('edge: unknown users get zero and empty input skips the query', async () => {
-        groupBy.mockResolvedValue([]);
+        participantFind.mockResolvedValue([]);
+        launchMemberFind.mockResolvedValue([]);
 
         expect((await service.getUsersActivity(['u3', 'u3'])).users).toEqual([
             { userId: 'u3', launchedTables: 0 },
         ]);
-        groupBy.mockClear();
+        participantFind.mockClear();
         expect(await service.getUsersActivity([])).toEqual({ users: [] });
-        expect(groupBy).not.toHaveBeenCalled();
+        expect(participantFind).not.toHaveBeenCalled();
     });
 
     it('failure: wraps repository errors', async () => {
-        groupBy.mockRejectedValue(new Error('db down'));
+        participantFind.mockRejectedValue(new Error('db down'));
+        launchMemberFind.mockResolvedValue([]);
 
         await expect(service.getUsersActivity(['u1'])).rejects.toBeInstanceOf(
             InternalServerErrorException,

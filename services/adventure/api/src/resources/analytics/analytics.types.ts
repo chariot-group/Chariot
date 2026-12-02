@@ -49,3 +49,18 @@ export interface AcquiredAccountsPage {
   deletedCount: number | null;
   includeDeleted: boolean;
 }
+
+/** @see FR-admin-business-kpis (Launched Sessions Drill-Down) */
+export type LookupStatus = 'ok' | 'deleted' | 'unavailable';
+
+export interface AdminLookupResult {
+  users: Record<string, { status: LookupStatus; username: string | null }>;
+  characters: Record<
+    string,
+    { status: Exclude<LookupStatus, 'unavailable'>; name: string | null }
+  >;
+  campaigns: Record<
+    string,
+    { status: Exclude<LookupStatus, 'unavailable'>; label: string | null }
+  >;
+}

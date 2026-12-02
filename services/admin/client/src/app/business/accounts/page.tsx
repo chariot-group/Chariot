@@ -28,6 +28,7 @@ import {
   type AccountSortKey,
   userPaymentsHref,
 } from "@/lib/acquiredAccounts";
+import { userSessionsHref } from "@/lib/launchedSessions";
 import { KpiInfo } from "@/components/kpi/KpiInfo";
 import { cn, formatCents, formatDate } from "@/lib/utils";
 
@@ -264,7 +265,12 @@ export default function AcquiredAccountsPage() {
                         ) : row.launchedTables === 0 ? (
                           <span className="text-muted-foreground">Aucune</span>
                         ) : (
-                          <span className="tabular-nums">{row.launchedTables}</span>
+                          <Link
+                            href={userSessionsHref(row.keycloakId)}
+                            aria-label={`Voir les ${row.launchedTables} session${row.launchedTables > 1 ? "s" : ""} de ${row.username ?? row.keycloakId}`}
+                            className="cursor-pointer rounded-sm font-medium tabular-nums text-card-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                            {row.launchedTables}
+                          </Link>
                         )}
                       </TableCell>
                       <TableCell className="whitespace-nowrap text-sm tabular-nums">
