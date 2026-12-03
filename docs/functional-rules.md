@@ -371,6 +371,7 @@ When adding a rule:
 - History is immutable once created (no updates or deletions of history entries)
 - Session lobby token deposits (`session:add-token`, `session:add-tokens`) MUST be rejected server-side when `alreadyDepositedInSession + requestedAmount > user.balance`
 - Session launch debits (`PUT /user/me/history`) MUST be rejected when `value > user.balance`
+- Internal token credits (`POST /user/internal/tokens`) MUST carry a validated body (`userId` required, `amount` integer, strictly positive) — see FR-security-internal-routes
 
 **Prohibitions**:
 
@@ -6852,3 +6853,54 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - `services/web/client/src/components/character/tabContents/shared/Statistics.tsx`, `NpcStatistics.tsx`
 - `services/web/client/src/components/layout/Sidebar/GroupList.tsx`, `shared/SidebarItemWithActions.tsx`, `shared/sidebarActionIcons.ts`
 - `services/web/client/src/services/CharacterService.ts`
+
+---
+
+## FR-security-internal-routes: Internal Service-to-Service Routes Restricted to the Internal Network
+
+**Rule**: Routes reserved for service-to-service calls (any path containing an `internal` segment, protected by `InternalGuard` and the `x-internal-service-secret` header) MUST only be reachable from the internal network. The public gateway is a second line of defence on top of the inter-service secret: it never exposes these routes and never relays the secret header.
+
+**Context**: internal routes exist on **adventure only**, which has no public Traefik router. Every backend (payment, media, session) reaches it directly through their internal URLs (`ADVENTURE_SERVICE_URL`, `ADVENTURE_INTERNAL_URL`, …), never through the gateway. The gateway proxied `/api/*`, `/payment/*`, `/session/*`, `/api/media/*` verbatim, so `/api/user/internal/tokens` was reachable from the Internet and protected by the secret alone.
+
+**Requirements**:
+
+### Gateway
+- The gateway MUST answer `404 Not Found` (without contacting any backend) to any request whose path contains a segment equal to `internal`, whatever the HTTP method and the proxied prefix.
+- The segment check MUST be performed on the path only (query string ignored), after percent-decoding each segment, case-insensitively (`/api/user/INTERNAL/tokens`, `/api/user/%69nternal/tokens` are blocked). A segment that merely contains the word (`/api/internals`, `/api/international`) is not blocked.
+- The gateway MUST strip the `x-internal-service-secret` request header before forwarding any request to a backend.
+
+### Services exposed directly by Traefik
+- payment and session are published on their own public hosts (`PAYMENT_HOST`, `SESSION_HOST`), bypassing the gateway. They MUST NOT expose any `internal` route (decision 2026-12-02: the unused `POST /payments/internal/complete` was removed; payments are recorded by the Stripe webhook flow only).
+- A new service-to-service route MUST live on a service without a public router, or the exposure MUST be closed at the Traefik level first.
+
+### InternalGuard (adventure)
+- The guard MUST compare the received secret with `INTERNAL_SERVICE_SECRET` in constant time (`crypto.timingSafeEqual` on equal-length digests), never with `===` / `!==`.
+- The guard MUST reject with `403` when the expected secret is not configured (empty), when the header is missing, is not a single string (repeated header), or does not match.
+
+### Internal token credit (`POST /user/internal/tokens`, adventure)
+- The body MUST be validated by a DTO: `userId` required non-empty string; `amount` required integer, strictly positive. No upper bound is enforced (decision 2026-12-02): the amount is computed by the payment service from Stripe data.
+- Unknown body properties MUST be stripped; an invalid body MUST be rejected with `400` before any balance change.
+- The ledger behaviour (balance + history entry) stays owned by FR-user-balance-history.
+
+**Prohibitions**:
+- Proxying any `internal` path through the gateway.
+- Forwarding a client-supplied `x-internal-service-secret` header to a backend.
+- Comparing the inter-service secret with a non-constant-time comparison.
+- Crediting tokens with a missing user or a zero / negative / decimal / non-numeric amount.
+
+**Tests**:
+- Gateway nominal: `GET /api/user/me` is still forwarded; `x-internal-service-secret` is absent from the forwarded headers while other headers (authorization, user-agent) are kept.
+- Payment: `POST /payments/internal/complete` no longer exists (404); no controller of payment or session declares an `internal` route.
+- Gateway edge: `/api/user/internal/tokens`, `/payment/payments/internal/complete`, `/api/characters/internal/x/owner`, `/session/internal/x`, uppercase and percent-encoded variants → 404 and the backend is never called; `/api/internals` and `?q=internal` are not blocked.
+- Guard nominal: matching secret → allowed.
+- Guard failure: missing header, wrong secret, secret of a different length, array header, unconfigured secret → 403.
+- Token credit nominal: valid `{ userId, amount: 10 }` → tokens credited.
+- Token credit failure: missing `userId`, `amount` 0, negative, decimal, string → 400, `addTokens` not called.
+
+**References**:
+- `services/gateway/api/src/proxy/proxy.controller.ts`
+- `services/gateway/api/src/proxy/proxy.service.ts`
+- `services/adventure/api/src/common/guards/internal.guard.ts`
+- `services/payment/api/src/resources/payment/payment.controller.ts`
+- `services/adventure/api/src/resources/user/user.controller.ts`
+- `docs/functional-rules.md` — FR-user-balance-history, FR-stripe-checkout, FR-media-service, FR-user-public-profile-read-access
