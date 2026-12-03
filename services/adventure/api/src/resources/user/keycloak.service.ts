@@ -33,7 +33,49 @@ export class KeycloakService {
     );
   }
 
-  private async authenticate() {
+  /** Access token reuse margin: renewed this long before it expires. */
+  private static readonly TOKEN_RENEW_MARGIN_MS = 30_000;
+  private accessTokenExpiresAt = 0;
+  private refreshTokenExpiresAt = 0;
+  private authInFlight: Promise<void> | null = null;
+
+  /**
+   * Admin access for the calls below. The token is reused until shortly before it expires, then
+   * renewed on the same Keycloak session (refresh token); a password login happens only when there
+   * is no usable session. A login per call used to open one Keycloak session each (hashing and a
+   * database write per API call), which slowed Keycloak down for everyone. Concurrent callers share
+   * one renewal.
+   */
+  private async authenticate(): Promise<void> {
+    if (
+      this.adminClient.accessToken &&
+      Date.now() < this.accessTokenExpiresAt
+    ) {
+      return;
+    }
+    this.authInFlight ??= this.renewToken().finally(() => {
+      this.authInFlight = null;
+    });
+    return this.authInFlight;
+  }
+
+  private async renewToken(): Promise<void> {
+    const refreshToken = this.adminClient.refreshToken;
+    if (refreshToken && Date.now() < this.refreshTokenExpiresAt) {
+      try {
+        await this.adminClient.auth({
+          grantType: 'refresh_token',
+          refreshToken,
+          clientId: 'admin-cli',
+        });
+        this.recordTokenExpiry();
+        return;
+      } catch (error) {
+        this.logger.debug(
+          `Keycloak admin token refresh failed, logging in again: ${error.message}`,
+        );
+      }
+    }
     try {
       await this.adminClient.auth({
         username: this.configService.get<string>(
@@ -47,11 +89,22 @@ export class KeycloakService {
         grantType: 'password',
         clientId: 'admin-cli',
       });
+      this.recordTokenExpiry();
       this.logger.debug('Authenticated with Keycloak admin');
     } catch (error) {
+      this.accessTokenExpiresAt = 0;
+      this.refreshTokenExpiresAt = 0;
       this.logger.error('Failed to authenticate with Keycloak', error);
       throw error;
     }
+  }
+
+  private recordTokenExpiry(): void {
+    const margin = KeycloakService.TOKEN_RENEW_MARGIN_MS;
+    this.accessTokenExpiresAt =
+      jwtExpiry(this.adminClient.accessToken) - margin;
+    this.refreshTokenExpiresAt =
+      jwtExpiry(this.adminClient.refreshToken) - margin;
   }
 
   async getUserById(keycloakId: string): Promise<UserRepresentation> {
@@ -296,5 +349,17 @@ export class KeycloakService {
     await this.authenticate();
     const realm = this.configService.get<string>('KEYCLOAK_REALM', this.realm);
     return this.adminClient.users.find({ realm, first, max });
+  }
+}
+
+/** Expiry (ms since epoch) of a JWT, 0 when it cannot be read: such a token is never reused. */
+export function jwtExpiry(token: string | undefined): number {
+  try {
+    const payload = JSON.parse(
+      Buffer.from(token?.split('.')[1] ?? '', 'base64url').toString('utf8'),
+    ) as { exp?: number };
+    return typeof payload.exp === 'number' ? payload.exp * 1000 : 0;
+  } catch {
+    return 0;
   }
 }

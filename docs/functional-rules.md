@@ -6836,6 +6836,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - **Verification e-mail layout**: the verification and password-reset e-mails follow the design baseline (`docs/design.md`): the Chariot logo as a PNG (mail clients block SVG) hosted at a public URL set per environment, dark background and card, a solid primary button, links in primary-light, secondary text muted, no gradient and no warning box. The layout uses tables and inline styles so that common mail clients render it.
 - **Link host**: every link Keycloak puts in a mail points to the public SSO URL, including mails sent from the API through the admin API (Keycloak's hostname is configured as a full URL, never inferred from the internal request).
 - **Irregular accounts**: Keycloak refuses any update of an account whose names break the person name rules (FR-user-profile-keycloak), so the migration cannot reset them. Such an account predates the rules, so the API resets its status to `unverified` in the same update that fixes the names through the gate.
+- **Prompt release after validation**: the gate is decided on a fresh account status. When the cached user (persisted in the browser) has a gate step, the client re-reads `GET /user/me` before opening the modal, so a tab opened by the link never shows a validation already done. Once a tab sees the address validated, it tells the other tabs of the same browser at once (they re-check immediately instead of waiting for their next poll, which browsers slow down in background tabs).
 - **E-mail language**: every e-mail sent to a user (verification, password reset, any other Keycloak action e-mail) is written in one language, resolved as follows.
   - **Known account**: the account language (`preferredLocale`, FR-profile-language-preference); else the language the account was registered in (Keycloak `locale` attribute); else the site language at the time of sending. The realm default language (English) is only the last resort when none is known.
   - **No account yet** (registration step 1, password reset requested for an unknown address): the site language at the time of sending (the SSO page locale passed by the web client, FR-profile-language-preference « Keycloak SSO sync »).
@@ -6864,6 +6865,9 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - E-mail language — nominal: an account whose language is French gets the resend from the in-app gate in French, even when the browser or the realm default is English; changing the profile language to Spanish makes the next « forgot password » mail Spanish.
 - E-mail language — edge: an account without a language preference gets mails in its registration language, else in the site language of the page it is on.
 - E-mail language — failure: writing the Keycloak `locale` attribute fails → the e-mail is still sent and the profile change still saved, and the error is logged.
+- Release — nominal: a tab opened by the link with a cached unverified user does not show the e-mail step once the account is validated.
+- Release — race: two tabs on the gate; the address is validated and one tab detects it → the other re-checks and releases without waiting for its poll.
+- Release — failure: the fresh read fails → the gate falls back to the cached user (fails open as before, the API still enforces the verification).
 
 **References**:
 

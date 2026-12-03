@@ -45,9 +45,14 @@ describe('UserController - e-mail verification', () => {
   it('nominal: POST me/verification-email sends for the authenticated user only', async () => {
     const result = await controller.sendVerificationEmail({
       user: { keycloakId },
+      headers: { 'accept-language': 'fr' },
     });
 
-    expect(userService.sendVerificationEmail).toHaveBeenCalledWith(keycloakId);
+    // The site language travels as the mail language fallback (FR-user-email-verification)
+    expect(userService.sendVerificationEmail).toHaveBeenCalledWith(
+      keycloakId,
+      'fr',
+    );
     expect(result.data.retryAfterSeconds).toBe(60);
   });
 

@@ -22,6 +22,7 @@ import {
   markEmailChanged,
 } from "@/lib/emailValidationToast";
 import { getKeycloakInstance } from "@/lib/keycloakInstance";
+import { announceEmailValidated, onEmailValidatedElsewhere } from "@/lib/accountStatusSync";
 import { showToast } from "@/lib/toast";
 import UserService from "@/services/UserService";
 import type { User } from "@/types/user";
@@ -46,7 +47,7 @@ interface EmailVerificationStepProps {
 /**
  * E-mail validation step of the account gate: shows the address once (editable in place), sends
  * or resends the Keycloak link with a visible cooldown, and releases the gate as soon as the API
- * reports the address validated (polling and window focus, so another tab counts too: there is no
+ * reports the address validated (polling, window focus and a signal from the other tabs: there is no
  * manual « I already validated » action), with a « validated » toast.
  * @see FR-user-email-verification
  */
@@ -108,6 +109,8 @@ export default function EmailVerificationStep({
         await getKeycloakInstance()
           ?.updateToken(-1)
           .catch(() => undefined);
+        // The other tabs waiting on the gate release at once (FR-user-email-verification)
+        announceEmailValidated(fresh.keycloakId);
         showToast(t(`toast.${consumeEmailValidationToastKey()}`), "success", {
           toastId: EMAIL_VALIDATED_TOAST_ID,
           autoClose: EMAIL_VALIDATED_TOAST_MS,
@@ -128,12 +131,15 @@ export default function EmailVerificationStep({
     };
     window.addEventListener("focus", onFocus);
     document.addEventListener("visibilitychange", onFocus);
+    // Another tab saw the validation: re-check now instead of waiting for the (throttled) poll
+    const unsubscribe = onEmailValidatedElsewhere(user.keycloakId, () => void checkStatus());
     return () => {
+      unsubscribe();
       window.clearInterval(id);
       window.removeEventListener("focus", onFocus);
       document.removeEventListener("visibilitychange", onFocus);
     };
-  }, [checkStatus]);
+  }, [checkStatus, user.keycloakId]);
 
   const send = async () => {
     setIsSending(true);
