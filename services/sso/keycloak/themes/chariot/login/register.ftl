@@ -12,6 +12,7 @@
                         <div class="${properties.kcFormGroupClass!}">
                             <input type="text" id="username" name="username"
                                 value="${(register.formData.username!'')}" autocomplete="username"
+                                autocapitalize="none" spellcheck="false"
                                 aria-invalid="<#if messagesPerField.existsError('username')>true</#if>"
                                 placeholder="${msg("username")}"
                             />
@@ -167,6 +168,24 @@
                         return chars[0].toUpperCase() + chars.slice(1).join('');
                     }).join('');
                 };
+                // Username: lower case as typed or pasted, caret kept in place (FR-user-profile-keycloak, Username rules).
+                var username = document.getElementById('username');
+                if (username) {
+                    var lowerUsername = function () {
+                        var v = username.value;
+                        var lower = v.toLowerCase();
+                        if (lower === v) return;
+                        var start = username.selectionStart;
+                        var end = username.selectionEnd;
+                        username.value = lower;
+                        // toLowerCase() can change the length (e.g. U+0130): only restore the caret when it did not.
+                        if (lower.length === v.length && start !== null && end !== null) {
+                            username.setSelectionRange(start, end);
+                        }
+                    };
+                    username.addEventListener('input', lowerUsername);
+                    lowerUsername();
+                }
                 form.addEventListener('submit', function () {
                     ['firstName', 'lastName'].forEach(function (id) {
                         var el = document.getElementById(id);

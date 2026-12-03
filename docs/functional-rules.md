@@ -998,6 +998,13 @@ Applies to registration (Keycloak form), `PUT /users/me`, and every profile form
 - **Registration case normalization**: Keycloak validators cannot transform values, so a registration that bypasses the form script is normalized by the API on the user's **first connection** (when the application user record is created): valid names are renormalized in Keycloak, invalid names are left untouched, and a Keycloak failure never blocks the connection. The registration form MUST reject invalid names with field-level errors (Keycloak validators, not only client script).
 - **One source**: the rule set is defined once and shared (constant/regex) by API and client; Keycloak validators MUST be configured to the same pattern via `keycloak-config.sh` and the realm exports.
 
+### Username rules (registration)
+
+Keycloak stores every username in lower case. The registration form mirrors it so what the user sees is what gets saved.
+
+- **Lower case only**: the username field of the Keycloak registration form turns every upper-case letter into lower case as it is typed or pasted (`Elvis` → `elvis`, locale-independent). The caret stays where it was; no error and no hint text are shown for upper case.
+- **Enforcement**: the script is a convenience only. Without it, Keycloak still saves the username in lower case.
+
 ### Irregular account regularization (existing accounts)
 
 - **Irregular account**: an existing user whose `firstName` or `lastName` violates the person name rules above (after safe cleanup).
@@ -1085,6 +1092,7 @@ Applies to registration (Keycloak form), `PUT /users/me`, and every profile form
   - Nominal: `JEAN-pierre o'NEIL` is saved as `Jean-Pierre O'Neil`; `  Élise   Dupont ` becomes `Élise Dupont`; the same input is accepted at registration and by `PUT /users/me`.
   - Edge: `MJ` and `Jean MJ` are kept, `DE LA FONTAINE` → `De La Fontaine`, `JO-ANNE` → `Jo-Anne`, `mj` → `Mj`; `’` is stored as `'`; a 50-character name is accepted, 51 rejected; accented and non-Latin letters accepted; single-letter names (`J`, `Li`-style short names) accepted; `Jean--Pierre` and `-Jean` rejected.
   - Failure: `Jean2`, `J@ne` and empty values return 400 on the offending field; Keycloak rejects them on the registration form even if the API is bypassed.
+  - Username (registration): nominal, typing `Elvis` shows `elvis`; edge, pasting `JoHn_DOE` gives `john_doe` and editing in the middle keeps the caret in place; failure/guard, with scripts disabled Keycloak still saves `JoHn` as `john`.
   - Nominal (registration): a first connection with `JEAN` / `dupont` renormalizes them to `Jean` / `Dupont` in Keycloak; edge: later connections and already-normalized names trigger no update, an invalid name is never altered; failure: a Keycloak error during the sync does not block the connection.
 - **Regularization**:
   - Nominal: an account with `Jean2` sees the blocking modal, corrects it, the modal closes without reload.
