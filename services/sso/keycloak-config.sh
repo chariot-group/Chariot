@@ -264,6 +264,21 @@ else
   echo "Sub mapper created successfully"
 fi
 
+echo "Configuring 'auth_time' mapper for OpenID scope..."
+# Login time in the access token, read by the admin user directory (FR-admin-user-directory).
+# The realm has no Keycloak 'basic' scope, which normally carries this claim.
+if /opt/keycloak/bin/kcadm.sh get client-scopes/${OPENID_SCOPE_ID}/protocol-mappers/models -r chariot | grep -q '"name" : "auth_time"'; then
+  echo "auth_time mapper already exists in OpenID scope"
+else
+  echo "Creating auth_time mapper..."
+  /opt/keycloak/bin/kcadm.sh create client-scopes/${OPENID_SCOPE_ID}/protocol-mappers/models -r chariot \
+    -s name=auth_time \
+    -s protocol=openid-connect \
+    -s protocolMapper=oidc-usersessionmodel-note-mapper \
+    -s 'config={"user.session.note":"AUTH_TIME","claim.name":"auth_time","jsonType.label":"long","id.token.claim":"true","access.token.claim":"true","introspection.token.claim":"true"}'
+  echo "auth_time mapper created successfully"
+fi
+
 echo "Assigning OpenID scope to chariot-app client..."
 # Récupérer l'ID du client chariot-app
 CLIENT_ID=$(/opt/keycloak/bin/kcadm.sh get clients -r chariot -q clientId=chariot-app | grep '"id"' | head -1 | cut -d'"' -f4)

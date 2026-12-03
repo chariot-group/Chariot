@@ -350,6 +350,19 @@ export class KeycloakService {
     const realm = this.configService.get<string>('KEYCLOAK_REALM', this.realm);
     return this.adminClient.users.find({ realm, first, max });
   }
+
+  /**
+   * Every realm user, read page by page.
+   * @see FR-admin-user-directory
+   */
+  async listAllUsers(pageSize = 500): Promise<UserRepresentation[]> {
+    const users: UserRepresentation[] = [];
+    for (let first = 0; ; first += pageSize) {
+      const page = await this.listUsers(first, pageSize);
+      users.push(...page);
+      if (page.length < pageSize) return users;
+    }
+  }
 }
 
 /** Expiry (ms since epoch) of a JWT, 0 when it cannot be read: such a token is never reused. */

@@ -6891,3 +6891,66 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - Link landing: `services/sso/keycloak/themes/chariot/login/info.ftl` (auto-continue, `emailValidated` marker), `services/web/client/src/components/EmailValidatedParamListener.tsx`, `services/web/client/src/lib/emailValidationToast.ts`
 - Mail layout: `services/sso/keycloak/themes/chariot/email/html/template.ftl` (shared frame), logo `services/web/client/public/assets/email/logo.png` via theme property `logoUrl` (`CHARIOT_EMAIL_LOGO_URL`); public SSO URL: `KC_HOSTNAME` in `services/sso/compose.*.yml`
 - Dev mail catcher: Mailpit in `services/sso/compose.dev.yml` (inbox `http://localhost:8025`)
+
+---
+
+## FR-admin-user-directory: Admin User Directory and Newsletter Export
+
+**Rule**: The admin client MUST expose a read-only user directory that merges Keycloak identity and Chariot account data in a searchable, sortable table, with a detail panel per user and a CSV export of newsletter subscribers. It complements the Keycloak console, it does not replace it: every change to an account stays in Keycloak.
+
+**Scope**: new admin route and its admin API. Reuses FR-admin-table-deep-links (Keycloak link), FR-admin-sidebar-links (navigation), FR-profile-gdpr (newsletter consent and opt-out feedback, read only here), FR-user-email-verification (verified status). Does not cover editing, deleting, impersonating or e-mailing users, nor the AARRR Acquisition metric of FR-admin-business-kpis.
+
+**Requirements**:
+
+**Navigation**:
+- Sidebar folder **Utilisateurs** with route `/users`; existing Business and Paiement folders unchanged.
+
+**Table (one row per Keycloak realm user)**:
+- Columns: display name (first + last name, or username), e-mail, e-mail verified (badge Vérifié / Non vérifié, from Keycloak `emailVerified`), newsletter (Inscrit / —), language, registration date, last login, last activity.
+- Registration date is the Keycloak account creation date. A Keycloak user with no Chariot account yet (never called the API) still appears, with Chariot fields empty.
+- Search is one text field matching, case-insensitive and partial, e-mail, username, first name, last name and Keycloak ID. Filters: e-mail verified (all / yes / no), newsletter (all / subscribed / not subscribed).
+- Sortable by registration date, last login and last activity, ascending or descending; default sort registration date descending. Empty dates sort last in both directions.
+- Server-side pagination (25 per page) with the total count; search, filters and sort apply to the whole directory, not only the current page.
+
+**Activity dates (stored on the Chariot account)**:
+- **Last login** (`lastLoginAt`): the Keycloak authentication time (`auth_time` claim of the access token) seen on an authenticated API call; updated only when the token carries a more recent `auth_time`. No Keycloak event store is required; the realm MUST put `auth_time` in access tokens (mapper on the `openid` client scope, applied by `keycloak-config.sh`).
+- **Last activity** (`lastSeenAt`): time of the last authenticated API call, written at most once per hour per user so it never adds a write to every request.
+- Both start empty for existing accounts (no backfill); the UI shows « — » and a tooltip « Pas encore mesuré ». Failing to write them MUST NOT fail the user's request.
+
+**Detail panel (click on a row or Enter on a focused row)**:
+- Side panel showing identity (name, username, e-mail, verified status, Keycloak ID as deep link per FR-admin-table-deep-links), registration / last login / last activity dates, language and units, newsletter status with consent date and the user's opt-out feedback entries (date, reasons, comment), wheel balance and transaction history.
+- Read only: no action other than the external Keycloak link.
+
+**Newsletter export**:
+- Button « Exporter les inscrits newsletter » downloads `chariot-newsletter-YYYY-MM-DD.csv` (UTF-8 with BOM, `;` separator, header row) with columns e-mail, first name, last name, language, consent date, e-mail verified.
+- Contains every account with `newsletterOptIn=true`, independent of the table's current search, filters and page. Source of truth is the Chariot account (FR-profile-gdpr); the e-mail comes from Keycloak.
+- Values starting with `=`, `+`, `-` or `@` are escaped to prevent CSV formula injection.
+
+**Data contract**:
+- Adventure API exposes `GET /admin/users` (search, filters, sort, page, limit), `GET /admin/users/:keycloakId` and `GET /admin/users/newsletter-export`, all guarded by the realm role `admin` (`@IsAdmin()`), called by the admin client through the gateway.
+- Keycloak is read with the existing service account; Keycloak user listings MAY be cached server-side for at most 60 seconds.
+
+**Accessibility**:
+- Table has column headers; sortable headers are buttons announcing the current sort (`aria-sort`); rows open the panel with mouse and keyboard, with visible focus and `cursor-pointer`.
+- Search and filters have visible labels; loading, empty (« Aucun utilisateur ») and error states are announced in text.
+- The detail panel uses the Dialog/Sheet primitive (focus trap, Escape closes, focus returns to the row). Verified/newsletter status is never conveyed by color alone.
+- Export button shows `aria-busy` while generating and a success or error toast.
+
+**Prohibitions**:
+- Any write to Keycloak or to the Chariot account from this view.
+- Exposing these endpoints without the admin role guard, or returning passwords, credentials, tokens or Keycloak internal attributes beyond those listed.
+- Exporting users who are not opted in.
+
+**Tests**:
+- Nominal: merged list returns Keycloak + Chariot fields; search on e-mail, first name and Keycloak ID finds the user; sort by registration / last login / last activity orders the whole set; export contains exactly the opted-in accounts with the listed columns.
+- Edge: Keycloak user without Chariot account appears with empty fields; empty dates sort last; `lastSeenAt` is not rewritten within the hour; `lastLoginAt` only moves forward; CSV escapes formula-like values and `;`.
+- Failure/guard: non-admin JWT receives 403 on the three endpoints; Keycloak unavailable → 502 and the page shows an error state; activity-date write failure does not fail the API call.
+
+**References**:
+- `services/admin/client/src/config/navigation.ts`
+- `services/admin/client/src/app/users/page.tsx`
+- `services/adventure/api/src/resources/admin-users/`
+- `services/adventure/api/src/resources/user/schemas/user.schema.ts` (`lastLoginAt`, `lastSeenAt`)
+- `services/adventure/api/src/resources/user/keycloak.service.ts`
+- `services/adventure/api/src/resources/user/user-activity.ts`, `user-activity.service.ts`, `user-activity.interceptor.ts`
+- `services/sso/keycloak-config.sh` (`auth_time` mapper)

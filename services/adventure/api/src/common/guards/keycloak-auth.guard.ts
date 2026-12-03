@@ -19,6 +19,7 @@ type DecodedToken = jwt.JwtPayload & {
   email?: string;
   email_verified?: boolean;
   preferred_username?: string;
+  auth_time?: number;
   realm_access?: unknown;
   resource_access?: unknown;
 };
@@ -118,6 +119,9 @@ export class KeycloakAuthGuard implements CanActivate, OnModuleInit {
         username: decoded.preferred_username,
         realm_access: decoded.realm_access,
         resource_access: decoded.resource_access,
+        // Keycloak login time, read by the activity tracker (FR-admin-user-directory)
+        authTime:
+          typeof decoded.auth_time === 'number' ? decoded.auth_time : undefined,
       };
 
       this.assertEmailVerified(context, decoded);
