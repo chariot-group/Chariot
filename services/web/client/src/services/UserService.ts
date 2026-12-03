@@ -30,7 +30,9 @@ class UserService {
      */
     async changePassword(passwordData: PasswordChangeDto): Promise<void> {
         try {
-            await apiClient().put(`${this.BASE_PATH}/me/password`, passwordData);
+            // 401 here means "wrong current password", not an expired token: never replay it,
+            // a second attempt within 1 s triggers the Keycloak brute-force lockout.
+            await apiClient().put(`${this.BASE_PATH}/me/password`, passwordData, { skipAuthRetry: true });
         } catch (error: unknown) {
             const apiError = error as { response?: { data?: { detail?: string }; status?: number } };
             // Extract error message from API response (RFC 9457 format)
