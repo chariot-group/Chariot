@@ -10,6 +10,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import {
+  shouldRefreshLastSeen,
   TOKEN_PURCHASE_CAMPAIGN_NAME,
   UserService,
 } from '@/resources/user/user.service';
@@ -245,5 +246,93 @@ describe('UserService - findPublicProfile', () => {
     await expect(service.findPublicProfile(targetId)).rejects.toBeInstanceOf(
       InternalServerErrorException,
     );
+  });
+});
+
+// @see FR-admin-business-kpis (Acquired Accounts Drill-Down)
+describe('UserService - lastSeenAt on profile load', () => {
+  let service: UserService;
+  let userModel: Record<string, jest.Mock>;
+  const keycloakId = '33333333-3333-4333-8333-333333333333';
+
+  beforeEach(async () => {
+    userModel = {
+      findOne: jest.fn(),
+      create: jest.fn(),
+      updateOne: jest.fn(),
+    };
+    const keycloakService = {
+      getUserById: jest.fn().mockResolvedValue({
+        id: keycloakId,
+        username: 'player',
+        attributes: {},
+      }),
+    };
+
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        UserService,
+        { provide: getModelToken(User.name), useValue: userModel },
+        { provide: KeycloakService, useValue: keycloakService },
+      ],
+    }).compile();
+
+    service = module.get<UserService>(UserService);
+  });
+
+  function mockUser(lastSeenAt?: Date) {
+    userModel.findOne.mockReturnValue({
+      exec: jest.fn().mockResolvedValue({
+        _id: 'mongo-id',
+        keycloakId,
+        balance: 1,
+        history: [],
+        lastSeenAt,
+      }),
+    });
+  }
+
+  it('nominal: records lastSeenAt when never seen', async () => {
+    mockUser(undefined);
+    userModel.updateOne.mockReturnValue({
+      exec: jest.fn().mockResolvedValue({}),
+    });
+
+    await service.findOne(keycloakId);
+
+    expect(userModel.updateOne).toHaveBeenCalledWith(
+      { _id: 'mongo-id' },
+      { $set: { lastSeenAt: expect.any(Date) } },
+    );
+  });
+
+  it('edge: does not rewrite lastSeenAt within 5 minutes', async () => {
+    mockUser(new Date(Date.now() - 60 * 1000));
+
+    await service.findOne(keycloakId);
+
+    expect(userModel.updateOne).not.toHaveBeenCalled();
+  });
+
+  it('failure: a lastSeenAt write error does not fail the profile request', async () => {
+    mockUser(undefined);
+    userModel.updateOne.mockReturnValue({
+      exec: jest.fn().mockRejectedValue(new Error('mongo down')),
+    });
+
+    const response = await service.findOne(keycloakId);
+
+    expect(response.data.keycloakId).toBe(keycloakId);
+  });
+
+  it('shouldRefreshLastSeen: refreshes after the throttle window', () => {
+    const now = new Date('2026-12-02T10:00:00.000Z');
+    expect(shouldRefreshLastSeen(undefined, now)).toBe(true);
+    expect(
+      shouldRefreshLastSeen(new Date('2026-12-02T09:56:00.000Z'), now),
+    ).toBe(false);
+    expect(
+      shouldRefreshLastSeen(new Date('2026-12-02T09:55:00.000Z'), now),
+    ).toBe(true);
   });
 });

@@ -396,6 +396,28 @@ describe('SessionService', () => {
             expect(mockRedis.setSessionExpiration).toHaveBeenCalledWith('sess-uuid-1', 28800);
         });
 
+        it('nominal FR-admin-business-kpis: launch stores the roster snapshot with deposited wheels', async () => {
+            const joinedAt = new Date('2024-01-01T10:00:00.000Z');
+            const participants = [
+                makeParticipant({ id: 'part-1', userId: 'user-uuid-1', characterId: null, joinedAt }),
+                makeParticipant({ id: 'part-2', userId: 'user-uuid-2', characterId: 'char-uuid-9', joinedAt }),
+            ];
+            mockPrismaSession.findFirst.mockResolvedValue(
+                makeSession({ creatorUserId: 'user-uuid-1', participants }),
+            );
+            mockPrismaSession.update.mockResolvedValue(makeSession({ status: SessionStatus.launched, expiresAt: new Date() }));
+            mockRedis.getTokens.mockResolvedValue({ 'user-uuid-1': 2 });
+
+            await service.launch('CODE123', 'user-uuid-1');
+
+            expect(mockPrismaSession.update.mock.calls[0][0].data.launchMembers).toEqual({
+                create: [
+                    { userId: 'user-uuid-1', role: 'gameMaster', characterId: null, wheelsDeposited: 2, joinedAt },
+                    { userId: 'user-uuid-2', role: 'player', characterId: 'char-uuid-9', wheelsDeposited: 0, joinedAt },
+                ],
+            });
+        });
+
         it('guard FR-session-lobby-wheel-deposit: rejects launch when deposited !== quota', async () => {
             const participants = [
                 makeParticipant({ id: 'part-1', userId: 'user-uuid-1' }),

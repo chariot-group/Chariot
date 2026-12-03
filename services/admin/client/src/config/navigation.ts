@@ -1,6 +1,7 @@
 import {
   Briefcase,
   ChartBar,
+  CalendarClock,
   Coins,
   CreditCard,
   Dices,
@@ -9,6 +10,7 @@ import {
   LayoutDashboard,
   Map,
   Tag,
+  UserPlus,
   Users,
   Wallet,
   type LucideIcon,
@@ -56,6 +58,8 @@ export const navItems: NavItem[] = [
       { href: "/business/adventure", label: "Adventure", icon: Map, type: "link" },
       { href: "/business/session", label: "Session", icon: Dices, type: "link" },
       { href: "/business/payment", label: "Paiement", icon: Coins, type: "link" },
+      { href: "/business/accounts", label: "Comptes créés", icon: UserPlus, type: "link" },
+      { href: "/business/sessions", label: "Sessions", icon: CalendarClock, type: "link" },
     ],
   },
   {
@@ -77,5 +81,6 @@ export function isNavHrefActive(href: string, pathname: string): boolean {
   if (href === "/" || href === "/business") {
     return pathname === href;
   }
-  return pathname.startsWith(href);
+  /* Segment match: `/business/session` must not light up on `/business/sessions`. */
+  return pathname === href || pathname.startsWith(`${href}/`);
 }

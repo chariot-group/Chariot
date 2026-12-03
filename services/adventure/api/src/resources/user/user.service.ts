@@ -18,6 +18,19 @@ import { AddHistoryDto } from '@/resources/user/dto/add-history.dto';
 
 export const TOKEN_PURCHASE_CAMPAIGN_NAME = 'Shop';
 
+export const LAST_SEEN_THROTTLE_MS = 5 * 60 * 1000;
+
+/** @see FR-admin-business-kpis (Acquired Accounts Drill-Down) */
+export function shouldRefreshLastSeen(
+  lastSeenAt: Date | null | undefined,
+  now: Date,
+): boolean {
+  if (!(lastSeenAt instanceof Date) || Number.isNaN(lastSeenAt.getTime())) {
+    return true;
+  }
+  return now.getTime() - lastSeenAt.getTime() >= LAST_SEEN_THROTTLE_MS;
+}
+
 @Injectable()
 export class UserService {
   private readonly logger = new Logger(UserService.name);
@@ -27,6 +40,30 @@ export class UserService {
     @InjectModel(User.name) private userModel: Model<UserDocument>,
     private readonly keycloakService: KeycloakService,
   ) {}
+
+  /**
+   * Records the last app load for the admin accounts list. Never fails the profile request.
+   * @see FR-admin-business-kpis (Acquired Accounts Drill-Down)
+   */
+  private async touchLastSeen(
+    userId: unknown,
+    lastSeenAt: Date | undefined,
+  ): Promise<void> {
+    const now = new Date();
+    if (!shouldRefreshLastSeen(lastSeenAt, now)) {
+      return;
+    }
+    try {
+      await this.userModel
+        .updateOne({ _id: userId }, { $set: { lastSeenAt: now } })
+        .exec();
+    } catch (error) {
+      this.logger.warn(
+        `Failed to update lastSeenAt: ${(error as Error).message}`,
+        this.SERVICE_NAME,
+      );
+    }
+  }
 
   async findOne(id: string): Promise<IResponse<UserInfoDto>> {
     try {
@@ -51,6 +88,7 @@ export class UserService {
           history: [],
         });
       }
+      await this.touchLastSeen(user._id, user.lastSeenAt);
       const end: number = Date.now();
 
       const data: UserInfoDto = {

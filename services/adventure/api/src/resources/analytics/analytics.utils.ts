@@ -71,3 +71,19 @@ export function median(values: number[]): number | null {
     sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
   return Math.round(value * 10) / 10;
 }
+
+/** ISO string of the most recent valid date, or null. @see FR-admin-business-kpis */
+export function latestDate(
+  ...dates: Array<Date | null | undefined>
+): string | null {
+  const valid = dates.filter(
+    (date): date is Date =>
+      date instanceof Date && !Number.isNaN(date.getTime()),
+  );
+  if (valid.length === 0) {
+    return null;
+  }
+  return new Date(
+    Math.max(...valid.map((date) => date.getTime())),
+  ).toISOString();
+}

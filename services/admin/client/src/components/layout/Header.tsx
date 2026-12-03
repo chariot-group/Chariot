@@ -10,6 +10,8 @@ const titles: Record<string, string> = {
   "/business/adventure": "KPI Adventure",
   "/business/session": "KPI Session",
   "/business/payment": "KPI Paiement",
+  "/business/accounts": "Comptes créés",
+  "/business/sessions": "Sessions lancées",
   "/business": "Dashboard business",
   "/": "Dashboard paiements",
   "/promo-codes": "Codes promo",

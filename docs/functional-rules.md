@@ -1348,6 +1348,9 @@ When adding a rule:
 - Links include an accessible indication that they open a new tab (`aria-label` with supplementary text)
 - Visible focus indicators on all interactive link elements
 
+**Pre-filtered user view**:
+- `/payments?userId={keycloakId}` opens the payments list with the user filter pre-filled from the query parameter (all statuses); clearing the filter field lists every payment again. Used by the acquired accounts list (FR-admin-business-kpis, Acquired Accounts Drill-Down)
+
 **Scope**:
 - Paiements: user Keycloak ID and Stripe order ID
 - Parrainage: user Keycloak ID
@@ -1365,6 +1368,7 @@ When adding a rule:
 - URL builder returns correct Stripe checkout session and payment intent paths
 - URL builder falls back to Stripe dashboard search for unknown ID prefixes
 - URL builder returns null when Stripe dashboard URL is missing
+- Opening `/payments?userId=X` pre-fills the user filter with X; without the parameter the filter is empty
 
 **References**:
 - `services/admin/client/src/lib/external-links.ts`
@@ -4739,7 +4743,7 @@ Each initiative tracker row carries:
 **Requirements**:
 
 **Navigation**:
-- Sidebar folder **Business** with routes `/business` (AARRR dashboard), `/business/adventure`, `/business/session`, `/business/payment`
+- Sidebar folder **Business** with routes `/business` (AARRR dashboard), `/business/adventure`, `/business/session`, `/business/payment`, `/business/accounts` (« Comptes créés », see Acquired Accounts Drill-Down) and `/business/sessions` (« Sessions », see Launched Sessions Drill-Down)
 - Existing Payment folder and `/` payment P&L dashboard remain unchanged
 - No Media, Gateway, or Keycloak KPI pages
 
@@ -4789,6 +4793,97 @@ Each initiative tracker row carries:
 - `services/payment/api/src/resources/analytics/analytics.service.ts`
 - `docs/functional-rules.md` — FR-frontend-design, FR-tooltip-accessibility, FR-user-balance-history, FR-session-lobby-wheel-deposit
 - `docs/design.md`
+
+### Acquired Accounts Drill-Down
+
+**Rule**: The Acquisition count ("Comptes créés") MUST be clickable and open the list of the accounts it counts, so the admin can inspect who signed up over the selected period.
+
+**Requirements**:
+
+- On `/business`, the Acquisition funnel step and the acquisition KPI are links to `/business/accounts`, which uses the same persisted period (see Admin KPI Period Filter Persistence) and exposes the same period controls
+- The list is drawn from the users counted as Acquisition (Adventure `User.createdAt` within the period)
+- Accounts deleted in Keycloak are **hidden by default**; a checkbox "Inclure les comptes supprimés" (unchecked by default, resets to page 1) shows them. When hidden, the page states how many were hidden, so that listed + hidden equals the funnel Acquisition count. The funnel Acquisition count itself is unchanged
+- Deletion is determined against the whole period, not per page, so pagination and total stay consistent
+- Columns: creation date, pseudo (Keycloak `username`), first name, last name, email, wheels balance (`User.balance`), last connection, games played (header « Parties jouées » with an Info tooltip: number of launched tables the account took part in, as GM or player, all time — 0 means not activated per the funnel Activation definition), purchases (total amount of `COMPLETED` payments, all time, only the amount), Keycloak ID (deep link per FR-admin-table-deep-links)
+- Last connection is the most recent of Adventure `User.lastSeenAt` (refreshed when the authenticated user loads their profile, `GET /user/me`, i.e. each app load; writes throttled to at most one every 5 minutes per user) and the `lastAccess` of the user's active Keycloak sessions (all clients, read at request time). Users with neither show "—"; a Keycloak session read failure falls back to `lastSeenAt` only
+- The purchases amount is a link to `/payments?userId={keycloakId}`, which opens the admin payments list filtered on that user (accessible name states the user and that it opens their payments)
+- Activation comes from Session and purchases from Payment; the admin UI composes them client-side for every listed account of the period, in batches (≤ 1000 user IDs per call). If any batch of Session or Payment fails, that domain's columns show "—" with a text notice; the rest of the table renders
+- Default sort: most recent creation first. Columns « Créé le » (default, descending; a click toggles to ascending), « Solde (wheels) », « Dernière connexion », « Parties jouées » and « Achats » are sortable: first click sorts descending, second ascending; empty values ("—") always come last; ties keep the most recent creation first. Sorting applies to the whole listed period, not only the visible page, and returns to page 1
+- Sorting and pagination (page size 25) are done client-side over the full period list returned by Adventure
+- Sortable headers are buttons with an accessible name, visible focus and `cursor-pointer`; the active column exposes `aria-sort`
+- Identity fields (pseudo, names, email) are read from Keycloak at request time and MUST NOT be copied into the Adventure database
+- When shown, a deleted account displays "Compte supprimé" in the identity columns. If Keycloak cannot be read, the list falls back to all period accounts with "Identité indisponible" and a text notice that deleted accounts could not be filtered; it never fails the whole list
+- Data contract: Adventure `GET /analytics/business/accounts?from&to&includeDeleted` returns every listed account of the period (response includes `total` and `deletedCount`, `null` when unknown); Session and Payment `POST /analytics/business/users-activity` with body `{ userIds }` (max 1000 UUIDs); all guarded by `@IsAdmin()`
+- Loading, empty ("Aucun compte créé sur la période") and error states are announced in text; the table has headers and a caption; pagination controls have accessible names and visible focus; a back link returns to `/business`
+
+**Prohibitions**:
+
+- Listing users outside the selected period; listed + hidden deleted accounts differing from the funnel Acquisition count
+- Showing deleted accounts when the checkbox is unchecked
+- Persisting Keycloak identity data (pseudo, names, email) in Adventure
+- Writing `lastSeenAt` on every authenticated request (only the throttled profile load)
+- Exposing the accounts or users-activity endpoints without the admin role guard
+
+**Tests**:
+
+- Nominal: the endpoint returns users created in the period, newest first, with balance, last connection (max of `lastSeenAt` and Keycloak session `lastAccess`) and Keycloak identity fields, deleted accounts are excluded by default with `deletedCount` reported, and `total` equals the acquisition count with `includeDeleted=true`; users-activity returns launched-table counts (Session) and completed purchase count/total (Payment) per requested user
+- Edge: empty period returns `total: 0` and an empty list; with `includeDeleted=true` a user deleted in Keycloak returns "deleted" identity; sorting by purchases puts accounts whose Payment data failed last and keeps creation order on ties; users-activity returns zeros for unknown users; `lastSeenAt` is not rewritten within 5 minutes
+- Failure: non-admin JWT receives 403; a Keycloak failure returns all period accounts as "unavailable" with `deletedCount: null`; users-activity rejects more than 1000 or non-UUID IDs (400)
+
+**References**:
+
+- `services/adventure/api/src/resources/analytics/analytics.controller.ts`
+- `services/adventure/api/src/resources/analytics/analytics.service.ts`
+- `services/adventure/api/src/resources/user/keycloak.service.ts`
+- `services/adventure/api/src/resources/user/user.service.ts`
+- `services/session/api/src/resources/analytics/analytics.service.ts`
+- `services/payment/api/src/resources/analytics/analytics.service.ts`
+- `services/admin/client/src/app/business/accounts/page.tsx`
+- `services/admin/client/src/app/business/page.tsx`
+- `services/admin/client/src/lib/acquiredAccounts.ts`
+
+### Launched Sessions Drill-Down
+
+**Rule**: The admin MUST be able to list the launched sessions of the selected period, open the detail of each one (members, role, character played, wheels deposited by whom, duration), and find every session a given account took part in from the acquired accounts list.
+
+**Requirements**:
+
+- **List** `/business/sessions`: sessions with `launchedAt` within the persisted period (see Admin KPI Period Filter Persistence), status `launched` or `closed`; lobby-only sessions (`activated`, never launched) are excluded. Same period controls as the other Business pages
+- List columns: launch date, campaign name, GM (pseudo), participant count at launch, duration, end state, total wheels deposited. Default sort: most recent launch first; « Lancée le », « Durée » and « Participants » are sortable (same sort behavior as the accounts list); client-side pagination (page size 25)
+- **Account filter**: `/business/sessions?userId={keycloakId}` lists the sessions that account took part in (as GM or player), **all time** (period ignored while the filter is set), and shows a removable chip naming the account. In the acquired accounts list, the « Parties jouées » count is a link to this filtered view (accessible name states the account and that it opens their sessions); a count of 0 stays plain text
+- **Detail** `/business/sessions/{id}`: header with code, campaign, GM, created / launched / ended dates, duration and end state; a members table with pseudo, role (« MJ » / « Joueur »), character played, wheels deposited, joined at, and presence (« Jusqu'à la fin » / « Parti en cours de session »). Each pseudo links to `/business/sessions?userId=…` and the Keycloak ID column follows FR-admin-table-deep-links. Back link returns to the list, keeping the filter
+- **Duration** = end − `launchedAt`, where end is `deletedAt` for `closed` sessions and now for `launched` ones (shown « en cours »). **End state**: « En cours », « Fermée par le MJ », or « Expirée (8 h) » (closed with `deletedAt` ≥ `expiresAt`)
+- **Launch roster snapshot**: at launch, Session persists, in the same write that sets `launchedAt`, an immutable snapshot of each participant: `userId`, role (GM = `creatorUserId`), `characterId`, wheels deposited (from the Redis deposit map read by the launch gate), `joinedAt`. Members and wheels in the admin views come from this snapshot, so members who leave after launch remain listed (marked as left). The character played is the participant's current `characterId` when still present, otherwise the snapshot one; when it differs from the launch character, both are shown
+- Sessions launched before the snapshot existed: members come from the current participant rows, wheels show « Non enregistré » (never inferred), and a text notice explains it
+- Pseudos (Keycloak `username`), character names and campaign names are resolved at request time by Adventure from IDs and MUST NOT be copied into Session. Deleted account → « Compte supprimé »; deleted character → « Personnage supprimé »; no character → « — »; resolution failure → raw ID with a text notice, the table still renders
+- Data contract: Session `GET /analytics/business/sessions?from&to` and `?userId`, `GET /analytics/business/sessions/{id}`; Adventure `POST /analytics/business/lookup` with body `{ userIds, characterIds, campaignIds }` (≤ 1000 IDs per list, UUIDs / ObjectIds validated); all guarded by `@IsAdmin()`
+- The snapshot write MUST NOT change launch behavior, the wheel quota gate, WebSocket events or payloads (FR-session-lobby-wheel-deposit, FR-session-websocket-lifecycle)
+- Accessibility: tables have headers and a caption; sortable headers expose `aria-sort`; links and chips have accessible names, visible focus and `cursor-pointer`; loading, empty (« Aucune session lancée sur la période ») and error states are announced in text
+
+**Prohibitions**:
+
+- Listing sessions that were never launched
+- Inferring past wheel deposits from balance history or quota when no snapshot exists
+- Persisting Keycloak identity, character or campaign names in the Session database
+- Exposing these endpoints without the admin role guard
+
+**Tests**:
+
+- Nominal: launch stores the snapshot with roles, characters and the deposit map; the list returns period sessions newest first with duration and end state; the `userId` filter returns sessions where the user is GM or snapshot/current participant
+- Edge: a member who left after launch still appears as left; a pre-snapshot session shows « Non enregistré »; an expired session reports « Expirée (8 h) » and a ~8 h duration; a character changed mid-session shows both; empty period returns an empty list
+- Failure: non-admin JWT receives 403; unknown session id returns 404; launch rejected by the quota gate writes no snapshot; lookup rejects more than 1000 IDs (400); a lookup failure keeps the table with raw IDs and a notice
+
+**References**:
+
+- `services/session/api/prisma/schema.prisma`
+- `services/session/api/src/resources/session/session.service.ts`
+- `services/session/api/src/resources/analytics/analytics.service.ts`
+- `services/adventure/api/src/resources/analytics/analytics.service.ts`
+- `services/admin/client/src/app/business/sessions/page.tsx`
+- `services/admin/client/src/app/business/sessions/[id]/page.tsx`
+- `services/admin/client/src/app/business/accounts/page.tsx`
+- `services/admin/client/src/config/navigation.ts`
+- `docs/functional-rules.md` — FR-session-lobby-wheel-deposit, FR-session-websocket-lifecycle, FR-admin-table-deep-links
 
 ### Admin KPI Period Filter Persistence (formerly FR-admin-kpi-period-persistence)
 

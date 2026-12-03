@@ -2,13 +2,22 @@ import {
     Injectable,
     Logger,
     InternalServerErrorException,
+    NotFoundException,
 } from '@nestjs/common';
 import { ParticipantStatus, SessionStatus } from '@prisma/client';
 import { PrismaService } from '@/prisma/prisma.service';
 import {
+    AdminSessionDetail,
+    AdminSessionSummary,
     Period,
     SessionBusinessAnalytics,
+    SessionUserActivity,
 } from '@/resources/analytics/analytics.types';
+import {
+    DrillDownSessionRow,
+    toSessionDetail,
+    toSessionSummary,
+} from '@/resources/analytics/session-drilldown';
 import {
     bucketCounts,
     inRange,
@@ -35,6 +44,120 @@ export class AnalyticsService {
     private readonly SERVICE_NAME = AnalyticsService.name;
 
     constructor(private readonly prisma: PrismaService) {}
+
+    /**
+     * Launched tables played (any role, all time) per requested user, in request order.
+     * @see FR-admin-business-kpis (Acquired Accounts Drill-Down)
+     */
+    async getUsersActivity(userIds: string[]): Promise<{ users: SessionUserActivity[] }> {
+        const unique = [...new Set(userIds)];
+        if (unique.length === 0) {
+            return { users: [] };
+        }
+        try {
+            /* Participants actuels + membres de la photo de lancement (partis en cours de session). */
+            const [participants, launchMembers] = await Promise.all([
+                this.prisma.sessionParticipant.findMany({
+                    where: { userId: { in: unique }, session: { launchedAt: { not: null } } },
+                    select: { userId: true, sessionId: true },
+                }),
+                this.prisma.sessionLaunchMember.findMany({
+                    where: { userId: { in: unique } },
+                    select: { userId: true, sessionId: true },
+                }),
+            ]);
+            const sessionsByUser = new Map<string, Set<string>>();
+            for (const row of [...participants, ...launchMembers]) {
+                const set = sessionsByUser.get(row.userId) ?? new Set<string>();
+                set.add(row.sessionId);
+                sessionsByUser.set(row.userId, set);
+            }
+
+            return {
+                users: unique.map((userId) => ({
+                    userId,
+                    launchedTables: sessionsByUser.get(userId)?.size ?? 0,
+                })),
+            };
+        } catch (error) {
+            this.logger.error(
+                `Failed to compute users activity: ${(error as Error).message}`,
+                undefined,
+                this.SERVICE_NAME,
+            );
+            throw new InternalServerErrorException('Unable to compute users activity');
+        }
+    }
+
+    private static readonly DRILLDOWN_INCLUDE = {
+        participants: { select: { userId: true, characterId: true, joinedAt: true } },
+        launchMembers: {
+            select: { userId: true, role: true, characterId: true, wheelsDeposited: true, joinedAt: true },
+        },
+    } as const;
+
+    /**
+     * Sessions lancées de la période, ou toutes celles d'un compte quand `userId` est fourni.
+     * @see FR-admin-business-kpis (Launched Sessions Drill-Down)
+     */
+    async listLaunchedSessions(params: {
+        from?: Date;
+        to?: Date;
+        userId?: string;
+    }): Promise<{ sessions: AdminSessionSummary[] }> {
+        try {
+            const range = resolveDateRange(params.from, params.to);
+            const where = params.userId
+                ? {
+                      launchedAt: { not: null },
+                      OR: [
+                          { creatorUserId: params.userId },
+                          { participants: { some: { userId: params.userId } } },
+                          { launchMembers: { some: { userId: params.userId } } },
+                      ],
+                  }
+                : { launchedAt: { gte: range.from, lte: range.to } };
+            const rows = (await this.prisma.session.findMany({
+                where: {
+                    ...where,
+                    status: { in: [SessionStatus.launched, SessionStatus.closed] },
+                },
+                include: AnalyticsService.DRILLDOWN_INCLUDE,
+                orderBy: { launchedAt: 'desc' },
+            })) as DrillDownSessionRow[];
+            const now = new Date();
+            return { sessions: rows.map((row) => toSessionSummary(row, now)) };
+        } catch (error) {
+            this.logger.error(
+                `Failed to list launched sessions: ${(error as Error).message}`,
+                undefined,
+                this.SERVICE_NAME,
+            );
+            throw new InternalServerErrorException('Unable to list launched sessions');
+        }
+    }
+
+    /** @see FR-admin-business-kpis (Launched Sessions Drill-Down) */
+    async getLaunchedSession(id: string): Promise<AdminSessionDetail> {
+        let row: DrillDownSessionRow | null;
+        try {
+            row = (await this.prisma.session.findUnique({
+                where: { id },
+                include: AnalyticsService.DRILLDOWN_INCLUDE,
+            })) as DrillDownSessionRow | null;
+        } catch (error) {
+            this.logger.error(
+                `Failed to read session ${id}: ${(error as Error).message}`,
+                undefined,
+                this.SERVICE_NAME,
+            );
+            throw new InternalServerErrorException('Unable to read session');
+        }
+        if (!row || !row.launchedAt || row.status === SessionStatus.activated) {
+            throw new NotFoundException(`Launched session ${id} not found`);
+        }
+        return toSessionDetail(row);
+    }
 
     async getBusiness(
         period: Period,

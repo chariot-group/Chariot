@@ -5,7 +5,10 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '@/prisma/prisma.service';
 import { PaymentStatus } from '@prisma/client';
-import { PaymentBusinessAnalytics } from '@/resources/analytics/business-analytics.types';
+import {
+    PaymentBusinessAnalytics,
+    PaymentUserActivity,
+} from '@/resources/analytics/business-analytics.types';
 
 export type Period = 'daily' | 'weekly' | 'monthly';
 
@@ -82,6 +85,41 @@ export class AnalyticsService {
     private readonly SERVICE_NAME = AnalyticsService.name;
 
     constructor(private readonly prisma: PrismaService) { }
+
+    /**
+     * Completed purchases (count and total paid, all time) per requested user, in request order.
+     * @see FR-admin-business-kpis (Acquired Accounts Drill-Down)
+     */
+    async getUsersActivity(userIds: string[]): Promise<{ users: PaymentUserActivity[] }> {
+        const unique = [...new Set(userIds)];
+        if (unique.length === 0) {
+            return { users: [] };
+        }
+        try {
+            const groups = await this.prisma.payment.groupBy({
+                by: ['userId'],
+                where: { userId: { in: unique }, status: PaymentStatus.COMPLETED },
+                _count: { _all: true },
+                _sum: { finalAmount: true },
+            });
+            const byUser = new Map(groups.map((group) => [group.userId, group]));
+
+            return {
+                users: unique.map((userId) => {
+                    const group = byUser.get(userId);
+                    return {
+                        userId,
+                        purchases: group?._count._all ?? 0,
+                        totalSpentCents: group?._sum.finalAmount ?? 0,
+                    };
+                }),
+            };
+        } catch (error) {
+            const err = error as Error;
+            this.logger.error(`Failed to compute users activity: ${err.message}`, err.stack, this.SERVICE_NAME);
+            throw new InternalServerErrorException('Unable to compute users activity');
+        }
+    }
 
     async getDashboard(
         period: Period,

@@ -76,3 +76,40 @@ describe('FR-admin-business-kpis — Payment AnalyticsService.getDashboard still
     expect(PaymentStatus.COMPLETED).toBe('COMPLETED');
   });
 });
+
+describe('FR-admin-business-kpis — Payment AnalyticsService.getUsersActivity', () => {
+    const groupBy = jest.fn();
+    const service = new AnalyticsService({ payment: { groupBy } } as never);
+
+    beforeEach(() => groupBy.mockReset());
+
+    it('nominal: returns completed purchase count and total per user', async () => {
+        groupBy.mockResolvedValue([
+            { userId: 'u1', _count: { _all: 2 }, _sum: { finalAmount: 1500 } },
+        ]);
+
+        const result = await service.getUsersActivity(['u1', 'u2']);
+
+        expect(result.users).toEqual([
+            { userId: 'u1', purchases: 2, totalSpentCents: 1500 },
+            { userId: 'u2', purchases: 0, totalSpentCents: 0 },
+        ]);
+        expect(groupBy.mock.calls[0][0].where).toEqual({
+            userId: { in: ['u1', 'u2'] },
+            status: PaymentStatus.COMPLETED,
+        });
+    });
+
+    it('edge: empty input skips the query', async () => {
+        expect(await service.getUsersActivity([])).toEqual({ users: [] });
+        expect(groupBy).not.toHaveBeenCalled();
+    });
+
+    it('failure: wraps repository errors', async () => {
+        groupBy.mockRejectedValue(new Error('db down'));
+
+        await expect(service.getUsersActivity(['u1'])).rejects.toBeInstanceOf(
+            InternalServerErrorException,
+        );
+    });
+});
