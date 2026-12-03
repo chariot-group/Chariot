@@ -745,6 +745,30 @@
       "cancelUpdate": "Annuler",
       "formLabel": "Formulaire de modification du profil"
     },
+    "newsletter": {
+      "sectionLabel": "E-mails",
+      "switchLabel": "Recevoir la newsletter",
+      "subscribedToast": "Vous êtes inscrit·e à la newsletter.",
+      "unsubscribedToast": "Vous êtes désinscrit·e de la newsletter.",
+      "errorToast": "Impossible de mettre à jour votre inscription à la newsletter. Réessayez.",
+      "unsubscribeTitle": "Se désinscrire de la newsletter ?",
+      "unsubscribeDescription": "Vous ne recevrez plus la newsletter de Chariot. Vous pourrez vous réinscrire à tout moment depuis votre profil.",
+      "reasonsLegend": "Pourquoi ? (facultatif)",
+      "reasons": {
+        "too-many-emails": "Je reçois trop d'e-mails",
+        "not-relevant": "Le contenu ne m'intéresse pas",
+        "never-subscribed": "Je ne me suis pas inscrit·e",
+        "no-longer-using": "Je n'utilise plus Chariot",
+        "other": "Autre (précisez)"
+      },
+      "otherLabel": "Précisez la raison",
+      "errors": {
+        "otherRequired": "Précisez la raison ou décochez « Autre ».",
+        "otherTooLong": "{max} caractères maximum."
+      },
+      "cancel": "Annuler",
+      "confirmUnsubscribe": "Me désinscrire"
+    },
     "referral": {
       "yourCode": "Lien de parrainage",
       "tiersProgressAriaLabel": "Progression des paliers de parrainage",
@@ -881,6 +905,7 @@
       "url": "URL invalide",
       "uuid": "UUID invalide"
     },
+    "personName": "Uniquement des lettres, espaces, apostrophes et traits d'union (1 à 50 caractères)",
     "notMultipleOf": "Le nombre doit être un multiple de {multipleOf}",
     "abilityCounterOrder": "L'utilisation actuelle ne peut pas dépasser le plafond.",
     "classLevelTotalsVsGlobalHitDice": "Le total des niveaux de classe ({total}) dépasse le niveau global ({global}). Corrigez les niveaux de classe ou le niveau global — l’erreur est indiquée sur les dés restants.",
@@ -2037,5 +2062,38 @@
     "description": "Cette campagne ne contient encore aucun personnage. Créez un groupe, puis ajoutez-y vos personnages.",
     "createGroup": "Créer un groupe",
     "createCharacter": "Créer un personnage"
+  },
+  "AccountGate": {
+    "stepIndicator": "Étape {current} sur {total}",
+    "logout": "Se déconnecter",
+    "name": {
+      "title": "Compte irrégulier",
+      "description": "Les règles sur les prénoms et noms ont évolué : seuls les lettres, espaces, apostrophes et traits d'union sont désormais acceptés. Corrigez les informations ci-dessous pour retrouver l'accès à votre compte.",
+      "submit": "Enregistrer et continuer",
+      "saving": "Enregistrement…"
+    },
+    "email": {
+      "title": "Validez votre adresse e-mail",
+      "description": "La validation de l'adresse e-mail est obligatoire pour tous les comptes Chariot : elle protège votre compte et nous permet de vous joindre. Tant qu'elle n'est pas validée, l'accès à Chariot reste bloqué.",
+      "address": "Adresse à valider",
+      "editAddress": "Modifier l'adresse e-mail",
+      "sentTo": "E-mail de validation envoyé à",
+      "send": "M'envoyer l'e-mail de validation",
+      "sendIn": "M'envoyer l'e-mail de validation ({seconds} s)",
+      "resend": "Renvoyer l'e-mail",
+      "resendIn": "Renvoyer l'e-mail ({seconds} s)",
+      "sending": "Envoi…",
+      "saveAddress": "Enregistrer et envoyer",
+      "cancelChange": "Annuler",
+      "feedback": {
+        "sent": "E-mail envoyé à {email}. Ouvrez le lien qu'il contient, puis revenez ici. Pensez à vérifier vos indésirables.",
+        "cooldown": "Un e-mail vient déjà d'être envoyé. Patientez avant d'en demander un nouveau.",
+        "failed": "L'envoi de l'e-mail a échoué. Réessayez dans quelques instants."
+      },
+      "toast": {
+        "validated": "Adresse e-mail validée",
+        "changedAndValidated": "Adresse e-mail modifiée et validée"
+      }
+    }
   }
 }

@@ -2,6 +2,7 @@ import {
   Briefcase,
   ChartBar,
   Coins,
+  Contact,
   CreditCard,
   Dices,
   Heart,
@@ -9,6 +10,7 @@ import {
   LayoutDashboard,
   Map,
   Tag,
+  UserRound,
   Users,
   Wallet,
   type LucideIcon,
@@ -57,6 +59,12 @@ export const navItems: NavItem[] = [
       { href: "/business/session", label: "Session", icon: Dices, type: "link" },
       { href: "/business/payment", label: "Paiement", icon: Coins, type: "link" },
     ],
+  },
+  {
+    label: "Utilisateurs",
+    icon: UserRound,
+    type: "folder",
+    children: [{ href: "/users", label: "Annuaire", icon: Contact, type: "link" }],
   },
   {
     label: "Paiement",

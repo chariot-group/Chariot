@@ -39,8 +39,11 @@ export default function ProfileGdprActions() {
   const handleExport = async () => {
     setIsExporting(true);
     try {
-      const freshUser = await userService.getCurrentUser();
-      const payload = buildProfileExportPayload(freshUser);
+      const [freshUser, newsletterFeedback] = await Promise.all([
+        userService.getCurrentUser(),
+        userService.getNewsletterFeedback(),
+      ]);
+      const payload = buildProfileExportPayload(freshUser, new Date(), newsletterFeedback);
       const blob = new Blob([serializeProfileExportPayload(payload)], {
         type: "application/json;charset=utf-8",
       });

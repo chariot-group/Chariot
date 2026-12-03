@@ -62,6 +62,26 @@ export class User {
   })
   @Prop({ type: Boolean, required: false, default: false })
   showBothUnits?: boolean;
+
+  /** Newsletter consent, source of truth for any mailing tool (FR-profile-gdpr). */
+  @Prop({ type: Boolean, required: false, default: false })
+  newsletterOptIn?: boolean;
+
+  /** Date of the last newsletter consent change; null when never opted in. */
+  @Prop({ type: Date, required: false, default: null })
+  newsletterConsentAt?: Date | null;
+
+  /** Last verification e-mail sent, for the resend cooldown (FR-user-email-verification). */
+  @Prop({ type: Date, required: false })
+  verificationEmailSentAt?: Date;
+
+  /** Last Keycloak authentication time (`auth_time`) seen on an API call (FR-admin-user-directory). */
+  @Prop({ type: Date, required: false, default: null })
+  lastLoginAt?: Date | null;
+
+  /** Last authenticated API call, written at most once per hour (FR-admin-user-directory). */
+  @Prop({ type: Date, required: false, default: null })
+  lastSeenAt?: Date | null;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

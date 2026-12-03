@@ -1,7 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 import { muteReleaseNotes, waitForPostLoginLanding } from "@/auth";
 import { env, testUser } from "@/env";
-import { deleteKeycloakAccount, hasKeycloakAdmin, temporaryAccountData, type TemporaryAccount } from "@/keycloak";
+import {
+  deleteKeycloakAccount,
+  findKeycloakUserId,
+  hasKeycloakAdmin,
+  temporaryAccountData,
+  type TemporaryAccount,
+} from "@/keycloak";
 
 /**
  * Création de compte via la page d'inscription Keycloak (thème Chariot, `registrationAllowed`).
@@ -55,6 +61,53 @@ test.describe("Inscription", () => {
         await expect(page.getByLabel("Email address")).toHaveText(account.email);
       });
     } finally {
+      await deleteKeycloakAccount(account.username);
+    }
+  });
+
+  test("l'identifiant passe en minuscules pendant la saisie", async ({ page }) => {
+    // FR-user-profile-keycloak, « Username rules » : Keycloak stocke l'identifiant en minuscules.
+    await openRegistrationPage(page);
+    const username = page.locator("#username");
+
+    await test.step("une majuscule tapée devient une minuscule", async () => {
+      await username.pressSequentially("Elvis");
+      await expect(username).toHaveValue("elvis");
+    });
+
+    await test.step("un collage est converti et le curseur reste en place", async () => {
+      await username.fill("JoHn_DOE");
+      await expect(username).toHaveValue("john_doe");
+      await username.evaluate((el: HTMLInputElement) => el.setSelectionRange(4, 4));
+      await page.keyboard.type("X");
+      await expect(username).toHaveValue("johnx_doe");
+      await expect.poll(() => username.evaluate((el: HTMLInputElement) => el.selectionStart)).toBe(5);
+    });
+  });
+
+  test("sans JavaScript, Keycloak enregistre quand même l'identifiant en minuscules", async ({ page, browser }) => {
+    test.skip(!hasKeycloakAdmin(), "KEYCLOAK_ADMIN_* requis pour lire puis supprimer le compte créé");
+    const account = temporaryAccountData("casse");
+    const typed = account.username.toUpperCase();
+
+    // URL d'autorisation obtenue avec JS, rejouée en page d'inscription dans un contexte sans JS.
+    await page.goto(`/${env.locale}`);
+    await page.waitForURL((url) => url.href.startsWith(env.keycloakUrl), { timeout: 30_000 });
+    const registrationUrl = page
+      .url()
+      .replace("/protocol/openid-connect/auth?", "/protocol/openid-connect/registrations?");
+    const noScript = await browser.newContext({ javaScriptEnabled: false });
+
+    try {
+      const raw = await noScript.newPage();
+      await raw.goto(registrationUrl);
+      await raw.locator("#username").fill(typed);
+      await expect(raw.locator("#username")).toHaveValue(typed);
+      await fillRegistrationForm(raw, { ...account, username: typed });
+
+      await expect.poll(() => findKeycloakUserId(account.username), { timeout: 15_000 }).toBeDefined();
+    } finally {
+      await noScript.close();
       await deleteKeycloakAccount(account.username);
     }
   });

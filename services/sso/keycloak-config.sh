@@ -86,6 +86,32 @@ echo "Configuring SMTP for chariot realm..."
 
 echo "SMTP configuration completed"
 
+echo "Enabling e-mail verification for new accounts..."
+# Two-step registration (FR-user-email-verification): VERIFY_EMAIL is a default required action, so
+# every new account must confirm its address in the SSO before a token is issued. The realm-wide
+# verifyEmail login check stays off: existing unverified accounts get the in-app gate step instead.
+/opt/keycloak/bin/kcadm.sh update authentication/required-actions/VERIFY_EMAIL -r chariot \
+  -s enabled=true \
+  -s defaultAction=true
+/opt/keycloak/bin/kcadm.sh update realms/chariot -s verifyEmail=false
+
+# Keycloak 26.8 moves the password after the e-mail verification once VERIFY_EMAIL is active. Chariot
+# keeps it on the registration form (step 1 of 2), through the Password Validation execution config.
+PASSWORD_EXECUTION_JSON=$(/opt/keycloak/bin/kcadm.sh get authentication/flows/registration/executions -r chariot \
+  | tr -d '\n' | grep -o '{[^{}]*"providerId" : "registration-password-action"[^{}]*}')
+PASSWORD_EXECUTION_ID=$(echo "$PASSWORD_EXECUTION_JSON" | grep -o '"id" : "[^"]*"' | head -1 | cut -d'"' -f4)
+PASSWORD_CONFIG_ID=$(echo "$PASSWORD_EXECUTION_JSON" | grep -o '"authenticationConfig" : "[^"]*"' | cut -d'"' -f4)
+if [ -z "$PASSWORD_EXECUTION_ID" ]; then
+  echo "Warning: registration Password Validation execution not found"
+elif [ -n "$PASSWORD_CONFIG_ID" ]; then
+  /opt/keycloak/bin/kcadm.sh update authentication/config/${PASSWORD_CONFIG_ID} -r chariot \
+    -s 'config.always_set_password_on_register_form=true'
+else
+  /opt/keycloak/bin/kcadm.sh create authentication/executions/${PASSWORD_EXECUTION_ID}/config -r chariot \
+    -s alias=chariot-registration-password \
+    -s 'config.always_set_password_on_register_form=true'
+fi
+
 echo "Enabling user profile for chariot realm..."
 /opt/keycloak/bin/kcadm.sh update realms/chariot \
   -s 'attributes.userProfileEnabled=true'
@@ -132,8 +158,11 @@ cat > /tmp/user-profile-update.json <<'PROFILE_EOF'
       "name": "firstName",
       "displayName": "${firstName}",
       "validations": {
-        "length": { "max": 255 },
-        "person-name-prohibited-characters": {}
+        "length": { "min": 1, "max": 50 },
+        "pattern": {
+          "pattern": "^\\p{L}[\\p{L}\\p{M}]*(?:[ '\u2019-]\\p{L}[\\p{L}\\p{M}]*)*$",
+          "error-message": "error-person-name"
+        }
       },
       "required": {
         "roles": ["user"]
@@ -148,8 +177,11 @@ cat > /tmp/user-profile-update.json <<'PROFILE_EOF'
       "name": "lastName",
       "displayName": "${lastName}",
       "validations": {
-        "length": { "max": 255 },
-        "person-name-prohibited-characters": {}
+        "length": { "min": 1, "max": 50 },
+        "pattern": {
+          "pattern": "^\\p{L}[\\p{L}\\p{M}]*(?:[ '\u2019-]\\p{L}[\\p{L}\\p{M}]*)*$",
+          "error-message": "error-person-name"
+        }
       },
       "required": {
         "roles": ["user"]
@@ -170,6 +202,19 @@ cat > /tmp/user-profile-update.json <<'PROFILE_EOF'
         "edit": ["admin", "user"]
       },
       "multivalued": false
+    },
+    {
+      "name": "newsletterOptIn",
+      "displayName": "${register.newsletter}",
+      "validations": {
+        "options": { "options": ["true", "false"] }
+      },
+      "annotations": {},
+      "permissions": {
+        "view": ["admin", "user"],
+        "edit": ["admin", "user"]
+      },
+      "multivalued": false
     }
   ],
   "groups": [
@@ -182,7 +227,8 @@ cat > /tmp/user-profile-update.json <<'PROFILE_EOF'
 }
 PROFILE_EOF
 
-echo "Updating user profile with avatar attribute..."
+echo "Updating user profile with avatar and newsletter attributes..."
+# newsletterOptIn: registration choice, copied by the API on first connection (FR-profile-gdpr).
 /opt/keycloak/bin/kcadm.sh update realms/chariot/users/profile -f /tmp/user-profile-update.json
 
 echo "User profile configuration completed!"
@@ -216,6 +262,21 @@ else
     -s protocolMapper=oidc-sub-mapper \
     -s 'config={"claim.name":"sub","jsonType.label":"String","id.token.claim":"true","access.token.claim":"true","userinfo.token.claim":"true"}'
   echo "Sub mapper created successfully"
+fi
+
+echo "Configuring 'auth_time' mapper for OpenID scope..."
+# Login time in the access token, read by the admin user directory (FR-admin-user-directory).
+# The realm has no Keycloak 'basic' scope, which normally carries this claim.
+if /opt/keycloak/bin/kcadm.sh get client-scopes/${OPENID_SCOPE_ID}/protocol-mappers/models -r chariot | grep -q '"name" : "auth_time"'; then
+  echo "auth_time mapper already exists in OpenID scope"
+else
+  echo "Creating auth_time mapper..."
+  /opt/keycloak/bin/kcadm.sh create client-scopes/${OPENID_SCOPE_ID}/protocol-mappers/models -r chariot \
+    -s name=auth_time \
+    -s protocol=openid-connect \
+    -s protocolMapper=oidc-usersessionmodel-note-mapper \
+    -s 'config={"user.session.note":"AUTH_TIME","claim.name":"auth_time","jsonType.label":"long","id.token.claim":"true","access.token.claim":"true","introspection.token.claim":"true"}'
+  echo "auth_time mapper created successfully"
 fi
 
 echo "Assigning OpenID scope to chariot-app client..."

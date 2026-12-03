@@ -14,12 +14,15 @@ export async function loginThroughKeycloak(page: Page, role: Role, slot: number)
 /**
  * Même parcours que `loginThroughKeycloak`, pour un compte quelconque (ex. compte jetable).
  * `landingPath` : page ouverte avant le SSO (ex. `/fr?ref=CODE`, lien de parrainage).
+ * `waitForLanding: false` : attend seulement le retour sur l'app (compte bloqué par la porte
+ * de validation d'e-mail, qui n'atteint pas de page d'atterrissage).
  */
 export async function loginWithCredentials(
   page: Page,
   username: string,
   password: string,
   landingPath = `/${env.locale}`,
+  { waitForLanding = true }: { waitForLanding?: boolean } = {},
 ): Promise<void> {
   await page.goto(landingPath);
   await page.waitForURL((url) => url.href.startsWith(env.keycloakUrl), { timeout: 30_000 });
@@ -28,7 +31,11 @@ export async function loginWithCredentials(
   await page.locator("#password").fill(password);
   await page.locator("#kc-login").click();
 
-  await waitForPostLoginLanding(page);
+  if (waitForLanding) {
+    await waitForPostLoginLanding(page);
+  } else {
+    await page.waitForURL((url) => url.href.startsWith(env.webUrl), { timeout: 30_000 });
+  }
 }
 
 /**

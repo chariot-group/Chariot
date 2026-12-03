@@ -111,6 +111,21 @@ async function createUser(adminToken: string, user: NewUser): Promise<string> {
   return userId;
 }
 
+/**
+ * Existing accounts may predate the name rules or the e-mail migration: bring them back to a
+ * usable state (valid names, verified address, no pending Keycloak action), or the account gate
+ * blocks every scenario (FR-user-profile-keycloak, FR-user-email-verification).
+ */
+async function normalizeExistingUser(adminToken: string, userId: string, user: NewUser): Promise<void> {
+  const { email, firstName, lastName } = user;
+  const normalize = await fetch(`${adminBase()}/users/${userId}`, {
+    method: "PUT",
+    headers: adminHeaders(adminToken),
+    body: JSON.stringify({ email, firstName, lastName, emailVerified: true, requiredActions: [] }),
+  });
+  if (!normalize.ok) throw new Error(`Mise à jour de ${user.username} impossible (HTTP ${normalize.status})`);
+}
+
 async function setPassword(adminToken: string, userId: string, username: string, password: string): Promise<void> {
   const reset = await fetch(`${adminBase()}/users/${userId}/reset-password`, {
     method: "PUT",
@@ -128,7 +143,9 @@ export async function ensureTestUser(role: Role, slot: number): Promise<void> {
   if (!hasKeycloakAdmin()) return;
   const adminToken = await getAdminToken();
   const user = testUser(role, slot);
-  const userId = (await findUserId(adminToken, user.username)) ?? (await createUser(adminToken, user));
+  const existingId = await findUserId(adminToken, user.username);
+  const userId = existingId ?? (await createUser(adminToken, user));
+  if (existingId) await normalizeExistingUser(adminToken, existingId, user);
   await setPassword(adminToken, userId, user.username, env.password);
 }
 
@@ -207,4 +224,87 @@ export async function deleteKeycloakAccount(username: string): Promise<void> {
     headers: adminHeaders(adminToken),
   });
   if (!deleted.ok) throw new Error(`Suppression de ${username} impossible (HTTP ${deleted.status})`);
+}
+
+export type DisposableUser = { id: string; username: string; email: string; password: string };
+
+async function adminFetch(path: string, init: RequestInit = {}): Promise<Response> {
+  const token = await getAdminToken();
+  return fetch(`${adminBase()}${path}`, {
+    ...init,
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", ...(init.headers ?? {}) },
+  });
+}
+
+/** Mot de passe aléatoire conforme à la politique (jamais affiché, propre à chaque compte jetable). */
+function randomPassword(): string {
+  return `E2e-${crypto.randomUUID()}-Aa1!`;
+}
+
+/**
+ * Compte jetable, comme un compte existant d'avant les règles : aucune action Keycloak en attente.
+ * `emailVerified: false` reproduit un compte migré (FR-user-email-verification).
+ */
+export async function createDisposableUser(options: { emailVerified: boolean }): Promise<DisposableUser> {
+  const suffix = Date.now().toString(36);
+  const username = `e2e-tmp-${suffix}`;
+  const email = `${username}@e2e.chariot.test`;
+  const password = randomPassword();
+  const created = await adminFetch("/users", {
+    method: "POST",
+    body: JSON.stringify({
+      username,
+      email,
+      firstName: "Test",
+      lastName: "Jetable",
+      enabled: true,
+      emailVerified: options.emailVerified,
+      requiredActions: [],
+      credentials: [{ type: "password", value: password, temporary: false }],
+    }),
+  });
+  if (created.status !== 201) throw new Error(`Création de ${username} impossible (HTTP ${created.status})`);
+  const id = created.headers.get("location")?.split("/").pop();
+  if (!id) throw new Error(`Identifiant Keycloak introuvable pour ${username}`);
+  // VERIFY_EMAIL is a default action for every new account: drop it, like a migrated account.
+  const cleared = await adminFetch(`/users/${id}`, { method: "PUT", body: JSON.stringify({ requiredActions: [] }) });
+  if (!cleared.ok) throw new Error(`Actions requises de ${username} non retirées (HTTP ${cleared.status})`);
+  return { id, username, email, password };
+}
+
+/** Représentation complète (attributs compris). */
+export async function getKeycloakUser(id: string): Promise<{ emailVerified?: boolean; attributes?: Record<string, string[]> }> {
+  const response = await adminFetch(`/users/${id}`);
+  if (!response.ok) throw new Error(`Lecture de l'utilisateur ${id} impossible (HTTP ${response.status})`);
+  return response.json();
+}
+
+export async function findKeycloakUserId(username: string): Promise<string | undefined> {
+  const response = await adminFetch(`/users?exact=true&username=${encodeURIComponent(username)}`);
+  if (!response.ok) return undefined;
+  const users = (await response.json()) as Array<{ id: string }>;
+  return users[0]?.id;
+}
+
+export async function setEmailVerified(id: string, emailVerified: boolean): Promise<void> {
+  const response = await adminFetch(`/users/${id}`, { method: "PUT", body: JSON.stringify({ emailVerified }) });
+  if (!response.ok) throw new Error(`Mise à jour de ${id} impossible (HTTP ${response.status})`);
+}
+
+/** Suppression best effort (nettoyage en `finally`). */
+export async function deleteKeycloakUser(id: string | undefined): Promise<void> {
+  if (!id) return;
+  await adminFetch(`/users/${id}`, { method: "DELETE" }).catch(() => undefined);
+}
+
+/** Token d'un compte jetable (password grant, comme `getUserAccessToken`). */
+export async function getAccessTokenFor(username: string, password: string): Promise<string> {
+  const response = await postForm(`${keycloakBase}/realms/${env.keycloakRealm}/protocol/openid-connect/token`, {
+    grant_type: "password",
+    client_id: env.keycloakClientId,
+    username,
+    password,
+  });
+  if (!response.ok) throw new Error(`Connexion Keycloak impossible pour ${username} (HTTP ${response.status})`);
+  return ((await response.json()) as { access_token: string }).access_token;
 }

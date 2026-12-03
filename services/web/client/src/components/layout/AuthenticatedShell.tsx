@@ -8,9 +8,11 @@ import AccountLocaleSync from "@/components/AccountLocaleSync";
 import CampaignContextUrlSync from "@/components/CampaignContextUrlSync";
 import PostLoginNavigator from "@/components/PostLoginNavigator";
 import ReleaseNotesProvider from "@/components/ReleaseNotesProvider";
+import AccountGateProvider from "@/components/AccountGateProvider";
 import SessionCharacterSyncClientDynamic from "@/components/SessionCharacterSyncClientDynamic";
 import SessionLobbyDialogDynamic from "@/components/dialogs/SessionLobbyDialogDynamic";
 import SessionJoinParamListener from "@/components/SessionJoinParamListener";
+import EmailValidatedParamListener from "@/components/EmailValidatedParamListener";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import AppSidebar from "@/components/layout/Sidebar";
 import Header from "@/components/layout/Header";
@@ -33,12 +35,14 @@ export default function AuthenticatedShell({ children }: AuthenticatedShellProps
       <SessionLobbyDialogDynamic />
       <Suspense>
         <SessionJoinParamListener />
+        <EmailValidatedParamListener />
       </Suspense>
       <SidebarProvider className="h-dvh min-h-0 overflow-hidden">
         <AppSidebar />
 
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden relative">
           <PostLoginNavigator />
+          <AccountGateProvider />
           <ReleaseNotesProvider />
           <LocaleDetector />
           <AccountLocaleSync />

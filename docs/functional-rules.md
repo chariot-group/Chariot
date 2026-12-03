@@ -953,8 +953,8 @@ When adding a rule:
 - Endpoint `PUT /users/me` accepts partial updates to user profile
 - DTO `UpdateUserProfileDto` with optional fields: `firstName`, `lastName`, `email`
 - Validation rules:
-  - `firstName`: Optional string, minimum 2 characters when provided
-  - `lastName`: Optional string, minimum 2 characters when provided
+  - `firstName`: Optional string, person name rules when provided (see "Person name rules")
+  - `lastName`: Optional string, person name rules when provided (see "Person name rules")
   - `email`: Optional valid email format when provided
 - Updates are applied to Keycloak via `KeycloakService.updateUser(keycloakId, userData)`
 - Winston logging for all update operations (success and errors) - respects FR-logging-system
@@ -966,8 +966,8 @@ When adding a rule:
 - Hook `useProfileForm()` centralizes profile update logic
 - React Hook Form with Zod resolver for client-side validation
 - Zod schema validation:
-  - `firstName`: Required, min 2 characters
-  - `lastName`: Required, min 2 characters
+  - `firstName`: Required, person name rules (see "Person name rules")
+  - `lastName`: Required, person name rules (see "Person name rules")
   - `email`: Required, valid email format
 - Form states: `isLoading`, `isSaving`, `error`, `success`
 - Returns form instance for component integration
@@ -980,11 +980,41 @@ When adding a rule:
 **Validation Rules**:
 
 - All field updates are optional (partial update)
-- Empty strings are rejected (must be min 2 characters or omitted)
+- Empty strings are rejected (must be 1 character or more, or omitted); single-letter first or last names are valid
 - Email format must be standard RFC 5322
 - Username is **NOT** editable (immutable field)
 - Avatar is **NOT** managed by this endpoint (separate feature)
 - Updates are applied atomically in Keycloak
+
+### Person name rules (firstName, lastName)
+
+Applies to registration (Keycloak form), `PUT /users/me`, and every profile form. These rules replace the former "min 2 characters" check: single-letter first or last names exist and MUST be accepted.
+
+- **Allowed characters**: Unicode letters (accents included), spaces, apostrophes (`'` and `’`) and hyphens (`-`). Digits and any other character are rejected.
+- **Shape**: after cleanup, 1 to 50 characters; MUST start and end with a letter; no two consecutive separators (space, apostrophe, hyphen).
+- **Cleanup before validation**: trim, collapse repeated whitespace to one space, Unicode NFC normalization, `’` stored as `'`.
+- **Case normalization** (applied before saving, never left to the client): first letter of each word upper-case, the rest lower-case, where a word starts after a space, hyphen or apostrophe (`JEAN-pierre o'NEIL` → `Jean-Pierre O'Neil`). No exception list for particles. Exception: a word of exactly 2 letters written entirely in upper case is kept as is, as initials or an acronym (`MJ` stays `MJ`, `Jean MJ` stays `Jean MJ`), unless the value also contains an upper-case word of 3 letters or more, in which case the whole value is treated as typed in capitals and normalized (`DE LA FONTAINE` → `De La Fontaine`, `JO-ANNE` → `Jo-Anne`). A lower-case 2-letter word is normalized (`mj` → `Mj`).
+- **Enforcement**: the same rules MUST be enforced in Keycloak (registration form and user profile validators) and in the Adventure API (`UpdateUserProfileDto`); the API MUST normalize before calling Keycloak and MUST return 400 with the field name on violation. The web client mirrors the rules for instant feedback (FR-form-field-validation) but is never the only check.
+- **Registration case normalization**: Keycloak validators cannot transform values, so a registration that bypasses the form script is normalized by the API on the user's **first connection** (when the application user record is created): valid names are renormalized in Keycloak, invalid names are left untouched, and a Keycloak failure never blocks the connection. The registration form MUST reject invalid names with field-level errors (Keycloak validators, not only client script).
+- **One source**: the rule set is defined once and shared (constant/regex) by API and client; Keycloak validators MUST be configured to the same pattern via `keycloak-config.sh` and the realm exports.
+
+### Username rules (registration)
+
+Keycloak stores every username in lower case. The registration form mirrors it so what the user sees is what gets saved.
+
+- **Lower case only**: the username field of the Keycloak registration form turns every upper-case letter into lower case as it is typed or pasted (`Elvis` → `elvis`, locale-independent). The caret stays where it was; no error and no hint text are shown for upper case.
+- **Enforcement**: the script is a convenience only. Without it, Keycloak still saves the username in lower case.
+
+### Irregular account regularization (existing accounts)
+
+- **Irregular account**: an existing user whose `firstName` or `lastName` violates the person name rules above (after safe cleanup).
+- **Data cleanup (one-off script)**: a script MUST support a dry-run mode and a report. It MAY auto-fix only safe cases (case and whitespace normalization). It MUST NOT alter values that need the user's correction (digits, special characters, empty/too short). It MUST output an exportable list of irregular accounts (user id, e-mail, offending fields) for a future mailing; sending that mailing is out of scope.
+- **Detection**: `GET /users/me` exposes an account status: the list of invalid fields. It is computed server-side from the current Keycloak values, not inferred from the token.
+- **Gate**: while at least one condition of the account gate is unmet (irregular name, unverified e-mail, see FR-user-email-verification), the web client MUST show a single blocking modal in steps. It cannot be closed (no Escape, no backdrop click) and the application behind it is unreachable. Logout stays available.
+- **Name step** (« Compte irrégulier »): explains why, shows only the offending fields pre-filled with the current values, and corrects them through `PUT /users/me`. Field-level errors follow FR-form-field-validation. On success the step disappears without reload and the gate moves to the next unmet condition, or closes.
+- Accounts created after the rollout can never be irregular (rules enforced at creation); the gate does not appear for them on the name step.
+- The gate applies after authentication and does not alter the post-authentication destination logic (FR-post-auth-navigation), which resumes once the gate closes. Service/internal accounts are excluded.
+- Accessibility: modal with focus trap, initial focus on the first invalid field, title and description wired with `aria-labelledby`/`aria-describedby`, errors with `aria-invalid` and `aria-describedby`, usable on mobile (design baseline `docs/design.md`).
 
 **Prohibitions**:
 
@@ -1040,7 +1070,7 @@ When adding a rule:
 
 - **Backend**:
   - Unit: UserService calls KeycloakService with correct parameters
-  - Unit: Validation rejects firstName/lastName < 2 characters
+  - Unit: Validation rejects empty firstName/lastName and accepts single-letter ones
   - Unit: Validation rejects invalid email format
   - Unit: Winston logger called on success and error
   - E2E: PUT /users/me returns 401 without authentication
@@ -1058,6 +1088,16 @@ When adding a rule:
   - Integration: Form submission with valid data updates user in Redux
   - Integration: Form submission with invalid email shows validation error
   - Integration: Network error displays translated error message
+- **Person names**:
+  - Nominal: `JEAN-pierre o'NEIL` is saved as `Jean-Pierre O'Neil`; `  Élise   Dupont ` becomes `Élise Dupont`; the same input is accepted at registration and by `PUT /users/me`.
+  - Edge: `MJ` and `Jean MJ` are kept, `DE LA FONTAINE` → `De La Fontaine`, `JO-ANNE` → `Jo-Anne`, `mj` → `Mj`; `’` is stored as `'`; a 50-character name is accepted, 51 rejected; accented and non-Latin letters accepted; single-letter names (`J`, `Li`-style short names) accepted; `Jean--Pierre` and `-Jean` rejected.
+  - Failure: `Jean2`, `J@ne` and empty values return 400 on the offending field; Keycloak rejects them on the registration form even if the API is bypassed.
+  - Username (registration): nominal, typing `Elvis` shows `elvis`; edge, pasting `JoHn_DOE` gives `john_doe` and editing in the middle keeps the caret in place; failure/guard, with scripts disabled Keycloak still saves `JoHn` as `john`.
+  - Nominal (registration): a first connection with `JEAN` / `dupont` renormalizes them to `Jean` / `Dupont` in Keycloak; edge: later connections and already-normalized names trigger no update, an invalid name is never altered; failure: a Keycloak error during the sync does not block the connection.
+- **Regularization**:
+  - Nominal: an account with `Jean2` sees the blocking modal, corrects it, the modal closes without reload.
+  - Edge: only the invalid field is editable; closing via Escape/backdrop does nothing; an account valid on names never sees the name step.
+  - Failure: the correction is rejected (400) → field-level message, modal stays; script dry-run changes nothing and lists the irregular accounts; script never modifies a value containing digits or special characters.
 - **E2E (Playwright, `tools/e2e/scenarios/profil/profil.spec.ts`)**:
   - Nominal: the profile page shows username, full name and email of the signed-in account
   - Nominal: editing first name, last name and email shows the success toast, and the new values persist after reload
@@ -1071,6 +1111,8 @@ When adding a rule:
 - `services/adventure/api/src/resources/user/user.service.ts` - updateUser method
 - `services/adventure/api/src/resources/user/keycloak.service.ts` - updateUser method
 - `services/adventure/api/src/resources/user/dto/update-user-profile.dto.ts` - DTO definition
+- `services/adventure/api/src/common/person-name/person-name.ts` - Person name rules (API); mirror in `services/web/client/src/lib/personName.ts`
+- `services/adventure/api/src/scripts/user-names-cleanup/` - One-off names cleanup script (`npm run users:names-cleanup [-- --apply] [-- --out <file>]`)
 - `services/web/client/src/hooks/useProfileForm.ts` - Profile form hook
 - `services/web/client/src/services/UserService.ts` - updateCurrentUser method
 - `services/web/client/src/types/user.ts` - UpdateUserDto type
@@ -2688,9 +2730,23 @@ Each initiative tracker row carries:
 - Loading/busy state on export (`aria-busy`); success/error toasts via existing toast hook
 - Follow FR-frontend-design design baseline: Card, `rounded-[15px]`, responsive row layout, destructive variant for delete trigger
 
+### Newsletter consent
+
+- **Registration**: the Keycloak registration form shows an optional newsletter checkbox, **unchecked by default**, never required, with a short translated label (fr/en/es) and a link to the privacy policy when the SSO variable `CHARIOT_PRIVACY_POLICY_URL` is set (the Keycloak theme cannot read the web client's `NEXT_PUBLIC_PRIVACY_POLICY_URL`). The choice travels as the Keycloak user attribute `newsletterOptIn` (absent when unchecked). The hint under the label MUST NOT carry an « Optional » mention (the unchecked box already says so); it keeps « you can unsubscribe at any time from your profile ». The checkbox block is aligned with the form fields at every width (the checkbox lines up with the text inside the inputs), placed right under the last field, not centered above the submit button.
+- **Storage**: consent is stored on the Mongo `User` as `newsletterOptIn` (boolean, default `false`) and `newsletterConsentAt` (date of the last change, `null` if never opted in). It is recorded server-side from the registration choice (the API copies the Keycloak attribute when it creates the Mongo user on first connection), not by the client alone. Existing users read as `false` with no date (schema default, no migration script); they are never opted in implicitly.
+- **Subscribe / unsubscribe from the profile**: the profile **Preferences** card shows a « Receive the newsletter » switch reflecting `newsletterOptIn`, in its own sub-section (« E-mails », divided like the release-notes sub-section) right under the language / units row; it is usable **without entering « Edit profile »**. The profile edit form no longer contains a newsletter checkbox and `PUT /user/me` no longer changes the consent. The switch calls a dedicated endpoint `PUT /user/me/newsletter` (`{ optIn, reasons?, comment? }`). Any change of value updates `newsletterConsentAt` (an unchanged value keeps the date).
+  - **Opt in** (off → on): applied immediately, no dialog, success toast.
+  - **Opt out** (on → off): opens a confirmation dialog first; the switch only changes after confirmation. The dialog asks, optionally, why: multiple checkboxes « Too many e-mails » (`too-many-emails`), « Content not relevant » (`not-relevant`), « I never signed up » (`never-subscribed`), « I no longer use Chariot » (`no-longer-using`), « Other (please specify) » (`other`). Ticking « Other » reveals a text field that then becomes required (trimmed, 1–500 characters) and cannot be resized by the user; other reasons need no text. Confirming without any reason is allowed. Cancel / Escape closes the dialog, sends nothing and keeps the subscription.
+  - **Feedback history**: each confirmed opt-out stores one entry in a dedicated Mongo collection (user reference, date, reason codes, optional comment), never overwritten. The API validates reason codes against the list above and rejects `other` without a comment, or a comment without `other` (400). Entries are returned by `GET /user/me/newsletter/feedback`, included in the profile data export, and are personal data deleted with the account.
+  - **Failure**: if the call fails, the switch keeps its previous value and an error toast is shown; the dialog stays open on an opt-out failure so the user can retry.
+- **Keycloak kept in sync**: every change also writes the Keycloak attribute `newsletterOptIn` (`true` / `false`, other attributes kept) before Mongo; if Keycloak fails, nothing is saved and an error is shown. Mongo stays the source of truth. It is exposed in `GET /user/me` and MUST appear in the profile data export (it is personal data).
+- **Out of scope**: sending newsletters and synchronizing with an emailing tool; a future tool MUST read this consent as the source of truth.
+
 **Accessibility**:
 
 - Each action control has an accessible name (`aria-label` or visible label)
+- The newsletter switch/checkbox has a visible label, is keyboard-operable and announces its state
+- The opt-out dialog uses the Dialog primitive (focus trap, Escape closes, focus returns to the switch); reasons are a labelled checkbox group (`fieldset`/`legend`); the « Other » field is labelled and its required error is announced
 - Delete confirmation dialog is keyboard-operable and traps focus per existing Dialog primitive
 - Export loading state communicated with `aria-busy`
 
@@ -2707,12 +2763,22 @@ Each initiative tracker row carries:
 - Unit: mailto builders encode subject/body correctly
 - Component: GDPR card renders three actions with expected accessible labels
 - Component: delete dialog renders warning text
+- Newsletter — nominal: registering with the box ticked stores `newsletterOptIn=true` and a consent date; the profile switch turns it off and updates the date.
+- Newsletter — edge: registering without touching the box stores `false`; migrated existing users are `false` with no date.
+- Newsletter — failure: the opt-in/out API call fails → switch reverts and an error toast is shown; export JSON contains the newsletter fields.
+- Newsletter profile switch — nominal: off → on subscribes immediately with a toast; on → off opens the dialog, confirming with reasons stores one feedback entry and turns the switch off.
+- Newsletter profile switch — edge: cancelling the dialog sends nothing and keeps the switch on; ticking « Other » with an empty text blocks confirmation; confirming with no reason is accepted.
+- Newsletter API — failure/guard: unknown reason code, `other` without comment, or comment over 500 characters → 400 and nothing saved.
+- Registration page: the hint has no « Optional » wording; the newsletter block is aligned with the inputs.
 - E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): export downloads `chariot-profile-YYYY-MM-DD.json` from a fresh `GET /user/me` (account profile fields, no internal auth identifiers at any depth) with a success toast; a failing `GET /user/me` shows `aria-busy` then the error toast, downloads nothing and re-enables the button; "Request all my data" opens a `mailto:` to the privacy contact with the account email and no internal auth identifiers
 - E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): the delete dialog shows its warning; Cancel closes it without any request; Confirm opens a `mailto:` to the privacy contact without internal auth identifiers, and the account stays usable
 
 **References**:
 
 - `services/web/client/src/components/profile/ProfileGdprActions.tsx`
+- `services/web/client/src/components/profile/ProfilePreferencesSection.tsx`, `ProfileNewsletterSwitch.tsx`, `NewsletterUnsubscribeDialog.tsx`, `services/web/client/src/lib/newsletter.ts` (newsletter switch and opt-out dialog)
+- `services/adventure/api/src/resources/user/newsletter-consent.ts`, `newsletter.service.ts`, `schemas/newsletter-feedback.schema.ts`
+- `services/sso/keycloak/themes/chariot/login/register.ftl` (registration checkbox)
 - `services/web/client/src/lib/gdpr.ts`
 - `services/web/client/src/app/[locale]/profile/page.tsx`
 - `services/web/client/messages/{en,fr,es}.json`
@@ -6750,3 +6816,141 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - `services/web/client/src/components/character/tabContents/shared/Statistics.tsx`, `NpcStatistics.tsx`
 - `services/web/client/src/components/layout/Sidebar/GroupList.tsx`, `shared/SidebarItemWithActions.tsx`, `shared/sidebarActionIcons.ts`
 - `services/web/client/src/services/CharacterService.ts`
+
+---
+
+## FR-user-email-verification: E-mail Address Verification and Account Access Gate
+
+**Rule**: A user MUST have a verified e-mail address to use the application; verification status is stored by Keycloak, and no address is considered verified merely because it exists in the database.
+
+**Scope**: complements FR-user-profile-keycloak (name rules and the shared blocking gate) and FR-post-auth-navigation (destination after the gate). Does not cover newsletter consent (FR-profile-gdpr) or password reset.
+
+**Requirements**:
+
+- **Source of truth**: Keycloak `emailVerified` (`verified` / `unverified`). The Keycloak `VERIFY_EMAIL` required action is enabled and applied to new registrations; verification is by link sent by e-mail (themed fr/en/es, reusing the realm SMTP configuration).
+- **New accounts (two-step registration in the SSO)**: registration is a two-step form in the Keycloak theme. Step 1 is the registration form; step 2 is the Keycloak verification screen: under its title, a single text level states to which address the link was sent and that opening it gives access to Chariot, then one muted hint (spam folder), a centered « Resend e-mail » button, and « Wrong address? Back to sign in ». « Back to sign in » always lands on the sign-in screen: it first ends any session opened meanwhile (for example by validating the link in another tab), so it never signs the user in directly. Each screen shows its position (« Step 1 of 2 », « Step 2 of 2 »). The verification e-mail is sent on submitting step 1. Keycloak issues no token before the link is used, so a new account never reaches the application unverified. Technically, the `VERIFY_EMAIL` required action is enabled and set as a default action for new accounts, while the realm-wide « verify e-mail » login check stays off so existing accounts are not caught by the SSO screen. The password stays on step 1 (Keycloak 26.8 would otherwise move it after the verification: the registration Password Validation execution keeps `always_set_password_on_register_form=true`). Resending from step 2 follows Keycloak's own cooldown. When the link is opened in another browser or after the registration session expired, the validation goes through without an intermediate page (see « Link landing »).
+- **Existing accounts (migration)**: a one-off migration sets every existing account to `unverified` (no address is trusted because it was already stored). No e-mail is sent by the migration itself.
+- **Existing users on next login**: they get the blocking account gate (shared with the name step, see FR-user-profile-keycloak) with a validation step that explains why validation is required (security and communication) without presenting it as a change, shows the address, offers « Send me the validation e-mail » (as long as no mail was sent) then « Resend the e-mail », and offers to correct the address if wrong. Logout stays available.
+- **Resend**: possible at any time from the waiting screen or gate step; rate-limited server-side (at least 60 seconds between sends per account) with a visible cooldown shown in the disabled send button's label (« Resend the e-mail (31 s) ») until it re-enables, no separate countdown text, and a neutral confirmation message.
+- **Gate release**: once the link is confirmed, the gate closes without manual reload (the client re-checks the verification status from the API, not from a possibly stale token; refresh of the token as needed) and the post-authentication navigation resumes.
+- **Address change**: changing the e-mail through `PUT /users/me` resets the status to `unverified`, sends a new verification e-mail and re-enables the gate. Duplicate e-mails remain rejected.
+- **API**: `GET /users/me` exposes the account status (`emailVerified`). The Adventure API MUST refuse protected resources for an authenticated user whose e-mail is unverified (403 with an explicit code), except the endpoints needed by the gate (read/update own profile, resend verification, logout); the client gate is never the only protection. Internal/service accounts are excluded.
+- **Accessibility**: waiting screen and gate step have a clear heading, a live region for send/resend/cooldown feedback, keyboard-operable actions, and are translated fr/en/es.
+- **In-app e-mail step (existing accounts)**: the « E-mail » step of the account gate serves accounts that reach the application unverified (migrated accounts, address changed through `PUT /users/me`). Its text states that validation is required for every account (never « now » or « from now on ») and that access stays locked until it is done. When a mail has already been sent, the step says so and the resend cooldown is computed from the API (`accountStatus.verificationEmailSentAt`).
+- **Address shown once, editable in place**: the address is shown once, in a disabled field with no surrounding box, visibly dimmed while disabled (the app's standard disabled look), with an « Edit e-mail address » icon button next to it, outside the field. Activating it enables the field and focuses it; the icon is then replaced by « Save and send » (✓) and « Cancel » (✕) icon buttons, also outside the field, with accessible names; Enter saves, Escape or Cancel restores the address and returns focus to the edit button. While editing, the send button and logout are disabled. There is no second address field and no manual « I already validated » action: the step re-checks the status on its own (polling and window focus).
+- **Gate footer**: logout on the left and, on the e-mail step, the send button on the right, on one line; the footer divider spans the full modal width with the structural modal divider color (`border-frame`).
+- **Link landing**: opening the link validates the address and lands on Chariot with no intermediate Keycloak page: the « confirm this address is yours » page proceeds on its own (its button stays as a no-script fallback) and the « account updated » / « address validated » page redirects to the application. Chariot then shows a toast « E-mail address validated », or « E-mail address changed and validated » when the address was just changed in this browser. When the link is opened in the browser that registered, Keycloak completes the registration and returns to the application directly (no theme page, so no marker): the first `GET /user/me` of an account already validated (the one that creates its Chariot profile) reports it (`accountStatus.justValidated`), and the application shows the same toast. The tab where the gate was waiting shows the same toast when the gate releases. One toast per validation (a shared toast id absorbs the marker and the flag arriving together); the landing marker is removed from the URL.
+- **Wording**: French texts say « valider » (« Validez votre adresse e-mail », « Valider mon adresse e-mail »), never « confirmer », for the e-mail address.
+- **Verification e-mail layout**: the verification and password-reset e-mails follow the design baseline (`docs/design.md`): the Chariot logo as a PNG (mail clients block SVG) hosted at a public URL set per environment, dark background and card, a solid primary button, links in primary-light, secondary text muted, no gradient and no warning box. The layout uses tables and inline styles so that common mail clients render it.
+- **Link host**: every link Keycloak puts in a mail points to the public SSO URL, including mails sent from the API through the admin API (Keycloak's hostname is configured as a full URL, never inferred from the internal request).
+- **Irregular accounts**: Keycloak refuses any update of an account whose names break the person name rules (FR-user-profile-keycloak), so the migration cannot reset them. Such an account predates the rules, so the API resets its status to `unverified` in the same update that fixes the names through the gate.
+- **Prompt release after validation**: the gate is decided on a fresh account status. When the cached user (persisted in the browser) has a gate step, the client re-reads `GET /user/me` before opening the modal, so a tab opened by the link never shows a validation already done. Once a tab sees the address validated, it tells the other tabs of the same browser at once (they re-check immediately instead of waiting for their next poll, which browsers slow down in background tabs).
+- **E-mail language**: every e-mail sent to a user (verification, password reset, any other Keycloak action e-mail) is written in one language, resolved as follows.
+  - **Known account**: the account language (`preferredLocale`, FR-profile-language-preference); else the language the account was registered in (Keycloak `locale` attribute); else the site language at the time of sending. The realm default language (English) is only the last resort when none is known.
+  - **No account yet** (registration step 1, password reset requested for an unknown address): the site language at the time of sending (the SSO page locale passed by the web client, FR-profile-language-preference « Keycloak SSO sync »).
+  - **Site language** = the locale prefix of the page the user is on; the web client sends it with every API call (`Accept-Language`), so mails sent by the API on behalf of the user (resend from the gate, first connection, address change) use it as fallback.
+  - **Keycloak kept in sync**: Keycloak picks a mail's language from the account's `locale` attribute. Before the API sends a Keycloak e-mail, it writes the resolved language there (other attributes kept) when it differs; changing the language in the profile also writes it, so mails sent by Keycloak itself (« forgot password » from the sign-in page) follow the account language. A failure to write the attribute never blocks the send nor the profile change: it is logged and corrected at the next send.
+- **Flows held behind the gate**: the post-authentication navigation (FR-post-auth-navigation) and the release notes wait until the user is loaded and the gate is closed; a failed user fetch does not hold them.
+
+**Prohibitions**:
+
+- Marking an existing account as verified without a confirmed link.
+- Granting application access to an unverified account, whether through the UI or by calling the API directly.
+- Revealing, on resend, whether an address belongs to another account.
+- Unlimited resends.
+
+**Tests**:
+
+- Nominal: registering (step 1) sends the verification e-mail and shows the SSO verification screen (step 2); no token is issued before confirming; after confirming, the application opens at the usual post-login destination without the in-app e-mail step.
+- Edge: an existing unverified account logs in without the SSO verification screen and gets the in-app e-mail step.
+- Nominal: migration marks all existing accounts `unverified`; an existing user sees the explanatory gate step and, after verifying, enters the app.
+- Edge: resend inside the cooldown is refused (client disabled, API 429); changing the e-mail resets to `unverified` and re-locks; user who is both irregular on names and unverified sees the two steps in one modal.
+- Edge (race): verifying in another tab/window releases the gate here without reload.
+- Nominal: editing the address in place saves it and sends a new mail; edge: Cancel or Escape restores the address and returns focus to the edit button, and send and logout are disabled while editing; failure: an address already in use shows the error under the field.
+- Nominal: opening the link lands on Chariot with the « validated » toast and no Keycloak page; edge: after an address change in this browser the toast says « changed and validated », and a single toast shows per validation; failure: a missing or unknown landing marker shows no toast.
+- Nominal: a mail sent from the in-app step links to the public SSO URL, not to the internal port.
+- Failure: e-mail sending fails → error message with retry, no state change; a direct API call with an unverified account returns 403 except on gate endpoints; an expired/invalid link shows a message with a resend action.
+- E-mail language — nominal: an account whose language is French gets the resend from the in-app gate in French, even when the browser or the realm default is English; changing the profile language to Spanish makes the next « forgot password » mail Spanish.
+- E-mail language — edge: an account without a language preference gets mails in its registration language, else in the site language of the page it is on.
+- E-mail language — failure: writing the Keycloak `locale` attribute fails → the e-mail is still sent and the profile change still saved, and the error is logged.
+- Release — nominal: a tab opened by the link with a cached unverified user does not show the e-mail step once the account is validated.
+- Release — race: two tabs on the gate; the address is validated and one tab detects it → the other re-checks and releases without waiting for its poll.
+- Release — failure: the fresh read fails → the gate falls back to the cached user (fails open as before, the API still enforces the verification).
+
+**References**:
+
+- `services/sso/keycloak-config.sh`, `services/sso/keycloak/realm-export*.json`
+- `services/adventure/api/src/resources/user/email-locale.ts` (e-mail language)
+- `services/sso/keycloak/themes/chariot/email/`, `services/sso/keycloak/themes/chariot/login/` (`register.ftl` step 1, `login-verify-email.ftl` step 2, `info.ftl` link confirmation, `logout-confirm.ftl` « Back to sign in »)
+- `services/adventure/api/src/resources/user/` (controller, service, `keycloak.service.ts`)
+- `services/web/client/src/providers/KeycloakProvider.tsx`
+- `services/web/client/messages/{en,fr,es}.json`
+- `services/adventure/api/src/common/guards/keycloak-auth.guard.ts` (403 `EMAIL_NOT_VERIFIED`), `@AllowUnverifiedEmail()` on gate endpoints
+- `services/adventure/api/src/scripts/email-verification-reset/` and `docs/development/EMAIL_VERIFICATION_RESET.md` (migration)
+- `services/web/client/src/components/account-gate/EmailVerificationStep.tsx`, `EmailAddressField.tsx`, `services/web/client/src/components/dialogs/AccountGateModal.tsx` (footer), `services/web/client/src/lib/accountGate.ts`
+- Link landing: `services/sso/keycloak/themes/chariot/login/info.ftl` (auto-continue, `emailValidated` marker), `services/web/client/src/components/EmailValidatedParamListener.tsx`, `services/web/client/src/lib/emailValidationToast.ts`
+- Mail layout: `services/sso/keycloak/themes/chariot/email/html/template.ftl` (shared frame), logo `services/web/client/public/assets/email/logo.png` via theme property `logoUrl` (`CHARIOT_EMAIL_LOGO_URL`); public SSO URL: `KC_HOSTNAME` in `services/sso/compose.*.yml`
+- Dev mail catcher: Mailpit in `services/sso/compose.dev.yml` (inbox `http://localhost:8025`)
+
+---
+
+## FR-admin-user-directory: Admin User Directory and Newsletter Export
+
+**Rule**: The admin client MUST expose a read-only user directory that merges Keycloak identity and Chariot account data in a searchable, sortable table, with a detail panel per user and a CSV export of newsletter subscribers. It complements the Keycloak console, it does not replace it: every change to an account stays in Keycloak.
+
+**Scope**: new admin route and its admin API. Reuses FR-admin-table-deep-links (Keycloak link), FR-admin-sidebar-links (navigation), FR-profile-gdpr (newsletter consent and opt-out feedback, read only here), FR-user-email-verification (verified status). Does not cover editing, deleting, impersonating or e-mailing users, nor the AARRR Acquisition metric of FR-admin-business-kpis.
+
+**Requirements**:
+
+**Navigation**:
+- Sidebar folder **Utilisateurs** with route `/users`; existing Business and Paiement folders unchanged.
+
+**Table (one row per Keycloak realm user)**:
+- Columns: display name (first + last name, or username), e-mail, e-mail verified (badge Vérifié / Non vérifié, from Keycloak `emailVerified`), newsletter (Inscrit / —), language, registration date, last login, last activity.
+- Registration date is the Keycloak account creation date. A Keycloak user with no Chariot account yet (never called the API) still appears, with Chariot fields empty.
+- Search is one text field matching, case-insensitive and partial, e-mail, username, first name, last name and Keycloak ID. Filters: e-mail verified (all / yes / no), newsletter (all / subscribed / not subscribed).
+- Sortable by registration date, last login and last activity, ascending or descending; default sort registration date descending. Empty dates sort last in both directions.
+- Server-side pagination (25 per page) with the total count; search, filters and sort apply to the whole directory, not only the current page.
+
+**Activity dates (stored on the Chariot account)**:
+- **Last login** (`lastLoginAt`): the Keycloak authentication time (`auth_time` claim of the access token) seen on an authenticated API call; updated only when the token carries a more recent `auth_time`. No Keycloak event store is required; the realm MUST put `auth_time` in access tokens (mapper on the `openid` client scope, applied by `keycloak-config.sh`).
+- **Last activity** (`lastSeenAt`): time of the last authenticated API call, written at most once per hour per user so it never adds a write to every request.
+- Both start empty for existing accounts (no backfill); the UI shows « — » and a tooltip « Pas encore mesuré ». Failing to write them MUST NOT fail the user's request.
+
+**Detail panel (click on a row or Enter on a focused row)**:
+- Side panel showing identity (name, username, e-mail, verified status, Keycloak ID as deep link per FR-admin-table-deep-links), registration / last login / last activity dates, language and units, newsletter status with consent date and the user's opt-out feedback entries (date, reasons, comment), wheel balance and transaction history.
+- Read only: no action other than the external Keycloak link.
+
+**Newsletter export**:
+- Button « Exporter les inscrits newsletter » downloads `chariot-newsletter-YYYY-MM-DD.csv` (UTF-8 with BOM, `;` separator, header row) with columns e-mail, first name, last name, language, consent date, e-mail verified.
+- Contains every account with `newsletterOptIn=true`, independent of the table's current search, filters and page. Source of truth is the Chariot account (FR-profile-gdpr); the e-mail comes from Keycloak.
+- Values starting with `=`, `+`, `-` or `@` are escaped to prevent CSV formula injection.
+
+**Data contract**:
+- Adventure API exposes `GET /admin/users` (search, filters, sort, page, limit), `GET /admin/users/:keycloakId` and `GET /admin/users/newsletter-export`, all guarded by the realm role `admin` (`@IsAdmin()`), called by the admin client through the gateway.
+- Keycloak is read with the existing service account; Keycloak user listings MAY be cached server-side for at most 60 seconds.
+
+**Accessibility**:
+- Table has column headers; sortable headers are buttons announcing the current sort (`aria-sort`); rows open the panel with mouse and keyboard, with visible focus and `cursor-pointer`.
+- Search and filters have visible labels; loading, empty (« Aucun utilisateur ») and error states are announced in text.
+- The detail panel uses the Dialog/Sheet primitive (focus trap, Escape closes, focus returns to the row). Verified/newsletter status is never conveyed by color alone.
+- Export button shows `aria-busy` while generating and a success or error toast.
+
+**Prohibitions**:
+- Any write to Keycloak or to the Chariot account from this view.
+- Exposing these endpoints without the admin role guard, or returning passwords, credentials, tokens or Keycloak internal attributes beyond those listed.
+- Exporting users who are not opted in.
+
+**Tests**:
+- Nominal: merged list returns Keycloak + Chariot fields; search on e-mail, first name and Keycloak ID finds the user; sort by registration / last login / last activity orders the whole set; export contains exactly the opted-in accounts with the listed columns.
+- Edge: Keycloak user without Chariot account appears with empty fields; empty dates sort last; `lastSeenAt` is not rewritten within the hour; `lastLoginAt` only moves forward; CSV escapes formula-like values and `;`.
+- Failure/guard: non-admin JWT receives 403 on the three endpoints; Keycloak unavailable → 502 and the page shows an error state; activity-date write failure does not fail the API call.
+
+**References**:
+- `services/admin/client/src/config/navigation.ts`
+- `services/admin/client/src/app/users/page.tsx`
+- `services/adventure/api/src/resources/admin-users/`
+- `services/adventure/api/src/resources/user/schemas/user.schema.ts` (`lastLoginAt`, `lastSeenAt`)
+- `services/adventure/api/src/resources/user/keycloak.service.ts`
+- `services/adventure/api/src/resources/user/user-activity.ts`, `user-activity.service.ts`, `user-activity.interceptor.ts`
+- `services/sso/keycloak-config.sh` (`auth_time` mapper)

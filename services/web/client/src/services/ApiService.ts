@@ -1,6 +1,6 @@
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from "axios";
 import Keycloak from "keycloak-js";
-import { buildKeycloakAuthOptions } from "@/hooks/useLocalePreference";
+import { buildKeycloakAuthOptions, getSiteLocale } from "@/hooks/useLocalePreference";
 import { reportClientIssue } from "@/logger/reportClientIssue";
 import { getKeycloakInstance } from "@/lib/keycloakInstance";
 import { createDedupeInFlightGetAdapter } from "@/lib/http/dedupeInFlightGetAdapter";
@@ -17,6 +17,12 @@ function redirectToLogin(kc: Keycloak): void {
   const { locale } = buildKeycloakAuthOptions(window.location.pathname);
   const redirectUri = `${window.location.origin}/${locale}/welcome`;
   kc.login({ locale, redirectUri });
+}
+
+/** 403 returned by the API while the user's e-mail is unverified (FR-user-email-verification). */
+export function isEmailNotVerifiedError(error: unknown): boolean {
+  const response = (error as AxiosError<{ code?: string }> | undefined)?.response;
+  return response?.status === 403 && response.data?.code === "EMAIL_NOT_VERIFIED";
 }
 
 // Create a single shared axios instance
@@ -52,6 +58,11 @@ const createApiClient = (): AxiosInstance => {
         await new Promise(resolve => setTimeout(resolve, 100));
       }
 
+      // Site language, fallback language of the mails the API sends (FR-user-email-verification)
+      if (typeof window !== 'undefined') {
+        config.headers['Accept-Language'] = getSiteLocale(window.location.pathname);
+      }
+
       // Get token directly from Keycloak instance
       const token = getKeycloakInstance()?.token;
 
@@ -79,7 +90,10 @@ const createApiClient = (): AxiosInstance => {
   instance.interceptors.response.use(
     (response) => response,
     async (error: AxiosError) => {
-      const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean };
+      const originalRequest = error.config as InternalAxiosRequestConfig & {
+        _retry?: boolean;
+        _emailVerifiedRetry?: boolean;
+      };
       const keycloakInstance = getKeycloakInstance();
 
       if (error.response?.status === 401 && !originalRequest._retry && keycloakInstance) {
@@ -112,6 +126,25 @@ const createApiClient = (): AxiosInstance => {
         } catch (refreshError) {
           reportClientIssue("error", "Token refresh failed", "Keycloak", refreshError);
           redirectToLogin(keycloakInstance);
+          return Promise.reject(error);
+        }
+      }
+
+      // The token may predate the e-mail confirmation (verified in another tab): refresh it once
+      // and retry before letting the account gate handle the error (FR-user-email-verification).
+      if (
+        isEmailNotVerifiedError(error) &&
+        !originalRequest._emailVerifiedRetry &&
+        keycloakInstance?.authenticated
+      ) {
+        originalRequest._emailVerifiedRetry = true;
+        try {
+          await keycloakInstance.updateToken(-1);
+          if (keycloakInstance.token && originalRequest.headers) {
+            originalRequest.headers.Authorization = `Bearer ${keycloakInstance.token}`;
+          }
+          return instance(originalRequest);
+        } catch {
           return Promise.reject(error);
         }
       }

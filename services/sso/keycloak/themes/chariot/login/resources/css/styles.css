@@ -756,3 +756,144 @@ span[id^="input-error"] {
     margin-right: auto;
   }
 }
+
+/* Two-step registration (FR-user-email-verification) */
+.form-step {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #B3B3B3;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.form-title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.verify-email {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 500px;
+  margin-top: 1.5rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.login-pf-page .card-pf .verify-email__lead {
+  color: #FFFFFF;
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* The address moves to its own line first; it only breaks inside when longer than the line. */
+.verify-email__lead strong {
+  overflow-wrap: anywhere;
+}
+
+/* Centered action, same width as the text block. */
+.verify-email__actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.verify-email__actions input[type="submit"] {
+  width: 100%;
+}
+
+.login-pf-page .card-pf .verify-email__hint {
+  color: #B3B3B3;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.verify-email__hint a {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+/* Feedback banners start below the absolutely positioned logo instead of sliding under it. */
+#kc-content-wrapper > .alert {
+  margin-top: 5rem;
+}
+
+/* Link styled as the primary button (info page actions). */
+a.btn.info-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  text-decoration: none;
+}
+
+/* Optional newsletter consent of the registration form (FR-profile-gdpr). It sits in its own
+   fields row / column / form group, so it shares the inputs' edges (max width, -20px group
+   margins) at every width; the checkbox lines up with the text inside the rounded inputs. */
+.form-fields-row:has(+ .register-newsletter-row),
+.register-newsletter-row {
+  /* The fields rows grow by default (flex: 1): keep them to their content so the block sits right
+     under the last field and the free space goes below it. */
+  flex: 0 0 auto;
+}
+
+.register-newsletter-row {
+  margin-bottom: 1.5rem;
+}
+
+/* Some widths cap each column (two side by side); the single newsletter column spans the row,
+   so it starts at the left edge of the first input instead of being centered. */
+.register-newsletter-row > .form-column {
+  max-width: none;
+}
+
+.form-column > .form-group.register-newsletter {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  margin-bottom: 0;
+  padding: 0 1rem;
+  text-align: left;
+}
+
+/* The base theme's .form-group clearfix pseudo-elements would become flex items (and add a gap). */
+.form-column > .form-group.register-newsletter::before,
+.form-column > .form-group.register-newsletter::after {
+  content: none;
+}
+
+.register-newsletter input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.125rem 0 0;
+  cursor: pointer;
+  accent-color: #4e00de;
+}
+
+.register-newsletter label {
+  margin: 0;
+  cursor: pointer;
+  color: #f7f7f7;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.login-pf-page .card-pf .register-newsletter__hint {
+  margin: 0.25rem 0 0;
+  color: #b3b3b3;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.register-newsletter__hint a {
+  color: #a98bff;
+  text-decoration: underline;
+}
