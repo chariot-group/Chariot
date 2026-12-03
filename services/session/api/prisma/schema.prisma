@@ -12,6 +12,11 @@ enum SessionStatus {
   closed
 }
 
+enum LaunchMemberRole {
+  gameMaster
+  player
+}
+
 enum ParticipantStatus {
   connected
   disconnected
@@ -35,6 +40,9 @@ model Session {
   // Participants
   participants SessionParticipant[]
 
+  // Photo du groupe au lancement (FR-admin-business-kpis, Launched Sessions Drill-Down)
+  launchMembers SessionLaunchMember[]
+
   @@map("sessions")
 }
 
@@ -50,4 +58,21 @@ model SessionParticipant {
 
   @@unique([sessionId, userId])
   @@map("session_participants")
+}
+
+/// Immutable snapshot of each participant written at launch (admin drill-down).
+model SessionLaunchMember {
+  id              String           @id @default(uuid())
+  userId          String           @map("user_id")
+  role            LaunchMemberRole
+  characterId     String?          @map("character_id")
+  wheelsDeposited Int              @default(0) @map("wheels_deposited")
+  joinedAt        DateTime         @map("joined_at")
+
+  session   Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId String  @map("session_id")
+
+  @@unique([sessionId, userId])
+  @@index([userId])
+  @@map("session_launch_members")
 }

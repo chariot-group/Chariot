@@ -62,6 +62,15 @@ export class User {
   })
   @Prop({ type: Boolean, required: false, default: false })
   showBothUnits?: boolean;
+
+  /** @see FR-admin-business-kpis (Acquired Accounts Drill-Down) */
+  @ApiProperty({
+    example: '2026-12-01T10:00:00.000Z',
+    description: 'Last profile load (app opening), throttled to 5 minutes',
+    required: false,
+  })
+  @Prop({ type: Date, required: false })
+  lastSeenAt?: Date;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
