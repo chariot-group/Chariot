@@ -3,10 +3,12 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useUser } from "@/hooks/useUser";
+import { shouldDeferAccountLocaleSync } from "@/lib/postLoginNavigation";
 import { replaceLocaleInPath, saveStoredLocale, shouldSyncAccountLocale } from "@/hooks/useLocalePreference";
 
 /**
  * Applies the authenticated user's account locale when it differs from the URL prefix (FR-profile-language-preference).
+ * Skips post-auth transit paths, left to PostLoginNavigator (FR-post-auth-navigation).
  */
 export default function AccountLocaleSync() {
   const pathname = usePathname();
@@ -16,6 +18,11 @@ export default function AccountLocaleSync() {
 
   useEffect(() => {
     if (!isAuthenticated || loading || !user?.preferredLocale) {
+      return;
+    }
+
+    // Transit paths are owned by PostLoginNavigator, which redirects under the account locale (FR-post-auth-navigation).
+    if (shouldDeferAccountLocaleSync(pathname)) {
       return;
     }
 

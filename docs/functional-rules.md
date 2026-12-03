@@ -293,6 +293,8 @@ When adding a rule:
 - If no characters without group, fetch campaigns with `GET /campaigns` and extract the first character from the first campaign's first group
 - `GET /characters/players/without-group` and `GET /campaigns` MAY be issued in parallel to save a round trip on slow networks; the priority above is applied to their results unchanged, and data not needed to choose the destination MUST NOT delay the navigation (FR-web-first-load-performance)
 - Redirection must preserve locale prefix in URL (e.g., `/fr/characters/...`)
+- The destination locale MUST be the account locale (`preferredLocale`, FR-profile-language-preference) when set, otherwise the URL locale. The redirection therefore waits for the user record (`GET /user/me`); if that fetch fails, it MUST fall back to the URL locale instead of blocking
+- On a post-auth transit path (`/`, `/{locale}`, `/auth/...`), only the post-login navigation may redirect: the account locale sync MUST NOT switch the locale there, so the two cannot race and leave the user on an empty `/{locale}` page
 - Navigation must not trigger on every page load, only on the initial post-authentication event
 - Must use Next.js router for navigation to maintain proper history
 - Loading state should be maintained during data fetching to avoid flickering
@@ -326,6 +328,9 @@ When adding a rule:
 - Authenticated user already on a valid page does not get redirected
 - Locale is preserved in all redirect URLs
 - Navigation logic executes only once per authentication
+- Account locale `en` arriving on `/fr` after SSO: a single redirect to the destination under `/en` (no intermediate `/en` root)
+- Account locale sync does nothing on a transit path while post-login navigation is pending
+- User record fetch fails: destination is computed with the URL locale; destination lookup fails: `/{account locale}/welcome`
 - E2E (`tools/e2e/scenarios/profil/inscription.spec.ts`): an account created through the Keycloak registration page lands on the welcome page; registering with a taken username keeps the user on Keycloak with a field error
 
 **References**:
@@ -333,6 +338,8 @@ When adding a rule:
 - `services/web/client/src/providers/KeycloakProvider.tsx` - Authentication flow
 - `services/web/client/src/services/CharacterService.ts` - Character data fetching
 - `services/web/client/src/services/CampaignService.ts` - Campaign data fetching
+- `services/web/client/src/components/PostLoginNavigator.tsx` - Post-login redirect
+- `services/web/client/src/lib/postLoginNavigation.ts` - Redirect guard and locale resolution
 
 ---
 
@@ -2832,7 +2839,7 @@ Each initiative tracker row carries:
   1. Send `preferredLocale` via `PUT /user/me`
   2. Persist preference via `saveStoredLocale` (`user-preferred-locale` in localStorage and cookie)
   3. Navigate to the equivalent path with the new locale prefix (e.g. `/fr/profile` → `/en/profile`)
-- After authentication, when `user.preferredLocale` is set and differs from the URL locale prefix, the client MUST call `saveStoredLocale` and redirect to the equivalent path under the account locale (via `AccountLocaleSync`)
+- After authentication, when `user.preferredLocale` is set and differs from the URL locale prefix, the client MUST call `saveStoredLocale` and redirect to the equivalent path under the account locale (via `AccountLocaleSync`). On post-auth transit paths the post-login navigation applies the account locale itself (FR-post-auth-navigation)
 - `LocaleDetector` MUST NOT overwrite an existing stored locale with the URL prefix
 
 **Locale resolution priority (authenticated)**:
