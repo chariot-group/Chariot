@@ -1,25 +1,7 @@
 import { Controller, UseFormReturn, FieldValues } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { useTranslations } from "next-intl";
-import {
-  Brain,
-  Church,
-  CircleQuestionMark,
-  CrossIcon,
-  Drama,
-  Eye,
-  Footprints,
-  LockKeyhole,
-  MessageSquare,
-  MicVocal,
-  Notebook,
-  PawPrint,
-  Sparkles,
-  Sprout,
-  TreePine,
-  User2Icon,
-  VenetianMask,
-} from "lucide-react";
+import { SKILL_ICONS } from "@/components/character/skillIcons";
 
 interface NpcSkillsEditProps {
   form: UseFormReturn<FieldValues>;
@@ -28,31 +10,32 @@ interface NpcSkillsEditProps {
 export default function NpcSkillsEdit({ form }: NpcSkillsEditProps) {
   const t = useTranslations("characterDetail.player.general");
 
-  // Configuration des compétences avec leur icône et caractéristique associée
+  // Compétences et caractéristique associée (icônes : SKILL_ICONS, partagées avec le builder)
   const skills = [
-    { key: "athletics", icon: Footprints, ability: "strength" },
-    { key: "acrobatics", icon: User2Icon, ability: "dexterity" },
-    { key: "sleightHand", icon: LockKeyhole, ability: "dexterity" },
-    { key: "stealth", icon: VenetianMask, ability: "dexterity" },
-    { key: "arcana", icon: Sparkles, ability: "intelligence" },
-    { key: "history", icon: Notebook, ability: "intelligence" },
-    { key: "investigation", icon: CircleQuestionMark, ability: "intelligence" },
-    { key: "nature", icon: Sprout, ability: "intelligence" },
-    { key: "religion", icon: Church, ability: "intelligence" },
-    { key: "animalHandling", icon: PawPrint, ability: "wisdom" },
-    { key: "insight", icon: Brain, ability: "wisdom" },
-    { key: "medicine", icon: CrossIcon, ability: "wisdom" },
-    { key: "perception", icon: Eye, ability: "wisdom" },
-    { key: "survival", icon: TreePine, ability: "wisdom" },
-    { key: "deception", icon: Drama, ability: "charisma" },
-    { key: "intimidation", icon: User2Icon, ability: "charisma" },
-    { key: "performance", icon: MicVocal, ability: "charisma" },
-    { key: "persuasion", icon: MessageSquare, ability: "charisma" },
+    { key: "athletics", ability: "strength" },
+    { key: "acrobatics", ability: "dexterity" },
+    { key: "sleightHand", ability: "dexterity" },
+    { key: "stealth", ability: "dexterity" },
+    { key: "arcana", ability: "intelligence" },
+    { key: "history", ability: "intelligence" },
+    { key: "investigation", ability: "intelligence" },
+    { key: "nature", ability: "intelligence" },
+    { key: "religion", ability: "intelligence" },
+    { key: "animalHandling", ability: "wisdom" },
+    { key: "insight", ability: "wisdom" },
+    { key: "medicine", ability: "wisdom" },
+    { key: "perception", ability: "wisdom" },
+    { key: "survival", ability: "wisdom" },
+    { key: "deception", ability: "charisma" },
+    { key: "intimidation", ability: "charisma" },
+    { key: "performance", ability: "charisma" },
+    { key: "persuasion", ability: "charisma" },
   ] as const;
 
   return (
     <div className="grid flex-1 content-between grid-cols-1 @sm:grid-cols-2 @xl:grid-cols-3 gap-2">
-      {skills.map(({ key, icon: Icon, ability }) => {
+      {skills.map(({ key, ability }) => {
+        const Icon = SKILL_ICONS[key];
         const abilityScore = form.watch(`stats.abilityScores.${ability}`) || 10;
         const abilityModifier = Math.floor((abilityScore - 10) / 2);
 

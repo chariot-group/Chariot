@@ -1,4 +1,6 @@
 FROM node:26-alpine AS base
+# Applique les correctifs de sécurité Alpine (busybox, openssl…) absents de l'image officielle (Trivy)
+RUN apk upgrade --no-cache
 
 FROM base AS deps
 WORKDIR /app

@@ -83,3 +83,10 @@ describe("CreateCharacterDialog — styles", () => {
     expect(dialogSource).not.toMatch(/<BookOpen[\s\S]{0,120}\/>\s*<div/);
   });
 });
+
+describe("CreateCharacterDialog — builder icon (FR-ruleset-character-builder)", () => {
+  it("nominal: the builder icon is neutral like the Player and NPC icons (no accent color)", () => {
+    expect(dialogSource).toContain('<ScrollText aria-hidden="true" />');
+    expect(dialogSource).not.toMatch(/<ScrollText[^>]*className=/);
+  });
+});

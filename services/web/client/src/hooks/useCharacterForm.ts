@@ -74,7 +74,8 @@ interface UseCharacterFormProps<TFormValues extends FieldValues = FieldValues> {
     /** Valeurs par défaut pour la création */
     defaultValues?: Partial<TFormValues>;
     /** Callback après succès de sauvegarde */
-    onSuccess?: (data: Player | NPC) => void;
+    /** May return a promise (e.g. the builder photo uploaded after creation): creation waits for it. */
+    onSuccess?: (data: Player | NPC) => void | Promise<void>;
     /** Code session (query) — requis pour la sauvegarde en tant que MJ sur la fiche d’un joueur */
     sessionCode?: string | null;
 }
@@ -325,7 +326,7 @@ export function useCharacterForm<TFormValues extends FieldValues = FieldValues>(
             setIsEditing(false);
 
             if (onSuccess) {
-                onSuccess(createdCharacter);
+                await onSuccess(createdCharacter);
             }
 
             // Réinitialiser le formulaire avec les données créées
