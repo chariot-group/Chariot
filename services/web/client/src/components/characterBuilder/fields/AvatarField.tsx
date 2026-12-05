@@ -9,11 +9,7 @@ import { MediaAvatarRequirementsHint } from "@/components/media/MediaAvatarUploa
 import { BuilderCard } from "@/components/characterBuilder/BuilderCard";
 import { useBuilderPhoto } from "@/components/characterBuilder/BuilderPhotoContext";
 import type { BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
-import {
-  BUILDER_PHOTO_ENTITY,
-  builderPhotoError,
-  type BuilderPhotoError,
-} from "@/lib/characterBuilder/builderPhoto";
+import { BUILDER_PHOTO_ENTITY, builderPhotoError, type BuilderPhotoError } from "@/lib/characterBuilder/builderPhoto";
 import { MEDIA_AVATAR_ACCEPT_MIME, MEDIA_AVATAR_MAX_UPLOAD_MB } from "@/utils/media.utils";
 
 /**
@@ -124,7 +120,9 @@ export function AvatarField({ field, domId, embedded }: BuilderFieldProps) {
             className="mt-0.5 size-4 shrink-0"
             aria-hidden="true"
           />
-          <span>{error === "tooLarge" ? tMedia("tooLarge", { maxMb: MEDIA_AVATAR_MAX_UPLOAD_MB }) : tMedia("invalidType")}</span>
+          <span>
+            {error === "tooLarge" ? tMedia("tooLarge", { maxMb: MEDIA_AVATAR_MAX_UPLOAD_MB }) : tMedia("invalidType")}
+          </span>
         </p>
       ) : null}
     </div>

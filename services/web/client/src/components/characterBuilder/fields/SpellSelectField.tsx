@@ -133,13 +133,13 @@ export function SpellSelectField({
       ) : null}
 
       {spells.length ? (
-        <ul className="flex flex-col gap-2">
+        <ul className="flex min-w-0 flex-col">
           {spells.map((spell, index) => {
             const outside = isOutsideLevelRange(spell, filter);
             return (
               <li
                 key={`${spell.name}-${spell.level}`}
-                className="flex min-w-0 flex-wrap items-center gap-2 rounded-[13px] border border-input bg-gray-middle-light px-3 py-2">
+                className="flex min-w-0 flex-wrap items-center gap-2 rounded-[10px] border-b border-border px-2 py-2 transition-colors last:border-b-0 hover:bg-gray-middle-light/50">
                 <span className="min-w-0 flex-1 break-words text-sm font-medium text-white">{spell.name}</span>
                 <span className="text-xs text-muted-foreground">{levelLabel(spell.level)}</span>
                 <Badge variant="secondary">{spell.source === "codex" ? t("sourceCodex") : t("sourceManual")}</Badge>

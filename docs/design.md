@@ -54,7 +54,7 @@ Lines and text:
 - Surface tokens (`gray`, `gray-middle-light`) are fills only: never use them as text color (`text-gray-middle-light` is invisible on cards); gray text uses `text-muted-foreground`
 - Light gray text: `--gray-light: #d7d7db`
 
-Scrollbars: `--scrollbar-track`, `--scrollbar-thumb`, `--scrollbar-thumb-hover`, used through `[&::-webkit-scrollbar-track]:bg-scrollbar-track`, `[&::-webkit-scrollbar-thumb]:bg-scrollbar-thumb` and `[&::-webkit-scrollbar-thumb]:hover:bg-scrollbar-thumb-hover`.
+Scrollbars: `--scrollbar-track`, `--scrollbar-thumb`, `--scrollbar-thumb-hover`, used through `[&::-webkit-scrollbar-track]:bg-scrollbar-track`, `[&::-webkit-scrollbar-thumb]:bg-scrollbar-thumb` and `[&::-webkit-scrollbar-thumb]:hover:bg-scrollbar-thumb-hover` (bundled as `SCROLLBAR_CLASS` in `components/ui/scrollbar.ts`).
 
 Tailwind `gray-50` ... `gray-950` utilities are redefined in `globals.css` on the same tinted scale.
 
@@ -316,6 +316,20 @@ The Companions tab (Player space, FR-npc-player-link) reuses the viewport bento 
 - With companions: liaison toolbar on its own full-width row, then one `CompanionNpcCard` per grid cell (full width below `xl`, two per row from `xl`); the list is `ul.contents` + `role="list"` so each item is a grid child
 - Empty: `CompanionsEmptyState`, two `GeneralSectionCard` on one band (8 + 4 at `xl`, 2 + 2 at `sm`): explanation with the link / create-linked buttons pushed to the bottom right (none for the session GM), and examples separated by a thin line (`divide-y`, decorative icon) filling the card
 - Headings use the tab violet as text: `text-primary-light` (the `purple` token is not readable as text on `bg-card`); « Créer un PNJ lié » is a `primary` (white) button like the sheet Edit button, « Lier un PNJ » stays `secondary`
+
+## 5.3.10 Character Builder
+
+The step-by-step builder (FR-ruleset-character-builder, `components/characterBuilder/`) uses the sheet primitives, never local frames:
+
+- Frame: same as the sheet (`CharacterFormView`): the content scrolls (`px-4 sm:px-6 md:px-8`, project scrollbar tokens) and the actions sit in a footer bar `border-t border-frame` (Cancel `destructive` left, Previous `secondary` + Next / Continue violet `accent` right). One line on every width: below `sm` each button shares the width (`flex-1 basis-0`)
+- Titles: builder `h1` `text-2xl sm:text-3xl`, page title `h2` `text-xl sm:text-2xl` (focus target on page change)
+- Cards: `BuilderCard` = `GeneralSectionCard` (`Card` primitive: `rounded-[24px]`, no border, `p-4 md:px-6`, `@container`) with an `h3` accent heading `text-primary-light`, an optional muted subtitle and a header aside (counter, « Réinitialiser » `ghost` `sm`, « Modifier »)
+- Fields grouped in a step card: `Label` primitive; read-only sub-sections (« Capacités et traits », new class) use the `ListFormSection` heading (uppercase muted `text-xs`, `border-t` divider)
+- Facts (details popover, overview, level gains, summary statistics): fact cells (`FACT_CELL_CLASS` + `FACT_LABEL_CLASS`), no background
+- Option and method cards are raised interactive controls inside the card: `bg-gray-middle-light`, `rounded-[13px]`, hover `bg-gray`, selected `bg-primary/15` + `border-primary-light`; skill options keep the sheet pastille. ⓘ details: `ghost` `icon-sm`
+- Breadcrumb: `ghost` `sm` buttons; the current step uses the selected-row gray (`bg-white/15`, §5.4), never a violet fill; unreachable steps keep the muted text at full opacity. Mobile toggle « Étape n sur N »: `secondary`
+- Chosen spells: plain rows (`rounded-[10px]`, `border-b border-border`, hover tint), not cards; manual spell dialog: sectioned layout (`dialog-sections.ts`)
+- Blocking pages on the summary: a plain error line (icon + text) with links, no tinted box
 
 ## 5.4 Menus (Dropdown, Context Menu, Select, Combobox)
 

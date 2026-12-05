@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { AlertCircle, Check, ChevronDown, Circle, CircleDot } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { BreadcrumbStep } from "@/lib/characterBuilder/builderNavigation";
 
@@ -23,9 +24,11 @@ export function BuilderBreadcrumb({ steps, onSelect }: { steps: BreadcrumbStep[]
     <nav
       aria-label={t("breadcrumbLabel")}
       className="min-w-0">
-      <button
+      <Button
         type="button"
-        className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-[13px] border border-input bg-gray-middle-light px-3 py-2 text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+        variant="secondary"
+        align="start"
+        className="w-full justify-between md:hidden"
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((value) => !value)}>
@@ -37,7 +40,7 @@ export function BuilderBreadcrumb({ steps, onSelect }: { steps: BreadcrumbStep[]
           className={cn("size-4 transition-transform", open && "rotate-180")}
           aria-hidden="true"
         />
-      </button>
+      </Button>
       <ol
         id={listId}
         className={cn(
@@ -50,8 +53,11 @@ export function BuilderBreadcrumb({ steps, onSelect }: { steps: BreadcrumbStep[]
             <li
               key={step.key}
               className="min-w-0">
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="sm"
+                align="start"
                 disabled={!step.reachable}
                 aria-current={step.state === "current" ? "step" : undefined}
                 onClick={() => {
@@ -59,14 +65,16 @@ export function BuilderBreadcrumb({ steps, onSelect }: { steps: BreadcrumbStep[]
                   setOpen(false);
                 }}
                 className={cn(
-                  "flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-[13px] px-3 py-1.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed",
-                  step.state === "current" && "bg-primary text-white",
-                  step.state === "complete" && "text-white hover:bg-white/10",
-                  step.state === "error" && "text-destructive hover:bg-white/10",
-                  step.state === "unvisited" && "text-muted-foreground",
+                  // Where the player is: the selected-row gray of the sidebar and menus (docs/design.md §5.4, §5.5).
+                  "w-full min-w-0 font-normal",
+                  step.state === "current" && "bg-white/15 font-semibold text-white hover:bg-white/15",
+                  step.state === "complete" && "text-white",
+                  step.state === "error" && "text-destructive hover:text-destructive",
+                  // Not reachable yet: muted text stays readable (no extra dimming of the disabled button).
+                  step.state === "unvisited" && "text-muted-foreground disabled:opacity-100",
                 )}>
                 <Icon
-                  className="size-4 shrink-0"
+                  className={cn("size-4 shrink-0", step.state === "current" && "text-primary-light")}
                   aria-hidden="true"
                 />
                 <span className="truncate">
@@ -74,7 +82,7 @@ export function BuilderBreadcrumb({ steps, onSelect }: { steps: BreadcrumbStep[]
                   {step.label}
                 </span>
                 <span className="sr-only">({t(`stepState.${step.state}`)})</span>
-              </button>
+              </Button>
             </li>
           );
         })}

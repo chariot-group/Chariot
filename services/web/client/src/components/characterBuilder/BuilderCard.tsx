@@ -1,15 +1,15 @@
 "use client";
 
+import GeneralSectionCard from "@/components/character/tabContents/general/shared/GeneralSectionCard";
 import { FIELD_WIDTH_CLASS, fieldRuns, fieldWidth } from "@/lib/characterBuilder/pageLayout";
-import { cn } from "@/lib/utils";
 import type { EvaluatedField } from "@/lib/rulesetEngine/types";
 
-/** Accent of the builder card headings (docs/design.md §5.3: section cards hold an accent-colored heading). */
-export const BUILDER_CARD_TITLE_CLASS = "text-lg font-semibold text-primary-light";
+/** Accent of the builder card headings: the builder violet, readable as text (docs/design.md §2.1, §5.3.10). */
+export const BUILDER_CARD_ACCENT_CLASS = "text-primary-light";
 
 /**
- * Card of the character builder: a region labelled by its own accent heading, with an optional secondary line
- * (e.g. « via Nain ») and an aside (counter).
+ * Card of the character builder: the sheet section card (`GeneralSectionCard`, docs/design.md §5.3) labelled by its
+ * own accent heading, with an optional secondary line (e.g. « via Nain ») and an aside (counter, reset, modify).
  * @see FR-ruleset-character-builder — Web builder UI (Layout)
  */
 export function BuilderCard({
@@ -31,23 +31,17 @@ export function BuilderCard({
   children: React.ReactNode;
 }) {
   return (
-    <section
-      aria-labelledby={headingId}
-      aria-describedby={describedBy}
-      className={cn("flex min-w-0 flex-col gap-3 rounded-[15px] border border-input bg-card p-4 sm:p-5", className)}>
-      <div className="flex min-w-0 flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
-          <h3
-            id={headingId}
-            className={BUILDER_CARD_TITLE_CLASS}>
-            {title}
-          </h3>
-          {subtitle ? <p className="text-xs text-muted-foreground sm:text-sm">{subtitle}</p> : null}
-        </div>
-        {aside ? <div className="shrink-0 text-xs text-muted-foreground">{aside}</div> : null}
-      </div>
+    <GeneralSectionCard
+      headingId={headingId}
+      headingLevel="h3"
+      title={title}
+      subtitle={subtitle}
+      describedBy={describedBy}
+      accentColor={BUILDER_CARD_ACCENT_CLASS}
+      headerAction={aside ? <div className="shrink-0 text-sm text-muted-foreground">{aside}</div> : undefined}
+      className={className}>
       {children}
-    </section>
+    </GeneralSectionCard>
   );
 }
 

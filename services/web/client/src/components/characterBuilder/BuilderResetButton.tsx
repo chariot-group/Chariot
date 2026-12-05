@@ -2,6 +2,7 @@
 
 import { RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -22,23 +23,23 @@ export function BuilderResetButton({
 }) {
   const t = useTranslations("characterBuilder");
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
+      size="sm"
       aria-label={t("resetChoiceAriaLabel", { title })}
       aria-disabled={!canReset || undefined}
       onClick={() => {
         if (canReset) onReset();
       }}
       className={cn(
-        "inline-flex items-center gap-1 rounded-md px-1 text-xs text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        canReset ? "cursor-pointer hover:text-white" : "cursor-not-allowed opacity-50",
+        "text-muted-foreground",
+        // Inert, not disabled: it keeps the focus after a reset (docs/design.md §5.1 disabled look).
+        !canReset && "cursor-not-allowed opacity-50 hover:bg-transparent hover:text-muted-foreground",
       )}>
-      <RotateCcw
-        className="size-3.5"
-        aria-hidden="true"
-      />
+      <RotateCcw aria-hidden="true" />
       {t("resetChoice")}
-    </button>
+    </Button>
   );
 }
 

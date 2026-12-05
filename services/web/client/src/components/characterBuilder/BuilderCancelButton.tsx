@@ -15,12 +15,22 @@ export function hasBuilderProgress(answers: BuilderAnswers) {
  * once an answer was given. « Continuer la création » or Escape keeps the builder as it was.
  * @see FR-ruleset-character-builder — Web builder UI (Progress, « Cancel »)
  */
-export function BuilderCancelButton({ answers, onCancel }: { answers: BuilderAnswers; onCancel: () => void }) {
+export function BuilderCancelButton({
+  answers,
+  onCancel,
+  className,
+}: {
+  answers: BuilderAnswers;
+  onCancel: () => void;
+  /** Layout only (width in the footer bar). */
+  className?: string;
+}) {
   const t = useTranslations("characterBuilder");
   const button = (
     <Button
       type="button"
       variant="destructive"
+      className={className}
       onClick={hasBuilderProgress(answers) ? undefined : onCancel}>
       {t("cancel")}
     </Button>

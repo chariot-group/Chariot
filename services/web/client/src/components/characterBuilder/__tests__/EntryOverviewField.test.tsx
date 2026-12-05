@@ -75,7 +75,8 @@ describe("EntryOverviewField — FR-ruleset-character-builder (entryOverview)", 
     expect(html).toContain("via Champion");
     expect(html).toContain("Regagne 1d10 PV.");
     // Plain rows inside the card, never nested cards.
-    expect(html.match(/<section/g)).toHaveLength(2);
+    expect(html.match(/data-slot="card"/g)).toHaveLength(1);
+    expect(html.match(/<section/g)).toHaveLength(1);
   });
 
   it("edge: an entry without features shows no « Capacités et traits » section", () => {

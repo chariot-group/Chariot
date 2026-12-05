@@ -1,5 +1,14 @@
 "use client";
 
+import {
+  DIALOG_SECTIONED_CONTENT_CLASS,
+  DIALOG_SECTION_BODY_CLASS,
+  DIALOG_SECTION_FOOTER_CLASS,
+  DIALOG_SECTION_HEADER_CLASS,
+  DIALOG_SECTION_TITLE_CLASS,
+} from "@/components/ui/dialog-sections";
+import { SCROLLBAR_CLASS } from "@/components/ui/scrollbar";
+import { cn } from "@/lib/utils";
 import { useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useTranslations } from "next-intl";
@@ -46,15 +55,16 @@ export function ManualSpellDialog({
       open={open}
       onOpenChange={onOpenChange}>
       <DialogContent
-        className="max-h-[90vh] overflow-y-auto sm:max-w-2xl"
+        className={cn(DIALOG_SECTIONED_CONTENT_CLASS, "flex max-h-[90dvh] flex-col sm:max-w-2xl")}
         aria-describedby={undefined}>
-        <DialogHeader>
-          <DialogTitle className="text-primary-light">
+        <DialogHeader className={DIALOG_SECTION_HEADER_CLASS}>
+          <DialogTitle className={cn(DIALOG_SECTION_TITLE_CLASS, "text-primary-light")}>
             {initialSpell ? t("manualEditTitle") : t("manualTitle")}
           </DialogTitle>
         </DialogHeader>
         <form
           id="builder-manual-spell"
+          className={cn(DIALOG_SECTION_BODY_CLASS, "min-h-0 flex-1 overflow-y-auto", SCROLLBAR_CLASS)}
           onSubmit={(event) => {
             event.preventDefault();
             event.stopPropagation();
@@ -72,7 +82,7 @@ export function ManualSpellDialog({
             />
           ) : null}
         </form>
-        <DialogFooter>
+        <DialogFooter className={DIALOG_SECTION_FOOTER_CLASS}>
           <Button
             type="button"
             variant="secondary"

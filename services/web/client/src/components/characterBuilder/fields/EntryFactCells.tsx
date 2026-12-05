@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import { SKILL_ICONS } from "@/components/character/skillIcons";
-import { FACT_CELL_CLASS } from "@/components/character/tabContents/shared/factCell";
+import { FACT_CELL_CLASS, FACT_LABEL_CLASS } from "@/components/character/tabContents/shared/factCell";
 import { useDistanceUnit } from "@/hooks/useDistanceUnit";
 import { factCellSpans, formatEntryFact } from "@/lib/characterBuilder/entryFacts";
 import type { EntryFact } from "@/lib/rulesetEngine/types";
@@ -25,9 +25,7 @@ export function EntryFactCells({ facts, className }: { facts: EntryFact[]; class
         <div
           key={facts[index].id}
           className={cn(FACT_CELL_CLASS, wide && "col-span-2")}>
-          <dt className="text-[0.7rem] font-semibold uppercase tracking-wider text-muted-foreground">
-            {facts[index].label}
-          </dt>
+          <dt className={FACT_LABEL_CLASS}>{facts[index].label}</dt>
           <dd className="wrap-break-word text-sm text-white">
             {hasSkillIcon(facts[index]) ? <SkillFactValue fact={facts[index]} /> : texts[index]}
           </dd>

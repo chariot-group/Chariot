@@ -5,6 +5,7 @@ import { Info, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SKILL_ICONS } from "@/components/character/skillIcons";
 import { EntryFactCells } from "@/components/characterBuilder/fields/EntryFactCells";
+import { buttonVariants } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { RADIO_INPUT_CLASS } from "@/components/ui/radio";
@@ -255,11 +256,12 @@ function OptionDetails({
       <PopoverTrigger
         type="button"
         aria-label={buttonLabel}
-        className="relative z-10 -my-1 flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <Info
-          className="size-4"
-          aria-hidden="true"
-        />
+        className={buttonVariants({
+          variant: "ghost",
+          size: "icon-sm",
+          className: "relative z-10 -my-1 rounded-full text-muted-foreground",
+        })}>
+        <Info aria-hidden="true" />
       </PopoverTrigger>
       <PopoverContent
         align="end"

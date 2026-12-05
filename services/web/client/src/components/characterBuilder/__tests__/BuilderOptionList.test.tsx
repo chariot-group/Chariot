@@ -221,7 +221,7 @@ describe("BuilderOptionList details — FR-ruleset-character-builder (Layout: de
     const html = render({});
 
     expect(card(html, "perception")).not.toContain("lucide-info");
-    expect(card(html, "athletics")).toMatch(/<button[^>]*class="relative z-10/);
+    expect(card(html, "athletics")).toMatch(/<button[^>]*class="[^"]*relative z-10/);
   });
 
   it("edge: an option with facts but no description still has its ⓘ", () => {

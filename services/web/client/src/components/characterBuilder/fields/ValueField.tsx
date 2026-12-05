@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { NumberInput } from "@/components/ui/number-input";
 import { Textarea } from "@/components/ui/textarea";
@@ -114,15 +115,15 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
   const body = (
     <div className="flex min-w-0 flex-col gap-2">
       {/* On its own card the card title shows the label; the label stays for the control's accessible name. */}
-      <label
+      <Label
         htmlFor={domId}
-        className={embedded ? "text-sm font-medium text-white" : "sr-only"}>
+        className={embedded ? "block leading-snug text-white" : "sr-only"}>
         {field.label}
         <RequiredMention
           required={field.required}
           label={t("required")}
         />
-      </label>
+      </Label>
       {control()}
       {/* Under the field, never next to it: the field keeps its width when the player types. */}
       {showSuggestion ? (

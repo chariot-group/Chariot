@@ -5,7 +5,7 @@ import { BuilderCard } from "@/components/characterBuilder/BuilderCard";
 import { EntryFactCells } from "@/components/characterBuilder/fields/EntryFactCells";
 import { OverviewFeatureList } from "@/components/characterBuilder/fields/OverviewFeatureList";
 import type { BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
-import { FACT_CELL_CLASS } from "@/components/character/tabContents/shared/factCell";
+import { FACT_CELL_CLASS, FACT_LABEL_CLASS } from "@/components/character/tabContents/shared/factCell";
 import { formatLevelGainFact, isLevelGainsEmpty } from "@/lib/characterBuilder/levelGains";
 
 /**
@@ -32,9 +32,7 @@ export function LevelGainsField({ field, domId }: BuilderFieldProps) {
                 <div
                   key={fact.id}
                   className={FACT_CELL_CLASS}>
-                  <dt className="text-[0.7rem] font-semibold uppercase tracking-wider text-muted-foreground">
-                    {fact.label}
-                  </dt>
+                  <dt className={FACT_LABEL_CLASS}>{fact.label}</dt>
                   <dd className="wrap-break-word text-sm text-white">{formatLevelGainFact(fact)}</dd>
                 </div>
               ))}
@@ -47,7 +45,7 @@ export function LevelGainsField({ field, domId }: BuilderFieldProps) {
               className="flex min-w-0 flex-col gap-2 border-t border-border pt-3">
               <h4
                 id={`${domId}-${entry.key}`}
-                className="text-sm font-semibold text-primary-light">
+                className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {t("newEntry", { name: entry.label })}
               </h4>
               {entry.description ? (

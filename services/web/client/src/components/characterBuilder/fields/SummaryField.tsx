@@ -3,6 +3,7 @@
 import { Pencil } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { FACT_CELL_CLASS, FACT_LABEL_CLASS } from "@/components/character/tabContents/shared/factCell";
 import { BuilderCard } from "@/components/characterBuilder/BuilderCard";
 import { useBuilderPhoto } from "@/components/characterBuilder/BuilderPhotoContext";
 import { MediaAvatar } from "@/components/media/MediaAvatar";
@@ -103,30 +104,30 @@ export function SummaryField({ evaluation, page: summaryPage, entryLabel, onGoTo
         headingId="builder-summary-sheet"
         title={t("sheet")}>
         {abilities.length ? (
-          <dl className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+          <dl className="grid grid-cols-3 gap-x-4 gap-y-3 @md:grid-cols-6">
             {abilities.map((ability) => (
               <div
                 key={ability}
-                className="flex min-w-0 flex-col items-center">
-                <dt className="truncate text-xs text-muted-foreground">{entryLabel(ability)}</dt>
+                className={FACT_CELL_CLASS}>
+                <dt className={FACT_LABEL_CLASS}>{entryLabel(ability)}</dt>
                 <dd className="text-lg font-semibold text-white">{scores[ability] ?? "—"}</dd>
               </div>
             ))}
           </dl>
         ) : null}
-        <dl className="grid grid-cols-3 gap-2 border-t border-border pt-3 text-sm">
-          <div>
-            <dt className="text-muted-foreground">{t("hitPoints")}</dt>
-            <dd className="font-semibold text-white">{String(stats.maxHitPoints ?? "—")}</dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground">{t("armorClass")}</dt>
-            <dd className="font-semibold text-white">{String(stats.armorClass ?? "—")}</dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground">{t("proficiencyBonus")}</dt>
-            <dd className="font-semibold text-white">{String(stats.proficiencyBonus ?? "—")}</dd>
-          </div>
+        <dl className="grid grid-cols-3 gap-x-4 gap-y-3 border-t border-border pt-3">
+          {[
+            { label: t("hitPoints"), value: stats.maxHitPoints },
+            { label: t("armorClass"), value: stats.armorClass },
+            { label: t("proficiencyBonus"), value: stats.proficiencyBonus },
+          ].map(({ label, value }) => (
+            <div
+              key={label}
+              className={FACT_CELL_CLASS}>
+              <dt className={FACT_LABEL_CLASS}>{label}</dt>
+              <dd className="text-lg font-semibold text-white">{String(value ?? "—")}</dd>
+            </div>
+          ))}
         </dl>
       </BuilderCard>
     </div>

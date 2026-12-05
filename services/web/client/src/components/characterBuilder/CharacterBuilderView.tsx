@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Loader2, RefreshCw, ScrollText } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Loader2, RefreshCw, ScrollText } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { SCROLLBAR_CLASS } from "@/components/ui/scrollbar";
+import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { BuilderBreadcrumb } from "@/components/characterBuilder/BuilderBreadcrumb";
 import { BuilderPageFields } from "@/components/characterBuilder/BuilderPageFields";
@@ -17,6 +19,16 @@ import { adjacentPageKey, droppedAnswerIssues, pageErrorFields } from "@/lib/cha
  * and the hand-over to the Player creation form.
  * @see FR-ruleset-character-builder — Web builder UI
  */
+/** Scroll area of the builder: page padding and scrollbar tokens of the character sheet (docs/design.md §3.2). */
+const BUILDER_SCROLL_CLASS = cn(
+  "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-6 md:px-8",
+  SCROLLBAR_CLASS,
+);
+
+/** Action bar of the builder: same bar as the sheet edit footer (structural line, page padding). */
+const BUILDER_FOOTER_CLASS =
+  "shrink-0 border-t border-frame px-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] sm:px-6 md:px-8";
+
 export default function CharacterBuilderView(options: UseCharacterBuilderOptions & { manualFormPath: string }) {
   const t = useTranslations("characterBuilder");
   const builder = useCharacterBuilder(options);
@@ -45,34 +57,39 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
     if (droppedCount) setAnnouncement(t("answerDropped"));
   }, [droppedCount, t]);
 
-  const shell = (children: React.ReactNode, busy = false) => (
+  // Same frame as the character sheet (docs/design.md §5.3.10): the content scrolls with the project scrollbar, the
+  // actions stay in a footer bar split by the structural line.
+  const shell = (children: React.ReactNode, busy = false, footer?: React.ReactNode) => (
     <main
       id="characterBuilderView"
-      className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-4 sm:px-6 lg:px-8"
+      className="flex min-h-0 flex-1 flex-col overflow-hidden"
       aria-busy={busy || undefined}>
-      <header className="flex min-w-0 flex-col gap-1">
-        <h1 className="flex items-center gap-2 text-xl font-semibold text-white sm:text-2xl">
-          <ScrollText
-            className="size-5 shrink-0 text-primary-light"
-            aria-hidden="true"
-          />
-          {t("title")}
-        </h1>
-        {builder.ruleset ? (
-          <p className="text-sm text-muted-foreground">
-            {t("rulesetName", {
-              name: builder.ruleset.name[builder.locale] ?? builder.ruleset.name.en,
-            })}
-          </p>
-        ) : null}
-      </header>
-      <p
-        role="status"
-        aria-live="polite"
-        className="sr-only">
-        {announcement}
-      </p>
-      {children}
+      <div className={BUILDER_SCROLL_CLASS}>
+        <header className="flex min-w-0 flex-col gap-1">
+          <h1 className="flex items-center gap-2 text-2xl font-semibold text-white sm:text-3xl">
+            <ScrollText
+              className="size-6 shrink-0 text-primary-light"
+              aria-hidden="true"
+            />
+            {t("title")}
+          </h1>
+          {builder.ruleset ? (
+            <p className="text-sm text-muted-foreground">
+              {t("rulesetName", {
+                name: builder.ruleset.name[builder.locale] ?? builder.ruleset.name.en,
+              })}
+            </p>
+          ) : null}
+        </header>
+        <p
+          role="status"
+          aria-live="polite"
+          className="sr-only">
+          {announcement}
+        </p>
+        {children}
+      </div>
+      {footer ? <footer className={BUILDER_FOOTER_CLASS}>{footer}</footer> : null}
     </main>
   );
 
@@ -176,7 +193,7 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
             id="builder-page-title"
             ref={headingRef}
             tabIndex={-1}
-            className="text-lg font-semibold text-white outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-xl">
+            className="rounded-[10px] text-xl font-semibold text-white outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-2xl">
             {currentPage.title}
           </h2>
           {currentPage.description ? <p className="text-sm text-muted-foreground">{currentPage.description}</p> : null}
@@ -197,19 +214,24 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
         <section
           id={blockingId}
           aria-labelledby={`${blockingId}-title`}
-          className="flex flex-col gap-2 rounded-[15px] border border-destructive/60 p-4">
+          className="flex flex-col gap-1">
+          {/* A plain error line, no tinted box (docs/design.md §5.3); the icon keeps the meaning without color. */}
           <h2
             id={`${blockingId}-title`}
-            className="text-sm font-semibold text-destructive">
+            className="flex items-center gap-2 text-sm font-semibold text-destructive">
+            <AlertCircle
+              className="size-4 shrink-0"
+              aria-hidden="true"
+            />
             {t("blockingTitle")}
           </h2>
-          <ul className="flex flex-wrap gap-2">
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 pl-6">
             {blockingPages.map((page) => (
               <li key={page.key}>
                 <Button
                   type="button"
                   variant="link"
-                  className="h-auto px-0"
+                  className="h-auto px-0 text-primary-light"
                   onClick={() => builder.goTo(page.key)}>
                   {page.breadcrumb}
                 </Button>
@@ -218,43 +240,48 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
           </ul>
         </section>
       ) : null}
-
-      <footer className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <BuilderCancelButton
-          answers={builder.answers}
-          onCancel={builder.cancel}
-        />
-        <div className="flex flex-col-reverse gap-2 sm:flex-row">
+    </>,
+    false,
+    // One line on every width: each button shares the phone width (`flex-1 basis-0`), natural widths from `sm`.
+    <div className="flex items-center gap-2 sm:justify-between">
+      <BuilderCancelButton
+        answers={builder.answers}
+        onCancel={builder.cancel}
+        className="min-w-0 flex-1 basis-0 sm:flex-none sm:basis-auto"
+      />
+      <div className="flex min-w-0 flex-[2] basis-0 gap-2 sm:flex-none sm:basis-auto">
+        <Button
+          type="button"
+          variant="secondary"
+          className="min-w-0 flex-1 sm:flex-none"
+          disabled={!hasPrevious}
+          onClick={() => builder.goToAdjacent("previous")}>
+          <ArrowLeft aria-hidden="true" />
+          {t("previous")}
+        </Button>
+        {hasNext ? (
           <Button
             type="button"
-            variant="secondary"
-            disabled={!hasPrevious}
-            onClick={() => builder.goToAdjacent("previous")}>
-            <ArrowLeft aria-hidden="true" />
-            {t("previous")}
+            variant="accent"
+            className="min-w-0 flex-1 sm:flex-none"
+            disabled={nextBlocked}
+            onClick={() => builder.goToAdjacent("next")}>
+            {t("next")}
+            <ArrowRight aria-hidden="true" />
           </Button>
-          {hasNext ? (
-            <Button
-              type="button"
-              variant="accent"
-              disabled={nextBlocked}
-              onClick={() => builder.goToAdjacent("next")}>
-              {t("next")}
-              <ArrowRight aria-hidden="true" />
-            </Button>
-          ) : (
-            <Button
-              type="button"
-              variant="accent"
-              disabled={blockingPages.length > 0}
-              aria-describedby={blockingPages.length ? blockingId : undefined}
-              onClick={builder.finish}>
-              {t("continue")}
-              <ArrowRight aria-hidden="true" />
-            </Button>
-          )}
-        </div>
-      </footer>
-    </>,
+        ) : (
+          <Button
+            type="button"
+            variant="accent"
+            className="min-w-0 flex-1 sm:flex-none"
+            disabled={blockingPages.length > 0}
+            aria-describedby={blockingPages.length ? blockingId : undefined}
+            onClick={builder.finish}>
+            {t("continue")}
+            <ArrowRight aria-hidden="true" />
+          </Button>
+        )}
+      </div>
+    </div>,
   );
 }

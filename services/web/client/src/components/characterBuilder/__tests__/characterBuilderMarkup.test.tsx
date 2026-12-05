@@ -111,7 +111,7 @@ describe("character builder markup — FR-ruleset-character-builder (Accessibili
         onSelect={() => undefined}
       />,
     );
-    const stepButtons = html.match(/<button type="button"[^>]*class="[^"]*"/g) ?? [];
+    const stepButtons = html.match(/<button[^>]*data-slot="button"[^>]*>/g) ?? [];
 
     expect(stepButtons.length).toBeGreaterThan(1);
     for (const button of stepButtons) {
@@ -123,8 +123,11 @@ describe("character builder markup — FR-ruleset-character-builder (Accessibili
   it("nominal: each field and each grant is a card with an accent heading labelling its radio group", () => {
     const html = renderPage({ race: "dwarf", raceChoices: { "dwarf-subrace": ["hill-dwarf"] } }, "race");
 
-    expect(html).toContain('<section aria-labelledby="builder-race-race-title"');
-    expect(html).toContain('<h3 id="builder-race-race-title" class="text-lg font-semibold text-primary-light">');
+    // Sheet section card (docs/design.md §5.3.10): Card primitive, region named by its accent heading.
+    expect(html).toMatch(/<div data-slot="card"[^>]*role="region"[^>]*aria-labelledby="builder-race-race-title"/);
+    expect(html).toMatch(
+      /<h3 id="builder-race-race-title" class="[^"]*text-xl[^"]*sm:text-2xl[^"]*text-primary-light"/,
+    );
     expect(html).toContain('role="radiogroup" aria-labelledby="builder-race-race-title"');
     expect(html).toContain('type="radio"');
     expect(html).toContain("via Nain des collines");
@@ -410,11 +413,9 @@ describe("character builder cards and summary — FR-ruleset-character-builder (
   it("nominal: a step card groups its fields under its title, each field keeping its own label", () => {
     const html = renderKey({ class: "fighter" }, "class");
 
-    expect(html).toMatch(
-      /<h3 id="[^"]*-card-classAndLevel" class="text-lg font-semibold text-primary-light">Classe et niveau<\/h3>/,
-    );
+    expect(html).toMatch(/<h3 id="[^"]*-card-classAndLevel" class="[^"]*text-primary-light">Classe et niveau<\/h3>/);
     expect(html).toMatch(/<h4 id="builder-class-class-title"[^>]*>Classe/);
-    expect(html).toContain('<label for="builder-class-targetLevel" class="text-sm font-medium text-white">Level');
+    expect(html).toMatch(/<label data-slot="label" class="[^"]*text-sm[^"]*" for="builder-class-targetLevel">Level/);
   });
 
   it("edge: a grant shows its label, owner, number to choose, description and the count numbers", () => {
@@ -698,9 +699,7 @@ describe("character builder classes card and messages — FR-ruleset-character-b
     expect(html).toContain("Classes et niveaux");
     expect(html).toContain('role="group"');
     expect(html).not.toContain('type="radio"');
-    expect(html).toContain(
-      '<label for="builder-class-classLevels" class="text-sm font-medium text-white">Guerrier</label>',
-    );
+    expect(html).toMatch(/<label data-slot="label" class="[^"]*" for="builder-class-classLevels">Guerrier<\/label>/);
     expect(html).not.toContain('id="builder-class-secondClassLevels"');
     expect(html).not.toContain("Classe de départ");
   });

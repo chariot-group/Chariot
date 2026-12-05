@@ -13,10 +13,10 @@ export function OverviewFeatureList({ features, headingId }: { features: Overvie
   return (
     <section
       aria-labelledby={headingId}
-      className="flex min-w-0 flex-col gap-1 border-t border-border pt-3">
+      className="flex min-w-0 flex-col gap-2 border-t border-border pt-3">
       <h4
         id={headingId}
-        className="text-sm font-semibold text-primary-light">
+        className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         {t("features")}
       </h4>
       <ul className="flex min-w-0 flex-col">
