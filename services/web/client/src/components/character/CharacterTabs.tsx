@@ -83,8 +83,10 @@ export default function CharacterTabs({
               data-invalid={hasError || undefined}
               className={cn(
                 "relative shrink-0 grow-0 flex-none rounded-none border-0 border-l-[0.5px] border-frame py-1.5 text-sm sm:text-base font-medium whitespace-nowrap transition-colors first:border-l-0",
-                // Keyboard-only focus, drawn inside the button (no white outline on click)
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                // Keyboard-only focus, drawn inside the button; hidden after a click even when the browser
+                // still reports :focus-visible (lib/inputModality.ts)
+                "focus-visible:border-frame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                !hasError && "[[data-input-modality=pointer]_&]:focus-visible:ring-0",
                 isActive
                   ? cn(`bg-${TAB_COLORS[tab]}`, WHITE_TEXT_TABS.includes(tab) ? "text-primary-foreground" : "text-on-accent")
                   : "bg-transparent text-white hover:bg-white/10",

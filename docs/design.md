@@ -225,7 +225,7 @@ The character sheet tab bar (General, Battle, Magic, Inventory, History) is one 
 - Frame: `rounded-[13px] border-[0.5px] border-frame bg-card overflow-hidden` (hairline structural border, kept thin so it does not stand out), no gap between triggers
 - Triggers: square inner corners, `border-l-[0.5px] border-frame` dividers (none on the first), `py-1.5`
 - Active trigger: domain color fill (section 2.3) with `text-on-accent` on every tab, Battle included, except Companions (violet `purple` fill: `text-primary-foreground`); inactive: transparent, white text, `hover:bg-white/10`
-- Focus: keyboard only (`focus-visible`), drawn inside the trigger (`ring-2 ring-inset ring-ring`); no outline on mouse click
+- Focus: keyboard only (`focus-visible`), drawn inside the trigger (`ring-2 ring-inset ring-ring`); no outline on mouse click. Chromium can still report `:focus-visible` on a click that follows a key press, so the ring is also hidden while `<html data-input-modality="pointer">` (`lib/inputModality.ts`, set by `InputModalitySync`); the divider keeps `border-frame` on focus
 - Error state (FR-form-field-validation): inset `ring-red/80` plus the alert icon (never color alone)
 - Mobile: the group scrolls horizontally inside a `scrollbar-none` wrapper; the rounded frame (`w-max`) scrolls with the tabs, so the rounded ends stay on the first (General) and last (History) tabs. Never put `overflow-x-auto` on the frame itself. Because the scrollbar is hidden, `useHorizontalWheelScroll` maps the vertical mouse wheel to horizontal scrolling; touch, trackpad and keyboard focus scroll natively.
 

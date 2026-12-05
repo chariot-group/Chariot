@@ -9,6 +9,7 @@ import { locales } from "@/i18n/request";
 import { preconnect } from "react-dom";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import ThemeSync from "@/components/theme/ThemeSync";
+import InputModalitySync from "@/components/a11y/InputModalitySync";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
@@ -70,6 +71,7 @@ export default async function RootLayout({
       </head>
       <body className={`${interTight.variable} antialiased font-sans overflow-hidden h-dvh`}>
         <ThemeSync />
+        <InputModalitySync />
         <NextIntlClientProvider messages={messages}>
           <KeycloakProvider>
             {/* The shell (Redux, sidebar, header, session clients) loads once authenticated. */}

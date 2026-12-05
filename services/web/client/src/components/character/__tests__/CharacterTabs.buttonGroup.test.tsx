@@ -61,6 +61,21 @@ describe("CharacterTabs — joined button group", () => {
     expect(triggerOf(html, "General")).toContain("focus-visible:ring-inset");
   });
 
+  it("edge: the focus ring is hidden after a pointer interaction, the divider keeps its color", () => {
+    const html = renderTabs("general");
+
+    expect(triggerOf(html, "General")).toContain("[[data-input-modality=pointer]_&amp;]:focus-visible:ring-0");
+    expect(triggerOf(html, "General")).toContain("focus-visible:border-frame");
+    expect(triggerOf(html, "General")).not.toContain("focus-visible:border-ring");
+  });
+
+  it("failure guard: an invalid tab keeps its error ring after a click", () => {
+    const html = renderTabs("general", { magic: true });
+
+    expect(triggerOf(html, "Magic")).toContain("ring-red/80");
+    expect(triggerOf(html, "Magic")).not.toContain("focus-visible:ring-0");
+  });
+
   it("edge: on narrow screens the rounded frame scrolls with the tabs, without a visible scrollbar", () => {
     const html = renderTabs("general");
     const scroller = html.match(/<div class="scrollbar-none[^"]*">/)?.[0] ?? "";
