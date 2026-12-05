@@ -24,7 +24,7 @@ const entries = fs
 
 const fighterAnswers: BuilderAnswers = {
   race: "dwarf",
-  identityChoices: { "dwarf-subrace": ["hill-dwarf"] },
+  raceChoices: { "dwarf-subrace": ["hill-dwarf"] },
   class: "fighter",
   classLevels: 1,
   skillChoices: { "fighter-skills": ["athletics", "perception"] },
@@ -259,7 +259,7 @@ describe("dnd5e-2014 spellcasting on the generic engine — FR-ruleset-character
     const result = evaluate({
       ...casterBase,
       race: "elf",
-      identityChoices: { "elf-subrace": ["high-elf"] },
+      raceChoices: { "elf-subrace": ["high-elf"] },
       class: "wizard",
       classLevels: 3,
       abilityScores: scores([13, 14, 12, 15, 10, 8]),
@@ -369,7 +369,7 @@ describe("dnd5e-2014 spellcasting on the generic engine — FR-ruleset-character
   });
 
   it("failure: a character without spellcasting class or racial spell gets no spellcasting block", () => {
-    const result = evaluate({ ...fighterAnswers, race: "human", identityChoices: {} });
+    const result = evaluate({ ...fighterAnswers, race: "human", raceChoices: {} });
 
     expect(result.sheet.spellcasting).toEqual([]);
   });
@@ -536,7 +536,7 @@ describe("dnd5e-2014 expertise — FR-ruleset-character-builder (Expertise, Gran
   const rogueAnswers: BuilderAnswers = {
     ...fighterAnswers,
     race: "human",
-    identityChoices: {},
+    raceChoices: {},
     class: "rogue",
     background: "charlatan",
     otherChoices: {},

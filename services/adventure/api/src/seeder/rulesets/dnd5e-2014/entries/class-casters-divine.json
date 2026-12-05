@@ -14,8 +14,16 @@
     },
     "tags": ["class"],
     "data": {
-      "multiclassPrerequisite": {"en": "Requires 13 Charisma", "fr": "Nécessite 13 en Charisme", "es": "Requiere 13 de Carisma"},
-      "recommendedAbilities": {"en": "Recommended ability: Charisma", "fr": "Caractéristique conseillée : Charisme", "es": "Característica recomendada: Carisma"},
+      "multiclassPrerequisite": {
+        "en": "Requires 13 Charisma",
+        "fr": "Nécessite 13 en Charisme",
+        "es": "Requiere 13 de Carisma"
+      },
+      "recommendedAbilities": {
+        "en": "Recommended ability: Charisma",
+        "fr": "Caractéristique conseillée : Charisme",
+        "es": "Característica recomendada: Carisma"
+      },
       "sheetName": "Bard",
       "hitDie": 8,
       "primaryAbilities": ["charisma"],
@@ -546,7 +554,14 @@
       {
         "id": "bard-expertise-3",
         "kind": "choose",
-        "optionsFilter": {">=": [{"var": [{"cat": ["state.skills.", {"var": "option.key"}]}, 0]}, 2]},
+        "optionsFilter": {
+          ">=": [
+            {
+              "var": [{ "cat": ["state.skills.", { "var": "option.key" }] }, 0]
+            },
+            2
+          ]
+        },
         "label": {
           "en": "Expertise",
           "fr": "Expertise",
@@ -593,7 +608,14 @@
       {
         "id": "bard-expertise-10",
         "kind": "choose",
-        "optionsFilter": {">=": [{"var": [{"cat": ["state.skills.", {"var": "option.key"}]}, 0]}, 2]},
+        "optionsFilter": {
+          ">=": [
+            {
+              "var": [{ "cat": ["state.skills.", { "var": "option.key" }] }, 0]
+            },
+            2
+          ]
+        },
         "label": {
           "en": "Expertise",
           "fr": "Expertise",
@@ -856,8 +878,16 @@
     },
     "tags": ["class"],
     "data": {
-      "multiclassPrerequisite": {"en": "Requires 13 Wisdom", "fr": "Nécessite 13 en Sagesse", "es": "Requiere 13 de Sabiduría"},
-      "recommendedAbilities": {"en": "Recommended ability: Wisdom", "fr": "Caractéristique conseillée : Sagesse", "es": "Característica recomendada: Sabiduría"},
+      "multiclassPrerequisite": {
+        "en": "Requires 13 Wisdom",
+        "fr": "Nécessite 13 en Sagesse",
+        "es": "Requiere 13 de Sabiduría"
+      },
+      "recommendedAbilities": {
+        "en": "Recommended ability: Wisdom",
+        "fr": "Caractéristique conseillée : Sagesse",
+        "es": "Característica recomendada: Sabiduría"
+      },
       "sheetName": "Cleric",
       "hitDie": 8,
       "primaryAbilities": ["wisdom"],
@@ -1358,8 +1388,16 @@
     },
     "tags": ["class"],
     "data": {
-      "multiclassPrerequisite": {"en": "Requires 13 Wisdom", "fr": "Nécessite 13 en Sagesse", "es": "Requiere 13 de Sabiduría"},
-      "recommendedAbilities": {"en": "Recommended ability: Wisdom", "fr": "Caractéristique conseillée : Sagesse", "es": "Característica recomendada: Sabiduría"},
+      "multiclassPrerequisite": {
+        "en": "Requires 13 Wisdom",
+        "fr": "Nécessite 13 en Sagesse",
+        "es": "Requiere 13 de Sabiduría"
+      },
+      "recommendedAbilities": {
+        "en": "Recommended ability: Wisdom",
+        "fr": "Caractéristique conseillée : Sagesse",
+        "es": "Característica recomendada: Sabiduría"
+      },
       "sheetName": "Druid",
       "hitDie": 8,
       "primaryAbilities": ["wisdom"],

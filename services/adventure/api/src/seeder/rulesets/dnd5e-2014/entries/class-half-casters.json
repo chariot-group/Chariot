@@ -14,8 +14,16 @@
     },
     "tags": ["class"],
     "data": {
-      "multiclassPrerequisite": {"en": "Requires 13 Strength and 13 Charisma", "fr": "Nécessite 13 en Force et 13 en Charisme", "es": "Requiere 13 de Fuerza y 13 de Carisma"},
-      "recommendedAbilities": {"en": "Recommended abilities: Strength and Charisma", "fr": "Caractéristiques conseillées : Force et Charisme", "es": "Características recomendadas: Fuerza y Carisma"},
+      "multiclassPrerequisite": {
+        "en": "Requires 13 Strength and 13 Charisma",
+        "fr": "Nécessite 13 en Force et 13 en Charisme",
+        "es": "Requiere 13 de Fuerza y 13 de Carisma"
+      },
+      "recommendedAbilities": {
+        "en": "Recommended abilities: Strength and Charisma",
+        "fr": "Caractéristiques conseillées : Force et Charisme",
+        "es": "Características recomendadas: Fuerza y Carisma"
+      },
       "sheetName": "Paladin",
       "hitDie": 10,
       "primaryAbilities": ["strength", "charisma"],
@@ -702,8 +710,16 @@
     },
     "tags": ["class"],
     "data": {
-      "multiclassPrerequisite": {"en": "Requires 13 Dexterity and 13 Wisdom", "fr": "Nécessite 13 en Dextérité et 13 en Sagesse", "es": "Requiere 13 de Destreza y 13 de Sabiduría"},
-      "recommendedAbilities": {"en": "Recommended abilities: Dexterity and Wisdom", "fr": "Caractéristiques conseillées : Dextérité et Sagesse", "es": "Características recomendadas: Destreza y Sabiduría"},
+      "multiclassPrerequisite": {
+        "en": "Requires 13 Dexterity and 13 Wisdom",
+        "fr": "Nécessite 13 en Dextérité et 13 en Sagesse",
+        "es": "Requiere 13 de Destreza y 13 de Sabiduría"
+      },
+      "recommendedAbilities": {
+        "en": "Recommended abilities: Dexterity and Wisdom",
+        "fr": "Caractéristiques conseillées : Dextérité et Sagesse",
+        "es": "Características recomendadas: Destreza y Sabiduría"
+      },
       "sheetName": "Ranger",
       "hitDie": 10,
       "primaryAbilities": ["dexterity", "wisdom"],
@@ -1569,8 +1585,16 @@
     },
     "tags": ["class"],
     "data": {
-      "multiclassPrerequisite": {"en": "Requires 13 Intelligence", "fr": "Nécessite 13 en Intelligence", "es": "Requiere 13 de Inteligencia"},
-      "recommendedAbilities": {"en": "Recommended ability: Intelligence", "fr": "Caractéristique conseillée : Intelligence", "es": "Característica recomendada: Inteligencia"},
+      "multiclassPrerequisite": {
+        "en": "Requires 13 Intelligence",
+        "fr": "Nécessite 13 en Intelligence",
+        "es": "Requiere 13 de Inteligencia"
+      },
+      "recommendedAbilities": {
+        "en": "Recommended ability: Intelligence",
+        "fr": "Caractéristique conseillée : Intelligence",
+        "es": "Característica recomendada: Inteligencia"
+      },
       "sheetName": "Artificer",
       "hitDie": 8,
       "primaryAbilities": ["intelligence"],

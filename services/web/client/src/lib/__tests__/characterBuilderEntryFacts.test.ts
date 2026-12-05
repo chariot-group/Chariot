@@ -158,7 +158,7 @@ describe("builder class overview — FR-ruleset-character-builder (entryOverview
   it("edge: race, subrace, class and background each get their block, in the order of the choices", () => {
     const { blocks } = overview({
       race: "elf",
-      identityChoices: { "elf-subrace": ["drow"] },
+      raceChoices: { "elf-subrace": ["drow"] },
       class: "fighter",
       background: "acolyte",
     });

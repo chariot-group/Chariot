@@ -33,7 +33,7 @@ const grantsByPage = (result: BuilderEvaluation) =>
 
 const drowFighter: BuilderAnswers = {
   race: "elf",
-  identityChoices: { "elf-subrace": ["drow"] },
+  raceChoices: { "elf-subrace": ["drow"] },
   class: "fighter",
   classLevels: 1,
   background: "acolyte",
@@ -136,7 +136,7 @@ describe("builder imposed counts — FR-ruleset-character-builder (Suggested val
   it("nominal: once every tool and language is chosen, the page is complete", () => {
     const page = toolsPage({
       ...soldier,
-      identityChoices: { "human-subrace": ["standard-human"] },
+      raceChoices: { "human-subrace": ["standard-human"] },
       toolLanguageChoices: { "human-language": ["dwarvish"], "soldier-tool": ["dice-set"] },
     });
 
@@ -322,5 +322,46 @@ describe("builder multiclass from Choices — FR-ruleset-character-builder (Mult
     );
     expect(issue?.severity).toBe("warning");
     expect(result.pages.find((page) => page.key === "ability-scores")?.complete).toBe(true);
+  });
+});
+
+describe("Choices page order — FR-ruleset-character-builder (Choices page order)", () => {
+  const choiceFieldIds = (result: BuilderEvaluation) =>
+    result.pages.find((page) => page.key === "choices")?.fields.map((candidate) => candidate.id) ?? [];
+
+  it("nominal: the subrace comes right under the race, before the classes and the background", () => {
+    const result = evaluate(drowFighter);
+    const ids = choiceFieldIds(result);
+
+    expect(ids.indexOf("raceChoices")).toBe(ids.indexOf("race") + 1);
+    expect(ids.indexOf("raceChoices")).toBeLessThan(ids.indexOf("class"));
+    expect(ids.indexOf("raceChoices")).toBeLessThan(ids.indexOf("background"));
+    expect(field(result, "choices", "raceChoices")?.grants?.map((grant) => grant.id)).toEqual(["elf-subrace"]);
+    // The class and background choices stay in « Précisions », without the subrace.
+    expect(field(result, "choices", "identityChoices")?.grants?.map((grant) => grant.id) ?? []).not.toContain(
+      "elf-subrace",
+    );
+  });
+
+  it("edge: a race without subrace gives no race choice (no empty card)", () => {
+    const result = evaluate({ ...drowFighter, race: "half-orc", raceChoices: {} });
+
+    expect(field(result, "choices", "raceChoices")?.grants ?? []).toEqual([]);
+  });
+
+  it("failure guard: changing the race drops the subrace chosen for the previous one, with a warning", () => {
+    const result = evaluate({ ...drowFighter, race: "dwarf" });
+
+    expect(result.issues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          code: "answer-dropped",
+          fieldId: "raceChoices",
+          grantId: "elf-subrace",
+          severity: "warning",
+        }),
+      ]),
+    );
+    expect(field(result, "choices", "raceChoices")?.value).not.toHaveProperty("elf-subrace");
   });
 });

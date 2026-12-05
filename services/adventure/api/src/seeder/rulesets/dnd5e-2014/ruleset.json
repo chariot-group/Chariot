@@ -1,7 +1,7 @@
 {
   "key": "dnd5e-2014",
   "gameSystem": "DND_5E",
-  "version": 25,
+  "version": 26,
   "status": "published",
   "name": {
     "en": "Dungeons & Dragons 5e (2014)",
@@ -86,6 +86,19 @@
               "type": "race"
             },
             "requiredWhen": true
+          },
+          {
+            "id": "raceChoices",
+            "type": "grantedChoices",
+            "label": {
+              "en": "Race choices",
+              "fr": "Précisions de race",
+              "es": "Precisiones de raza"
+            },
+            "fromFields": ["race"],
+            "config": {
+              "optionTypes": ["subrace", "draconic-ancestry"]
+            }
           },
           {
             "id": "class",
@@ -275,14 +288,9 @@
               "fr": "Précisions",
               "es": "Precisiones"
             },
-            "fromFields": ["race", "class", "background"],
+            "fromFields": ["class", "background"],
             "config": {
-              "optionTypes": [
-                "subrace",
-                "subclass",
-                "draconic-ancestry",
-                "dragon-ancestor"
-              ]
+              "optionTypes": ["subclass", "dragon-ancestor"]
             }
           }
         ],
@@ -1882,7 +1890,13 @@
               "fr": "Identité",
               "es": "Identidad"
             },
-            "fields": ["avatar", "firstname", "lastname", "surname", "alignment"]
+            "fields": [
+              "avatar",
+              "firstname",
+              "lastname",
+              "surname",
+              "alignment"
+            ]
           },
           {
             "id": "personality",
