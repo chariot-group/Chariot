@@ -76,6 +76,9 @@ describe("LevelGainsField — FR-ruleset-character-builder (levelGains)", () => 
     expect(html).toContain("Armures légères");
     expect(html).toContain("Capacités et traits");
     expect(html).toContain("Attaque sournoise");
+    // Guard: the level pages keep their feature rows open (only the Overview page collapses them).
+    expect(html).toContain("1d6 dégâts.");
+    expect(html).not.toContain("aria-expanded");
     expect(html).toContain("1d6 dégâts.");
   });
 

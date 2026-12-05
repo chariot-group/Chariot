@@ -16,7 +16,7 @@ import type { BuilderFieldProps } from "@/components/characterBuilder/builderFie
 import type { EvaluatedField } from "@/lib/rulesetEngine/types";
 
 /**
- * Class transition page of the builder: description, overview facts, features with level and description.
+ * Class transition page of the builder: description, overview facts, features as collapsed rows (level, description on demand).
  * @see FR-ruleset-character-builder — Web builder UI (Fields: entryOverview)
  */
 
@@ -68,14 +68,15 @@ describe("EntryOverviewField — FR-ruleset-character-builder (entryOverview)", 
     ]);
 
     expect(html).toContain("Guerrier");
-    // The entry description is body text, not a muted subtitle; feature descriptions stay muted.
+    // The entry description and its facts stay visible (body text, not a muted subtitle).
     expect(html).toContain('<p class="whitespace-pre-wrap wrap-break-word text-sm md:text-base">Maître des armes.</p>');
-    expect(html).toMatch(/<p class="[^"]*text-muted-foreground">Regagne 1d10 PV\.<\/p>/);
     expect(html).toContain("Jets de sauvegarde");
     expect(html).toContain(">Capacités et traits</h4>");
+    // Features are collapsed sheet list rows: name + summary (level · via), the description on demand.
+    expect(html).toMatch(/<button[^>]*aria-expanded="false"[^>]*aria-label="Second souffle"/);
     expect(html).toContain("Niveau 1");
     expect(html).toContain("via Champion");
-    expect(html).toContain("Regagne 1d10 PV.");
+    expect(html).not.toContain("Regagne 1d10 PV.");
     // Plain rows inside the card, never nested cards.
     expect(html.match(/data-slot="card"/g)).toHaveLength(1);
     expect(html.match(/<section/g)).toHaveLength(1);
@@ -110,5 +111,19 @@ describe("EntryOverviewField — FR-ruleset-character-builder (entryOverview)", 
 
   it("failure: without a chosen entry the page says to choose one first", () => {
     expect(render([])).toContain("Choisis d&#x27;abord une option à la page précédente.");
+  });
+
+  it("edge: a feature without description is a plain row, with nothing to open", () => {
+    const html = render([
+      {
+        entry: { type: "class", key: "fighter", label: "Guerrier", tags: [], data: {} },
+        facts: [],
+        features: [{ key: "improved-critical", type: "subclass-feature", label: "Critique amélioré", level: 3 }],
+      },
+    ]);
+
+    expect(html).toContain("Critique amélioré");
+    expect(html).toContain("Niveau 3");
+    expect(html).not.toContain("aria-expanded");
   });
 });

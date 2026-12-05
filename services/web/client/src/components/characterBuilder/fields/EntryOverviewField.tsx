@@ -9,7 +9,7 @@ import type { BuilderFieldProps } from "@/components/characterBuilder/builderFie
 /**
  * `entryOverview`: read-only transition page explaining everything a chosen entry implies (e.g. the class): its
  * description, its `entryFacts` shown in `overview`, then « Capacités et traits » — every feature reached at the chosen
- * level (subclass features included), with its level and full description, as plain rows. Nothing to fill.
+ * level (subclass features included), as collapsed rows (name, level) opening on its full description. Nothing to fill.
  * @see FR-ruleset-character-builder — Web builder UI (Fields: entryOverview)
  */
 export function EntryOverviewField({ field, domId }: BuilderFieldProps) {
@@ -33,6 +33,7 @@ export function EntryOverviewField({ field, domId }: BuilderFieldProps) {
               <OverviewFeatureList
                 features={features}
                 headingId={`${headingId}-features`}
+                collapsible
               />
             ) : null}
           </BuilderCard>
