@@ -86,7 +86,7 @@ export default function CharacterTabs({
                 // Keyboard-only focus, drawn inside the button (no white outline on click)
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
                 isActive
-                  ? cn(`bg-${TAB_COLORS[tab]}`, WHITE_TEXT_TABS.includes(tab) ? "text-white" : "text-black")
+                  ? cn(`bg-${TAB_COLORS[tab]}`, WHITE_TEXT_TABS.includes(tab) ? "text-primary-foreground" : "text-on-accent")
                   : "bg-transparent text-white hover:bg-white/10",
                 hasError && "ring-2 ring-inset ring-red/80",
                 triggerClassName,

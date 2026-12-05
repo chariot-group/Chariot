@@ -199,7 +199,7 @@ export default function ProfileReferralSection({
                       : isReached
                         ? "bg-primary/60 text-primary-foreground"
                         : isPendingCurrentTier
-                          ? "bg-yellow text-black shadow-inner"
+                          ? "bg-yellow text-on-accent shadow-inner"
                           : isPendingReachable
                             ? "bg-yellow/60 text-black"
                             : "bg-gray-middle-light text-muted-foreground",

@@ -45,7 +45,7 @@ describe("CharacterTabs — joined button group", () => {
     expect(list).toContain("rounded-[13px]");
     expect(list).toContain("overflow-hidden");
     expect(list).toContain("border-[0.5px] border-frame");
-    expect(triggerOf(html, "Battle")).toContain("bg-red text-black");
+    expect(triggerOf(html, "Battle")).toContain("bg-red text-on-accent");
     expect(triggerOf(html, "Battle")).not.toContain("text-white");
     expect(triggerOf(html, "Battle")).toContain('aria-selected="true"');
     expect(triggerOf(html, "Magic")).toContain("rounded-none");

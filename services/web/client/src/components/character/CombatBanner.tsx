@@ -246,9 +246,9 @@ export function CombatBanner({ characterId, footerActions }: CombatBannerProps) 
                     "cursor-pointer hover:bg-gray focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   // The sheet on screen is the selected chip (box); the active turn is the sky-blue ring.
                   isCurrentSheet ? "bg-gray" : "bg-transparent",
-                  isNewlyRevealed && "bg-green/[0.08] shadow-[0_0_0_1.5px_rgba(154,226,1,0.65),0_0_10px_rgba(154,226,1,0.4)] motion-safe:animate-pulse",
-                  !isNewlyRevealed && statusAnimation === "dead" && "shadow-[0_0_0_1.5px_rgba(255,45,45,0.65),0_0_10px_rgba(255,45,45,0.35)] motion-safe:animate-pulse",
-                  !isNewlyRevealed && statusAnimation === "unconscious" && "shadow-[0_0_0_1.5px_rgba(255,196,0,0.65),0_0_10px_rgba(255,196,0,0.35)] motion-safe:animate-pulse",
+                  isNewlyRevealed && "bg-green/[0.08] shadow-[0_0_0_1.5px_color-mix(in_srgb,var(--green)_65%,transparent),0_0_10px_color-mix(in_srgb,var(--green)_40%,transparent)] motion-safe:animate-pulse",
+                  !isNewlyRevealed && statusAnimation === "dead" && "shadow-[0_0_0_1.5px_color-mix(in_srgb,var(--red)_65%,transparent),0_0_10px_color-mix(in_srgb,var(--red)_35%,transparent)] motion-safe:animate-pulse",
+                  !isNewlyRevealed && statusAnimation === "unconscious" && "shadow-[0_0_0_1.5px_color-mix(in_srgb,var(--yellow)_65%,transparent),0_0_10px_color-mix(in_srgb,var(--yellow)_35%,transparent)] motion-safe:animate-pulse",
                 )}>
                 <MediaAvatar
                   scope="character"

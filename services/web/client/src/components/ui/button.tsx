@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Unified button system (FR-frontend-button-system):
- * - `primary`: white fill, dark text, hover slightly darker
- * - `accent` + `tone`: colored fill, hover lighter (dark text, light text on the violet brand tone only)
+ * - `primary`: white fill, dark text, hover slightly darker (inverted in the light theme: ink fill, white text)
+ * - `accent` + `tone`: colored fill with `on-accent` text (dark: black, white on the violet; light: white on every tone)
  * - `secondary`: dark fill, light text, hover lighter
  * - utilities: `ghost`, `link`, `destructive`
  * Each hover has a `disabled:hover:` reset so a disabled button never reacts to the pointer.
@@ -17,11 +17,11 @@ const buttonVariantsBase = cva(
   {
     variants: {
       variant: {
-        primary: "border border-frame bg-white text-black hover:bg-gray-300 disabled:hover:bg-white",
+        primary: "border border-frame bg-white text-on-white hover:bg-primary-button-hover disabled:hover:bg-white",
         accent: "",
         secondary:
           "border border-input bg-gray-middle-light text-white hover:bg-gray disabled:hover:bg-gray-middle-light",
-        destructive: "bg-destructive/60 text-white hover:bg-destructive/80 disabled:hover:bg-destructive/60",
+        destructive: "bg-destructive-fill text-on-destructive hover:bg-destructive-fill-hover disabled:hover:bg-destructive-fill",
         ghost: "hover:bg-white/10 hover:text-white disabled:hover:bg-transparent disabled:hover:text-inherit",
         link: "underline-offset-4 hover:text-primary-light hover:underline disabled:hover:text-inherit disabled:hover:no-underline",
       },
@@ -55,27 +55,27 @@ const buttonVariantsBase = cva(
       {
         variant: "accent",
         tone: "blue",
-        class: "bg-blue text-black hover:bg-blue-hover disabled:hover:bg-blue",
+        class: "bg-blue text-on-accent hover:bg-blue-hover disabled:hover:bg-blue",
       },
       {
         variant: "accent",
         tone: "red",
-        class: "bg-red text-black hover:bg-red-hover disabled:hover:bg-red",
+        class: "bg-red text-on-accent hover:bg-red-hover disabled:hover:bg-red",
       },
       {
         variant: "accent",
         tone: "pink",
-        class: "bg-pink text-black hover:bg-pink-hover disabled:hover:bg-pink",
+        class: "bg-pink text-on-accent hover:bg-pink-hover disabled:hover:bg-pink",
       },
       {
         variant: "accent",
         tone: "yellow",
-        class: "bg-yellow text-black hover:bg-yellow-hover disabled:hover:bg-yellow",
+        class: "bg-yellow text-on-accent hover:bg-yellow-hover disabled:hover:bg-yellow",
       },
       {
         variant: "accent",
         tone: "green",
-        class: "bg-green text-black hover:bg-green-hover disabled:hover:bg-green",
+        class: "bg-green text-on-accent hover:bg-green-hover disabled:hover:bg-green",
       },
     ],
     defaultVariants: {

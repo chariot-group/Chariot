@@ -37,7 +37,7 @@ describe("FR-character-sheet-pdf-export — PDF themes", () => {
       text: "#f7f7f7",
       textMuted: "#98989c",
       border: "#353538",
-      link: "#a98bff",
+      link: "#9362ff",
     });
   });
 

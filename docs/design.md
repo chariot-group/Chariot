@@ -14,45 +14,47 @@ It first describes the current state (observable facts), then defines governance
 
 ## 2.1 Global Theme
 
-The project relies on a dark theme with a plain background color (no background image):
+Single source of truth: every token value (colors, hovers, opacity curve, radius, breakpoints) is defined in `services/web/client/src/app/[locale]/globals.css` (`:root` for the dark theme, `:root[data-theme="light"]` for the light theme, `@theme inline` for the Tailwind mapping). This document names tokens and their roles only; it never copies their values (section 8, rule 9).
 
-- Global background: `--background: #0c0c0f`
-- Main text: `--foreground: #b7b7bb`
-- Card/popover surface: `--card` / `--popover: #17171a`
-- Primary color: `--primary: #4e00de`
-- Primary light: `--primary-light: #a98bff` (same violet, lightened; `text-primary-light`)
-- Secondary/accent color: `--secondary` / `--accent: #aa00ff`
+The project relies on a dark theme (default) with a plain background color (no background image); a light theme overrides the same tokens (section 2.1.2):
+
+- Global background: `--background`
+- Main text: `--foreground`
+- Card/popover surface: `--card` / `--popover`
+- Primary color: `--primary` (Chariot violet)
+- Primary light: `--primary-light` (violet for text and icons, `text-primary-light`; may differ from `--primary` when the fill violet is not readable as text)
+- Secondary/accent color: `--secondary` / `--accent`
 
 Violet usage rule:
 
-- `primary` (`#4e00de`) is for **fills** only: button backgrounds, badges, selection highlight.
-- Violet **text and icons** (links, loaders, accent icons, "your turn" labels, selected-row bar) MUST use `primary-light`: `#4e00de` is unreadable on dark surfaces, while `#a98bff` reaches >= 5:1 on every surface level (background up to hover).
+- `primary` is for **fills** only: button backgrounds, badges, selection highlight.
+- Violet **text and icons** (links, loaders, accent icons, "your turn" labels, selected-row bar) MUST use `primary-light`: `primary` is unreadable as text on dark surfaces, while `primary-light` meets the contrast rule on every surface level (background up to hover).
 
 ## 2.1.1 Neutral Scale (Grays)
 
-All neutral colors share one hue/chroma (oklch, hue 285, chroma ~0.006: a subtle cool tint matching the violet primary). Pure grays and differently tinted grays must not be mixed.
+All neutral colors share one hue and chroma (a subtle cool tint matching the violet primary). Pure grays and differently tinted grays must not be mixed.
 
-Surface ladder (dark to light, small regular steps):
+Surface ladder (dark to light in dark, light to darker in light, small regular steps):
 
-| Level | Token | Value | Usage |
-| --- | --- | --- | --- |
-| 0 | `--background` | `#0c0c0f` | App background, dialogs, sheets |
-| 1 | `--card` / `--popover` | `#17171a` | Cards, menus (dropdown, select, popover, combobox), toasts, inactive character tabs. `--popover` aliases `--card`. |
-| 2 | `--gray-middle-light` | `#1f1f22` | Raised element inside a card (inputs, selects, rows) |
-| 3 | `--gray` | `#27272b` | Hover / selected / highlighted |
+| Level | Token | Usage |
+| --- | --- | --- |
+| 0 | `--background` | App background, dialogs, sheets |
+| 1 | `--card` / `--popover` | Cards, menus (dropdown, select, popover, combobox), toasts, inactive character tabs. `--popover` aliases `--card`. |
+| 2 | `--gray-middle-light` | Raised element inside a card (inputs, selects, rows) |
+| 3 | `--gray` | Hover / selected / highlighted |
 
 Borders (two levels):
 
-- Structural borders (layout sidebar, dialogs, sheets, menus and dropdowns): `--frame: #e5e5e5`, used through the `border-frame` utility.
-  This includes region dividers that split a page or a modal into zones: page footer action bars (character sheet, combat banner), modal header/footer/side-panel dividers, list/detail split of the magic tab.
-- Minor separators and default `border`: `--border: #353538`, used through `border-border` (no opacity variants). Applies to dividers between items inside a panel (form sections, tracker sub-bars, summaries). Form controls / outline buttons: `--input: #353538`. Sidebar separators: `--sidebar-border`.
+- Structural borders (layout sidebar, dialogs, sheets, menus and dropdowns): `--frame`, used through the `border-frame` utility (light in dark, black in light).
+  This includes region dividers that split a page or a modal into zones: page footer action bars (character sheet, combat banner), modal header/footer/side-panel dividers, list/detail split of the magic tab. The sheet footer action bar uses `border-layout-divider` (discreet in dark, `--frame` in light).
+- Minor separators and default `border`: `--border`, used through `border-border` (no opacity variants). Applies to dividers between items inside a panel (form sections, tracker sub-bars, summaries). Form controls / outline buttons: `--input`. Sidebar separators: `--sidebar-border`.
 
 Lines and text:
 
-- Focus ring: `--ring`, `--sidebar-ring`: `#a4a4a8`
-- Secondary text: `--muted-foreground: #98989c` (>= 4.5:1 on every surface level)
+- Focus ring: `--ring`, `--sidebar-ring`
+- Secondary text: `--muted-foreground` (meets the contrast rule on every surface level)
 - Surface tokens (`gray`, `gray-middle-light`) are fills only: never use them as text color (`text-gray-middle-light` is invisible on cards); gray text uses `text-muted-foreground`
-- Light gray text: `--gray-light: #d7d7db`
+- Light gray text: `--gray-light`
 
 Scrollbars: `--scrollbar-track`, `--scrollbar-thumb`, `--scrollbar-thumb-hover`, used through `[&::-webkit-scrollbar-track]:bg-scrollbar-track`, `[&::-webkit-scrollbar-thumb]:bg-scrollbar-thumb` and `[&::-webkit-scrollbar-thumb]:hover:bg-scrollbar-thumb-hover`.
 
@@ -60,20 +62,33 @@ Tailwind `gray-50` ... `gray-950` utilities are redefined in `globals.css` on th
 
 Rule: never hardcode a neutral color in a component; use these tokens so a palette change is a one-file edit in `globals.css`.
 
+## 2.1.2 Light Theme
+
+A light theme (FR-frontend-design, "Color theme") re-themes the app through tokens only: `:root[data-theme="light"]` in `globals.css` overrides the tokens of sections 2.1, 2.1.1 and 2.2. Views keep their classes; `data-theme` is set on `<html>` by an inline script before the first paint (preference in `localStorage`, Dark by default).
+
+Palette intent (values in `globals.css`):
+
+- Neutrals: pure white page, then the same tinted ladder getting darker; structural frames black.
+- Violets: the same values as in dark.
+- Domain colors and violets: one value per theme each, saturated, each hue still recognizable as its dark color; used as text on cards and under white text.
+
+Mechanics:
+
+- `white` is the max-contrast neutral: Tailwind `--color-white` and `--white` point to `--ink` (white in dark, ink in light), so `text-white`, `bg-white`, `bg-white/10`, `border-white/20` flip on their own. `black` never changes: it is the text on bright fills.
+- `text-on-white`: text on a `bg-white` fill (primary button, selected multi-select option). `static-white` (same in both themes): surfaces that must stay white (QR code, health bar track) and icons on photos.
+- Domain colors and the violet: one value per theme, used for text, icons and fills alike.
+- Text on a solid colored fill is `text-on-accent` for every fill (black in dark, white in light); the violet keeps `text-primary-foreground` (white in both). Destructive buttons use `bg-destructive-fill` (translucent red in dark, solid red in light) with `text-on-destructive` (white). Exception: text spanning a fill and a white track (health bar) stays black.
+- Colored hovers get lighter in dark and darker in light (`--{tone}-hover`).
+- Tailwind palette shades used as text (`text-green-400`, `text-sky-100`…) resolve to a darker shade in light (`--text-color-*` entries in `@theme inline`). A new palette text shade MUST be added there.
+- Opacity modifiers and `opacity-*` use a compensated curve in light (`--alpha-*`): translucent ink on white keeps the contrast translucent white has on dark.
+- Mastery and death-save pips are inline SVG (`components/character/StatIcons.tsx`, `currentColor`) so they follow the tokens; colored icons MUST NOT be `<img>` SVG assets with hardcoded colors. Icons painted white with `brightness-0 invert` render in ink in light (`globals.css`).
+- The PDF export light palette (`lib/characterSheetPdf/themes.ts`) mirrors these tokens (React-PDF cannot read CSS variables): a token change MUST be reported there.
+
+Rule: never use a literal color or a `bg-white` + `text-black` pair in a component; use the tokens above so both themes stay one-file edits.
+
 ## 2.2 Recurring Custom Palette
 
-Palette defined and reused through custom utilities:
-
-- `--blue: #61ebff`
-- `--green: #9ae201`
-- `--red: #ff2d2d`
-- `--pink: #ffadff`
-- `--yellow: #ffc400`
-- `--white: #f7f7f7`
-- `--gray: #27272b`
-- `--gray-middle-light: #1f1f22`
-- `--gray-light: #d7d7db`
-- `--purple: #4e00de`
+Domain colors defined in `globals.css` and reused through custom utilities: `--blue`, `--green`, `--red`, `--pink`, `--yellow`, `--white`, `--gray`, `--gray-middle-light`, `--gray-light`, `--purple`.
 
 Dedicated utility classes exist for these colors: `bg-*`, `text-*` (for example `.blue`, `.pink`), and `border-*`.
 
@@ -95,9 +110,9 @@ Dedicated utility classes exist for these colors: `bg-*`, `text-*` (for example 
 
 The design system is strongly rounded:
 
-- Root variable: `--radius: 36px`
-- Buttons, owned by `buttonVariants` (FR-frontend-button-system): `rounded-[13px]` for `default` / `sm` (Player / GM selector included), `rounded-[15px]` for `lg`
-- Tabs trigger: `rounded-[13px]`
+- Root variable: `--radius` (`globals.css`)
+- Buttons: radius owned by `buttonVariants` (FR-frontend-button-system), slightly rounder for `lg` than for `default` / `sm` (Player / GM selector included)
+- Tabs trigger: same radius as buttons (`components/ui/tabs.tsx`)
 - Business cards and badges: `rounded-[15px]` to `rounded-[30px]`
 - Pill-shaped controls: `rounded-full`
 
@@ -175,10 +190,12 @@ Utility types (minority): `ghost` (transparent, `hover:bg-white/10`), `link`, `d
 
 Sizes:
 
-- `lg`: `h-12`, `rounded-[15px]`, `text-lg`, icons `size-6` (sidebar session action)
-- `default`: `h-9`, `rounded-[13px]`, `text-sm` (create character, dialog and sheet footers)
-- `sm`: `h-8`, `rounded-[13px]` (dense toolbars and rows)
-- `icon` / `icon-sm` / `icon-lg`: `size-9` / `size-8` / `size-12` (radius of the matching text size)
+Height, radius, label and icon size of each size are defined in `buttonVariants` (`components/ui/button.tsx`):
+
+- `lg`: tallest, slightly rounder, larger label and icon (sidebar session action)
+- `default`: create character, dialog and sheet footers
+- `sm`: dense toolbars and rows
+- `icon` / `icon-sm` / `icon-lg`: square, matching the height and radius of the text size
 
 Content and alignment:
 
@@ -195,7 +212,7 @@ Toggles (`aria-pressed`), never a violet fill:
 
 Tabs rely on Radix plus design overrides:
 
-- Trigger: `rounded-[13px]`, `px-5 py-1`, `text-sm` (with responsive scaling where needed)
+- Trigger: styles owned by `components/ui/tabs.tsx` (button radius, compact padding, small label, responsive scaling where needed)
 - Active tab is color-coded by domain (blue/red/pink/yellow/green)
 - Inactive tab uses gray styling
 
@@ -205,7 +222,7 @@ The character sheet tab bar (General, Battle, Magic, Inventory, History) is one 
 
 - Frame: `rounded-[13px] border-[0.5px] border-frame bg-card overflow-hidden` (hairline structural border, kept thin so it does not stand out), no gap between triggers
 - Triggers: square inner corners, `border-l-[0.5px] border-frame` dividers (none on the first), `py-1.5`
-- Active trigger: domain color fill (section 2.3) with dark text `text-black` on every tab, Battle included (black on red: 5.7:1), except Companions (violet `purple` fill: white text); inactive: transparent, white text, `hover:bg-white/10`
+- Active trigger: domain color fill (section 2.3) with `text-on-accent` on every tab, Battle included, except Companions (violet `purple` fill: `text-primary-foreground`); inactive: transparent, white text, `hover:bg-white/10`
 - Focus: keyboard only (`focus-visible`), drawn inside the trigger (`ring-2 ring-inset ring-ring`); no outline on mouse click
 - Error state (FR-form-field-validation): inset `ring-red/80` plus the alert icon (never color alone)
 - Mobile: the group scrolls horizontally inside a `scrollbar-none` wrapper; the rounded frame (`w-max`) scrolls with the tabs, so the rounded ends stay on the first (General) and last (History) tabs. Never put `overflow-x-auto` on the frame itself. Because the scrollbar is hidden, `useHorizontalWheelScroll` maps the vertical mouse wheel to horizontal scrolling; touch, trackpad and keyboard focus scroll natively.
@@ -225,7 +242,7 @@ The character sheet tab bar (General, Battle, Magic, Inventory, History) is one 
 The General tab (PC and NPC, read and edit) is one bento grid (FR-character-general-bento-layout), defined in `tabContents/general/shared/generalBentoLayout.ts`:
 
 - Grid: `grid-cols-2` → `sm:grid-cols-4` → `xl:grid-cols-12`, one gap `gap-3 md:gap-4` on both axes
-- Very large screens (`3xl` = `120rem`, declared in `globals.css`): same 12 columns, wide placement instead of a page width cap. PC: Character 3 (2 rows) · Statistics 5 (2 rows) · the 4 tiles 2 × 2 (NPC has no wide override)
+- Very large screens (`3xl` breakpoint, declared in `globals.css`): same 12 columns, wide placement instead of a page width cap. PC: Character 3 (2 rows) · Statistics 5 (2 rows) · the 4 tiles 2 × 2 (NPC has no wide override)
 - PC and NPC (GM constraint, same band): tall Skills card (2 rows) with Ability scores and Saving throws right next to it — Skills as far left as possible: `xl`: Skills (8, both rows, 3-column list) then Ability scores and Saving throws stacked on its right (4), then Proficiencies full width (sections in columns); alignment / background are fact cells of the « Personnage » card and NPC passive perception a 4th statistics cell (no side tiles); tablet: half-width Skills on the left, Ability scores / Saving throws stacked on its right
 - Every card is a direct grid child with a slot class (`col-span-*` / `row-span-*`); no flex columns, no duplicated mobile/desktop markup, no `order-*` or dense packing
 - Grid children never use `h-fit`: they stretch to their track so a row has no visual hole
@@ -386,8 +403,8 @@ Breakpoints observed in most UI areas:
 ## 6.2 Structural Responsive Behaviors
 
 - Sidebar:
-  - Desktop: visible from `md`, fixed width `16rem`
-  - Mobile: sheet/overlay mode, width `18rem`
+  - Desktop: visible from `md`, fixed width (`SIDEBAR_WIDTH`, `components/ui/sidebar.tsx`)
+  - Mobile: sheet/overlay mode, slightly wider (`SIDEBAR_WIDTH_MOBILE`)
 - Header:
   - Compact mobile padding (`px-2`) then `sm:px-4`
 - Business pages:
@@ -433,10 +450,11 @@ Responsive layouts must never allow visible text or controls to escape their par
 2. Follow the existing custom palette for domain colors; avoid new hardcoded colors without an explicit decision.
 3. Follow the dominant spacing scale (`2/3/4/5/6/8/10`) and keep a mobile-first approach.
 4. Preserve the established typography hierarchy (`text-xs` to `text-3xl`) with progressive breakpoint scaling.
-5. Preserve the rounded corner language (`rounded-[13px]`/`rounded-[15px]`) for interactive controls.
+5. Preserve the rounded corner language of interactive controls (radius owned by `buttonVariants` and `tabs.tsx`).
 6. For every new page/feature, explicitly define responsive behavior across `sm`, `md`, `lg`, and `xl` when relevant.
 7. Prevent horizontal overflow and text escape by design: define column bounds, use `min-w-0`, apply `truncate`/wrapping intentionally, and verify long content at mobile and tablet widths.
 8. If a deliberate deviation from this baseline is required, document the exception in this file before generalizing it.
+9. Documentation names tokens, constants and the file that owns them; it never copies their values (hex colors, sizes, radii, breakpoints, ratios measured on a given value). The configuration file is the single source of truth, so a value change never leaves a stale document.
 
 ## 9. Frontend Accessibility Baseline (Mandatory for Every Front Ticket)
 

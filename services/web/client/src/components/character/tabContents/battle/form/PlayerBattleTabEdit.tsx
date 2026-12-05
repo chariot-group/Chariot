@@ -1,13 +1,11 @@
 import { Player } from "@/types/character";
+import { DeathSavePip } from "@/components/character/StatIcons";
 import { useFieldArray, UseFormReturn, FieldValues } from "react-hook-form";
 import { Card } from "@/components/ui/card";
 import { useTranslations } from "next-intl";
 import AbilitiesUpdateSection from "@/components/character/tabContents/shared/AbilitiesUpdateSection";
 import ActionUpdateSection from "@/components/character/tabContents/battle/shared/ActionUpdateSection";
 import SavingThrowsEdit from "@/components/character/tabContents/general/form/SavingThrowsEdit";
-import Image from "next/image";
-import RedCircle from "@public/assets/icons/red-circle.svg";
-import WhiteCircle from "@public/assets/icons/white-circle.svg";
 import { Button } from "@/components/ui/button";
 import { RefreshCcw } from "lucide-react";
 import StatisticsUpdate from "@/components/character/tabContents/shared/StatisticsUpdate";
@@ -112,14 +110,10 @@ export default function PlayerBattleTabEdit({ player, accentColor, form }: Playe
                     index: index + 1,
                     state: isSelected ? t("performedThrow") : t("unperformedThrow"),
                   })}>
-                  <Image
-                    src={isSelected ? RedCircle : WhiteCircle}
-                    alt=""
-                    width={20}
-                    height={20}
-                    className="shrink-0 w-5 h-5"
-                    aria-hidden="true"
-                  />
+                  <DeathSavePip
+                checked={isSelected}
+                className="shrink-0 w-5 h-5"
+              />
                 </button>
               );
             })}
@@ -145,14 +139,10 @@ export default function PlayerBattleTabEdit({ player, accentColor, form }: Playe
                     index: index + 1,
                     state: isSelected ? t("performedThrow") : t("unperformedThrow"),
                   })}>
-                  <Image
-                    src={isSelected ? RedCircle : WhiteCircle}
-                    alt=""
-                    width={20}
-                    height={20}
-                    className="shrink-0 w-5 h-5"
-                    aria-hidden="true"
-                  />
+                  <DeathSavePip
+                checked={isSelected}
+                className="shrink-0 w-5 h-5"
+              />
                 </button>
               );
             })}
