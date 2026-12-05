@@ -2075,7 +2075,9 @@
     "arrayValues": "Values to place",
     "arrayValueFree": "free",
     "alreadyAcquired": "Already acquired: {sources}",
+    "summaryArrow": "becomes",
     "masteryLevel": "Mastery level {level}",
+    "notMastered": "not mastered",
     "overview": {
       "features": "Features and traits",
       "level": "Level {level}",
@@ -2172,6 +2174,8 @@
     "baseColumn": "Base",
     "bonusColumn": "Racial bonus",
     "totalColumn": "Total",
+    "modifierColumn": "Modifier",
+    "modifierColumnShort": "Mod.",
     "methodHelp": {
       "pointBuy": "You have {budget, number} points to spend: each ability goes from {min, number} to {max, number}, higher values cost more.",
       "standardArray": "Place each of these values once: {values}.",

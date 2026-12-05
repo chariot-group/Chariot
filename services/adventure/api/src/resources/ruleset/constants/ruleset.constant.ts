@@ -21,6 +21,8 @@ export const FIELD_TYPES = [
   'levelGains',
   /** Optional character photo picked in the builder, uploaded by the web client after creation. */
   'avatar',
+  /** Yes / no answer shown as a labelled checkbox (e.g. « Multiclasser à ce niveau »). */
+  'checkbox',
 ] as const;
 export type FieldType = (typeof FIELD_TYPES)[number];
 
@@ -41,6 +43,7 @@ export const ENTRY_FACT_FORMATS = [
   'keyDistances',
   'die',
   'labels',
+  'keyParams',
 ] as const;
 export type EntryFactFormat = (typeof ENTRY_FACT_FORMATS)[number];
 

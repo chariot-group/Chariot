@@ -445,7 +445,7 @@ describe('FR-ruleset-character-builder — spellcasting (stage 4)', () => {
   });
 
   it('nominal: a placeholder on a number or a text field is valid', () => {
-    const placeholder = { en: 'E.g. Thorin', fr: 'Ex. : Thorin' };
+    const placeholder = { en: 'E.g. Brannok', fr: 'Ex. : Brannok' };
     expect(
       validateRulesetIntegrity(
         withField({ id: 'name', type: 'text', placeholder }),
@@ -970,5 +970,111 @@ describe('FR-ruleset-character-builder — avatar field', () => {
       'flow.steps[0].fields[1].default is not allowed for avatar',
       'flow.steps[0].fields[1].validation is not allowed for avatar',
     ]);
+  });
+});
+
+describe('FR-ruleset-character-builder — option summaries (weapon choices)', () => {
+  const withSummaries = (optionSummaries: unknown) => {
+    const base = ruleset();
+    base.flow.steps[0].fields[1].config = { optionSummaries };
+    return validateRulesetIntegrity(base);
+  };
+  const text = { en: '{var:values.damage}', fr: '{var:values.damage}' };
+
+  it('nominal: values reading option, formulas and previous values, then texts with when, are valid', () => {
+    expect(
+      withSummaries([
+        {
+          types: ['weapon'],
+          values: {
+            modifier: { var: 'dexModifier' },
+            previous: { var: 'before.dexModifier' },
+            damage: {
+              cat: [{ var: 'option.data.damage' }, { var: 'values.modifier' }],
+            },
+          },
+          texts: [
+            { when: { '!!': [{ var: 'option.data.damage' }] }, text },
+            { text },
+          ],
+        },
+      ]),
+    ).toEqual([]);
+  });
+
+  it('edge: a summary without values nor types only needs a text', () => {
+    expect(withSummaries([{ texts: [{ text }] }])).toEqual([]);
+  });
+
+  it('failure: unknown variables, missing texts and untranslated texts are rejected', () => {
+    const path = 'flow.steps[0].fields[1].config.optionSummaries';
+    expect(
+      withSummaries([
+        { values: { bonus: { var: 'strengthModifier' } }, texts: [] },
+        { texts: [{ text: 'plain', when: { var: 'unknown.path' } }] },
+      ]),
+    ).toEqual([
+      `${path}[0].values.bonus references unknown variable "strengthModifier"`,
+      `${path}[0].texts must be a non-empty list`,
+      `${path}[1].texts[0].text must be a translated text`,
+      `${path}[1].texts[0].when references unknown variable "unknown.path"`,
+    ]);
+    expect(withSummaries({})).toEqual([`${path} must be a list`]);
+    // `before` only exists in option summaries.
+    const base = ruleset();
+    base.flow.steps[1].fields[1].formula = { var: 'before.dexModifier' };
+    expect(validateRulesetIntegrity(base)).toContain(
+      'flow.steps[1].fields[1].formula references unknown variable "before.dexModifier"',
+    );
+  });
+});
+
+describe('FR-ruleset-character-builder — checkbox field and locked options (multiclass)', () => {
+  const withMulticlass = (
+    selectConfig: Record<string, unknown>,
+    checkbox: Record<string, unknown> = {},
+  ) => {
+    const base = ruleset();
+    base.flow.steps[0].fields = [
+      { id: 'multiclass', type: 'checkbox', ...checkbox },
+      ...base.flow.steps[0].fields,
+    ];
+    base.flow.steps[0].fields[1].config = selectConfig;
+    return validateRulesetIntegrity(base);
+  };
+  const reason = { en: 'Check Multiclass', fr: 'Coche Multiclasser' };
+
+  it('nominal: a checkbox and a select locked by it, with a translated reason, are valid', () => {
+    expect(
+      withMulticlass({
+        selectableWhen: {
+          or: [{ var: 'multiclass' }, { '==': [{ var: 'option.key' }, 'elf'] }],
+        },
+        unselectableReason: reason,
+      }),
+    ).toEqual([]);
+  });
+
+  it('edge: a checkbox with a default expression and no locked select is valid', () => {
+    expect(
+      withMulticlass({}, { default: { '!!': [{ var: 'race' }] } }),
+    ).toEqual([]);
+  });
+
+  it('failure: an unknown variable, an untranslated reason or a non-select field are rejected', () => {
+    expect(
+      withMulticlass({
+        selectableWhen: { var: 'unknownField' },
+        unselectableReason: 'plain',
+      }),
+    ).toEqual([
+      'flow.steps[0].fields[1].config.selectableWhen references unknown variable "unknownField"',
+      'flow.steps[0].fields[1].config.unselectableReason must be a translated text',
+    ]);
+    const base = ruleset();
+    base.flow.steps[0].fields[1].config = { selectableWhen: true };
+    expect(validateRulesetIntegrity(base)).toContain(
+      'flow.steps[0].fields[1].config.selectableWhen is only allowed for entitySelect and multiSelect',
+    );
   });
 });

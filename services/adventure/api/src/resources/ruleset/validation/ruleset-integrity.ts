@@ -139,6 +139,80 @@ function checkExpression(
   return vars;
 }
 
+const isTranslatedText = (value: unknown) =>
+  typeof value === 'object' &&
+  value !== null &&
+  !Array.isArray(value) &&
+  Object.keys(value).length > 0 &&
+  Object.values(value).every((text) => typeof text === 'string');
+
+/**
+ * `config.optionSummaries[]` of a select or `grantedChoices` field: `{ types?, values?, texts[] }`, the values and
+ * `when` expressions reading `option` (with `option.chosen`), the previous values as `values` and the formulas
+ * before the page as `before`.
+ * @see FR-ruleset-character-builder — Equipment page (Weapon choices)
+ */
+function checkOptionSummaries(
+  config: unknown,
+  path: string,
+  roots: Set<string>,
+  errors: string[],
+) {
+  if (!Array.isArray(config)) {
+    errors.push(`${path} must be a list`);
+    return;
+  }
+  const summaryRoots = new Set([...roots, 'values', 'before']);
+  config.forEach((item: unknown, i) => {
+    const at = `${path}[${i}]`;
+    if (typeof item !== 'object' || item === null || Array.isArray(item)) {
+      errors.push(`${at} must be an object`);
+      return;
+    }
+    const { types, values, texts } = item as Record<string, unknown>;
+    if (
+      types !== undefined &&
+      (!Array.isArray(types) || !types.every((t) => typeof t === 'string'))
+    ) {
+      errors.push(`${at}.types must be a list of entry types`);
+    }
+    if (values !== undefined) {
+      if (
+        typeof values !== 'object' ||
+        values === null ||
+        Array.isArray(values)
+      ) {
+        errors.push(`${at}.values must be an object of expressions`);
+      } else {
+        Object.entries(values).forEach(([name, expression]) =>
+          checkExpression(
+            expression as Expression,
+            `${at}.values.${name}`,
+            summaryRoots,
+            errors,
+          ),
+        );
+      }
+    }
+    if (!Array.isArray(texts) || !texts.length) {
+      errors.push(`${at}.texts must be a non-empty list`);
+      return;
+    }
+    texts.forEach((text: unknown, j) => {
+      const record = (text ?? {}) as Record<string, unknown>;
+      if (!isTranslatedText(record.text)) {
+        errors.push(`${at}.texts[${j}].text must be a translated text`);
+      }
+      checkExpression(
+        record.when as Expression,
+        `${at}.texts[${j}].when`,
+        summaryRoots,
+        errors,
+      );
+    });
+  });
+}
+
 function pushDuplicates(ids: string[], label: string, errors: string[]) {
   const seen = new Set<string>();
   for (const id of ids) {
@@ -277,6 +351,39 @@ export function validateRulesetIntegrity(ruleset: RulesetLike): string[] {
       }
       if (field.type === 'abilityAllocation' && !field.methods?.length) {
         errors.push(`${path}.methods is required for abilityAllocation`);
+      }
+      // Options locked whatever `optionsEnabledSeverity`, with their translated reason (FR-ruleset-character-builder).
+      if (
+        field.config?.selectableWhen !== undefined ||
+        field.config?.unselectableReason !== undefined
+      ) {
+        if (!SELECT_TYPES.includes(field.type)) {
+          errors.push(
+            `${path}.config.selectableWhen is only allowed for entitySelect and multiSelect`,
+          );
+        }
+        checkExpression(
+          field.config?.selectableWhen as Expression,
+          `${path}.config.selectableWhen`,
+          roots,
+          errors,
+        );
+        if (
+          field.config?.unselectableReason !== undefined &&
+          !isTranslatedText(field.config.unselectableReason)
+        ) {
+          errors.push(
+            `${path}.config.unselectableReason must be a translated text`,
+          );
+        }
+      }
+      if (field.config?.optionSummaries !== undefined) {
+        checkOptionSummaries(
+          field.config.optionSummaries,
+          `${path}.config.optionSummaries`,
+          roots,
+          errors,
+        );
       }
       if (field.type === 'grantedChoices' || field.type === 'entryOverview') {
         const sources = [

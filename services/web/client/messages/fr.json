@@ -2079,7 +2079,9 @@
     "arrayValues": "Valeurs à placer",
     "arrayValueFree": "libre",
     "alreadyAcquired": "Déjà acquis : {sources}",
+    "summaryArrow": "passe à",
     "masteryLevel": "Niveau de maîtrise {level}",
+    "notMastered": "non maîtrisée",
     "overview": {
       "features": "Capacités et traits",
       "level": "Niveau {level}",
@@ -2176,6 +2178,8 @@
     "baseColumn": "Base",
     "bonusColumn": "Bonus de race",
     "totalColumn": "Total",
+    "modifierColumn": "Modificateur",
+    "modifierColumnShort": "Mod.",
     "methodHelp": {
       "pointBuy": "Tu as {budget, number} points à répartir : chaque caractéristique va de {min, number} à {max, number}, les valeurs hautes coûtent plus cher.",
       "standardArray": "Place chacune de ces valeurs une seule fois : {values}.",

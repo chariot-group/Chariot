@@ -2075,7 +2075,9 @@
     "arrayValues": "Valores por colocar",
     "arrayValueFree": "libre",
     "alreadyAcquired": "Ya adquirido: {sources}",
+    "summaryArrow": "pasa a",
     "masteryLevel": "Nivel de competencia {level}",
+    "notMastered": "sin competencia",
     "overview": {
       "features": "Rasgos y atributos",
       "level": "Nivel {level}",
@@ -2172,6 +2174,8 @@
     "baseColumn": "Base",
     "bonusColumn": "Bonificador racial",
     "totalColumn": "Total",
+    "modifierColumn": "Modificador",
+    "modifierColumnShort": "Mod.",
     "methodHelp": {
       "pointBuy": "Tienes {budget, number} puntos para repartir: cada característica va de {min, number} a {max, number}, los valores altos cuestan más.",
       "standardArray": "Coloca cada uno de estos valores una sola vez: {values}.",

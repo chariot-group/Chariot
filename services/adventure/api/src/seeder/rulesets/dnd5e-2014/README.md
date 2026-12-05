@@ -56,19 +56,30 @@ generic state produces, or a `repeat.*` value other than `repeat.index`.
   class taken for the first time, and `config.facts` (proficiency bonus when it rises, hit die, highest spell level).
 - In creation, the level pages leave skill grants to the Skills page (`levelChoices` `config.excludeOptionTypes`), so
   an expertise gained at level 3, 6 or 10 is chosen after the class skills; in `levelUp` mode they stay on the page.
+- `equipmentChoices` declares `config.optionSummaries` for `weapon` options: damage and attack computed like
+  `sheetActions` (DEX if ranged, better of STR/DEX if finesse, else STR), e.g. « 1d8 + 3 · Tranchant · +5 au toucher »,
+  plus the two-handed damage of a versatile weapon. Weapon `entryFacts`: damage, damage type, kind and properties
+  (`keyParams` labelled by the `weapon-property` entries, `thrown:20/60` ranges in feet).
+- Level pages start with the « Classe et multiclasse » card: the `multiclass` checkbox (« Multiclasser à ce niveau »,
+  shown for a single class with no second class planned) and `levelClass`, whose `config.selectableWhen` locks every
+  other class until it is checked (`config.unselectableReason`).
+- `levelChoices` declares `config.optionSummaries` for `ability` options: the score and modifier before the page
+  (`before.<ability>`, `before.<ability>Modifier`), then « → » the new ones when the option is chosen (`option.chosen`).
 
 ### Entry conventions
 
 - First class vs multiclass: effects and grants test `self.field` (`"class"` for the first class, `"levelClass"` for a
   class taken on a level-up page), e.g. a class gives all its proficiencies only as first class.
-- `values.multiclassAllowed` holds the multiclass prerequisite of a class; the `levelClass` validation requires it for
-  the current and the new class, and at most two distinct classes.
+- `values.multiclassAllowed` holds the multiclass prerequisite of a class (advised, never enforced): on a level page a new
+  class whose own prerequisite is not met shows `data.multiclassPrerequisite` as a warning, and the Ability scores page
+  warns when the starting or the planned second class misses it; at most two distinct classes.
 - `values.usesCount` gives the uses of a limited feature (an expression, or `data.usesByLevel` indexed by
   `self.level - 1`); `data.uses.reset` is `short` or `long` (`shortRestFromLevel` for bardic inspiration).
 - Steps may declare `cards` (`{ id, title, description?, fields[] }`) grouping fields in one titled card: « Classe et niveau », « Personnalité », « Identité », « Apparence », « Histoire ».
 - Every grant has a translated `description` (what the choice is and implies) shown under its title.
 - Every grant has a translated `label` naming the choice (« Sous-race », « Compétences »…); an optional `default` suggests options (a grant offering no more options than its count is pre-selected anyway).
-- `abilityAllocation` `config.totals` maps each ability to its `computed` total field of the page, shown in the same row (base, bonus, total).
+- `abilityAllocation` `config.totals` maps each ability to its `computed` total field of the page, and `config.modifiers` to
+  its modifier formula (`strengthModifier`…), shown in the same row (base, bonus, total, modifier).
 - A grant `optionsFilter` (option in `option`) is read on the state before its own choices: the Bard and Rogue
   Expertise grants only offer skills already mastered (`state.skills.<key>` ≥ 2).
 - Grant `effects` are applied once per chosen option, `{key}` being replaced by the option key. A repeatable option

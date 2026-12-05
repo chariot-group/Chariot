@@ -11,6 +11,7 @@ import { BuilderCard, RequiredMention } from "@/components/characterBuilder/Buil
 import { BuilderFieldMessages } from "@/components/characterBuilder/BuilderFieldMessages";
 import { fieldMessageIds, hasError, type BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
 import { numberAnswer, numberFieldText } from "@/lib/characterBuilder/numberDraft";
+import { cn } from "@/lib/utils";
 import { textSuggestions } from "@/lib/characterBuilder/textSuggestions";
 import { RULESET_DEFAULT_LOCALE, RULESET_LOCALES, type RulesetLocale } from "@/lib/rulesetEngine/types";
 
@@ -105,6 +106,9 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
     return multiline ? (
       <Textarea
         {...common}
+        // Like the sheet long texts: no resize handle, the field grows with its text (`field-sizing-content`) from
+        // four lines (`min-h-24` where content sizing applies, `rows` in browsers without it).
+        className={cn(PLACEHOLDER_CLASS, "min-h-24 resize-none")}
         rows={4}
         onChange={(event) => onAnswer(event.target.value === "" ? undefined : event.target.value)}
       />

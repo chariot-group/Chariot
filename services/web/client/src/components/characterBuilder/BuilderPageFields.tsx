@@ -2,6 +2,7 @@
 
 import { AbilityAllocationField } from "@/components/characterBuilder/fields/AbilityAllocationField";
 import { AvatarField } from "@/components/characterBuilder/fields/AvatarField";
+import { CheckboxField } from "@/components/characterBuilder/fields/CheckboxField";
 import { MasteryListField } from "@/components/characterBuilder/fields/MasteryListField";
 import { EntryOverviewField } from "@/components/characterBuilder/fields/EntryOverviewField";
 import { LevelGainsField } from "@/components/characterBuilder/fields/LevelGainsField";
@@ -38,6 +39,7 @@ const FIELD_COMPONENTS: Record<FieldType, (props: BuilderFieldProps) => React.Re
   masteryList: MasteryListField,
   levelGains: LevelGainsField,
   avatar: AvatarField,
+  checkbox: CheckboxField,
 };
 
 /**

@@ -5,7 +5,7 @@ export type FormatDistance = (feet: number) => string;
 
 /**
  * Text of a fact line in the option details: « Dextérité +2, Charisme +1 », « 9m », « Vision dans le noir (18m) »,
- * « d10 », « Commun, Elfique ».
+ * « d10 », « Commun, Elfique », « Finesse, Lancer (6m/18m) ».
  * @see FR-ruleset-character-builder — Web builder UI (details popover, entryFacts)
  */
 export function formatEntryFact(fact: EntryFact, formatDistance: FormatDistance): string {
@@ -18,6 +18,9 @@ export function formatEntryFact(fact: EntryFact, formatDistance: FormatDistance)
           return item.value !== undefined ? formatDistance(item.value) : "";
         case "keyDistances":
           return item.value !== undefined ? `${item.label} (${formatDistance(item.value)})` : (item.label ?? "");
+        case "keyParams":
+          if (item.range) return `${item.label} (${formatDistance(item.range[0])}/${formatDistance(item.range[1])})`;
+          return item.detail ? `${item.label} (${item.detail})` : (item.label ?? "");
         default:
           return item.label ?? "";
       }

@@ -17,7 +17,7 @@ import { formatLevelGainFact } from "@/lib/characterBuilder/levelGains";
 import type { EvaluatedField, LevelGains } from "@/lib/rulesetEngine/types";
 
 /**
- * « Ce que tu gagnes au niveau n » card at the top of a level page: progression facts, new class, new features.
+ * « Ce que tu gagnes au niveau n » card under the class of a level page: progression facts, new class, new features.
  * @see FR-ruleset-character-builder — Web builder UI (Fields: levelGains)
  */
 

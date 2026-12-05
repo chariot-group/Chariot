@@ -166,8 +166,12 @@ describe("BuilderOptionList skill pastilles — FR-ruleset-character-builder (Sk
         <BuilderOptionList
           name="skills"
           options={[
-            { ...skill("athletics", "Athlétisme"), hint: "Nécessite 13 en Force" },
-            { ...skill("perception", "Perception"), disabled: true, disabledReason: "Nécessite 13 en Sagesse" },
+            { ...skill("athletics", "Athlétisme"), hint: "13 en Force conseillé pour multiclasser" },
+            {
+              ...skill("perception", "Perception"),
+              disabled: true,
+              disabledReason: "13 en Sagesse conseillé pour multiclasser",
+            },
           ]}
           selected={[]}
           multiple={false}
@@ -176,9 +180,9 @@ describe("BuilderOptionList skill pastilles — FR-ruleset-character-builder (Sk
       </NextIntlClientProvider>,
     );
 
-    expect(card(html, "athletics")).toContain("Nécessite 13 en Force");
+    expect(card(html, "athletics")).toContain("13 en Force conseillé pour multiclasser");
     expect(card(html, "athletics")).not.toContain('disabled=""');
-    expect(card(html, "perception")).toContain("Nécessite 13 en Sagesse");
+    expect(card(html, "perception")).toContain("13 en Sagesse conseillé pour multiclasser");
     expect(card(html, "perception")).toMatch(/<input[^>]*disabled=""/);
   });
 
@@ -189,7 +193,7 @@ describe("BuilderOptionList skill pastilles — FR-ruleset-character-builder (Sk
         messages={messages}>
         <BuilderOptionList
           name="skills"
-          options={[{ ...skill("druid", "Druide"), warning: "Nécessite 13 en Sagesse" }]}
+          options={[{ ...skill("druid", "Druide"), warning: "13 en Sagesse conseillé pour multiclasser" }]}
           selected={[]}
           multiple={false}
           onChange={() => undefined}
@@ -197,7 +201,7 @@ describe("BuilderOptionList skill pastilles — FR-ruleset-character-builder (Sk
       </NextIntlClientProvider>,
     );
 
-    expect(card(html, "druid")).toContain("Avertissement : </span>Nécessite 13 en Sagesse");
+    expect(card(html, "druid")).toContain("Avertissement : </span>13 en Sagesse conseillé pour multiclasser");
     expect(card(html, "druid")).toContain("text-yellow");
     expect(card(html, "druid")).not.toContain('disabled=""');
   });
@@ -369,5 +373,88 @@ describe("BuilderOptionList fixed columns — FR-ruleset-character-builder (Opti
 
   it("failure guard: an unsupported column count falls back to the default wrap", () => {
     expect(renderColumns(5)).toContain('<ul class="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">');
+  });
+});
+
+describe("BuilderOptionList skill card order — docs/design.md §5.3.10 (FR-ruleset-character-builder Skill choices)", () => {
+  it("nominal: the pastille comes right after the name, the ⓘ last", () => {
+    const athletics = card(render({ mastery: 2, selected: ["athletics"] }), "athletics");
+
+    const label = athletics.indexOf("</label>");
+    const pastille = athletics.indexOf("data-mastery=");
+    const details = athletics.indexOf('aria-label="Détails : Athlétisme"');
+    expect(label).toBeGreaterThan(-1);
+    expect(pastille).toBeGreaterThan(label);
+    expect(details).toBeGreaterThan(pastille);
+  });
+
+  it("edge: a skill without description ends with its pastille, with no ⓘ", () => {
+    const perception = card(render({ mastery: 2 }), "perception");
+
+    expect(perception).not.toContain("Détails");
+    expect(perception.indexOf("data-mastery=")).toBeGreaterThan(perception.indexOf("</label>"));
+  });
+
+  it("failure guard: other choices keep their control first and the ⓘ last, without pastille", () => {
+    const athletics = card(render({ selected: ["athletics"] }), "athletics");
+
+    expect(athletics).not.toContain("data-mastery");
+    expect(athletics.indexOf('role="checkbox"')).toBeLessThan(athletics.indexOf("</label>"));
+    expect(athletics.indexOf('aria-label="Détails : Athlétisme"')).toBeGreaterThan(athletics.indexOf("</label>"));
+  });
+});
+
+describe("BuilderOptionList weapon summary — FR-ruleset-character-builder (Equipment page: Weapon choices)", () => {
+  const weapon = (key: string, label: string, summary?: string): ResolvedEntry => ({
+    type: "weapon",
+    key,
+    label,
+    tags: [],
+    data: {},
+    ...(summary ? { summary } : {}),
+  });
+  const renderWeapons = (weapons: ResolvedEntry[]) =>
+    renderToStaticMarkup(
+      <NextIntlClientProvider
+        locale="fr"
+        messages={messages}>
+        <BuilderOptionList
+          name="weapons"
+          options={weapons}
+          selected={[]}
+          multiple={false}
+          onChange={() => undefined}
+        />
+      </NextIntlClientProvider>,
+    );
+  const label = (html: string, key: string) => {
+    const start = html.indexOf(`<label for="weapons-${key}"`);
+    return html.slice(start, html.indexOf("</label>", start));
+  };
+
+  it("nominal: the computed line is shown under the weapon name, inside its label (read with the name)", () => {
+    const html = renderWeapons([weapon("longsword", "Épée longue", "1d8 + 3 · Tranchant · +5 au toucher")]);
+
+    expect(label(html, "longsword")).toContain("Épée longue");
+    expect(label(html, "longsword")).toContain("1d8 + 3 · Tranchant · +5 au toucher");
+  });
+
+  it("edge: the line sits after the name, in the muted small text with aligned figures", () => {
+    const html = label(renderWeapons([weapon("dagger", "Dague", "1d4 · Perforant · +2 au toucher")]), "dagger");
+
+    expect(html.indexOf("Dague")).toBeLessThan(html.indexOf("1d4"));
+    expect(html).toContain("tabular-nums");
+  });
+
+  it("failure guard: an option without summary (net) shows no extra line", () => {
+    expect(label(renderWeapons([weapon("net", "Filet")]), "net")).not.toContain("tabular-nums");
+  });
+
+  it("edge: an arrow « 14 (+2) → 16 (+3) » is hidden from screen readers, read « passe à » instead", () => {
+    const html = label(renderWeapons([weapon("strength", "Force", "14 (+2) → 16 (+3)")]), "strength");
+
+    expect(html).toContain('<span aria-hidden="true"> → </span>');
+    expect(html).toContain('<span class="sr-only"> passe à </span>');
+    expect(html.indexOf("14 (+2)")).toBeLessThan(html.indexOf("16 (+3)"));
   });
 });

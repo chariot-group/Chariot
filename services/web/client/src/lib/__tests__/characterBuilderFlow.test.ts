@@ -254,12 +254,14 @@ describe("builder multiclass from Choices — FR-ruleset-character-builder (Mult
       secondClass: undefined,
       secondClassLevels: undefined,
       abilityScores: scores(14, 8),
+      // « Multiclasser à ce niveau » checked: the other classes can take the level.
+      multiclass: { "2": true },
     });
     const druid = field(result, "level-up:2", "levelClass")?.options?.find((option) => option.key === "druid");
 
     expect(field(result, "choices", "targetLevel")?.value).toBe(3);
     expect(druid?.disabled).toBeUndefined();
-    expect(druid?.warning).toBe("Nécessite 13 en Sagesse");
+    expect(druid?.warning).toBe("13 en Sagesse conseillé pour multiclasser");
     // Fighter alone: every class is offered (raise the fighter or add a class).
     expect(field(result, "level-up:2", "levelClass")?.options?.length).toBeGreaterThan(2);
   });
@@ -301,6 +303,41 @@ describe("builder multiclass from Choices — FR-ruleset-character-builder (Mult
     expect(result.pages.find((page) => page.key === "choices")?.complete).toBe(false);
   });
 
+  it("nominal: on a level page every class shows its recommended abilities, never « Nécessite »", () => {
+    const result = evaluate({ ...fighterRogue, secondClass: undefined, secondClassLevels: undefined });
+    const options = field(result, "level-up:2", "levelClass")?.options ?? [];
+
+    expect(options.find((option) => option.key === "fighter")?.hint).toBe(
+      "Caractéristiques conseillées : Force ou Dextérité",
+    );
+    expect(options.find((option) => option.key === "rogue")?.hint).toBe("Caractéristique conseillée : Dextérité");
+    expect(options.map((option) => option.warning ?? "").join(" ")).not.toContain("Nécessite");
+  });
+
+  it("edge: the starting class's unmet prerequisite never shows on another class, nor on a class already taken", () => {
+    // Barbare with 8 in Force (its own prerequisite unmet) and 15 in Dextérité.
+    const result = evaluate({
+      race: "human",
+      class: "barbarian",
+      classLevels: 2,
+      background: "soldier",
+      abilityScores: {
+        method: "standardArray",
+        scores: { strength: 8, dexterity: 15, constitution: 14, intelligence: 10, wisdom: 12, charisma: 13 },
+      },
+      multiclass: { "2": true },
+    });
+    const options = field(result, "level-up:2", "levelClass")?.options ?? [];
+    const option = (key: string) => options.find((candidate) => candidate.key === key);
+
+    // Roublard: its own 13 in Dextérité is met, so no warning (the Barbare's Force is reported on Ability scores).
+    expect(option("rogue")?.warning).toBeUndefined();
+    expect(option("rogue")?.hint).toBe("Caractéristique conseillée : Dextérité");
+    // The class already taken never warns; a class whose own prerequisite is unmet does.
+    expect(option("barbarian")?.warning).toBeUndefined();
+    expect(option("wizard")?.warning).toBe("13 en Intelligence conseillé pour multiclasser");
+  });
+
   it("edge: with two classes planned, the level pages offer only those two classes", () => {
     const result = evaluate(fighterRogue);
 
@@ -318,7 +355,7 @@ describe("builder multiclass from Choices — FR-ruleset-character-builder (Mult
     );
 
     expect(issue?.message).toBe(
-      "Multiclasse : Guerrier : Nécessite 13 en Force ou en Dextérité · Roublard : Nécessite 13 en Dextérité.",
+      "Guerrier : 13 en Force ou en Dextérité conseillé pour multiclasser · Roublard : 13 en Dextérité conseillé pour multiclasser.",
     );
     expect(issue?.severity).toBe("warning");
     expect(result.pages.find((page) => page.key === "ability-scores")?.complete).toBe(true);

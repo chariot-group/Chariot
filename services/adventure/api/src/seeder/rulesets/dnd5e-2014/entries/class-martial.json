@@ -15,9 +15,9 @@
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
-        "en": "Requires 13 Strength",
-        "fr": "Nécessite 13 en Force",
-        "es": "Requiere 13 de Fuerza"
+        "en": "13 Strength advised to multiclass",
+        "fr": "13 en Force conseillé pour multiclasser",
+        "es": "13 de Fuerza recomendado para multiclasear"
       },
       "recommendedAbilities": {
         "en": "Recommended ability: Strength",
@@ -597,9 +597,9 @@
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
-        "en": "Requires 13 Strength or Dexterity",
-        "fr": "Nécessite 13 en Force ou en Dextérité",
-        "es": "Requiere 13 de Fuerza o de Destreza"
+        "en": "13 Strength or Dexterity advised to multiclass",
+        "fr": "13 en Force ou en Dextérité conseillé pour multiclasser",
+        "es": "13 de Fuerza o de Destreza recomendado para multiclasear"
       },
       "recommendedAbilities": {
         "en": "Recommended abilities: Strength or Dexterity",
@@ -1121,9 +1121,9 @@
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
-        "en": "Requires 13 Dexterity and 13 Wisdom",
-        "fr": "Nécessite 13 en Dextérité et 13 en Sagesse",
-        "es": "Requiere 13 de Destreza y 13 de Sabiduría"
+        "en": "13 Dexterity and 13 Wisdom advised to multiclass",
+        "fr": "13 en Dextérité et en Sagesse conseillés pour multiclasser",
+        "es": "13 de Destreza y de Sabiduría recomendados para multiclasear"
       },
       "recommendedAbilities": {
         "en": "Recommended abilities: Dexterity and Wisdom",
@@ -1930,9 +1930,9 @@
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
-        "en": "Requires 13 Dexterity",
-        "fr": "Nécessite 13 en Dextérité",
-        "es": "Requiere 13 de Destreza"
+        "en": "13 Dexterity advised to multiclass",
+        "fr": "13 en Dextérité conseillé pour multiclasser",
+        "es": "13 de Destreza recomendado para multiclasear"
       },
       "recommendedAbilities": {
         "en": "Recommended ability: Dexterity",
@@ -2295,7 +2295,17 @@
         "optionsFilter": {
           ">=": [
             {
-              "var": [{ "cat": ["state.skills.", { "var": "option.key" }] }, 0]
+              "var": [
+                {
+                  "cat": [
+                    "state.skills.",
+                    {
+                      "var": "option.key"
+                    }
+                  ]
+                },
+                0
+              ]
             },
             2
           ]
@@ -2350,7 +2360,17 @@
         "optionsFilter": {
           ">=": [
             {
-              "var": [{ "cat": ["state.skills.", { "var": "option.key" }] }, 0]
+              "var": [
+                {
+                  "cat": [
+                    "state.skills.",
+                    {
+                      "var": "option.key"
+                    }
+                  ]
+                },
+                0
+              ]
             },
             2
           ]

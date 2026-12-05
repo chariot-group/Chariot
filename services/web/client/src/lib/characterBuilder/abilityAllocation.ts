@@ -12,6 +12,8 @@ export type AllocationConfig = {
   abilities: string[];
   /** Ability → `computed` field of the page holding its total (shown in the ability row). */
   totals: Record<string, string>;
+  /** Ability → ruleset formula giving its modifier, computed on the total (shown in the ability row). */
+  modifiers: Record<string, string>;
   pointBuy?: PointBuyConfig;
   standardArray?: number[];
   roll?: RollConfig;
@@ -20,17 +22,21 @@ export type AllocationConfig = {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
+const stringMap = (value: unknown): Record<string, string> =>
+  isRecord(value)
+    ? Object.fromEntries(
+        Object.entries(value).filter((entry): entry is [string, string] => typeof entry[1] === "string"),
+      )
+    : {};
+
 export function readAllocationConfig(config: Record<string, unknown> | undefined): AllocationConfig {
   const source = config ?? {};
   return {
     abilities: Array.isArray(source.abilities)
       ? source.abilities.filter((a): a is string => typeof a === "string")
       : [],
-    totals: isRecord(source.totals)
-      ? Object.fromEntries(
-          Object.entries(source.totals).filter((entry): entry is [string, string] => typeof entry[1] === "string"),
-        )
-      : {},
+    totals: stringMap(source.totals),
+    modifiers: stringMap(source.modifiers),
     pointBuy: isRecord(source.pointBuy) ? (source.pointBuy as PointBuyConfig) : undefined,
     standardArray: Array.isArray(source.standardArray)
       ? source.standardArray.filter((v): v is number => typeof v === "number")
@@ -148,6 +154,25 @@ export function allocationTotals(
     Object.entries(config.totals).map(([ability, fieldId]) => {
       const value = pageFields.find((field) => field.id === fieldId)?.value;
       return [ability, typeof value === "number" ? value : undefined];
+    }),
+  );
+}
+
+/**
+ * Modifiers of the abilities read from the ruleset formulas (`config.modifiers`), for the abilities whose base score is
+ * set: an ability without base score, or a formula that gives no finite number, has no modifier (« — »).
+ * @see FR-ruleset-character-builder — Web builder UI (Fields: abilityAllocation, Modifier column)
+ */
+export function allocationModifiers(
+  config: AllocationConfig,
+  formulas: Readonly<Record<string, unknown>>,
+  scores: Readonly<Record<string, number | null | undefined>>,
+): Record<string, number | undefined> {
+  return Object.fromEntries(
+    Object.entries(config.modifiers).map(([ability, formulaId]) => {
+      const value = formulas[formulaId];
+      const set = typeof scores[ability] === "number";
+      return [ability, set && typeof value === "number" && Number.isFinite(value) ? value : undefined];
     }),
   );
 }

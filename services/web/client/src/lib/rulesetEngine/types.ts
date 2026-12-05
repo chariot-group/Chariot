@@ -31,7 +31,9 @@ export type FieldType =
   | "masteryList"
   | "levelGains"
   /** Optional character photo: kept by the web client, never valued by the engine. */
-  | "avatar";
+  | "avatar"
+  /** Yes / no answer shown as a labelled checkbox (e.g. « Multiclasser à ce niveau »). */
+  | "checkbox";
 
 export type AbilityAllocationMethod = "pointBuy" | "standardArray" | "roll";
 
@@ -154,7 +156,8 @@ export type StateSource = { label: string; value: unknown };
 /** Entry of a `masteryList` field: its mastery level in the state and its sources. */
 export type MasteryRow = { entry: ResolvedEntry; level: number; sources: string[] };
 
-export type EntryFactFormat = "bonuses" | "keys" | "value" | "distance" | "keyDistances" | "die" | "labels";
+export type EntryFactFormat =
+  "bonuses" | "keys" | "value" | "distance" | "keyDistances" | "die" | "labels" | "keyParams";
 
 /**
  * One line of the technical summary of an entry: read from the entry preview (`path`), its `data`, or its attached
@@ -221,7 +224,14 @@ export type EntryFact = {
   label: string;
   format: EntryFactFormat;
   /** `sheetKey` of the catalog entry behind an item (e.g. a skill), so the UI can show its sheet icon. */
-  items: { label?: string; value?: number; sheetKey?: string }[];
+  items: {
+    label?: string;
+    value?: number;
+    sheetKey?: string;
+    /** `keyParams`: a range in feet (« Lancer (6 m/18 m) ») or another parameter (« Polyvalente (1d10) »). */
+    range?: [number, number];
+    detail?: string;
+  }[];
 };
 
 export type EffectOp = "add" | "set" | "grant" | "remove" | "max";
@@ -290,6 +300,8 @@ export type ResolvedEntry = {
   facts?: EntryFact[];
   /** Text under the option label (`config.optionHint`, a data path, e.g. a multiclass prerequisite). */
   hint?: string;
+  /** Line computed for the character under the option label (`config.optionSummaries`, e.g. a weapon damage). */
+  summary?: string;
   /** The option is listed but cannot be chosen (`optionsEnabled`), with why (`config.disabledReason`). */
   disabled?: boolean;
   disabledReason?: string;

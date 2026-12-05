@@ -1,7 +1,7 @@
 {
   "key": "dnd5e-2014",
   "gameSystem": "DND_5E",
-  "version": 26,
+  "version": 34,
   "status": "published",
   "name": {
     "en": "Dungeons & Dragons 5e (2014)",
@@ -453,6 +453,14 @@
                 "wisdom": "wisdomTotal",
                 "charisma": "charismaTotal"
               },
+              "modifiers": {
+                "strength": "strengthModifier",
+                "dexterity": "dexterityModifier",
+                "constitution": "constitutionModifier",
+                "intelligence": "intelligenceModifier",
+                "wisdom": "wisdomModifier",
+                "charisma": "charismaModifier"
+              },
               "bonusPath": "abilityBonuses",
               "validationSeverity": "warning"
             },
@@ -482,9 +490,9 @@
               ]
             },
             "validationMessage": {
-              "en": "Multiclass: {var:state.entries.class.label}: {var:state.entries.class.data.multiclassPrerequisite} · {var:state.entries.secondClass.label}: {var:state.entries.secondClass.data.multiclassPrerequisite}.",
-              "fr": "Multiclasse : {var:state.entries.class.label} : {var:state.entries.class.data.multiclassPrerequisite} · {var:state.entries.secondClass.label} : {var:state.entries.secondClass.data.multiclassPrerequisite}.",
-              "es": "Multiclase: {var:state.entries.class.label}: {var:state.entries.class.data.multiclassPrerequisite} · {var:state.entries.secondClass.label}: {var:state.entries.secondClass.data.multiclassPrerequisite}."
+              "en": "{var:state.entries.class.label}: {var:state.entries.class.data.multiclassPrerequisite} · {var:state.entries.secondClass.label}: {var:state.entries.secondClass.data.multiclassPrerequisite}.",
+              "fr": "{var:state.entries.class.label} : {var:state.entries.class.data.multiclassPrerequisite} · {var:state.entries.secondClass.label} : {var:state.entries.secondClass.data.multiclassPrerequisite}.",
+              "es": "{var:state.entries.class.label}: {var:state.entries.class.data.multiclassPrerequisite} · {var:state.entries.secondClass.label}: {var:state.entries.secondClass.data.multiclassPrerequisite}."
             }
           },
           {
@@ -602,6 +610,345 @@
           }
         },
         "fields": [
+          {
+            "id": "multiclass",
+            "type": "checkbox",
+            "label": {
+              "en": "Multiclass at this level",
+              "fr": "Multiclasser à ce niveau",
+              "es": "Multiclasear en este nivel"
+            },
+            "help": {
+              "en": "Take this level in another class. Leave unchecked to keep raising your class.",
+              "fr": "Prendre ce niveau dans une autre classe. Laisse décoché pour continuer à monter ta classe.",
+              "es": "Tomar este nivel en otra clase. Déjalo sin marcar para seguir subiendo tu clase."
+            },
+            "visibleWhen": {
+              "and": [
+                {
+                  "!": {
+                    "var": "secondClass"
+                  }
+                },
+                {
+                  "<": [
+                    {
+                      "-": [
+                        {
+                          "var": ["state.classes.distinct", 0]
+                        },
+                        {
+                          "if": [
+                            {
+                              "==": [
+                                {
+                                  "var": [
+                                    {
+                                      "cat": [
+                                        "state.classes.of.",
+                                        {
+                                          "var": "levelClass"
+                                        }
+                                      ]
+                                    },
+                                    0
+                                  ]
+                                },
+                                1
+                              ]
+                            },
+                            1,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    2
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "levelClass",
+            "type": "entitySelect",
+            "label": {
+              "en": "Class gaining the level",
+              "fr": "Classe qui gagne le niveau",
+              "es": "Clase que gana el nivel"
+            },
+            "source": {
+              "type": "class"
+            },
+            "default": {
+              "if": [
+                {
+                  "<=": [
+                    {
+                      "var": "repeat.index"
+                    },
+                    {
+                      "var": ["classLevels", 1]
+                    }
+                  ]
+                },
+                {
+                  "var": "class"
+                },
+                {
+                  "if": [
+                    {
+                      "var": "secondClass"
+                    },
+                    {
+                      "var": "secondClass"
+                    },
+                    {
+                      "var": "class"
+                    }
+                  ]
+                }
+              ]
+            },
+            "requiredWhen": true,
+            "optionsEnabled": {
+              "or": [
+                {
+                  ">": [
+                    {
+                      "-": [
+                        {
+                          "var": [
+                            {
+                              "cat": [
+                                "state.classes.of.",
+                                {
+                                  "var": "option.key"
+                                }
+                              ]
+                            },
+                            0
+                          ]
+                        },
+                        {
+                          "if": [
+                            {
+                              "==": [
+                                {
+                                  "var": "option.key"
+                                },
+                                {
+                                  "var": "levelClass"
+                                }
+                              ]
+                            },
+                            1,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    0
+                  ]
+                },
+                {
+                  "==": [
+                    {
+                      "var": "option.key"
+                    },
+                    {
+                      "var": "class"
+                    }
+                  ]
+                },
+                {
+                  "var": ["option.values.multiclassAllowed", false]
+                }
+              ]
+            },
+            "config": {
+              "optionHint": "recommendedAbilities",
+              "disabledReason": "multiclassPrerequisite",
+              "optionsEnabledSeverity": "warning",
+              "selectableWhen": {
+                "or": [
+                  {
+                    ">": [
+                      {
+                        "-": [
+                          {
+                            "var": [
+                              {
+                                "cat": [
+                                  "state.classes.of.",
+                                  {
+                                    "var": "option.key"
+                                  }
+                                ]
+                              },
+                              0
+                            ]
+                          },
+                          {
+                            "if": [
+                              {
+                                "==": [
+                                  {
+                                    "var": "option.key"
+                                  },
+                                  {
+                                    "var": "levelClass"
+                                  }
+                                ]
+                              },
+                              1,
+                              0
+                            ]
+                          }
+                        ]
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "==": [
+                      {
+                        "var": "option.key"
+                      },
+                      {
+                        "var": "class"
+                      }
+                    ]
+                  },
+                  {
+                    "==": [
+                      {
+                        "var": "option.key"
+                      },
+                      {
+                        "var": "secondClass"
+                      }
+                    ]
+                  },
+                  {
+                    "var": ["multiclass", false]
+                  }
+                ]
+              },
+              "unselectableReason": {
+                "en": "Check « Multiclass at this level » to take another class",
+                "fr": "Coche « Multiclasser à ce niveau » pour prendre une autre classe",
+                "es": "Marca « Multiclasear en este nivel » para tomar otra clase"
+              }
+            },
+            "optionsFilter": {
+              "or": [
+                {
+                  ">": [
+                    {
+                      "-": [
+                        {
+                          "var": [
+                            {
+                              "cat": [
+                                "state.classes.of.",
+                                {
+                                  "var": "option.key"
+                                }
+                              ]
+                            },
+                            0
+                          ]
+                        },
+                        {
+                          "if": [
+                            {
+                              "==": [
+                                {
+                                  "var": "option.key"
+                                },
+                                {
+                                  "var": "levelClass"
+                                }
+                              ]
+                            },
+                            1,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    0
+                  ]
+                },
+                {
+                  "==": [
+                    {
+                      "var": "option.key"
+                    },
+                    {
+                      "var": "class"
+                    }
+                  ]
+                },
+                {
+                  "==": [
+                    {
+                      "var": "option.key"
+                    },
+                    {
+                      "var": "secondClass"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "!": {
+                        "var": "secondClass"
+                      }
+                    },
+                    {
+                      "<": [
+                        {
+                          "-": [
+                            {
+                              "var": ["state.classes.distinct", 0]
+                            },
+                            {
+                              "if": [
+                                {
+                                  "==": [
+                                    {
+                                      "var": [
+                                        {
+                                          "cat": [
+                                            "state.classes.of.",
+                                            {
+                                              "var": "levelClass"
+                                            }
+                                          ]
+                                        },
+                                        0
+                                      ]
+                                    },
+                                    1
+                                  ]
+                                },
+                                1,
+                                0
+                              ]
+                            }
+                          ]
+                        },
+                        2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
           {
             "id": "levelGains",
             "type": "levelGains",
@@ -751,225 +1098,6 @@
             }
           },
           {
-            "id": "levelClass",
-            "type": "entitySelect",
-            "label": {
-              "en": "Class gaining the level",
-              "fr": "Classe qui gagne le niveau",
-              "es": "Clase que gana el nivel"
-            },
-            "source": {
-              "type": "class"
-            },
-            "default": {
-              "if": [
-                {
-                  "<=": [
-                    {
-                      "var": "repeat.index"
-                    },
-                    {
-                      "var": ["classLevels", 1]
-                    }
-                  ]
-                },
-                {
-                  "var": "class"
-                },
-                {
-                  "if": [
-                    {
-                      "var": "secondClass"
-                    },
-                    {
-                      "var": "secondClass"
-                    },
-                    {
-                      "var": "class"
-                    }
-                  ]
-                }
-              ]
-            },
-            "requiredWhen": true,
-            "optionsEnabled": {
-              "or": [
-                {
-                  ">": [
-                    {
-                      "-": [
-                        {
-                          "var": [
-                            {
-                              "cat": [
-                                "state.classes.of.",
-                                {
-                                  "var": "option.key"
-                                }
-                              ]
-                            },
-                            0
-                          ]
-                        },
-                        {
-                          "if": [
-                            {
-                              "==": [
-                                {
-                                  "var": "option.key"
-                                },
-                                {
-                                  "var": "levelClass"
-                                }
-                              ]
-                            },
-                            1,
-                            0
-                          ]
-                        }
-                      ]
-                    },
-                    0
-                  ]
-                },
-                {
-                  "==": [
-                    {
-                      "var": "option.key"
-                    },
-                    {
-                      "var": "class"
-                    }
-                  ]
-                },
-                {
-                  "and": [
-                    {
-                      "var": ["option.values.multiclassAllowed", false]
-                    },
-                    {
-                      "var": [
-                        "state.entries.class.values.multiclassAllowed",
-                        false
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            "config": {
-              "disabledReason": "multiclassPrerequisite",
-              "optionsEnabledSeverity": "warning"
-            },
-            "optionsFilter": {
-              "or": [
-                {
-                  ">": [
-                    {
-                      "-": [
-                        {
-                          "var": [
-                            {
-                              "cat": [
-                                "state.classes.of.",
-                                {
-                                  "var": "option.key"
-                                }
-                              ]
-                            },
-                            0
-                          ]
-                        },
-                        {
-                          "if": [
-                            {
-                              "==": [
-                                {
-                                  "var": "option.key"
-                                },
-                                {
-                                  "var": "levelClass"
-                                }
-                              ]
-                            },
-                            1,
-                            0
-                          ]
-                        }
-                      ]
-                    },
-                    0
-                  ]
-                },
-                {
-                  "==": [
-                    {
-                      "var": "option.key"
-                    },
-                    {
-                      "var": "class"
-                    }
-                  ]
-                },
-                {
-                  "==": [
-                    {
-                      "var": "option.key"
-                    },
-                    {
-                      "var": "secondClass"
-                    }
-                  ]
-                },
-                {
-                  "and": [
-                    {
-                      "!": {
-                        "var": "secondClass"
-                      }
-                    },
-                    {
-                      "<": [
-                        {
-                          "-": [
-                            {
-                              "var": ["state.classes.distinct", 0]
-                            },
-                            {
-                              "if": [
-                                {
-                                  "==": [
-                                    {
-                                      "var": [
-                                        {
-                                          "cat": [
-                                            "state.classes.of.",
-                                            {
-                                              "var": "levelClass"
-                                            }
-                                          ]
-                                        },
-                                        0
-                                      ]
-                                    },
-                                    1
-                                  ]
-                                },
-                                1,
-                                0
-                              ]
-                            }
-                          ]
-                        },
-                        2
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          },
-          {
             "id": "hitPoints",
             "type": "number",
             "label": {
@@ -1042,7 +1170,173 @@
                   ["skill"],
                   []
                 ]
-              }
+              },
+              "optionSummaries": [
+                {
+                  "types": ["ability"],
+                  "values": {
+                    "beforeScore": {
+                      "var": {
+                        "cat": [
+                          "before.",
+                          {
+                            "var": "option.key"
+                          }
+                        ]
+                      }
+                    },
+                    "beforeModifier": {
+                      "var": {
+                        "cat": [
+                          "before.",
+                          {
+                            "var": "option.key"
+                          },
+                          "Modifier"
+                        ]
+                      }
+                    },
+                    "afterScore": {
+                      "var": {
+                        "var": "option.key"
+                      }
+                    },
+                    "afterModifier": {
+                      "var": {
+                        "cat": [
+                          {
+                            "var": "option.key"
+                          },
+                          "Modifier"
+                        ]
+                      }
+                    },
+                    "beforeBonus": {
+                      "cat": [
+                        {
+                          "if": [
+                            {
+                              ">=": [
+                                {
+                                  "var": "values.beforeModifier"
+                                },
+                                0
+                              ]
+                            },
+                            "+",
+                            "−"
+                          ]
+                        },
+                        {
+                          "if": [
+                            {
+                              ">=": [
+                                {
+                                  "var": "values.beforeModifier"
+                                },
+                                0
+                              ]
+                            },
+                            {
+                              "var": "values.beforeModifier"
+                            },
+                            {
+                              "-": [
+                                0,
+                                {
+                                  "var": "values.beforeModifier"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "afterBonus": {
+                      "cat": [
+                        {
+                          "if": [
+                            {
+                              ">=": [
+                                {
+                                  "var": "values.afterModifier"
+                                },
+                                0
+                              ]
+                            },
+                            "+",
+                            "−"
+                          ]
+                        },
+                        {
+                          "if": [
+                            {
+                              ">=": [
+                                {
+                                  "var": "values.afterModifier"
+                                },
+                                0
+                              ]
+                            },
+                            {
+                              "var": "values.afterModifier"
+                            },
+                            {
+                              "-": [
+                                0,
+                                {
+                                  "var": "values.afterModifier"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "texts": [
+                    {
+                      "when": {
+                        "and": [
+                          {
+                            "var": "option.chosen"
+                          },
+                          {
+                            "!=": [
+                              {
+                                "var": "values.afterScore"
+                              },
+                              {
+                                "var": "values.beforeScore"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "text": {
+                        "en": "{var:values.beforeScore} ({var:values.beforeBonus}) → {var:values.afterScore} ({var:values.afterBonus})",
+                        "fr": "{var:values.beforeScore} ({var:values.beforeBonus}) → {var:values.afterScore} ({var:values.afterBonus})",
+                        "es": "{var:values.beforeScore} ({var:values.beforeBonus}) → {var:values.afterScore} ({var:values.afterBonus})"
+                      }
+                    },
+                    {
+                      "when": {
+                        "!=": [
+                          {
+                            "var": "values.beforeScore"
+                          },
+                          null
+                        ]
+                      },
+                      "text": {
+                        "en": "{var:values.beforeScore} ({var:values.beforeBonus})",
+                        "fr": "{var:values.beforeScore} ({var:values.beforeBonus})",
+                        "es": "{var:values.beforeScore} ({var:values.beforeBonus})"
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           },
           {
@@ -1179,6 +1473,17 @@
               "var": "levelClass"
             }
           }
+        ],
+        "cards": [
+          {
+            "id": "levelClassCard",
+            "title": {
+              "en": "Class and multiclass",
+              "fr": "Classe et multiclasse",
+              "es": "Clase y multiclase"
+            },
+            "fields": ["multiclass", "levelClass"]
+          }
         ]
       },
       {
@@ -1218,13 +1523,18 @@
             "id": "skillList",
             "type": "masteryList",
             "label": {
-              "en": "Your skills",
-              "fr": "Tes compétences",
-              "es": "Tus habilidades"
+              "en": "Your skills recap",
+              "fr": "Récapitulatif de tes compétences",
+              "es": "Resumen de tus habilidades"
             },
             "config": {
               "entryType": "skill",
               "path": "skills"
+            },
+            "help": {
+              "en": "Read only: your choices are made in the cards above.",
+              "fr": "Lecture seule : tes choix se font dans les cartes ci-dessus.",
+              "es": "Solo lectura: tus elecciones se hacen en las tarjetas de arriba."
             }
           }
         ],
@@ -1355,7 +1665,240 @@
               "fr": "Choix d'équipement",
               "es": "Elecciones de equipo"
             },
-            "from": "equipmentPack"
+            "from": "equipmentPack",
+            "config": {
+              "optionSummaries": [
+                {
+                  "types": ["weapon"],
+                  "values": {
+                    "modifier": {
+                      "if": [
+                        {
+                          "or": [
+                            {
+                              "==": [
+                                {
+                                  "var": "option.data.kind"
+                                },
+                                "ranged"
+                              ]
+                            },
+                            {
+                              "and": [
+                                {
+                                  "in": [
+                                    "finesse",
+                                    {
+                                      "var": ["option.data.properties", []]
+                                    }
+                                  ]
+                                },
+                                {
+                                  ">": [
+                                    {
+                                      "var": "dexterityModifier"
+                                    },
+                                    {
+                                      "var": "strengthModifier"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "var": "dexterityModifier"
+                        },
+                        {
+                          "var": "strengthModifier"
+                        }
+                      ]
+                    },
+                    "damageBonus": {
+                      "if": [
+                        {
+                          ">": [
+                            {
+                              "var": "values.modifier"
+                            },
+                            0
+                          ]
+                        },
+                        {
+                          "cat": [
+                            " + ",
+                            {
+                              "var": "values.modifier"
+                            }
+                          ]
+                        },
+                        {
+                          "<": [
+                            {
+                              "var": "values.modifier"
+                            },
+                            0
+                          ]
+                        },
+                        {
+                          "cat": [
+                            " − ",
+                            {
+                              "-": [
+                                0,
+                                {
+                                  "var": "values.modifier"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        ""
+                      ]
+                    },
+                    "attackBonus": {
+                      "+": [
+                        {
+                          "var": "proficiencyBonus"
+                        },
+                        {
+                          "var": "values.modifier"
+                        }
+                      ]
+                    },
+                    "attack": {
+                      "cat": [
+                        {
+                          "if": [
+                            {
+                              ">=": [
+                                {
+                                  "var": "values.attackBonus"
+                                },
+                                0
+                              ]
+                            },
+                            "+",
+                            "−"
+                          ]
+                        },
+                        {
+                          "if": [
+                            {
+                              ">=": [
+                                {
+                                  "var": "values.attackBonus"
+                                },
+                                0
+                              ]
+                            },
+                            {
+                              "var": "values.attackBonus"
+                            },
+                            {
+                              "-": [
+                                0,
+                                {
+                                  "var": "values.attackBonus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "versatileDie": {
+                      "reduce": [
+                        {
+                          "var": ["option.data.properties", []]
+                        },
+                        {
+                          "if": [
+                            {
+                              "==": [
+                                {
+                                  "substr": [
+                                    {
+                                      "var": "current"
+                                    },
+                                    0,
+                                    10
+                                  ]
+                                },
+                                "versatile:"
+                              ]
+                            },
+                            {
+                              "substr": [
+                                {
+                                  "var": "current"
+                                },
+                                10
+                              ]
+                            },
+                            {
+                              "var": "accumulator"
+                            }
+                          ]
+                        },
+                        ""
+                      ]
+                    },
+                    "damageType": {
+                      "cat": [
+                        {
+                          "var": "option.data.damageType"
+                        },
+                        "-damage"
+                      ]
+                    }
+                  },
+                  "texts": [
+                    {
+                      "when": {
+                        "and": [
+                          {
+                            "!!": [
+                              {
+                                "var": "option.data.damage"
+                              }
+                            ]
+                          },
+                          {
+                            "!=": [
+                              {
+                                "var": "values.versatileDie"
+                              },
+                              ""
+                            ]
+                          }
+                        ]
+                      },
+                      "text": {
+                        "en": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} two-handed · {label:values.damageType} · {var:values.attack} to hit",
+                        "fr": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} à deux mains · {label:values.damageType} · {var:values.attack} au toucher",
+                        "es": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} a dos manos · {label:values.damageType} · {var:values.attack} al ataque"
+                      }
+                    },
+                    {
+                      "when": {
+                        "!!": [
+                          {
+                            "var": "option.data.damage"
+                          }
+                        ]
+                      },
+                      "text": {
+                        "en": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} to hit",
+                        "fr": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} au toucher",
+                        "es": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} al ataque"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -1619,9 +2162,9 @@
               "es": "Nombre"
             },
             "placeholder": {
-              "en": "E.g. Thorin",
-              "fr": "Ex. : Thorin",
-              "es": "Ej.: Thorin"
+              "en": "E.g. Brannok",
+              "fr": "Ex. : Brannok",
+              "es": "Ej.: Brannok"
             },
             "requiredWhen": true
           },
@@ -1634,9 +2177,9 @@
               "es": "Apellido"
             },
             "placeholder": {
-              "en": "E.g. Oakenshield",
-              "fr": "Ex. : Écu-de-Chêne",
-              "es": "Ej.: Escudo de Roble"
+              "en": "E.g. Emberstone",
+              "fr": "Ex. : Roc-Ardent",
+              "es": "Ej.: Roca Ardiente"
             }
           },
           {
@@ -7723,6 +8266,88 @@
         "children": ["background-feature"]
       },
       "format": "labels"
+    },
+    {
+      "id": "weaponDamage",
+      "types": ["weapon"],
+      "label": {
+        "en": "Damage",
+        "fr": "Dégâts",
+        "es": "Daño"
+      },
+      "source": {
+        "data": "damage"
+      },
+      "format": "value"
+    },
+    {
+      "id": "weaponDamageType",
+      "types": ["weapon"],
+      "label": {
+        "en": "Damage type",
+        "fr": "Type de dégâts",
+        "es": "Tipo de daño"
+      },
+      "source": {
+        "data": "damageType"
+      },
+      "format": "value",
+      "valueLabels": {
+        "slashing": {
+          "en": "Slashing",
+          "fr": "Tranchant",
+          "es": "Cortante"
+        },
+        "piercing": {
+          "en": "Piercing",
+          "fr": "Perforant",
+          "es": "Perforante"
+        },
+        "bludgeoning": {
+          "en": "Bludgeoning",
+          "fr": "Contondant",
+          "es": "Contundente"
+        }
+      }
+    },
+    {
+      "id": "weaponKind",
+      "types": ["weapon"],
+      "label": {
+        "en": "Attack",
+        "fr": "Attaque",
+        "es": "Ataque"
+      },
+      "source": {
+        "data": "kind"
+      },
+      "format": "value",
+      "valueLabels": {
+        "melee": {
+          "en": "Melee",
+          "fr": "Corps à corps",
+          "es": "Cuerpo a cuerpo"
+        },
+        "ranged": {
+          "en": "Ranged",
+          "fr": "À distance",
+          "es": "A distancia"
+        }
+      }
+    },
+    {
+      "id": "weaponProperties",
+      "types": ["weapon"],
+      "label": {
+        "en": "Properties",
+        "fr": "Propriétés",
+        "es": "Propiedades"
+      },
+      "source": {
+        "data": "properties"
+      },
+      "format": "keyParams",
+      "labelsFrom": "weapon-property"
     }
   ],
   "breakdowns": [

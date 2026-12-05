@@ -11,6 +11,7 @@ import {
 } from "@/lib/rulesetEngine/catalog";
 import { applyEffect, replaceKeyPlaceholder } from "@/lib/rulesetEngine/effects";
 import { evaluateEntryFacts } from "@/lib/rulesetEngine/facts";
+import { evaluateOptionSummary, fillTemplate } from "@/lib/rulesetEngine/summaries";
 import { evaluateExpression, isTruthy } from "@/lib/rulesetEngine/expressions";
 import { cloneJson, getPath, isPlainObject, jsonEquals, setPath, type JsonObject } from "@/lib/rulesetEngine/paths";
 import {
@@ -147,6 +148,8 @@ class BuilderEngine {
   private readonly locale: RulesetLocale;
   private readonly fieldSteps = new Map<string, BuilderStep>();
   private progress: Progress = emptyProgress();
+  /** Scope of the page being evaluated with the state before it (`before` root of the option summaries). */
+  private pageBefore?: object;
   private readonly levels = new Map<string, unknown>();
   private readonly attachments = new Map<string, RulesetAttachment[]>();
   private readonly pages: EvaluatedPage[] = [];
@@ -246,6 +249,8 @@ class BuilderEngine {
   private processPage(page: PageRef, context: BuilderContext, shown: boolean) {
     const base: Progress = { ...this.progress, pageEffects: {} };
     const visibility = this.createScope({ state: this.composeState(base), context, repeat: page.repeat });
+    // Formulas as they were before the page: the `before` root of the option summaries (« 14 (+2) → 16 (+3) »).
+    this.pageBefore = visibility;
     if (page.step.visibleWhen !== undefined) {
       const visible = evaluateExpression(page.step.visibleWhen, visibility);
       if (!visible.ok && shown) {
@@ -435,28 +440,44 @@ class BuilderEngine {
       case "entitySelect":
       case "multiSelect": {
         const options = this.fieldOptions(field, scope, evaluate);
+        // Keys of the options failing an expression read with `option` (none when the field declares none).
+        const failing = (expression: unknown) =>
+          new Set(
+            expression === undefined
+              ? []
+              : options
+                  .filter((option) => !this.optionPasses(expression, option, scope, field.id, evaluate))
+                  .map((option) => option.key),
+          );
         // Options failing `optionsEnabled` stay listed, disabled with their reason, and cannot be chosen; with
         // `config.optionsEnabledSeverity: "warning"` they stay selectable, the reason shown as a warning.
-        const failingKeys = new Set(
-          field.optionsEnabled === undefined
-            ? []
-            : options
-                .filter((option) => !this.optionPasses(field.optionsEnabled, option, scope, field.id, evaluate))
-                .map((option) => option.key),
-        );
+        const failingKeys = failing(field.optionsEnabled);
         const warnOnly = field.config?.optionsEnabledSeverity === "warning";
-        const disabledKeys = warnOnly ? new Set<string>() : failingKeys;
+        // `config.selectableWhen`: options locked whatever the severity (e.g. other classes until « Multiclasser »).
+        const lockedKeys = failing(field.config?.selectableWhen);
+        const disabledKeys = new Set([...lockedKeys, ...(warnOnly ? [] : failingKeys)]);
         evaluated.options = options.map((option) =>
           this.decorateOption(
-            this.withValues(option, scope, { field: field.id }),
+            this.withSummary(
+              this.withValues(option, scope, { field: field.id }),
+              field,
+              scope,
+              [raw].flat().includes(option.key),
+            ),
             field,
-            failingKeys.has(option.key) ? (warnOnly ? "warning" : "disabled") : undefined,
+            lockedKeys.has(option.key)
+              ? "locked"
+              : failingKeys.has(option.key)
+                ? warnOnly
+                  ? "warning"
+                  : "disabled"
+                : undefined,
           ),
         );
-        // A chosen option not advised: a warning naming it and its reason (« Roublard : Nécessite 13 en Dextérité »).
+        // A chosen option not advised: a warning naming it and its reason (« Roublard : 13 en Dextérité conseillé pour multiclasser »).
         const warnChosen = (keys: string[]) =>
           keys
-            .filter((key) => warnOnly && failingKeys.has(key))
+            .filter((key) => warnOnly && failingKeys.has(key) && !lockedKeys.has(key))
             .forEach((key) => {
               const option = evaluated.options?.find((candidate) => candidate.key === key);
               const message = [option?.label, option?.warning].filter(Boolean).join(" : ");
@@ -613,7 +634,14 @@ class BuilderEngine {
               fromType: grant.from.type,
               effects: grant.effects ?? [],
               ...acquired,
-              options: options.map((option) => this.withValues(option, scope, { field: field.id, grant: grant.id })),
+              options: options.map((option) =>
+                this.withSummary(
+                  this.withValues(option, scope, { field: field.id, grant: grant.id }),
+                  field,
+                  scope,
+                  value[grant.id].includes(option.key),
+                ),
+              ),
               expectedCount,
               chosen: value[grant.id],
             });
@@ -638,6 +666,12 @@ class BuilderEngine {
         evaluated.methods = field.methods ?? [];
         evaluated.value = allocationValue(field, raw, answered, (code, severity) => issue(field.id, code, severity));
         break;
+      case "checkbox": {
+        // A yes / no answer (e.g. « Multiclasser à ce niveau »), unchecked unless the field declares a default.
+        if (answered && typeof raw !== "boolean") issue(field.id, "invalid-value", "error");
+        evaluated.value = answered && typeof raw === "boolean" ? raw : suggestion === true;
+        break;
+      }
       case "number":
       case "text": {
         const expected = field.type === "number" ? "number" : "string";
@@ -772,22 +806,29 @@ class BuilderEngine {
 
   /**
    * Option of a select field with its hint (`config.optionHint`) and, when failing `optionsEnabled`, its reason
-   * (`config.disabledReason`): disabled, or only a warning (`config.optionsEnabledSeverity: "warning"`).
+   * (`config.disabledReason`): disabled, or only a warning (`config.optionsEnabledSeverity: "warning"`). A `locked`
+   * option (failing `config.selectableWhen`) is disabled with the translated `config.unselectableReason`.
    */
   private decorateOption(
     option: ResolvedEntry,
     field: BuilderField,
-    failing: "disabled" | "warning" | undefined,
+    failing: "disabled" | "warning" | "locked" | undefined,
   ): ResolvedEntry {
     const text = (path: unknown) =>
       typeof path === "string" ? this.localizedText(getPath(option.data, path)) : undefined;
     const hint = text(field.config?.optionHint);
-    const reason = failing ? text(field.config?.disabledReason) : undefined;
+    const reason =
+      failing === "locked"
+        ? this.localizedText(field.config?.unselectableReason)
+        : failing
+          ? text(field.config?.disabledReason)
+          : undefined;
+    const disabled = failing === "disabled" || failing === "locked";
     return {
       ...option,
       ...(hint ? { hint } : {}),
-      ...(failing === "disabled" ? { disabled: true } : {}),
-      ...(failing === "disabled" && reason ? { disabledReason: reason } : {}),
+      ...(disabled ? { disabled: true } : {}),
+      ...(disabled && reason ? { disabledReason: reason } : {}),
       ...(failing === "warning" && reason ? { warning: reason } : {}),
     };
   }
@@ -803,13 +844,28 @@ class BuilderEngine {
   private validationMessage(field: BuilderField, scope: object): string | undefined {
     const text = translate(field.validationMessage, this.locale);
     if (!text) return undefined;
-    return text.replace(/\{var:([^}]+)\}/g, (_, path: string) => {
-      const result = evaluateExpression({ var: path.trim() }, scope);
-      return (
-        (result.ok ? this.localizedText(result.value) : undefined) ??
-        (result.ok && result.value != null ? String(result.value) : "")
-      );
-    });
+    return fillTemplate(text, scope, this.locale, (key) => this.catalogLabel(key));
+  }
+
+  /** Label of the catalog entry of that key, in the user's locale. */
+  private catalogLabel(key: string): string | undefined {
+    const entry = this.catalog.byKey.get(key);
+    return entry ? this.catalog.resolve(entry).label : undefined;
+  }
+
+  /**
+   * Option with its summary line (`config.optionSummaries`, e.g. the damage and attack of a weapon computed for the
+   * character, the score of an ability before and after the page).
+   * @see FR-ruleset-character-builder — Equipment page (Weapon choices), Level-up (Ability choices of a level page)
+   */
+  private withSummary(option: ResolvedEntry, field: BuilderField, scope: object, chosen: boolean): ResolvedEntry {
+    const config = field.config?.optionSummaries;
+    if (config === undefined) return option;
+    // `option.chosen`: chosen in this field or grant; `before`: formulas before the page (the page scope otherwise).
+    const optionScope = this.withRoot(scope, "option", this.expose(option, scope, { chosen }));
+    Object.defineProperty(optionScope, "before", { value: this.pageBefore ?? scope, enumerable: true });
+    const summary = evaluateOptionSummary(config, option, optionScope, this.locale, (key) => this.catalogLabel(key));
+    return summary ? { ...option, summary } : option;
   }
 
   /**

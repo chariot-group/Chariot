@@ -9,8 +9,8 @@ import { FACT_CELL_CLASS, FACT_LABEL_CLASS } from "@/components/character/tabCon
 import { formatLevelGainFact, isLevelGainsEmpty } from "@/lib/characterBuilder/levelGains";
 
 /**
- * `levelGains`: read-only card « Ce que tu gagnes au niveau n » at the top of a level page, so the player reads what
- * the level brings even without any choice: progression facts (« Bonus de maîtrise +2 → +3 », « Dé de vie d10 »), the
+ * `levelGains`: read-only card « Ce que tu gagnes au niveau n » right under the class taking the level, so the player
+ * reads what that class brings at this level even without any choice: progression facts (« Bonus de maîtrise +2 → +3 », « Dé de vie d10 »), the
  * class taken for the first time (multiclass) with its facts, then every feature gained on this page. Nothing to fill.
  * @see FR-ruleset-character-builder — Web builder UI (Fields: levelGains)
  */

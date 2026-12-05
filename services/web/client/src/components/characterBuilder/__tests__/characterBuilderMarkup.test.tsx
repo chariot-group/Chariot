@@ -364,8 +364,108 @@ describe("character builder ability table — FR-ruleset-character-builder (Fiel
     );
 
     expect(html).toContain('<th scope="col"');
-    expect(html).toMatch(/<th scope="row"[^>]*><span[^>]*>strength<\/span><\/th>.*?\+1<\/td>.*?>16<\/td>/);
+    expect(html).toMatch(/<th scope="row"[^>]*>.*?<span[^>]*>strength<\/span><\/th>.*?\+1<\/td>.*?>16<\/td>/);
     expect(html).not.toContain('for="builder-abilities-strengthTotal"');
+  });
+});
+
+describe("character builder modifier column — FR-ruleset-character-builder (abilityAllocation, Modifier column)", () => {
+  const renderAbilities = (abilityConfig: Record<string, unknown>, scores: Record<string, number>) => {
+    const ruleset = {
+      ...fixtureRuleset,
+      formulas: [
+        ...(fixtureRuleset.formulas ?? []),
+        { id: "strengthMod", expression: { "/": [{ "-": [{ var: "strengthTotal" }, 10] }, 2] } },
+      ],
+      flow: {
+        steps: fixtureRuleset.flow.steps.map((step) =>
+          step.id !== "abilities"
+            ? step
+            : {
+                ...step,
+                fields: step.fields.map((field) =>
+                  field.type === "abilityAllocation"
+                    ? { ...field, config: { ...field.config, totals: { strength: "strengthTotal" }, ...abilityConfig } }
+                    : field,
+                ),
+              },
+        ),
+      },
+    };
+    const answers = { race: "elf", abilityScores: { method: "standardArray", scores } };
+    const evaluation = evaluateBuilder({
+      ruleset,
+      entries: fixtureEntries,
+      answers,
+      context: { mode: "creation", locale: "fr" },
+    });
+    return render(
+      <BuilderPageFields
+        page={evaluation.pages.find((candidate) => candidate.key === "abilities")!}
+        evaluation={evaluation}
+        answers={answers}
+        onAnswersChange={() => undefined}
+        entryLabel={(key) => key}
+        onGoToPage={() => undefined}
+      />,
+    );
+  };
+
+  it("nominal: a « Modificateur » column shows the signed modifier of the total", () => {
+    const html = renderAbilities({ modifiers: { strength: "strengthMod" } }, { strength: 15 });
+
+    expect(html).toContain(">Modificateur</span>");
+    // Short header on a phone, hidden from screen readers (the full name is read).
+    expect(html).toContain('<span aria-hidden="true" class="sm:hidden">Mod.</span>');
+    expect(html).toMatch(/>16<\/td><td[^>]*>\+3<\/td>/);
+  });
+
+  it("edge: an ability without base score shows « — » as modifier", () => {
+    const html = renderAbilities({ modifiers: { strength: "strengthMod" } }, {});
+
+    expect(html).toContain(">Modificateur</span>");
+    expect(html).not.toContain(">+");
+    expect(html).toMatch(/<td class="[^"]*text-center text-lg font-semibold text-white">—<\/td><\/tr>/);
+  });
+
+  it("failure guard: without config.modifiers the column is not shown", () => {
+    const html = renderAbilities({}, { strength: 15 });
+
+    expect(html).not.toContain("Modificateur");
+    expect(html).not.toContain(">Mod.<");
+  });
+
+  /** Opening tag of the header cell whose text ends with `text`. */
+  const headerCell = (html: string, text: string) => {
+    const end = html.indexOf(text);
+    const start = html.lastIndexOf("<th", end);
+    return html.slice(start, html.indexOf(">", start) + 1);
+  };
+
+  it("nominal (phone): each ability shows its sheet abbreviation, its full name kept for screen readers", () => {
+    const html = renderAbilities({ modifiers: { strength: "strengthMod" } }, { strength: 15 });
+
+    expect(html).toContain('<span aria-hidden="true" class="sm:hidden">FOR</span>');
+    expect(html).toContain('<span class="sr-only sm:not-sr-only sm:block sm:truncate">strength</span>');
+    expect(html).toContain('<span aria-hidden="true" class="sm:hidden">SAG</span>');
+  });
+
+  it("edge (phone): narrow name and value columns leave the base score about half the width, with or without modifiers", () => {
+    for (const config of [{ modifiers: { strength: "strengthMod" } }, {}]) {
+      const html = renderAbilities(config, { strength: 15 });
+      expect(headerCell(html, "Caractéristique")).toContain("w-[15%]");
+      expect(headerCell(html, "Total")).toContain("w-[13%]");
+      // The base column has no fixed width: it takes what is left.
+      expect(headerCell(html, "Base")).not.toMatch(/w-\[/);
+    }
+  });
+
+  it("failure guard (from sm): full names and the desktop widths are unchanged", () => {
+    const html = renderAbilities({ modifiers: { strength: "strengthMod" } }, { strength: 15 });
+
+    expect(headerCell(html, "Caractéristique")).toContain("sm:w-[34%]");
+    expect(headerCell(html, "Total")).toContain("sm:w-[18%]");
+    expect(html).toContain("sm:not-sr-only");
   });
 });
 
@@ -733,13 +833,13 @@ describe("character builder classes card and messages — FR-ruleset-character-b
             code: "validation-failed",
             severity: "error",
             fieldId: "abilityScores",
-            message: "Multiclasse : Roublard : Nécessite 13 en Dextérité.",
+            message: "Roublard : 13 en Dextérité conseillé pour multiclasser.",
           },
         ]}
       />,
     );
 
-    expect(html).toContain("Multiclasse : Roublard : Nécessite 13 en Dextérité.");
+    expect(html).toContain("Roublard : 13 en Dextérité conseillé pour multiclasser.");
     expect(html).not.toContain("autorisée");
   });
 });

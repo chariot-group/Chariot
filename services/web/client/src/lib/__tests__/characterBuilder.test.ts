@@ -16,6 +16,7 @@ import {
   saveBuilderProgress,
 } from "@/lib/characterBuilder/builderProgress";
 import {
+  allocationModifiers,
   availableArrayValues,
   changeAllocationMethod,
   pointBuyStep,
@@ -230,11 +231,43 @@ describe("ability allocation UI — FR-ruleset-character-builder (Fields)", () =
     expect(readAllocationConfig(undefined)).toEqual({
       abilities: [],
       totals: {},
+      modifiers: {},
       pointBuy: undefined,
       standardArray: undefined,
       roll: undefined,
     });
     expect(pointBuyRemaining(undefined, {})).toBeNull();
+  });
+});
+
+describe("ability modifiers — FR-ruleset-character-builder (abilityAllocation, Modifier column)", () => {
+  const config = readAllocationConfig({
+    abilities: ["strength", "dexterity"],
+    modifiers: { strength: "strengthModifier", dexterity: "dexterityModifier" },
+  });
+
+  it("nominal: each ability with a base score gets the modifier of its formula", () => {
+    expect(
+      allocationModifiers(config, { strengthModifier: 2, dexterityModifier: -1 }, { strength: 15, dexterity: 8 }),
+    ).toEqual({ strength: 2, dexterity: -1 });
+  });
+
+  it("edge: an ability without base score has no modifier (« — »), even when the formula has a default", () => {
+    expect(allocationModifiers(config, { strengthModifier: 0, dexterityModifier: 0 }, { strength: null })).toEqual({
+      strength: undefined,
+      dexterity: undefined,
+    });
+  });
+
+  it("failure guard: a missing or non-numeric formula gives no modifier", () => {
+    expect(
+      allocationModifiers(
+        config,
+        { strengthModifier: null, dexterityModifier: Number.NaN },
+        { strength: 12, dexterity: 12 },
+      ),
+    ).toEqual({ strength: undefined, dexterity: undefined });
+    expect(allocationModifiers(readAllocationConfig({}), { strengthModifier: 2 }, { strength: 15 })).toEqual({});
   });
 });
 

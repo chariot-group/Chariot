@@ -107,9 +107,25 @@ function factItems(
         : [];
     case "die":
       return typeof raw === "number" ? [{ label: `d${raw}` }] : typeof raw === "string" ? [{ label: raw }] : [];
+    case "keyParams":
+      return Array.isArray(raw)
+        ? raw.filter((item): item is string => typeof item === "string").map((item) => keyParamItem(item, keyItem))
+        : [];
     case "labels":
       return [];
   }
+}
+
+/** `key` or `key:param`: a `a/b` param is a range in feet (« Lancer (6 m/18 m) »), any other a detail (« (1d10) »). */
+function keyParamItem(item: string, keyItem: (key: string) => FactItem): FactItem {
+  const separator = item.indexOf(":");
+  if (separator < 0) return keyItem(item);
+  const param = item.slice(separator + 1);
+  const label = keyItem(item.slice(0, separator)).label;
+  const range = /^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(param);
+  return range
+    ? { label, range: [Number(range[1]), Number(range[2])] }
+    : { label, ...(param ? { detail: param } : {}) };
 }
 
 function listItem(item: unknown, keyItem: (key: string) => FactItem, locale: RulesetLocale): EntryFact["items"] {

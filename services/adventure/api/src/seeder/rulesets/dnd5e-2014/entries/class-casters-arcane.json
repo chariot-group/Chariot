@@ -15,9 +15,9 @@
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
-        "en": "Requires 13 Charisma",
-        "fr": "Nécessite 13 en Charisme",
-        "es": "Requiere 13 de Carisma"
+        "en": "13 Charisma advised to multiclass",
+        "fr": "13 en Charisme conseillé pour multiclasser",
+        "es": "13 de Carisma recomendado para multiclasear"
       },
       "recommendedAbilities": {
         "en": "Recommended ability: Charisma",
@@ -570,9 +570,9 @@
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
-        "en": "Requires 13 Charisma",
-        "fr": "Nécessite 13 en Charisme",
-        "es": "Requiere 13 de Carisma"
+        "en": "13 Charisma advised to multiclass",
+        "fr": "13 en Charisme conseillé pour multiclasser",
+        "es": "13 de Carisma recomendado para multiclasear"
       },
       "recommendedAbilities": {
         "en": "Recommended ability: Charisma",
@@ -1314,9 +1314,9 @@
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
-        "en": "Requires 13 Intelligence",
-        "fr": "Nécessite 13 en Intelligence",
-        "es": "Requiere 13 de Inteligencia"
+        "en": "13 Intelligence advised to multiclass",
+        "fr": "13 en Intelligence conseillé pour multiclasser",
+        "es": "13 de Inteligencia recomendado para multiclasear"
       },
       "recommendedAbilities": {
         "en": "Recommended ability: Intelligence",

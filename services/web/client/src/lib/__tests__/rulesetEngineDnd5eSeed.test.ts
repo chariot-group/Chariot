@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { calculateAbilityBonus } from "@/utils/global.utils";
 import { evaluateBuilder } from "@/lib/rulesetEngine/engine";
 import type {
   BuilderAnswers,
@@ -139,7 +140,12 @@ describe("dnd5e-2014 seed on the generic engine — FR-ruleset-character-builder
   });
 
   it("edge: a Fighter 4 / Rogue 1 only gets the multiclass proficiencies of the rogue", () => {
-    const result = evaluate({ ...fighterAnswers, classLevels: 5, levelClass: { "5": "rogue" } });
+    const result = evaluate({
+      ...fighterAnswers,
+      classLevels: 5,
+      levelClass: { "5": "rogue" },
+      multiclass: { "5": true },
+    });
     const { stats } = sheet(result);
 
     expect(errors(result)).toEqual([]);
@@ -175,7 +181,12 @@ describe("dnd5e-2014 seed on the generic engine — FR-ruleset-character-builder
   });
 
   it("failure: a second class without 13 in its primary ability is taken with a warning naming its prerequisite", () => {
-    const result = evaluate({ ...fighterAnswers, classLevels: 2, levelClass: { "2": "wizard" } });
+    const result = evaluate({
+      ...fighterAnswers,
+      classLevels: 2,
+      levelClass: { "2": "wizard" },
+      multiclass: { "2": true },
+    });
     const options = result.pages
       .find((page) => page.key === "level-up:2")
       ?.fields.find((candidate) => candidate.id === "levelClass")?.options;
@@ -183,14 +194,14 @@ describe("dnd5e-2014 seed on the generic engine — FR-ruleset-character-builder
 
     expect(options?.find((option) => option.key === "fighter")?.warning).toBeUndefined();
     expect(wizard?.disabled).toBeUndefined();
-    expect(wizard?.warning).toBe("Nécessite 13 en Intelligence");
+    expect(wizard?.warning).toBe("13 en Intelligence conseillé pour multiclasser");
     expect(result.issues).toContainEqual(
       expect.objectContaining({
         code: "validation-failed",
         severity: "warning",
         fieldId: "levelClass",
         index: 2,
-        message: "Magicien : Nécessite 13 en Intelligence",
+        message: "Magicien : 13 en Intelligence conseillé pour multiclasser",
       }),
     );
     expect(sheet(result).class.map(({ name, level }) => ({ name, level }))).toEqual([
@@ -208,6 +219,7 @@ describe("dnd5e-2014 seed on the generic engine — FR-ruleset-character-builder
       },
       classLevels: 3,
       levelClass: { "2": "rogue", "3": "wizard" },
+      multiclass: { "2": true, "3": true },
     });
 
     const levelOptions = (level: number) =>
@@ -305,6 +317,7 @@ describe("dnd5e-2014 spellcasting on the generic engine — FR-ruleset-character
       classLevels: 5,
       abilityScores: scores([15, 8, 12, 10, 13, 14]),
       levelClass: { "3": "sorcerer", "4": "sorcerer", "5": "sorcerer" },
+      multiclass: { "3": true },
       levelSpells: { "2": [spell("Bless", 1)], "5": [spell("Mirror Image", 2)] },
     });
 
@@ -323,6 +336,7 @@ describe("dnd5e-2014 spellcasting on the generic engine — FR-ruleset-character
       abilityScores: scores([8, 13, 12, 10, 14, 15]),
       spells: [spell("Hex", 1)],
       levelClass: { "3": "sorcerer" },
+      multiclass: { "3": true },
       levelSpells: { "3": [spell("Shield", 1)] },
     });
 
@@ -447,11 +461,15 @@ describe("dnd5e-2014 level gains — FR-ruleset-character-builder (Fields: level
   const featureLabels = (result: BuilderEvaluation, level: number) =>
     gains(result, level)?.features.map((feature) => feature.label);
 
-  it("nominal: each level page starts with what the level brings, before its choices", () => {
+  it("nominal: each level page starts with the class taking the level, then what it brings, before its choices", () => {
     const result = evaluate({ ...fighterAnswers, classLevels: 5 });
     const page2 = result.pages.find((page) => page.key === "level-up:2");
 
-    expect(page2?.fields[0]).toMatchObject({ id: "levelGains", label: "Ce que tu gagnes au niveau 2" });
+    // « Multiclasser à ce niveau » (unchecked), the class (pre-filled), the gains right under it, then the other fields.
+    expect(page2?.fields[0]).toMatchObject({ id: "multiclass", type: "checkbox", value: false });
+    expect(page2?.fields[1]).toMatchObject({ id: "levelClass", value: "fighter" });
+    expect(page2?.fields[2]).toMatchObject({ id: "levelGains", label: "Ce que tu gagnes au niveau 2" });
+    expect(page2?.fields.slice(3).map((field) => field.id)).not.toContain("levelClass");
     expect(featureLabels(result, 2)).toEqual(["Fougue"]);
     expect(gains(result, 2)?.features[0].description).toBeTruthy();
     expect(gains(result, 2)?.facts).toEqual([{ id: "hitDie", label: "Dé de vie", format: "die", value: 10 }]);
@@ -472,9 +490,17 @@ describe("dnd5e-2014 level gains — FR-ruleset-character-builder (Fields: level
       ...fighterAnswers,
       classLevels: 4,
       levelClass: { "4": "rogue" },
+      multiclass: { "4": true },
       levelChoices: { "3": { "fighter-subclass": ["champion"] } },
     });
 
+    // The class changed on the page: the gains right under it follow the chosen class.
+    const page4 = result.pages.find((page) => page.key === "level-up:4");
+    expect(page4?.fields.slice(0, 3).map((field) => [field.id, field.value ?? null])).toEqual([
+      ["multiclass", true],
+      ["levelClass", "rogue"],
+      ["levelGains", null],
+    ]);
     const rogue = gains(result, 4);
     expect(rogue?.entries.map(({ entry }) => entry.key)).toEqual(["rogue"]);
     const factIds = rogue?.entries[0].facts.map((fact) => fact.id);
@@ -638,5 +664,44 @@ describe("dnd5e-2014 expertise — FR-ruleset-character-builder (Expertise, Gran
 
     expect(expertiseOptions(result)).not.toContain("athletics");
     expect((sheet(result).stats.masteries as Record<string, number>).athletics ?? 0).toBe(0);
+  });
+});
+
+describe("dnd5e-2014 ability modifiers — FR-ruleset-character-builder (abilityAllocation, Modifier column)", () => {
+  const baseScores = { dexterity: 13, constitution: 14, intelligence: 8, wisdom: 12, charisma: 10 };
+  const withStrength = (strength: number, raceChoices: BuilderAnswers[string] = {}) =>
+    evaluate({
+      ...fighterAnswers,
+      race: "human",
+      raceChoices,
+      abilityScores: { method: "roll", scores: { ...baseScores, strength } },
+    }).formulas;
+
+  it("nominal: the modifier is computed on the total (base + racial bonus): 14 + 1 (human) = 15 → +2", () => {
+    const formulas = withStrength(14, { "human-subrace": ["standard-human"] });
+
+    expect(formulas.strength).toBe(15);
+    expect(formulas.strengthModifier).toBe(2);
+  });
+
+  it("edge: same computation as the sheet for every total, +0 at 10–11 and −1 at 8–9", () => {
+    for (let strength = 3; strength <= 20; strength += 1) {
+      const formulas = withStrength(strength);
+      const total = formulas.strength as number;
+      expect(formulas.strengthModifier).toBe(calculateAbilityBonus(total));
+    }
+    expect([8, 9, 10, 11].map(calculateAbilityBonus)).toEqual([-1, -1, 0, 0]);
+  });
+
+  it("failure guard: the field declares a modifier formula for every ability it allocates", () => {
+    const field = evaluate(fighterAnswers)
+      .pages.find((page) => page.key === "ability-scores")
+      ?.fields.find((candidate) => candidate.type === "abilityAllocation");
+    const config = field?.config as { abilities: string[]; modifiers: Record<string, string> };
+
+    expect(Object.keys(config.modifiers).sort()).toEqual([...config.abilities].sort());
+    for (const formulaId of Object.values(config.modifiers)) {
+      expect(ruleset.formulas?.some((formula) => formula.id === formulaId)).toBe(true);
+    }
   });
 });

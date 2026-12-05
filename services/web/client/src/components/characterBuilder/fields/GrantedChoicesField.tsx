@@ -63,23 +63,22 @@ export function GrantedChoicesField({ field, issues, domId, onGrantAnswer, embed
                 {grant.description}
               </p>
             ) : null}
-            <div className="max-h-96 overflow-y-auto p-0.5 pr-1">
-              <BuilderOptionList
-                name={grantDomId}
-                options={grant.options}
-                selected={grant.chosen}
-                multiple={multiple}
-                labelledBy={headingId}
-                describedBy={fieldMessageIds(grantDomId, grantIssues)}
-                invalid={grantIssues.some((issue) => issue.severity === "error")}
-                mastery={skillGrantMastery(grant)}
-                acquired={grant.acquired}
-                maxSelected={grant.expectedCount}
-                onChange={(key, checked) =>
-                  onGrantAnswer(grant.id, multiple ? toggleKey(grant.chosen, key, checked) : [key])
-                }
-              />
-            </div>
+            {/* Never a scroll area inside the scrolling form: the whole list is shown, only the page scrolls. */}
+            <BuilderOptionList
+              name={grantDomId}
+              options={grant.options}
+              selected={grant.chosen}
+              multiple={multiple}
+              labelledBy={headingId}
+              describedBy={fieldMessageIds(grantDomId, grantIssues)}
+              invalid={grantIssues.some((issue) => issue.severity === "error")}
+              mastery={skillGrantMastery(grant)}
+              acquired={grant.acquired}
+              maxSelected={grant.expectedCount}
+              onChange={(key, checked) =>
+                onGrantAnswer(grant.id, multiple ? toggleKey(grant.chosen, key, checked) : [key])
+              }
+            />
             <BuilderFieldMessages
               domId={grantDomId}
               issues={grantIssues}

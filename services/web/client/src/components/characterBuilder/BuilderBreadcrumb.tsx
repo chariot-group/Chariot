@@ -11,7 +11,8 @@ const STATE_ICON = { current: CircleDot, complete: Check, error: AlertCircle, un
 
 /**
  * Breadcrumb of the builder pages: an ordered list, current step marked `aria-current="step"`, each state given by an
- * icon and a text. On mobile it collapses into « Step n of N » with a toggle.
+ * icon and a text. On mobile it collapses into a toggle showing the current step (icon + name, like its menu row) with
+ * « Étape n sur N » under it.
  * @see FR-ruleset-character-builder — Web builder UI (Pages and breadcrumb, Accessibility)
  */
 export function BuilderBreadcrumb({ steps, onSelect }: { steps: BreadcrumbStep[]; onSelect: (key: string) => void }) {
@@ -19,6 +20,8 @@ export function BuilderBreadcrumb({ steps, onSelect }: { steps: BreadcrumbStep[]
   const [open, setOpen] = useState(false);
   const listId = useId();
   const currentIndex = steps.findIndex((step) => step.state === "current");
+  const current = steps[currentIndex];
+  const CurrentIcon = STATE_ICON.current;
 
   return (
     <nav
@@ -28,16 +31,31 @@ export function BuilderBreadcrumb({ steps, onSelect }: { steps: BreadcrumbStep[]
         type="button"
         variant="secondary"
         align="start"
-        className="w-full justify-between md:hidden"
+        className="h-auto w-full justify-between py-2 md:hidden"
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((value) => !value)}>
-        <span>
-          {t("stepOf", { current: currentIndex + 1, total: steps.length })}
+        {/* The current step as in its menu row (icon + name), « Étape n sur N » under it to keep the bearings. */}
+        <span className="flex min-w-0 items-center gap-2">
+          <CurrentIcon
+            className="size-4 shrink-0 text-primary-light"
+            aria-hidden="true"
+          />
+          <span className="flex min-w-0 flex-col items-start">
+            {current ? (
+              <span className="w-full truncate font-semibold text-white">
+                {current.label}
+                <span className="sr-only">, </span>
+              </span>
+            ) : null}
+            <span className="text-xs font-normal text-muted-foreground">
+              {t("stepOf", { current: currentIndex + 1, total: steps.length })}
+            </span>
+          </span>
           <span className="sr-only">, {open ? t("hideSteps") : t("showSteps")}</span>
         </span>
         <ChevronDown
-          className={cn("size-4 transition-transform", open && "rotate-180")}
+          className={cn("size-4 shrink-0 transition-transform", open && "rotate-180")}
           aria-hidden="true"
         />
       </Button>

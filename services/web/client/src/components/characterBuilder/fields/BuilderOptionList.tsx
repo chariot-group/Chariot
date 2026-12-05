@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import Image from "next/image";
 import { Info, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -23,9 +24,12 @@ const SKILL_ACCENT = "blue";
  * navigation of a radio group.
  * With `mastery` (skill choices), each card looks like a sheet skill: icon, label and the sheet pastille instead of the
  * control, which stays a visually hidden native input: an empty circle until chosen (not mastered yet), then the
- * `mastery` level (blue) with the label in italics, like a mastered sheet skill.
+ * `mastery` level (blue) with the label in italics, like a mastered sheet skill. Order: icon · label · pastille · ⓘ
+ * (the state next to the name, the ⓘ always last).
  * An option already `acquired` from another source (a known language, a mastered skill) is shown chosen and locked,
  * with its source, so it cannot be picked twice. An option not advised (`warning`) stays selectable and shows why.
+ * An option `summary` (computed for the character, e.g. « 1d8 + 3 · Tranchant · +5 au toucher », « 14 (+2) → 16 (+3) »)
+ * is shown under its label; its arrow is read « passe à » by screen readers.
  * Options with a `section` (parent entry, e.g. tool categories) are grouped under sub-headings when there are two
  * sections or more.
  * @see FR-ruleset-character-builder — Web builder UI (Fields, Layout, Accessibility, Skill choices, Option sections)
@@ -191,15 +195,24 @@ export function BuilderOptionList({
                 {option.disabledReason ?? option.hint}
               </span>
             ) : null}
+            {option.summary ? (
+              // Computed for the character (weapon damage and attack), part of the option name for screen readers.
+              <span className="block text-xs font-normal not-italic tabular-nums text-muted-foreground">
+                {option.summary.split(" → ").map((part, index) =>
+                  index === 0 ? (
+                    part
+                  ) : (
+                    <Fragment key={index}>
+                      {/* « 14 (+2) → 16 (+3) »: the arrow is read « passe à », never « flèche droite ». */}
+                      <span aria-hidden="true"> → </span>
+                      <span className="sr-only"> {t("summaryArrow")} </span>
+                      {part}
+                    </Fragment>
+                  ),
+                )}
+              </span>
+            ) : null}
           </label>
-          {option.description || option.facts?.length ? (
-            <OptionDetails
-              label={option.label}
-              description={option.description}
-              facts={option.facts}
-              buttonLabel={`${t("details")} : ${option.label}`}
-            />
-          ) : null}
           {mastery !== undefined ? (
             // Not mastered until chosen: empty circle, then the level the grant gives (sheet pastilles).
             <Image
@@ -210,6 +223,14 @@ export function BuilderOptionList({
               className="shrink-0"
               aria-hidden="true"
               data-mastery={checked ? mastery : 0}
+            />
+          ) : null}
+          {option.description || option.facts?.length ? (
+            <OptionDetails
+              label={option.label}
+              description={option.description}
+              facts={option.facts}
+              buttonLabel={`${t("details")} : ${option.label}`}
             />
           ) : null}
         </div>

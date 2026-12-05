@@ -15,9 +15,9 @@
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
-        "en": "Requires 13 Strength and 13 Charisma",
-        "fr": "Nécessite 13 en Force et 13 en Charisme",
-        "es": "Requiere 13 de Fuerza y 13 de Carisma"
+        "en": "13 Strength and 13 Charisma advised to multiclass",
+        "fr": "13 en Force et en Charisme conseillés pour multiclasser",
+        "es": "13 de Fuerza y de Carisma recomendados para multiclasear"
       },
       "recommendedAbilities": {
         "en": "Recommended abilities: Strength and Charisma",
@@ -711,9 +711,9 @@
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
-        "en": "Requires 13 Dexterity and 13 Wisdom",
-        "fr": "Nécessite 13 en Dextérité et 13 en Sagesse",
-        "es": "Requiere 13 de Destreza y 13 de Sabiduría"
+        "en": "13 Dexterity and 13 Wisdom advised to multiclass",
+        "fr": "13 en Dextérité et en Sagesse conseillés pour multiclasser",
+        "es": "13 de Destreza y de Sabiduría recomendados para multiclasear"
       },
       "recommendedAbilities": {
         "en": "Recommended abilities: Dexterity and Wisdom",
@@ -1586,9 +1586,9 @@
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
-        "en": "Requires 13 Intelligence",
-        "fr": "Nécessite 13 en Intelligence",
-        "es": "Requiere 13 de Inteligencia"
+        "en": "13 Intelligence advised to multiclass",
+        "fr": "13 en Intelligence conseillé pour multiclasser",
+        "es": "13 de Inteligencia recomendado para multiclasear"
       },
       "recommendedAbilities": {
         "en": "Recommended ability: Intelligence",

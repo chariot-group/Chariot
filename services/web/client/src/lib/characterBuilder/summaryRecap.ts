@@ -74,6 +74,8 @@ function fieldRows(
     case "levelGains":
     // The photo is recalled by the summary card itself (a file, not an answer).
     case "avatar":
+    // A page option (« Multiclasser à ce niveau »), its effect is in the other answers (the class of the level).
+    case "checkbox":
       return [];
     default:
       return field.value === null || field.value === undefined || field.value === ""

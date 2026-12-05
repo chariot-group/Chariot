@@ -22,6 +22,136 @@
     "data": {}
   },
   {
+    "type": "weapon-property",
+    "key": "two-handed",
+    "label": {
+      "en": "Two-handed",
+      "fr": "À deux mains",
+      "es": "A dos manos"
+    },
+    "tags": [],
+    "data": {},
+    "effects": [],
+    "grants": []
+  },
+  {
+    "type": "weapon-property",
+    "key": "light",
+    "label": {
+      "en": "Light",
+      "fr": "Légère",
+      "es": "Ligera"
+    },
+    "tags": [],
+    "data": {},
+    "effects": [],
+    "grants": []
+  },
+  {
+    "type": "weapon-property",
+    "key": "heavy",
+    "label": {
+      "en": "Heavy",
+      "fr": "Lourde",
+      "es": "Pesada"
+    },
+    "tags": [],
+    "data": {},
+    "effects": [],
+    "grants": []
+  },
+  {
+    "type": "weapon-property",
+    "key": "finesse",
+    "label": {
+      "en": "Finesse",
+      "fr": "Finesse",
+      "es": "Sutil"
+    },
+    "tags": [],
+    "data": {},
+    "effects": [],
+    "grants": []
+  },
+  {
+    "type": "weapon-property",
+    "key": "reach",
+    "label": {
+      "en": "Reach",
+      "fr": "Allonge",
+      "es": "Alcance"
+    },
+    "tags": [],
+    "data": {},
+    "effects": [],
+    "grants": []
+  },
+  {
+    "type": "weapon-property",
+    "key": "loading",
+    "label": {
+      "en": "Loading",
+      "fr": "Chargement",
+      "es": "Carga"
+    },
+    "tags": [],
+    "data": {},
+    "effects": [],
+    "grants": []
+  },
+  {
+    "type": "weapon-property",
+    "key": "special",
+    "label": {
+      "en": "Special",
+      "fr": "Spéciale",
+      "es": "Especial"
+    },
+    "tags": [],
+    "data": {},
+    "effects": [],
+    "grants": []
+  },
+  {
+    "type": "weapon-property",
+    "key": "thrown",
+    "label": {
+      "en": "Thrown",
+      "fr": "Lancer",
+      "es": "Arrojadiza"
+    },
+    "tags": [],
+    "data": {},
+    "effects": [],
+    "grants": []
+  },
+  {
+    "type": "weapon-property",
+    "key": "versatile",
+    "label": {
+      "en": "Versatile",
+      "fr": "Polyvalente",
+      "es": "Versátil"
+    },
+    "tags": [],
+    "data": {},
+    "effects": [],
+    "grants": []
+  },
+  {
+    "type": "weapon-property",
+    "key": "ammunition",
+    "label": {
+      "en": "Ammunition",
+      "fr": "Munitions",
+      "es": "Munición"
+    },
+    "tags": [],
+    "data": {},
+    "effects": [],
+    "grants": []
+  },
+  {
     "type": "weapon",
     "key": "club",
     "label": {

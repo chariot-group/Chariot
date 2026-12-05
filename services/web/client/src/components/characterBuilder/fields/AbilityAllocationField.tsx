@@ -7,12 +7,14 @@ import { NumberInput } from "@/components/ui/number-input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RADIO_INPUT_CLASS } from "@/components/ui/radio";
 import { getPath } from "@/lib/rulesetEngine/paths";
+import { formatSignedBonus } from "@/utils/attack.utils";
 import { cn } from "@/lib/utils";
 import { BuilderFieldFrame, RequiredMention } from "@/components/characterBuilder/BuilderCard";
 import { BuilderFieldMessages } from "@/components/characterBuilder/BuilderFieldMessages";
 import { OPTION_CARD_BASE_CLASS, optionCardStateClass } from "@/components/characterBuilder/fields/optionCardState";
 import { fieldMessageIds, hasError, type BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
 import {
+  allocationModifiers,
   allocationTotals,
   availableArrayValues,
   changeAllocationMethod,
@@ -34,9 +36,11 @@ const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
 
 /**
  * `abilityAllocation`: the methods as radio cards (three ways to set the base scores, each keeping its own scores), the
- * method explained from its config, then one table row per ability with the base score control, the bonus and the
- * total (`config.totals` → computed fields of the page). Point buy: budget gauge and − / + steppers with the cost of
- * the next point; standard array: value chips showing what is placed. No value is ever rolled.
+ * method explained from its config, then one table row per ability with the base score control, the bonus, the
+ * total (`config.totals` → computed fields of the page) and the modifier (`config.modifiers` → ruleset formulas).
+ * Point buy: budget gauge and − / + steppers with the cost of the next point; standard array: value chips showing what
+ * is placed. No value is ever rolled. On a phone, abilities show their sheet abbreviation so the base score control
+ * keeps about half the table width.
  * @see FR-ruleset-character-builder — Web builder UI (Fields: abilityAllocation), Seed (no virtual dice)
  */
 export function AbilityAllocationField({
@@ -51,6 +55,8 @@ export function AbilityAllocationField({
   embedded,
 }: BuilderFieldProps) {
   const t = useTranslations("characterBuilder");
+  // Sheet abbreviations (« FOR », « DEX »…), the ability names of the table on a phone.
+  const tAbbr = useTranslations("characterDetail.player.general.abilitiesAbbr");
   const config = readAllocationConfig(field.config);
   const current = readAllocationAnswer(answer);
   const scores = current.scores ?? {};
@@ -60,6 +66,8 @@ export function AbilityAllocationField({
   const remaining = current.method === "pointBuy" ? pointBuyRemaining(config.pointBuy, scores) : null;
   const buyValues = pointBuyValues(config.pointBuy);
   const totals = allocationTotals(config, page.fields);
+  const modifiers = allocationModifiers(config, evaluation.formulas, scores);
+  const showModifiers = Object.keys(config.modifiers).length > 0;
   const bonusPath = typeof field.config?.bonusPath === "string" ? field.config.bonusPath : undefined;
   const bonuses = bonusPath ? (getPath(evaluation.state, bonusPath) as Record<string, unknown> | undefined) : undefined;
   const headingId = `${domId}-title`;
@@ -269,7 +277,7 @@ export function AbilityAllocationField({
             <tr className="text-left text-xs uppercase tracking-wide text-muted-foreground">
               <th
                 scope="col"
-                className="w-[34%] pb-2 font-medium">
+                className="w-[15%] pb-2 font-medium sm:w-[34%]">
                 {t("abilityColumn")}
               </th>
               <th
@@ -279,14 +287,27 @@ export function AbilityAllocationField({
               </th>
               <th
                 scope="col"
-                className="w-[18%] pb-2 text-center font-medium">
+                className="w-[13%] pb-2 text-center font-medium sm:w-[18%]">
                 {t("bonusColumn")}
               </th>
               <th
                 scope="col"
-                className="w-[18%] pb-2 text-center font-medium">
+                className="w-[13%] pb-2 text-center font-medium sm:w-[18%]">
                 {t("totalColumn")}
               </th>
+              {showModifiers ? (
+                <th
+                  scope="col"
+                  className="w-[13%] pb-2 text-center font-medium sm:w-[18%]">
+                  {/* « Mod. » on a phone, the full name for screen readers. */}
+                  <span
+                    aria-hidden="true"
+                    className="sm:hidden">
+                    {t("modifierColumnShort")}
+                  </span>
+                  <span className="sr-only sm:not-sr-only">{t("modifierColumn")}</span>
+                </th>
+              ) : null}
             </tr>
           </thead>
           <tbody>
@@ -310,13 +331,30 @@ export function AbilityAllocationField({
                   <th
                     scope="row"
                     className="py-2 pr-2 text-left font-medium text-white">
-                    <span className="block truncate">{label}</span>
+                    {/* On a phone the sheet abbreviation leaves room for the base score control. */}
+                    {tAbbr.has(ability) ? (
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className="sm:hidden">
+                          {tAbbr(ability)}
+                        </span>
+                        <span className="sr-only sm:not-sr-only sm:block sm:truncate">{label}</span>
+                      </>
+                    ) : (
+                      <span className="block truncate">{label}</span>
+                    )}
                   </th>
                   <td className="py-2 pr-2">{scoreControl(ability, label)}</td>
                   <td className="py-2 text-center text-muted-foreground">{bonus ? signed(bonus) : "—"}</td>
                   <td className="py-2 text-center text-lg font-semibold text-white">
                     {typeof total === "number" ? total : "—"}
                   </td>
+                  {showModifiers ? (
+                    <td className="py-2 text-center text-lg font-semibold text-white">
+                      {typeof modifiers[ability] === "number" ? formatSignedBonus(modifiers[ability]) : "—"}
+                    </td>
+                  ) : null}
                 </tr>
               );
             })}

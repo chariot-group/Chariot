@@ -15,9 +15,9 @@
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
-        "en": "Requires 13 Charisma",
-        "fr": "Nécessite 13 en Charisme",
-        "es": "Requiere 13 de Carisma"
+        "en": "13 Charisma advised to multiclass",
+        "fr": "13 en Charisme conseillé pour multiclasser",
+        "es": "13 de Carisma recomendado para multiclasear"
       },
       "recommendedAbilities": {
         "en": "Recommended ability: Charisma",
@@ -557,7 +557,17 @@
         "optionsFilter": {
           ">=": [
             {
-              "var": [{ "cat": ["state.skills.", { "var": "option.key" }] }, 0]
+              "var": [
+                {
+                  "cat": [
+                    "state.skills.",
+                    {
+                      "var": "option.key"
+                    }
+                  ]
+                },
+                0
+              ]
             },
             2
           ]
@@ -611,7 +621,17 @@
         "optionsFilter": {
           ">=": [
             {
-              "var": [{ "cat": ["state.skills.", { "var": "option.key" }] }, 0]
+              "var": [
+                {
+                  "cat": [
+                    "state.skills.",
+                    {
+                      "var": "option.key"
+                    }
+                  ]
+                },
+                0
+              ]
             },
             2
           ]
@@ -879,9 +899,9 @@
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
-        "en": "Requires 13 Wisdom",
-        "fr": "Nécessite 13 en Sagesse",
-        "es": "Requiere 13 de Sabiduría"
+        "en": "13 Wisdom advised to multiclass",
+        "fr": "13 en Sagesse conseillé pour multiclasser",
+        "es": "13 de Sabiduría recomendado para multiclasear"
       },
       "recommendedAbilities": {
         "en": "Recommended ability: Wisdom",
@@ -1389,9 +1409,9 @@
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
-        "en": "Requires 13 Wisdom",
-        "fr": "Nécessite 13 en Sagesse",
-        "es": "Requiere 13 de Sabiduría"
+        "en": "13 Wisdom advised to multiclass",
+        "fr": "13 en Sagesse conseillé pour multiclasser",
+        "es": "13 de Sabiduría recomendado para multiclasear"
       },
       "recommendedAbilities": {
         "en": "Recommended ability: Wisdom",
