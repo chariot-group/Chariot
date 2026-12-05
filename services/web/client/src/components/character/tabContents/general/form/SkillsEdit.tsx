@@ -166,10 +166,10 @@ export default function SkillsEdit({ form, accentColor, enableHalfProficiency, e
                     <div className="flex items-center gap-2 shrink-0 justify-end">
                       <span className="font-bold shrink-0">{skillBonus >= 0 ? `+${skillBonus}` : `${skillBonus}`}</span>
                       <MasteryIcon
-          level={masteryLevel}
-          accentColor={accentColor}
-          size={20}
-        />
+                        level={masteryLevel}
+                        accentColor={accentColor}
+                        size={20}
+                      />
                     </div>
                   </div>
                 </div>

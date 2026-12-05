@@ -118,10 +118,10 @@ export default function Skills({ accentColor, stats }: SkillsProps) {
                 {skillBonus >= 0 ? `+${skillBonus}` : `${skillBonus}`}
               </span>
               <MasteryIcon
-          level={masteryLevel}
-          accentColor={accentColor}
-          size={18}
-        />
+                level={masteryLevel}
+                accentColor={accentColor}
+                size={18}
+              />
             </div>
           </div>
         );

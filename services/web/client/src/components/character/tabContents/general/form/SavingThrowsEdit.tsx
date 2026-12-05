@@ -65,10 +65,10 @@ export default function SavingThrowsEdit({ form, accentColor, className }: Savin
                         {displayBonus >= 0 ? `+${displayBonus}` : `${displayBonus}`}
                       </span>
                       <MasteryIcon
-          level={masteryLevel}
-          accentColor={accentColor}
-          size={20}
-        />
+                        level={masteryLevel}
+                        accentColor={accentColor}
+                        size={20}
+                      />
                     </div>
                   </div>
                 </div>

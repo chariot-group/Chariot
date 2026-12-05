@@ -111,9 +111,9 @@ export default function PlayerBattleTabEdit({ player, accentColor, form }: Playe
                     state: isSelected ? t("performedThrow") : t("unperformedThrow"),
                   })}>
                   <DeathSavePip
-                checked={isSelected}
-                className="shrink-0 w-5 h-5"
-              />
+                    checked={isSelected}
+                    className="shrink-0 w-5 h-5"
+                  />
                 </button>
               );
             })}
@@ -140,9 +140,9 @@ export default function PlayerBattleTabEdit({ player, accentColor, form }: Playe
                     state: isSelected ? t("performedThrow") : t("unperformedThrow"),
                   })}>
                   <DeathSavePip
-                checked={isSelected}
-                className="shrink-0 w-5 h-5"
-              />
+                    checked={isSelected}
+                    className="shrink-0 w-5 h-5"
+                  />
                 </button>
               );
             })}
