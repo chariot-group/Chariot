@@ -1,7 +1,7 @@
 {
   "key": "dnd5e-2014",
   "gameSystem": "DND_5E",
-  "version": 23,
+  "version": 24,
   "status": "published",
   "name": {
     "en": "Dungeons & Dragons 5e (2014)",
@@ -1655,7 +1655,10 @@
               "type": "alignment"
             },
             "default": "true-neutral",
-            "requiredWhen": true
+            "requiredWhen": true,
+            "config": {
+              "columns": 3
+            }
           },
           {
             "id": "personalityTraits",

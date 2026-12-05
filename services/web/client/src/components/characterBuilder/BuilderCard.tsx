@@ -38,7 +38,7 @@ export function BuilderCard({
       subtitle={subtitle}
       describedBy={describedBy}
       accentColor={BUILDER_CARD_ACCENT_CLASS}
-      headerAction={aside ? <div className="shrink-0 text-sm text-muted-foreground">{aside}</div> : undefined}
+      headerAction={aside ? <div className="shrink-0 text-sm">{aside}</div> : undefined}
       className={className}>
       {children}
     </GeneralSectionCard>
@@ -92,7 +92,7 @@ export function BuilderFieldFrame({
           </h4>
           {subtitle ? <p className="text-xs text-muted-foreground">{subtitle}</p> : null}
         </div>
-        {aside ? <div className="shrink-0 text-xs text-muted-foreground">{aside}</div> : null}
+        {aside ? <div className="shrink-0 text-sm">{aside}</div> : null}
       </div>
       {children}
     </section>
@@ -115,19 +115,35 @@ export function BuilderFieldRows({
   fields: EvaluatedField[];
   renderField: (field: EvaluatedField, embedded: boolean) => React.ReactNode;
 }) {
-  // A photo opening the card sits beside the other fields, like the sheet « Personnage » edit card (docs/design.md
-  // §5.3.1): stacked on a phone, side by side from `sm`.
+  // A photo opening the card sits beside the short fields that follow it, like the sheet « Personnage » edit card
+  // (docs/design.md §5.3.1): stacked on a phone, side by side from `sm`. Wider fields (choice lists, long texts) come
+  // after, on the full card width, so a list is never squeezed next to the photo.
   if (fields.length > 1 && fields[0].type === "avatar") {
+    const rest = fields.slice(1);
+    const firstWide = rest.findIndex((field) => fieldWidth(field) !== "short");
+    const beside = firstWide === -1 ? rest : rest.slice(0, firstWide);
+    const below = firstWide === -1 ? [] : rest.slice(firstWide);
     return (
-      <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start">
-        <div className="shrink-0">{renderField(fields[0], true)}</div>
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
+      <>
+        <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start">
+          {/* Bounded width: the photo hint wraps instead of widening the column. */}
+          <div className="min-w-0 shrink-0 sm:max-w-80">{renderField(fields[0], true)}</div>
+          {beside.length ? (
+            <div className="flex min-w-0 flex-1 flex-col gap-4">
+              <BuilderFieldRows
+                fields={beside}
+                renderField={renderField}
+              />
+            </div>
+          ) : null}
+        </div>
+        {below.length ? (
           <BuilderFieldRows
-            fields={fields.slice(1)}
+            fields={below}
             renderField={renderField}
           />
-        </div>
-      </div>
+        ) : null}
+      </>
     );
   }
   return fieldRuns(fields).map((run) => (

@@ -26,7 +26,7 @@ export function EntryOverviewField({ field, domId }: BuilderFieldProps) {
             headingId={headingId}
             title={entry.label}>
             {entry.description ? (
-              <p className="whitespace-pre-wrap wrap-break-word text-sm text-muted-foreground">{entry.description}</p>
+              <p className="whitespace-pre-wrap wrap-break-word text-sm md:text-base">{entry.description}</p>
             ) : null}
             {facts.length ? <EntryFactCells facts={facts} /> : null}
             {features.length ? (

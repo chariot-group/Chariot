@@ -108,6 +108,9 @@ describe("BuilderOptionList skill pastilles — FR-ruleset-character-builder (Sk
     expect(html).not.toContain("lucide-footprints");
     // Other choices keep the violet selected state.
     expect(card(html, "athletics")).toContain("border-primary-light bg-primary/15");
+    // Checkbox and label stay vertically centered when the grid row stretches the card.
+    expect(card(html, "athletics")).toMatch(/<li class="[^"]*flex-col justify-center/);
+    expect(card(html, "athletics")).toMatch(/<div class="flex min-w-0 items-center gap-3">/);
   });
 
   it("edge: an option already acquired elsewhere is shown chosen, locked, with its source", () => {
@@ -329,5 +332,39 @@ describe("optionSections", () => {
       ["S2", ["b"]],
       [undefined, ["x"]],
     ]);
+  });
+});
+
+describe("BuilderOptionList fixed columns — FR-ruleset-character-builder (Option order and fixed columns)", () => {
+  const renderColumns = (columns?: number) =>
+    renderToStaticMarkup(
+      <NextIntlClientProvider
+        locale="fr"
+        messages={messages}>
+        <BuilderOptionList
+          name="alignment"
+          options={options}
+          selected={[]}
+          multiple={false}
+          columns={columns}
+          onChange={() => undefined}
+        />
+      </NextIntlClientProvider>,
+    );
+
+  it("nominal: config.columns 3 gives a list on a phone and exactly three columns from md", () => {
+    const html = renderColumns(3);
+    expect(html).toContain('<ul class="grid grid-cols-1 gap-2 md:grid-cols-3">');
+    expect(html).not.toContain("xl:grid-cols-3");
+    // Options keep their given order (row by row).
+    expect(html.indexOf("Athlétisme")).toBeLessThan(html.indexOf("Perception"));
+  });
+
+  it("edge: without columns the options wrap on up to three columns", () => {
+    expect(renderColumns()).toContain('<ul class="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">');
+  });
+
+  it("failure guard: an unsupported column count falls back to the default wrap", () => {
+    expect(renderColumns(5)).toContain('<ul class="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">');
   });
 });

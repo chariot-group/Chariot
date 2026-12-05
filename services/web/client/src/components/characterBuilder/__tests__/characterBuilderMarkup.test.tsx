@@ -224,6 +224,14 @@ describe("character builder spells markup — FR-ruleset-character-builder (Spel
     expect(html).toContain("Fire Bolt");
     expect(html).toContain("Codex");
     expect(html).toContain('aria-label="Retirer Fire Bolt"');
+    // Magic tab row (docs/design.md §5.3.7): plain row, never a card, level and source as pills.
+    const row = html.slice(
+      html.lastIndexOf("<li", html.indexOf("Fire Bolt")),
+      html.indexOf("</li>", html.indexOf("Fire Bolt")),
+    );
+    expect(row).toContain("border-b border-border");
+    expect(row).not.toMatch(/border-input|bg-gray-middle-light px-3/);
+    expect(row.match(/rounded-full bg-gray-middle-light/g)).toHaveLength(2);
     expect(html).toContain("Chercher dans le Codex");
     expect(html).toContain("Ajouter à la main");
   });
@@ -234,6 +242,8 @@ describe("character builder spells markup — FR-ruleset-character-builder (Spel
     expect(html).toContain('aria-label="Modifier Shield"');
     expect(html).toContain("Manuel");
     expect(html).toContain("Ce sort sort des niveaux proposés pour ce choix.");
+    // The warning is not conveyed by color only.
+    expect(html).toMatch(/lucide-triangle-alert[\s\S]*Ce sort sort des niveaux/);
   });
 
   it("failure: Codex down keeps the search focusable but unavailable, explained by a tooltip, manual first", () => {

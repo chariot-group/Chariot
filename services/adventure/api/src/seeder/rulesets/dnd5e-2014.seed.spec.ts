@@ -18,8 +18,30 @@ describe('FR-ruleset-character-builder — dnd5e-2014 seed', () => {
     expect(ruleset).toMatchObject({
       key: 'dnd5e-2014',
       gameSystem: 'DND_5E',
-      version: 23,
+      version: 24,
     });
+  });
+
+  it('nominal: the alignments follow the conventional 3 × 3 table order, shown on three columns', () => {
+    const alignments = entries.filter((entry) => entry.type === 'alignment');
+    const ordered = [...alignments]
+      .sort((a, b) => Number(a.data?.order) - Number(b.data?.order))
+      .map((entry) => entry.key);
+    expect(ordered).toEqual([
+      'lawful-good',
+      'neutral-good',
+      'chaotic-good',
+      'lawful-neutral',
+      'true-neutral',
+      'chaotic-neutral',
+      'lawful-evil',
+      'neutral-evil',
+      'chaotic-evil',
+    ]);
+    const details = ruleset.flow.steps.find((step) => step.id === 'details');
+    expect(
+      details?.fields.find((field) => field.id === 'alignment')?.config,
+    ).toMatchObject({ columns: 3 });
   });
 
   it('nominal: the Details page opens its « Identité » card with the optional photo', () => {

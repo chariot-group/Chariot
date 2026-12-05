@@ -47,6 +47,18 @@ export function toCount(value: unknown): number | undefined {
   return Number.isFinite(count) ? Math.max(0, Math.floor(count)) : undefined;
 }
 
+/**
+ * Entries with a numeric `data.order` first, in that order; the others after, in their given order (stable).
+ * @see FR-ruleset-character-builder — Web builder UI (Layout: option order)
+ */
+export function sortByDataOrder<T extends { data?: Record<string, unknown> }>(entries: T[]): T[] {
+  const order = (entry: T) => (typeof entry.data?.order === "number" ? entry.data.order : Infinity);
+  return entries
+    .map((entry, index) => ({ entry, index }))
+    .sort((a, b) => order(a.entry) - order(b.entry) || a.index - b.index)
+    .map(({ entry }) => entry);
+}
+
 export function buildCatalog(entries: RulesetEntry[], locale: RulesetLocale): Catalog {
   const byType = new Map<string, RulesetEntry[]>();
   const byKey = new Map<string, RulesetEntry>();
@@ -57,6 +69,8 @@ export function buildCatalog(entries: RulesetEntry[], locale: RulesetLocale): Ca
     if (!byKey.has(entry.key)) byKey.set(entry.key, entry);
     byId.set(entryId(entry), entry);
   }
+  // Conventional order of a family (`data.order`, e.g. the alignment table) over the API order (by key).
+  for (const [type, list] of byType) byType.set(type, sortByDataOrder(list));
   const resolve = (entry: RulesetEntry): ResolvedEntry => {
     const cached = resolved.get(entry);
     if (cached) return cached;
@@ -66,7 +80,8 @@ export function buildCatalog(entries: RulesetEntry[], locale: RulesetLocale): Ca
       ...(entry.parentKey ? { parentKey: entry.parentKey } : {}),
       label: translate(entry.label, locale) ?? entry.key,
       ...(entry.description ? { description: translate(entry.description, locale) } : {}),
-      ...(entry.level !== undefined ? { level: entry.level } : {}),
+      // The API sends `level: null` for an entry without level (racial trait…): never a level then.
+      ...(typeof entry.level === "number" ? { level: entry.level } : {}),
       tags: entry.tags ?? [],
       data: entry.data ?? {},
     };

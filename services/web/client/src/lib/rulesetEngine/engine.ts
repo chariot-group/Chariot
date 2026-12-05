@@ -893,7 +893,7 @@ class BuilderEngine {
     for (const attachment of declarations) {
       const children = (this.catalog.byType.get(attachment.childType) ?? [])
         .filter((child) => child.parentKey === parent.key)
-        .filter((child) => child.level === undefined || parentLevel === undefined || child.level <= parentLevel)
+        .filter((child) => typeof child.level !== "number" || parentLevel === undefined || child.level <= parentLevel)
         .sort((a, b) => (a.level ?? 0) - (b.level ?? 0) || a.key.localeCompare(b.key));
       for (const child of children) {
         const resolved = this.catalog.resolve(child);

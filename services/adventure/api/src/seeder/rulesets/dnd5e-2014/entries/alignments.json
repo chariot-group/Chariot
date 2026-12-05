@@ -9,7 +9,8 @@
     },
     "tags": [],
     "data": {
-      "sheetValue": "Lawful Good"
+      "sheetValue": "Lawful Good",
+      "order": 1
     }
   },
   {
@@ -22,7 +23,8 @@
     },
     "tags": [],
     "data": {
-      "sheetValue": "Neutral Good"
+      "sheetValue": "Neutral Good",
+      "order": 2
     }
   },
   {
@@ -35,7 +37,8 @@
     },
     "tags": [],
     "data": {
-      "sheetValue": "Chaotic Good"
+      "sheetValue": "Chaotic Good",
+      "order": 3
     }
   },
   {
@@ -48,7 +51,8 @@
     },
     "tags": [],
     "data": {
-      "sheetValue": "Lawful Neutral"
+      "sheetValue": "Lawful Neutral",
+      "order": 4
     }
   },
   {
@@ -61,7 +65,8 @@
     },
     "tags": [],
     "data": {
-      "sheetValue": "True Neutral"
+      "sheetValue": "True Neutral",
+      "order": 5
     }
   },
   {
@@ -74,7 +79,8 @@
     },
     "tags": [],
     "data": {
-      "sheetValue": "Chaotic Neutral"
+      "sheetValue": "Chaotic Neutral",
+      "order": 6
     }
   },
   {
@@ -87,7 +93,8 @@
     },
     "tags": [],
     "data": {
-      "sheetValue": "Lawful Evil"
+      "sheetValue": "Lawful Evil",
+      "order": 7
     }
   },
   {
@@ -100,7 +107,8 @@
     },
     "tags": [],
     "data": {
-      "sheetValue": "Neutral Evil"
+      "sheetValue": "Neutral Evil",
+      "order": 8
     }
   },
   {
@@ -113,7 +121,8 @@
     },
     "tags": [],
     "data": {
-      "sheetValue": "Chaotic Evil"
+      "sheetValue": "Chaotic Evil",
+      "order": 9
     }
   }
 ]

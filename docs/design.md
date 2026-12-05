@@ -321,14 +321,17 @@ The Companions tab (Player space, FR-npc-player-link) reuses the viewport bento 
 
 The step-by-step builder (FR-ruleset-character-builder, `components/characterBuilder/`) uses the sheet primitives, never local frames:
 
+- Content column: header, breadcrumb, page and footer actions sit in one column that takes the full width up to `max-w-[1520px]` (cap of the wide business pages, like the initiative tracker, §6.2; a narrower cap such as `max-w-5xl` leaves large empty bands on external screens), then is centered in `main` (`mx-auto`), its content left-aligned; the scroll area and the footer line keep the full width
 - Frame: same as the sheet (`CharacterFormView`): the content scrolls (`px-4 sm:px-6 md:px-8`, project scrollbar tokens) and the actions sit in a footer bar `border-t border-frame` (Cancel `destructive` left, Previous `secondary` + Next / Continue violet `accent` right). One line on every width: below `sm` each button shares the width (`flex-1 basis-0`)
 - Titles: builder `h1` `text-2xl sm:text-3xl`, page title `h2` `text-xl sm:text-2xl` (focus target on page change)
-- Cards: `BuilderCard` = `GeneralSectionCard` (`Card` primitive: `rounded-[24px]`, no border, `p-4 md:px-6`, `@container`) with an `h3` accent heading `text-primary-light`, an optional muted subtitle and a header aside (counter, « Réinitialiser » `ghost` `sm`, « Modifier »)
+- Cards: `BuilderCard` = `GeneralSectionCard` (`Card` primitive: `rounded-[24px]`, no border, `p-4 md:px-6`, `@container`) with an `h3` accent heading `text-primary-light`, an optional muted subtitle and a header aside (counter in muted text, « Réinitialiser » and « Modifier » plain `ghost` `sm` buttons, no color override; an inert reset keeps the disabled look through `aria-disabled`)
 - Fields grouped in a step card: `Label` primitive; read-only sub-sections (« Capacités et traits », new class) use the `ListFormSection` heading (uppercase muted `text-xs`, `border-t` divider)
+- Entry descriptions under a section title (`entryOverview` blocks, new class of `levelGains`) are body text (`text-sm md:text-base`, default foreground), not a muted subtitle; feature descriptions in rows stay muted
 - Facts (details popover, overview, level gains, summary statistics): fact cells (`FACT_CELL_CLASS` + `FACT_LABEL_CLASS`), no background
-- Option and method cards are raised interactive controls inside the card: `bg-gray-middle-light`, `rounded-[13px]`, hover `bg-gray`, selected `bg-primary/15` + `border-primary-light`; skill options keep the sheet pastille. ⓘ details: `ghost` `icon-sm`
+- Fixed option columns (`config.columns`, e.g. alignment 3 × 3): one list below `md`, exactly n columns from `md`, full card width (a choice list never sits beside the photo: the photo column, capped at `max-w-80`, only holds the short fields that follow it)
+- Option and method cards are raised interactive controls inside the card: content (control, label, hints) vertically centered even when the grid row stretches the card, `bg-gray-middle-light`, `rounded-[13px]`, hover `bg-gray`, selected `bg-primary/15` + `border-primary-light`; skill options keep the sheet pastille. ⓘ details: `ghost` `icon-sm`
 - Breadcrumb: `ghost` `sm` buttons; the current step uses the selected-row gray (`bg-white/15`, §5.4), never a violet fill; unreachable steps keep the muted text at full opacity. Mobile toggle « Étape n sur N »: `secondary`
-- Chosen spells: plain rows (`rounded-[10px]`, `border-b border-border`, hover tint), not cards; manual spell dialog: sectioned layout (`dialog-sections.ts`)
+- Chosen spells: the Magic tab row (§5.3.7), never cards: plain row (`rounded-[10px]`, `border-b border-border`, hover tint), name `text-sm sm:text-base font-semibold`, level and source as `RowPills`, out-of-range warning with an icon, edit / remove `ghost` `icon-sm` at the end; manual spell dialog: sectioned layout (`dialog-sections.ts`)
 - Blocking pages on the summary: a plain error line (icon + text) with links, no tinted box
 
 ## 5.4 Menus (Dropdown, Context Menu, Select, Combobox)

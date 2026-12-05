@@ -3,7 +3,6 @@
 import { RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 /**
  * « Réinitialiser » of a builder choice card, in its header next to the counter: unchecks what the player chose.
@@ -32,18 +31,15 @@ export function BuilderResetButton({
       onClick={() => {
         if (canReset) onReset();
       }}
-      className={cn(
-        "text-muted-foreground",
-        // Inert, not disabled: it keeps the focus after a reset (docs/design.md §5.1 disabled look).
-        !canReset && "cursor-not-allowed opacity-50 hover:bg-transparent hover:text-muted-foreground",
-      )}>
+      // Ghost button (docs/design.md §5.1). Inert, not disabled: it keeps the focus after a reset, with the disabled look.
+      className="aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent aria-disabled:hover:text-inherit">
       <RotateCcw aria-hidden="true" />
       {t("resetChoice")}
     </Button>
   );
 }
 
-/** Counter and reset button side by side in a card header. */
+/** Counter (muted text) and reset button (ghost) side by side in a card header. */
 export function BuilderCardActions({ children }: { children: React.ReactNode }) {
-  return <span className="flex items-center gap-3">{children}</span>;
+  return <span className="flex items-center gap-3 [&>span]:text-muted-foreground">{children}</span>;
 }

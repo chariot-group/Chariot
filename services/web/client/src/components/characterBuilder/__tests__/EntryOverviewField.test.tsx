@@ -68,7 +68,9 @@ describe("EntryOverviewField — FR-ruleset-character-builder (entryOverview)", 
     ]);
 
     expect(html).toContain("Guerrier");
-    expect(html).toContain("Maître des armes.");
+    // The entry description is body text, not a muted subtitle; feature descriptions stay muted.
+    expect(html).toContain('<p class="whitespace-pre-wrap wrap-break-word text-sm md:text-base">Maître des armes.</p>');
+    expect(html).toMatch(/<p class="[^"]*text-muted-foreground">Regagne 1d10 PV\.<\/p>/);
     expect(html).toContain("Jets de sauvegarde");
     expect(html).toContain(">Capacités et traits</h4>");
     expect(html).toContain("Niveau 1");
@@ -86,6 +88,24 @@ describe("EntryOverviewField — FR-ruleset-character-builder (entryOverview)", 
 
     expect(html).toContain("Classe X");
     expect(html).not.toContain("Capacités et traits");
+  });
+
+  it("edge: a feature without a numeric level shows no « Niveau » label (never « Niveau » alone)", () => {
+    const html = render([
+      {
+        entry: { type: "race", key: "elf", label: "Elfe", tags: [], data: {} },
+        facts: [],
+        features: [
+          { key: "darkvision", type: "racial-trait", label: "Vision dans le noir", level: null as unknown as number },
+          { key: "trance", type: "racial-trait", label: "Transe" },
+          { key: "keen", type: "racial-trait", label: "Sens aiguisés", level: 1 },
+        ],
+      },
+    ]);
+
+    expect(html).toContain("Niveau 1");
+    expect(html.match(/>Niveau /g)).toHaveLength(1);
+    expect(html).not.toMatch(/>Niveau\s*</);
   });
 
   it("failure: without a chosen entry the page says to choose one first", () => {

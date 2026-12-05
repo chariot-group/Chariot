@@ -26,7 +26,7 @@ export function OverviewFeatureList({ features, headingId }: { features: Overvie
             className="flex min-w-0 flex-col gap-1 rounded-[10px] px-2 py-2 transition-colors hover:bg-gray-middle-light/50">
             <p className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-sm">
               <span className="font-medium text-white">{feature.label}</span>
-              {feature.level !== undefined ? (
+              {typeof feature.level === "number" ? (
                 <span className="text-xs text-muted-foreground">{t("level", { level: feature.level })}</span>
               ) : null}
               {feature.via ? (

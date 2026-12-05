@@ -259,7 +259,8 @@ export type RulesetEntry = {
   parentKey?: string;
   label: TranslatedText;
   description?: TranslatedText;
-  level?: number;
+  /** `null` from the API when the entry has no level (normalized away by the catalog). */
+  level?: number | null;
   tags?: string[];
   data?: Record<string, unknown>;
   /** Named expressions evaluated with `self` = the entry. */

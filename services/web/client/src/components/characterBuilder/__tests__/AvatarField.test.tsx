@@ -77,7 +77,37 @@ describe("AvatarField — FR-ruleset-character-builder (avatar)", () => {
         renderField={(item) => <span>{item.id}</span>}
       />,
     );
-    expect(html).toMatch(/^<div class="[^"]*sm:flex-row[^"]*"><div class="shrink-0"><span>avatar<\/span><\/div>/);
+    expect(html).toMatch(
+      /^<div class="[^"]*sm:flex-row[^"]*"><div class="[^"]*sm:max-w-80"><span>avatar<\/span><\/div>/,
+    );
     expect(html).toContain("<span>firstname</span>");
+  });
+
+  it("edge: a choice list after the photo takes the full card width below it, never the photo column", () => {
+    const name = { ...field, id: "firstname", type: "text", label: "Prénom", help: undefined } as EvaluatedField;
+    const alignment = { ...field, id: "alignment", type: "entitySelect", label: "Alignement" } as EvaluatedField;
+    const html = renderToStaticMarkup(
+      <BuilderFieldRows
+        fields={[field, name, alignment]}
+        renderField={(item) => <span>{item.id}</span>}
+      />,
+    );
+    // Top level: the photo row (photo + name column) closes, then the full-width row of the alignment.
+    expect(html).toMatch(
+      /^<div class="[^"]*sm:flex-row[^"]*">.*<span>firstname<\/span><\/div><\/div><\/div><\/div><div class="flex min-w-0 flex-wrap gap-4"><div class="min-w-0 basis-full"><span>alignment<\/span><\/div><\/div>$/,
+    );
+    expect(html).toMatch(/<div class="min-w-0 basis-full"><span>alignment<\/span>/);
+  });
+
+  it("failure guard: a photo followed only by a choice list keeps the list below, with no empty side column", () => {
+    const alignment = { ...field, id: "alignment", type: "entitySelect", label: "Alignement" } as EvaluatedField;
+    const html = renderToStaticMarkup(
+      <BuilderFieldRows
+        fields={[field, alignment]}
+        renderField={(item) => <span>{item.id}</span>}
+      />,
+    );
+    expect(html).not.toContain("flex-1 flex-col gap-4");
+    expect(html.indexOf("<span>avatar</span>")).toBeLessThan(html.indexOf("<span>alignment</span>"));
   });
 });

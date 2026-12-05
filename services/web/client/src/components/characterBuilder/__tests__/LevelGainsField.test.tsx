@@ -72,6 +72,7 @@ describe("LevelGainsField — FR-ruleset-character-builder (levelGains)", () => 
     expect(html).toContain("+2 → +3");
     expect(html).toContain("d8");
     expect(html).toContain("Nouvelle classe : Roublard");
+    expect(html).toContain('<p class="whitespace-pre-wrap wrap-break-word text-sm md:text-base">Expert rusé.</p>');
     expect(html).toContain("Armures légères");
     expect(html).toContain("Capacités et traits");
     expect(html).toContain("Attaque sournoise");

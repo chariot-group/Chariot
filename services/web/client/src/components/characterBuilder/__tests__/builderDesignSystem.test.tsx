@@ -91,3 +91,18 @@ describe("character builder design system — docs/design.md §5.3.10 (FR-rulese
     expect(html).not.toContain("rounded-md");
   });
 });
+
+describe("builder reset and option columns — FR-ruleset-character-builder (Layout)", () => {
+  it("nominal: « Réinitialiser » is a plain ghost button, no color override", () => {
+    const html = render(
+      <BuilderResetButton
+        title="Langues"
+        canReset
+        onReset={() => undefined}
+      />,
+    );
+    expect(html).toContain('data-variant="ghost"');
+    expect(html).not.toContain("text-muted-foreground");
+    expect(html).not.toContain('aria-disabled="true"');
+  });
+});

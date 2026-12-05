@@ -1,9 +1,9 @@
 "use client";
 
 import { useId, useState } from "react";
-import { BookOpen, PenLine, Pencil, Trash2 } from "lucide-react";
+import { BookOpen, PenLine, Pencil, Trash2, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
+import { RowPills } from "@/components/character/tabContents/shared/listCard/ListRow";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -137,14 +137,28 @@ export function SpellSelectField({
           {spells.map((spell, index) => {
             const outside = isOutsideLevelRange(spell, filter);
             return (
+              // Same row as the Magic tab spell list (docs/design.md §5.3.7): plain row, name, meta pills, actions.
               <li
                 key={`${spell.name}-${spell.level}`}
-                className="flex min-w-0 flex-wrap items-center gap-2 rounded-[10px] border-b border-border px-2 py-2 transition-colors last:border-b-0 hover:bg-gray-middle-light/50">
-                <span className="min-w-0 flex-1 break-words text-sm font-medium text-white">{spell.name}</span>
-                <span className="text-xs text-muted-foreground">{levelLabel(spell.level)}</span>
-                <Badge variant="secondary">{spell.source === "codex" ? t("sourceCodex") : t("sourceManual")}</Badge>
-                {outside ? <span className="w-full text-xs text-yellow">{t("outOfRange")}</span> : null}
-                <div className="flex gap-1">
+                className="flex min-w-0 items-center gap-1 rounded-[10px] border-b border-border transition-colors last:border-b-0 hover:bg-gray-middle-light/50">
+                <span className="flex min-w-0 flex-1 flex-col gap-1 px-2 py-2.5">
+                  <span className="min-w-0 wrap-break-word text-sm font-semibold leading-tight text-white sm:text-base">
+                    {spell.name}
+                  </span>
+                  <RowPills
+                    parts={[levelLabel(spell.level), spell.source === "codex" ? t("sourceCodex") : t("sourceManual")]}
+                  />
+                  {outside ? (
+                    <span className="flex items-start gap-1 text-xs text-yellow">
+                      <TriangleAlert
+                        className="mt-0.5 size-3 shrink-0"
+                        aria-hidden="true"
+                      />
+                      {t("outOfRange")}
+                    </span>
+                  ) : null}
+                </span>
+                <div className="flex shrink-0 gap-1 pr-1">
                   {spell.source === "manual" ? (
                     <Button
                       type="button"

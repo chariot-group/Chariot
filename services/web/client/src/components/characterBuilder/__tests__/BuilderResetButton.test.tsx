@@ -77,7 +77,7 @@ describe("builder reset button — FR-ruleset-character-builder (Reset a choice)
 
     const button = resetButton(html, "Langues");
     expect(button).toBeDefined();
-    expect(button).not.toContain("aria-disabled");
+    expect(button).not.toContain('aria-disabled="true"');
   });
 
   it("edge: a grant whose only chosen options are « Déjà acquis » has nothing to reset (inert, still shown)", () => {
@@ -99,7 +99,7 @@ describe("builder reset button — FR-ruleset-character-builder (Reset a choice)
     });
     const empty = render(EntitySelectField, { field: field({ options }), answer: undefined });
 
-    expect(resetButton(answered, "Race")).not.toContain("aria-disabled");
+    expect(resetButton(answered, "Race")).not.toContain('aria-disabled="true"');
     expect(resetButton(empty, "Race")).toContain('aria-disabled="true"');
   });
 

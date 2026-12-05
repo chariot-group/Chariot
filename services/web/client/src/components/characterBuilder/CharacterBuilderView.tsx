@@ -14,21 +14,28 @@ import { BuilderCancelButton } from "@/components/characterBuilder/BuilderCancel
 import { useCharacterBuilder, type UseCharacterBuilderOptions } from "@/hooks/useCharacterBuilder";
 import { adjacentPageKey, droppedAnswerIssues, pageErrorFields } from "@/lib/characterBuilder/builderNavigation";
 
-/**
- * Step-by-step character builder: loading/error/empty states, ruleset choice, breadcrumb, current page, navigation
- * and the hand-over to the Player creation form.
- * @see FR-ruleset-character-builder — Web builder UI
- */
 /** Scroll area of the builder: page padding and scrollbar tokens of the character sheet (docs/design.md §3.2). */
 const BUILDER_SCROLL_CLASS = cn(
-  "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-6 md:px-8",
+  "flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-6 md:px-8",
   SCROLLBAR_CLASS,
 );
+
+/**
+ * Column of the builder content and actions: full width up to the page cap of the wide business pages (initiative
+ * tracker, `max-w-[1520px]`, docs/design.md §6.2), then centered in `main`, content left-aligned (§5.3.10). The scroll
+ * area and the footer line keep the full width.
+ */
+const BUILDER_COLUMN_CLASS = "mx-auto flex w-full min-w-0 max-w-[1520px] flex-col gap-4";
 
 /** Action bar of the builder: same bar as the sheet edit footer (structural line, page padding). */
 const BUILDER_FOOTER_CLASS =
   "shrink-0 border-t border-frame px-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] sm:px-6 md:px-8";
 
+/**
+ * Step-by-step character builder: loading/error/empty states, ruleset choice, breadcrumb, current page, navigation
+ * and the hand-over to the Player creation form.
+ * @see FR-ruleset-character-builder — Web builder UI
+ */
 export default function CharacterBuilderView(options: UseCharacterBuilderOptions & { manualFormPath: string }) {
   const t = useTranslations("characterBuilder");
   const builder = useCharacterBuilder(options);
@@ -65,31 +72,37 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
       className="flex min-h-0 flex-1 flex-col overflow-hidden"
       aria-busy={busy || undefined}>
       <div className={BUILDER_SCROLL_CLASS}>
-        <header className="flex min-w-0 flex-col gap-1">
-          <h1 className="flex items-center gap-2 text-2xl font-semibold text-white sm:text-3xl">
-            <ScrollText
-              className="size-6 shrink-0 text-primary-light"
-              aria-hidden="true"
-            />
-            {t("title")}
-          </h1>
-          {builder.ruleset ? (
-            <p className="text-sm text-muted-foreground">
-              {t("rulesetName", {
-                name: builder.ruleset.name[builder.locale] ?? builder.ruleset.name.en,
-              })}
-            </p>
-          ) : null}
-        </header>
-        <p
-          role="status"
-          aria-live="polite"
-          className="sr-only">
-          {announcement}
-        </p>
-        {children}
+        <div className={BUILDER_COLUMN_CLASS}>
+          <header className="flex min-w-0 flex-col gap-1">
+            <h1 className="flex items-center gap-2 text-2xl font-semibold text-white sm:text-3xl">
+              <ScrollText
+                className="size-6 shrink-0 text-primary-light"
+                aria-hidden="true"
+              />
+              {t("title")}
+            </h1>
+            {builder.ruleset ? (
+              <p className="text-sm text-muted-foreground">
+                {t("rulesetName", {
+                  name: builder.ruleset.name[builder.locale] ?? builder.ruleset.name.en,
+                })}
+              </p>
+            ) : null}
+          </header>
+          <p
+            role="status"
+            aria-live="polite"
+            className="sr-only">
+            {announcement}
+          </p>
+          {children}
+        </div>
       </div>
-      {footer ? <footer className={BUILDER_FOOTER_CLASS}>{footer}</footer> : null}
+      {footer ? (
+        <footer className={BUILDER_FOOTER_CLASS}>
+          <div className={BUILDER_COLUMN_CLASS}>{footer}</div>
+        </footer>
+      ) : null}
     </main>
   );
 

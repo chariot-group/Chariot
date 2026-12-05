@@ -40,6 +40,7 @@ export function BuilderOptionList({
   mastery,
   acquired,
   maxSelected,
+  columns,
   onChange,
 }: {
   name: string;
@@ -53,6 +54,11 @@ export function BuilderOptionList({
   mastery?: number;
   /** Options already acquired from another source: option key → source labels (shown chosen, locked). */
   acquired?: Record<string, string[]>;
+  /**
+   * Fixed number of columns from `md` (ruleset `config.columns`, e.g. 3 for the alignment table), one column below.
+   * Without it the options wrap on up to three columns.
+   */
+  columns?: number;
   /** Imposed count of a multiple choice: once reached, the other options are disabled (unchecking stays possible). */
   maxSelected?: number;
   onChange: (key: string, checked: boolean) => void;
@@ -61,6 +67,7 @@ export function BuilderOptionList({
   if (!options.length) return <p className="text-sm text-muted-foreground">{t("noOption")}</p>;
   const full = multiple && maxSelected !== undefined && selected.length >= maxSelected;
   const sections = optionSections(options);
+  const gridClass = (columns && FIXED_GRID_CLASS[columns]) || OPTION_GRID_CLASS;
   return (
     <div
       role={multiple ? "group" : "radiogroup"}
@@ -84,13 +91,13 @@ export function BuilderOptionList({
                     {section.label}
                   </p>
                 ) : null}
-                <ul className={OPTION_GRID_CLASS}>{section.options.map(renderOption)}</ul>
+                <ul className={gridClass}>{section.options.map(renderOption)}</ul>
               </div>
             );
           })}
         </div>
       ) : (
-        <ul className={OPTION_GRID_CLASS}>{options.map(renderOption)}</ul>
+        <ul className={gridClass}>{options.map(renderOption)}</ul>
       )}
     </div>
   );
@@ -110,7 +117,8 @@ export function BuilderOptionList({
       <li
         key={option.key}
         className={cn(
-          "relative flex min-w-0 flex-col gap-1 rounded-[13px] border border-input bg-gray-middle-light px-3 py-2 transition-colors has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring has-[button[role=checkbox]:focus-visible]:ring-2 has-[button[role=checkbox]:focus-visible]:ring-ring",
+          // Content vertically centered even when the grid row stretches the card (taller neighbor).
+          "relative flex min-w-0 flex-col justify-center gap-1 rounded-[13px] border border-input bg-gray-middle-light px-3 py-2 transition-colors has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring has-[button[role=checkbox]:focus-visible]:ring-2 has-[button[role=checkbox]:focus-visible]:ring-ring",
           // Skill cards behave like the sheet skills: a light hover, the selection shown by the pastille only.
           mastery !== undefined ? "hover:bg-gray/50" : "hover:bg-gray hover:border-ring",
           checked && mastery === undefined && "border-primary-light bg-primary/15",
@@ -207,6 +215,12 @@ export function BuilderOptionList({
 }
 
 const OPTION_GRID_CLASS = "grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3";
+
+/** Fixed option grids (`config.columns`): a list on a phone, then exactly n columns from `md`, in option order. */
+const FIXED_GRID_CLASS: Record<number, string> = {
+  2: "grid grid-cols-1 gap-2 md:grid-cols-2",
+  3: "grid grid-cols-1 gap-2 md:grid-cols-3",
+};
 
 /**
  * Options grouped by `section` (label of their parent entry), sections in the order of their first option; options

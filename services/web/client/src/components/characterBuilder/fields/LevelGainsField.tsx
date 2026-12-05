@@ -49,7 +49,7 @@ export function LevelGainsField({ field, domId }: BuilderFieldProps) {
                 {t("newEntry", { name: entry.label })}
               </h4>
               {entry.description ? (
-                <p className="whitespace-pre-wrap wrap-break-word text-sm text-muted-foreground">{entry.description}</p>
+                <p className="whitespace-pre-wrap wrap-break-word text-sm md:text-base">{entry.description}</p>
               ) : null}
               {facts.length ? <EntryFactCells facts={facts} /> : null}
             </section>
