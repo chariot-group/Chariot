@@ -5,6 +5,7 @@ import { Info, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SKILL_ICONS } from "@/components/character/skillIcons";
 import { EntryFactCells } from "@/components/characterBuilder/fields/EntryFactCells";
+import { OPTION_CARD_BASE_CLASS, optionCardStateClass } from "@/components/characterBuilder/fields/optionCardState";
 import { buttonVariants } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -118,11 +119,14 @@ export function BuilderOptionList({
         key={option.key}
         className={cn(
           // Content vertically centered even when the grid row stretches the card (taller neighbor).
-          "relative flex min-w-0 flex-col justify-center gap-1 rounded-[13px] border border-input bg-gray-middle-light px-3 py-2 transition-colors has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring has-[button[role=checkbox]:focus-visible]:ring-2 has-[button[role=checkbox]:focus-visible]:ring-ring",
+          OPTION_CARD_BASE_CLASS,
+          "flex min-w-0 flex-col justify-center gap-1 has-[button[role=checkbox]:focus-visible]:ring-2 has-[button[role=checkbox]:focus-visible]:ring-ring",
           // Skill cards behave like the sheet skills: a light hover, the selection shown by the pastille only.
-          mastery !== undefined ? "hover:bg-gray/50" : "hover:bg-gray hover:border-ring",
-          checked && mastery === undefined && "border-primary-light bg-primary/15",
-          disabled && "opacity-60 hover:bg-gray-middle-light",
+          mastery !== undefined
+            ? disabled
+              ? "opacity-60"
+              : "hover:bg-gray/50"
+            : optionCardStateClass({ checked, disabled }),
         )}>
         <div className="flex min-w-0 items-center gap-3">
           {mastery !== undefined ? (

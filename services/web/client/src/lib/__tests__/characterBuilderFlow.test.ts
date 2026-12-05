@@ -237,8 +237,14 @@ describe("builder multiclass from Choices — FR-ruleset-character-builder (Mult
     );
     // The planned second class applies through its levels only: two rogue levels, no more.
     expect(result.state.classes).toMatchObject({ of: { fighter: 3, rogue: 2 } });
+    // The class cards show the recommended abilities, never the multiclass prerequisite, checked or not.
+    const classOptions = field(result, "choices", "class")?.options ?? [];
+    expect(classOptions.find((option) => option.key === "fighter")?.hint).toBe(
+      "Caractéristiques conseillées : Force ou Dextérité",
+    );
+    expect(classOptions.find((option) => option.key === "barbarian")?.hint).toBe("Caractéristique conseillée : Force");
     expect(field(result, "choices", "secondClass")?.options?.find((option) => option.key === "rogue")?.hint).toBe(
-      "Nécessite 13 en Dextérité",
+      undefined,
     );
   });
 

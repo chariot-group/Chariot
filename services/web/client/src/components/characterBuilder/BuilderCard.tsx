@@ -8,6 +8,15 @@ import type { EvaluatedField } from "@/lib/rulesetEngine/types";
 export const BUILDER_CARD_ACCENT_CLASS = "text-primary-light";
 
 /**
+ * Header aside (counter, reset, modify) centered on the first line of the heading, not on the heading + subtitle
+ * block: a box exactly one heading line high (`h3` `text-xl sm:text-2xl`: 28 then 32px; `h4` `text-sm`: 20px), its
+ * content centered inside; a taller button overflows evenly above and below without moving the heading.
+ * @see docs/design.md §5.3.10
+ */
+const BUILDER_CARD_ASIDE_CLASS = "flex h-7 shrink-0 items-center text-sm sm:h-8";
+const BUILDER_SECTION_ASIDE_CLASS = "flex h-5 shrink-0 items-center text-sm";
+
+/**
  * Card of the character builder: the sheet section card (`GeneralSectionCard`, docs/design.md §5.3) labelled by its
  * own accent heading, with an optional secondary line (e.g. « via Nain ») and an aside (counter, reset, modify).
  * @see FR-ruleset-character-builder — Web builder UI (Layout)
@@ -38,7 +47,7 @@ export function BuilderCard({
       subtitle={subtitle}
       describedBy={describedBy}
       accentColor={BUILDER_CARD_ACCENT_CLASS}
-      headerAction={aside ? <div className="shrink-0 text-sm">{aside}</div> : undefined}
+      headerAction={aside ? <div className={BUILDER_CARD_ASIDE_CLASS}>{aside}</div> : undefined}
       className={className}>
       {children}
     </GeneralSectionCard>
@@ -92,7 +101,7 @@ export function BuilderFieldFrame({
           </h4>
           {subtitle ? <p className="text-xs text-muted-foreground">{subtitle}</p> : null}
         </div>
-        {aside ? <div className="shrink-0 text-sm">{aside}</div> : null}
+        {aside ? <div className={BUILDER_SECTION_ASIDE_CLASS}>{aside}</div> : null}
       </div>
       {children}
     </section>

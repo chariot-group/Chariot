@@ -10,6 +10,7 @@ import { getPath } from "@/lib/rulesetEngine/paths";
 import { cn } from "@/lib/utils";
 import { BuilderFieldFrame, RequiredMention } from "@/components/characterBuilder/BuilderCard";
 import { BuilderFieldMessages } from "@/components/characterBuilder/BuilderFieldMessages";
+import { OPTION_CARD_BASE_CLASS, optionCardStateClass } from "@/components/characterBuilder/fields/optionCardState";
 import { fieldMessageIds, hasError, type BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
 import {
   allocationTotals,
@@ -208,10 +209,7 @@ export function AbilityAllocationField({
             return (
               <div
                 key={method}
-                className={cn(
-                  "relative flex items-center gap-2 rounded-[13px] border border-input bg-gray-middle-light px-3 py-2 transition-colors hover:border-ring hover:bg-gray has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring",
-                  checked && "border-primary-light bg-primary/15",
-                )}>
+                className={cn(OPTION_CARD_BASE_CLASS, "flex items-center gap-2", optionCardStateClass({ checked }))}>
                 <input
                   id={id}
                   type="radio"

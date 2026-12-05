@@ -107,7 +107,10 @@ describe("BuilderOptionList skill pastilles — FR-ruleset-character-builder (Sk
     expect(html).not.toContain("data-mastery");
     expect(html).not.toContain("lucide-footprints");
     // Other choices keep the violet selected state.
-    expect(card(html, "athletics")).toContain("border-primary-light bg-primary/15");
+    expect(card(html, "athletics")).toContain("border-primary-light bg-primary/15 hover:bg-primary/20");
+    // Hover of an option not chosen: background only, the border stays.
+    expect(card(html, "perception")).toContain("hover:bg-gray");
+    expect(html).not.toContain("hover:border-ring");
     // Checkbox and label stay vertically centered when the grid row stretches the card.
     expect(card(html, "athletics")).toMatch(/<li class="[^"]*flex-col justify-center/);
     expect(card(html, "athletics")).toMatch(/<div class="flex min-w-0 items-center gap-3">/);

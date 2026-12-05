@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -9,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { BuilderCard, RequiredMention } from "@/components/characterBuilder/BuilderCard";
 import { BuilderFieldMessages } from "@/components/characterBuilder/BuilderFieldMessages";
 import { fieldMessageIds, hasError, type BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
+import { numberAnswer, numberFieldText } from "@/lib/characterBuilder/numberDraft";
 import { textSuggestions } from "@/lib/characterBuilder/textSuggestions";
 import { RULESET_DEFAULT_LOCALE, RULESET_LOCALES, type RulesetLocale } from "@/lib/rulesetEngine/types";
 
@@ -45,6 +47,8 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
   const min = typeof field.config?.min === "number" ? field.config.min : undefined;
   const max = typeof field.config?.max === "number" ? field.config.max : undefined;
   const value = field.value === null || field.value === undefined ? "" : String(field.value);
+  // Text typed in a number field while it has the focus: it may be empty (the starting value erased).
+  const [draft, setDraft] = useState<string | null>(null);
   const placeholder = builderPlaceholder(field.type, field.placeholder, min, max);
   // « Suggestion : … · Revenir à la suggestion » only when the answer differs from it, and never when the ruleset hides
   // it (`config.hideSuggestion`, e.g. the target level: a starting value, not a suggestion).
@@ -80,12 +84,12 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
           aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
           aria-required={field.required || undefined}
-          value={value}
+          value={numberFieldText(draft, value)}
           onChange={(event) => {
-            const raw = event.target.value;
-            const parsed = Number(raw);
-            onAnswer(raw === "" || !Number.isFinite(parsed) ? undefined : parsed);
+            setDraft(event.target.value);
+            onAnswer(numberAnswer(event.target.value));
           }}
+          onBlur={() => setDraft(null)}
         />
       );
     }

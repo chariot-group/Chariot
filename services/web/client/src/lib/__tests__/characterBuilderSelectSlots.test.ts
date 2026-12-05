@@ -51,12 +51,28 @@ describe("selectSlots — FR-ruleset-character-builder (Multiclass in creation)"
     expect(uncheckSlotOption(full, SLOTS, "wizard")).toBe(full);
   });
 
-  it("options: the list keeps the first slot options, with the prerequisite hint of a later slot", () => {
-    const options = slotOptions([[entry("fighter"), entry("rogue")], [entry("rogue", "Nécessite 13 en Dextérité")]]);
+  it("options: the list keeps the first slot options and their hint, even when a later slot excludes the option", () => {
+    // The checked starting class is filtered out of the second slot: its recommended abilities stay on its card.
+    const options = slotOptions([
+      [
+        entry("fighter", "Caractéristiques conseillées : Force ou Dextérité"),
+        entry("rogue", "Caractéristique conseillée : Dextérité"),
+      ],
+      [entry("rogue")],
+    ]);
+
+    expect(options.map((option) => [option.key, option.hint])).toEqual([
+      ["fighter", "Caractéristiques conseillées : Force ou Dextérité"],
+      ["rogue", "Caractéristique conseillée : Dextérité"],
+    ]);
+  });
+
+  it("edge: an option without hint in the first slot takes the hint of a later slot", () => {
+    const options = slotOptions([[entry("fighter"), entry("rogue")], [entry("rogue", "Indication")]]);
 
     expect(options.map((option) => [option.key, option.hint])).toEqual([
       ["fighter", undefined],
-      ["rogue", "Nécessite 13 en Dextérité"],
+      ["rogue", "Indication"],
     ]);
   });
 });

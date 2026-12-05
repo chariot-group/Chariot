@@ -65,8 +65,8 @@ export function uncheckSlotOption(
 }
 
 /**
- * Options of the checkbox list: those of the first slot (every class), each keeping the first hint a slot gives it
- * (the multiclass prerequisite of the second slot).
+ * Options of the checkbox list: those of the first slot (every class, with its recommended abilities as hint, kept
+ * when the option is checked); an option without hint takes the first hint a later slot gives it.
  */
 export function slotOptions(optionsBySlot: ResolvedEntry[][]): ResolvedEntry[] {
   const [first = [], ...others] = optionsBySlot;

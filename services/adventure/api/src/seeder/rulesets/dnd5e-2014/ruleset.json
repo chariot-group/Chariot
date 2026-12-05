@@ -1,7 +1,7 @@
 {
   "key": "dnd5e-2014",
   "gameSystem": "DND_5E",
-  "version": 24,
+  "version": 25,
   "status": "published",
   "name": {
     "en": "Dungeons & Dragons 5e (2014)",
@@ -98,7 +98,10 @@
             "source": {
               "type": "class"
             },
-            "requiredWhen": true
+            "requiredWhen": true,
+            "config": {
+              "optionHint": "recommendedAbilities"
+            }
           },
           {
             "id": "classLevels",
@@ -158,8 +161,7 @@
               ]
             },
             "config": {
-              "noEffects": true,
-              "optionHint": "multiclassPrerequisite"
+              "noEffects": true
             }
           },
           {
