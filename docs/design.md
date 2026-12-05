@@ -82,7 +82,9 @@ Mechanics:
 - Tailwind palette shades used as text (`text-green-400`, `text-sky-100`…) resolve to a darker shade in light (`--text-color-*` entries in `@theme inline`). A new palette text shade MUST be added there.
 - Opacity modifiers and `opacity-*` use a compensated curve in light (`--alpha-*`): translucent ink on white keeps the contrast translucent white has on dark.
 - Mastery and death-save pips are inline SVG (`components/character/StatIcons.tsx`, `currentColor`) so they follow the tokens; colored icons MUST NOT be `<img>` SVG assets with hardcoded colors. Icons painted white with `brightness-0 invert` render in ink in light (`globals.css`).
-- The PDF export light palette (`lib/characterSheetPdf/themes.ts`) mirrors these tokens (React-PDF cannot read CSS variables): a token change MUST be reported there.
+- Two files mirror these tokens because they cannot read `globals.css`; a token change MUST be reported in both:
+  - the PDF export palettes (`lib/characterSheetPdf/themes.ts`): React-PDF cannot read CSS variables;
+  - the Keycloak login theme (`services/sso/keycloak/themes/chariot/login/resources/css/styles.css`, `:root` and `:root[data-theme="light"]`): Keycloak is a separate service. Its pages receive the theme from the app on every redirect (`chariot_theme` query parameter).
 
 Rule: never use a literal color or a `bg-white` + `text-black` pair in a component; use the tokens above so both themes stay one-file edits.
 

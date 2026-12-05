@@ -1812,6 +1812,10 @@ When adding a rule:
 - Contrast MUST meet WCAG AA in both themes: 4.5:1 for neutral text on every surface level and for domain-colored text on page and card surfaces, 3:1 for focus ring and meaningful UI boundaries
 - The dark theme MUST stay visually unchanged
 - The light theme of the PDF export (FR-character-sheet-pdf-export) uses the same palette as the app light theme
+- The Keycloak pages (login, registration, password reset and update) follow the same preference:
+  - Keycloak runs on another origin and cannot read the app's storage: every redirect from the app to Keycloak carries the device preference as a `chariot_theme` query parameter (`dark` / `light` / `system`), the same way the locale travels as `ui_locales`
+  - Keycloak remembers the last received value on its own origin, so later Keycloak pages (and a direct visit to Keycloak) keep it; a missing or invalid value means Dark
+  - The theme is applied before the first paint, with the same palette as the app (Keycloak CSS mirrors the `globals.css` tokens, as the PDF themes do)
 
 **Prohibitions**:
 
@@ -1824,6 +1828,8 @@ When adding a rule:
 - Manual verification that the design rules document exists and covers spacing, colors, and responsive behavior
 - Manual verification that `AGENTS.md` includes an explicit pre-implementation consultation gate for frontend features
 - Unit: theme preference defaults to Dark, persists, falls back to Dark on an invalid stored value, System resolves from `prefers-color-scheme`
+- Unit: the Keycloak login and registration URLs carry the current preference as `chariot_theme`; an invalid stored value sends `dark`
+- Manual: Keycloak login, registration and password pages readable in Light; switching the theme in the app then reaching Keycloak shows the new theme
 - Manual: every page readable in Light (text, focus, hover, selection), Dark unchanged
 
 **References**:
