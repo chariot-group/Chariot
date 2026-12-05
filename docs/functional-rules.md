@@ -1806,10 +1806,11 @@ When adding a rule:
 - The choice is stored on the device (`localStorage`), not on the account; a missing or invalid value means Dark
 - The theme is applied before the first paint: no flash of the other theme on load
 - The light theme is a token override in `globals.css` (`:root[data-theme="light"]`): views keep their classes; only `components/ui/*` primitives and documented exceptions may change for it
-- Each domain color (and the Chariot violet) has a single value per theme, used for text, icons and fills alike; in the light theme each hue stays recognizable as its dark color (>= 4.5:1 on cards)
-- Text on a solid colored fill uses one color for every fill: black in Dark (white on the violet, unreadable otherwise), white in Light
+- Each domain color (and the Chariot violet) has a single value per theme, used for titles, icons and fills alike; in the light theme each hue stays recognizable as its dark color
+- Domain colors are for titles (large text) and fills: they MUST reach 3:1 on page and card surfaces; they MUST NOT be used for small body text, which stays neutral
+- Text on a solid colored fill uses one color for every fill: black in Dark, white in Light; buttons and tabs are tolerated below 4.5:1 (bold, short labels on a large colored target), the violet buttons keep white text
 - Structural borders (layout, modals, menus) are black in Light, as they are white in Dark
-- Contrast MUST meet WCAG AA in both themes: 4.5:1 for neutral text on every surface level and for domain-colored text on page and card surfaces, 3:1 for focus ring and meaningful UI boundaries
+- Contrast MUST meet WCAG AA in both themes: 4.5:1 for neutral text on every surface level, 3:1 for domain-colored titles on page and card surfaces, focus ring and meaningful UI boundaries
 - The dark theme MUST stay visually unchanged
 - The light theme of the PDF export (FR-character-sheet-pdf-export) uses the same palette as the app light theme
 - The Keycloak pages (login, registration, password reset and update) follow the same preference:
@@ -4581,7 +4582,7 @@ Each initiative tracker row carries:
 
 - The PDF MUST NOT print the value of: current HP, temporary HP, death save successes and failures, inspiration, prepared spells (overview checkboxes and prepared count) and remaining spell slots; their labels, boxes, dots, checkboxes or pips stay, empty
 - A value left blank for the player to write in MUST show a bottom line to write on (current HP, temporary HP, remaining hit dice, prepared count)
-- Contrast MUST meet WCAG AA (4.5:1) for normal text in both themes
+- Contrast MUST meet WCAG AA in both themes: 4.5:1 for body and secondary text, 3:1 for the accent-colored card titles (large text)
 
 **Data mapping**:
 
@@ -4623,7 +4624,7 @@ Each initiative tracker row carries:
 - Unit: the QR code is a link to the character page URL it encodes; no QR code, no link
 - Edge: an attack name of one long word is cut to fit its column, on two lines at most
 - Nominal: the treasure card ends with blank space and moves whole to the next page when the biography page is full
-- Unit: cards have no border and render their title inside the card in the accent color; light-theme accent and muted text colors reach 4.5:1 on the card background
+- Unit: cards have no border and render their title inside the card in the accent color; body and muted text reach 4.5:1 and accent titles 3:1 on the card background, in both themes
 - Unit: spell overview columns hold levels 0–2, 3–5 and 6–9; every card gets at least as many lines as listed spells, and a level with more spells than fit is capped so the sheet stays on one LETTER page
 - Failure: Avatar fetch failure → PDF still generated without image
 - Unit: export filename builder strips unsafe characters

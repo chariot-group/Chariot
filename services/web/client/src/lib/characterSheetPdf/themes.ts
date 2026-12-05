@@ -61,7 +61,7 @@ export const CHARACTER_SHEET_PDF_THEMES: Record<CharacterSheetPdfTheme, Characte
     red: "#f22b2b",
     pink: "#ce4fff",
     yellow: "#d46f00",
-    green: "#00b538",
+    green: "#03a034",
     onAccentText: "#ffffff",
   },
 };

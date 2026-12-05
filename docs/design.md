@@ -70,14 +70,14 @@ Palette intent (values in `globals.css`):
 
 - Neutrals: pure white page, then the same tinted ladder getting darker; structural frames black.
 - Violets: the same values as in dark.
-- Domain colors and violets: one value per theme each, saturated, each hue still recognizable as its dark color; used as text on cards and under white text.
+- Domain colors and violets: one value per theme each, saturated, each hue still recognizable as its dark color; used for titles (3:1 on page and card surfaces) and as fills, never for small body text. White text on a colored button or tab is tolerated under 4.5:1.
 
 Mechanics:
 
 - `white` is the max-contrast neutral: Tailwind `--color-white` and `--white` point to `--ink` (white in dark, ink in light), so `text-white`, `bg-white`, `bg-white/10`, `border-white/20` flip on their own. `black` never changes: it is the text on bright fills.
 - `text-on-white`: text on a `bg-white` fill (primary button, selected multi-select option). `static-white` (same in both themes): surfaces that must stay white (QR code, health bar track) and icons on photos.
 - Domain colors and the violet: one value per theme, used for text, icons and fills alike.
-- Text on a solid colored fill is `text-on-accent` for every fill (black in dark, white in light); the violet keeps `text-primary-foreground` (white in both). Destructive buttons use `bg-destructive-fill` (translucent red in dark, solid red in light) with `text-on-destructive` (white). Exception: text spanning a fill and a white track (health bar) stays black.
+- Text on a solid colored fill is `text-on-accent` for every fill (black in dark, white in light); violet buttons keep `text-primary-foreground` (white in both); the Companions tab uses `text-on-accent` like every tab. Destructive buttons use `bg-destructive-fill` (translucent red in dark, solid red in light) with `text-on-destructive` (white). Exceptions, black in both themes: text spanning a fill and a white track (health bar), text on a translucent fill (`bg-yellow/60`, reachable referral tier: white would drop under 3:1 in light).
 - Colored hovers get lighter in dark and darker in light (`--{tone}-hover`).
 - Tailwind palette shades used as text (`text-green-400`, `text-sky-100`…) resolve to a darker shade in light (`--text-color-*` entries in `@theme inline`). A new palette text shade MUST be added there.
 - Opacity modifiers and `opacity-*` use a compensated curve in light (`--alpha-*`): translucent ink on white keeps the contrast translucent white has on dark.
@@ -224,7 +224,7 @@ The character sheet tab bar (General, Battle, Magic, Inventory, History) is one 
 
 - Frame: `rounded-[13px] border-[0.5px] border-frame bg-card overflow-hidden` (hairline structural border, kept thin so it does not stand out), no gap between triggers
 - Triggers: square inner corners, `border-l-[0.5px] border-frame` dividers (none on the first), `py-1.5`
-- Active trigger: domain color fill (section 2.3) with `text-on-accent` on every tab, Battle included, except Companions (violet `purple` fill: `text-primary-foreground`); inactive: transparent, white text, `hover:bg-white/10`
+- Active trigger: domain color fill (section 2.3) with `text-on-accent` on every tab, Battle and Companions included; inactive: transparent, white text, `hover:bg-white/10`
 - Focus: keyboard only (`focus-visible`), drawn inside the trigger (`ring-2 ring-inset ring-ring`); no outline on mouse click. Chromium can still report `:focus-visible` on a click that follows a key press, so the ring is also hidden while `<html data-input-modality="pointer">` (`lib/inputModality.ts`, set by `InputModalitySync`); the divider keeps `border-frame` on focus
 - Error state (FR-form-field-validation): inset `ring-red/80` plus the alert icon (never color alone)
 - Mobile: the group scrolls horizontally inside a `scrollbar-none` wrapper; the rounded frame (`w-max`) scrolls with the tabs, so the rounded ends stay on the first (General) and last (History) tabs. Never put `overflow-x-auto` on the frame itself. Because the scrollbar is hidden, `useHorizontalWheelScroll` maps the vertical mouse wheel to horizontal scrolling; touch, trackpad and keyboard focus scroll natively.

@@ -12,13 +12,18 @@ const messages = {
       magic: "Magic",
       inventory: "Inventory",
       history: "History",
+      companions: "Companions",
       listLabel: "Character sheet tabs",
       containsErrors: "This tab contains invalid fields",
     },
   },
 };
 
-const renderTabs = (activeTab: CharacterTab, tabsWithErrors?: Partial<Record<CharacterTab, boolean>>) =>
+const renderTabs = (
+  activeTab: CharacterTab,
+  tabsWithErrors?: Partial<Record<CharacterTab, boolean>>,
+  tabs?: readonly CharacterTab[],
+) =>
   renderToStaticMarkup(
     <NextIntlClientProvider
       locale="en"
@@ -28,6 +33,7 @@ const renderTabs = (activeTab: CharacterTab, tabsWithErrors?: Partial<Record<Cha
         <CharacterTabs
           activeTab={activeTab}
           tabsWithErrors={tabsWithErrors}
+          tabs={tabs}
         />
       </Tabs>
     </NextIntlClientProvider>,
@@ -51,6 +57,13 @@ describe("CharacterTabs — joined button group", () => {
     expect(triggerOf(html, "Magic")).toContain("rounded-none");
     expect(triggerOf(html, "Magic")).toContain("border-l-[0.5px] border-frame");
     expect(triggerOf(html, "Magic")).toContain("bg-transparent");
+  });
+
+  it("edge: the violet Companions tab uses the same text color as every other tab fill", () => {
+    const html = renderTabs("companions", undefined, ["general", "companions"]);
+
+    expect(triggerOf(html, "Companions")).toContain("bg-purple text-on-accent");
+    expect(triggerOf(html, "Companions")).not.toContain("text-primary-foreground");
   });
 
   it("edge: no white outline on click, keyboard focus ring drawn inside the button", () => {

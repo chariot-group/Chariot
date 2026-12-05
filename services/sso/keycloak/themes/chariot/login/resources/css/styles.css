@@ -41,8 +41,8 @@
   --kc-secondary-hover: #e2e2e7;   /* --gray */
   --kc-danger: #f22b2b;            /* --red */
   --kc-danger-tint: color-mix(in srgb, #f22b2b 8%, transparent);
-  --kc-success: #00b538;           /* --green */
-  --kc-success-tint: color-mix(in srgb, #00b538 8%, transparent);
+  --kc-success: #03a034;           /* --green */
+  --kc-success-tint: color-mix(in srgb, #03a034 8%, transparent);
 }
 
 * {
