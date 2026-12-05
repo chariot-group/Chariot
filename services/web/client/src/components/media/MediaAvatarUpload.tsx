@@ -214,6 +214,7 @@ export function MediaAvatarUpload({
               size="icon"
               disabled={disabled || isUploading}
               onClick={() => inputRef.current?.click()}
+              aria-label={t("upload")}
               aria-controls={`avatar-upload-${scope}-${entityId}`}
               aria-describedby={requirementsId}
               className="size-7 text-white hover:bg-white/20 hover:text-white">
