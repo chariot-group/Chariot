@@ -712,6 +712,13 @@
       "en": "🇬🇧 Anglais",
       "es": "🇪🇸 Espagnol"
     },
+    "themePreference": "Thème",
+    "themePreferenceAria": "Thème de l'application",
+    "themes": {
+      "dark": "Sombre",
+      "light": "Clair",
+      "system": "Système"
+    },
     "measurementUnitPreference": "Unités de mesure",
     "measurementUnitPreferenceAria": "Unités de mesure préférées",
     "measurementUnits": {
@@ -1356,7 +1363,6 @@
         "abilityDetails": "Détails de la ",
         "abilityDescription": "Description de",
         "characteristics": "Caractéristiques",
-        "masteryLevelIcon": "Niveau de maîtrise {level}",
         "enableHalfProficiency": "Demi-maîtrises",
         "enableExpertise": "Expertise",
         "noLanguages": "Aucune langue renseignée",

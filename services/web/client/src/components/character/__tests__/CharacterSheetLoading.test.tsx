@@ -20,7 +20,7 @@ import { SkeletonFooterActions } from "@/components/character/skeleton/Character
 import { resolveCharacterSheetSkeletonVariant } from "@/components/character/skeleton/characterSheetSkeletonLayout";
 
 const variant = resolveCharacterSheetSkeletonVariant("playerSpace", null);
-const skeletonFooter = "border-t border-white/10";
+const skeletonFooter = "border-t border-layout-divider";
 
 beforeEach(() => {
   sessionState.launched = true;

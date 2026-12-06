@@ -1,4 +1,4 @@
-/** @see FR-character-sheet-pdf-export — same SVG assets as `getIconForValue` in global.utils */
+/** @see FR-character-sheet-pdf-export — same SVG assets as `MasteryIcon` (components/character/StatIcons) */
 
 import type { CharacterSheetPdfTheme } from "@/lib/characterSheetPdf/themes";
 

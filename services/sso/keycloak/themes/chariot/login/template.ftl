@@ -7,6 +7,26 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <#-- Color theme before the first paint (FR-frontend-design, Color theme). The app sends its device
+         preference on every redirect (`chariot_theme` query parameter); it is remembered on this origin
+         for later Keycloak pages. Missing or invalid: Dark. Mirrors THEME_INIT_SCRIPT (web lib/theme.ts). -->
+    <script>
+        (function () {
+            var key = "chariot_theme";
+            var valid = function (v) { return v === "dark" || v === "light" || v === "system"; };
+            var preference = null;
+            try { preference = new URLSearchParams(window.location.search).get(key); } catch (e) {}
+            try {
+                if (valid(preference)) { window.localStorage.setItem(key, preference); }
+                else { preference = window.localStorage.getItem(key); }
+            } catch (e) {}
+            if (!valid(preference)) { preference = "dark"; }
+            var theme = preference === "system"
+                ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+                : preference;
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
 
     <#if properties.meta?has_content>
         <#list properties.meta?split(' ') as meta>
@@ -38,6 +58,7 @@
         <#-- url() inside inlined CSS resolves against the page URL: re-point theme assets. -->
         <style>
             body { background-image: url("${url.resourcesPath}/img/background.svg") !important; }
+            :root[data-theme="light"] body { background-image: url("${url.resourcesPath}/img/background-light.svg") !important; }
             @font-face { font-family: FontAwesome; src: url("${url.resourcesPath}/fonts/fontawesome-webfont.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
         </style>
     </#if>

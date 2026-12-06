@@ -1,8 +1,6 @@
-import Image from "next/image";
+import { DeathSavePip } from "@/components/character/StatIcons";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
-import RedCircle from "@public/assets/icons/red-circle.svg";
-import WhiteCircle from "@public/assets/icons/white-circle.svg";
 import { NPC, Player } from "@/types/character";
 import SavingThrow from "@/components/character/tabContents/general/shared/SavingThrow";
 import GeneralSectionCard from "@/components/character/tabContents/general/shared/GeneralSectionCard";
@@ -71,14 +69,10 @@ const PlayerBattleTabContent = ({ player, accentColor, onCharacterUpdate }: Prop
             role="status"
             aria-label={t("deathSaveSuccessesStatus", { count: player.deathSaves.successes })}>
             {Array.from({ length: 3 }).map((_, index) => (
-              <Image
+              <DeathSavePip
                 key={"death-save-success-" + index}
-                src={index < player.deathSaves.successes ? RedCircle : WhiteCircle}
-                alt=""
-                width={20}
-                height={20}
+                checked={index < player.deathSaves.successes}
                 className="shrink-0 w-5 h-5"
-                aria-hidden="true"
               />
             ))}
           </div>
@@ -88,14 +82,10 @@ const PlayerBattleTabContent = ({ player, accentColor, onCharacterUpdate }: Prop
             role="status"
             aria-label={t("deathSaveFailuresStatus", { count: player.deathSaves.failures })}>
             {Array.from({ length: 3 }).map((_, index) => (
-              <Image
+              <DeathSavePip
                 key={"death-save-failure-" + index}
-                src={index < player.deathSaves.failures ? RedCircle : WhiteCircle}
-                alt=""
-                width={20}
-                height={20}
+                checked={index < player.deathSaves.failures}
                 className="shrink-0 w-5 h-5"
-                aria-hidden="true"
               />
             ))}
           </div>

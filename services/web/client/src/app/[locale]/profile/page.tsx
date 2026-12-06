@@ -135,17 +135,15 @@ export default function ProfilePage() {
       role="main"
       aria-label={t("pageTitle")}>
       <h1 className="sr-only">{t("pageTitle")}</h1>
-      <div className="w-full justify-end flex">
+      <div className="w-full max-w-7xl flex flex-col gap-6 sm:gap-8 pb-6 sm:pb-8 md:pb-10">
+        {/* Left-aligned with the cards' edge (no horizontal padding) */}
         <Button
           variant={"link"}
+          className="self-start px-0 has-[>svg]:px-0 -mb-3 sm:-mb-5"
           onClick={() => router.back()}>
-          <div className="flex flex-row gap-1 items-center">
-            <ArrowLeft />
-            <span>{t("back")}</span>
-          </div>
+          <ArrowLeft />
+          <span>{t("back")}</span>
         </Button>
-      </div>
-      <div className="w-full max-w-7xl flex flex-col gap-6 sm:gap-8 pb-6 sm:pb-8 md:pb-10">
         {!isUpdating && (
           <ReadProfile
             user={user}
