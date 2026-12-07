@@ -1,5 +1,6 @@
 import { PlayerStats } from "@/types/character";
-import { calculateSkillBonus, getIconForValue } from "@/utils/global.utils";
+import { MasteryIcon } from "@/components/character/StatIcons";
+import { calculateSkillBonus } from "@/utils/global.utils";
 import {
   User2Icon,
   Sparkles,
@@ -20,7 +21,6 @@ import {
   Drama,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 
 interface SkillsProps {
   accentColor: string;
@@ -117,13 +117,10 @@ export default function Skills({ accentColor, stats }: SkillsProps) {
               <span className="text-sm font-bold tabular-nums">
                 {skillBonus >= 0 ? `+${skillBonus}` : `${skillBonus}`}
               </span>
-              <Image
-                src={getIconForValue(masteryLevel, accentColor)}
-                alt={t("masteryLevelIcon", { level: masteryLevel })}
-                width={18}
-                height={18}
-                className="shrink-0"
-                aria-hidden="true"
+              <MasteryIcon
+                level={masteryLevel}
+                accentColor={accentColor}
+                size={18}
               />
             </div>
           </div>

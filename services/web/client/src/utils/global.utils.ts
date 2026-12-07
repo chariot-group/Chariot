@@ -1,11 +1,6 @@
 import { Character, Player } from "@/types/character";
 import { EXPERIENCE_TABLE, MAX_LEVEL, MIN_LEVEL } from "@/constants/experienceTable";
 
-import NoMastery from "@public/assets/mastery/no-mastery.svg";
-import HalfMastery from "@public/assets/mastery/half-mastery.svg";
-import BlueCircle from "@public/assets/icons/blue-circle.svg";
-import RedCircle from "@public/assets/icons/red-circle.svg";
-import Expert from "@public/assets/mastery/expert.svg";
 
 /**
  * Vérifie si un joueur a maîtrisé une compétence spécifique
@@ -24,27 +19,6 @@ export function isMastered(player: Player, competence: string): boolean {
  */
 export function calculateAbilityBonus(number: number): number {
     return Math.floor((number - 10) / 2);
-}
-
-/**
- * Retourne l'icône correspondant à une valeur de maîtrise
- * @param value La valeur de maîtrise
- * @returns Le chemin de l'icône correspondant
- */
-export function getIconForValue(value: number, accentColor: string): string {
-    switch (value) {
-        case 1:
-            return HalfMastery;
-        case 2:
-            if (accentColor === "red") {
-                return RedCircle;
-            }
-            return BlueCircle;
-        case 3:
-            return Expert;
-        default:
-            return NoMastery;
-    }
 }
 
 /**

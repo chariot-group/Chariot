@@ -16,8 +16,6 @@ vi.mock("next/image", () => ({
   ),
 }));
 
-vi.mock("@public/assets/icons/red-circle.svg", () => ({ default: "red-circle.svg" }));
-vi.mock("@public/assets/icons/white-circle.svg", () => ({ default: "white-circle.svg" }));
 
 vi.mock("@/services/CharacterService", () => ({ default: { updateCharacter: vi.fn() } }));
 vi.mock("@/hooks/useToast", () => ({ useToast: () => ({ error: vi.fn(), success: vi.fn() }) }));

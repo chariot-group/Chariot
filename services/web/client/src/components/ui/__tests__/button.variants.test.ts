@@ -6,10 +6,12 @@ const classes = (value: string) => value.split(/\s+/);
 
 /** @see FR-frontend-button-system */
 describe("Button variants — types", () => {
-  it("nominal: primary is a white fill with dark text that gets slightly darker on hover", () => {
+  it("nominal: primary is a white fill with dark text that gets slightly darker on hover (theme tokens)", () => {
     const primary = classes(buttonVariants({ variant: "primary" }));
 
-    expect(primary).toEqual(expect.arrayContaining(["bg-white", "text-black", "hover:bg-gray-300"]));
+    expect(primary).toEqual(expect.arrayContaining(["bg-white", "text-on-white", "hover:bg-primary-button-hover"]));
+    // A literal black text would be unreadable on the light theme's ink fill
+    expect(primary).not.toContain("text-black");
   });
 
   it("nominal: secondary is a dark fill with light text that gets lighter on hover", () => {
@@ -27,11 +29,12 @@ describe("Button variants — types", () => {
   });
 
   it.each(["blue", "red", "pink", "yellow", "green"] as const)(
-    "edge: accent %s uses dark text and its lighter hover token",
+    "edge: accent %s uses the shared on-accent text and its hover token",
     (tone) => {
       const accent = classes(buttonVariants({ variant: "accent", tone }));
 
-      expect(accent).toEqual(expect.arrayContaining([`bg-${tone}`, "text-black", `hover:bg-${tone}-hover`]));
+      expect(accent).toEqual(expect.arrayContaining([`bg-${tone}`, "text-on-accent", `hover:bg-${tone}-hover`]));
+      expect(accent).not.toContain("text-black");
       expect(accent).not.toContain("text-white");
     },
   );

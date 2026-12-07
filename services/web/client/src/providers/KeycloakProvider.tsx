@@ -4,6 +4,7 @@ import Keycloak, { KeycloakInitOptions } from "keycloak-js";
 import { createContext, useContext, useEffect, useState, ReactNode, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { setKeycloakInstance } from "@/lib/keycloakInstance";
+import { installKeycloakThemeHint } from "@/lib/keycloakThemeHint";
 import { saveStoredLocale, buildKeycloakAuthOptions, resolveAuthLocale } from "@/hooks/useLocalePreference";
 import { isOidcCallbackUrl, stripOidcCallbackParams } from "@/lib/stripOidcCallbackParams";
 import { authenticatedShellLoader } from "@/components/layout/authenticatedShellLoader";
@@ -110,6 +111,7 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
           authenticatedShellLoader.preload();
         }
         sharedKeycloak = new Keycloak(keycloakConfig);
+        installKeycloakThemeHint(sharedKeycloak);
         const initOptions: KeycloakInitOptions = {
           onLoad: "login-required",
           checkLoginIframe: false,

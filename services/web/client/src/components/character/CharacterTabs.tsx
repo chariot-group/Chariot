@@ -37,12 +37,9 @@ export const TAB_COLORS: Record<CharacterTab, TabColor> = {
   companions: "purple",
 };
 
-/** Dark text on every domain color (Battle included), except the violet Companions tab: black is unreadable on `#4e00de`. */
-/** Button tone matching a tab color: `purple` is the brand violet (`#4e00de`), i.e. the `violet` tone. */
+/** Button tone matching a tab color: `purple` is the brand violet (`--primary`), i.e. the `violet` tone. */
 export const tabButtonTone = (tab: CharacterTab): ButtonTone =>
   TAB_COLORS[tab] === "purple" ? "violet" : (TAB_COLORS[tab] as ButtonTone);
-
-const WHITE_TEXT_TABS: CharacterTab[] = ["companions"];
 
 export default function CharacterTabs({
   activeTab,
@@ -83,10 +80,13 @@ export default function CharacterTabs({
               data-invalid={hasError || undefined}
               className={cn(
                 "relative shrink-0 grow-0 flex-none rounded-none border-0 border-l-[0.5px] border-frame py-1.5 text-sm sm:text-base font-medium whitespace-nowrap transition-colors first:border-l-0",
-                // Keyboard-only focus, drawn inside the button (no white outline on click)
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                // Keyboard-only focus, drawn inside the button; hidden after a click even when the browser
+                // still reports :focus-visible (lib/inputModality.ts)
+                "focus-visible:border-frame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                !hasError && "[[data-input-modality=pointer]_&]:focus-visible:ring-0",
                 isActive
-                  ? cn(`bg-${TAB_COLORS[tab]}`, WHITE_TEXT_TABS.includes(tab) ? "text-white" : "text-black")
+                  ? // One text color on every tab fill, Companions (violet) included: `text-on-accent`
+                    `bg-${TAB_COLORS[tab]} text-on-accent`
                   : "bg-transparent text-white hover:bg-white/10",
                 hasError && "ring-2 ring-inset ring-red/80",
                 triggerClassName,
