@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { SKILL_ICONS } from "@/components/character/skillIcons";
 import { BuilderFieldFrame } from "@/components/characterBuilder/BuilderCard";
 import type { BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
 import { cn } from "@/lib/utils";
-import { getIconForValue } from "@/utils/global.utils";
+import { MasteryIcon } from "@/components/character/StatIcons";
 
 /**
  * `masteryList` (Skills page): every catalog entry of the configured type as a sheet row — icon, label, mastery
@@ -51,14 +50,16 @@ export function MasteryListField({ field, domId, embedded }: BuilderFieldProps) 
                   </span>
                 ) : null}
               </span>
-              <Image
-                src={getIconForValue(level, "blue")}
-                alt={mastered ? t("masteryLevel", { level }) : t("notMastered")}
-                width={20}
-                height={20}
-                className="shrink-0"
-                data-mastery={level}
-              />
+              <span
+                role="img"
+                aria-label={mastered ? t("masteryLevel", { level }) : t("notMastered")}
+                className="flex shrink-0"
+                data-mastery={level}>
+                <MasteryIcon
+                  level={level}
+                  accentColor="blue"
+                />
+              </span>
             </li>
           );
         })}

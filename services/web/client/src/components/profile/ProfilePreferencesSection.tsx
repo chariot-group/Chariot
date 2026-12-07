@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import ProfileLocaleSelectImmediate from "@/components/profile/ProfileLocaleSelectImmediate";
 import ProfileMeasurementUnitSelectImmediate from "@/components/profile/ProfileMeasurementUnitSelectImmediate";
 import ProfileShowBothUnitsCheckbox from "@/components/profile/ProfileShowBothUnitsCheckbox";
+import ProfileThemeSelect from "@/components/profile/ProfileThemeSelect";
 import ProfileSection from "@/components/profile/ProfileSection";
 import { useTranslations } from "next-intl";
 import {
@@ -43,8 +44,9 @@ export default function ProfilePreferencesSection({ onViewReleaseNotes }: Profil
           {t("sections.preferences")}
         </h3>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6 sm:items-end">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 sm:items-end xl:grid-cols-4">
           <ProfileLocaleSelectImmediate />
+          <ProfileThemeSelect />
           <ProfileMeasurementUnitSelectImmediate />
           <ProfileShowBothUnitsCheckbox />
         </div>

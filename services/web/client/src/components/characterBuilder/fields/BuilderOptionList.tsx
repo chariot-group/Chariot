@@ -1,7 +1,6 @@
 "use client";
 
 import { Fragment } from "react";
-import Image from "next/image";
 import { Info } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SKILL_ICONS } from "@/components/character/skillIcons";
@@ -13,7 +12,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { RADIO_INPUT_CLASS } from "@/components/ui/radio";
 import { cn } from "@/lib/utils";
 import type { EntryFact, ResolvedEntry } from "@/lib/rulesetEngine/types";
-import { getIconForValue } from "@/utils/global.utils";
+import { MasteryIcon } from "@/components/character/StatIcons";
 
 /** Sheet color of the skills (General tab) for the mastery pastille. */
 const SKILL_ACCENT = "blue";
@@ -204,15 +203,15 @@ export function BuilderOptionList({
           </label>
           {mastery !== undefined ? (
             // Not mastered until chosen: empty circle, then the level the grant gives (sheet pastilles).
-            <Image
-              src={getIconForValue(checked ? mastery : 0, SKILL_ACCENT)}
-              alt=""
-              width={20}
-              height={20}
-              className="shrink-0"
+            <span
+              className="flex shrink-0"
               aria-hidden="true"
-              data-mastery={checked ? mastery : 0}
-            />
+              data-mastery={checked ? mastery : 0}>
+              <MasteryIcon
+                level={checked ? mastery : 0}
+                accentColor={SKILL_ACCENT}
+              />
+            </span>
           ) : null}
           {option.description || option.facts?.length ? (
             <OptionDetails

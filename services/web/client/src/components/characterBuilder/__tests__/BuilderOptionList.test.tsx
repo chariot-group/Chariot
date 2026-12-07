@@ -74,7 +74,7 @@ describe("BuilderOptionList skill pastilles — FR-ruleset-character-builder (Sk
     // No checkbox drawn: the native input is visually hidden, the pastille is decorative.
     expect(html).not.toContain('role="checkbox"');
     expect(card(html, "athletics")).toMatch(/<input[^>]*type="checkbox"[^>]*class="peer sr-only"/);
-    expect(card(html, "athletics")).toMatch(/<img[^>]*aria-hidden="true"/);
+    expect(card(html, "athletics")).toMatch(/aria-hidden="true" data-mastery=/);
   });
 
   it("nominal: an expertise grant shows the expertise pastille once chosen", () => {

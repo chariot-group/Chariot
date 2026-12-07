@@ -585,7 +585,7 @@ function SessionLobbyQrSection({
       )}
       aria-label={t("sessionCode.qrCodeAriaLabel")}>
       {showHeading && <h2 className="self-start text-sm font-bold sm:text-base">{t("sessionCode.qrCodeHeading")}</h2>}
-      <div className="shrink-0 rounded border border-border bg-white p-1.5 sm:p-2">
+      <div className="shrink-0 rounded border border-border bg-static-white p-1.5 sm:p-2">
         <QRCodeSVG
           value={joinUrl}
           size={pixelSize}

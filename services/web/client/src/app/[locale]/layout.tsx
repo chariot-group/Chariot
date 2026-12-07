@@ -7,6 +7,9 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { locales } from "@/i18n/request";
 import { preconnect } from "react-dom";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import ThemeSync from "@/components/theme/ThemeSync";
+import InputModalitySync from "@/components/a11y/InputModalitySync";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
@@ -59,8 +62,16 @@ export default async function RootLayout({
   preconnectToAuthAndApi();
 
   return (
-    <html lang={locale}>
+    // data-theme is set by the inline script before hydration (FR-frontend-design, "Color theme")
+    <html
+      lang={locale}
+      suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className={`${interTight.variable} antialiased font-sans overflow-hidden h-dvh`}>
+        <ThemeSync />
+        <InputModalitySync />
         <NextIntlClientProvider messages={messages}>
           <KeycloakProvider>
             {/* The shell (Redux, sidebar, header, session clients) loads once authenticated. */}

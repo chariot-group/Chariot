@@ -276,7 +276,7 @@ export function CharacterSheetSkeletonFrame({ kind, activeTab, tabs, hideFooter 
       </div>
 
       {hideFooter ? null : (
-        <div className="shrink-0 border-t border-white/10 px-4 sm:px-6 md:px-8 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]">
+        <div className="shrink-0 border-t border-layout-divider px-4 sm:px-6 md:px-8 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]">
           <SkeletonFooterActions />
         </div>
       )}

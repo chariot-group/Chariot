@@ -64,7 +64,7 @@ describe("grouped creation pages — FR-ruleset-character-builder", () => {
     expect(html).toMatch(/italic text-white">Perception<\/span><span[^>]*title="Elfe"[^>]*>Elfe<\/span>/);
     expect(html).toContain('data-mastery="2"');
     // Not mastered: the empty sheet pastille, like everywhere else in the app, read « non maîtrisée ».
-    expect(html).toMatch(/alt="non maîtrisée"[^>]*data-mastery="0"/);
+    expect(html).toMatch(/aria-label="non maîtrisée"[^>]*data-mastery="0"/);
   });
 
   it("failure: a skill list without rows renders an empty list, no source line", () => {
@@ -103,7 +103,7 @@ describe("skills recap, read only — FR-ruleset-character-builder (Skills page:
     expect(html).toContain("Récapitulatif de tes compétences");
     expect(html).toContain("Lecture seule : tes choix se font dans les cartes ci-dessus.");
     expect(row(html, "Athlétisme")).toContain('data-mastery="1"');
-    expect(row(html, "Athlétisme")).toContain('alt="Niveau de maîtrise 1"');
+    expect(row(html, "Athlétisme")).toContain('aria-label="Niveau de maîtrise 1"');
     expect(row(html, "Athlétisme")).toContain(">Soldat</span>");
   });
 
@@ -116,7 +116,7 @@ describe("skills recap, read only — FR-ruleset-character-builder (Skills page:
     expect(row(html, "Discrétion")).toContain('data-mastery="2"');
     expect(row(html, "Arcanes")).toContain('text-muted-foreground">Arcanes</span>');
     expect(row(html, "Arcanes")).toContain('data-mastery="0"');
-    expect(row(html, "Arcanes")).toContain('alt="non maîtrisée"');
+    expect(row(html, "Arcanes")).toContain('aria-label="non maîtrisée"');
   });
 
   it("failure guard: every row has a pastille, and none has a hover style, a pointer cursor nor a focusable element", () => {

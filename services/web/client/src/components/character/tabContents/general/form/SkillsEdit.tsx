@@ -1,7 +1,7 @@
 import { Controller, UseFormReturn, FieldValues } from "react-hook-form";
-import Image from "next/image";
+import { MasteryIcon } from "@/components/character/StatIcons";
 import { useTranslations } from "next-intl";
-import { calculateSkillBonus, getIconForValue } from "@/utils/global.utils";
+import { calculateSkillBonus } from "@/utils/global.utils";
 import { SKILL_ICONS } from "@/components/character/skillIcons";
 
 interface SkillsEditProps {
@@ -142,13 +142,10 @@ export default function SkillsEdit({ form, accentColor, enableHalfProficiency, e
                     </div>
                     <div className="flex items-center gap-2 shrink-0 justify-end">
                       <span className="font-bold shrink-0">{skillBonus >= 0 ? `+${skillBonus}` : `${skillBonus}`}</span>
-                      <Image
-                        src={getIconForValue(masteryLevel, accentColor)}
-                        alt={t("masteryLevelIcon", { level: masteryLevel })}
-                        width={20}
-                        height={20}
-                        className="shrink-0"
-                        aria-hidden="true"
+                      <MasteryIcon
+                        level={masteryLevel}
+                        accentColor={accentColor}
+                        size={20}
                       />
                     </div>
                   </div>

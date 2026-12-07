@@ -1799,6 +1799,25 @@ When adding a rule:
 - The design document should be updated when major UI conventions change
 - Password visibility toggles (web client and Keycloak theme) must stay reachable by keyboard (no `tabindex="-1"`), show a visible focus indicator (`:focus-visible`), and expose their state via `aria-pressed` with a stable accessible name (RGAA 7.1, 7.3, 10.7)
 
+### Color theme (dark / light)
+
+- The web client offers two themes: **Dark** (default, current palette) and **Light** (pure white background, same cool-tinted neutral scale, same domain hues and Chariot violet)
+- The user picks **Dark / Light / System** in the Profile preferences; System follows `prefers-color-scheme` and updates live when the OS setting changes
+- The choice is stored on the device (`localStorage`), not on the account; a missing or invalid value means Dark
+- The theme is applied before the first paint: no flash of the other theme on load
+- The light theme is a token override in `globals.css` (`:root[data-theme="light"]`): views keep their classes; only `components/ui/*` primitives and documented exceptions may change for it
+- Each domain color (and the Chariot violet) has a single value per theme, used for titles, icons and fills alike; in the light theme each hue stays recognizable as its dark color
+- Domain colors are for titles (large text) and fills: they MUST reach 3:1 on page and card surfaces; they MUST NOT be used for small body text, which stays neutral
+- Text on a solid colored fill uses one color for every fill: black in Dark, white in Light; buttons and tabs are tolerated below 4.5:1 (bold, short labels on a large colored target), the violet buttons keep white text
+- Structural borders (layout, modals, menus) are black in Light, as they are white in Dark
+- Contrast MUST meet WCAG AA in both themes: 4.5:1 for neutral text on every surface level, 3:1 for domain-colored titles on page and card surfaces, focus ring and meaningful UI boundaries
+- The dark theme MUST stay visually unchanged
+- The light theme of the PDF export (FR-character-sheet-pdf-export) uses the same palette as the app light theme
+- The Keycloak pages (login, registration, password reset and update) follow the same preference:
+  - Keycloak runs on another origin and cannot read the app's storage: every redirect from the app to Keycloak carries the device preference as a `chariot_theme` query parameter (`dark` / `light` / `system`), the same way the locale travels as `ui_locales`
+  - Keycloak remembers the last received value on its own origin, so later Keycloak pages (and a direct visit to Keycloak) keep it; a missing or invalid value means Dark
+  - The theme is applied before the first paint, with the same palette as the app (Keycloak CSS mirrors the `globals.css` tokens, as the PDF themes do)
+
 **Prohibitions**:
 
 - Implementing new frontend features without checking documented design conventions first
@@ -1809,6 +1828,10 @@ When adding a rule:
 
 - Manual verification that the design rules document exists and covers spacing, colors, and responsive behavior
 - Manual verification that `AGENTS.md` includes an explicit pre-implementation consultation gate for frontend features
+- Unit: theme preference defaults to Dark, persists, falls back to Dark on an invalid stored value, System resolves from `prefers-color-scheme`
+- Unit: the Keycloak login and registration URLs carry the current preference as `chariot_theme`; an invalid stored value sends `dark`
+- Manual: Keycloak login, registration and password pages readable in Light; switching the theme in the app then reaching Keycloak shows the new theme
+- Manual: every page readable in Light (text, focus, hover, selection), Dark unchanged
 
 **References**:
 
@@ -4566,9 +4589,9 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 **Visual treatment** (FR-frontend-design):
 
 - The user MUST choose between two export themes before download:
-  - **Dark** (Chariot app): page `--background` (`#0c0c0f`), cards `--card` (`#17171a`), pills / raised rows `--gray-middle-light` (`#1f1f22`), text `--card-foreground` (`#f7f7f7`), secondary text `--muted-foreground` (`#98989c`), minor separators `--border` (`#353538`)
-  - **Light** (print-friendly): page white (`#ffffff`), cards and raised rows in the same cool-tinted neutral scale (no pure grays), dark text, secondary text and separators meeting the contrast rule below
-- Both themes share the same section accent colors: General `blue`, Combat `red`, Magic `pink`, Inventory `yellow`, History `green`; the light theme uses darker shades of the same hues so they stay readable as text
+  - **Dark** (Chariot app): page `--background`, cards `--card`, pills / raised rows `--gray-middle-light`, text `--card-foreground`, secondary text `--muted-foreground`, minor separators `--border` (values: dark tokens in `globals.css`, mirrored in `lib/characterSheetPdf/themes.ts`)
+  - **Light** (print-friendly): same palette as the app light theme (FR-frontend-design): page white, cards and raised rows in the same cool-tinted neutral scale (no pure grays), dark text, secondary text and separators meeting the contrast rule below
+- Both themes share the same section accent colors: General `blue`, Combat `red`, Magic `pink`, Inventory `yellow`, History `green`; the light theme uses the app light theme's values of the same hues so they stay readable as text
 - Cards follow the app's sober card style (`docs/design.md` §5.3): no border, rounded corners and padding equivalent to the app `Card` scaled to PDF units, consistent gaps between cards; pills have no border (raised fill only); lines inside a card are limited to minor separators (table rows, sub-sections)
 - Each card holds its own title (no pill/badge above the card): title text in the section accent color, bold, a size step above the card body text
 - No tinted box nested in a card: label/value cells are fact cells (no background, no vertical rule)
@@ -4578,7 +4601,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 - The PDF MUST NOT print the value of: current HP, temporary HP, death save successes and failures, inspiration, prepared spells (overview checkboxes and prepared count) and remaining spell slots; their labels, boxes, dots, checkboxes or pips stay, empty
 - A value left blank for the player to write in MUST show a bottom line to write on (current HP, temporary HP, remaining hit dice, prepared count)
-- Contrast MUST meet WCAG AA (4.5:1) for normal text in both themes
+- Contrast MUST meet WCAG AA in both themes: 4.5:1 for body and secondary text, 3:1 for the accent-colored card titles (large text)
 
 **Data mapping**:
 
@@ -4589,7 +4612,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 **Interaction**:
 
-- Player: click opens a theme picker (dark / light) then triggers client-side PDF generation and browser download
+- Player: click opens a theme picker (dark / light), preselected on the theme currently displayed by the app (System resolved), then triggers client-side PDF generation and browser download
 - Player: button shows loading state (`aria-busy="true"`, disabled) while generating
 - Player success: file downloaded as `chariot-{sanitized-firstname}-{sanitized-lastname}-{YYYY-MM-DD}.pdf`
 - Player failure: toast error; button returns to idle
@@ -4620,10 +4643,11 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Unit: the QR code is a link to the character page URL it encodes; no QR code, no link
 - Edge: an attack name of one long word is cut to fit its column, on two lines at most
 - Nominal: the treasure card ends with blank space and moves whole to the next page when the biography page is full
-- Unit: cards have no border and render their title inside the card in the accent color; light-theme accent and muted text colors reach 4.5:1 on the card background
+- Unit: cards have no border and render their title inside the card in the accent color; body and muted text reach 4.5:1 and accent titles 3:1 on the card background, in both themes
 - Unit: spell overview columns hold levels 0–2, 3–5 and 6–9; every card gets at least as many lines as listed spells, and a level with more spells than fit is capped so the sheet stays on one LETTER page
 - Failure: Avatar fetch failure → PDF still generated without image
 - Unit: export filename builder strips unsafe characters
+- Unit: the theme picker opens on Light when the app displays the light theme, on Dark otherwise
 - Unit: skill bonus mapping matches `calculateSkillBonus` for sample stats
 - Unit / component: group/sidebar character discriminant correctly marks NPC export as disabled
 - Accessibility: export button has accessible name; loading state exposes `aria-busy`; disabled NPC control still exposes coming-soon reason to assistive tech
@@ -4980,7 +5004,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 - Complements FR-character-detail-view: in **Player space only**, Player sheets gain a sixth tab; NPC sheets and all GM-space sheets keep the existing five tabs.
 - Tab id: `companions`. Labels (i18n `characterDetail.tabs.companions`): FR « Compagnons », EN « Companions », ES « Compañeros ».
-- Tab accent color: existing design token `purple` (`--purple` / `bg-purple`) with **white** text when active (the only tab with light text: black is unreadable on the violet `#4e00de`, `docs/design.md` violet usage rule). Do not invent a new color.
+- Tab accent color: existing design token `purple` (`--purple` / `bg-purple`) with **white** text when active (the only tab with light text: black is unreadable on the violet `primary`, `docs/design.md` violet usage rule). Do not invent a new color.
 - Tab is visible in read and edit modes on Player sheets in Player space only (typically standalone `/characters/[id]` while `contextMode === "player"`). Campaign character routes while `contextMode === "gm"` MUST NOT show it.
 - Read mode: list linked NPCs as **Cards** (existing `Card` primitive, `bg-card` / `bg-gray-middle-light`) in the Companions tab bento grid (full width below `xl`, two per row from `xl`; see layout section below). Each card MUST reuse the read-mode « Personnage » card presentation (FR-character-identity-card): the NPC name is the card heading (bold, tab violet `text-primary-light`) with the nickname in muted italic « » below, in the column beside the avatar (4:5, User placeholder when missing); the same NPC fact cells as the « Personnage » card (Type + subtype, Alignement, Facteur de puissance + XP) MUST render **in that column under the name block**, using the vertical space next to the avatar (they MUST NOT sit on a separate full-width band below the header row). **Type** and **Alignement** MUST appear **side by side** (two columns) on typical viewports; an odd third cell (FP / XP) spans the row below. When the NPC belongs to a group, the first group label MAY appear as a muted line under the name block. The fact cells MUST come from the same source as the « Personnage » card so both surfaces stay identical. Cards in the same bento row MUST stretch to equal height (`h-full` on the card, grid default align-stretch). A **reserved min-height band** for the nickname line MUST keep cards without a nickname the same header height as cards with one (bento row alignment). Cards MUST NOT show a PNJ kind badge (the tab is NPC-only) and MUST NOT show « Lié à {Player} » (already on the Player sheet). The **full card surface** MUST navigate to the NPC sheet (not only the avatar or the name). Empty state is explicit. Names truncate (`truncate` / `min-w-0`).
 - Read and edit mode (Player space, liaison actions enabled): the same list plus actions to **link** an owned **Player-space** unlinked NPC (no group — the same set as root NPC rows in Mes personnages), **unlink**, and **create** a new NPC already linked to this Player. Managing liaisons MUST NOT require entering full-sheet edit mode for the other tabs. **Create** MUST open the existing create-character dialog limited to **manual NPC** and **community library (Codex)** (no Player choice). Manual NPC and Codex MUST preserve `linkedPlayerId` through to the NPC create form. Codex in this flow MUST search monsters only (kind-preserving: a premade Codex player is not an NPC). The link picker MUST NOT list NPCs that belong to a campaign group. Reassignment of an NPC already linked to another owned Player MUST ask for confirmation.
@@ -4993,7 +5017,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - **With companions** (decision 2026-11-13 amended twice): liaison actions (when enabled) form a full-width toolbar row (link `secondary`, create-linked `primary`); each companion card is a direct grid child: **full width below `lg`** (`col-span-2` / `sm:col-span-4`, mobile and tablet unchanged), **half width from `lg`** (`lg:col-span-2`, two cards per row — laptop), **a third from `xl`** (`xl:col-span-4`, three cards per row) so cards stop growing past tablet width on larger screens. `CharacterIdentityCard`'s fact-cell columns are driven by the card's own `@container` width, not the viewport, so they keep reflowing correctly at three per row.
 - **Empty state**: no free-floating bordered box. Two `GeneralSectionCard` on one band: **« Aucun compagnon pour l'instant »** (description; when liaison actions are enabled the link / create-linked buttons sit inside this card, at its bottom right, the separate toolbar is not rendered and the « boutons ci-dessus » hint is removed) and **« Quelques exemples »** (the examples separated by a thin line, FR-character-statistics-card, decision 2026-11-13: no background, with a decorative icon; three from 2026-11-13 — familiar, druid Wild Shape, secondary NPC). Full width each below `lg` (decision 2026-11-13 amended: raised from `sm` — two side-by-side cards were too cramped on tablet and narrow laptop widths), 2 + 2 at `lg`, 8 + 4 at `xl`. Session GM (no liaison actions): same two cards, no buttons.
 - **Empty-state CTA row** (decision 2026-11-13, amended twice same day): the link / create-linked buttons in the « Aucun compagnon pour l'instant » card MUST stay on a single row at every screen width (no wrap, no horizontal scroll). Below a **375px** viewport width (custom breakpoint, `min-[375px]:`, not the `sm` token), each button is **icon-only** (label `sr-only`, `aria-label` set to the button's full text, same pattern as `InitiativeTrackerTurnControls`); from 375px, the label becomes visible again (`sr-only min-[375px]:not-sr-only`) alongside the icon, matching the design.md §6.1 "icon-only responsive buttons" convention. The breakpoint is a deliberate accepted trade-off (decision 2026-11-13, product call): with the real `Inter Tight` font and page/card padding, 375px fits the FR and EN labels (measured minimum ~350px / ~380px) but **not** the longest ES translation (measured minimum 420px) — on an ES phone narrower than ~420px, the ES label can be clipped at the right edge of the card between 375px and 420px. If this is reported as a real-world issue, lower the breakpoint is not the fix (it would only move the same trade-off); shorten the ES strings or switch to per-locale breakpoints instead.
-- Card headings use the tab violet as text (`text-primary-light`, `docs/design.md` violet usage rule: `purple` / `#4e00de` is unreadable as text on `bg-card`).
+- Card headings use the tab violet as text (`text-primary-light`, `docs/design.md` violet usage rule: `purple` is unreadable as text on `bg-card`).
 - Create-linked is a `primary` button (white fill, dark text, like the sheet Edit button); link stays `secondary`.
 - The Companions skeleton (FR-character-sheet-skeleton) MUST use the same grid and slots (toolbar row + companion card placeholders).
 - Tests: nominal — with companions, one grid whose direct children are the toolbar and the cards with their slot classes, companion slot carries `lg:col-span-2 xl:col-span-4`; edge — empty state cards carry `lg:col-span-2` / `xl:col-span-8` and `xl:col-span-4` (no `sm`-level split) and render with unique headings resolving `aria-labelledby`, buttons inside the first card when actions are enabled; guard — session GM empty state renders no link / create button; edge — empty-state CTA buttons have `aria-label`, an `sr-only sm:not-sr-only` label span, and their row wrapper has no `flex-wrap`.
@@ -5633,10 +5657,10 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 **Main types**:
 
-- **Primary white** (`variant="primary"`): white fill (`--white`), dark text; hover makes it slightly **darker** (`gray-300`), a light but visible change. Default type for the main action of a screen or dialog.
-- **Primary colored** (`variant="accent"` + `tone`): colored fill, hover makes it **lighter**.
-  - Domain tones `blue`, `red`, `pink`, `yellow`, `green` (section 2.3 of `docs/design.md`): dark text on **every** tone (red included). Used when the action belongs to a color-coded context (character sheet tab, session actions in the sidebar, combat turn controls).
-  - Brand tone `violet` (`--primary`, default tone): light text (`--primary-foreground`), the only colored tone with light text because dark text is unreadable on `#4e00de`. Keeps its current role (dialog validations, welcome and shop calls to action).
+- **Primary white** (`variant="primary"`): max-contrast fill (`bg-white`: white in dark, ink in light) with `text-on-white`; hover is a light but visible change (`--primary-button-hover`). Default type for the main action of a screen or dialog.
+- **Primary colored** (`variant="accent"` + `tone`): colored fill, hover makes it **lighter** in dark and **darker** in light (`--{tone}-hover`).
+  - Domain tones `blue`, `red`, `pink`, `yellow`, `green` (section 2.3 of `docs/design.md`): one shared text color on **every** tone (red included): `text-on-accent` (dark in the dark theme, white in the light theme, FR-frontend-design "Color theme"). Used when the action belongs to a color-coded context (character sheet tab, session actions in the sidebar, combat turn controls).
+  - Brand tone `violet` (`--primary`, default tone): light text (`--primary-foreground`), light in both themes because dark text is unreadable on `primary`. Keeps its current role (dialog validations, welcome and shop calls to action).
   - `accent` + `violet` is the default of the primitive, so a `<Button>` without variant keeps the violet look.
 - **Secondary** (`variant="secondary"`): dark fill (`--gray-middle-light`) with the minor border (`--input`), light text; hover makes it **lighter** (`--gray`). Used for alternative actions next to a primary (cancel, export, back).
 
@@ -5647,14 +5671,14 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 **Sizes**:
 
-- `lg` — large call to action (e.g. sidebar « Lancer une session », « Rejoindre la session »): slightly larger label (`text-lg`) and icon (`size-6`)
+- `lg` — large call to action (e.g. sidebar « Lancer une session », « Rejoindre la session »): slightly larger label and icon
 - `default` — normal (e.g. « Créer un personnage », dialog footers, character sheet footer)
 - `sm` — small (dense toolbars, rows, tracker controls)
 - Icon-only sizes (`icon`, `icon-sm`, `icon-lg`) follow the same heights as their text counterparts
 
 **Shape and content**:
 
-- Corner radius: `rounded-[13px]` for `default`, `sm` and their icon sizes (same as the Player / GM selector and the character sheet tabs); `rounded-[15px]` for `lg` / `icon-lg` (the app's card radius, slightly rounder for taller buttons) (`docs/design.md` section 2.4). No button may be pill-shaped or use another radius, except the documented joined groups: the character sheet tabs and the initiative tracker `previous | round | next` control (square inner segments, `docs/design.md` section 5.7).
+- Corner radius: one radius for `default`, `sm` and their icon sizes (same as the Player / GM selector and the character sheet tabs) and a slightly rounder one for `lg` / `icon-lg` (the app's card radius); values owned by `buttonVariants` (`docs/design.md` section 2.4). No button may be pill-shaped or use another radius, except the documented joined groups: the character sheet tabs and the initiative tracker `previous | round | next` control (square inner segments, `docs/design.md` section 5.7).
 - Content is centered by default; `align="start"` left-aligns it when the layout requires it (sidebar lists, full-width rows).
 - An icon is optional and MUST be placed on the **left** of the label. The only trailing glyphs allowed are the disclosure chevron of a menu trigger and the forward arrow of a "next" action (e.g. tracker « Suivant »).
 
@@ -5675,12 +5699,12 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 - Local overrides of button fill, hover color (hardcoded hex such as `hover:bg-[#e6b000]`), height or radius (`rounded-2xl`, `rounded-md`, `rounded-full`) in consumers
 - Trailing icons other than a menu disclosure chevron
-- Light text on a domain-colored (non-violet) button
+- A text color other than `text-on-accent` on a domain-colored (non-violet) button
 
 **Tests**:
 
 - Nominal: `buttonVariants` returns the documented classes for each type (`primary`, `accent` per tone, `secondary`) and each size; the default is `accent` + `violet`
-- Edge: `accent` with `tone="red"` renders dark text; `align="start"` left-aligns content; `lg` uses the 15px radius, the other sizes 13px
+- Edge: `accent` with `tone="red"` uses `text-on-accent` like the other tones; `align="start"` left-aligns content; `lg` is rounder than the other sizes
 - Failure/guard: disabled buttons expose no hover style change; an inactive segmented option renders the secondary style
 - Copy confirmation: keeps the secondary fill and text color (nominal); both labels are rendered in the same slot so the width is constant, and the button stays at full opacity while disabled and hovered (edge); never renders a green fill or icon (guard)
 

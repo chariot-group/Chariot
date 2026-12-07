@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
+import { DeathSavePip } from "@/components/character/StatIcons";
 import { ChevronDown, Loader2, RefreshCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { CharacterType } from "@/hooks/useCharacterForm";
 import type { DeathSaves, NPC, Player } from "@/types/character";
 import { isPlayer } from "@/utils/global.utils";
-import RedCircle from "@public/assets/icons/red-circle.svg";
-import WhiteCircle from "@public/assets/icons/white-circle.svg";
 import CharacterService from "@/services/CharacterService";
 import { useToast } from "@/hooks/useToast";
 import { Button } from "@/components/ui/button";
@@ -413,13 +411,9 @@ function DeathSaveRow({ label, count, disabled, slotLabel, onSelect }: DeathSave
               aria-label={slotLabel(index, selected)}
               onClick={() => onSelect(index)}
               className="cursor-pointer rounded-full p-1 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40">
-              <Image
-                src={selected ? RedCircle : WhiteCircle}
-                alt=""
-                width={20}
-                height={20}
+              <DeathSavePip
+                checked={selected}
                 className="size-5 shrink-0"
-                aria-hidden="true"
               />
             </button>
           );

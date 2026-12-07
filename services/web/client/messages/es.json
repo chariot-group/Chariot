@@ -713,6 +713,13 @@
       "en": "🇬🇧 Inglés",
       "es": "🇪🇸 Español"
     },
+    "themePreference": "Tema",
+    "themePreferenceAria": "Tema de la aplicación",
+    "themes": {
+      "dark": "Oscuro",
+      "light": "Claro",
+      "system": "Sistema"
+    },
     "measurementUnitPreference": "Unidades de medida",
     "measurementUnitPreferenceAria": "Unidades de medida preferidas",
     "measurementUnits": {
@@ -1359,7 +1366,6 @@
         "abilityDetails": "Detalles de la aptitud",
         "abilityDescription": "Descripción de",
         "characteristics": "Características",
-        "masteryLevelIcon": "Nivel de competencia {level}",
         "enableHalfProficiency": "Media competencia",
         "enableExpertise": "Pericia",
         "noLanguages": "No hay idiomas definidos",

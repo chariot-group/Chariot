@@ -28,8 +28,8 @@ export interface CharacterSheetPdfThemeTokens {
 }
 
 /**
- * Dark mirrors the app tokens (`globals.css`). Light keeps the same cool-tinted neutral scale and
- * uses darker shades of the domain hues so they read as text (>= 4.5:1 on the card surface).
+ * Dark mirrors the app tokens (`globals.css` `:root`), Light mirrors the app light theme
+ * (`:root[data-theme="light"]`): same neutral scale and the same single value per domain hue.
  */
 export const CHARACTER_SHEET_PDF_THEMES: Record<CharacterSheetPdfTheme, CharacterSheetPdfThemeTokens> = {
   dark: {
@@ -40,10 +40,10 @@ export const CHARACTER_SHEET_PDF_THEMES: Record<CharacterSheetPdfTheme, Characte
     textMuted: "#98989c",
     border: "#353538",
     footerText: "#d7d7db",
-    link: "#a98bff",
-    blue: "#61ebff",
+    link: "#9362ff",
+    blue: "#17d0ff",
     red: "#ff2d2d",
-    pink: "#ffadff",
+    pink: "#e875ff",
     yellow: "#ffc400",
     green: "#9ae201",
     onAccentText: "#0c0c0f",
@@ -51,17 +51,17 @@ export const CHARACTER_SHEET_PDF_THEMES: Record<CharacterSheetPdfTheme, Characte
   light: {
     pageBackground: "#ffffff",
     cardBackground: "#f4f4f6",
-    raisedBackground: "#e9e9ec",
-    text: "#1a1a1d",
-    textMuted: "#56565c",
-    border: "#d7d7db",
-    footerText: "#56565c",
-    link: "#4e00de",
-    blue: "#00758c",
-    red: "#b81c1c",
-    pink: "#9a2a9a",
-    yellow: "#8a6100",
-    green: "#456e00",
+    raisedBackground: "#ebebef",
+    text: "#141417",
+    textMuted: "#5c5c62",
+    border: "#dcdce1",
+    footerText: "#5c5c62",
+    link: "#633bff",
+    blue: "#006aff",
+    red: "#f22b2b",
+    pink: "#ce4fff",
+    yellow: "#d46f00",
+    green: "#03a034",
     onAccentText: "#ffffff",
   },
 };

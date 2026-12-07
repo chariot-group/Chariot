@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { useCharacterSheetPdfExport } from "@/hooks/useCharacterSheetPdfExport";
 import type { CharacterSheetPdfTheme } from "@/lib/characterSheetPdf/themes";
 import { cn } from "@/lib/utils";
+import { readAppliedTheme } from "@/lib/theme";
 
 interface ExportCharacterSheetPdfDialogProps {
   character: Player | NPC | null;
@@ -38,9 +39,10 @@ export function ExportCharacterSheetPdfDialog({
   const [theme, setTheme] = React.useState<CharacterSheetPdfTheme>("dark");
   const { exportSheet, isExporting } = useCharacterSheetPdfExport({ sessionCode, playerName });
 
+  // Preselect the theme the app currently displays (FR-character-sheet-pdf-export, Interaction).
   React.useEffect(() => {
-    if (!open) {
-      setTheme("dark");
+    if (open) {
+      setTheme(readAppliedTheme());
     }
   }, [open]);
 

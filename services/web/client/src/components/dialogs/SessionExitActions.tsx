@@ -16,7 +16,7 @@ import { useState } from "react";
 
 /** Menu item mirrors the `destructive` button variant so both exit actions read the same. */
 const SESSION_EXIT_MENU_ITEM_CLASS =
-  "h-8 rounded-[13px] bg-destructive/60 px-3 font-medium text-white! data-highlighted:bg-destructive/80! data-highlighted:text-white! focus:bg-destructive/80! focus:text-white! *:[svg]:text-white!";
+  "h-8 rounded-[13px] bg-destructive-fill px-3 font-medium text-on-destructive! data-highlighted:bg-destructive-fill-hover! data-highlighted:text-on-destructive! focus:bg-destructive-fill-hover! focus:text-on-destructive! *:[svg]:text-on-destructive!";
 
 export type SessionExitLayout = "leave" | "closeWithLeaveMenu";
 
