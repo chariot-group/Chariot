@@ -90,9 +90,12 @@ const OUT_OF_SESSION_CONTENT_ID = "sidebar-out-of-session-characters";
 
 export default function CharactersWithoutGroupList() {
   const t = useTranslations("sidebar");
+  const pathname = usePathname();
   const { characters, linkedNpcs, unlinkedNpcs, loading, loadingMore, hasMore, loadMoreCharacters, error } =
     usePlayersWithoutGroup(10, {
       autoFetch: false,
+      // Page arrival reloads a list left without its NPCs (FR-sidebar-navigation).
+      reloadIncompleteOn: pathname ?? "",
     });
   const router = useRouter();
 
@@ -117,8 +120,6 @@ export default function CharactersWithoutGroupList() {
   const [npcPendingUnlink, setNpcPendingUnlink] = useState<NPC | null>(null);
   const [isLinkingNpc, setIsLinkingNpc] = useState(false);
   const { characterToExport, requestCharacterPdfExport, closeExportDialog } = useSidebarCharacterPdfExport();
-
-  const pathname = usePathname();
 
   const selectedCharacterId = pathname?.includes("/characters/")
     ? pathname.split("/characters/")[1]?.split("/")[0]?.split("?")[0]
