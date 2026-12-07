@@ -5,6 +5,17 @@ import { reportClientIssue } from "@/logger/reportClientIssue";
 import { getKeycloakInstance } from "@/lib/keycloakInstance";
 import { createDedupeInFlightGetAdapter } from "@/lib/http/dedupeInFlightGetAdapter";
 
+declare module "axios" {
+  interface AxiosRequestConfig {
+    /**
+     * Treat a 401 as a business error: no forced token refresh, no replay, no login redirect.
+     * Needed when the 401 is not about the access token (e.g. wrong current password,
+     * where a replay would trip the Keycloak quick-login lockout — FR-user-password-change).
+     */
+    skipAuthRetry?: boolean;
+  }
+}
+
 let loginRedirectInFlight = false;
 
 /** @deprecated Import from `@/lib/keycloakInstance`; kept for existing callers. */
@@ -96,7 +107,12 @@ const createApiClient = (): AxiosInstance => {
       };
       const keycloakInstance = getKeycloakInstance();
 
-      if (error.response?.status === 401 && !originalRequest._retry && keycloakInstance) {
+      if (
+        error.response?.status === 401 &&
+        !originalRequest.skipAuthRetry &&
+        !originalRequest._retry &&
+        keycloakInstance
+      ) {
         originalRequest._retry = true;
 
         try {

@@ -33,6 +33,7 @@ import { NewsletterService } from '@/resources/user/newsletter.service';
 import { IResponse } from '@/common/dtos/reponse.dto';
 import { ChangePasswordDto } from '@/resources/user/dto/change-password.dto';
 import { AddHistoryDto } from '@/resources/user/dto/add-history.dto';
+import { AddTokensInternalDto } from '@/resources/user/dto/add-tokens-internal.dto';
 import { SessionAccessService } from '@/common/session/session-access.service';
 
 @ApiExtraModels(
@@ -362,10 +363,15 @@ export class UserController {
   })
   @ApiResponse({ status: 200, description: 'Tokens added successfully' })
   @ApiResponse({
+    status: 400,
+    description:
+      'Invalid body – userId required, amount strictly positive integer',
+  })
+  @ApiResponse({
     status: 403,
     description: 'Forbidden – invalid internal secret',
   })
-  async addTokensInternal(@Body() body: { userId: string; amount: number }) {
+  async addTokensInternal(@Body() body: AddTokensInternalDto) {
     await this.userService.addTokens(body.userId, body.amount);
     return { message: `Added ${body.amount} tokens to user ${body.userId}` };
   }

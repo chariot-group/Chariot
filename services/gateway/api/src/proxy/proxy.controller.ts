@@ -1,6 +1,7 @@
 import { Controller, All, Req, Res, Logger, HttpException, HttpStatus } from "@nestjs/common";
 import { Request, Response } from "express";
-import { ProxyService } from "./proxy.service";
+import { ProxyService } from "@/proxy/proxy.service";
+import { hasInternalSegment } from "@/common/utils/internal-path.utils";
 
 type RawBodyRequest = Request & { rawBody?: Buffer };
 
@@ -13,7 +14,7 @@ const CORS_HEADERS = [
   "access-control-max-age",
 ];
 
-async function handleProxy(
+export async function handleProxy(
   req: Request,
   res: Response,
   serviceName: string,
@@ -24,6 +25,14 @@ async function handleProxy(
   try {
     if (req.method === "OPTIONS") {
       res.status(204).end();
+      return;
+    }
+
+    if (hasInternalSegment(req.originalUrl)) {
+      logger.warn(`Blocked internal route ${req.method} ${req.originalUrl.split("?", 1)[0]}`);
+      res
+        .status(HttpStatus.NOT_FOUND)
+        .json({ statusCode: HttpStatus.NOT_FOUND, message: "Not Found", error: "Not Found" });
       return;
     }
 

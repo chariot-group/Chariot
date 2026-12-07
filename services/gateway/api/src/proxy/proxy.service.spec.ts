@@ -1,10 +1,10 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { ProxyService } from "./proxy.service";
+import { ProxyService } from "@/proxy/proxy.service";
 import { HttpService } from "@nestjs/axios";
 import { of, throwError } from "rxjs";
 import { AxiosResponse } from "axios";
 import { BadRequestException } from "@nestjs/common";
-import { ServicesConfig } from "./services.config";
+import { ServicesConfig } from "@/proxy/services.config";
 import { GatewayMetricsService } from "@/metrics/gateway-metrics.service";
 
 describe("ProxyService", () => {
@@ -156,6 +156,35 @@ describe("ProxyService", () => {
       expect(callArgs.headers).not.toHaveProperty("connection");
       expect(callArgs.headers).not.toHaveProperty("content-length");
       expect(callArgs.headers).toHaveProperty("user-agent", "test");
+    });
+
+    it("should never relay the inter-service secret nor hop-by-hop headers, whatever their case", async () => {
+      const mockResponse: AxiosResponse = {
+        data: {},
+        status: 200,
+        statusText: "OK",
+        headers: {},
+        config: { headers: {} } as AxiosResponse["config"],
+      };
+
+      const requestSpy = jest.spyOn(httpService, "request").mockReturnValue(of(mockResponse));
+
+      await service.forward("adventure", "GET", "/user/me", null, {
+        "x-internal-service-secret": "leaked",
+        "X-Internal-Service-Secret": "leaked-too",
+        Host: "public.example",
+        Connection: "keep-alive",
+        authorization: "Bearer token",
+        "user-agent": "test",
+      });
+
+      const forwarded = requestSpy.mock.calls[0][0].headers as Record<string, string>;
+      const forwardedKeys = Object.keys(forwarded).map((key) => key.toLowerCase());
+      expect(forwardedKeys).not.toContain("x-internal-service-secret");
+      expect(forwardedKeys).not.toContain("host");
+      expect(forwardedKeys).not.toContain("connection");
+      expect(forwarded).toHaveProperty("authorization", "Bearer token");
+      expect(forwarded).toHaveProperty("user-agent", "test");
     });
 
     it("should handle errors from backend", async () => {

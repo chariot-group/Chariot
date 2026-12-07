@@ -143,6 +143,78 @@ export class KeycloakService {
   }
 
   /**
+   * Reads every realm user once (paged by 500) for admin lists. Throws when Keycloak cannot be read.
+   * An ID absent from the result is an account deleted in Keycloak.
+   * @see FR-admin-business-kpis (Acquired Accounts Drill-Down)
+   */
+  async listRealmUsers(): Promise<Map<string, UserRepresentation>> {
+    await this.authenticate();
+    const realm = this.configService.get<string>('KEYCLOAK_REALM', this.realm);
+    const pageSize = 500;
+    const result = new Map<string, UserRepresentation>();
+
+    for (let first = 0; ; first += pageSize) {
+      const users = await this.adminClient.users.find({
+        realm,
+        first,
+        max: pageSize,
+        briefRepresentation: true,
+      });
+      for (const user of users) {
+        if (user.id) {
+          result.set(user.id, user);
+        }
+      }
+      if (users.length < pageSize) {
+        return result;
+      }
+    }
+  }
+
+  /**
+   * Most recent `lastAccess` per user across the active sessions of every realm client.
+   * Throws when Keycloak cannot be read.
+   * @see FR-admin-business-kpis (Acquired Accounts Drill-Down)
+   */
+  async listLastSessionAccess(): Promise<Map<string, Date>> {
+    await this.authenticate();
+    const realm = this.configService.get<string>('KEYCLOAK_REALM', this.realm);
+    const pageSize = 500;
+    const result = new Map<string, Date>();
+
+    const stats = await this.adminClient.realms.getClientSessionStats({
+      realm,
+    });
+    for (const stat of stats) {
+      if (!stat.id || !(Number(stat.active) > 0)) {
+        continue;
+      }
+      for (let first = 0; ; first += pageSize) {
+        const sessions = await this.adminClient.clients.listSessions({
+          realm,
+          id: stat.id,
+          first,
+          max: pageSize,
+        });
+        for (const session of sessions) {
+          if (!session.userId || typeof session.lastAccess !== 'number') {
+            continue;
+          }
+          const current = result.get(session.userId);
+          if (!current || session.lastAccess > current.getTime()) {
+            result.set(session.userId, new Date(session.lastAccess));
+          }
+        }
+        if (sessions.length < pageSize) {
+          break;
+        }
+      }
+    }
+
+    return result;
+  }
+
+  /**
    * Verify user credentials and change password
    * @param keycloakId Keycloak user ID
    * @param username Username for authentication verification

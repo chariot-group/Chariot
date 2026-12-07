@@ -79,7 +79,16 @@ export class User {
   @Prop({ type: Date, required: false, default: null })
   lastLoginAt?: Date | null;
 
-  /** Last authenticated API call, written at most once per hour (FR-admin-user-directory). */
+  /**
+   * Last authenticated API call, written at most once per hour.
+   * @see FR-admin-user-directory, FR-admin-business-kpis (Acquired Accounts Drill-Down)
+   */
+  @ApiProperty({
+    example: '2026-12-01T10:00:00.000Z',
+    description: 'Last authenticated API call, written at most once per hour',
+    required: false,
+    nullable: true,
+  })
   @Prop({ type: Date, required: false, default: null })
   lastSeenAt?: Date | null;
 }
