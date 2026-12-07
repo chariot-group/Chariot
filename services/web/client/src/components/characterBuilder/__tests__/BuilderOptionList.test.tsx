@@ -186,14 +186,20 @@ describe("BuilderOptionList skill pastilles — FR-ruleset-character-builder (Sk
     expect(card(html, "perception")).toMatch(/<input[^>]*disabled=""/);
   });
 
-  it("edge: an option not advised stays selectable and shows its reason as a warning", () => {
+  it("edge: an option not advised stays selectable and shows its hint, not its warning", () => {
     const html = renderToStaticMarkup(
       <NextIntlClientProvider
         locale="fr"
         messages={messages}>
         <BuilderOptionList
           name="skills"
-          options={[{ ...skill("druid", "Druide"), warning: "13 en Sagesse conseillé pour multiclasser" }]}
+          options={[
+            {
+              ...skill("druid", "Druide"),
+              hint: "Caractéristique conseillée : Sagesse",
+              warning: "13 en Sagesse conseillé pour multiclasser",
+            },
+          ]}
           selected={[]}
           multiple={false}
           onChange={() => undefined}
@@ -201,8 +207,8 @@ describe("BuilderOptionList skill pastilles — FR-ruleset-character-builder (Sk
       </NextIntlClientProvider>,
     );
 
-    expect(card(html, "druid")).toContain("Avertissement : </span>13 en Sagesse conseillé pour multiclasser");
-    expect(card(html, "druid")).toContain("text-yellow");
+    expect(card(html, "druid")).toContain("Caractéristique conseillée : Sagesse");
+    expect(card(html, "druid")).not.toContain("conseillé pour multiclasser");
     expect(card(html, "druid")).not.toContain('disabled=""');
   });
 

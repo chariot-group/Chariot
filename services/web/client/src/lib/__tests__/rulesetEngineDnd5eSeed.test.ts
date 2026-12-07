@@ -461,15 +461,15 @@ describe("dnd5e-2014 level gains — FR-ruleset-character-builder (Fields: level
   const featureLabels = (result: BuilderEvaluation, level: number) =>
     gains(result, level)?.features.map((feature) => feature.label);
 
-  it("nominal: each level page starts with the class taking the level, then what it brings, before its choices", () => {
+  it("nominal: each level page starts with the class taking the level, its choices, then what it brings last", () => {
     const result = evaluate({ ...fighterAnswers, classLevels: 5 });
     const page2 = result.pages.find((page) => page.key === "level-up:2");
 
-    // « Multiclasser à ce niveau » (unchecked), the class (pre-filled), the gains right under it, then the other fields.
+    // « Multiclasser à ce niveau » (unchecked), the class (pre-filled), every choice, then the gains last.
     expect(page2?.fields[0]).toMatchObject({ id: "multiclass", type: "checkbox", value: false });
     expect(page2?.fields[1]).toMatchObject({ id: "levelClass", value: "fighter" });
-    expect(page2?.fields[2]).toMatchObject({ id: "levelGains", label: "Ce que tu gagnes au niveau 2" });
-    expect(page2?.fields.slice(3).map((field) => field.id)).not.toContain("levelClass");
+    expect(page2?.fields.at(-1)).toMatchObject({ id: "levelGains", label: "Ce que tu gagnes au niveau 2" });
+    expect(page2?.fields.slice(2).map((field) => field.id)).not.toContain("levelClass");
     expect(featureLabels(result, 2)).toEqual(["Fougue"]);
     expect(gains(result, 2)?.features[0].description).toBeTruthy();
     expect(gains(result, 2)?.facts).toEqual([{ id: "hitDie", label: "Dé de vie", format: "die", value: 10 }]);
@@ -494,13 +494,13 @@ describe("dnd5e-2014 level gains — FR-ruleset-character-builder (Fields: level
       levelChoices: { "3": { "fighter-subclass": ["champion"] } },
     });
 
-    // The class changed on the page: the gains right under it follow the chosen class.
+    // The class changed on the page: the gains at the bottom follow the chosen class.
     const page4 = result.pages.find((page) => page.key === "level-up:4");
-    expect(page4?.fields.slice(0, 3).map((field) => [field.id, field.value ?? null])).toEqual([
+    expect(page4?.fields.slice(0, 2).map((field) => [field.id, field.value ?? null])).toEqual([
       ["multiclass", true],
       ["levelClass", "rogue"],
-      ["levelGains", null],
     ]);
+    expect(page4?.fields.at(-1)?.id).toBe("levelGains");
     const rogue = gains(result, 4);
     expect(rogue?.entries.map(({ entry }) => entry.key)).toEqual(["rogue"]);
     const factIds = rogue?.entries[0].facts.map((fact) => fact.id);

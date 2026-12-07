@@ -52,8 +52,9 @@ generic state produces, or a `repeat.*` value other than `repeat.index`.
   `sheetSpellcasting`, `innateSpells`, `sheetInnateSpellcasting` and `sheetFeatSpellcasting` (see Spellcasting).
 - Level-up page values come from formulas read on the page: `levelClassLevel`, `levelHitDie`, `levelNewCantrips`,
   `levelNewSpells`, `levelMaxSpellLevel`.
-- Level-up pages start with a `levelGains` field (« Ce que tu gagnes au niveau N »): features attached on the page, the
-  class taken for the first time, and `config.facts` (proficiency bonus when it rises, hit die, highest spell level).
+- Level-up pages end with a `levelGains` field (« Ce que tu gagnes au niveau N »), after every choice: features attached
+  on the page, the class taken for the first time, and `config.facts` (proficiency bonus when it rises, hit die, highest
+  spell level).
 - In creation, the level pages leave skill grants to the Skills page (`levelChoices` `config.excludeOptionTypes`), so
   an expertise gained at level 3, 6 or 10 is chosen after the class skills; in `levelUp` mode they stay on the page.
 - `equipmentChoices` declares `config.optionSummaries` for `weapon` options: damage and attack computed like

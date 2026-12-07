@@ -63,9 +63,8 @@ describe("grouped creation pages — FR-ruleset-character-builder", () => {
     // Label and source on one line (same row height everywhere).
     expect(html).toMatch(/italic text-white">Perception<\/span><span[^>]*title="Elfe"[^>]*>Elfe<\/span>/);
     expect(html).toContain('data-mastery="2"');
-    // Not mastered: no pastille (an empty circle looked like a radio button), read « non maîtrisée ».
-    expect(html).not.toContain('data-mastery="0"');
-    expect(html).toContain('<span class="sr-only">non maîtrisée</span>');
+    // Not mastered: the empty sheet pastille, like everywhere else in the app, read « non maîtrisée ».
+    expect(html).toMatch(/alt="non maîtrisée"[^>]*data-mastery="0"/);
   });
 
   it("failure: a skill list without rows renders an empty list, no source line", () => {
@@ -108,7 +107,7 @@ describe("skills recap, read only — FR-ruleset-character-builder (Skills page:
     expect(row(html, "Athlétisme")).toContain(">Soldat</span>");
   });
 
-  it("edge: an expertise shows the level-2 pastille; a skill not mastered is muted, without pastille", () => {
+  it("edge: an expertise shows the level-2 pastille; a skill not mastered is muted, with the empty pastille", () => {
     const html = recap([
       { entry: skill("stealth", "Discrétion", "stealth"), level: 2, sources: ["Roublard"] },
       { entry: skill("arcana", "Arcanes", "arcana"), level: 0, sources: [] },
@@ -116,11 +115,11 @@ describe("skills recap, read only — FR-ruleset-character-builder (Skills page:
 
     expect(row(html, "Discrétion")).toContain('data-mastery="2"');
     expect(row(html, "Arcanes")).toContain('text-muted-foreground">Arcanes</span>');
-    expect(row(html, "Arcanes")).not.toContain("<img");
-    expect(row(html, "Arcanes")).toContain("non maîtrisée");
+    expect(row(html, "Arcanes")).toContain('data-mastery="0"');
+    expect(row(html, "Arcanes")).toContain('alt="non maîtrisée"');
   });
 
-  it("failure guard: no row has a hover style, a pointer cursor nor a focusable element", () => {
+  it("failure guard: every row has a pastille, and none has a hover style, a pointer cursor nor a focusable element", () => {
     const html = recap([
       { entry: skill("athletics", "Athlétisme", "athletics"), level: 1, sources: ["Soldat"] },
       { entry: skill("arcana", "Arcanes", "arcana"), level: 0, sources: [] },
@@ -128,5 +127,7 @@ describe("skills recap, read only — FR-ruleset-character-builder (Skills page:
     const list = html.slice(html.indexOf("<ul"), html.indexOf("</ul>"));
 
     expect(list).not.toMatch(/hover:|cursor-pointer|tabindex|<button|<input/);
+    expect(list.match(/<li/g)).toHaveLength(2);
+    expect(list.match(/data-mastery=/g)).toHaveLength(2);
   });
 });

@@ -11,8 +11,8 @@ import { getIconForValue } from "@/utils/global.utils";
 /**
  * `masteryList` (Skills page): every catalog entry of the configured type as a sheet row — icon, label, mastery
  * pastille — with where its mastery comes from. A read-only recap, said under the title (field `help`): the choices sit
- * in the grant cards of the page. A skill not mastered is muted and has no pastille (an empty circle looked like a
- * radio button); no row has a hover, a pointer or a focus stop.
+ * in the grant cards of the page. A skill not mastered is muted and shows the empty sheet pastille, like everywhere
+ * else in the app; no row has a hover, a pointer or a focus stop, so the pastille never reads as a radio button.
  * @see FR-ruleset-character-builder — Web builder UI (Skills page: read-only recap)
  */
 export function MasteryListField({ field, domId, embedded }: BuilderFieldProps) {
@@ -51,18 +51,14 @@ export function MasteryListField({ field, domId, embedded }: BuilderFieldProps) 
                   </span>
                 ) : null}
               </span>
-              {mastered ? (
-                <Image
-                  src={getIconForValue(level, "blue")}
-                  alt={t("masteryLevel", { level })}
-                  width={20}
-                  height={20}
-                  className="shrink-0"
-                  data-mastery={level}
-                />
-              ) : (
-                <span className="sr-only">{t("notMastered")}</span>
-              )}
+              <Image
+                src={getIconForValue(level, "blue")}
+                alt={mastered ? t("masteryLevel", { level }) : t("notMastered")}
+                width={20}
+                height={20}
+                className="shrink-0"
+                data-mastery={level}
+              />
             </li>
           );
         })}

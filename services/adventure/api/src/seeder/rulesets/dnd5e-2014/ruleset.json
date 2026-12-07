@@ -1,7 +1,7 @@
 {
   "key": "dnd5e-2014",
   "gameSystem": "DND_5E",
-  "version": 34,
+  "version": 35,
   "status": "published",
   "name": {
     "en": "Dungeons & Dragons 5e (2014)",
@@ -950,154 +950,6 @@
             }
           },
           {
-            "id": "levelGains",
-            "type": "levelGains",
-            "label": {
-              "en": "What you gain at level {repeat.index}",
-              "fr": "Ce que tu gagnes au niveau {repeat.index}",
-              "es": "Lo que ganas en el nivel {repeat.index}"
-            },
-            "from": "levelClass",
-            "config": {
-              "facts": [
-                {
-                  "id": "proficiencyBonus",
-                  "label": {
-                    "en": "Proficiency bonus",
-                    "fr": "Bonus de maîtrise",
-                    "es": "Bonificador de competencia"
-                  },
-                  "format": "bonus",
-                  "value": {
-                    "+": [
-                      2,
-                      {
-                        "/": [
-                          {
-                            "-": [
-                              {
-                                "-": [
-                                  {
-                                    "var": "repeat.index"
-                                  },
-                                  1
-                                ]
-                              },
-                              {
-                                "%": [
-                                  {
-                                    "-": [
-                                      {
-                                        "var": "repeat.index"
-                                      },
-                                      1
-                                    ]
-                                  },
-                                  4
-                                ]
-                              }
-                            ]
-                          },
-                          4
-                        ]
-                      }
-                    ]
-                  },
-                  "previous": {
-                    "+": [
-                      2,
-                      {
-                        "/": [
-                          {
-                            "-": [
-                              {
-                                "-": [
-                                  {
-                                    "var": "repeat.index"
-                                  },
-                                  2
-                                ]
-                              },
-                              {
-                                "%": [
-                                  {
-                                    "-": [
-                                      {
-                                        "var": "repeat.index"
-                                      },
-                                      2
-                                    ]
-                                  },
-                                  4
-                                ]
-                              }
-                            ]
-                          },
-                          4
-                        ]
-                      }
-                    ]
-                  }
-                },
-                {
-                  "id": "hitDie",
-                  "label": {
-                    "en": "Hit die",
-                    "fr": "Dé de vie",
-                    "es": "Dado de golpe"
-                  },
-                  "format": "die",
-                  "value": {
-                    "var": "levelHitDie"
-                  }
-                },
-                {
-                  "id": "maxSpellLevel",
-                  "label": {
-                    "en": "Highest spell level",
-                    "fr": "Niveau de sort maximal",
-                    "es": "Nivel máximo de conjuro"
-                  },
-                  "format": "value",
-                  "value": {
-                    "if": [
-                      {
-                        ">": [
-                          {
-                            "var": "levelMaxSpellLevel"
-                          },
-                          0
-                        ]
-                      },
-                      {
-                        "var": "levelMaxSpellLevel"
-                      },
-                      null
-                    ]
-                  },
-                  "previous": {
-                    "var": [
-                      {
-                        "cat": [
-                          "levelSpellcasting.maxSpellLevelByLevel.",
-                          {
-                            "-": [
-                              {
-                                "var": "levelClassLevel"
-                              },
-                              2
-                            ]
-                          }
-                        ]
-                      },
-                      0
-                    ]
-                  }
-                }
-              ]
-            }
-          },
-          {
             "id": "hitPoints",
             "type": "number",
             "label": {
@@ -1471,6 +1323,154 @@
             },
             "spellGroup": {
               "var": "levelClass"
+            }
+          },
+          {
+            "id": "levelGains",
+            "type": "levelGains",
+            "label": {
+              "en": "What you gain at level {repeat.index}",
+              "fr": "Ce que tu gagnes au niveau {repeat.index}",
+              "es": "Lo que ganas en el nivel {repeat.index}"
+            },
+            "from": "levelClass",
+            "config": {
+              "facts": [
+                {
+                  "id": "proficiencyBonus",
+                  "label": {
+                    "en": "Proficiency bonus",
+                    "fr": "Bonus de maîtrise",
+                    "es": "Bonificador de competencia"
+                  },
+                  "format": "bonus",
+                  "value": {
+                    "+": [
+                      2,
+                      {
+                        "/": [
+                          {
+                            "-": [
+                              {
+                                "-": [
+                                  {
+                                    "var": "repeat.index"
+                                  },
+                                  1
+                                ]
+                              },
+                              {
+                                "%": [
+                                  {
+                                    "-": [
+                                      {
+                                        "var": "repeat.index"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          },
+                          4
+                        ]
+                      }
+                    ]
+                  },
+                  "previous": {
+                    "+": [
+                      2,
+                      {
+                        "/": [
+                          {
+                            "-": [
+                              {
+                                "-": [
+                                  {
+                                    "var": "repeat.index"
+                                  },
+                                  2
+                                ]
+                              },
+                              {
+                                "%": [
+                                  {
+                                    "-": [
+                                      {
+                                        "var": "repeat.index"
+                                      },
+                                      2
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          },
+                          4
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "hitDie",
+                  "label": {
+                    "en": "Hit die",
+                    "fr": "Dé de vie",
+                    "es": "Dado de golpe"
+                  },
+                  "format": "die",
+                  "value": {
+                    "var": "levelHitDie"
+                  }
+                },
+                {
+                  "id": "maxSpellLevel",
+                  "label": {
+                    "en": "Highest spell level",
+                    "fr": "Niveau de sort maximal",
+                    "es": "Nivel máximo de conjuro"
+                  },
+                  "format": "value",
+                  "value": {
+                    "if": [
+                      {
+                        ">": [
+                          {
+                            "var": "levelMaxSpellLevel"
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "var": "levelMaxSpellLevel"
+                      },
+                      null
+                    ]
+                  },
+                  "previous": {
+                    "var": [
+                      {
+                        "cat": [
+                          "levelSpellcasting.maxSpellLevelByLevel.",
+                          {
+                            "-": [
+                              {
+                                "var": "levelClassLevel"
+                              },
+                              2
+                            ]
+                          }
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                }
+              ]
             }
           }
         ],

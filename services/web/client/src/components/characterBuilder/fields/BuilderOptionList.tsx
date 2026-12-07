@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import Image from "next/image";
-import { Info, TriangleAlert } from "lucide-react";
+import { Info } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SKILL_ICONS } from "@/components/character/skillIcons";
 import { EntryFactCells } from "@/components/characterBuilder/fields/EntryFactCells";
@@ -27,7 +27,8 @@ const SKILL_ACCENT = "blue";
  * `mastery` level (blue) with the label in italics, like a mastered sheet skill. Order: icon · label · pastille · ⓘ
  * (the state next to the name, the ⓘ always last).
  * An option already `acquired` from another source (a known language, a mastered skill) is shown chosen and locked,
- * with its source, so it cannot be picked twice. An option not advised (`warning`) stays selectable and shows why.
+ * with its source, so it cannot be picked twice. An option not advised (`warning`) stays selectable and
+ * keeps its hint: the advice is only reported once chosen.
  * An option `summary` (computed for the character, e.g. « 1d8 + 3 · Tranchant · +5 au toucher », « 14 (+2) → 16 (+3) »)
  * is shown under its label; its arrow is read « passe à » by screen readers.
  * Options with a `section` (parent entry, e.g. tool categories) are grouped under sub-headings when there are two
@@ -178,19 +179,7 @@ export function BuilderOptionList({
                 {t("alreadyAcquired", { sources: acquiredBy!.join(", ") })}
               </span>
             ) : null}
-            {option.warning && !option.disabledReason ? (
-              // Selectable but not advised (multiclass prerequisite): a warning, never color only.
-              <span className="flex items-start gap-1 text-xs font-normal not-italic text-yellow">
-                <TriangleAlert
-                  className="mt-0.5 size-3 shrink-0"
-                  aria-hidden="true"
-                />
-                <span>
-                  <span className="sr-only">{t("warning")} : </span>
-                  {option.warning}
-                </span>
-              </span>
-            ) : (option.disabledReason ?? option.hint) ? (
+            {(option.disabledReason ?? option.hint) ? (
               <span className="block text-xs font-normal not-italic text-muted-foreground">
                 {option.disabledReason ?? option.hint}
               </span>
