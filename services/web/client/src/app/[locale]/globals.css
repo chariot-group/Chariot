@@ -56,6 +56,82 @@
   --color-pink-hover: var(--pink-hover);
   --color-yellow-hover: var(--yellow-hover);
   --color-green-hover: var(--green-hover);
+  /*
+   * Light theme (FR-frontend-design, "Color theme"): every value below is a variable so the
+   * `:root[data-theme="light"]` block re-themes the views without touching their classes.
+   * - `white` is the max-contrast neutral (white in dark, ink in light): text-white, bg-white/10, border-white/20 flip.
+   * - `on-white`: text on a `bg-white` fill (black in dark, white in light).
+   * - `static-white` stays white in both themes (QR code, health bar track, text on photos).
+   */
+  --color-white: var(--ink);
+  --color-on-white: var(--on-white);
+  --color-static-white: #f7f7f7;
+  --color-primary-button-hover: var(--primary-button-hover);
+  /*
+   * Colored fills: one text color for every colored fill (`on-accent`: black in dark, white in light).
+   * Domain colors are one value each, used for text and fills alike.
+   */
+  --color-on-accent: var(--on-accent);
+  /* Page action bar divider: discreet in dark, black (like frames) in light */
+  --color-layout-divider: var(--layout-divider);
+  --color-on-destructive: #ffffff;
+  --color-destructive-fill: var(--destructive-fill);
+  --color-destructive-fill-hover: var(--destructive-fill-hover);
+  /* Tailwind palette shades tuned for dark surfaces, used as text: darker shade in light */
+  --text-color-amber-100: var(--palette-text-amber-100, oklch(96.2% 0.059 95.617));
+  --text-color-amber-400: var(--palette-text-amber-400, oklch(82.8% 0.189 84.429));
+  --text-color-blue-300: var(--palette-text-blue-300, oklch(80.9% 0.105 251.813));
+  --text-color-blue-400: var(--palette-text-blue-400, oklch(70.7% 0.165 254.624));
+  --text-color-cyan-100: var(--palette-text-cyan-100, oklch(95.6% 0.045 203.388));
+  --text-color-emerald-300: var(--palette-text-emerald-300, oklch(84.5% 0.143 164.978));
+  --text-color-fuchsia-100: var(--palette-text-fuchsia-100, oklch(95.2% 0.037 318.852));
+  --text-color-green-400: var(--palette-text-green-400, oklch(79.2% 0.209 151.711));
+  --text-color-green-500: var(--palette-text-green-500, oklch(72.3% 0.219 149.579));
+  --text-color-green-600: var(--palette-text-green-600, oklch(62.7% 0.194 149.214));
+  --text-color-indigo-100: var(--palette-text-indigo-100, oklch(93% 0.034 272.788));
+  --text-color-lime-100: var(--palette-text-lime-100, oklch(96.7% 0.067 122.328));
+  --text-color-orange-100: var(--palette-text-orange-100, oklch(95.4% 0.038 75.164));
+  --text-color-orange-400: var(--palette-text-orange-400, oklch(75% 0.183 55.934));
+  --text-color-orange-600: var(--palette-text-orange-600, oklch(64.6% 0.222 41.116));
+  --text-color-pink-100: var(--palette-text-pink-100, oklch(94.8% 0.028 342.258));
+  --text-color-purple-50: var(--palette-text-purple-50, oklch(97.7% 0.014 308.299));
+  --text-color-red-100: var(--palette-text-red-100, oklch(93.6% 0.032 17.717));
+  --text-color-red-400: var(--palette-text-red-400, oklch(70.4% 0.191 22.216));
+  --text-color-red-500: var(--palette-text-red-500, oklch(63.7% 0.237 25.331));
+  --text-color-sky-100: var(--palette-text-sky-100, oklch(95.1% 0.026 236.824));
+  --text-color-slate-100: var(--palette-text-slate-100, oklch(96.8% 0.007 247.896));
+  --text-color-stone-100: var(--palette-text-stone-100, oklch(97% 0.001 106.424));
+  --text-color-violet-100: var(--palette-text-violet-100, oklch(94.3% 0.029 294.588));
+  --text-color-yellow-100: var(--palette-text-yellow-100, oklch(97.3% 0.071 103.193));
+  --text-color-yellow-400: var(--palette-text-yellow-400, oklch(85.2% 0.199 91.936));
+  --text-color-yellow-50: var(--palette-text-yellow-50, oklch(98.7% 0.026 102.212));
+  --text-color-zinc-100: var(--palette-text-zinc-100, oklch(96.7% 0.001 286.375));
+  /*
+   * Opacity scale (`/50` modifiers and `opacity-*`): N% in dark; in light a compensated curve
+   * (1 - (1 - a)^1.35) so translucent ink on white keeps the contrast translucent white has on dark.
+   */
+  --opacity-5: var(--alpha-5, 5%);
+  --opacity-8: var(--alpha-8, 8%);
+  --opacity-10: var(--alpha-10, 10%);
+  --opacity-12: var(--alpha-12, 12%);
+  --opacity-15: var(--alpha-15, 15%);
+  --opacity-20: var(--alpha-20, 20%);
+  --opacity-25: var(--alpha-25, 25%);
+  --opacity-30: var(--alpha-30, 30%);
+  --opacity-35: var(--alpha-35, 35%);
+  --opacity-40: var(--alpha-40, 40%);
+  --opacity-45: var(--alpha-45, 45%);
+  --opacity-50: var(--alpha-50, 50%);
+  --opacity-55: var(--alpha-55, 55%);
+  --opacity-60: var(--alpha-60, 60%);
+  --opacity-65: var(--alpha-65, 65%);
+  --opacity-70: var(--alpha-70, 70%);
+  --opacity-75: var(--alpha-75, 75%);
+  --opacity-80: var(--alpha-80, 80%);
+  --opacity-85: var(--alpha-85, 85%);
+  --opacity-88: var(--alpha-88, 88%);
+  --opacity-90: var(--alpha-90, 90%);
+  --opacity-95: var(--alpha-95, 95%);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -120,16 +196,16 @@
   /* Menus, dropdowns, selects, popovers share the card surface */
   --popover: var(--card);
   --popover-foreground: #b7b7bb;
-  --primary: #4e00de;
+  --primary: #9362ff;
   --primary-foreground: #f7f7f7;
-  /* Same violet, lightened for text and icons on dark surfaces (>= 5:1 on every surface level) -> `text-primary-light` */
-  --primary-light: #a98bff;
-  --secondary: #aa00ff;
-  --secondary-foreground: #4e00de;
-  --muted: #aa00ff;
+  /* Violet for text and icons -> `text-primary-light` (currently the same value as `--primary`) */
+  --primary-light: var(--primary);
+  --secondary: var(--accent);
+  --secondary-foreground: var(--primary);
+  --muted: var(--accent);
   --muted-foreground: #98989c;
-  --accent: #aa00ff;
-  --accent-foreground: #4e00de;
+  --accent: #c937ff;
+  --accent-foreground: var(--primary);
   --destructive: #ff2d2d;
   /* Minor separators and default `border` */
   --border: #353538;
@@ -143,22 +219,33 @@
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar-foreground: #b7b7bb;
-  --sidebar-primary: #4e00de;
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: #f7f7f7;
-  --sidebar-accent: #aa00ff;
-  --sidebar-accent-foreground: #4e00de;
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--primary);
   --sidebar-border: #353538;
   --sidebar-ring: #a4a4a8;
-  --blue: #61ebff;
+  --blue: #17d0ff;
   --green: #9ae201;
   --red: #ff2d2d;
-  --pink: #ffadff;
+  --pink: #e875ff;
   --yellow: #ffc400;
   --white: #f7f7f7;
   --gray: #27272b;
   --gray-middle-light: #1f1f22;
   --gray-light: #d7d7db;
-  --purple: #4e00de;
+  --purple: var(--primary);
+
+  /* Max-contrast neutral (`text-white`, `bg-white/10`…) and text on fills: see @theme inline */
+  --ink: #ffffff;
+  --on-white: #000000;
+  --on-accent: #000000;
+  --layout-divider: color-mix(in oklab, var(--ink) 10%, transparent);
+  /* Destructive button: translucent red in dark, solid red in light */
+  --destructive-fill: color-mix(in oklab, var(--destructive) 60%, transparent);
+  --destructive-fill-hover: color-mix(in oklab, var(--destructive) 80%, transparent);
+  /* Primary (white) button hover */
+  --primary-button-hover: var(--color-gray-300);
 
   /* Colored button hovers: same hue mixed with white (lighter, contrast with dark text increases) */
   --primary-hover: color-mix(in oklab, var(--primary), white 15%);
@@ -178,6 +265,116 @@
   --toastify-font-family: "Inter Tight", sans-serif;
   --toastify-text-color-light: var(--foreground);
   --toastify-toast-bd-radius: var(--radius);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  /* Surface ladder (light -> darker): background < card/popover < gray-middle-light < gray */
+  --background: #ffffff;
+  --foreground: #3c3c41;
+  --card: #f4f4f6;
+  --card-foreground: #141417;
+  --popover-foreground: #3c3c41;
+  /* Colors: one value per hue, used for text and fills. White text on every colored fill. */
+  --primary: #633bff;
+  --primary-light: var(--primary);
+  --primary-foreground: #ffffff;
+  --purple: var(--primary);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --secondary: var(--accent);
+  --secondary-foreground: var(--primary);
+  --muted: var(--accent);
+  --accent: #cd33ed;
+  --accent-foreground: var(--primary);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--primary);
+  --blue: #006aff;
+  --green: #03a034;
+  --red: #f22b2b;
+  --pink: #ce4fff;
+  --yellow: #d46f00;
+  --destructive: var(--red);
+  --on-accent: #ffffff;
+  --destructive-fill: var(--destructive);
+  --destructive-fill-hover: var(--red-hover);
+  /* Hovers get darker (white text contrast increases) */
+  --primary-hover: color-mix(in oklab, var(--primary), black 15%);
+  --blue-hover: color-mix(in oklab, var(--blue), black 15%);
+  --red-hover: color-mix(in oklab, var(--red), black 15%);
+  --pink-hover: color-mix(in oklab, var(--pink), black 15%);
+  --yellow-hover: color-mix(in oklab, var(--yellow), black 15%);
+  --green-hover: color-mix(in oklab, var(--green), black 15%);
+  --muted-foreground: #5c5c62;
+  --border: #dcdce1;
+  /* Structural borders (layout, modals, menus) are black, like they are white in dark */
+  --frame: #141417;
+  --layout-divider: var(--frame);
+  --input: #d0d0d6;
+  --ring: #6c6c73;
+  --sidebar-foreground: #3c3c41;
+  --sidebar-border: #dcdce1;
+  --sidebar-ring: #6c6c73;
+  --white: #141417;
+  --ink: #141417;
+  --on-white: #ffffff;
+  --gray: #e2e2e7;
+  --gray-middle-light: #ebebef;
+  --gray-light: #2c2c30;
+  --primary-button-hover: #3c3c41;
+  --scrollbar-track: rgb(0 0 0 / 0.05);
+  --scrollbar-thumb: var(--color-gray-400);
+  --scrollbar-thumb-hover: var(--color-gray-500);
+  --palette-text-amber-100: oklch(47.3% 0.137 46.201);
+  --palette-text-amber-400: oklch(47.3% 0.137 46.201);
+  --palette-text-blue-300: oklch(42.4% 0.199 265.638);
+  --palette-text-blue-400: oklch(42.4% 0.199 265.638);
+  --palette-text-cyan-100: oklch(45% 0.085 224.283);
+  --palette-text-emerald-300: oklch(43.2% 0.095 166.913);
+  --palette-text-fuchsia-100: oklch(45.2% 0.211 324.591);
+  --palette-text-green-400: oklch(44.8% 0.119 151.328);
+  --palette-text-green-500: oklch(44.8% 0.119 151.328);
+  --palette-text-green-600: oklch(44.8% 0.119 151.328);
+  --palette-text-indigo-100: oklch(39.8% 0.195 277.366);
+  --palette-text-lime-100: oklch(45.3% 0.124 130.933);
+  --palette-text-orange-100: oklch(47% 0.157 37.304);
+  --palette-text-orange-400: oklch(47% 0.157 37.304);
+  --palette-text-orange-600: oklch(47% 0.157 37.304);
+  --palette-text-pink-100: oklch(45.9% 0.187 3.815);
+  --palette-text-purple-50: oklch(43.8% 0.218 303.724);
+  --palette-text-red-100: oklch(44.4% 0.177 26.899);
+  --palette-text-red-400: oklch(44.4% 0.177 26.899);
+  --palette-text-red-500: oklch(44.4% 0.177 26.899);
+  --palette-text-sky-100: oklch(44.3% 0.11 240.79);
+  --palette-text-slate-100: oklch(27.9% 0.041 260.031);
+  --palette-text-stone-100: oklch(26.8% 0.007 34.298);
+  --palette-text-violet-100: oklch(43.2% 0.232 292.759);
+  --palette-text-yellow-100: oklch(47.6% 0.114 61.907);
+  --palette-text-yellow-400: oklch(47.6% 0.114 61.907);
+  --palette-text-yellow-50: oklch(47.6% 0.114 61.907);
+  --palette-text-zinc-100: oklch(27.4% 0.006 286.033);
+  --alpha-5: 7%;
+  --alpha-8: 11%;
+  --alpha-10: 13%;
+  --alpha-12: 16%;
+  --alpha-15: 20%;
+  --alpha-20: 26%;
+  --alpha-25: 32%;
+  --alpha-30: 38%;
+  --alpha-35: 44%;
+  --alpha-40: 50%;
+  --alpha-45: 55%;
+  --alpha-50: 61%;
+  --alpha-55: 66%;
+  --alpha-60: 71%;
+  --alpha-65: 76%;
+  --alpha-70: 80%;
+  --alpha-75: 85%;
+  --alpha-80: 89%;
+  --alpha-85: 92%;
+  --alpha-88: 94%;
+  --alpha-90: 96%;
+  --alpha-95: 98%;
 }
 
 /* Surcharger le positionnement du toast en mobile */
@@ -344,4 +541,9 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Light theme: `brightness-0 invert` paints an <img> icon white; without the invert it renders in ink */
+:root[data-theme="light"] .brightness-0.invert {
+  --tw-invert: invert(0%);
 }

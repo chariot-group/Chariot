@@ -385,7 +385,10 @@ function SessionLobbyCopyActions({
           {codeCopyState === "loading" && <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />}
           {codeCopyState === "success" && <Check className="h-3.5 w-3.5 shrink-0" />}
           {codeCopyState === "idle" && <Copy className="h-3.5 w-3.5 shrink-0" />}
-          <StableLabel label={copyLabel} alternates={copyLabels} />
+          <StableLabel
+            label={copyLabel}
+            alternates={copyLabels}
+          />
         </Button>
         <Tooltip>
           <TooltipTrigger asChild>
@@ -425,7 +428,11 @@ function SessionLobbyCopyActions({
         {codeCopyState === "loading" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
         {codeCopyState === "success" && <Check className="h-3.5 w-3.5" />}
         {codeCopyState === "idle" && <Copy className="h-3.5 w-3.5" />}
-        <StableLabel label={copyLabel} alternates={copyLabels} className="hidden sm:grid" />
+        <StableLabel
+          label={copyLabel}
+          alternates={copyLabels}
+          className="hidden sm:grid"
+        />
       </Button>
       <Tooltip>
         <TooltipTrigger asChild>
@@ -578,7 +585,7 @@ function SessionLobbyQrSection({
       )}
       aria-label={t("sessionCode.qrCodeAriaLabel")}>
       {showHeading && <h2 className="self-start text-sm font-bold sm:text-base">{t("sessionCode.qrCodeHeading")}</h2>}
-      <div className="shrink-0 rounded border border-border bg-white p-1.5 sm:p-2">
+      <div className="shrink-0 rounded border border-border bg-static-white p-1.5 sm:p-2">
         <QRCodeSVG
           value={joinUrl}
           size={pixelSize}

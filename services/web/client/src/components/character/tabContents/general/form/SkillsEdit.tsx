@@ -1,26 +1,8 @@
 import { Controller, UseFormReturn, FieldValues } from "react-hook-form";
-import Image from "next/image";
+import { MasteryIcon } from "@/components/character/StatIcons";
 import { useTranslations } from "next-intl";
-import { calculateSkillBonus, getIconForValue } from "@/utils/global.utils";
-import {
-  User2Icon,
-  Sparkles,
-  Footprints,
-  VenetianMask,
-  PawPrint,
-  LockKeyhole,
-  Notebook,
-  Brain,
-  CircleQuestionMark,
-  CrossIcon,
-  Sprout,
-  Eye,
-  MessageSquare,
-  Church,
-  MicVocal,
-  TreePine,
-  Drama,
-} from "lucide-react";
+import { calculateSkillBonus } from "@/utils/global.utils";
+import { SKILL_ICONS } from "@/components/character/skillIcons";
 
 interface SkillsEditProps {
   form: UseFormReturn<FieldValues>;
@@ -35,53 +17,47 @@ interface SkillConfig {
   key: string;
   translationKey: string;
   abilityKey: AbilityKey;
-  icon: React.ReactElement;
 }
 
 const skillsConfig: SkillConfig[] = [
-  { key: "acrobatics", translationKey: "acrobatics", abilityKey: "dexterity", icon: <User2Icon aria-hidden="true" /> },
-  { key: "arcana", translationKey: "arcana", abilityKey: "intelligence", icon: <Sparkles aria-hidden="true" /> },
-  { key: "athletics", translationKey: "athletics", abilityKey: "strength", icon: <Footprints aria-hidden="true" /> },
-  { key: "stealth", translationKey: "stealth", abilityKey: "dexterity", icon: <VenetianMask aria-hidden="true" /> },
+  { key: "acrobatics", translationKey: "acrobatics", abilityKey: "dexterity" },
+  { key: "arcana", translationKey: "arcana", abilityKey: "intelligence" },
+  { key: "athletics", translationKey: "athletics", abilityKey: "strength" },
+  { key: "stealth", translationKey: "stealth", abilityKey: "dexterity" },
   {
     key: "animalHandling",
     translationKey: "animalHandling",
     abilityKey: "wisdom",
-    icon: <PawPrint aria-hidden="true" />,
   },
   {
     key: "sleightHand",
     translationKey: "sleightHand",
     abilityKey: "dexterity",
-    icon: <LockKeyhole aria-hidden="true" />,
   },
-  { key: "history", translationKey: "history", abilityKey: "intelligence", icon: <Notebook aria-hidden="true" /> },
+  { key: "history", translationKey: "history", abilityKey: "intelligence" },
   {
     key: "intimidation",
     translationKey: "intimidation",
     abilityKey: "charisma",
-    icon: <User2Icon aria-hidden="true" />,
   },
-  { key: "insight", translationKey: "insight", abilityKey: "wisdom", icon: <Brain aria-hidden="true" /> },
+  { key: "insight", translationKey: "insight", abilityKey: "wisdom" },
   {
     key: "investigation",
     translationKey: "investigation",
     abilityKey: "intelligence",
-    icon: <CircleQuestionMark aria-hidden="true" />,
   },
-  { key: "medicine", translationKey: "medicine", abilityKey: "wisdom", icon: <CrossIcon aria-hidden="true" /> },
-  { key: "nature", translationKey: "nature", abilityKey: "intelligence", icon: <Sprout aria-hidden="true" /> },
-  { key: "perception", translationKey: "perception", abilityKey: "wisdom", icon: <Eye aria-hidden="true" /> },
+  { key: "medicine", translationKey: "medicine", abilityKey: "wisdom" },
+  { key: "nature", translationKey: "nature", abilityKey: "intelligence" },
+  { key: "perception", translationKey: "perception", abilityKey: "wisdom" },
   {
     key: "persuasion",
     translationKey: "persuasion",
     abilityKey: "charisma",
-    icon: <MessageSquare aria-hidden="true" />,
   },
-  { key: "religion", translationKey: "religion", abilityKey: "intelligence", icon: <Church aria-hidden="true" /> },
-  { key: "performance", translationKey: "performance", abilityKey: "charisma", icon: <MicVocal aria-hidden="true" /> },
-  { key: "survival", translationKey: "survival", abilityKey: "wisdom", icon: <TreePine aria-hidden="true" /> },
-  { key: "deception", translationKey: "deception", abilityKey: "charisma", icon: <Drama aria-hidden="true" /> },
+  { key: "religion", translationKey: "religion", abilityKey: "intelligence" },
+  { key: "performance", translationKey: "performance", abilityKey: "charisma" },
+  { key: "survival", translationKey: "survival", abilityKey: "wisdom" },
+  { key: "deception", translationKey: "deception", abilityKey: "charisma" },
 ];
 
 /** Mastery levels already stored on the sheet that require the half-proficiency / expertise toggles. */
@@ -140,7 +116,8 @@ export default function SkillsEdit({ form, accentColor, enableHalfProficiency, e
 
   return (
     <div className="grid flex-1 content-between grid-cols-1 @sm:grid-cols-2 @xl:grid-cols-3 gap-2">
-      {skillsConfig.map(({ key, translationKey, abilityKey, icon }) => {
+      {skillsConfig.map(({ key, translationKey, abilityKey }) => {
+        const SkillIcon = SKILL_ICONS[key];
         const masteryLevel = form.watch(`stats.masteries.${key}`) || 0;
         const proficiencyBonus = form.watch("stats.proficiencyBonus") || 2;
         const abilityScore = form.watch(`stats.abilityScores.${abilityKey}`) || 10;
@@ -160,18 +137,15 @@ export default function SkillsEdit({ form, accentColor, enableHalfProficiency, e
                 <div className="p-2 hover:bg-gray-middle-light/50 transition-colors cursor-pointer">
                   <div className="text-sm flex items-center justify-between gap-2">
                     <div className="flex items-center min-w-0 flex-1 gap-2">
-                      <span className="shrink-0">{icon}</span>
+                      <span className="shrink-0">{SkillIcon ? <SkillIcon aria-hidden="true" /> : null}</span>
                       <span className={`truncate ${isActive && "italic"}`}>{t(`skillNames.${translationKey}`)}</span>
                     </div>
                     <div className="flex items-center gap-2 shrink-0 justify-end">
                       <span className="font-bold shrink-0">{skillBonus >= 0 ? `+${skillBonus}` : `${skillBonus}`}</span>
-                      <Image
-                        src={getIconForValue(masteryLevel, accentColor)}
-                        alt={t("masteryLevelIcon", { level: masteryLevel })}
-                        width={20}
-                        height={20}
-                        className="shrink-0"
-                        aria-hidden="true"
+                      <MasteryIcon
+                        level={masteryLevel}
+                        accentColor={accentColor}
+                        size={20}
                       />
                     </div>
                   </div>

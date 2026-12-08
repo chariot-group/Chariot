@@ -2671,7 +2671,7 @@
           },
           "firstname": {
             "type": "string",
-            "example": "Aragorn"
+            "example": "Brannok"
           },
           "lastname": {
             "type": "string",
@@ -3702,7 +3702,7 @@
         "properties": {
           "firstname": {
             "type": "string",
-            "example": "Aragorn"
+            "example": "Brannok"
           },
           "lastname": {
             "type": "string",
@@ -4203,7 +4203,7 @@
           },
           "firstname": {
             "type": "string",
-            "example": "Aragorn"
+            "example": "Brannok"
           },
           "lastname": {
             "type": "string",
@@ -4702,7 +4702,7 @@
         "properties": {
           "firstname": {
             "type": "string",
-            "example": "Aragorn"
+            "example": "Brannok"
           },
           "lastname": {
             "type": "string",
@@ -4825,7 +4825,7 @@
           },
           "firstname": {
             "type": "string",
-            "example": "Aragorn"
+            "example": "Brannok"
           },
           "lastname": {
             "type": "string",

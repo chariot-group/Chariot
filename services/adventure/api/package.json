@@ -25,6 +25,7 @@
     "seed:clean": "ts-node -r tsconfig-paths/register src/seeder/runner/seeder.ts --clean",
     "users:names-cleanup": "ts-node -r tsconfig-paths/register src/scripts/user-names-cleanup/run-user-names-cleanup.ts",
     "users:email-verification-reset": "ts-node -r tsconfig-paths/register src/scripts/email-verification-reset/run-email-verification-reset.ts",
+    "ruleset:import": "ts-node -r tsconfig-paths/register src/seeder/rulesets/import-rulesets.ts",
     "format": "prettier --write .",
     "swagger:generate": "ts-node -r tsconfig-paths/register src/swagger-generator.ts"
   },

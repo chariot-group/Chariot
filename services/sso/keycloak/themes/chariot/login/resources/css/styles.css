@@ -1,3 +1,50 @@
+/*
+ * Color tokens (FR-frontend-design, Color theme). `data-theme` is set on <html> by the inline
+ * script in template.ftl before the first paint (Dark by default).
+ * Both blocks mirror the app tokens in services/web/client/src/app/[locale]/globals.css
+ * (`:root` and `:root[data-theme="light"]`), named in the comments: report any change of
+ * those tokens here (design.md, section 2).
+ */
+:root {
+  color-scheme: dark;
+  --kc-page: #0c0c0f;              /* --background */
+  --kc-card: #17171a;              /* --card */
+  --kc-card-shadow: 0 0 0 1px rgb(255 255 255 / 0.04), 0 24px 64px rgb(0 0 0 / 0.65);
+  --kc-input: #1f1f22;             /* --gray-middle-light */
+  --kc-input-border: #353538;      /* --input */
+  --kc-text: #f7f7f7;              /* --card-foreground */
+  --kc-muted: #98989c;             /* --muted-foreground */
+  --kc-accent: #9362ff;            /* --primary */
+  --kc-accent-hover: color-mix(in oklab, #9362ff, white 15%); /* --primary-hover */
+  --kc-on-accent: #f7f7f7;         /* --primary-foreground */
+  --kc-secondary: #1f1f22;         /* secondary button: --gray-middle-light */
+  --kc-secondary-hover: #27272b;   /* --gray */
+  --kc-danger: #ff2d2d;            /* --red */
+  --kc-danger-tint: color-mix(in srgb, #ff2d2d 10%, transparent);
+  --kc-success: #9ae201;           /* --green */
+  --kc-success-tint: color-mix(in srgb, #9ae201 10%, transparent);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --kc-page: #ffffff;              /* --background */
+  --kc-card: #f4f4f6;              /* --card */
+  --kc-card-shadow: 0 0 0 1px rgb(20 20 23 / 0.04), 0 16px 48px rgb(20 20 23 / 0.14);
+  --kc-input: #ebebef;             /* --gray-middle-light */
+  --kc-input-border: #d0d0d6;      /* --input */
+  --kc-text: #141417;              /* --card-foreground */
+  --kc-muted: #5c5c62;             /* --muted-foreground */
+  --kc-accent: #633bff;            /* --primary */
+  --kc-accent-hover: color-mix(in oklab, #633bff, black 15%); /* --primary-hover */
+  --kc-on-accent: #ffffff;         /* --primary-foreground */
+  --kc-secondary: #ebebef;         /* --gray-middle-light */
+  --kc-secondary-hover: #e2e2e7;   /* --gray */
+  --kc-danger: #f22b2b;            /* --red */
+  --kc-danger-tint: color-mix(in srgb, #f22b2b 8%, transparent);
+  --kc-success: #03a034;           /* --green */
+  --kc-success-tint: color-mix(in srgb, #03a034 8%, transparent);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -7,8 +54,8 @@
 html,
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #0C0C0C !important;
-  color: #FFFFFF;
+  background: var(--kc-page) !important;
+  color: var(--kc-text);
   margin: 0;
   padding: 0;
 }
@@ -17,7 +64,8 @@ body {
   background-image: url('../img/background.svg') !important;
   background-position: center bottom !important;
   background-repeat: no-repeat !important;
-  background-size: 2000px auto !important;
+  /* Cover: the artwork always fills the viewport, its clipped edges never show on large screens */
+  background-size: cover !important;
   background-attachment: fixed !important;
 }
 
@@ -31,26 +79,25 @@ body {
 }
 
 .cancel {
-  border: 1px solid #565656 !important;
+  border: 1px solid var(--kc-input-border) !important;
   border-radius: 36px !important;
-  border-color: #FFFFFF !important;
 
   width: 40%;
-  color: #FFFFFF;
+  color: var(--kc-text);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .cancel:hover {
-  border: 2px solid #565656 !important;
+  background: var(--kc-secondary-hover) !important;
 }
 
 .login-pf-page {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background: none !important;
   background-image: none !important;
-  color: #FFFFFF;
+  color: var(--kc-text);
   margin: 0;
   padding: 0;
 }
@@ -103,7 +150,7 @@ body {
 #kc-header-wrapper {
   font-size: 2rem;
   font-weight: 400;
-  color: #FFFFFF;
+  color: var(--kc-text);
 }
 
 #kc-form-wrapper {
@@ -115,7 +162,9 @@ body {
 }
 
 .card-pf {
-  background: #1E1E1E;
+  background: var(--kc-card);
+  /* Subtle shadow: the card stands out from the background pattern (same surface colors) */
+  box-shadow: var(--kc-card-shadow);
   border-radius: 36px;
   padding: 3rem;
   display: flex;
@@ -201,7 +250,7 @@ body {
 label {
   display: block;
   margin-bottom: 0.5rem;
-  color: #565656;
+  color: var(--kc-muted);
   font-size: 0.875rem;
   font-weight: 400;
 }
@@ -225,10 +274,10 @@ input[type="email"],
   width: 100%;
   max-width: 100%;
   padding: 1rem;
-  background: #19191C;
-  border: 1px solid transparent;
+  background: var(--kc-input);
+  border: 1px solid var(--kc-input-border);
   border-radius: 36px;
-  color: #FFFFFF;
+  color: var(--kc-text);
   font-size: 0.95rem;
   transition: all 0.2s ease;
   height: 56px;
@@ -239,15 +288,15 @@ input[type="password"]:focus,
 input[type="email"]:focus,
 .form-control:focus {
   outline: none;
-  border-color: #AA00FF;
-  background: #19191C;
+  border-color: var(--kc-accent);
+  background: var(--kc-input);
 }
 
 input[type="text"]::placeholder,
 input[type="password"]::placeholder,
 input[type="email"]::placeholder,
 .form-control::placeholder {
-  color: #565656;
+  color: var(--kc-muted);
 }
 
 /* Fix pour l'auto-complétion des navigateurs */
@@ -260,22 +309,22 @@ input[type="email"]:-webkit-autofill:hover,
 input[type="text"]:-webkit-autofill:focus,
 input[type="password"]:-webkit-autofill:focus,
 input[type="email"]:-webkit-autofill:focus {
-  -webkit-text-fill-color: #FFFFFF !important;
+  -webkit-text-fill-color: var(--kc-text) !important;
   -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
   box-shadow: 0 0 0 1000px transparent inset !important;
   background-color: transparent !important;
-  border: 1px solid transparent !important;
+  border: 1px solid var(--kc-input-border) !important;
   transition: background-color 5000s ease-in-out 0s;
 }
 
 input[type="text"]:-webkit-autofill:focus,
 input[type="password"]:-webkit-autofill:focus,
 input[type="email"]:-webkit-autofill:focus {
-  border-color: #AA00FF !important;
+  border-color: var(--kc-accent) !important;
 }
 
 input[aria-invalid="true"] {
-  border-color: #FF2D2D;
+  border-color: var(--kc-danger);
 }
 
 .password-wrapper {
@@ -296,6 +345,7 @@ input[aria-invalid="true"] {
   border: none;
   cursor: pointer;
   padding: 0.5rem;
+  color: var(--kc-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -312,7 +362,7 @@ input[aria-invalid="true"] {
 }
 
 .toggle-password:focus-visible {
-  outline: 2px solid #AA00FF;
+  outline: 2px solid var(--kc-accent);
   outline-offset: 2px;
   border-radius: 0.25rem;
 }
@@ -331,7 +381,7 @@ input[aria-invalid="true"] {
 }
 
 #kc-form-options a {
-  color: #AA00FF;
+  color: var(--kc-accent);
   text-decoration: none;
   font-size: 0.875rem;
   font-weight: 400;
@@ -379,8 +429,8 @@ button[type="submit"] {
   width: 100%;
   border: none;
   border-radius: 36px;
-  background: #AA00FF !important;
-  color: #FFFFFF;
+  background: var(--kc-accent) !important;
+  color: var(--kc-on-accent);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -389,11 +439,11 @@ button[type="submit"] {
 .btn:hover,
 input[type="submit"]:hover,
 button[type="submit"]:hover {
-  background: #9900E6 !important;
+  background: var(--kc-accent-hover) !important;
 }
 
 #kc-login {
-  background: #AA00FF !important;
+  background: var(--kc-accent) !important;
   height: 40px;
   width: 70%;
   max-width: 100%;
@@ -407,21 +457,21 @@ button[type="submit"]:hover {
 }
 
 .alert-error {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid #FF2D2D;
-  color: #FF2D2D;
+  background: var(--kc-danger-tint);
+  border: 1px solid var(--kc-danger);
+  color: var(--kc-danger);
 }
 
 .alert-success {
-  background: rgba(34, 197, 94, 0.1);
-  border: 1px solid #22c55e;
-  color: #22c55e;
+  background: var(--kc-success-tint);
+  border: 1px solid var(--kc-success);
+  color: var(--kc-success);
 }
 
 .input-error,
 span[id^="input-error"] {
   display: block;
-  color: #FF2D2D;
+  color: var(--kc-danger);
   font-size: 0.75rem;
   margin-top: 0.5rem;
 }
@@ -434,16 +484,16 @@ span[id^="input-error"] {
 #kc-info-wrapper,
 #kc-registration {
   font-size: 0.875rem;
-  color: #FFFFFF;
+  color: var(--kc-text);
 }
 
 #kc-registration span {
-  color: #FFFFFF;
+  color: var(--kc-text);
 }
 
 #kc-info-wrapper a,
 #kc-registration a {
-  color: #AA00FF;
+  color: var(--kc-accent);
   text-decoration: none;
   font-weight: 600;
   transition: opacity 0.2s ease;
@@ -464,18 +514,18 @@ span[id^="input-error"] {
   width: 1.25rem;
   height: 1.25rem;
   cursor: pointer;
-  accent-color: #AA00FF;
+  accent-color: var(--kc-accent);
 }
 
 .checkbox label {
   margin-bottom: 0;
   cursor: pointer;
-  color: #565656;
+  color: var(--kc-muted);
   font-size: 0.875rem;
 }
 
 .instruction {
-  color: #565656;
+  color: var(--kc-muted);
   font-size: 0.875rem;
   line-height: 1.5;
   margin-bottom: 1rem;
@@ -626,7 +676,6 @@ span[id^="input-error"] {
 
 @media (max-width: 480px) {
   body {
-    background-size: 1500px auto !important;
     background-attachment: scroll !important;
   }
 
@@ -694,7 +743,11 @@ span[id^="input-error"] {
 }
 
 .cancel {
-  background: transparent !important;
+  background: var(--kc-secondary) !important;
+}
+
+.cancel:hover {
+  background: var(--kc-secondary-hover) !important;
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {
