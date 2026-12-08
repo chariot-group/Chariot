@@ -17,7 +17,7 @@ import UserService from "@/services/UserService";
 import { formatSessionParticipantUserLabel } from "@/lib/formatSessionParticipantUserLabel";
 import { Button } from "@/components/ui/button";
 import { useCharacterForm, CharacterType } from "@/hooks/useCharacterForm";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { InfoTooltip } from "@/components/ui/info-tooltip";
 import {
   isEnterWithModifiers,
@@ -43,6 +43,11 @@ import { NpcLinkedPlayerFooterLink } from "@/components/character/NpcLinkedPlaye
 import { linkedPlayerIdOf } from "@/lib/npcPlayerLink";
 import { isPlayerOnSessionRoster } from "@/lib/sessionPlayerCompanions";
 import { buildSessionCharacterHref } from "@/lib/sessionInAppNavigation";
+import { useLevelUpStatus } from "@/hooks/useLevelUpStatus";
+import levelUpService from "@/services/LevelUpService";
+import { hasLevelUpMenu, LevelUpEditButton, nextLevelOf } from "@/components/character/levelUp/LevelUpEditButton";
+import { LevelUpPreviewDialog } from "@/components/character/levelUp/LevelUpPreviewDialog";
+import { levelUpBuilderPath } from "@/lib/characterBuilder/builderRoutes";
 interface CharacterDetailViewProps {
   character: Player | NPC;
   /** GET personnage (même source que la page) pour resync après sauvegarde si besoin. */
@@ -69,6 +74,7 @@ export default function CharacterDetailView({
   const tForm = useTranslations("characterForm");
   const toast = useToast();
   const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const isSessionLaunched = useAppSelector(selectIsSessionLaunched);
   const contextMode = useAppSelector(selectContextMode);
@@ -120,6 +126,32 @@ export default function CharacterDetailView({
     isSessionGmEditContext && (isForeignOwnedSheet || isAssignedSessionPlayer || isSessionCompanionNpc);
 
   const showEditControls = !isForeignOwnedSheet || canEditAsGm;
+
+  // FR-character-level-up-draft — Entry point: only the owner of a Player gets the level-up menu (never a GM).
+  const isOwnPlayerSheet = isPlayer(character) && currentUserKeycloakId != null && !isForeignOwnedSheet;
+  const levelUp = useLevelUpStatus(character._id, isOwnPlayerSheet);
+  const tLevelUp = useTranslations("characterDetail.levelUp");
+  const [levelUpPreviewOpen, setLevelUpPreviewOpen] = useState(false);
+  const levelUpArrowRef = React.useRef<HTMLButtonElement>(null);
+  const characterLevel = isPlayer(character) ? character.progression?.level : undefined;
+  const reloadLevelUp = levelUp.reload;
+  // A level edited by hand changes what the menu offers (FR-character-level-up-draft — Draft, stale).
+  useEffect(() => {
+    if (isOwnPlayerSheet) reloadLevelUp();
+  }, [characterLevel, isOwnPlayerSheet, reloadLevelUp]);
+  const levelUpReady = Boolean(levelUp.status?.draft && !levelUp.status.draft.stale && !levelUp.status.unavailableReason);
+  const openLevelUpBuilder = React.useCallback(() => {
+    router.push(levelUpBuilderPath(pathname));
+  }, [router, pathname]);
+  const deleteLevelUpDraft = React.useCallback(async () => {
+    try {
+      await levelUpService.deleteDraft(character._id);
+      toast.success(tLevelUp("deleted"));
+      reloadLevelUp();
+    } catch {
+      toast.error(tLevelUp("deleteError"));
+    }
+  }, [character._id, toast, tLevelUp, reloadLevelUp]);
 
   const showSessionGmCompanionsTab = Boolean(isPlayer(character) && isSessionGmEditContext && isAssignedSessionPlayer);
 
@@ -492,6 +524,19 @@ export default function CharacterDetailView({
         </React.Fragment>
       ) : (
         <React.Fragment key="view-actions">
+          {isOwnPlayerSheet && hasLevelUpMenu(levelUp.status, characterLevel) ? (
+            <LevelUpEditButton
+              onEdit={() => setIsEditing(true)}
+              status={levelUp.status}
+              statusError={levelUp.error}
+              characterLevel={characterLevel ?? 1}
+              onPrepare={openLevelUpBuilder}
+              onPreview={() => setLevelUpPreviewOpen(true)}
+              onDeleteDraft={deleteLevelUpDraft}
+              arrowRef={levelUpArrowRef}
+              className={cn("max-w-full min-w-0", FOOTER_ACTION_FILL_CLASS)}
+            />
+          ) : (
           <Button
             type="button"
             onClick={() => setIsEditing(true)}
@@ -508,6 +553,7 @@ export default function CharacterDetailView({
             <SquarePen aria-hidden="true" />
             <span className="truncate">{t("editCharacter")}</span>
           </Button>
+          )}
           {exportPdfWithLinkedPlayer}
         </React.Fragment>
       )}
@@ -613,6 +659,27 @@ export default function CharacterDetailView({
           onOpenChange={setIsExportPdfDialogOpen}
           sessionCode={sessionCodeForMedia}
           playerName={playedByLabel ?? undefined}
+        />
+      ) : null}
+      {isOwnPlayerSheet && isPlayer(character) && levelUp.status && levelUpReady ? (
+        <LevelUpPreviewDialog
+          open={levelUpPreviewOpen}
+          onOpenChange={setLevelUpPreviewOpen}
+          character={character}
+          status={levelUp.status}
+          returnFocusRef={levelUpArrowRef}
+          onResume={openLevelUpBuilder}
+          onApplied={(updated) => {
+            toast.success(
+              tLevelUp("applied", {
+                name: formatCharacterName(updated),
+                level: updated.progression?.level ?? nextLevelOf(characterLevel),
+              }),
+            );
+            reloadLevelUp();
+            if (onCharacterUpdate) onCharacterUpdate();
+            else void refetchCharacter?.();
+          }}
         />
       ) : null}
     </main>

@@ -26,3 +26,25 @@ export function buildCharacterBuilderRoutes(context?: CampaignCreateContext) {
     cancelPath: "/characters",
   };
 }
+
+/**
+ * Routes of the builder in level-up mode: one session scope per character; « Cancel » and the end go back to the sheet.
+ * @see FR-character-level-up-draft — Builder in level-up mode
+ */
+export function buildLevelUpBuilderRoutes(characterId: string, context?: CampaignCreateContext) {
+  const sheetPath = context
+    ? `/campaigns/${context.campaignId}/groups/${context.groupId}/characters/${characterId}`
+    : `/characters/${characterId}`;
+  return {
+    scope: `level-up:${characterId}`,
+    campaignId: context?.campaignId ?? null,
+    groupId: context?.groupId ?? null,
+    formPath: sheetPath,
+    manualFormPath: sheetPath,
+    cancelPath: sheetPath,
+    levelUp: { characterId },
+  };
+}
+
+/** Level-up builder of a character, from its sheet path (`/characters/{id}` or the campaign group sheet). */
+export const levelUpBuilderPath = (sheetPath: string) => `${sheetPath.replace(/\/$/, "")}/level-up`;

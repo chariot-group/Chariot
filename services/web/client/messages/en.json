@@ -1858,6 +1858,78 @@
         "effects": "Effects",
         "description": "Description"
       }
+    },
+    "levelUp": {
+      "moreOptions": "More edit options",
+      "moreOptionsDraft": "More edit options, level {level} draft ready",
+      "prepare": "Prepare level {level}",
+      "resume": "Edit level {level}",
+      "apply": "Confirm level {level}",
+      "deleteDraft": "Delete the draft",
+      "staleDraft": "Stale draft: the level changed since it was prepared",
+      "deleteConfirm": {
+        "title": "Delete the level {level} draft?",
+        "description": "The choices prepared for this level will be lost. The sheet does not change.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      },
+      "deleted": "Draft deleted",
+      "deleteError": "The draft could not be deleted.",
+      "applied": "{name} reaches level {level}",
+      "preview": {
+        "title": "Confirm level {level}",
+        "description": "Here is what changes on the sheet. Nothing changes before you confirm.",
+        "confirm": "Confirm level {level}",
+        "cancel": "Cancel",
+        "retry": "Try again",
+        "loading": "Computing the level gains…",
+        "loadError": "The level gains could not be computed.",
+        "applyError": "The level-up could not be applied. The sheet did not change.",
+        "incomplete": "The rules changed since the draft was prepared: edit the level in the assistant to complete it.",
+        "fromTo": "{from} → {to}",
+        "kept": "edited by hand: {current} kept (suggested {suggested})",
+        "added": "Added",
+        "duplicate": "Already on the sheet",
+        "duplicateHint": "Already on the sheet: not added",
+        "updated": "updated",
+        "yes": "yes",
+        "no": "no",
+        "sections": {
+          "level": "Level and classes",
+          "hitPoints": "Hit points",
+          "features": "Features and actions",
+          "spells": "Magic",
+          "statistics": "Statistics",
+          "proficiencies": "Proficiencies and senses"
+        },
+        "fields": {
+          "level": "Level",
+          "classLevel": "{name} level",
+          "subclass": "{name} subclass",
+          "maxHitPoints": "Max hit points",
+          "currentHitPoints": "Current hit points",
+          "proficiencyBonus": "Proficiency bonus",
+          "passivePerception": "Passive perception",
+          "armorClass": "Armor class",
+          "initiative": "Initiative",
+          "size": "Size",
+          "savingThrow": "{ability} saving throw",
+          "speed": {
+            "walk": "Walking speed",
+            "climb": "Climbing speed",
+            "swim": "Swimming speed",
+            "fly": "Flying speed",
+            "burrow": "Burrowing speed"
+          },
+          "slots": "Level {level} slots ({className})",
+          "ability": "Spellcasting ability ({className})",
+          "saveDC": "Spell save DC ({className})",
+          "attackBonus": "Spell attack ({className})",
+          "totalSlots": "Total slots ({className})"
+        }
+      },
+      "statusLoading": "Checking the next level…",
+      "statusError": "The next level could not be checked"
     }
   },
   "classes": {
@@ -2197,6 +2269,37 @@
       "remove": "Remove the photo",
       "preview": "Character photo",
       "none": "No photo"
+    },
+    "levelUp": {
+      "title": "Level {level}",
+      "saveDraft": "Save the draft",
+      "apply": "Confirm level {level}",
+      "saveError": "The draft could not be saved. Try again.",
+      "backToSheet": "Back to the sheet",
+      "unavailable": {
+        "max-level": "This character has reached the maximum level.",
+        "no-ruleset": "The rules this character was created with are no longer published.",
+        "no-import": "These rules cannot rebuild a sheet created without the builder.",
+        "unmatched": "\"{value}\" does not exist in the creation rules: the assisted level-up is not possible. Edit the sheet by hand."
+      },
+      "cancelConfirm": {
+        "title": "Discard the changes?",
+        "description": "The choices made since opening will be lost. The draft already saved is kept.",
+        "confirm": "Discard",
+        "keep": "Keep going"
+      },
+      "confirm": {
+        "title": "Confirm level {level}?",
+        "description": "The level {level} gains will be applied to the sheet. This cannot be undone.",
+        "confirm": "Confirm",
+        "cancel": "Cancel"
+      },
+      "applied": "{name} reaches level {level}",
+      "uncertain": {
+        "text": "This character was created without the builder or edited with data Chariot does not handle: some values of the new level may be uncertain. Check the sheet after confirming.",
+        "ignoredTitle": "Not recognized by the rules, ignored:",
+        "ignoredItem": "{kind, select, race {Race} subrace {Subrace} class {Class} subclass {Subclass} background {Background} other {Other}}: {value}"
+      }
     }
   }
 }

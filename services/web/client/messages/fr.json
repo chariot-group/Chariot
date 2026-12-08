@@ -1862,6 +1862,78 @@
         "effects": "Effets",
         "description": "Description"
       }
+    },
+    "levelUp": {
+      "moreOptions": "Plus d'options de modification",
+      "moreOptionsDraft": "Plus d'options de modification, brouillon du niveau {level} prêt",
+      "prepare": "Préparer le niveau {level}",
+      "resume": "Modifier le niveau {level}",
+      "apply": "Valider le niveau {level}",
+      "deleteDraft": "Supprimer le brouillon",
+      "staleDraft": "Brouillon périmé : le niveau a changé depuis sa préparation",
+      "deleteConfirm": {
+        "title": "Supprimer le brouillon du niveau {level} ?",
+        "description": "Les choix préparés pour ce niveau seront perdus. La fiche ne change pas.",
+        "confirm": "Supprimer",
+        "cancel": "Annuler"
+      },
+      "deleted": "Brouillon supprimé",
+      "deleteError": "Le brouillon n'a pas pu être supprimé.",
+      "applied": "{name} passe au niveau {level}",
+      "preview": {
+        "title": "Valider le niveau {level}",
+        "description": "Voici ce qui change sur la fiche. Rien n'est modifié avant ta confirmation.",
+        "confirm": "Valider le niveau {level}",
+        "cancel": "Annuler",
+        "retry": "Réessayer",
+        "loading": "Calcul des gains du niveau…",
+        "loadError": "Les gains du niveau n'ont pas pu être calculés.",
+        "applyError": "La montée de niveau n'a pas pu être appliquée. La fiche n'a pas changé.",
+        "incomplete": "Les règles ont changé depuis la préparation : modifie le niveau dans l'assistant pour le compléter.",
+        "fromTo": "{from} → {to}",
+        "kept": "modifié à la main : {current} conservé (suggéré {suggested})",
+        "added": "Ajouté",
+        "duplicate": "Déjà sur la fiche",
+        "duplicateHint": "Déjà sur la fiche : non ajouté",
+        "updated": "mis à jour",
+        "yes": "oui",
+        "no": "non",
+        "sections": {
+          "level": "Niveau et classes",
+          "hitPoints": "Points de vie",
+          "features": "Capacités et actions",
+          "spells": "Magie",
+          "statistics": "Statistiques",
+          "proficiencies": "Maîtrises et sens"
+        },
+        "fields": {
+          "level": "Niveau",
+          "classLevel": "Niveau de {name}",
+          "subclass": "Sous-classe de {name}",
+          "maxHitPoints": "Points de vie max",
+          "currentHitPoints": "Points de vie actuels",
+          "proficiencyBonus": "Bonus de maîtrise",
+          "passivePerception": "Perception passive",
+          "armorClass": "Classe d'armure",
+          "initiative": "Initiative",
+          "size": "Taille",
+          "savingThrow": "Sauvegarde de {ability}",
+          "speed": {
+            "walk": "Vitesse de marche",
+            "climb": "Vitesse d'escalade",
+            "swim": "Vitesse de nage",
+            "fly": "Vitesse de vol",
+            "burrow": "Vitesse de creusement"
+          },
+          "slots": "Emplacements de niveau {level} ({className})",
+          "ability": "Caractéristique d'incantation ({className})",
+          "saveDC": "DD des sorts ({className})",
+          "attackBonus": "Attaque des sorts ({className})",
+          "totalSlots": "Emplacements au total ({className})"
+        }
+      },
+      "statusLoading": "Vérification du niveau suivant…",
+      "statusError": "Impossible de vérifier le niveau suivant"
     }
   },
   "classes": {
@@ -2201,6 +2273,37 @@
       "remove": "Retirer la photo",
       "preview": "Photo du personnage",
       "none": "Aucune photo"
+    },
+    "levelUp": {
+      "title": "Passage au niveau {level}",
+      "saveDraft": "Enregistrer le brouillon",
+      "apply": "Valider le niveau {level}",
+      "saveError": "Le brouillon n'a pas pu être enregistré. Réessaie.",
+      "backToSheet": "Retour à la fiche",
+      "unavailable": {
+        "max-level": "Ce personnage a atteint le niveau maximum.",
+        "no-ruleset": "Les règles avec lesquelles ce personnage a été créé ne sont plus publiées.",
+        "no-import": "Ces règles ne savent pas reconstruire une fiche créée sans l'assistant.",
+        "unmatched": "« {value} » n'existe pas dans les règles de création : la montée de niveau assistée est impossible. Modifiez la fiche à la main."
+      },
+      "cancelConfirm": {
+        "title": "Abandonner les modifications ?",
+        "description": "Les choix faits depuis l'ouverture seront perdus. Le brouillon déjà enregistré est conservé.",
+        "confirm": "Abandonner",
+        "keep": "Continuer"
+      },
+      "confirm": {
+        "title": "Valider le niveau {level} ?",
+        "description": "Les gains du niveau {level} seront appliqués à la fiche. Cette action ne peut pas être annulée.",
+        "confirm": "Valider",
+        "cancel": "Annuler"
+      },
+      "applied": "{name} passe au niveau {level}",
+      "uncertain": {
+        "text": "Ce personnage a été créé sans l'assistant ou modifié avec des données que Chariot ne gère pas : le calcul de certaines valeurs du nouveau niveau peut être incertain. Vérifiez la fiche après la validation.",
+        "ignoredTitle": "Non reconnus par les règles, ignorés :",
+        "ignoredItem": "{kind, select, race {Race} subrace {Sous-race} class {Classe} subclass {Sous-classe} background {Historique} other {Autre}} : {value}"
+      }
     }
   }
 }

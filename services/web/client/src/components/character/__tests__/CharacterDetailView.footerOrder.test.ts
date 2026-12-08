@@ -36,8 +36,9 @@ describe("CharacterDetailView footer buttons on very small screens (FR-session-c
     const source = readSource();
 
     expect(source).toContain('const FOOTER_ACTION_FILL_CLASS = "flex-1 basis-0 min-[480px]:flex-none min-[480px]:basis-auto";');
-    // Edit, Save, Cancel and the export wrapper.
-    expect(source.match(/FOOTER_ACTION_FILL_CLASS\)/g) ?? []).toHaveLength(4);
+    // Edit (single button, or the level-up split button of the owner — FR-character-level-up-draft), Save, Cancel and
+    // the export wrapper.
+    expect(source.match(/FOOTER_ACTION_FILL_CLASS\)/g) ?? []).toHaveLength(5);
   });
 
   it("edge: the export button fills its wrapper (and its NPC tooltip wrapper) instead of staying small", () => {
