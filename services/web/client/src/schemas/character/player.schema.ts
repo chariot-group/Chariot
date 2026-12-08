@@ -141,6 +141,9 @@ export function createPlayerSchema(zm: ZodMessages) {
     return createCharacterSchema(zm).extend({
         /** Ruleset used by the character builder, kept on creation (FR-game-system — Ruleset reference). */
         rulesetId: z.string().regex(/^[a-f\d]{24}$/i).nullish(),
+        /** Builder answers and the level they cover, sent at creation (FR-character-level-up-draft — Stored builder choices). */
+        builderAnswers: z.record(z.string(), z.unknown()).nullish(),
+        builderLevel: z.number().int().min(1).max(20).nullish(),
         actions: z.preprocess(preprocessActionArrayRows, z.array(ActionSchema(zm)).optional()),
 
         inspiration: z.boolean({ message: zm.required() }).optional(),
