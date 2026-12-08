@@ -1,7 +1,7 @@
 {
   "key": "dnd5e-2014",
   "gameSystem": "DND_5E",
-  "version": 35,
+  "version": 37,
   "status": "published",
   "name": {
     "en": "Dungeons & Dragons 5e (2014)",
@@ -14,6 +14,50 @@
     "es": "Creación de personajes para las reglas de 2014 de la quinta edición."
   },
   "data": {
+    "sheetImport": {
+      "fields": [
+        { "field": "race", "from": "profile.race", "types": ["race"] },
+        {
+          "field": "raceChoices",
+          "from": "profile.subrace",
+          "types": ["subrace"],
+          "asGrant": true
+        },
+        {
+          "field": "class",
+          "from": "class.0.name",
+          "types": ["class"],
+          "dataKey": "sheetName",
+          "required": true
+        },
+        { "field": "classLevels", "from": "class.0.level" },
+        {
+          "field": "identityChoices",
+          "levelField": "levelChoices",
+          "from": "class.0.subclass",
+          "types": ["subclass"],
+          "asGrant": true
+        },
+        {
+          "field": "secondClass",
+          "from": "class.1.name",
+          "types": ["class"],
+          "dataKey": "sheetName",
+          "required": true
+        },
+        { "field": "secondClassLevels", "from": "class.1.level" },
+        {
+          "field": "background",
+          "from": "profile.history",
+          "types": ["background"]
+        }
+      ],
+      "abilities": {
+        "field": "abilityScores",
+        "from": "stats.abilityScores",
+        "method": "roll"
+      }
+    },
     "experienceByLevel": [
       0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000, 85000, 100000,
       120000, 140000, 165000, 195000, 225000, 265000, 305000, 355000

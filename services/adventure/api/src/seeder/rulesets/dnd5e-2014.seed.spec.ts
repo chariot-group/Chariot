@@ -18,8 +18,32 @@ describe('FR-ruleset-character-builder — dnd5e-2014 seed', () => {
     expect(ruleset).toMatchObject({
       key: 'dnd5e-2014',
       gameSystem: 'DND_5E',
-      version: 35,
+      version: 37,
     });
+  });
+
+  it('FR-character-level-up-draft: sheetImport targets fields of the flow and catalog types', () => {
+    const sheetImport = (ruleset.data as Record<string, any>).sheetImport;
+    const fieldIds = new Set(
+      ruleset.flow.steps.flatMap((step) =>
+        step.fields.map((field) => field.id),
+      ),
+    );
+    const types = new Set(entries.map((entry) => entry.type));
+    for (const item of sheetImport.fields) {
+      expect(fieldIds.has(item.field)).toBe(true);
+      if (item.levelField) expect(fieldIds.has(item.levelField)).toBe(true);
+      for (const type of item.types ?? []) expect(types.has(type)).toBe(true);
+    }
+    expect(fieldIds.has(sheetImport.abilities.field)).toBe(true);
+  });
+
+  it('FR-character-level-up-draft: only the classes block a level-up rebuilt from the sheet', () => {
+    const sheetImport = (ruleset.data as Record<string, any>).sheetImport;
+    const required = sheetImport.fields
+      .filter((item: { required?: boolean }) => item.required)
+      .map((item: { field: string }) => item.field);
+    expect(required).toEqual(['class', 'secondClass']);
   });
 
   it('nominal: the alignments follow the conventional 3 × 3 table order, shown on three columns', () => {
