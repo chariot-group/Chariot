@@ -1,26 +1,8 @@
 import { PlayerStats } from "@/types/character";
-import { calculateSkillBonus, getIconForValue } from "@/utils/global.utils";
-import {
-  User2Icon,
-  Sparkles,
-  Footprints,
-  VenetianMask,
-  PawPrint,
-  LockKeyhole,
-  Notebook,
-  Brain,
-  CircleQuestionMark,
-  CrossIcon,
-  Sprout,
-  Eye,
-  MessageSquare,
-  Church,
-  MicVocal,
-  TreePine,
-  Drama,
-} from "lucide-react";
+import { MasteryIcon } from "@/components/character/StatIcons";
+import { calculateSkillBonus } from "@/utils/global.utils";
+import { SKILL_ICONS } from "@/components/character/skillIcons";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 
 interface SkillsProps {
   accentColor: string;
@@ -33,53 +15,47 @@ interface SkillConfig {
   key: string;
   translationKey: string;
   abilityKey: AbilityKey;
-  icon: React.ReactElement;
 }
 
 const skillsConfig: SkillConfig[] = [
-  { key: "acrobatics", translationKey: "acrobatics", abilityKey: "dexterity", icon: <User2Icon aria-hidden="true" /> },
-  { key: "arcana", translationKey: "arcana", abilityKey: "intelligence", icon: <Sparkles aria-hidden="true" /> },
-  { key: "athletics", translationKey: "athletics", abilityKey: "strength", icon: <Footprints aria-hidden="true" /> },
-  { key: "stealth", translationKey: "stealth", abilityKey: "dexterity", icon: <VenetianMask aria-hidden="true" /> },
+  { key: "acrobatics", translationKey: "acrobatics", abilityKey: "dexterity" },
+  { key: "arcana", translationKey: "arcana", abilityKey: "intelligence" },
+  { key: "athletics", translationKey: "athletics", abilityKey: "strength" },
+  { key: "stealth", translationKey: "stealth", abilityKey: "dexterity" },
   {
     key: "animalHandling",
     translationKey: "animalHandling",
     abilityKey: "wisdom",
-    icon: <PawPrint aria-hidden="true" />,
   },
   {
     key: "sleightHand",
     translationKey: "sleightHand",
     abilityKey: "dexterity",
-    icon: <LockKeyhole aria-hidden="true" />,
   },
-  { key: "history", translationKey: "history", abilityKey: "intelligence", icon: <Notebook aria-hidden="true" /> },
+  { key: "history", translationKey: "history", abilityKey: "intelligence" },
   {
     key: "intimidation",
     translationKey: "intimidation",
     abilityKey: "charisma",
-    icon: <User2Icon aria-hidden="true" />,
   },
-  { key: "insight", translationKey: "insight", abilityKey: "wisdom", icon: <Brain aria-hidden="true" /> },
+  { key: "insight", translationKey: "insight", abilityKey: "wisdom" },
   {
     key: "investigation",
     translationKey: "investigation",
     abilityKey: "intelligence",
-    icon: <CircleQuestionMark aria-hidden="true" />,
   },
-  { key: "medicine", translationKey: "medicine", abilityKey: "wisdom", icon: <CrossIcon aria-hidden="true" /> },
-  { key: "nature", translationKey: "nature", abilityKey: "intelligence", icon: <Sprout aria-hidden="true" /> },
-  { key: "perception", translationKey: "perception", abilityKey: "wisdom", icon: <Eye aria-hidden="true" /> },
+  { key: "medicine", translationKey: "medicine", abilityKey: "wisdom" },
+  { key: "nature", translationKey: "nature", abilityKey: "intelligence" },
+  { key: "perception", translationKey: "perception", abilityKey: "wisdom" },
   {
     key: "persuasion",
     translationKey: "persuasion",
     abilityKey: "charisma",
-    icon: <MessageSquare aria-hidden="true" />,
   },
-  { key: "religion", translationKey: "religion", abilityKey: "intelligence", icon: <Church aria-hidden="true" /> },
-  { key: "performance", translationKey: "performance", abilityKey: "charisma", icon: <MicVocal aria-hidden="true" /> },
-  { key: "survival", translationKey: "survival", abilityKey: "wisdom", icon: <TreePine aria-hidden="true" /> },
-  { key: "deception", translationKey: "deception", abilityKey: "charisma", icon: <Drama aria-hidden="true" /> },
+  { key: "religion", translationKey: "religion", abilityKey: "intelligence" },
+  { key: "performance", translationKey: "performance", abilityKey: "charisma" },
+  { key: "survival", translationKey: "survival", abilityKey: "wisdom" },
+  { key: "deception", translationKey: "deception", abilityKey: "charisma" },
 ];
 
 export default function Skills({ accentColor, stats }: SkillsProps) {
@@ -87,7 +63,8 @@ export default function Skills({ accentColor, stats }: SkillsProps) {
 
   return (
     <div className="grid flex-1 content-between grid-cols-1 @sm:grid-cols-2 @xl:grid-cols-3 gap-1">
-      {skillsConfig.map(({ key, translationKey, abilityKey, icon }) => {
+      {skillsConfig.map(({ key, translationKey, abilityKey }) => {
+        const SkillIcon = SKILL_ICONS[key];
         const masteryLevel = stats?.masteries[key as keyof typeof stats.masteries] || 0;
         const proficiencyBonus = stats?.proficiencyBonus || 2;
         const abilityScore = stats?.abilityScores[abilityKey] || 10;
@@ -100,7 +77,9 @@ export default function Skills({ accentColor, stats }: SkillsProps) {
             key={key}
             className="flex items-center gap-2 px-2 py-1.5 rounded-[10px]">
             {/* Icône compétence */}
-            <span className="shrink-0 text-muted-foreground">{icon}</span>
+            <span className="shrink-0 text-muted-foreground">
+              {SkillIcon ? <SkillIcon aria-hidden="true" /> : null}
+            </span>
 
             {/* Nom + caractéristique */}
             <div className="min-w-0 flex-1">
@@ -117,13 +96,10 @@ export default function Skills({ accentColor, stats }: SkillsProps) {
               <span className="text-sm font-bold tabular-nums">
                 {skillBonus >= 0 ? `+${skillBonus}` : `${skillBonus}`}
               </span>
-              <Image
-                src={getIconForValue(masteryLevel, accentColor)}
-                alt={t("masteryLevelIcon", { level: masteryLevel })}
-                width={18}
-                height={18}
-                className="shrink-0"
-                aria-hidden="true"
+              <MasteryIcon
+                level={masteryLevel}
+                accentColor={accentColor}
+                size={18}
               />
             </div>
           </div>

@@ -199,7 +199,7 @@ export function MultiSelect({
                   className={cn(
                     "flex size-4 shrink-0 items-center justify-center rounded-[4px] border",
                     allFilteredSelected
-                      ? "border-white bg-white text-black"
+                      ? "border-white bg-white text-on-white"
                       : someFilteredSelected
                         ? "border-white bg-white/30 text-white"
                         : "border-white/30",
@@ -296,7 +296,7 @@ export function MultiSelect({
                       <span
                         className={cn(
                           "flex size-4 shrink-0 items-center justify-center rounded-[4px] border",
-                          isSelected ? "border-white bg-white text-black" : "border-white/30",
+                          isSelected ? "border-white bg-white text-on-white" : "border-white/30",
                         )}
                         aria-hidden="true">
                         {isSelected && <CheckIcon className="size-3" />}

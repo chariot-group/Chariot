@@ -27,7 +27,7 @@ export class Character extends BaseSchema {
   @Prop({ type: mongoose.Schema.Types.ObjectId, auto: true })
   _id: mongoose.Schema.Types.ObjectId;
 
-  @ApiProperty({ example: 'Aragorn' })
+  @ApiProperty({ example: 'Brannok' })
   @Prop({ required: true })
   firstname: string;
 

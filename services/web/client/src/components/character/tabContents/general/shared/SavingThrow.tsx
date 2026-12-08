@@ -1,7 +1,6 @@
-import Image from "next/image";
+import { MasteryIcon } from "@/components/character/StatIcons";
 
 import { useTranslations } from "next-intl";
-import { getIconForValue } from "@/utils/global.utils";
 import { Stats } from "@/types/character";
 import { AbilityScores } from "@/types/character";
 
@@ -35,13 +34,10 @@ export default function SavingThrow({ skillName, accentColor, stats }: SavingThr
         <span className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-gray-light leading-none">
           {abbr}
         </span>
-        <Image
-          src={getIconForValue(masteryLevel, accentColor)}
-          alt={t("masteryLevelIcon", { level: masteryLevel })}
-          width={14}
-          height={14}
-          className="shrink-0"
-          aria-hidden="true"
+        <MasteryIcon
+          level={masteryLevel}
+          accentColor={accentColor}
+          size={14}
         />
       </span>
       <span className={`text-base sm:text-lg font-bold leading-none text-foreground${isProficient ? " italic" : ""}`}>
