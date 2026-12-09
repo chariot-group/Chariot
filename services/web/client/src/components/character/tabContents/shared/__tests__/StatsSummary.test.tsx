@@ -82,12 +82,14 @@ describe("StatsSummary", () => {
     expect(renderSummary({ walk: 30 })).not.toContain("statLabels.passivePerception");
   });
 
-  it("failure: no white pill and no '?' tooltip button", () => {
+  it("failure: no white pill, and the only buttons are the field help buttons (FR-character-field-help)", () => {
     const html = renderSummary({ walk: 30 });
 
     expect(html).not.toContain("bg-white");
     expect(html).not.toContain(">?<");
-    expect(html).not.toContain("<button");
+    const buttons = html.match(/<button[^>]*>/g) ?? [];
+    expect(buttons.length).toBeGreaterThan(0);
+    expect(buttons.every((button) => button.includes('data-slot="field-help"'))).toBe(true);
   });
 
   it("guard: key stat cells are fact cells with no delimiter, no vertical rule nor tinted box", () => {

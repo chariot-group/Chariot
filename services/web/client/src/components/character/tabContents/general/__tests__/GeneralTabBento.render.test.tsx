@@ -274,10 +274,10 @@ describe("General tab — single bento grid", () => {
     }
     expect(player).not.toContain('id="alignment-heading"');
     expect(player).not.toContain('id="background-heading"');
-    expect(identity(player)).toContain(">alignment</dt>");
-    expect(identity(player)).toContain(">background</dt>");
+    expect(identity(player)).toContain('<span class="truncate">alignment</span>');
+    expect(identity(player)).toContain('<span class="truncate">background</span>');
     expect(identity(player)).toContain("Acolyte");
-    expect(identity(npcHtml)).toContain(">alignment</dt>");
+    expect(identity(npcHtml)).toContain('<span class="truncate">alignment</span>');
   });
 
   it("edge: edit mode moves alignment / background into the character card and NPC passive perception into the statistics card", () => {
@@ -346,7 +346,8 @@ describe("General tab — single bento grid", () => {
     const npc = nameBlock(CASES["npc edit"]());
 
     expect(player).toContain('for="character-lastname"');
-    expect(player).toMatch(/@sm:col-span-2[^>]*>\s*<label[^>]*for="character-surname"/);
+    // The label sits in its row with the field help button (FR-character-field-help).
+    expect(player).toMatch(/@sm:col-span-2[^>]*>\s*<div[^>]*>\s*<label[^>]*for="character-surname"/);
     expect(npc).toEqual(player);
   });
 

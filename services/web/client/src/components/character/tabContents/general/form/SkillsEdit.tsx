@@ -3,6 +3,8 @@ import { MasteryIcon } from "@/components/character/StatIcons";
 import { useTranslations } from "next-intl";
 import { calculateSkillBonus } from "@/utils/global.utils";
 import { SKILL_ICONS } from "@/components/character/skillIcons";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { skillHelpId } from "@/lib/characterFieldHelp";
 
 interface SkillsEditProps {
   form: UseFormReturn<FieldValues>;
@@ -130,27 +132,37 @@ export default function SkillsEdit({ form, accentColor, enableHalfProficiency, e
             name={`stats.masteries.${key}`}
             control={form.control}
             render={() => (
-              <button
-                type="button"
-                onClick={() => toggleSkillProficiency(key)}
-                className="text-left">
-                <div className="p-2 hover:bg-gray-middle-light/50 transition-colors cursor-pointer">
-                  <div className="text-sm flex items-center justify-between gap-2">
-                    <div className="flex items-center min-w-0 flex-1 gap-2">
-                      <span className="shrink-0">{SkillIcon ? <SkillIcon aria-hidden="true" /> : null}</span>
-                      <span className={`truncate ${isActive && "italic"}`}>{t(`skillNames.${translationKey}`)}</span>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0 justify-end">
-                      <span className="font-bold shrink-0">{skillBonus >= 0 ? `+${skillBonus}` : `${skillBonus}`}</span>
-                      <MasteryIcon
-                        level={masteryLevel}
-                        accentColor={accentColor}
-                        size={20}
-                      />
+              <div className="flex min-w-0 items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => toggleSkillProficiency(key)}
+                  className="min-w-0 flex-1 text-left">
+                  <div className="p-2 hover:bg-gray-middle-light/50 transition-colors cursor-pointer">
+                    <div className="text-sm flex items-center justify-between gap-2">
+                      <div className="flex items-center min-w-0 flex-1 gap-2">
+                        <span className="shrink-0">{SkillIcon ? <SkillIcon aria-hidden="true" /> : null}</span>
+                        <span className={`truncate ${isActive && "italic"}`}>{t(`skillNames.${translationKey}`)}</span>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0 justify-end">
+                        <span className="font-bold shrink-0">
+                          {skillBonus >= 0 ? `+${skillBonus}` : `${skillBonus}`}
+                        </span>
+                        <MasteryIcon
+                          level={masteryLevel}
+                          accentColor={accentColor}
+                          size={20}
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-              </button>
+                </button>
+                {skillHelpId(key) && (
+                  <CharacterFieldHelp
+                    field={skillHelpId(key)!}
+                    label={t(`skillNames.${translationKey}`)}
+                  />
+                )}
+              </div>
             )}
           />
         );

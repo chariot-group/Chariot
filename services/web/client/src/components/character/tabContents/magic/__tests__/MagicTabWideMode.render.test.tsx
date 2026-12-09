@@ -130,7 +130,7 @@ describe("Magic tab — wide read mode (xl)", () => {
     const html = renderView(SPELLS);
     const panel = html.slice(html.lastIndexOf('data-slot="card"'));
 
-    expect(panel).toMatch(/<dt[^>]*>spellDetails.school<\/dt><dd[^>]*>Evocation<\/dd>/);
+    expect(panel).toMatch(/<dt[^>]*>spellDetails.school(?:<button[\s\S]*?<\/button>)?<\/dt><dd[^>]*>Evocation<\/dd>/);
     expect(panel.indexOf("<dl")).toBeLessThan(panel.indexOf("spellDetails.description"));
     expect(panel.indexOf("spellDetails.description")).toBeLessThan(panel.indexOf("A mote of fire."));
   });
@@ -176,7 +176,9 @@ describe("Magic tab — damage and healing cells", () => {
     const panel = panelOf(renderView(fireball));
     const grid = panel.slice(panel.indexOf("<dl"));
 
-    expect(grid).toMatch(/^<dl[^>]*><div class="[^"]*basis-full[^"]*"><dt[^>]*>damage<\/dt><dd class="[^"]*flex-wrap/);
+    expect(grid).toMatch(
+      /^<dl[^>]*><div class="[^"]*basis-full[^"]*"><dt[^>]*>damage(?:<button[\s\S]*?<\/button>)?<\/dt><dd class="[^"]*flex-wrap/,
+    );
     expect(panel).toMatch(/>8d6<\/span><span[^>]*>Feu<\/span>/);
     expect(panel).toMatch(/>2d6\+1<\/span><span[^>]*>Radiant<\/span>/);
     expect(panel.indexOf(">8d6<")).toBeLessThan(panel.indexOf("spellDetails.school"));
@@ -186,7 +188,7 @@ describe("Magic tab — damage and healing cells", () => {
     const panel = panelOf(renderView([{ ...SPELLS[0], damageDetails: [], damage: "3d8+2 lightning", healing: "1d4" }]));
 
     expect(panel).toMatch(/>3d8\+2<\/span><span[^>]*>Lightning<\/span>/);
-    expect(panel).toMatch(/<dt[^>]*>healing<\/dt>/);
+    expect(panel).toMatch(/<dt[^>]*>healing(?:<button[\s\S]*?<\/button>)?<\/dt>/);
     expect(panel).toContain(">1d4<");
   });
 
@@ -363,7 +365,7 @@ describe("Magic tab — trait lines of a spell", () => {
     }));
     const html = renderView([{ ...SPELLS[0], damageDetails: many }]);
 
-    expect(panelOf(html).match(/<dt[^>]*>damage<\/dt>/g)).toHaveLength(1);
+    expect(panelOf(html).match(/<dt[^>]*>damage(?:<button[\s\S]*?<\/button>)?<\/dt>/g)).toHaveLength(1);
     expect(panelOf(html).match(/>Type\d<\/span>/g)).toHaveLength(6);
   });
 

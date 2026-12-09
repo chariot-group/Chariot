@@ -4,6 +4,8 @@ import { Bird, Dices, Eye, Footprints, Mountain, RulerIcon, Shield, Shovel, Wave
 import { useDistanceUnit } from "@/hooks/useDistanceUnit";
 import { FACT_CELL_CLASS, FACT_CELLS_FRAME_CLASS } from "@/components/character/tabContents/shared/factCell";
 import { cn } from "@/lib/utils";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import type { CharacterFieldHelpId } from "@/lib/characterFieldHelp";
 
 type SpeedKey = "walk" | "climb" | "swim" | "fly" | "burrow";
 
@@ -32,21 +34,35 @@ export function KeyStat({
   accessibleLabel,
   icon,
   value,
+  help,
+  helpLabel,
 }: {
   label: string;
   accessibleLabel: string;
   icon: ReactNode;
   value: ReactNode;
+  /** Field help shown after the label (FR-character-field-help). */
+  help?: CharacterFieldHelpId;
+  /** Full field name for the help title (the visible label may be abbreviated). */
+  helpLabel?: string;
 }) {
   return (
     <div
       className={FACT_CELL_CLASS}
       role="group"
       aria-label={accessibleLabel}>
-      <span
-        className="truncate text-[0.7rem] font-semibold uppercase tracking-wider text-muted-foreground"
-        aria-hidden="true">
-        {label}
+      <span className="flex min-w-0 items-center gap-1">
+        <span
+          className="truncate text-[0.7rem] font-semibold uppercase tracking-wider text-muted-foreground"
+          aria-hidden="true">
+          {label}
+        </span>
+        {help && (
+          <CharacterFieldHelp
+            field={help}
+            label={helpLabel ?? label}
+          />
+        )}
       </span>
       <span
         className="flex min-w-0 items-center gap-1.5 text-base font-bold sm:text-lg"
@@ -84,18 +100,24 @@ export default function StatsSummary({ armorClass, initiative, size, speed, pass
           )}>
           <KeyStat
             label={t("statLabels.armorClass")}
+            help="armorClass"
+            helpLabel={t("armorClass")}
             accessibleLabel={`${t("armorClass")} ${armorClass}`}
             icon={<Shield className={ICON_CLASS} />}
             value={armorClass}
           />
           <KeyStat
             label={t("statLabels.initiative")}
+            help="initiative"
+            helpLabel={t("initiativeTooltip")}
             accessibleLabel={`${t("initiativeTooltip")} ${initiativeText}`}
             icon={<Dices className={ICON_CLASS} />}
             value={initiativeText}
           />
           <KeyStat
             label={t("statLabels.size")}
+            help="size"
+            helpLabel={t("sizeTooltip")}
             accessibleLabel={`${t("sizeTooltip")} ${sizeName}`}
             icon={<RulerIcon className={ICON_CLASS} />}
             value={sizeName}
@@ -103,6 +125,8 @@ export default function StatsSummary({ armorClass, initiative, size, speed, pass
           {passivePerception !== undefined && (
             <KeyStat
               label={t("statLabels.passivePerception")}
+              help="npcPassivePerception"
+              helpLabel={t("passivePerception")}
               accessibleLabel={`${t("passivePerception")} ${passivePerception}`}
               icon={<Eye className={ICON_CLASS} />}
               value={passivePerception}
@@ -112,7 +136,14 @@ export default function StatsSummary({ armorClass, initiative, size, speed, pass
       </div>
       {speeds.length > 0 && (
         <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 border-t border-border pt-3 text-sm sm:text-base">
-          <span className="font-semibold">{t("statLabels.speeds")} :</span>
+          <span className="font-semibold">
+            <CharacterFieldHelp
+              field="speeds"
+              className="text-base"
+              label={t("statLabels.speeds")}
+            />{" "}
+            {t("statLabels.speeds")} :
+          </span>
           {speeds.map(({ key, tooltipKey, Icon, primary, secondary }, index) => (
             <span
               key={key}

@@ -284,7 +284,7 @@ Every character list uses `tabContents/shared/listCard/ListCard` + `ListRow` (FR
 
 - Armor class, initiative and size: one `grid-cols-3` row of equal fact cells (`FACT_CELL_CLASS`, no background; a line between rows when the NPC 4-cell row wraps to 2 × 2), small uppercase muted label + bold value with a Lucide icon (`currentColor`, readable on dark surfaces)
 - Speeds: spaced from the key stats row (`gap-4`), a single wrapping text line `Vitesses : icon value · icon value`, only non-zero speeds, secondary unit in muted small text
-- No white pills, no "?" tooltip buttons: the visible label carries the meaning, accessible names keep the full wording
+- No white pills, no "?" tooltip buttons besides the field help: the visible label carries the meaning, accessible names keep the full wording. Each fact cell label is followed by its field help button (`FieldHelp`, FR-character-field-help, decision 2026-12-09), the only « ? » allowed on the card
 
 ## 5.3.5 Character Inventory Tab Bento Grid
 

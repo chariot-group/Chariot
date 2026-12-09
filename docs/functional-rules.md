@@ -6284,7 +6284,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - **Expanded row, read mode**: description (pre-wrap), then for actions a compact definition list (`Attaque/DD : +5 · Dégâts : 1d8 tranchant · Portée : 1,5 m`) — no nested cards. Abilities keep the **Use** button (FR-character-ability-counter-display) under the description.
 - **Expanded row, edit mode**: the open row is tinted to anchor its form, and the form is split into titled sections separated by a divider, so it reads top-down:
   - Action: **General** (name — wide — and usage type), **Attack** (attack bonus / DC with its ability suggestions labelled "Suggestions", range — FR-character-action-dual-range — with a labelled text button under the field to add or remove the long range, never an icon-only control), **Damage** (one line per entry: dice, AUTO bonus, type, delete; every column label is visible on **every** entry, decision 2026-11-07; the AUTO button, when selected, uses the same filled `primary` style as the other selected toggle buttons; the ability suggestions use the same `rounded-[15px]` as the form fields). Spell damage lines follow the same labelling (« Dés », « Dé », « Bonus », « Type » above their field, full names as tooltip / accessible name; FR-character-spell-multi-damage)
-  - **Dice help** (decision 2026-11-07): a small « ? » button next to the damage label (actions: dice column label of the first entry; spells: the « Dégâts » label) opens on click, tap or keyboard a short explanation of the dice notation (« 3d8 = 3 dés à 8 faces · +2 = bonus fixe »). It works the same on desktop and touch devices, has an explicit accessible name and closes with Escape or an outside click.
+  - **Dice help** (decision 2026-11-07): a small « ? » button next to the damage label (actions: dice column label of the first entry; spells: the « Dégâts » label) opens on click, tap or keyboard a short explanation of the dice notation (« 3d8 = 3 dés à 8 faces · +2 = bonus fixe »). It works the same on desktop and touch devices, has an explicit accessible name and closes with Escape or an outside click. Since 2026-12-08 this help is the field help of the damage field (FR-character-field-help): its « Règles » block gives the same dice notation explanation; no separate dice « ? » button is shown next to it.
   - **Dice suggestions** (actions, free-text dice field): while the field is a dice prefix — an optional count then `d`, optionally followed by digits (`d`, `2d`, `2d1`) — a non-blocking list proposes `d4`, `d6`, `d8`, `d10`, `d12` prefixed by the typed count and filtered by the typed faces. Choosing one (click, tap, arrows + Enter) fills the field and keeps the focus so a bonus can follow; Escape closes the list; any other text stays accepted as typed. Spell damage and healing lines use the same field and suggestions (FR-character-magic-list-card)., **Description** (full width).
   - Ability: **General** (name, description), **Uses** (counter toggle, max uses, current uses — session rules unchanged — and rest resets).
   - Rest-reset options (short / long): icon, checkbox and label are vertically centered in their tile, and the checkbox shows the pointer cursor like its label (all enabled `Checkbox` controls do).
@@ -7623,3 +7623,66 @@ The step-by-step builder of the web client runs the engine on the published rule
 - `services/adventure/api/src/resources/character/player/schemas/player.schema.ts`
 - `services/adventure/api/src/resources/character/player/level-up/level-up.service.ts`
 - `docs/functional-rules.md` — FR-ruleset-character-builder, FR-character-detail-view, FR-character-duplicate, FR-character-sheet-pdf-export, FR-character-long-rest, FR-session-combat-sync
+
+---
+
+## FR-character-field-help: Character Sheet Field Help
+
+**Rule**: In edit mode and in read mode, every field of the character sheet (PC and NPC) MUST offer a help icon that explains, in the user's language, what the field means in the game and which technical rules apply to it, so a beginner can learn the game from Chariot.
+
+**Scope**:
+
+- Applies to the character sheet in **edit mode and read mode** (outside and in session), PC and NPC, every tab (General, Combat, Magic, Inventory, History, Companions when it has fields), including the nested spell and action edit forms and the expanded details of action, ability and spell rows in read mode.
+- Does **not** apply to the character builder (its field `help` is owned by FR-ruleset-character-builder), nor to the other forms of the application (separate ticket).
+- The help display mechanism complies with FR-tooltip-accessibility; error messages stay owned by FR-form-field-validation.
+- Decision 2026-12-08 (ticket #861): recommended options adopted — sheet only, edit mode only, one help per field with grouped help for repeated items, real constraints only, texts written by Claude in fr/en/es and validated in French by the product owner.
+- Decision 2026-12-09 (ticket #861, option B, replacing « edit mode only » and « one help per group » for skills and abilities): the help is also shown in read mode, next to every labelled value that has an edit field; each skill and each ability has its own help, in both modes. docs/design.md §5.3.4 is amended accordingly.
+
+**Requirements**:
+
+### Help trigger
+- Each field label MUST be followed by a help button (`CircleHelp` icon, « ? »), visible on every device (desktop, tablet, phone), never hidden behind hover. In read mode, the button follows the visible label of the value (fact cell label, row label, section title); the read popover has the same content as the edit one.
+- The button MUST open a popover on click, tap or keyboard (Enter / Space), the same behavior on every device; Escape or a click outside closes it and the focus goes back to the button.
+- The button accessible name MUST be « Aide : {field label} » (translated), so several help buttons of the same card are distinguishable by screen readers.
+- The button MUST NOT be inside the `<label>` element (clicking the label still focuses the field) and MUST NOT shift the field width; it keeps a touch target usable on a phone.
+- One shared primitive MUST be used for every help button of the sheet (generalising the existing dice help popover); no per-field ad hoc tooltip.
+
+### Help content
+- The popover MUST show, in this order:
+  1. the field label as its title;
+  2. a short business explanation (one to three sentences) of what the field represents in the game and how it is used, in plain words for a beginner;
+  3. a « Règles » block listing the field technical rules: required or optional, accepted value range or minimum / maximum, maximum number of characters when one exists, expected format (e.g. dice notation « 3d8+2 »), computed or automatic value when applicable.
+- Technical rules MUST state only the constraints actually enforced by the client or the API. A text field without a length limit shows « Facultatif · aucune limite de caractères ». Adding new limits is out of scope.
+- The constraints shown MUST come from the same source as the validation (shared constants), so the help cannot drift from the real behavior.
+- Repeated items of the same kind (the saving throws, the coins, the spell slots) MUST have one help on the group title, not one per item (same principle as the legend rule of FR-tooltip-accessibility). A field with a distinct meaning inside a repeated row (e.g. an action damage, range, attack bonus) keeps its own help once per field kind.
+- **Skills and abilities** (decision 2026-12-09): each of the six abilities and each skill MUST have its own help, in edit and read mode, in addition to the group help on the section title (which explains the notion). An ability help says what it measures and what it affects; a skill help says what it covers in play and names its associated ability (e.g. « Athlétisme (Force) »).
+- Texts MUST be written for Chariot (original wording, no copy of rulebook text) and MUST exist in every supported locale (`fr`, `en`, `es`).
+- Units in help texts MUST follow the user's measurement preference (FR-measurement-units) when a distance, height or weight is mentioned.
+
+**Prohibitions**:
+
+- Using a hover-only tooltip as the field help, or hiding the help button on desktop.
+- Announcing a constraint (length, range, required) that is not enforced, or omitting one that is.
+- Hardcoding help strings in components or leaving a locale without the text.
+
+**Tests**:
+
+- Nominal: in edit mode, a field (e.g. « Classe d'armure ») shows its help button; clicking it opens a popover with the title, the business explanation and the « Règles » block; Escape closes it and focus returns to the button.
+- Nominal: the help button accessible name contains the field label; keyboard Enter / Space opens it.
+- Nominal: in read mode, a value (e.g. « Classe d'armure ») shows its help button next to its label, with the same popover.
+- Edge: each skill and each ability shows its own help in edit and read mode (skill help names its ability); a repeated group without per-item help (saving throws, coins) shows one help on its title only.
+- Edge: the « Règles » block matches the shared constraint constants (required flag, min / max, max length); a field without limit shows « aucune limite de caractères ».
+- Failure / guard: a parity test fails when a help key exists in one locale and is missing in another, or when an edit-mode field declared in the help catalog has no text.
+
+**References**:
+
+- `services/web/client/src/components/ui/field-help.tsx`
+- `services/web/client/src/components/character/fieldHelp/CharacterFieldHelp.tsx`
+- `services/web/client/src/lib/characterFieldHelp.ts` (constraints catalog, `fieldBounds`)
+- `services/web/client/src/components/ui/info-tooltip.tsx`
+- `services/web/client/src/components/ui/popover.tsx`
+- `services/web/client/src/components/character/tabContents/**/form/`
+- `services/web/client/src/components/character/tabContents/**/view/`, `general/shared/` (read mode: identity card, skills, abilities, saving throws, senses), `shared/StatsSummary.tsx`, `shared/listCard/`
+- `services/web/client/src/components/character/tabContents/shared/StatisticsUpdate.tsx`, `NpcStatisticsUpdate.tsx`, `AbilitiesUpdateSection.tsx`
+- `services/web/client/messages/fr.json`, `en.json`, `es.json`
+- `docs/functional-rules.md` — FR-tooltip-accessibility, FR-form-field-validation, FR-ruleset-character-builder, FR-measurement-units

@@ -14,6 +14,7 @@ import { useActiveSessionCode } from "@/hooks/useActiveSessionCode";
 import { SessionHealthDialog } from "@/components/character/session/SessionHealthDialog";
 import { useState } from "react";
 import { isPlayer } from "@/utils/global.utils";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface StatisticsProps {
   player: Player;
@@ -56,15 +57,30 @@ export default function Statistics({ player, accentColor, onCharacterUpdate, cla
         size={player.stats.size}
         speed={player.stats.speed}
       />
-      <CharacterHealthBar
-        currentHP={player.stats.currentHitPoints}
-        maxHP={player.stats.maxHitPoints}
-        tempHP={player.stats.tempHitPoints}
-        interactive={canEditHealthInSession}
-        onClick={canEditHealthInSession ? () => setHealthDialogOpen(true) : undefined}
-      />
-      <div className="text-lg px-2">
-        <span>{t("hitDice")}</span>
+      <div className="flex min-w-0 items-center gap-1">
+        <div className="min-w-0 flex-1">
+          <CharacterHealthBar
+            currentHP={player.stats.currentHitPoints}
+            maxHP={player.stats.maxHitPoints}
+            tempHP={player.stats.tempHitPoints}
+            interactive={canEditHealthInSession}
+            onClick={canEditHealthInSession ? () => setHealthDialogOpen(true) : undefined}
+          />
+        </div>
+        <CharacterFieldHelp
+          field="hitPoints"
+          label={t("healthPoints")}
+        />
+      </div>
+      <div className="text-lg">
+        <span>
+          <CharacterFieldHelp
+            field="hitDice"
+            className="text-base"
+            label={t("hitDice")}
+          />{" "}
+          {t("hitDice")}
+        </span>
         {player.class.map((c, i) => {
           const rem = getHitDiceRemainingForClass(c);
           const lvl = Math.max(0, Math.floor(c.level ?? 0));

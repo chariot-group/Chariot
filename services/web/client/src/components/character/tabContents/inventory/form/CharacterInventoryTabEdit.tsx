@@ -10,6 +10,8 @@ import {
   INVENTORY_SLOTS,
 } from "@/components/character/tabContents/inventory/shared/inventoryBentoLayout";
 import { COIN_CONFIG, type CoinKey } from "@/components/character/tabContents/inventory/shared/coins";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { fieldBounds } from "@/lib/characterFieldHelp";
 
 interface CharacterInventoryTabEditProps {
   accentColor: string;
@@ -33,6 +35,12 @@ export default function CharacterInventoryTabEdit({ accentColor, form }: Charact
       <GeneralSectionCard
         headingId="coins-heading"
         title={t("coins")}
+        titleHelp={
+          <CharacterFieldHelp
+            field="coins"
+            label={t("coins")}
+          />
+        }
         accentColor={accentColor}
         className={INVENTORY_SLOTS.coins}>
         {/* One input per line in a narrow card, one row of five from a wide card (never a partial row). */}
@@ -68,7 +76,7 @@ export default function CharacterInventoryTabEdit({ accentColor, form }: Charact
                       aria-invalid={fieldState.invalid}
                       aria-describedby={fieldState.error ? "inventory-coins-error" : undefined}
                       placeholder={t(shortKey)}
-                      min={0}
+                      min={fieldBounds("coins").min}
                     />
                   </Field>
                 )}
@@ -90,6 +98,12 @@ export default function CharacterInventoryTabEdit({ accentColor, form }: Charact
             key={key}
             headingId={`${key}-heading`}
             title={t(key)}
+            titleHelp={
+              <CharacterFieldHelp
+                field={key}
+                label={t(key)}
+              />
+            }
             accentColor={accentColor}
             className={INVENTORY_SLOTS[key]}>
             <Controller

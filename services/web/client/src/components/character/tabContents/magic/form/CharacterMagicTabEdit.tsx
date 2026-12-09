@@ -63,6 +63,8 @@ import {
   useMagicSelection,
   type MagicSelectionState,
 } from "@/components/character/tabContents/magic/shared/useMagicSelection";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { fieldBounds } from "@/lib/characterFieldHelp";
 
 interface CharacterMagicTabEditProps {
   character: Character;
@@ -124,7 +126,7 @@ function SpellSlotTotalInput({
               ref={field.ref}
               type="number"
               inputMode="numeric"
-              min={0}
+              min={fieldBounds("spellSlots").min}
               className="h-8 w-14 border border-border bg-card text-center"
               value={value === undefined || value === null ? "" : String(value)}
               aria-invalid={fieldState.invalid}
@@ -655,6 +657,12 @@ export default function CharacterMagicTabEdit({
         boundedClassName={EDIT_LIST_MAX_HEIGHT_CLASS}
         actions={
           <>
+            {!isInnate && (
+              <CharacterFieldHelp
+                field="spellSlots"
+                label={tMagic("spellSlotsEdit")}
+              />
+            )}
             <Button
               ref={addButtonRef}
               type="button"

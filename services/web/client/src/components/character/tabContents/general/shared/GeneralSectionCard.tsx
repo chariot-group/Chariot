@@ -17,6 +17,8 @@ interface GeneralSectionCardProps {
   describedBy?: string;
   /** Control shown at the end of the heading line (e.g. an in-session edit button). */
   headerAction?: ReactNode;
+  /** Help button shown right after the heading, outside it (FR-character-field-help). */
+  titleHelp?: ReactNode;
   children: ReactNode;
 }
 
@@ -36,14 +38,35 @@ export default function GeneralSectionCard({
   subtitle,
   describedBy,
   headerAction,
+  titleHelp,
   children,
 }: GeneralSectionCardProps) {
-  const heading = (
+  const headingElement = (
     <Heading
       id={headingId}
       className={cn("text-xl sm:text-2xl font-semibold", accentColor, headingClassName)}>
       {title}
     </Heading>
+  );
+  // A one-line (truncated) title keeps the help beside it; a wrapping title is inline so the help
+  // follows its last word instead of being pushed to the far edge of the card.
+  const truncated = headingClassName?.includes("truncate") ?? false;
+  const heading = !titleHelp ? (
+    headingElement
+  ) : truncated ? (
+    <div className="flex min-w-0 items-center gap-1.5">
+      {headingElement}
+      {titleHelp}
+    </div>
+  ) : (
+    <div className="min-w-0 text-xl sm:text-2xl">
+      <Heading
+        id={headingId}
+        className={cn("inline font-semibold", accentColor, headingClassName)}>
+        {title}
+      </Heading>{" "}
+      {titleHelp}
+    </div>
   );
   const titleBlock = subtitle ? (
     <div className="flex min-w-0 flex-col gap-1">

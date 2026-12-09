@@ -9,6 +9,7 @@ import { selectIsSessionLaunched } from "@/store/slices/sessionSlice";
 import { selectContextMode } from "@/store/slices/environmentSlice";
 import { selectUser } from "@/store/slices/userSlice";
 import { canUseLongRest } from "@/utils/rest.utils";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface NpcStatisticsProps {
   npc: NPC;
@@ -29,6 +30,8 @@ export default function NpcStatistics({
   onCharacterUpdate,
 }: NpcStatisticsProps) {
   const t = useTranslations("characterDetail.battle");
+  // Help title without the trailing « : » of the message.
+  const hitPointsRollLabel = t("hitPointsRoll").replace(/\s*:\s*$/, "");
   const isSessionLaunched = useAppSelector(selectIsSessionLaunched);
   const isPlayerSpace = useAppSelector(selectContextMode) === "player";
   const currentUserId = useAppSelector(selectUser)?.keycloakId ?? null;
@@ -59,13 +62,28 @@ export default function NpcStatistics({
         speed={npc.stats.speed}
         passivePerception={showPassivePerception ? npc.stats.passivePerception : undefined}
       />
-      <CharacterHealthBar
-        currentHP={npc.stats.currentHitPoints}
-        maxHP={npc.stats.maxHitPoints}
-        tempHP={npc.stats.tempHitPoints}
-      />
-      <div className="text-lg px-2">
-        <span>{t("hitPointsRoll")}</span>
+      <div className="flex min-w-0 items-center gap-1">
+        <div className="min-w-0 flex-1">
+          <CharacterHealthBar
+            currentHP={npc.stats.currentHitPoints}
+            maxHP={npc.stats.maxHitPoints}
+            tempHP={npc.stats.tempHitPoints}
+          />
+        </div>
+        <CharacterFieldHelp
+          field="hitPoints"
+          label={t("healthPoints")}
+        />
+      </div>
+      <div className="text-lg">
+        <span>
+          <CharacterFieldHelp
+            field="npcHitPointsRoll"
+            className="text-base"
+            label={hitPointsRollLabel}
+          />{" "}
+          {t("hitPointsRoll")}
+        </span>
         {npc.hitPointsRoll && <span className="font-bold"> {npc.hitPointsRoll}</span>}
       </div>
       {canLongRest && onCharacterUpdate && (

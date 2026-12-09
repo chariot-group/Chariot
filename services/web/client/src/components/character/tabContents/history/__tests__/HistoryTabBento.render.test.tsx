@@ -110,7 +110,10 @@ describe("History tab — single bento grid", () => {
     const html = CASES.view();
 
     expect(html.match(/>notSpecified<\/p>/g)).toHaveLength(3);
-    expect(html).toMatch(/<h3 id="history-description-heading"[^>]*>description<\/h3><p[^>]*>notSpecified<\/p>/);
+    // The heading row carries its field help button (FR-character-field-help).
+    expect(html).toMatch(
+      /<h3 id="history-description-heading"[^>]*>description<\/h3><button[\s\S]*?<\/button><\/div><p[^>]*>notSpecified<\/p>/,
+    );
     expect(html).toMatch(/max-h-\[28rem\][^"]*" role="group" aria-labelledby="history-personalityTraits-heading"/);
     expect(html).toMatch(/<p[^>]*whitespace-pre-wrap wrap-break-word[^>]*>Curious\nLoyal/);
   });
