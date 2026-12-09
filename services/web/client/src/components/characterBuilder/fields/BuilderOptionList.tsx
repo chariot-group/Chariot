@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import { Info } from "lucide-react";
+import { CircleHelp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SKILL_ICONS } from "@/components/character/skillIcons";
 import { EntryFactCells } from "@/components/characterBuilder/fields/EntryFactCells";
@@ -286,9 +286,13 @@ function OptionDetails({
         className={buttonVariants({
           variant: "ghost",
           size: "icon-sm",
-          className: "relative z-10 -my-1 rounded-full text-muted-foreground",
+          className: "relative z-10 -my-1 rounded-full text-muted-foreground hover:text-foreground",
         })}>
-        <Info aria-hidden="true" />
+        {/* Same « ? » as the sheet field help (FieldHelp), same size (FR-ruleset-character-builder, decision 2026-12-09). */}
+        <CircleHelp
+          className="size-[max(0.875rem,0.8em)]"
+          aria-hidden="true"
+        />
       </PopoverTrigger>
       <PopoverContent
         align="end"

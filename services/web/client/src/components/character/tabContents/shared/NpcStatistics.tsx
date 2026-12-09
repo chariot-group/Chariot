@@ -79,7 +79,6 @@ export default function NpcStatistics({
         <span>
           <CharacterFieldHelp
             field="npcHitPointsRoll"
-            className="text-base"
             label={hitPointsRollLabel}
           />{" "}
           {t("hitPointsRoll")}

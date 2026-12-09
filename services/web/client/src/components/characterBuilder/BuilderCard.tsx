@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import GeneralSectionCard from "@/components/character/tabContents/general/shared/GeneralSectionCard";
 import { FIELD_WIDTH_CLASS, fieldRuns, fieldWidth } from "@/lib/characterBuilder/pageLayout";
 import type { EvaluatedField } from "@/lib/rulesetEngine/types";
@@ -28,9 +29,12 @@ export function BuilderCard({
   aside,
   describedBy,
   className,
+  titleHelp,
   children,
 }: {
   headingId: string;
+  /** Help button after the title, outside the heading (FR-character-field-help). */
+  titleHelp?: React.ReactNode;
   /** Ids of the help and messages of the card (field level). */
   describedBy?: string;
   title: React.ReactNode;
@@ -48,6 +52,7 @@ export function BuilderCard({
       describedBy={describedBy}
       accentColor={BUILDER_CARD_ACCENT_CLASS}
       headerAction={aside ? <div className={BUILDER_CARD_ASIDE_CLASS}>{aside}</div> : undefined}
+      titleHelp={titleHelp}
       className={className}>
       {children}
     </GeneralSectionCard>
@@ -65,10 +70,13 @@ export function BuilderFieldFrame({
   subtitle,
   aside,
   describedBy,
+  titleHelp,
   children,
 }: {
   embedded: boolean;
   headingId: string;
+  /** Help button after the title, outside the heading (FR-character-field-help). */
+  titleHelp?: React.ReactNode;
   title: React.ReactNode;
   subtitle?: React.ReactNode;
   aside?: React.ReactNode;
@@ -82,7 +90,8 @@ export function BuilderFieldFrame({
         title={title}
         subtitle={subtitle}
         aside={aside}
-        describedBy={describedBy}>
+        describedBy={describedBy}
+        titleHelp={titleHelp}>
         {children}
       </BuilderCard>
     );
@@ -96,9 +105,10 @@ export function BuilderFieldFrame({
         <div className="min-w-0">
           <h4
             id={headingId}
-            className="text-sm font-medium text-white">
+            className={cn("text-sm font-medium text-white", titleHelp ? "inline" : undefined)}>
             {title}
           </h4>
+          {titleHelp ? <> {titleHelp}</> : null}
           {subtitle ? <p className="text-xs text-muted-foreground">{subtitle}</p> : null}
         </div>
         {aside ? <div className={BUILDER_SECTION_ASIDE_CLASS}>{aside}</div> : null}

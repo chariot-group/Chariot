@@ -3,6 +3,7 @@ import fr from "@/../messages/fr.json";
 import en from "@/../messages/en.json";
 import es from "@/../messages/es.json";
 import {
+  sheetHelpId,
   abilityHelpId,
   skillHelpId,
   CHARACTER_FIELD_HELP,
@@ -161,5 +162,16 @@ describe("field help messages", () => {
 
   it("failure guard: no orphan text without a catalog entry", () => {
     expect(Object.keys(helpOf(fr).fields).sort()).toEqual([...CHARACTER_FIELD_HELP_IDS].sort());
+  });
+});
+
+describe("sheetHelpId (builder fields, FR-character-field-help)", () => {
+  it("nominal: a ruleset sheetHelp naming a sheet help resolves to it", () => {
+    expect(sheetHelpId("alignment")).toBe("alignment");
+  });
+
+  it("edge / failure guard: a missing or unknown id resolves to nothing", () => {
+    expect(sheetHelpId(undefined)).toBeUndefined();
+    expect(sheetHelpId("notASheetField")).toBeUndefined();
   });
 });

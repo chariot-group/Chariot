@@ -139,7 +139,6 @@ export default function StatsSummary({ armorClass, initiative, size, speed, pass
           <span className="font-semibold">
             <CharacterFieldHelp
               field="speeds"
-              className="text-base"
               label={t("statLabels.speeds")}
             />{" "}
             {t("statLabels.speeds")} :

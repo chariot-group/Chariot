@@ -76,7 +76,6 @@ export default function Statistics({ player, accentColor, onCharacterUpdate, cla
         <span>
           <CharacterFieldHelp
             field="hitDice"
-            className="text-base"
             label={t("hitDice")}
           />{" "}
           {t("hitDice")}

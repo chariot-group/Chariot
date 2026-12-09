@@ -112,7 +112,8 @@ describe("CharacterBuilderView layout — docs/design.md §5.3.10 (FR-ruleset-ch
     it("edge: the icons stand for the hidden labels (cross, arrow, draft, check)", () => {
       const html = footer(ready(pages[1]));
 
-      for (const icon of ["lucide-x", "lucide-arrow-left", "lucide-file-pen", "lucide-check"]) expect(html).toContain(icon);
+      for (const icon of ["lucide-x", "lucide-arrow-left", "lucide-file-pen", "lucide-check"])
+        expect(html).toContain(icon);
     });
 
     it("guard: a level-up page with « Suivant » and the creation summary keep their visible labels", () => {

@@ -85,6 +85,26 @@ describe('FR-ruleset-character-builder — DTO validation', () => {
     );
   });
 
+  it('nominal: accepts a field naming a sheet help (FR-character-field-help)', async () => {
+    // JSON copy: a structuredClone comes from another realm and fails the JSON Logic plain-object check.
+    const plain = JSON.parse(
+      JSON.stringify(validRuleset),
+    ) as typeof validRuleset;
+    Object.assign(plain.flow.steps[0].fields[0], { sheetHelp: 'race' });
+    expect(await errorsOf(CreateRulesetDto, plain)).toBe('[]');
+  });
+
+  it('failure: rejects a sheetHelp that is not a plain identifier', async () => {
+    // JSON copy: a structuredClone comes from another realm and fails the JSON Logic plain-object check.
+    const plain = JSON.parse(
+      JSON.stringify(validRuleset),
+    ) as typeof validRuleset;
+    Object.assign(plain.flow.steps[0].fields[0], { sheetHelp: 'race; drop' });
+    expect(await errorsOf(CreateRulesetDto, plain)).toContain(
+      'sheetHelp must be a plain identifier',
+    );
+  });
+
   it('failure: rejects an entry label without en', async () => {
     const errors = await errorsOf(CreateRulesetEntryDto, {
       type: 'race',

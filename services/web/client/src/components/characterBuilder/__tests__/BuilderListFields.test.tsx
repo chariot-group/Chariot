@@ -61,7 +61,10 @@ describe("grouped creation pages — FR-ruleset-character-builder", () => {
     expect(html).toContain("Tes compétences");
     expect(html).toContain("lucide-eye");
     // Label and source on one line (same row height everywhere).
-    expect(html).toMatch(/italic text-white">Perception<\/span><span[^>]*title="Elfe"[^>]*>Elfe<\/span>/);
+    // The skill name is followed by its sheet help (FR-character-field-help).
+    expect(html).toMatch(
+      /italic text-white">Perception<\/span>(?:<button[^>]*data-slot="field-help"[\s\S]*?<\/button>)?<span[^>]*title="Elfe"[^>]*>Elfe<\/span>/,
+    );
     expect(html).toContain('data-mastery="2"');
     // Not mastered: the empty sheet pastille, like everywhere else in the app, read « non maîtrisée ».
     expect(html).toMatch(/aria-label="non maîtrisée"[^>]*data-mastery="0"/);
@@ -119,14 +122,16 @@ describe("skills recap, read only — FR-ruleset-character-builder (Skills page:
     expect(row(html, "Arcanes")).toContain('aria-label="non maîtrisée"');
   });
 
-  it("failure guard: every row has a pastille, and none has a hover style, a pointer cursor nor a focusable element", () => {
+  it("failure guard: every row has a pastille, and none has a hover style, a pointer cursor nor a focusable element besides its help", () => {
     const html = recap([
       { entry: skill("athletics", "Athlétisme", "athletics"), level: 1, sources: ["Soldat"] },
       { entry: skill("arcana", "Arcanes", "arcana"), level: 0, sources: [] },
     ]);
     const list = html.slice(html.indexOf("<ul"), html.indexOf("</ul>"));
 
-    expect(list).not.toMatch(/hover:|cursor-pointer|tabindex|<button|<input/);
+    // The only focus stops are the sheet help buttons of the skills (FR-character-field-help).
+    const withoutHelp = list.replace(/<button[^>]*data-slot="field-help"[\s\S]*?<\/button>/g, "");
+    expect(withoutHelp).not.toMatch(/hover:|cursor-pointer|tabindex|<button|<input/);
     expect(list.match(/<li/g)).toHaveLength(2);
     expect(list.match(/data-mastery=/g)).toHaveLength(2);
   });

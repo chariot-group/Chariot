@@ -280,6 +280,11 @@ export function characterFieldHelpRules(id: CharacterFieldHelpId): CharacterFiel
   return lines;
 }
 
+/** Help id named by a ruleset field (`sheetHelp`), `undefined` when missing or unknown. */
+export function sheetHelpId(id: string | undefined): CharacterFieldHelpId | undefined {
+  return id !== undefined && isHelpId(id) ? id : undefined;
+}
+
 const isHelpId = (id: string): id is CharacterFieldHelpId =>
   Object.prototype.hasOwnProperty.call(CHARACTER_FIELD_HELP, id);
 const capitalize = (key: string) => key.charAt(0).toUpperCase() + key.slice(1);
