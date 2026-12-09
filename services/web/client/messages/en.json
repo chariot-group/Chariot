@@ -777,6 +777,12 @@
       "cancel": "Cancel",
       "confirmUnsubscribe": "Unsubscribe"
     },
+    "fieldHelp": {
+      "sectionLabel": "Character sheet",
+      "switchLabel": "Show field help",
+      "hint": "A \"?\" button next to each sheet field explains what it is for and its rules.",
+      "errorToast": "Could not save the preference. Please try again."
+    },
     "referral": {
       "yourCode": "Referral link",
       "tiersProgressAriaLabel": "Referral tier progress",

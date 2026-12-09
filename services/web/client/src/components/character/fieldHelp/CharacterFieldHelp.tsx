@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { FieldHelp } from "@/components/ui/field-help";
 import { characterFieldHelpRules, type CharacterFieldHelpId } from "@/lib/characterFieldHelp";
+import { useFieldHelpShown } from "@/hooks/useFieldHelpShown";
 
 interface CharacterFieldHelpProps {
   /** Help catalog entry of the field. */
@@ -15,11 +16,15 @@ interface CharacterFieldHelpProps {
 }
 
 /**
- * Help button of a character sheet edit field: business explanation and technical rules.
+ * Help button of a character sheet field: business explanation and technical rules. Renders
+ * nothing when the user turned the help off in the profile preferences.
  * @see FR-character-field-help
  */
 export function CharacterFieldHelp({ field, label, className }: CharacterFieldHelpProps) {
   const t = useTranslations("characterDetail.fieldHelp");
+  const shown = useFieldHelpShown();
+
+  if (!shown) return null;
 
   return (
     <FieldHelp

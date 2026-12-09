@@ -777,6 +777,12 @@
       "cancel": "Cancelar",
       "confirmUnsubscribe": "Darme de baja"
     },
+    "fieldHelp": {
+      "sectionLabel": "Ficha de personaje",
+      "switchLabel": "Mostrar la ayuda de los campos",
+      "hint": "Un botón « ? » junto a cada campo de la ficha explica su función y sus reglas.",
+      "errorToast": "No se pudo guardar la preferencia. Inténtalo de nuevo."
+    },
     "referral": {
       "yourCode": "Enlace de referido",
       "tiersProgressAriaLabel": "Progreso de niveles de referidos",

@@ -778,6 +778,12 @@
       "cancel": "Annuler",
       "confirmUnsubscribe": "Me désinscrire"
     },
+    "fieldHelp": {
+      "sectionLabel": "Fiche de personnage",
+      "switchLabel": "Afficher l'aide des champs",
+      "hint": "Un bouton « ? » à côté de chaque champ de la fiche explique son rôle et ses règles.",
+      "errorToast": "Impossible d'enregistrer la préférence. Réessayez."
+    },
     "referral": {
       "yourCode": "Lien de parrainage",
       "tiersProgressAriaLabel": "Progression des paliers de parrainage",

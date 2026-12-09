@@ -146,6 +146,22 @@ describe('UserService - updateUser preferredLocale', () => {
     expect(response.data.preferredLocale).toBe('es');
   });
 
+  it('nominal: persists the field help preference without touching Keycloak names (FR-character-field-help)', async () => {
+    const save = jest.fn().mockResolvedValue(undefined);
+    const user = { keycloakId, balance: 1, history: [], save };
+    userModel.findOne.mockReturnValue({
+      exec: jest.fn().mockResolvedValue(user),
+    });
+
+    const response = await service.updateUser(keycloakId, {
+      showFieldHelp: false,
+    });
+
+    expect(keycloakService.updateUser).toHaveBeenCalledWith(keycloakId, {});
+    expect(save).toHaveBeenCalled();
+    expect(response.data.showFieldHelp).toBe(false);
+  });
+
   it('nominal: normalizes name case before calling Keycloak (FR-user-profile-keycloak)', async () => {
     const save = jest.fn().mockResolvedValue(undefined);
     userModel.findOne.mockReturnValue({
@@ -726,6 +742,33 @@ describe('UserService - newsletter consent (FR-profile-gdpr)', () => {
     const existing = await service.findOne(keycloakId);
     expect(existing.data.newsletterOptIn).toBe(false);
     expect(existing.data.newsletterConsentAt).toBeNull();
+  });
+
+  it('nominal: a first connection with the field help box unchecked records the help off (FR-character-field-help)', async () => {
+    await setup({ showFieldHelp: ['false'] });
+    firstConnection();
+
+    const response = await service.findOne(keycloakId);
+
+    expect(userModel.create).toHaveBeenCalledWith(
+      expect.objectContaining({ showFieldHelp: false }),
+    );
+    expect(response.data.showFieldHelp).toBe(false);
+  });
+
+  it('edge: without the attribute the help is on; an existing user without the field reads on', async () => {
+    await setup({});
+    firstConnection();
+    const created = await service.findOne(keycloakId);
+    expect(created.data.showFieldHelp).toBe(true);
+
+    userModel.findOne.mockReturnValue({
+      exec: jest
+        .fn()
+        .mockResolvedValue({ keycloakId, balance: 1, history: [] }),
+    });
+    const existing = await service.findOne(keycloakId);
+    expect(existing.data.showFieldHelp).toBe(true);
   });
 });
 

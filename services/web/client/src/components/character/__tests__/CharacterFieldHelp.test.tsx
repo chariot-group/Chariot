@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
+import { Provider } from "react-redux";
 import { describe, expect, it, vi } from "vitest";
 import messages from "@/../messages/fr.json";
 import { CharacterFieldHelp, LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
@@ -159,5 +160,50 @@ describe("read mode", () => {
 
     expect(html).toContain("Athlétisme (Force)");
     expect(html).toContain("bonus de maîtrise");
+  });
+});
+
+describe("display preference (FR-character-field-help: Display preference)", () => {
+  const storeWith = (user: { showFieldHelp?: boolean } | null) => {
+    let state = { user: { user } };
+    const listeners = new Set<() => void>();
+    return {
+      getState: () => state,
+      subscribe: (listener: () => void) => {
+        listeners.add(listener);
+        return () => listeners.delete(listener);
+      },
+      dispatch: vi.fn(),
+      replace: (next: typeof state) => {
+        state = next;
+        listeners.forEach((listener) => listener());
+      },
+    };
+  };
+  const renderWithStore = (store: ReturnType<typeof storeWith>) =>
+    render(
+      <Provider store={store as unknown as Parameters<typeof Provider>[0]["store"]}>
+        <LabelWithHelp
+          field="armorClass"
+          htmlFor="ac">
+          Classe d&apos;armure
+        </LabelWithHelp>
+      </Provider>,
+    );
+
+  it("nominal: an account with the help on shows the button", () => {
+    expect(renderWithStore(storeWith({ showFieldHelp: true }))).toContain('data-slot="field-help"');
+  });
+
+  it("edge: an existing account without the field, or no user loaded yet, shows the help", () => {
+    expect(renderWithStore(storeWith({}))).toContain('data-slot="field-help"');
+    expect(renderWithStore(storeWith(null))).toContain('data-slot="field-help"');
+  });
+
+  it("failure guard: an account with the help off renders no button, the label stays", () => {
+    const html = renderWithStore(storeWith({ showFieldHelp: false }));
+
+    expect(html).not.toContain('data-slot="field-help"');
+    expect(html).toContain("Classe d&#x27;armure");
   });
 });

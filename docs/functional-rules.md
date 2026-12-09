@@ -7637,6 +7637,7 @@ The step-by-step builder of the web client runs the engine on the published rule
 - The help display mechanism complies with FR-tooltip-accessibility; error messages stay owned by FR-form-field-validation.
 - Decision 2026-12-08 (ticket #861): recommended options adopted — sheet only, edit mode only, one help per field with grouped help for repeated items, real constraints only, texts written by Claude in fr/en/es and validated in French by the product owner.
 - Decision 2026-12-09 (ticket #861, option B, replacing « edit mode only » and « one help per group » for skills and abilities): the help is also shown in read mode, next to every labelled value that has an edit field; each skill and each ability has its own help, in both modes. docs/design.md §5.3.4 is amended accordingly.
+- Decision 2026-12-09 (display preference): each user can turn the help off from the profile preferences and at registration; it is on by default, existing accounts included, so everyone discovers it (the release notes tell them they can turn it off).
 
 **Requirements**:
 
@@ -7659,6 +7660,13 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Texts MUST be written for Chariot (original wording, no copy of rulebook text) and MUST exist in every supported locale (`fr`, `en`, `es`).
 - Units in help texts MUST follow the user's measurement preference (FR-measurement-units) when a distance, height or weight is mentioned.
 
+### Display preference
+- The help is a **per-user preference** « Afficher l'aide des champs », stored on the Mongo `User` as `showFieldHelp` (boolean, schema default `true`). Existing accounts read as `true` with no migration script; the value is returned by `GET /user/me`, changed through `PUT /user/me` (like the other display preferences of FR-measurement-units) and included in the profile data export.
+- **Off**: no help button is rendered anywhere on the character sheet (edit and read mode, PC and NPC, in and outside session); labels, layout and input constraints are unchanged (the bounds stay enforced, only their display disappears). **On**: the behavior of the sections above.
+- The change applies at once on every open sheet of the current user (no reload); before the user is loaded, the help is shown (default `true`).
+- **Profile**: the **Preferences** card (FR-profile-gdpr) shows a switch « Afficher l'aide des champs » with a one-line hint, in its own sub-section « Fiche de personnage » placed beside the « E-mails » sub-section (side by side from `sm`, stacked on a phone). It saves immediately, without « Edit profile »; on API failure the switch reverts and an error toast is shown.
+- **Registration**: the Keycloak registration form shows a checkbox « Afficher l'aide sur les champs de la fiche de personnage », **checked by default**, never required, translated (fr/en/es), aligned like the newsletter checkbox and placed right under it. The choice travels as the Keycloak user attribute `showFieldHelp` (`true` / `false`, an unchecked box MUST send `false`); the API copies it when it creates the Mongo user on first connection. A missing or unreadable attribute (social login, account created in the console) means `true`.
+
 **Prohibitions**:
 
 - Using a hover-only tooltip as the field help, or hiding the help button on desktop.
@@ -7672,6 +7680,9 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Nominal: in read mode, a value (e.g. « Classe d'armure ») shows its help button next to its label, with the same popover.
 - Edge: each skill and each ability shows its own help in edit and read mode (skill help names its ability); a repeated group without per-item help (saving throws, coins) shows one help on its title only.
 - Edge: the « Règles » block matches the shared constraint constants (required flag, min / max, max length); a field without limit shows « aucune limite de caractères ».
+- Preference — nominal: turning the profile switch off hides every help button of the open sheet at once and stores `showFieldHelp=false`; turning it on shows them again.
+- Preference — edge: an existing account without the field reads `true`; registering with the box unchecked stores `false`, with the attribute missing stores `true`.
+- Preference — failure: the update API call fails → the switch reverts, an error toast is shown, the help display is unchanged.
 - Failure / guard: a parity test fails when a help key exists in one locale and is missing in another, or when an edit-mode field declared in the help catalog has no text.
 
 **References**:
@@ -7685,4 +7696,7 @@ The step-by-step builder of the web client runs the engine on the published rule
 - `services/web/client/src/components/character/tabContents/**/view/`, `general/shared/` (read mode: identity card, skills, abilities, saving throws, senses), `shared/StatsSummary.tsx`, `shared/listCard/`
 - `services/web/client/src/components/character/tabContents/shared/StatisticsUpdate.tsx`, `NpcStatisticsUpdate.tsx`, `AbilitiesUpdateSection.tsx`
 - `services/web/client/messages/fr.json`, `en.json`, `es.json`
-- `docs/functional-rules.md` — FR-tooltip-accessibility, FR-form-field-validation, FR-ruleset-character-builder, FR-measurement-units
+- `services/web/client/src/components/profile/ProfilePreferencesSection.tsx` (preference switch)
+- `services/adventure/api/src/resources/user/schemas/user.schema.ts`, `user.service.ts`, `dto/update-user-profile.dto.ts` (`showFieldHelp`)
+- `services/sso/keycloak/themes/chariot/login/register.ftl`, `services/sso/keycloak-config.sh` (registration checkbox and attribute)
+- `docs/functional-rules.md` — FR-tooltip-accessibility, FR-form-field-validation, FR-ruleset-character-builder, FR-measurement-units, FR-profile-gdpr
