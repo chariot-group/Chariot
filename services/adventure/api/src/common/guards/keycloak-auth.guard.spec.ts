@@ -1,15 +1,19 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import {
   ExecutionContext,
+  ForbiddenException,
   Logger,
   UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
-import { KeycloakAuthGuard } from './keycloak-auth.guard';
+import { KeycloakAuthGuard } from '@/common/guards/keycloak-auth.guard';
 import * as jwt from 'jsonwebtoken';
+import { ALLOW_UNVERIFIED_EMAIL_KEY } from '@/common/decorators/allow-unverified-email.decorator';
 
 jest.mock('jsonwebtoken');
+// jwks-rsa pulls the ESM-only `jose`, which jest cannot load as CommonJS
+jest.mock('jwks-rsa', () => ({ JwksClient: jest.fn() }));
 
 describe('KeycloakAuthGuard', () => {
   let guard: KeycloakAuthGuard;
@@ -232,6 +236,58 @@ describe('KeycloakAuthGuard', () => {
       const warnCall = mockLogger.warn.mock.calls[0];
       expect(warnCall[0]).toContain('Token validation failed');
       expect(JSON.stringify(warnCall)).not.toContain('test.token');
+    });
+  });
+
+  // @see FR-user-email-verification
+  describe('e-mail verification gate', () => {
+    const authorized = () =>
+      mockExecutionContext({
+        method: 'GET',
+        headers: { authorization: 'Bearer valid.token' },
+      });
+    const withToken = (payload: Record<string, unknown>) => {
+      (guard as any).verifyToken = jest
+        .fn()
+        .mockResolvedValue({ sub: 'user-1', ...payload });
+    };
+    const withMetadata = (allowUnverified: boolean) => {
+      jest
+        .spyOn(reflector, 'getAllAndOverride')
+        .mockImplementation((key: string) =>
+          key === ALLOW_UNVERIFIED_EMAIL_KEY ? allowUnverified : false,
+        );
+    };
+
+    it('nominal: lets a verified user through', async () => {
+      withMetadata(false);
+      withToken({ email_verified: true, preferred_username: 'player' });
+
+      await expect(guard.canActivate(authorized())).resolves.toBe(true);
+    });
+
+    it('edge: gate endpoints and service accounts stay reachable while unverified', async () => {
+      withMetadata(true);
+      withToken({ email_verified: false, preferred_username: 'player' });
+      await expect(guard.canActivate(authorized())).resolves.toBe(true);
+
+      withMetadata(false);
+      withToken({ preferred_username: 'service-account-chariot-session' });
+      await expect(guard.canActivate(authorized())).resolves.toBe(true);
+    });
+
+    it('failure: refuses an unverified or unknown status with 403 EMAIL_NOT_VERIFIED', async () => {
+      withMetadata(false);
+      for (const status of [{ email_verified: false }, {}]) {
+        withToken({ preferred_username: 'player', ...status });
+        const error = await guard
+          .canActivate(authorized())
+          .catch((e: unknown) => e);
+        expect(error).toBeInstanceOf(ForbiddenException);
+        expect((error as ForbiddenException).getResponse()).toMatchObject({
+          code: 'EMAIL_NOT_VERIFIED',
+        });
+      }
     });
   });
 });

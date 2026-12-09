@@ -18,6 +18,7 @@ const titles: Record<string, string> = {
   "/affiliations": "Affiliations",
   "/payments": "Paiements",
   "/referrals": "Parrainage",
+  "/users": "Utilisateurs",
 };
 
 export function Header() {

@@ -7,6 +7,7 @@ import { AddTokensInternalDto } from '@/resources/user/dto/add-tokens-internal.d
 import { UserController } from '@/resources/user/user.controller';
 import { UserService } from '@/resources/user/user.service';
 import { SessionAccessService } from '@/common/session/session-access.service';
+import { NewsletterService } from '@/resources/user/newsletter.service';
 
 // Same pipe configuration as main.ts.
 const pipe = new ValidationPipe({ whitelist: true });
@@ -65,6 +66,7 @@ describe('UserController.addTokensInternal', () => {
     const userService = { addTokens: jest.fn().mockResolvedValue(undefined) };
     const controller = new UserController(
       userService as unknown as UserService,
+      {} as NewsletterService,
       {} as SessionAccessService,
     );
 

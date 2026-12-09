@@ -753,6 +753,30 @@
       "cancelUpdate": "Cancel",
       "formLabel": "Profile update form"
     },
+    "newsletter": {
+      "sectionLabel": "E-mails",
+      "switchLabel": "Receive the newsletter",
+      "subscribedToast": "You are subscribed to the newsletter.",
+      "unsubscribedToast": "You are unsubscribed from the newsletter.",
+      "errorToast": "Your newsletter subscription could not be updated. Please try again.",
+      "unsubscribeTitle": "Unsubscribe from the newsletter?",
+      "unsubscribeDescription": "You will no longer receive the Chariot newsletter. You can subscribe again at any time from your profile.",
+      "reasonsLegend": "Why? (optional)",
+      "reasons": {
+        "too-many-emails": "I get too many e-mails",
+        "not-relevant": "The content is not relevant to me",
+        "never-subscribed": "I never signed up",
+        "no-longer-using": "I no longer use Chariot",
+        "other": "Other (please specify)"
+      },
+      "otherLabel": "Tell us why",
+      "errors": {
+        "otherRequired": "Tell us why or untick « Other ».",
+        "otherTooLong": "{max} characters maximum."
+      },
+      "cancel": "Cancel",
+      "confirmUnsubscribe": "Unsubscribe"
+    },
     "referral": {
       "yourCode": "Referral link",
       "tiersProgressAriaLabel": "Referral tier progress",
@@ -891,6 +915,7 @@
       "url": "Invalid url",
       "uuid": "Invalid uuid"
     },
+    "personName": "Letters, spaces, apostrophes and hyphens only (1 to 50 characters)",
     "notMultipleOf": "Number must be a multiple of {multipleOf}",
     "abilityCounterOrder": "Current uses cannot exceed the maximum.",
     "classLevelTotalsVsGlobalHitDice": "Total class levels ({total}) exceed the character’s global level ({global}). Fix class levels or the global level — the error appears on remaining hit dice.",
@@ -2043,6 +2068,39 @@
     "description": "This campaign has no character yet. Create a group, then add your characters to it.",
     "createGroup": "Create a group",
     "createCharacter": "Create a character"
+  },
+  "AccountGate": {
+    "stepIndicator": "Step {current} of {total}",
+    "logout": "Log out",
+    "name": {
+      "title": "Irregular account",
+      "description": "The rules for first and last names have changed: only letters, spaces, apostrophes and hyphens are now accepted. Correct the information below to get back into your account.",
+      "submit": "Save and continue",
+      "saving": "Saving…"
+    },
+    "email": {
+      "title": "Verify your e-mail address",
+      "description": "E-mail verification is required for every Chariot account: it protects your account and lets us reach you. Until your address is verified, access to Chariot stays locked.",
+      "address": "Address to verify",
+      "editAddress": "Edit the e-mail address",
+      "sentTo": "Verification e-mail sent to",
+      "send": "Send me the verification e-mail",
+      "sendIn": "Send me the verification e-mail ({seconds} s)",
+      "resend": "Resend the e-mail",
+      "resendIn": "Resend the e-mail ({seconds} s)",
+      "sending": "Sending…",
+      "saveAddress": "Save and send",
+      "cancelChange": "Cancel",
+      "feedback": {
+        "sent": "E-mail sent to {email}. Open the link it contains, then come back here. Check your spam folder too.",
+        "cooldown": "An e-mail was just sent. Please wait before asking for a new one.",
+        "failed": "The e-mail could not be sent. Please retry in a moment."
+      },
+      "toast": {
+        "validated": "E-mail address verified",
+        "changedAndValidated": "E-mail address changed and verified"
+      }
+    }
   },
   "characterBuilder": {
     "warning": "Warning",

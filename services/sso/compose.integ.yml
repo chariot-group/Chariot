@@ -45,13 +45,18 @@ services:
       KC_DB_USERNAME: ${KEYCLOAK_DB_USER}
       KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
       # Hostname
-      KC_HOSTNAME: ${KEYCLOAK_HOSTNAME}
+      # Full public URL: links in mails sent through the admin API must not inherit the internal port (FR-user-email-verification).
+      KC_HOSTNAME: https://${KEYCLOAK_HOSTNAME}
       KC_HOSTNAME_STRICT: false
       KC_HOSTNAME_STRICT_HTTPS: false
       KC_HTTP_ENABLED: true
       KC_PROXY_HEADERS: xforwarded
       KC_PROXY: edge
       KC_LOG_LEVEL: info
+      # PNG logo of the mails, served by the web app (theme property logoUrl).
+      CHARIOT_EMAIL_LOGO_URL: ${CHARIOT_EMAIL_LOGO_URL:-https://integ-app.chariot.tools/assets/email/logo.png}
+      # Privacy policy link of the registration newsletter checkbox; hidden when empty (FR-profile-gdpr).
+      CHARIOT_PRIVACY_POLICY_URL: ${CHARIOT_PRIVACY_POLICY_URL:-}
     volumes:
       - ./keycloak/realm-export.integ.json:/opt/keycloak/data/import/realm-export.json:ro
       - ./keycloak/themes:/opt/keycloak/themes:ro

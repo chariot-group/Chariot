@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useKeycloak } from "@/providers/KeycloakProvider";
 import NavigationService from "@/services/NavigationService";
 import { useAppDispatch } from "@/store/hooks";
+import { isAccountGatePending } from "@/lib/accountGate";
 import { RootState } from "@/store";
 import { useStore } from "react-redux";
 import referralService from "@/services/ReferralService";
@@ -38,6 +39,11 @@ export default function PostLoginNavigator() {
   const dispatch = useAppDispatch();
 
   const store = useStore<RootState>();
+
+  // The destination is computed from data the API refuses while the account gate is open
+  // (403 EMAIL_NOT_VERIFIED): wait until the user is known and the gate closed, then resume.
+  // Fails open on a user fetch error. @see FR-user-email-verification, FR-post-auth-navigation
+  const waitsForAccountGate = isAccountGatePending(user, userError);
 
   const hasHandledAuthRef = useRef(false);
   const hasInitReferralRef = useRef(false);
@@ -79,7 +85,7 @@ export default function PostLoginNavigator() {
     const handlePostLoginNavigation = async () => {
       if (!authenticated || loading || userTransitioning) return;
       // Wait for the account locale so the destination is built under it in one redirect (FR-post-auth-navigation).
-      if (!userSettled) return;
+      if (!userSettled || waitsForAccountGate) return;
 
       const userId = getPostLoginUserId();
       if (hasHandledAuthRef.current || !shouldAttemptPostLoginRedirect(pathname, userId)) {
@@ -107,7 +113,7 @@ export default function PostLoginNavigator() {
     };
 
     void handlePostLoginNavigation();
-  }, [authenticated, loading, userTransitioning, userSettled, preferredLocale, pathname, router, dispatch, store]);
+  }, [authenticated, loading, userTransitioning, userSettled, waitsForAccountGate, preferredLocale, pathname, router, dispatch, store]);
 
   return null;
 }

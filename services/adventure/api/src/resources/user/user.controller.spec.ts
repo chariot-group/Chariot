@@ -7,6 +7,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { ForbiddenException } from '@nestjs/common';
 import { UserController } from '@/resources/user/user.controller';
 import { UserService } from '@/resources/user/user.service';
+import { NewsletterService } from '@/resources/user/newsletter.service';
 import { SessionAccessService } from '@/common/session/session-access.service';
 
 // @see FR-user-public-profile-read-access: User Profile Read Access by ID
@@ -45,6 +46,7 @@ describe('UserController - findById', () => {
       controllers: [UserController],
       providers: [
         { provide: UserService, useValue: userService },
+        { provide: NewsletterService, useValue: {} },
         { provide: SessionAccessService, useValue: sessionAccessService },
       ],
     }).compile();

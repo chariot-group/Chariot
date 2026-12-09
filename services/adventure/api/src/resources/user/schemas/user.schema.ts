@@ -63,14 +63,34 @@ export class User {
   @Prop({ type: Boolean, required: false, default: false })
   showBothUnits?: boolean;
 
-  /** @see FR-admin-business-kpis (Acquired Accounts Drill-Down) */
+  /** Newsletter consent, source of truth for any mailing tool (FR-profile-gdpr). */
+  @Prop({ type: Boolean, required: false, default: false })
+  newsletterOptIn?: boolean;
+
+  /** Date of the last newsletter consent change; null when never opted in. */
+  @Prop({ type: Date, required: false, default: null })
+  newsletterConsentAt?: Date | null;
+
+  /** Last verification e-mail sent, for the resend cooldown (FR-user-email-verification). */
+  @Prop({ type: Date, required: false })
+  verificationEmailSentAt?: Date;
+
+  /** Last Keycloak authentication time (`auth_time`) seen on an API call (FR-admin-user-directory). */
+  @Prop({ type: Date, required: false, default: null })
+  lastLoginAt?: Date | null;
+
+  /**
+   * Last authenticated API call, written at most once per hour.
+   * @see FR-admin-user-directory, FR-admin-business-kpis (Acquired Accounts Drill-Down)
+   */
   @ApiProperty({
     example: '2026-12-01T10:00:00.000Z',
-    description: 'Last profile load (app opening), throttled to 5 minutes',
+    description: 'Last authenticated API call, written at most once per hour',
     required: false,
+    nullable: true,
   })
-  @Prop({ type: Date, required: false })
-  lastSeenAt?: Date;
+  @Prop({ type: Date, required: false, default: null })
+  lastSeenAt?: Date | null;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

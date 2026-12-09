@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import ProfileLocaleSelectImmediate from "@/components/profile/ProfileLocaleSelectImmediate";
 import ProfileMeasurementUnitSelectImmediate from "@/components/profile/ProfileMeasurementUnitSelectImmediate";
 import ProfileShowBothUnitsCheckbox from "@/components/profile/ProfileShowBothUnitsCheckbox";
+import ProfileNewsletterSwitch from "@/components/profile/ProfileNewsletterSwitch";
 import ProfileThemeSelect from "@/components/profile/ProfileThemeSelect";
 import ProfileSection from "@/components/profile/ProfileSection";
 import { useTranslations } from "next-intl";
@@ -49,6 +50,19 @@ export default function ProfilePreferencesSection({ onViewReleaseNotes }: Profil
           <ProfileThemeSelect />
           <ProfileMeasurementUnitSelectImmediate />
           <ProfileShowBothUnitsCheckbox />
+        </div>
+
+        {/* Newsletter consent, changed here without the profile edit form (FR-profile-gdpr). */}
+        <div
+          role="group"
+          aria-labelledby="profile-preferences-emails"
+          className="flex flex-col gap-2.5 border-t border-border pt-4 mt-4">
+          <span
+            id="profile-preferences-emails"
+            className="text-sm font-medium">
+            {t("newsletter.sectionLabel")}
+          </span>
+          <ProfileNewsletterSwitch />
         </div>
 
         {onViewReleaseNotes && (

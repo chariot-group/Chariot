@@ -1,5 +1,6 @@
 import {
   buildKeycloakAuthOptions,
+  getSiteLocale,
   resolveAuthLocale,
   resolveProfileLocale,
   shouldSyncAccountLocale,
@@ -82,5 +83,31 @@ describe("shouldSyncAccountLocale", () => {
 
   it("returns false when account locale is unset", () => {
     expect(shouldSyncAccountLocale(undefined, "/en/profile")).toBe(false);
+  });
+});
+
+// @see FR-user-email-verification: E-mail language (site language sent to the API)
+describe("getSiteLocale", () => {
+  beforeEach(() => {
+    vi.stubGlobal("window", {});
+    vi.stubGlobal("localStorage", { getItem: vi.fn(() => "es"), setItem: vi.fn() });
+    vi.stubGlobal("navigator", { languages: ["en-US"], language: "en-US" });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("nominal: the page locale prefix wins over the stored preference", () => {
+    expect(getSiteLocale("/fr/profile")).toBe("fr");
+  });
+
+  it("edge: a page without locale prefix falls back to the auth locale (stored preference)", () => {
+    expect(getSiteLocale("/welcome")).toBe("es");
+  });
+
+  it("failure: an unsupported prefix and no preference fall back to the browser locale", () => {
+    vi.mocked(localStorage.getItem).mockReturnValue(null);
+    expect(getSiteLocale("/de/profile")).toBe("en");
   });
 });

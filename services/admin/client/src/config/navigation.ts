@@ -3,6 +3,7 @@ import {
   ChartBar,
   CalendarClock,
   Coins,
+  Contact,
   CreditCard,
   Dices,
   Heart,
@@ -11,6 +12,7 @@ import {
   Map,
   Tag,
   UserPlus,
+  UserRound,
   Users,
   Wallet,
   type LucideIcon,
@@ -61,6 +63,12 @@ export const navItems: NavItem[] = [
       { href: "/business/accounts", label: "Comptes créés", icon: UserPlus, type: "link" },
       { href: "/business/sessions", label: "Sessions", icon: CalendarClock, type: "link" },
     ],
+  },
+  {
+    label: "Utilisateurs",
+    icon: UserRound,
+    type: "folder",
+    children: [{ href: "/users", label: "Annuaire", icon: Contact, type: "link" }],
   },
   {
     label: "Paiement",

@@ -1,7 +1,9 @@
 <#import "template.ftl" as layout>
 <@layout.registrationLayout displayMessage=!messagesPerField.existsError('firstName','lastName','email','username','password','password-confirm'); section>
     <#if section = "header">
-        ${msg('register.header')}
+        <#-- Step 1 of the two-step registration; step 2 is login-verify-email.ftl (FR-user-email-verification). -->
+        <span class="form-step">${msg('formStep', 1, 2)}</span>
+        <h1 id="kc-page-title" class="form-title">${msg('register.header')}</h1>
     <#elseif section = "form">
         <form id="kc-form-card" class="${properties.kcFormClass!}" action="${url.registrationAction}" method="post">
             <div class="form-fields-row">
@@ -10,6 +12,7 @@
                         <div class="${properties.kcFormGroupClass!}">
                             <input type="text" id="username" name="username"
                                 value="${(register.formData.username!'')}" autocomplete="username"
+                                autocapitalize="none" spellcheck="false"
                                 aria-invalid="<#if messagesPerField.existsError('username')>true</#if>"
                                 placeholder="${msg("username")}"
                             />
@@ -114,6 +117,27 @@
                 </div>
             </div>
 
+            <#-- Optional newsletter consent, unchecked by default; unchecked sends nothing. Wrapped in the same row / column / group structure as the fields so it shares their edges at every width (FR-profile-gdpr). -->
+            <div class="form-fields-row register-newsletter-row">
+                <div class="form-column">
+                    <div class="form-group register-newsletter">
+                        <input type="checkbox" id="newsletterOptIn" name="newsletterOptIn" value="true"
+                            <#if (register.formData.newsletterOptIn!'') == 'true'>checked</#if>
+                            aria-describedby="newsletterOptIn-hint"
+                        />
+                        <div>
+                            <label for="newsletterOptIn">${msg('register.newsletter')}</label>
+                            <p id="newsletterOptIn-hint" class="register-newsletter__hint">
+                                ${msg('register.newsletterHint')}
+                                <#if (properties.privacyPolicyUrl!'')?has_content>
+                                    <a href="${properties.privacyPolicyUrl}" target="_blank" rel="noopener noreferrer">${msg('register.privacyPolicy')}</a>
+                                </#if>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="form-submit">
                 <input class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonBlockClass!} ${properties.kcButtonLargeClass!}" type="submit" value="${msg('doRegister')}"/>
                     
@@ -124,5 +148,51 @@
                 </div>
             </div>
         </form>
+        <script type="text/javascript">
+            // Convenience only: the API and Keycloak validators remain authoritative (FR-user-profile-keycloak).
+            (function () {
+                var form = document.getElementById('kc-form-card');
+                if (!form) return;
+                var clean = function (v) {
+                    return v.normalize('NFC').replace(/[\u2018\u2019\u02BC]/g, "'").replace(/\s+/g, ' ').trim();
+                };
+                var titleCase = function (v) {
+                    var isUpper = function (w) { return w === w.toUpperCase() && w !== w.toLowerCase(); };
+                    var parts = clean(v).split(/([ '-])/);
+                    var capitals = parts.some(function (w) { return Array.from(w).length >= 3 && isUpper(w); });
+                    return parts.map(function (w) {
+                        if (w === '' || /^[ '-]$/.test(w)) return w;
+                        // 2-letter initials in upper case (MJ) are kept, unless the whole name is typed in capitals
+                        if (!capitals && Array.from(w).length === 2 && isUpper(w)) return w;
+                        var chars = Array.from(w.toLowerCase());
+                        return chars[0].toUpperCase() + chars.slice(1).join('');
+                    }).join('');
+                };
+                // Username: lower case as typed or pasted, caret kept in place (FR-user-profile-keycloak, Username rules).
+                var username = document.getElementById('username');
+                if (username) {
+                    var lowerUsername = function () {
+                        var v = username.value;
+                        var lower = v.toLowerCase();
+                        if (lower === v) return;
+                        var start = username.selectionStart;
+                        var end = username.selectionEnd;
+                        username.value = lower;
+                        // toLowerCase() can change the length (e.g. U+0130): only restore the caret when it did not.
+                        if (lower.length === v.length && start !== null && end !== null) {
+                            username.setSelectionRange(start, end);
+                        }
+                    };
+                    username.addEventListener('input', lowerUsername);
+                    lowerUsername();
+                }
+                form.addEventListener('submit', function () {
+                    ['firstName', 'lastName'].forEach(function (id) {
+                        var el = document.getElementById(id);
+                        if (el) el.value = titleCase(el.value);
+                    });
+                });
+            })();
+        </script>
     </#if>
 </@layout.registrationLayout>
