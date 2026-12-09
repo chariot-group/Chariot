@@ -196,6 +196,12 @@ When adding a rule:
 
 - While a next page is loading, the « Load more » button is replaced by skeleton rows shaped like the list items (avatar circle + name bar for characters, name bar for groups and campaigns), same style as the app shell sidebar skeleton (FR-auth-loading-skeleton, `docs/design.md` §5.3.8) — never a spinner.
 - A single request at a time per list: a synchronous in-flight guard ignores any further call until the whole load is over (for characters, including the linked NPCs fetch). On failure the button comes back and can be retried.
+
+**Player space list « Vos personnages » (players + NPCs without group)**:
+
+- The list counts as loaded only once both the players page and the player-space NPCs (unlinked NPCs without group + NPCs linked to those players) are loaded. This loaded mark is persisted with the cached list.
+- If the NPC load fails or is aborted (navigation, page reload, network loss), the already loaded players stay displayed (no list error state, no blank sidebar), the list stays marked not loaded, and no cooldown or persisted cache may block a new attempt.
+- A list not marked loaded is reloaded on the next page arrival (route change or app reload); it never stays frozen until the cache is cleared.
 - Accessibility: the skeleton is a `role="status"` region with `aria-busy="true"` and a translated `sr-only` label (en, es, fr); shapes are `aria-hidden`, not focusable, pulse disabled under `prefers-reduced-motion`. The button has a translated `aria-label`.
 
 **Prohibitions**:
@@ -216,6 +222,7 @@ When adding a rule:
 - Focus trap functionality in mobile overlay mode
 - SSR hydration without Redux state mismatches
 - « Load more » guard: nominal (one call → one page), edge (second call while in flight → ignored, single request), failure (request error → guard released, retry possible)
+- Player space list: nominal (players + NPCs loaded → marked loaded), failure (NPC load fails → players kept, not marked loaded, reload on next page arrival), aborted (NPC request never settles before reload → persisted list not marked loaded → reloaded)
 
 **References**:
 

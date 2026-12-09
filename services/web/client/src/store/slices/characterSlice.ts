@@ -9,7 +9,12 @@ interface CharacterState {
     loadingWithoutGroup: boolean;
     loadingMoreWithoutGroup: boolean;
     errorWithoutGroup: string | null;
+    /** Last full load (players + player-space NPCs) or last NPC load attempt; cooldown anchor. */
     lastFetchWithoutGroup: number | null;
+    /** Players and player-space NPCs both loaded: persisted « loaded » mark (FR-sidebar-navigation). */
+    npcsLoadedWithoutGroup: boolean;
+    /** Player-space NPC load in flight after the players page (not persisted). */
+    loadingNpcsWithoutGroup: boolean;
     currentPageWithoutGroup: number;
     hasMoreWithoutGroup: boolean;
     totalWithoutGroup: number;
@@ -44,6 +49,8 @@ const initialState: CharacterState = {
     loadingMoreWithoutGroup: false,
     errorWithoutGroup: null,
     lastFetchWithoutGroup: null,
+    npcsLoadedWithoutGroup: false,
+    loadingNpcsWithoutGroup: false,
     currentPageWithoutGroup: 1,
     hasMoreWithoutGroup: true,
     totalWithoutGroup: 0,
@@ -65,6 +72,7 @@ const characterSlice = createSlice({
         fetchCharactersWithoutGroupStart: (state) => {
             state.loadingWithoutGroup = true;
             state.errorWithoutGroup = null;
+            state.npcsLoadedWithoutGroup = false;
         },
         fetchCharactersWithoutGroupSuccess: (state, action: PayloadAction<{ characters: Character[]; total: number }>) => {
             state.charactersWithoutGroup = dedupeCharactersById(action.payload.characters);
@@ -72,8 +80,26 @@ const characterSlice = createSlice({
             state.hasMoreWithoutGroup = state.charactersWithoutGroup.length < action.payload.total;
             state.loadingWithoutGroup = false;
             state.errorWithoutGroup = null;
-            state.lastFetchWithoutGroup = Date.now();
+            // Not loaded yet: the player-space NPCs follow (FR-sidebar-navigation).
+            state.npcsLoadedWithoutGroup = false;
+            state.loadingNpcsWithoutGroup = true;
             state.currentPageWithoutGroup = 1;
+        },
+
+        /** Player-space NPCs loaded after the players page: the list is now fully loaded. */
+        playerSpaceNpcsLoaded: (state, action: PayloadAction<{ unlinked: NPC[]; linked: NPC[] }>) => {
+            state.unlinkedNpcsWithoutGroup = action.payload.unlinked;
+            state.linkedNpcs = action.payload.linked;
+            state.npcsLoadedWithoutGroup = true;
+            state.loadingNpcsWithoutGroup = false;
+            state.lastFetchWithoutGroup = Date.now();
+        },
+
+        /** Player-space NPC load failed or was aborted: players stay displayed, list stays not loaded. */
+        playerSpaceNpcsFailure: (state) => {
+            state.npcsLoadedWithoutGroup = false;
+            state.loadingNpcsWithoutGroup = false;
+            state.lastFetchWithoutGroup = Date.now();
         },
 
         // Characters without group - load more (pagination)
@@ -96,6 +122,7 @@ const characterSlice = createSlice({
             state.loadingWithoutGroup = false;
             state.loadingMoreWithoutGroup = false;
             state.errorWithoutGroup = action.payload;
+            state.loadingNpcsWithoutGroup = false;
         },
 
         upsertCharacterWithoutGroup: (state, action: PayloadAction<Character>) => {
@@ -192,6 +219,8 @@ const characterSlice = createSlice({
         clearCharacters: (state) => {
             state.charactersWithoutGroup = [];
             state.lastFetchWithoutGroup = null;
+            state.npcsLoadedWithoutGroup = false;
+            state.loadingNpcsWithoutGroup = false;
             state.errorWithoutGroup = null;
             state.currentPageWithoutGroup = 1;
             state.hasMoreWithoutGroup = true;
@@ -223,6 +252,8 @@ export const {
     removeCharacterWithoutGroup,
     setLinkedNpcs,
     setUnlinkedNpcsWithoutGroup,
+    playerSpaceNpcsLoaded,
+    playerSpaceNpcsFailure,
     upsertPlayerSpaceNpc,
     removePlayerSpaceNpc,
     clearCharacters,
@@ -238,6 +269,17 @@ export const selectCharactersWithoutGroupHasMore = (state: RootState) => state.c
 export const selectCharactersWithoutGroupTotal = (state: RootState) => state.character.totalWithoutGroup;
 export const selectCharactersWithoutGroupCurrentPage = (state: RootState) => state.character.currentPageWithoutGroup;
 export const selectCharactersWithoutGroupLastFetch = (state: RootState) => state.character.lastFetchWithoutGroup;
+/**
+ * The player space list needs a (re)load: nothing in flight, and either empty or not fully loaded
+ * (players without their NPCs, e.g. after a failed or aborted NPC request). FR-sidebar-navigation.
+ */
+export const selectCharactersWithoutGroupNeedsLoad = (state: RootState) =>
+    !state.character.loadingWithoutGroup
+    && !state.character.loadingNpcsWithoutGroup
+    && (state.character.charactersWithoutGroup.length === 0 || !state.character.npcsLoadedWithoutGroup);
+/** Players displayed but their NPCs never loaded: the frozen state to recover on next page arrival. */
+export const selectCharactersWithoutGroupIncomplete = (state: RootState) =>
+    state.character.charactersWithoutGroup.length > 0 && selectCharactersWithoutGroupNeedsLoad(state);
 export const selectLinkedNpcs = (state: RootState) => state.character.linkedNpcs;
 export const selectUnlinkedNpcsWithoutGroup = (state: RootState) => state.character.unlinkedNpcsWithoutGroup;
 
