@@ -131,6 +131,39 @@ describe('PlayerService', () => {
       );
     });
 
+    it('FR-character-level-up-draft: stores the builder answers with the level they cover', async () => {
+      const result = await service.create(
+        {
+          firstname: 'Test',
+          groups: [],
+          builderAnswers: { class: 'fighter' },
+          builderLevel: 3,
+        } as unknown as CreatePlayerDto,
+        new Types.ObjectId().toHexString(),
+      );
+
+      expect(result.data).toMatchObject({
+        builderAnswers: { class: 'fighter' },
+        builderLevel: 3,
+      });
+    });
+
+    it('FR-character-level-up-draft: answers without their level are not stored', async () => {
+      const result = await service.create(
+        {
+          firstname: 'Test',
+          groups: [],
+          builderAnswers: { class: 'fighter' },
+        } as unknown as CreatePlayerDto,
+        new Types.ObjectId().toHexString(),
+      );
+
+      expect(result.data).toMatchObject({
+        builderAnswers: null,
+        builderLevel: null,
+      });
+    });
+
     it('FR-game-system: an invalid rulesetId answers 400', async () => {
       rulesetReferenceMock.idForCreate.mockRejectedValueOnce(
         new BadRequestException('Unknown ruleset'),

@@ -53,6 +53,18 @@ export type PlayerSeed = {
   };
   class?: PlayerClass[];
   stats?: { currentHitPoints?: number; maxHitPoints?: number; tempHitPoints?: number; [key: string]: unknown };
+  /** Profil saisi à la main (race, sous-race, historique), sans l'assistant. */
+  profile?: { race?: string; subrace?: string; history?: string; alignment?: string };
+  /** Niveau global de la fiche (FR-character-level-up-draft : la montée de niveau propose `level + 1`). */
+  progression?: { level: number; experience?: number };
+};
+
+/** Brouillon de montée de niveau, tel que l'API le renvoie au propriétaire (FR-character-level-up-draft). */
+export type LevelUpStatus = {
+  characterLevel: number;
+  answersSource: "stored" | "sheet";
+  unavailableReason: "max-level" | null;
+  draft: { baseLevel: number; stale: boolean } | null;
 };
 
 /** Champs optionnels d'un PNJ préparé par l'API. `linkedPlayerId: null` délie. */
@@ -137,11 +149,11 @@ export class ChariotApi {
    * avec un groupe, adventure l'ajoute aussi à `group.characters` (espace MJ).
    */
   async createPlayer(firstname: string, options: PlayerSeed = {}): Promise<CreatedCharacter> {
-    const { stats, ...rest } = options;
+    const { stats, profile, ...rest } = options;
     const res = await this.request<Envelope<CreatedCharacter>>("POST", "/characters/players", {
       firstname,
       // Champs requis par le modèle adventure — mêmes valeurs par défaut que le formulaire web.
-      profile: { alignment: "True Neutral" },
+      profile: { alignment: "True Neutral", ...profile },
       // Classe requise par le formulaire web : sans elle, la fiche ne peut pas être enregistrée en édition.
       class: [{ name: "Fighter", level: 1, hitDice: 10 }],
       ...rest,
@@ -203,6 +215,21 @@ export class ChariotApi {
 
   async deleteCharacter(characterId: string): Promise<void> {
     await this.request("DELETE", `/characters/${characterId}`);
+  }
+
+  /** État de la montée de niveau d'un PJ (propriétaire uniquement). */
+  async levelUpStatus(characterId: string): Promise<LevelUpStatus> {
+    const res = await this.request<Envelope<LevelUpStatus>>("GET", `/characters/players/${characterId}/level-up`);
+    return res.data;
+  }
+
+  /** Enregistre un brouillon du niveau suivant (sans passer par l'assistant), base reconstruite fournie. */
+  async saveLevelUpDraft(characterId: string, baseLevel: number): Promise<void> {
+    await this.request("PUT", `/characters/players/${characterId}/level-up/draft`, {
+      baseLevel,
+      answers: {},
+      baseAnswers: { class: "fighter", classLevels: baseLevel },
+    });
   }
 
   /** PJ sans groupe du compte (« Vos personnages »), première page de 100. */

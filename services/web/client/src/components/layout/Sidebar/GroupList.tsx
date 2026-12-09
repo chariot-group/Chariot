@@ -78,6 +78,7 @@ import { collapsedActiveGroupCharacterId } from "@/components/layout/Sidebar/sha
 import { useMediaAvatarBatch } from "@/hooks/useMediaAvatar";
 import { applyGroupLongRest } from "@/lib/groupLongRest";
 import { selectUser } from "@/store/slices/userSlice";
+import { builderAnswersToCopy } from "@/lib/characterBuilder/builderAnswersCopy";
 
 interface GroupListProps {
   groups: Group[];
@@ -467,10 +468,13 @@ export default function GroupList({
             const { _id, createdBy, deletedAt, groups, ...rest } = full;
             const isNpc = !("progression" in full);
             const type = isNpc ? "npcs" : "players";
+            // FR-character-level-up-draft: a duplicated player keeps its builder answers (never its draft).
+            const builder = isNpc ? {} : await builderAnswersToCopy(member._id);
             const created = await CharacterService.createCharacter(type, {
               ...rest,
+              ...builder,
               groups: [newGroup._id],
-            } as typeof rest);
+            } as unknown as typeof rest);
             createdCharacters.push({
               _id: created._id,
               firstname: created.firstname,

@@ -7116,7 +7116,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 
 **Scope**:
 - Complements **FR-game-system**: a ruleset belongs to one `gameSystem` (enum unchanged, `DND_5E`); the edition is carried by the ruleset `key` (e.g. `dnd5e-2014`, later `dnd5e-2024`).
-- Delivered stages: the data model, its validation, the admin write API and the read API; the full D&D 5e 2014 content seed and its import; the four stages of the builder evaluation engine (generic core, declarative primitives, `dnd5e-2014` migration, spellcasting) (see « Builder engine » and « Engine delivery stages »). Delivered: the web builder UI, lots A and B (see « Web builder UI »). Out of scope (later stages): the admin panel UI, storing builder choices on `Player` and the level-up mode in the UI.
+- Delivered stages: the data model, its validation, the admin write API and the read API; the full D&D 5e 2014 content seed and its import; the four stages of the builder evaluation engine (generic core, declarative primitives, `dnd5e-2014` migration, spellcasting) (see « Builder engine » and « Engine delivery stages »). Delivered: the web builder UI, lots A and B (see « Web builder UI »). Out of scope (later stages): the admin panel UI. Storing builder choices on `Player` and the level-up mode in the UI are owned by **FR-character-level-up-draft**.
 
 ### Collection `rulesets` (one document per ruleset version)
 - **Meta**: `key` (kebab-case, e.g. `dnd5e-2014`), `gameSystem` (FR-game-system enum), `version` (integer ≥ 1), `status` (`draft` | `published` | `archived`), `name` and `description` as translated labels.
@@ -7206,7 +7206,7 @@ New ruleset and entry properties, validated on write like the rest of the rulese
 - **Dice**: the engine never generates a random value; `roll` allocation only takes the six results entered by the player.
 
 ### Web builder UI
-The step-by-step builder of the web client runs the engine on the published ruleset and turns its result into a `Player` draft. Delivered in two lots: **A** (everything but spells) then **B** (`spellSelect`: Codex search or manual entry). Level-up mode stays out of the UI until builder choices are stored on `Player`.
+The step-by-step builder of the web client runs the engine on the published ruleset and turns its result into a `Player` draft. Delivered in two lots: **A** (everything but spells) then **B** (`spellSelect`: Codex search or manual entry). Level-up mode (stored builder choices, draft, apply) is specified by **FR-character-level-up-draft**.
 
 **Entry point and routes** (complements **FR-player-space-codex-character-creation**):
 - The create-character dialog (Player space and campaign group) offers, next to the manual Player form, a **builder** choice (Player only, hidden when the dialog is limited to NPCs). It opens `/characters/new/builder` in Player space or `/campaigns/{id}/groups/{idGroup}/characters/new/builder` in a group. Its icon is neutral like the other choices of the dialog (no accent color, decision 2026-12-01).
@@ -7519,3 +7519,107 @@ The step-by-step builder of the web client runs the engine on the published rule
 - `services/payment/api/src/resources/payment/payment.controller.ts`
 - `services/adventure/api/src/resources/user/user.controller.ts`
 - `docs/functional-rules.md` — FR-user-balance-history, FR-stripe-checkout, FR-media-service, FR-user-public-profile-read-access
+
+---
+
+## FR-character-level-up-draft: Level-Up Draft Prepared With the Builder
+
+**Rule**: The owner of a player character MUST be able to prepare the next level with the builder in `levelUp` mode as a **draft** that changes nothing on the sheet, and MUST apply it only when they choose; applying adds the gains of that level to the current sheet without overwriting what was edited by hand.
+
+**Scope**:
+- Delivers the level-up mode of the web builder and the storing of builder choices on `Player`, both left out by **FR-ruleset-character-builder** (engine `levelUp` mode, « Builder engine »).
+- Manual editing of the sheet (**FR-character-detail-view**) is unchanged and stays immediate; there is no manual draft (decision 2026-12-08).
+- Re-running the whole creation builder on an existing character is out of scope (decision 2026-12-08).
+- Out of scope (later): undoing an applied level, XP tracking and thresholds, GM milestone leveling, GM approval, rebuilding the choices of previous levels (subclass, feats, ASI) for a character without stored answers.
+- Player characters only; NPCs have no level-up entry.
+
+### Stored builder choices
+- Creating a character with the builder (« Continue », **FR-ruleset-character-builder** « End of the builder ») MUST store on the `Player`, next to `rulesetId`, the builder answers and the level they cover.
+- Applying a level-up MUST replace them with the answers of the new level, so the next level-up replays the full history.
+- These answers are only builder input: editing the sheet by hand never changes them, and the sheet stays the source of truth for displayed values.
+- The answers are not returned with the character (sheet reads, session payloads, PDF export): only the owner reads them, with the draft. The sheet exposes only the level they cover (`builderLevel`).
+- Duplicating a character (**FR-character-duplicate**) copies the stored answers, never the draft; when the answers cannot be read (not the owner), the copy has none.
+
+### Entry point (split button)
+- In read mode, the sheet footer « Modifier » button becomes a split button (`components/ui/button-group.tsx`, docs/design.md §5.4): the main part keeps the current behavior; an arrow part opens a menu.
+- The arrow part is shown only to the character owner, for a Player; a GM editing a foreign sheet (`canEditAsGm`) keeps the single « Modifier » button.
+- Menu items:
+  - without draft: « Préparer le niveau {n+1} » (opens the builder in `levelUp` mode);
+  - with draft: « Modifier le niveau {n+1} » (reopens the draft in the builder; renamed from « Reprendre », decision 2026-12-08), « Valider le niveau {n+1} » (opens the preview), « Supprimer le brouillon » (destructive, `ConfirmDialog`).
+- Each menu item has a leading icon: prepare = rising arrow, resume = pen, validate = check, delete = bin. The arrow points up while the menu is closed (the menu opens above the footer bar) and down while it is shown (decision 2026-12-08).
+- When a draft exists, the arrow part shows no visual indicator (decision 2026-12-08); only its accessible name says so (« Plus d'options de modification, brouillon du niveau {n+1} prêt »), the menu items showing the draft once opened.
+- The menu offers the global level of the sheet + 1. The level-up items are disabled, with a visible reason in the menu, while the status loads or fails.
+- At the maximum level of the ruleset (20), no level-up is offered: no level-up item at all, not even disabled; only a leftover draft can still be deleted, and without one the arrow part is not shown (decision 2026-12-08).
+- A character without stored answers, or whose level was edited by hand since, can level up too (decision 2026-12-08, replacing « Personnage créé sans l'assistant » / « Niveau modifié à la main »): see « Character without stored answers ».
+
+### Character without stored answers
+- When the character has no stored answers, or its level differs from the level they cover, the builder rebuilds base answers **from the sheet** through the `data.sheetImport` declaration of the ruleset (data, no game rule in code):
+  - `fields[]`: `{ field, from, types?, dataKey?, required? }`: the sheet value at `from` (e.g. `profile.race`, `class.0.name`, `class.0.level`) becomes the answer of `field`; with `types` it is matched against the catalog entries of these types by key, label in any locale or `data[dataKey]` (case and spaces ignored); without `types` it is taken as a number;
+  - `abilities`: `{ field, from, method }`: the sheet scores at `from` become the base scores of the `abilityAllocation` field, minus the bonuses the ruleset adds (racial…), so the projected scores equal the sheet.
+- Choices of previous levels (subclass, feats, ASI, skills) are not rebuilt: the sheet already holds them and the gains are computed against it.
+- Only the fields declared `required` block (in `dnd5e-2014`: the classes and their levels, decision 2026-12-08): a required sheet value that matches no entry (homebrew class) makes the level-up unavailable in the builder with « {value} n'existe pas dans les règles de création » and a link back to the sheet.
+- Any other unmatched value (homebrew race, sub-race, background, subclass) is **ignored**: its field is left unanswered and the level-up goes on with the gains of the class; gains that depend on an ignored value (racial or subclass features of the new level) are not offered.
+- Whenever the base comes from the sheet, the builder (and the menu preview) shows an information notice: the character was created without the builder or edited with data Chariot does not handle, so some values of the new level may be uncertain and should be checked on the sheet; ignored values are listed when there are any, each with what it is, named after the catalog type of its field (« Non reconnus par les règles, ignorés : Race : Forgelier ; Historique : Idiot du village »).
+- The draft stores the base answers it was built on, so preview and validation use the same base even after hand edits. Once validated, the merged answers and the new level are stored: the character then levels up like a builder character.
+
+### Builder in level-up mode
+- Routes: `/characters/{id}/level-up` in Player space, `/campaigns/{id}/groups/{idGroup}/characters/{characterId}/level-up` in a group.
+- It runs the engine on the character `rulesetId` with `mode: levelUp`, `currentLevel` = the level covered by the stored answers and the stored answers, so only the pages of the next level are shown (class gaining the level, its choices, hit points entered by the player, no virtual dice). Target level is limited to `currentLevel + 1`.
+- The summary offers « Enregistrer le brouillon » (stores the draft, back to the sheet) and « Valider le niveau {n+1} ». On a phone the footer stays on one line: « Annuler », « Précédent » and « Enregistrer le brouillon » are icon-only (cross, arrow, draft = the pen-on-file icon of « Modifier le niveau », for consistency; their labels kept as accessible names) and « Valider le niveau {n+1} » keeps its label (decision 2026-12-08). In the builder the summary is the recap, so validating opens a **simple confirmation without recap** (« Valider le niveau {n+1} ? La fiche sera mise à jour. »), then stores the draft and applies it at once, and goes back to the sheet with a success message; on failure the builder stays open with the error, the draft being saved (decision 2026-12-08). « Cancel » keeps the previous draft if any.
+- Pages, breadcrumb, fields, validation and accessibility are those of **FR-ruleset-character-builder** « Web builder UI ».
+
+### Draft
+- At most one draft per character, for the next level only, stored server-side (available on every device of the owner): answers of the new level, its base level, the ruleset version it was built on.
+- The draft MUST NOT change the sheet, and MUST NOT be returned to anyone but the owner: not to the GM, not in session payloads or sheet sync (**FR-session-combat-sync**), not in the PDF export (**FR-character-sheet-pdf-export**), not used by a long rest (**FR-character-long-rest**).
+- Editing the sheet by hand keeps the draft valid while the level is unchanged.
+- The draft is **stale** when the character level changed since it was built; a stale draft can be neither resumed nor applied, only deleted (decision 2026-12-08).
+- « Valider le niveau » from the menu (an existing draft) opens the detailed preview below.
+- When the published ruleset changed and the draft no longer fills the level pages, the preview does not apply it and offers « Modifier le niveau » instead; the builder replays its answers on the current ruleset, dropped answers being signalled like in creation.
+
+### Applying
+- « Valider le niveau {n+1} » opens a preview dialog listing what will change on the sheet (level and class level, hit points max and current, proficiency bonus, hit dice, ability scores, new features, proficiencies and spells), each as « before → after » or « + added ».
+- Applying computes the gains as the difference between the projection of the stored answers and the projection with the draft, and adds them to the current sheet:
+  - numeric values are incremented (hit points max and current hit points by the hit points gained, class level and `progression.level` by 1, hit dice);
+  - values replaced by the level (proficiency bonus, an ability score raised by an ASI) are written only when the sheet still holds the value the projection expected before the level; otherwise the preview flags the field and keeps the hand-edited value;
+  - added entries (features, proficiencies, spells) are appended, never duplicated (same name already on the sheet is skipped and flagged);
+  - nothing that is not part of the gains is changed.
+- Sheet update, stored answers update and draft removal MUST happen in one save: on failure the sheet, the answers and the draft are unchanged and an error is shown with retry.
+- During a session, the applied sheet is synchronized like any sheet save (**FR-session-combat-sync**); the draft itself never is.
+
+**Prohibitions**:
+- MUST NOT write the projected sheet as absolute values over the current sheet.
+- MUST NOT roll dice for the player.
+- MUST NOT apply a stale draft or a draft of a level other than `currentLevel + 1`.
+
+**Tests**:
+- Nominal: a level-4 Fighter created with the builder prepares level 5 from the arrow menu, saves the draft; the sheet still shows level 4; « Valider le niveau 5 » previews and applies: level 5, class level 5, hit points max and current increased by the entered value, Extra Attack added; the draft is gone and the menu offers « Préparer le niveau 6 ».
+- Nominal (draft on another device): the draft saved on one browser is offered as « Modifier le niveau 5 » on another.
+- Edge (hand edits): the player renamed a feature and set a homebrew hit point maximum after creation; applying adds the gained hit points to the homebrew value and keeps the renamed feature.
+- Edge (ASI conflict): the sheet DEX was edited by hand to a value the projection did not expect; the preview flags DEX and applying keeps the hand-edited value.
+- Edge (stale): the player changes the level by hand while a draft exists; « Modifier le niveau » and « Valider le niveau » are disabled with « Brouillon périmé », « Supprimer le brouillon » stays available; applying is refused by the API (conflict) and changes nothing.
+- Nominal (without stored answers): a level-3 Hill Dwarf Fighter created by hand prepares level 4: the builder rebuilds race, class, level and scores from the sheet and shows only the level-4 page; validating stores the answers and level 4.
+- Edge (scores): a sheet CON of 16 for a Hill Dwarf (+2 racial) is rebuilt as a base of 14, so the projected CON stays 16 and no score is flagged.
+- Edge (homebrew data): a level-4 Warforged Bard (race « Forgelier », background « Idiot du village ») prepares level 5: the race and background are ignored and listed in the uncertainty notice, the class gains are offered.
+- Failure (homebrew class): a sheet whose class matches no entry shows « … n'existe pas dans les règles de création » in the builder; nothing is saved.
+- Nominal (builder validation): « Valider le niveau 5 » on the summary asks a simple confirmation, then the sheet opens at level 5 without the detailed preview; from the menu, « Valider le niveau 5 » opens the detailed preview.
+- Race: the level changes between the preview and the save; the guarded update matches nothing, the sheet, answers and draft are unchanged.
+- Edge (duplicate): duplicating a builder character copies its answers, not its draft; a duplicate made by someone else than the owner has no answers.
+- Edge (multiclass): the level-up page offers a second class; applying adds a class entry at level 1 with its multiclass proficiencies only.
+- Edge (visibility): a GM opening the sheet sees a single « Modifier » button and no draft in the API response, session payload or PDF export.
+- Guard: an NPC shows no arrow; a level-20 character without draft shows a single « Modifier » button, with a leftover draft only « Supprimer le brouillon »; while the status loads, the items are disabled with « Vérification du niveau suivant… » and never show a wrong level.
+- Failure: the apply save fails; the sheet, the stored answers and the draft are unchanged and the error offers retry.
+- Accessibility: the arrow part has an accessible name, `aria-haspopup="menu"`, `aria-expanded`; the menu works with the keyboard; disabled items expose their reason; the preview dialog traps focus and returns it to the split button.
+
+**References**:
+- `services/web/client/src/components/character/CharacterDetailView.tsx`
+- `services/web/client/src/components/ui/button-group.tsx`
+- `services/web/client/src/hooks/useCharacterBuilder.ts`
+- `services/web/client/src/lib/characterBuilder/builderDraft.ts`
+- `services/web/client/src/components/character/levelUp/LevelUpEditButton.tsx`
+- `services/web/client/src/components/character/levelUp/LevelUpPreviewDialog.tsx`
+- `services/web/client/src/lib/characterBuilder/levelUpGains.ts`
+- `services/web/client/src/lib/characterBuilder/levelUpPreview.ts`
+- `services/web/client/src/services/LevelUpService.ts`
+- `services/adventure/api/src/resources/character/player/schemas/player.schema.ts`
+- `services/adventure/api/src/resources/character/player/level-up/level-up.service.ts`
+- `docs/functional-rules.md` — FR-ruleset-character-builder, FR-character-detail-view, FR-character-duplicate, FR-character-sheet-pdf-export, FR-character-long-rest, FR-session-combat-sync

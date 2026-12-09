@@ -315,6 +315,12 @@ export interface Character {
 }
 
 export interface Player extends Character {
+    /** Ruleset the player was built with (FR-game-system — Ruleset reference). */
+    rulesetId?: string | null;
+    /** Level covered by the stored builder answers; `null` when created without the builder (FR-character-level-up-draft). */
+    builderLevel?: number | null;
+    /** Builder answers, sent only when creating from the builder (never returned with the sheet). */
+    builderAnswers?: Record<string, unknown> | null;
     stats: PlayerStats;
     actions: Action[];
     inspiration: boolean;

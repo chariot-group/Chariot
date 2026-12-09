@@ -1,16 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertCircle, ArrowLeft, ArrowRight, Loader2, RefreshCw, ScrollText } from "lucide-react";
+import { AlertCircle, FilePen, Check, ArrowLeft, ArrowRight, Loader2, RefreshCw, ScrollText } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { useToast } from "@/hooks/useToast";
+import { characterDisplayName as formatCharacterName } from "@/lib/duplicateName";
 import { SCROLLBAR_CLASS } from "@/components/ui/scrollbar";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { BuilderBreadcrumb } from "@/components/characterBuilder/BuilderBreadcrumb";
 import { BuilderPageFields } from "@/components/characterBuilder/BuilderPageFields";
 import { BuilderPhotoContext } from "@/components/characterBuilder/BuilderPhotoContext";
-import { BuilderCancelButton } from "@/components/characterBuilder/BuilderCancelButton";
+import { LevelUpUncertainNote } from "@/components/character/levelUp/LevelUpUncertainNote";
+import { BuilderCancelButton, COMPACT_BUTTON_CLASS } from "@/components/characterBuilder/BuilderCancelButton";
 import { useCharacterBuilder, type UseCharacterBuilderOptions } from "@/hooks/useCharacterBuilder";
 import { adjacentPageKey, droppedAnswerIssues, pageErrorFields } from "@/lib/characterBuilder/builderNavigation";
 
@@ -33,11 +37,14 @@ const BUILDER_FOOTER_CLASS =
 
 /**
  * Step-by-step character builder: loading/error/empty states, ruleset choice, breadcrumb, current page, navigation
- * and the hand-over to the Player creation form.
+ * and the hand-over to the Player creation form; in level-up mode, the next level saved as a draft.
  * @see FR-ruleset-character-builder — Web builder UI
+ * @see FR-character-level-up-draft — Builder in level-up mode
  */
 export default function CharacterBuilderView(options: UseCharacterBuilderOptions & { manualFormPath: string }) {
   const t = useTranslations("characterBuilder");
+  const tLevelUp = useTranslations("characterBuilder.levelUp");
+  const toast = useToast();
   const builder = useCharacterBuilder(options);
   const { status, evaluation, currentPage, breadcrumb, blockingPages, pageChanges } = builder;
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -79,7 +86,7 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
                 className="size-6 shrink-0 text-primary-light"
                 aria-hidden="true"
               />
-              {t("title")}
+              {builder.isLevelUp && builder.targetLevel ? tLevelUp("title", { level: builder.targetLevel }) : t("title")}
             </h1>
             {builder.ruleset ? (
               <p className="text-sm text-muted-foreground">
@@ -105,6 +112,21 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
       ) : null}
     </main>
   );
+
+  if (status === "unavailable") {
+    return shell(
+      <section
+        role="alert"
+        className="flex flex-col items-start gap-3">
+        <p className="text-sm text-white">{tLevelUp(`unavailable.${builder.blockedReason ?? "no-ruleset"}`, { value: builder.blockedValue ?? "" })}</p>
+        <Button
+          asChild
+          variant="secondary">
+          <Link href={options.cancelPath}>{tLevelUp("backToSheet")}</Link>
+        </Button>
+      </section>,
+    );
+  }
 
   if (status === "loading") {
     return shell(
@@ -192,6 +214,7 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
   const blockingId = "builder-blocking-pages";
   // « Next » stays disabled while the page has an error (shown on its fields); count warnings never block.
   const nextBlocked = pageErrorFields(evaluation, currentPage).length > 0;
+  const levelUpSummary = builder.isLevelUp && !hasNext;
 
   return shell(
     <>
@@ -211,6 +234,9 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
           </h2>
           {currentPage.description ? <p className="text-sm text-muted-foreground">{currentPage.description}</p> : null}
         </div>
+        {builder.isLevelUp && builder.levelUpFromSheet ? (
+          <LevelUpUncertainNote ignored={builder.levelUpIgnored} />
+        ) : null}
         <BuilderPhotoContext.Provider value={{ photo: builder.photo, setPhotoFile: builder.setPhotoFile }}>
           <BuilderPageFields
             page={currentPage}
@@ -253,24 +279,44 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
           </ul>
         </section>
       ) : null}
+      {builder.saveFailed ? (
+        <p
+          role="alert"
+          className="flex items-center gap-2 text-sm text-destructive">
+          <AlertCircle
+            className="size-4 shrink-0"
+            aria-hidden="true"
+          />
+          {tLevelUp("saveError")}
+        </p>
+      ) : null}
     </>,
-    false,
+    builder.saving,
     // One line on every width: each button shares the phone width (`flex-1 basis-0`), natural widths from `sm`.
+    // Level-up summary (4 actions): still one line on a phone, « Annuler », « Précédent » and « Enregistrer le
+    // brouillon » become icon-only (labels kept as accessible names), « Valider le niveau » takes the rest
+    // (FR-character-level-up-draft — Builder in level-up mode).
     <div className="flex items-center gap-2 sm:justify-between">
       <BuilderCancelButton
         answers={builder.answers}
         onCancel={builder.cancel}
+        mode={builder.isLevelUp ? "levelUp" : "creation"}
+        compact={levelUpSummary}
         className="min-w-0 flex-1 basis-0 sm:flex-none sm:basis-auto"
       />
-      <div className="flex min-w-0 flex-[2] basis-0 gap-2 sm:flex-none sm:basis-auto">
+      <div
+        className={cn(
+          "flex min-w-0 basis-0 gap-2 sm:flex-none sm:basis-auto",
+          levelUpSummary ? "flex-1" : "flex-[2]",
+        )}>
         <Button
           type="button"
           variant="secondary"
-          className="min-w-0 flex-1 sm:flex-none"
+          className={cn("min-w-0 flex-1 sm:flex-none", levelUpSummary && COMPACT_BUTTON_CLASS)}
           disabled={!hasPrevious}
           onClick={() => builder.goToAdjacent("previous")}>
           <ArrowLeft aria-hidden="true" />
-          {t("previous")}
+          <span className={cn("truncate", levelUpSummary && "max-sm:sr-only")}>{t("previous")}</span>
         </Button>
         {hasNext ? (
           <Button
@@ -282,6 +328,55 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
             {t("next")}
             <ArrowRight aria-hidden="true" />
           </Button>
+        ) : levelUpSummary && builder.targetLevel ? (
+          <>
+            <Button
+              type="button"
+              variant="secondary"
+              className={cn("min-w-0 flex-1 sm:flex-none", COMPACT_BUTTON_CLASS)}
+              disabled={blockingPages.length > 0 || builder.saving}
+              aria-describedby={blockingPages.length ? blockingId : undefined}
+              onClick={() => void builder.saveLevelUpDraft()}>
+              <FilePen aria-hidden="true" />
+              <span className="truncate max-sm:sr-only">{tLevelUp("saveDraft")}</span>
+            </Button>
+            {/* FR-character-level-up-draft — the summary was the recap: a simple confirmation, then applied. */}
+            <ConfirmDialog
+              title={tLevelUp("confirm.title", { level: builder.targetLevel })}
+              description={tLevelUp("confirm.description", { level: builder.targetLevel })}
+              confirmLabel={tLevelUp("confirm.confirm")}
+              cancelLabel={tLevelUp("confirm.cancel")}
+              confirmVariant="accent"
+              onConfirm={() => {
+                const level = builder.targetLevel ?? 0;
+                void builder.validateLevelUp().then((result) => {
+                  if (!result.ok) return;
+                  toast.success(
+                    tLevelUp("applied", {
+                      name: formatCharacterName(result.updated),
+                      level: result.updated.progression?.level ?? level,
+                    }),
+                  );
+                });
+              }}>
+              <Button
+                type="button"
+                variant="accent"
+                className="min-w-0 flex-1 sm:flex-none"
+                disabled={blockingPages.length > 0 || builder.saving}
+                aria-describedby={blockingPages.length ? blockingId : undefined}>
+                {builder.saving ? (
+                  <Loader2
+                    aria-hidden="true"
+                    className="animate-spin"
+                  />
+                ) : (
+                  <Check aria-hidden="true" />
+                )}
+                <span className="truncate">{tLevelUp("apply", { level: builder.targetLevel })}</span>
+              </Button>
+            </ConfirmDialog>
+          </>
         ) : (
           <Button
             type="button"

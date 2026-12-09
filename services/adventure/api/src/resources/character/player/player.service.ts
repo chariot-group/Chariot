@@ -58,10 +58,17 @@ export class PlayerService {
         createPlayerDto.gameSystem,
         createPlayerDto.rulesetId,
       );
+      const { builderAnswers, builderLevel, ...playerData } = createPlayerDto;
+      // Answers are kept only with the level they cover (FR-character-level-up-draft — Stored builder choices).
+      const builder =
+        builderAnswers && builderLevel
+          ? { builderAnswers, builderLevel }
+          : { builderAnswers: null, builderLevel: null };
       const newPlayer: PlayerDocument = new this.characterModel.discriminators[
         'player'
       ]({
-        ...createPlayerDto,
+        ...playerData,
+        ...builder,
         rulesetId,
         createdBy: userId,
       });

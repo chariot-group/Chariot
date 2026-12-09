@@ -8,6 +8,7 @@ import CharacterService from "@/services/CharacterService";
 import { characterDisplayName, nextAvailableDuplicateName } from "@/lib/duplicateName";
 import { linkedCompanionsForPlayer } from "@/lib/playerDeleteCompanions";
 import type { Character, NPC } from "@/types/character";
+import { builderAnswersToCopy } from "@/lib/characterBuilder/builderAnswersCopy";
 
 export type PlayerDuplicateCompanionMode = "playerOnly" | "copyCompanions" | "moveCompanions";
 
@@ -127,6 +128,7 @@ export async function createPlayerDuplicateFromFull(
 ): Promise<Character> {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { _id, createdBy, deletedAt, groups, ...rest } = full;
-  const payload = { ...rest, firstname: copyName, lastname: "", groups: targetGroups };
+  const builder = await builderAnswersToCopy(_id);
+  const payload = { ...rest, ...builder, firstname: copyName, lastname: "", groups: targetGroups };
   return CharacterService.createCharacter("players", payload as typeof rest) as Promise<Character>;
 }

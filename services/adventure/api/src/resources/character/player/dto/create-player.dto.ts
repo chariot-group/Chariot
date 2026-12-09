@@ -5,6 +5,7 @@ import {
   IsBoolean,
   IsInt,
   IsMongoId,
+  IsObject,
   IsOptional,
   Max,
   Min,
@@ -24,6 +25,20 @@ export class CreatePlayerDto extends CreateCharacterDto {
   @IsOptional()
   @IsMongoId()
   readonly rulesetId?: string;
+
+  /** Builder answers of the creation (FR-character-level-up-draft — Stored builder choices). Requires `builderLevel`. */
+  @ApiProperty({ type: Object, required: false })
+  @IsOptional()
+  @IsObject()
+  readonly builderAnswers?: Record<string, unknown>;
+
+  /** Level covered by `builderAnswers`. @see FR-character-level-up-draft */
+  @ApiProperty({ example: 1, required: false })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(20)
+  readonly builderLevel?: number;
 
   @ApiProperty({ type: [ActionDto] })
   @ValidateNested({ each: true })

@@ -7,6 +7,11 @@ import { useAppDispatch } from "@/store/hooks";
 import { setPlayerCodexDraft } from "@/store/slices/codexDraftSlice";
 import rulesetService, { type RulesetDetail, type RulesetSummary } from "@/services/RulesetService";
 import campaignService from "@/services/CampaignService";
+import levelUpService, { resolveLevelUpRuleset, type LevelUpStatus } from "@/services/LevelUpService";
+import CharacterService from "@/services/CharacterService";
+import { answersFromSheet, type SheetImportIgnored } from "@/lib/characterBuilder/sheetImport";
+import { planLevelUp } from "@/lib/characterBuilder/levelUpPreview";
+import type { Player } from "@/types/character";
 import { loadBuilderRulesets } from "@/lib/characterBuilder/builderRulesets";
 import { evaluateBuilder } from "@/lib/rulesetEngine/engine";
 import {
@@ -34,10 +39,29 @@ import { takeBuilderReturnPath, withoutLocalePrefix } from "@/lib/characterBuild
  * State of the step-by-step character builder: ruleset loading, answers, engine evaluation, navigation,
  * session persistence and the hand-over to the Player creation form.
  *
+ * In level-up mode it replays the stored answers of a character and prepares the next level as a draft.
+ *
  * @see FR-ruleset-character-builder — Web builder UI
+ * @see FR-character-level-up-draft — Builder in level-up mode
  */
 
-export type CharacterBuilderStatus = "loading" | "error" | "empty" | "choose" | "ready";
+export type CharacterBuilderStatus = "loading" | "error" | "empty" | "unavailable" | "choose" | "ready";
+
+/**
+ * Why the next level of a character cannot be prepared: maximum level, no published ruleset, a ruleset that cannot
+ * rebuild a sheet, or a sheet value unknown to the rules (homebrew race or class).
+ */
+export type LevelUpBlockedReason =
+  | NonNullable<LevelUpStatus["unavailableReason"]>
+  | "no-ruleset"
+  | "no-import"
+  | "unmatched";
+
+/** Outcome of « Valider le niveau » in the builder. */
+export type LevelUpValidation = { ok: true; updated: Player } | { ok: false };
+
+/** Level-up mode: the character whose next level is prepared. */
+export type BuilderLevelUpTarget = { characterId: string };
 
 type Loaded = { ruleset: RulesetDetail; entries: RulesetEntry[] };
 
@@ -50,8 +74,10 @@ export type UseCharacterBuilderOptions = {
   groupId?: string | null;
   /** Player creation form opened at the end (`?fromBuilder=1`). */
   formPath: string;
-  /** Destination of « Cancel ». */
+  /** Destination of « Cancel » (the sheet in level-up mode). */
   cancelPath: string;
+  /** Level-up mode (FR-character-level-up-draft); creation when absent. */
+  levelUp?: BuilderLevelUpTarget;
 };
 
 const toRulesetLocale = (locale: string): RulesetLocale =>
@@ -59,7 +85,15 @@ const toRulesetLocale = (locale: string): RulesetLocale =>
 
 const sessionStore = () => (typeof window === "undefined" ? undefined : window.sessionStorage);
 
-export function useCharacterBuilder({ scope, campaignId, groupId, formPath, cancelPath }: UseCharacterBuilderOptions) {
+export function useCharacterBuilder({
+  scope,
+  campaignId,
+  groupId,
+  formPath,
+  cancelPath,
+  levelUp,
+}: UseCharacterBuilderOptions) {
+  const levelUpCharacterId = levelUp?.characterId ?? null;
   const locale = toRulesetLocale(useLocale());
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -75,9 +109,24 @@ export function useCharacterBuilder({ scope, campaignId, groupId, formPath, canc
   // Photo of the `avatar` field: a file kept in memory only (a reload drops it), handed to the creation form.
   const { photo, setPhotoFile } = useBuilderPhotoState();
   const restored = useRef(false);
+  // Level-up mode: stored answers (replayed, hidden), the level they cover and why it cannot be prepared.
+  const [levelUpStatus, setLevelUpStatus] = useState<LevelUpStatus | null>(null);
+  const [blockedReason, setBlockedReason] = useState<LevelUpBlockedReason | null>(null);
+  /** Sheet value that matches no catalog entry (`unmatched`). */
+  const [blockedValue, setBlockedValue] = useState<string | null>(null);
+  /** Answers of the levels already reached: stored, kept by the draft, or rebuilt from the sheet. */
+  const [levelUpBase, setLevelUpBase] = useState<{
+    answers: BuilderAnswers;
+    fromSheet: boolean;
+    /** Sheet values the rules do not know (homebrew race, background…), left out of the base. */
+    ignored: SheetImportIgnored[];
+  } | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   // Published rulesets (only the campaign one in a campaign); a saved progress or a single ruleset starts directly.
   useEffect(() => {
+    if (levelUpCharacterId) return;
     let cancelled = false;
     setStatus("loading");
     loadBuilderRulesets(campaignId, {
@@ -106,7 +155,73 @@ export function useCharacterBuilder({ scope, campaignId, groupId, formPath, canc
     return () => {
       cancelled = true;
     };
-  }, [scope, campaignId, reloadToken]);
+  }, [scope, campaignId, reloadToken, levelUpCharacterId]);
+
+  // Level-up mode: the character's stored answers and draft, on the published version of its ruleset.
+  useEffect(() => {
+    if (!levelUpCharacterId) return;
+    let cancelled = false;
+    setStatus("loading");
+    (async () => {
+      const levelUpState = await levelUpService.getStatus(levelUpCharacterId);
+      if (cancelled) return;
+      setLevelUpStatus(levelUpState);
+      if (levelUpState.unavailableReason) {
+        setBlockedReason(levelUpState.unavailableReason);
+        return setStatus("unavailable");
+      }
+      const ruleset = await resolveLevelUpRuleset(levelUpState);
+      if (cancelled) return;
+      if (!ruleset) {
+        setBlockedReason("no-ruleset");
+        return setStatus("unavailable");
+      }
+      // FR-character-level-up-draft — Character without stored answers: the base is rebuilt from the sheet once, then
+      // kept by the draft so preview and validation use the same one.
+      const draftBase = levelUpState.draft && !levelUpState.draft.stale ? levelUpState.draft.baseAnswers : null;
+      if (levelUpState.answersSource === "stored" && levelUpState.builderAnswers) {
+        setLevelUpBase({ answers: levelUpState.builderAnswers, fromSheet: false, ignored: [] });
+      } else {
+        // Rebuilt even with a draft base: the notice lists the values the rules do not know.
+        const [detail, entries, character] = await Promise.all([
+          rulesetService.getRuleset(ruleset._id),
+          rulesetService.getCatalog(ruleset._id),
+          CharacterService.getCharacterById(levelUpCharacterId),
+        ]);
+        if (cancelled) return;
+        const rebuilt = answersFromSheet({
+          ruleset: detail,
+          entries,
+          sheet: character as unknown as Record<string, unknown>,
+          locale,
+          level: levelUpState.characterLevel,
+        });
+        if (draftBase) {
+          setLevelUpBase({ answers: draftBase, fromSheet: true, ignored: rebuilt.ok ? rebuilt.ignored : [] });
+        } else if (!rebuilt.ok) {
+          setBlockedReason(rebuilt.reason);
+          setBlockedValue(rebuilt.reason === "unmatched" ? rebuilt.value : null);
+          return setStatus("unavailable");
+        } else {
+          setLevelUpBase({ answers: rebuilt.answers, fromSheet: true, ignored: rebuilt.ignored });
+        }
+      }
+      setRulesets([ruleset]);
+      const saved = restored.current ? null : loadBuilderProgress(sessionStore(), scope);
+      restored.current = true;
+      if (saved && saved.rulesetId === ruleset._id) {
+        setAnswers(saved.answers);
+        setWantedPageKey(saved.pageKey);
+        setVisited(saved.visited);
+      } else if (levelUpState.draft && !levelUpState.draft.stale) {
+        setAnswers(levelUpState.draft.answers);
+      }
+      setRulesetId(ruleset._id);
+    })().catch(() => !cancelled && setStatus("error"));
+    return () => {
+      cancelled = true;
+    };
+  }, [levelUpCharacterId, scope, reloadToken, locale]);
 
   // Ruleset and its whole catalog, loaded once per selected ruleset.
   useEffect(() => {
@@ -132,10 +247,20 @@ export function useCharacterBuilder({ scope, campaignId, groupId, formPath, canc
             ruleset: loaded.ruleset,
             entries: loaded.entries,
             answers,
-            context: { mode: "creation", locale },
+            ...(levelUpStatus && levelUpBase
+              ? {
+                  savedAnswers: levelUpBase.answers,
+                  context: {
+                    mode: "levelUp" as const,
+                    locale,
+                    currentLevel: levelUpStatus.characterLevel,
+                    targetLevel: levelUpStatus.characterLevel + 1,
+                  },
+                }
+              : { context: { mode: "creation" as const, locale } }),
           })
         : null,
-    [loaded, answers, locale],
+    [loaded, answers, locale, levelUpStatus, levelUpBase],
   );
 
   const pageKeys = useMemo(() => evaluation?.pages.map((page) => page.key) ?? [], [evaluation]);
@@ -190,14 +315,91 @@ export function useCharacterBuilder({ scope, campaignId, groupId, formPath, canc
     [evaluation, currentKey],
   );
 
+  /** Level-up mode: stores the draft (with the base rebuilt from the sheet, if any). */
+  const storeLevelUpDraft = useCallback(async () => {
+    if (!levelUpCharacterId || !levelUpStatus || !levelUpBase) throw new Error("level-up not ready");
+    await levelUpService.saveDraft(
+      levelUpCharacterId,
+      levelUpStatus.characterLevel,
+      answers,
+      levelUpBase.fromSheet ? levelUpBase.answers : null,
+    );
+  }, [levelUpCharacterId, levelUpStatus, levelUpBase, answers]);
+
+  /** « Enregistrer le brouillon »: stores the draft, then back to the sheet. */
+  const saveLevelUpDraft = useCallback(async () => {
+    if (!evaluation || blockingPages.length || saving) return;
+    setSaving(true);
+    setSaveFailed(false);
+    try {
+      await storeLevelUpDraft();
+      clearBuilderProgress(sessionStore(), scope);
+      router.replace(cancelPath);
+    } catch {
+      setSaveFailed(true);
+      setSaving(false);
+    }
+  }, [evaluation, blockingPages, saving, storeLevelUpDraft, scope, router, cancelPath]);
+
+  /**
+   * « Valider le niveau » after the simple confirmation (the summary was the recap): stores the draft and applies it
+   * at once, then back to the sheet. On failure the builder stays open, the draft being saved.
+   */
+  const validateLevelUp = useCallback(async (): Promise<LevelUpValidation> => {
+    if (!levelUpCharacterId || !levelUpStatus || !levelUpBase || !loaded || !evaluation || blockingPages.length || saving)
+      return { ok: false };
+    setSaving(true);
+    setSaveFailed(false);
+    try {
+      await storeLevelUpDraft();
+      const character = (await CharacterService.getCharacterById(levelUpCharacterId)) as Player;
+      const plan = planLevelUp({
+        ruleset: loaded.ruleset,
+        entries: loaded.entries,
+        locale,
+        savedAnswers: levelUpBase.answers,
+        draftAnswers: answers,
+        baseLevel: levelUpStatus.characterLevel,
+        character,
+      });
+      if (!plan.ok) throw new Error("incomplete");
+      const updated = await levelUpService.apply(levelUpCharacterId, {
+        baseLevel: levelUpStatus.characterLevel,
+        builderAnswers: plan.builderAnswers,
+        sheet: plan.gains.sheet,
+      });
+      clearBuilderProgress(sessionStore(), scope);
+      router.replace(cancelPath);
+      return { ok: true, updated };
+    } catch {
+      setSaveFailed(true);
+      setSaving(false);
+      return { ok: false };
+    }
+  }, [
+    levelUpCharacterId,
+    levelUpStatus,
+    levelUpBase,
+    loaded,
+    evaluation,
+    blockingPages,
+    saving,
+    storeLevelUpDraft,
+    locale,
+    answers,
+    scope,
+    router,
+    cancelPath,
+  ]);
+
   const finish = useCallback(() => {
     if (!evaluation || blockingPages.length) return;
-    dispatch(setPlayerCodexDraft(buildPlayerDraftFromSheet(evaluation.sheet, groupId, rulesetId)));
+    dispatch(setPlayerCodexDraft(buildPlayerDraftFromSheet(evaluation.sheet, groupId, rulesetId, answers)));
     handOffBuilderPhoto(photo?.file ?? null);
     clearBuilderProgress(sessionStore(), scope);
     // Replace the builder in the history: cancelling the form goes back to the page shown before the builder.
     router.replace(formPath);
-  }, [evaluation, blockingPages, dispatch, groupId, rulesetId, photo, scope, router, formPath]);
+  }, [evaluation, blockingPages, dispatch, groupId, rulesetId, answers, photo, scope, router, formPath]);
 
   const cancel = useCallback(() => {
     clearBuilderProgress(sessionStore(), scope);
@@ -219,6 +421,18 @@ export function useCharacterBuilder({ scope, campaignId, groupId, formPath, canc
   return {
     status,
     locale,
+    isLevelUp: Boolean(levelUpCharacterId),
+    /** Level reached by the level-up (level-up mode only). */
+    targetLevel: levelUpStatus ? levelUpStatus.characterLevel + 1 : null,
+    blockedReason,
+    blockedValue,
+    /** Level-up from a base rebuilt from the sheet: some values of the new level may be uncertain. */
+    levelUpFromSheet: Boolean(levelUpBase?.fromSheet),
+    levelUpIgnored: levelUpBase?.ignored ?? [],
+    saveLevelUpDraft,
+    validateLevelUp,
+    saving,
+    saveFailed,
     rulesets,
     ruleset: loaded?.ruleset ?? null,
     evaluation,

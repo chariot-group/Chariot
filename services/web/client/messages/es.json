@@ -1883,6 +1883,78 @@
         "effects": "Efectos",
         "description": "Descripción"
       }
+    },
+    "levelUp": {
+      "moreOptions": "Más opciones de edición",
+      "moreOptionsDraft": "Más opciones de edición, borrador del nivel {level} listo",
+      "prepare": "Preparar el nivel {level}",
+      "resume": "Modificar el nivel {level}",
+      "apply": "Validar el nivel {level}",
+      "deleteDraft": "Eliminar el borrador",
+      "staleDraft": "Borrador caducado: el nivel cambió desde su preparación",
+      "deleteConfirm": {
+        "title": "¿Eliminar el borrador del nivel {level}?",
+        "description": "Las elecciones preparadas para este nivel se perderán. La hoja no cambia.",
+        "confirm": "Eliminar",
+        "cancel": "Cancelar"
+      },
+      "deleted": "Borrador eliminado",
+      "deleteError": "No se pudo eliminar el borrador.",
+      "applied": "{name} pasa al nivel {level}",
+      "preview": {
+        "title": "Validar el nivel {level}",
+        "description": "Esto es lo que cambia en la hoja. Nada cambia antes de tu confirmación.",
+        "confirm": "Validar el nivel {level}",
+        "cancel": "Cancelar",
+        "retry": "Reintentar",
+        "loading": "Calculando las mejoras del nivel…",
+        "loadError": "No se pudieron calcular las mejoras del nivel.",
+        "applyError": "No se pudo aplicar la subida de nivel. La hoja no cambió.",
+        "incomplete": "Las reglas cambiaron desde la preparación: modifica el nivel en el asistente para completarlo.",
+        "fromTo": "{from} → {to}",
+        "kept": "editado a mano: se conserva {current} (sugerido {suggested})",
+        "added": "Añadido",
+        "duplicate": "Ya en la hoja",
+        "duplicateHint": "Ya en la hoja: no añadido",
+        "updated": "actualizado",
+        "yes": "sí",
+        "no": "no",
+        "sections": {
+          "level": "Nivel y clases",
+          "hitPoints": "Puntos de golpe",
+          "features": "Rasgos y acciones",
+          "spells": "Magia",
+          "statistics": "Estadísticas",
+          "proficiencies": "Competencias y sentidos"
+        },
+        "fields": {
+          "level": "Nivel",
+          "classLevel": "Nivel de {name}",
+          "subclass": "Subclase de {name}",
+          "maxHitPoints": "Puntos de golpe máximos",
+          "currentHitPoints": "Puntos de golpe actuales",
+          "proficiencyBonus": "Bonificador de competencia",
+          "passivePerception": "Percepción pasiva",
+          "armorClass": "Clase de armadura",
+          "initiative": "Iniciativa",
+          "size": "Tamaño",
+          "savingThrow": "Salvación de {ability}",
+          "speed": {
+            "walk": "Velocidad a pie",
+            "climb": "Velocidad trepando",
+            "swim": "Velocidad nadando",
+            "fly": "Velocidad volando",
+            "burrow": "Velocidad excavando"
+          },
+          "slots": "Espacios de nivel {level} ({className})",
+          "ability": "Característica de lanzamiento ({className})",
+          "saveDC": "CD de los conjuros ({className})",
+          "attackBonus": "Ataque de conjuro ({className})",
+          "totalSlots": "Espacios en total ({className})"
+        }
+      },
+      "statusLoading": "Comprobando el siguiente nivel…",
+      "statusError": "No se pudo comprobar el siguiente nivel"
     }
   },
   "classes": {
@@ -2255,6 +2327,37 @@
       "remove": "Quitar la foto",
       "preview": "Foto del personaje",
       "none": "Sin foto"
+    },
+    "levelUp": {
+      "title": "Nivel {level}",
+      "saveDraft": "Guardar el borrador",
+      "apply": "Validar el nivel {level}",
+      "saveError": "No se pudo guardar el borrador. Inténtalo de nuevo.",
+      "backToSheet": "Volver a la hoja",
+      "unavailable": {
+        "max-level": "Este personaje ha alcanzado el nivel máximo.",
+        "no-ruleset": "Las reglas con las que se creó este personaje ya no están publicadas.",
+        "no-import": "Estas reglas no pueden reconstruir una ficha creada sin el asistente.",
+        "unmatched": "«{value}» no existe en las reglas de creación: la subida de nivel asistida no es posible. Edita la ficha a mano."
+      },
+      "cancelConfirm": {
+        "title": "¿Descartar los cambios?",
+        "description": "Las elecciones hechas desde la apertura se perderán. El borrador ya guardado se conserva.",
+        "confirm": "Descartar",
+        "keep": "Continuar"
+      },
+      "confirm": {
+        "title": "¿Validar el nivel {level}?",
+        "description": "Las mejoras del nivel {level} se aplicarán a la ficha. Esta acción no se puede deshacer.",
+        "confirm": "Validar",
+        "cancel": "Cancelar"
+      },
+      "applied": "{name} sube al nivel {level}",
+      "uncertain": {
+        "text": "Este personaje se creó sin el asistente o se modificó con datos que Chariot no gestiona: el cálculo de algunos valores del nuevo nivel puede ser incierto. Revisa la ficha tras validar.",
+        "ignoredTitle": "No reconocidos por las reglas, ignorados:",
+        "ignoredItem": "{kind, select, race {Raza} subrace {Subraza} class {Clase} subclass {Subclase} background {Trasfondo} other {Otro}}: {value}"
+      }
     }
   }
 }

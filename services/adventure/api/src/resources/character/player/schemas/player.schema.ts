@@ -22,6 +22,19 @@ export class Player extends Character {
   @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'Ruleset', default: null })
   rulesetId?: mongoose.Types.ObjectId | null;
 
+  /**
+   * Builder answers stored at creation and replaced at each applied level-up (builder input only, never the sheet).
+   * Not selected by default: read only by the owner through the level-up endpoints.
+   * @see FR-character-level-up-draft — Stored builder choices
+   */
+  @Prop({ type: mongoose.Schema.Types.Mixed, default: null, select: false })
+  builderAnswers?: Record<string, unknown> | null;
+
+  /** Level covered by `builderAnswers` (`null` for a character created without the builder). @see FR-character-level-up-draft */
+  @ApiProperty({ example: 4, required: false, nullable: true })
+  @Prop({ type: Number, default: null, min: 1, max: 20 })
+  builderLevel?: number | null;
+
   @ApiProperty({ type: [Action] })
   @Prop({ type: [Action], default: [] })
   actions: Action[];

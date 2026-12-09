@@ -10,16 +10,23 @@ import {
   CharacterSchema,
 } from '@/resources/character/core/schemas/character.schema';
 import { SessionAccessModule } from '@/common/session/session-access.module';
+import { LevelUpController } from '@/resources/character/player/level-up/level-up.controller';
+import { LevelUpService } from '@/resources/character/player/level-up/level-up.service';
+import {
+  LevelUpDraft,
+  LevelUpDraftSchema,
+} from '@/resources/character/player/level-up/schemas/level-up-draft.schema';
 
 @Module({
-  controllers: [PlayerController],
-  providers: [PlayerService, CharacterService],
+  controllers: [PlayerController, LevelUpController],
+  providers: [PlayerService, CharacterService, LevelUpService],
   imports: [
     RulesetModule,
     SessionAccessModule,
     MongooseModule.forFeature([
       { name: Group.name, schema: GroupSchema },
       { name: Character.name, schema: CharacterSchema },
+      { name: LevelUpDraft.name, schema: LevelUpDraftSchema },
     ]),
   ],
 })
