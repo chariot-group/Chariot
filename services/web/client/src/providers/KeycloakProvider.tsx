@@ -11,6 +11,7 @@ import { authenticatedShellLoader } from "@/components/layout/authenticatedShell
 import { clearPostLoginCompleted } from "@/lib/postLoginNavigation";
 import { reportClientIssue } from "@/logger/reportClientIssue";
 import AppShellSkeleton from "@/components/layout/AppShellSkeleton";
+import { isGuestRoute } from "@/lib/guest/guestRoutes";
 
 interface KeycloakContextType {
   keycloak: Keycloak | null;
@@ -21,6 +22,8 @@ interface KeycloakContextType {
   login: () => void;
   logout: () => void;
   register: () => void;
+  /** Login (with account creation) that comes back to the current page (FR-character-builder-guest). */
+  loginHere: () => void;
 }
 
 const KeycloakContext = createContext<KeycloakContextType>({
@@ -32,6 +35,7 @@ const KeycloakContext = createContext<KeycloakContextType>({
   login: () => {},
   logout: () => {},
   register: () => {},
+  loginHere: () => {},
 });
 
 /** Survive layout remounts — re-init with login-required causes auth/nav loops. */
@@ -113,7 +117,8 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
         sharedKeycloak = new Keycloak(keycloakConfig);
         installKeycloakThemeHint(sharedKeycloak);
         const initOptions: KeycloakInitOptions = {
-          onLoad: "login-required",
+          // Guest routes open without an account: a signed-in user is still recognized (FR-character-builder-guest).
+          onLoad: isGuestRoute(window.location.pathname) ? "check-sso" : "login-required",
           checkLoginIframe: false,
           pkceMethod: "S256",
           locale: resolveAuthLocale(window.location.pathname),
@@ -162,6 +167,8 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
 
         const handleVisibilityChange = () => {
           if (document.visibilityState !== "visible") return;
+          // No session (guest routes, FR-character-builder-guest): no token to refresh.
+          if (!kc.authenticated) return;
 
           kc.updateToken(70)
             .then((refreshed) => {
@@ -201,6 +208,20 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
       }
     };
   }, []);
+
+  // A visitor without a session leaving the guest routes (client navigation) is sent to the login page.
+  const needsLogin = !loading && !authenticated && Boolean(keycloak) && !isGuestRoute(pathname);
+  useEffect(() => {
+    if (!needsLogin || !keycloak) return;
+    const { locale } = buildKeycloakAuthOptions(window.location.pathname);
+    void keycloak.login({ locale, redirectUri: window.location.href });
+  }, [needsLogin, keycloak]);
+
+  const loginHere = () => {
+    const { locale } = buildKeycloakAuthOptions(pathname);
+    saveStoredLocale(locale);
+    void keycloak?.login({ locale, redirectUri: window.location.href });
+  };
 
   const login = () => {
     const { locale, redirectUri } = buildKeycloakAuthOptions(pathname);
@@ -270,8 +291,9 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
         login,
         logout,
         register,
+        loginHere,
       }}>
-      {loading || userTransitioning ? (
+      {loading || userTransitioning || needsLogin ? (
         <AppShellSkeleton onLogout={() => void logout()} />
       ) : (
         children

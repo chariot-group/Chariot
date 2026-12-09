@@ -39,6 +39,7 @@ import { Ruleset } from '@/resources/ruleset/schemas/ruleset.schema';
 import { RulesetEntry } from '@/resources/ruleset/schemas/ruleset-entry.schema';
 import { ParseMongoIdPipe } from '@/common/pipes/parse-mong-id.pipe';
 import { IsAdmin } from '@/common/decorators/is-admin.decorator';
+import { OptionalAuth } from '@/common/decorators/optional-auth.decorator';
 import { hasAdminRole } from '@/common/guards/is-admin.guard';
 import { IPaginatedResponse, IResponse } from '@/common/dtos/reponse.dto';
 import { ProblemDetailsDto } from '@/common/dtos/errors.dto';
@@ -96,9 +97,10 @@ export class RulesetController {
     private readonly referenceService: RulesetReferenceService,
   ) {}
 
-  // ── Read (authenticated) ──────────────────────────────────────────────────
+  // ── Read (open without an account: FR-character-builder-guest) ───────────
 
   @Get()
+  @OptionalAuth()
   @ApiOperation({
     summary: 'List rulesets (published only for non-admins), without catalog',
   })
@@ -108,6 +110,7 @@ export class RulesetController {
   }
 
   @Get('resolve')
+  @OptionalAuth()
   @ApiOperation({
     summary:
       'Published ruleset for a reference (rulesetId of a campaign or player, archived version → published version of its key, none → published ruleset of the game system)',
@@ -124,6 +127,7 @@ export class RulesetController {
   }
 
   @Get('key/:key')
+  @OptionalAuth()
   @ApiOperation({ summary: 'Get the published version of a ruleset by key' })
   @ApiParam({ name: 'key', example: 'dnd5e-2014' })
   @okResponse(Ruleset)
@@ -133,6 +137,7 @@ export class RulesetController {
   }
 
   @Get(':id')
+  @OptionalAuth()
   @ApiOperation({ summary: 'Get a ruleset by id with its flow and formulas' })
   @ApiParam({ name: 'id', type: String })
   @okResponse(Ruleset)
@@ -142,6 +147,7 @@ export class RulesetController {
   }
 
   @Get(':id/entries')
+  @OptionalAuth()
   @ApiOperation({ summary: 'List catalog entries of a ruleset (paginated)' })
   @ApiParam({ name: 'id', type: String })
   @ApiOkResponse({
@@ -169,6 +175,7 @@ export class RulesetController {
   }
 
   @Get(':id/catalog')
+  @OptionalAuth()
   @ApiOperation({
     summary:
       'Every catalog entry of a ruleset version, unpaginated (cached, ETag, 304 on If-None-Match for published versions)',

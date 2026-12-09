@@ -11,6 +11,8 @@ export type BuilderPhotoState = {
   photo: BuilderPhoto | null;
   /** Keeps the picked file (`null` removes the photo). */
   setPhotoFile: (file: File | null) => void;
+  /** No account: the photo cannot be uploaded, the field shows a note instead (FR-character-builder-guest). */
+  disabled?: boolean;
 };
 
 export const BuilderPhotoContext = createContext<BuilderPhotoState>({ photo: null, setPhotoFile: () => {} });

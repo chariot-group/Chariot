@@ -981,7 +981,9 @@
       "npcComingSoonAria": "Exportar ficha en PDF — disponible pronto para PNJ",
       "cancel": "Cancelar",
       "success": "Ficha exportada en PDF.",
-      "error": "No se pudo exportar la ficha en PDF."
+      "error": "No se pudo exportar la ficha en PDF.",
+      "guestStoreError": "No se pudo guardar la ficha, no se ha creado ningún PDF. Inténtalo de nuevo.",
+      "retry": "Reintentar"
     },
     "classLevelShort": "{className} Niv. {level}",
     "saveChanges": "Guardar cambios",
@@ -2326,7 +2328,8 @@
       "change": "Cambiar la foto",
       "remove": "Quitar la foto",
       "preview": "Foto del personaje",
-      "none": "Sin foto"
+      "none": "Sin foto",
+      "guestDisabled": "Inicia sesión para añadir una foto a tu personaje."
     },
     "levelUp": {
       "title": "Nivel {level}",
@@ -2358,6 +2361,44 @@
         "ignoredTitle": "No reconocidos por las reglas, ignorados:",
         "ignoredItem": "{kind, select, race {Raza} subrace {Subraza} class {Clase} subclass {Subclase} background {Trasfondo} other {Otro}}: {value}"
       }
+    },
+    "guest": {
+      "download": "Descargar en PDF",
+      "signIn": "Guardar mi personaje",
+      "savedOnlineNotice": "Tu ficha se guardará en línea: el código QR del PDF lleva a ella, para encontrarla, volver a descargarla o guardarla en una cuenta.",
+      "savedOnline": "Ficha guardada en línea.",
+      "viewOnline": "Ver mi ficha en línea"
+    }
+  },
+  "guest": {
+    "logoAlt": "Chariot",
+    "signIn": "Iniciar sesión"
+  },
+  "guestCharacter": {
+    "loading": "Cargando la ficha…",
+    "loadError": "No se pudo cargar la ficha.",
+    "retry": "Reintentar",
+    "untitled": "Personaje sin nombre",
+    "notSaved": "Esta ficha no está guardada en ninguna cuenta. Inicia sesión para modificarla o guardarla en tus personajes.",
+    "notSavedSignedIn": "Esta ficha no está guardada en ninguna cuenta. Modificarla o guardarla la añade a tus personajes.",
+    "noPhoto": "Sin foto",
+    "editWithBuilder": "Modificar con el asistente",
+    "download": "Descargar en PDF",
+    "saveToAccount": "Guardar en mis personajes",
+    "signIn": "Guardar mi personaje",
+    "backHome": "Volver al inicio",
+    "notFound": {
+      "title": "Ficha no encontrada",
+      "description": "Este enlace no corresponde a ninguna ficha."
+    },
+    "deleted": {
+      "title": "Esta ficha ya no existe",
+      "description": "El personaje guardado a partir de esta ficha fue eliminado."
+    },
+    "save": {
+      "alreadySaved": "Esta ficha ya se guardó en una cuenta.",
+      "notFound": "Esta ficha ya no existe.",
+      "error": "No se pudo guardar el personaje. Inténtalo de nuevo."
     }
   }
 }

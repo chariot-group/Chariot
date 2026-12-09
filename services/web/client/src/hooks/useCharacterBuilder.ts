@@ -34,6 +34,16 @@ import { buildPlayerDraftFromSheet } from "@/lib/characterBuilder/builderDraft";
 import { handOffBuilderPhoto } from "@/lib/characterBuilder/builderPhoto";
 import { useBuilderPhotoState } from "@/hooks/useBuilderPhotoState";
 import { takeBuilderReturnPath, withoutLocalePrefix } from "@/lib/characterBuilder/builderReturn";
+import guestCharacterService, {
+  guestErrorStatus,
+  type UnsavedGuestCharacter,
+} from "@/services/GuestCharacterService";
+import {
+  loadGuestBuilderToken,
+  saveGuestBuilderToken,
+  savePendingGuestSave,
+} from "@/lib/guest/guestCharacterStorage";
+import { BUILDER_SUMMARY_PAGE_KEY } from "@/lib/characterBuilder/builderProgress";
 
 /**
  * State of the step-by-step character builder: ruleset loading, answers, engine evaluation, navigation,
@@ -78,7 +88,14 @@ export type UseCharacterBuilderOptions = {
   cancelPath: string;
   /** Level-up mode (FR-character-level-up-draft); creation when absent. */
   levelUp?: BuilderLevelUpTarget;
+  /** No account (FR-character-builder-guest): PDF download of a guest sheet in place of « Continue », no photo. */
+  guest?: boolean;
+  /** Destination of « Cancel » without an account (a full page load: outside the app). */
+  guestCancelUrl?: string;
 };
+
+/** Guest sheet stored for the builder progress: its link token and the sheet normalized by the server. */
+export type StoredGuestSheet = UnsavedGuestCharacter & { token: string };
 
 const toRulesetLocale = (locale: string): RulesetLocale =>
   (RULESET_LOCALES as readonly string[]).includes(locale) ? (locale as RulesetLocale) : RULESET_DEFAULT_LOCALE;
@@ -92,6 +109,8 @@ export function useCharacterBuilder({
   formPath,
   cancelPath,
   levelUp,
+  guest = false,
+  guestCancelUrl,
 }: UseCharacterBuilderOptions) {
   const levelUpCharacterId = levelUp?.characterId ?? null;
   const locale = toRulesetLocale(useLocale());
@@ -274,6 +293,14 @@ export function useCharacterBuilder({
     previousPageKeys.current = pageKeys;
   }, [pageKeys]);
 
+  // Reopened from a guest sheet (« Modifier avec l'assistant », signed in): every page is visited, summary shown.
+  // @see FR-character-builder-guest — Guest sheet page
+  useEffect(() => {
+    if (wantedPageKey !== BUILDER_SUMMARY_PAGE_KEY || !evaluation?.pages.length) return;
+    setVisited(evaluation.pages.map((page) => page.key));
+    setWantedPageKey(evaluation.pages[evaluation.pages.length - 1].key);
+  }, [wantedPageKey, evaluation]);
+
   // The current page is visited; progress is saved on every change.
   useEffect(() => {
     if (currentKey && !visited.includes(currentKey)) setVisited((keys) => [...keys, currentKey]);
@@ -392,8 +419,36 @@ export function useCharacterBuilder({
     cancelPath,
   ]);
 
+  /**
+   * Without an account: stores the projected sheet as a guest sheet (created once, then updated, so every PDF of the
+   * progress has the same QR code). A guest sheet already saved to an account or gone gives way to a new one.
+   * @see FR-character-builder-guest — End of the builder without an account
+   */
+  const storeGuestSheet = useCallback(async (): Promise<StoredGuestSheet> => {
+    if (!evaluation || blockingPages.length) throw new Error("builder incomplete");
+    const draft = buildPlayerDraftFromSheet(evaluation.sheet, null, rulesetId, answers);
+    const storage = sessionStore();
+    const token = loadGuestBuilderToken(storage);
+    if (token) {
+      try {
+        return { ...(await guestCharacterService.update(token, draft)), token };
+      } catch (error) {
+        const status = guestErrorStatus(error);
+        if (status !== 404 && status !== 409) throw error;
+      }
+    }
+    const created = await guestCharacterService.create(draft);
+    saveGuestBuilderToken(storage, created.token);
+    return created;
+  }, [evaluation, blockingPages, rulesetId, answers]);
+
   const finish = useCallback(() => {
     if (!evaluation || blockingPages.length) return;
+    // A guest sheet downloaded before signing in is saved to the account by the form: its QR code then leads to the
+    // character (FR-character-builder-guest — Saving a guest sheet to an account).
+    const storage = sessionStore();
+    savePendingGuestSave(storage, groupId ? null : loadGuestBuilderToken(storage));
+    saveGuestBuilderToken(storage, null);
     dispatch(setPlayerCodexDraft(buildPlayerDraftFromSheet(evaluation.sheet, groupId, rulesetId, answers)));
     handOffBuilderPhoto(photo?.file ?? null);
     clearBuilderProgress(sessionStore(), scope);
@@ -403,10 +458,18 @@ export function useCharacterBuilder({
 
   const cancel = useCallback(() => {
     clearBuilderProgress(sessionStore(), scope);
+    // Leaving the builder leaves its guest sheet unchanged (a builder reopened from a guest sheet included).
+    saveGuestBuilderToken(sessionStore(), null);
+    if (guest) {
+      // The other app pages need an account: leave for the public site (FR-character-builder-guest).
+      takeBuilderReturnPath(sessionStore());
+      if (guestCancelUrl) window.location.assign(guestCancelUrl);
+      return;
+    }
     const returnPath = takeBuilderReturnPath(sessionStore());
     // The saved page holds the locale (`window.location`); this router adds it itself.
     router.replace(returnPath ? withoutLocalePrefix(returnPath) : cancelPath);
-  }, [scope, router, cancelPath]);
+  }, [scope, router, cancelPath, guest, guestCancelUrl]);
 
   const chooseRuleset = useCallback((id: string) => {
     setAnswers({});
@@ -447,6 +510,8 @@ export function useCharacterBuilder({
     goToAdjacent,
     finish,
     cancel,
+    isGuest: guest && !levelUpCharacterId,
+    storeGuestSheet,
     photo,
     setPhotoFile,
     chooseRuleset,

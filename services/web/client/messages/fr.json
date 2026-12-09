@@ -982,7 +982,9 @@
       "npcComingSoonAria": "Exporter la fiche en PDF — bientôt disponible pour les PNJ",
       "cancel": "Annuler",
       "success": "Fiche exportée en PDF.",
-      "error": "Impossible d'exporter la fiche en PDF."
+      "error": "Impossible d'exporter la fiche en PDF.",
+      "guestStoreError": "La fiche n'a pas pu être enregistrée, aucun PDF n'a été créé. Réessaie.",
+      "retry": "Réessayer"
     },
     "classLevelShort": "{className} Niv. {level}",
     "saveChanges": "Sauvegarder",
@@ -2330,7 +2332,8 @@
       "change": "Changer la photo",
       "remove": "Retirer la photo",
       "preview": "Photo du personnage",
-      "none": "Aucune photo"
+      "none": "Aucune photo",
+      "guestDisabled": "Connecte-toi pour ajouter une photo à ton personnage."
     },
     "levelUp": {
       "title": "Passage au niveau {level}",
@@ -2362,6 +2365,44 @@
         "ignoredTitle": "Non reconnus par les règles, ignorés :",
         "ignoredItem": "{kind, select, race {Race} subrace {Sous-race} class {Classe} subclass {Sous-classe} background {Historique} other {Autre}} : {value}"
       }
+    },
+    "guest": {
+      "download": "Télécharger en PDF",
+      "signIn": "Enregistrer mon personnage",
+      "savedOnlineNotice": "Ta fiche sera enregistrée en ligne : le QR code du PDF y mène, pour la retrouver, la retélécharger ou l'enregistrer dans un compte.",
+      "savedOnline": "Fiche enregistrée en ligne.",
+      "viewOnline": "Voir ma fiche en ligne"
+    }
+  },
+  "guest": {
+    "logoAlt": "Chariot",
+    "signIn": "Se connecter"
+  },
+  "guestCharacter": {
+    "loading": "Chargement de la fiche…",
+    "loadError": "La fiche n'a pas pu être chargée.",
+    "retry": "Réessayer",
+    "untitled": "Personnage sans nom",
+    "notSaved": "Cette fiche n'est enregistrée dans aucun compte. Connecte-toi pour la modifier ou l'enregistrer dans tes personnages.",
+    "notSavedSignedIn": "Cette fiche n'est enregistrée dans aucun compte. La modifier ou l'enregistrer l'ajoute à tes personnages.",
+    "noPhoto": "Aucune photo",
+    "editWithBuilder": "Modifier avec l'assistant",
+    "download": "Télécharger en PDF",
+    "saveToAccount": "Enregistrer dans mes personnages",
+    "signIn": "Enregistrer mon personnage",
+    "backHome": "Retour à l'accueil",
+    "notFound": {
+      "title": "Fiche introuvable",
+      "description": "Ce lien ne correspond à aucune fiche."
+    },
+    "deleted": {
+      "title": "Cette fiche n'existe plus",
+      "description": "Le personnage enregistré à partir de cette fiche a été supprimé."
+    },
+    "save": {
+      "alreadySaved": "Cette fiche a déjà été enregistrée dans un compte.",
+      "notFound": "Cette fiche n'existe plus.",
+      "error": "Le personnage n'a pas pu être enregistré. Réessaie."
     }
   }
 }

@@ -981,7 +981,9 @@
       "npcComingSoonAria": "Export character sheet as PDF — coming soon for NPCs",
       "cancel": "Cancel",
       "success": "Sheet exported as PDF.",
-      "error": "Could not export sheet as PDF."
+      "error": "Could not export sheet as PDF.",
+      "guestStoreError": "The sheet could not be saved, no PDF was created. Try again.",
+      "retry": "Try again"
     },
     "classLevelShort": "{className} Lvl {level}",
     "saveChanges": "Save changes",
@@ -2326,7 +2328,8 @@
       "change": "Change the photo",
       "remove": "Remove the photo",
       "preview": "Character photo",
-      "none": "No photo"
+      "none": "No photo",
+      "guestDisabled": "Sign in to add a photo to your character."
     },
     "levelUp": {
       "title": "Level {level}",
@@ -2358,6 +2361,44 @@
         "ignoredTitle": "Not recognized by the rules, ignored:",
         "ignoredItem": "{kind, select, race {Race} subrace {Subrace} class {Class} subclass {Subclass} background {Background} other {Other}}: {value}"
       }
+    },
+    "guest": {
+      "download": "Download as PDF",
+      "signIn": "Save my character",
+      "savedOnlineNotice": "Your sheet will be saved online: the PDF QR code leads to it, so you can find it, download it again or save it to an account.",
+      "savedOnline": "Sheet saved online.",
+      "viewOnline": "View my sheet online"
+    }
+  },
+  "guest": {
+    "logoAlt": "Chariot",
+    "signIn": "Sign in"
+  },
+  "guestCharacter": {
+    "loading": "Loading the sheet…",
+    "loadError": "The sheet could not be loaded.",
+    "retry": "Try again",
+    "untitled": "Unnamed character",
+    "notSaved": "This sheet is not saved to any account. Sign in to edit it or save it to your characters.",
+    "notSavedSignedIn": "This sheet is not saved to any account. Editing or saving it adds it to your characters.",
+    "noPhoto": "No photo",
+    "editWithBuilder": "Edit with the builder",
+    "download": "Download as PDF",
+    "saveToAccount": "Save to my characters",
+    "signIn": "Save my character",
+    "backHome": "Back to home",
+    "notFound": {
+      "title": "Sheet not found",
+      "description": "This link matches no sheet."
+    },
+    "deleted": {
+      "title": "This sheet no longer exists",
+      "description": "The character saved from this sheet was deleted."
+    },
+    "save": {
+      "alreadySaved": "This sheet was already saved to an account.",
+      "notFound": "This sheet no longer exists.",
+      "error": "The character could not be saved. Try again."
     }
   }
 }

@@ -10,6 +10,7 @@ import {
 import { Reflector } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import { IS_PUBLIC_KEY } from '@/common/decorators/public.decorator';
+import { IS_OPTIONAL_AUTH_KEY } from '@/common/decorators/optional-auth.decorator';
 import { ALLOW_UNVERIFIED_EMAIL_KEY } from '@/common/decorators/allow-unverified-email.decorator';
 import * as jwt from 'jsonwebtoken';
 import { JwksClient } from 'jwks-rsa';
@@ -91,6 +92,11 @@ export class KeycloakAuthGuard implements CanActivate, OnModuleInit {
     // Extraire le token
     const authHeader = request.headers.authorization;
 
+    // Open without an account; a token sent anyway is verified (FR-character-builder-guest).
+    if (!authHeader && this.isOptionalAuth(context)) {
+      return true;
+    }
+
     if (!authHeader) {
       this.logger.debug('No authorization header');
       throw new UnauthorizedException('No authorization header');
@@ -137,6 +143,15 @@ export class KeycloakAuthGuard implements CanActivate, OnModuleInit {
       this.logger.warn(`Token validation failed: ${(error as Error).message}`);
       throw new UnauthorizedException('Invalid token');
     }
+  }
+
+  private isOptionalAuth(context: ExecutionContext): boolean {
+    return (
+      this.reflector.getAllAndOverride<boolean>(IS_OPTIONAL_AUTH_KEY, [
+        context.getHandler(),
+        context.getClass(),
+      ]) === true
+    );
   }
 
   /**

@@ -26,12 +26,12 @@ const field: EvaluatedField = {
   answered: false,
 };
 
-const render = (photo: BuilderPhoto | null, embedded = true) =>
+const render = (photo: BuilderPhoto | null, embedded = true, disabled = false) =>
   renderToStaticMarkup(
     <NextIntlClientProvider
       locale="fr"
       messages={messages}>
-      <BuilderPhotoContext.Provider value={{ photo, setPhotoFile: () => {} }}>
+      <BuilderPhotoContext.Provider value={{ photo, setPhotoFile: () => {}, disabled }}>
         <AvatarField {...({ field, domId: "builder-details-avatar", embedded } as BuilderFieldProps)} />
       </BuilderPhotoContext.Provider>
     </NextIntlClientProvider>,
@@ -109,5 +109,14 @@ describe("AvatarField — FR-ruleset-character-builder (avatar)", () => {
     );
     expect(html).not.toContain("flex-1 flex-col gap-4");
     expect(html.indexOf("<span>avatar</span>")).toBeLessThan(html.indexOf("<span>alignment</span>"));
+  });
+
+  it("FR-character-builder-guest — edge: without an account, a note replaces the avatar block (no upload, no avatar)", () => {
+    const html = render(null, true, true);
+    expect(html).toContain('role="group" aria-labelledby="builder-details-avatar-label"');
+    expect(html).toContain("Connecte-toi pour ajouter une photo à ton personnage.");
+    expect(html).not.toContain("Choisir une photo");
+    expect(html).not.toContain('type="file"');
+    expect(html).not.toContain('aria-label="Aucune photo"');
   });
 });
