@@ -7,6 +7,7 @@ import { BuilderFieldMessages } from "@/components/characterBuilder/BuilderField
 import { BuilderOptionList } from "@/components/characterBuilder/fields/BuilderOptionList";
 import { fieldMessageIds, hasError, type BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
 import { toggleKey } from "@/lib/characterBuilder/builderAnswers";
+import { builderFieldHelp } from "@/components/characterBuilder/BuilderFieldHelp";
 
 /**
  * `entitySelect` (single choice) and `multiSelect` (checkboxes with a counter): always a list of option cards,
@@ -32,6 +33,7 @@ export function EntitySelectField({ field, answer, issues, domId, onAnswer, embe
     <BuilderFieldFrame
       embedded={embedded}
       headingId={headingId}
+      titleHelp={builderFieldHelp(field)}
       title={
         <>
           {field.label}

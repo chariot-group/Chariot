@@ -227,7 +227,7 @@ describe("BuilderOptionList details — FR-ruleset-character-builder (Layout: de
 
     expect(athletics).toMatch(/<button[^>]*aria-label="Détails : Athlétisme"[^>]*>/);
     expect(athletics).toMatch(/<button[^>]*aria-haspopup="dialog"[^>]*aria-expanded="false"/);
-    expect(athletics).toContain("lucide-info");
+    expect(athletics).toContain("lucide-circle-help");
     // Closed popover: the description is not in the card, so no card of the row grows.
     expect(html).not.toContain("<details");
     expect(html).not.toContain("Escalader, sauter, nager et lutter.");
@@ -236,7 +236,7 @@ describe("BuilderOptionList details — FR-ruleset-character-builder (Layout: de
   it("edge: an option without description has no ⓘ, and the ⓘ sits above the stretched label (never toggles)", () => {
     const html = render({});
 
-    expect(card(html, "perception")).not.toContain("lucide-info");
+    expect(card(html, "perception")).not.toContain("lucide-circle-help");
     expect(card(html, "athletics")).toMatch(/<button[^>]*class="[^"]*relative z-10/);
   });
 

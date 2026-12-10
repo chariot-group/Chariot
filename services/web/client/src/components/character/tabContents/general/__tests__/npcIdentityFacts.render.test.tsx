@@ -13,6 +13,8 @@ const labels = {
 };
 const textOf = (html: string) =>
   html
+    // The field help buttons (FR-character-field-help) are not part of the cell text.
+    .replace(/<button[^>]*data-slot="field-help"[\s\S]*?<\/button>/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();

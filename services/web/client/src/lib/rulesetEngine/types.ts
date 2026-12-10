@@ -48,6 +48,8 @@ export type BuilderField = {
   help?: TranslatedText;
   /** Example shown in an empty `number` or `text` field, never a value. */
   placeholder?: TranslatedText;
+  /** Character sheet field help shown next to the field title (FR-character-field-help). */
+  sheetHelp?: string;
   source?: EntrySource;
   count?: Expression;
   from?: string;
@@ -409,6 +411,8 @@ export type EvaluatedField = {
   label: string;
   help?: string;
   placeholder?: string;
+  /** Character sheet field help id named by the ruleset (FR-character-field-help). */
+  sheetHelp?: string;
   required: boolean;
   locked: boolean;
   /** Suggestion derived by the ruleset (`default` or `formula`). */

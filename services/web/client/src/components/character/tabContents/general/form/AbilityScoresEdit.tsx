@@ -3,6 +3,8 @@ import { Field, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
+import { abilityHelpId, fieldBounds } from "@/lib/characterFieldHelp";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface AbilityScoresEditProps {
   form: UseFormReturn<FieldValues>;
@@ -39,19 +41,26 @@ export default function AbilityScoresEdit({ form, className }: AbilityScoresEdit
                 orientation="vertical">
                 <div className="grid grid-cols-2 items-baseline">
                   <div className="truncate">
-                    <label
-                      htmlFor={`ability-${key}`}
-                      className="text-sm font-medium">
-                      {label}
-                    </label>
+                    <div className="flex min-w-0 items-center gap-1">
+                      <label
+                        htmlFor={`ability-${key}`}
+                        className="min-w-0 truncate text-sm font-medium">
+                        {label}
+                      </label>
+                      {abilityHelpId(key) && (
+                        <CharacterFieldHelp
+                          field={abilityHelpId(key)!}
+                          label={label}
+                        />
+                      )}
+                    </div>
                     <div className="flex items-center gap-2">
                       <Input
                         {...field}
                         value={field.value || ""}
                         id={`ability-${key}`}
                         type="number"
-                        min="1"
-                        max="30"
+                        {...fieldBounds("abilityScores")}
                         className="flex-1 px-1"
                         aria-invalid={fieldState.invalid}
                         aria-describedby={fieldState.error ? `ability-${key}-error` : undefined}

@@ -21,6 +21,7 @@ import {
   BATTLE_BENTO_STACK_GAP_CLASS,
   PLAYER_BATTLE_SLOTS as SLOTS,
 } from "@/components/character/tabContents/battle/shared/battleBentoLayout";
+import { LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface PlayerBattleTabEditProps {
   player: Player;
@@ -186,11 +187,12 @@ export default function PlayerBattleTabEdit({ player, accentColor, form }: Playe
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="resistances"
                   htmlFor="battle-player-resistances"
                   className="text-sm font-medium">
                   {t("resistances")}
-                </label>
+                </LabelWithHelp>
                 <DamageTypeTagInput
                   id="battle-player-resistances"
                   value={field.value || []}
@@ -216,11 +218,12 @@ export default function PlayerBattleTabEdit({ player, accentColor, form }: Playe
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="vulnerabilities"
                   htmlFor="battle-player-vulnerabilities"
                   className="text-sm font-medium">
                   {t("vulnerabilities")}
-                </label>
+                </LabelWithHelp>
                 <DamageTypeTagInput
                   id="battle-player-vulnerabilities"
                   value={field.value || []}
@@ -246,11 +249,12 @@ export default function PlayerBattleTabEdit({ player, accentColor, form }: Playe
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="immunities"
                   htmlFor="battle-player-immunities"
                   className="text-sm font-medium">
                   {t("immunities")}
-                </label>
+                </LabelWithHelp>
                 <DamageTypeTagInput
                   id="battle-player-immunities"
                   value={field.value || []}

@@ -428,6 +428,7 @@ class BuilderEngine {
       label: translate(field.label, this.locale, page.repeat) ?? field.id,
       ...(field.help ? { help: translate(field.help, this.locale, page.repeat) } : {}),
       ...(field.placeholder ? { placeholder: translate(field.placeholder, this.locale, page.repeat) } : {}),
+      ...(field.sheetHelp ? { sheetHelp: field.sheetHelp } : {}),
       required,
       locked,
       suggestion: suggestion ?? null,

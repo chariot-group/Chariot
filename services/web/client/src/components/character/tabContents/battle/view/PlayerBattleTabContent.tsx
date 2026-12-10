@@ -12,6 +12,7 @@ import {
 } from "@/components/character/tabContents/battle/shared/battleBentoLayout";
 import AbilitiesSection from "@/components/character/tabContents/shared/AbilitiesSection";
 import Statistics from "@/components/character/tabContents/shared/Statistics";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface Props {
   player: Player;
@@ -40,6 +41,12 @@ const PlayerBattleTabContent = ({ player, accentColor, onCharacterUpdate }: Prop
       <GeneralSectionCard
         headingId={savingThrowsHeadingId}
         title={t("savingThrows")}
+        titleHelp={
+          <CharacterFieldHelp
+            field="savingThrows"
+            label={t("savingThrows")}
+          />
+        }
         accentColor={accentColor}
         className={SLOTS.savingThrows}>
         <div
@@ -60,6 +67,12 @@ const PlayerBattleTabContent = ({ player, accentColor, onCharacterUpdate }: Prop
       <GeneralSectionCard
         headingId={deathSavesHeadingId}
         title={t("deathSaves")}
+        titleHelp={
+          <CharacterFieldHelp
+            field="deathSaves"
+            label={t("deathSaves")}
+          />
+        }
         accentColor={accentColor}
         className={SLOTS.deathSaves}>
         <div className="grid w-full flex-1 grid-cols-[auto_1fr] content-evenly items-center gap-x-4 gap-y-2">
@@ -101,6 +114,12 @@ const PlayerBattleTabContent = ({ player, accentColor, onCharacterUpdate }: Prop
 
       <ActionSection
         title={t("actions")}
+        titleHelp={
+          <CharacterFieldHelp
+            field="actionsList"
+            label={t("actions")}
+          />
+        }
         actions={player.actions}
         accentColor={accentColor}
         className={SLOTS.actions}
@@ -111,6 +130,12 @@ const PlayerBattleTabContent = ({ player, accentColor, onCharacterUpdate }: Prop
         abilities={player.abilities}
         accentColor={accentColor}
         title={t("abilitiesAndTraits")}
+        titleHelp={
+          <CharacterFieldHelp
+            field="abilitiesAndTraits"
+            label={t("abilitiesAndTraits")}
+          />
+        }
         headingId={abilitiesHeadingId}
         className={`gap-3 ${SLOTS.abilities}`}
         boundedList

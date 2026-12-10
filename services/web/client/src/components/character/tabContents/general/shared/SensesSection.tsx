@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Sense } from "@/types/character";
 import { useTranslations } from "next-intl";
 import { useDistanceUnit } from "@/hooks/useDistanceUnit";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface SensesSectionProps {
   senses?: Sense[];
@@ -39,11 +40,17 @@ export default function SensesSection({ senses = [], accentColor, embedded = fal
       className="gap-3 py-4 px-4 md:px-6"
       role="region"
       aria-labelledby="senses-heading">
-      <h2
-        id="senses-heading"
-        className={`text-xl sm:text-2xl font-semibold truncate ${accentColor}`}>
-        {t("senses")}
-      </h2>
+      <div className="flex min-w-0 items-center gap-1.5">
+        <h2
+          id="senses-heading"
+          className={`text-xl sm:text-2xl font-semibold truncate ${accentColor}`}>
+          {t("senses")}
+        </h2>
+        <CharacterFieldHelp
+          field="senses"
+          label={t("senses")}
+        />
+      </div>
       {content}
     </Card>
   );
