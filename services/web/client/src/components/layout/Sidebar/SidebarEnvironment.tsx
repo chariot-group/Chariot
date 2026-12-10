@@ -2,7 +2,8 @@
 
 import { SidebarLoadMoreButton } from "@/components/layout/Sidebar/SidebarLoadMoreButton";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { setContextMode, selectIsGmMode } from "@/store/slices/environmentSlice";
+import { setContextMode, selectContextMode, selectIsGmMode } from "@/store/slices/environmentSlice";
+import { isSpaceChange } from "@/lib/spaceMode";
 import {
   selectSelectedCampaignId,
   setSelectedCampaign,
@@ -128,6 +129,7 @@ export default function SidebarEnvironment() {
   /** Player space with no selected campaign; `replace` when leaving a page that no longer exists. */
   const goToPlayerSpace = React.useCallback(
     async (navigate: "push" | "replace") => {
+      const announce = isSpaceChange(selectContextMode(store.getState()), "player");
       dispatch(setContextMode("player"));
       dispatch(clearSelectedCampaign());
       const destination = await NavigationService.determinePlayerSpaceDestination(
@@ -136,7 +138,7 @@ export default function SidebarEnvironment() {
         store.getState.bind(store),
       );
       router[navigate](destination.path);
-      toast.info(t("environmentChanged", { space: t("playerSpace").toLocaleLowerCase() }));
+      if (announce) toast.info(t("environmentChanged", { space: t("playerSpace").toLocaleLowerCase() }));
     },
     [dispatch, locale, router, store, t],
   );
@@ -145,6 +147,7 @@ export default function SidebarEnvironment() {
 
   const handleCampaignSelect = async (campaignId: string) => {
     closeSpaceMenu();
+    const announce = isSpaceChange(selectContextMode(store.getState()), "gm");
     dispatch(setSelectedCampaign(campaignId));
     dispatch(setContextMode("gm"));
 
@@ -153,6 +156,8 @@ export default function SidebarEnvironment() {
       dispatch(setGroupToOpen(destination.groupId));
     }
     router.push(destination.path);
+    // FR-sidebar-navigation (Space change announcement): same toast as the switch to the Player space.
+    if (announce) toast.info(t("environmentChanged", { space: t("gmSpace").toLocaleLowerCase() }));
   };
 
   const buildCampaignActions = React.useCallback(
