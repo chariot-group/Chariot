@@ -13,7 +13,7 @@ export const PULL_REFRESH_MAX = 110;
 const PULL_RESISTANCE = 0.5;
 
 /** Marker an element sets while the gesture must not reload the page (form in edit mode, character creation). */
-export const PULL_REFRESH_OFF_ATTRIBUTE = "data-pull-to-refresh";
+const PULL_REFRESH_OFF_ATTRIBUTE = "data-pull-to-refresh";
 export const PULL_REFRESH_OFF_SELECTOR = `[${PULL_REFRESH_OFF_ATTRIBUTE}="off"]`;
 
 /** Open dialog, sheet (mobile sidebar), alert, menu or select list (some menus stay mounted while closed). */

@@ -88,7 +88,7 @@ export function createSidebarMenuActionFocus() {
   };
 }
 
-export function useSidebarMenuActionFocus() {
+function useSidebarMenuActionFocus() {
   const [focus] = React.useState(createSidebarMenuActionFocus);
   return focus;
 }

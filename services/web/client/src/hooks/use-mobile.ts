@@ -58,7 +58,7 @@ export function useIsXlUp() {
 }
 
 /** Touch screen without hover (phone, tablet): the finger is the pointer. */
-export const TOUCH_DEVICE_QUERY = "(hover: none) and (pointer: coarse)";
+const TOUCH_DEVICE_QUERY = "(hover: none) and (pointer: coarse)";
 
 /** True on a touch device without hover. False on the first render (SSR), then follows the media query. */
 export function useIsTouchDevice() {
