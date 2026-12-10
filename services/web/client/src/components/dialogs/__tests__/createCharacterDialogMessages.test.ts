@@ -16,9 +16,23 @@ const usedKeys = [...source.matchAll(/\bt\("([A-Za-z0-9_.]+)"\)/g)].map((match) 
 const locales = { fr, en, es } as Record<string, { sidebar: Record<string, unknown> }>;
 
 describe("CreateCharacterDialog messages", () => {
-  it("nominal: the builder choice keys are in the sidebar namespace (no description line)", () => {
-    expect(usedKeys).not.toContain("createCharacterBuilderDescription");
-    expect(usedKeys).toEqual(expect.arrayContaining(["createCharacterBuilder", "createCharacterBuilderAriaLabel"]));
+  it("nominal: the builder choice keys (label, badge, who it is for) are in the sidebar namespace", () => {
+    expect(usedKeys).toEqual(
+      expect.arrayContaining([
+        "createCharacterBuilder",
+        "createCharacterBuilderAriaLabel",
+        "createCharacterBuilderRecommended",
+        "createCharacterBuilderDescription",
+      ]),
+    );
+  });
+
+  it("nominal: the builder is named for PCs and recommended, the manual choices are blank sheets (fr)", () => {
+    expect(fr.sidebar.createCharacterBuilder).toBe("PJ avec l'assistant");
+    expect(fr.sidebar.createCharacterBuilderRecommended).toBe("Recommandé");
+    expect(fr.sidebar.createCharacterBuilderDescription).toContain("personnages joueurs");
+    expect(fr.sidebar.playerCharacter).toBe("PJ – fiche vierge");
+    expect(fr.sidebar.npcCharacter).toBe("PNJ – fiche vierge");
   });
 
   it.each(Object.keys(locales))("edge: every key used by the dialog exists in %s", (locale) => {
