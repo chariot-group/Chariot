@@ -6,7 +6,7 @@ export const size = {
 };
 
 export const contentType = "image/png";
-export const alt = "Chariot social card";
+export const alt = "Chariot, D&D 5e character sheet and game master tool";
 
 export default async function TwitterImage({
   params,

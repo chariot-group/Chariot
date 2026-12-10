@@ -4,6 +4,7 @@ export type ShowcaseFeatureId =
   | "combatTracker"
   | "characterSheet"
   | "characterBuilder"
+  | "liveSession"
   | "codex";
 
 export const SHOWCASE_ASSETS = {
@@ -17,12 +18,14 @@ export const SHOWCASE_ASSETS = {
     combatTracker: "/site/showcase/combat-tracker.webp",
     characterSheet: "/site/showcase/character-sheet.webp",
     characterBuilder: "/site/showcase/character-builder.webp",
+    liveSession: "/site/showcase/live-session.webp",
     codex: "/site/showcase/codex.webp",
   },
   featuresMobile: {
     combatTracker: "/site/showcase/combat-tracker-mobile.webp",
     characterSheet: "/site/showcase/character-sheet-mobile.webp",
     characterBuilder: "/site/showcase/character-builder-mobile.webp",
+    liveSession: "/site/showcase/live-session-mobile.webp",
     codex: "/site/showcase/codex-mobile.webp",
   },
 } as const;
@@ -31,10 +34,11 @@ export const SHOWCASE_IMAGE_DIMENSIONS: Record<
   ShowcaseFeatureId,
   { width: number; height: number }
 > = {
-  combatTracker: { width: 4112, height: 2570 },
-  characterSheet: { width: 4112, height: 2570 },
+  combatTracker: { width: 4110, height: 2568 },
+  characterSheet: { width: 4110, height: 2568 },
   characterBuilder: { width: 4112, height: 2568 },
-  codex: { width: 4112, height: 2570 },
+  liveSession: { width: 4110, height: 2568 },
+  codex: { width: 4110, height: 2568 },
 };
 
 /** Mobile art-directed crops (~41:46). Used below `md` with mini browser chrome. */
@@ -42,16 +46,19 @@ export const SHOWCASE_MOBILE_IMAGE_DIMENSIONS: Record<
   ShowcaseFeatureId,
   { width: number; height: number }
 > = {
-  combatTracker: { width: 1644, height: 1840 },
+  combatTracker: { width: 1432, height: 1600 },
   characterSheet: { width: 1432, height: 1600 },
   characterBuilder: { width: 1432, height: 1600 },
+  liveSession: { width: 1432, height: 2240 },
   codex: { width: 1432, height: 1600 },
 };
 
 export const SHOWCASE_MOBILE_ASPECT_CLASS: Record<ShowcaseFeatureId, string> = {
-  combatTracker: "aspect-[1644/1840]",
+  combatTracker: "aspect-[1432/1600]",
   characterSheet: "aspect-[1432/1600]",
   characterBuilder: "aspect-[1432/1600]",
+  // Taller crop: the session lobby needs its participant list visible on a phone.
+  liveSession: "aspect-[1432/2240]",
   codex: "aspect-[1432/1600]",
 };
 

@@ -2424,8 +2424,7 @@
       "builderTitle": "Everything for your <accent>D&D 5e</accent> games",
       "builderSubtitle": "Character sheets, initiative and combat, live sessions: one tool for players and the GM.",
       "builderCta": "Create my sheet",
-      "accountCta": "Create my free account",
-      "tryHint": "Try the builder without an account · Free account, your first Wheel is on us"
+      "accountCta": "Create my free account"
     },
     "credibility": {
       "ariaLabel": "Chariot key highlights",
@@ -2556,7 +2555,7 @@
     },
     "features": {
       "title": "Everything your table needs",
-      "description": "Character creation, sheets, sessions, combat and the community library in one place, for players and game masters alike. The account is free; live sessions use Wheels, and the first one is on us.",
+      "description": "Character creation, sheets, sessions, combat and the community library in one place, for players and game masters alike. The account is free. Live sessions use Wheels, and your first one is on us.",
       "listLabel": "Chariot features",
       "autoplayPause": "Pause the feature rotation",
       "autoplayPlay": "Resume the feature rotation",
@@ -2612,7 +2611,8 @@
             "title": "On every screen",
             "text": "On computer, tablet or phone."
           }
-        ]
+        ],
+        "alt": "Live session lobby in Chariot, with the session code, QR code and connected players"
       },
       "combat": {
         "title": "Combat and initiative",

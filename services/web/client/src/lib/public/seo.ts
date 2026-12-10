@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvedMetadata } from "next";
 import { Locale, locales } from "@/i18n/request";
+import { SHOWCASE_ASSETS } from "@/constants/public/showcase-assets";
 
 /** Public pages default to English (`x-default`, unknown locale), like the app: `/` serves it without a stated language. */
 const defaultLocale: Locale = "en";
 
 const APP_NAME = "CHARIOT";
 const DEFAULT_BASE_URL = "https://chariot.tools";
-const OG_IMAGE_SIZE = { width: 1200, height: 630 };
-const TWITTER_IMAGE_SIZE = { width: 1200, height: 600 };
 
 const SEO_BY_LOCALE: Record<
   Locale,
@@ -362,33 +361,6 @@ export function getLocaleSeo(locale: string) {
   return SEO_BY_LOCALE[resolveLocale(locale)];
 }
 
-function getSocialImageUrl(locale: string, kind: "opengraph-image" | "twitter-image") {
-  return getLocalizedUrl(locale, `/${kind}`);
-}
-
-function getSocialImages(locale: string, pageTitle: string) {
-  const seo = getLocaleSeo(locale);
-
-  return {
-    openGraph: [
-      {
-        url: getSocialImageUrl(locale, "opengraph-image"),
-        width: OG_IMAGE_SIZE.width,
-        height: OG_IMAGE_SIZE.height,
-        alt: `${pageTitle} - ${seo.socialSubtitle}`,
-      },
-    ],
-    twitter: [
-      {
-        url: getSocialImageUrl(locale, "twitter-image"),
-        width: TWITTER_IMAGE_SIZE.width,
-        height: TWITTER_IMAGE_SIZE.height,
-        alt: `${pageTitle} - ${seo.socialSubtitle}`,
-      },
-    ],
-  };
-}
-
 export function getSocialImageContent(locale: string) {
   const resolvedLocale = resolveLocale(locale);
   const seo = SEO_BY_LOCALE[resolvedLocale];
@@ -404,7 +376,6 @@ export function getSocialImageContent(locale: string) {
 export function getHomepageMetadata(locale: string): Metadata {
   const seo = getLocaleSeo(locale);
   const resolvedLocale = resolveLocale(locale);
-  const socialImages = getSocialImages(locale, seo.title);
 
   return {
     title: seo.title,
@@ -435,13 +406,13 @@ export function getHomepageMetadata(locale: string): Metadata {
       locale: seo.ogLocale,
       alternateLocale: getAlternateOgLocales(resolvedLocale),
       url: getLocalizedUrl(locale),
-      images: socialImages.openGraph,
+      // No `images`: the `[locale]/opengraph-image` route provides them under the URL Next generates (hashed in
+      // production builds); a hand-written `/{locale}/opengraph-image` URL served the app's HTML (FR-public-site).
     },
     twitter: {
       card: "summary_large_image",
       title: seo.title,
       description: seo.description,
-      images: socialImages.twitter,
     },
   };
 }
@@ -462,11 +433,12 @@ export function getLegalMetadata(
   locale: string,
   page: "tou" | "tos" | "privacyPolicy" | "legalNotice",
   pathname: string,
+  /** Resolved parent metadata: a page's own `openGraph` / `twitter` drops the inherited images, so they are copied. */
+  parent?: Pick<ResolvedMetadata, "openGraph" | "twitter">,
 ): Metadata {
   const baseSeo = getLocaleSeo(locale);
   const pageTitle = getLegalPageTitle(locale, page);
   const resolvedLocale = resolveLocale(locale);
-  const socialImages = getSocialImages(locale, `${pageTitle} | CHARIOT`);
   // Own short description: the home description prefixed by the title was too long and duplicated (FR-public-site — SEO).
   const description = LEGAL_PAGE_DESCRIPTION[resolvedLocale].replace("{title}", pageTitle);
 
@@ -489,13 +461,14 @@ export function getLegalMetadata(
       locale: baseSeo.ogLocale,
       alternateLocale: getAlternateOgLocales(resolvedLocale),
       url: getLocalizedUrl(locale, pathname),
-      images: socialImages.openGraph,
+      // The locale card of the `[locale]/opengraph-image` route, under the URL Next generated for it.
+      images: parent?.openGraph?.images,
     },
     twitter: {
       card: "summary_large_image",
       title: `${pageTitle} | CHARIOT`,
       description,
-      images: socialImages.twitter,
+      images: parent?.twitter?.images,
     },
     robots: {
       index: true,
@@ -607,7 +580,11 @@ export function getHomepageStructuredData(locale: string) {
       inLanguage: resolvedLocale,
       availableLanguage: locales,
       url: localizedUrl,
-      image: `${siteUrl}${getSocialImageUrl(locale, "opengraph-image")}`,
+      // Static app screenshots: stable URLs, unlike the generated social card (hashed per build).
+      image: `${siteUrl}${SHOWCASE_ASSETS.features.characterBuilder}`,
+      screenshot: Object.values(SHOWCASE_ASSETS.features).map((path) => `${siteUrl}${path}`),
+      // The account and preparation are free; live sessions use Wheels (google needs an offer for the rich result).
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
       description: seo.description,
       featureList: seo.softwareFeatures,
       genre: ["Tabletop role-playing game", "Dungeons & Dragons"],

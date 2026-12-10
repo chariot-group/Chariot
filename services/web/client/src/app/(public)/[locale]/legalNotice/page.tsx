@@ -1,18 +1,17 @@
 import { Legals } from "@/components/public/Legals";
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import {
   getLegalMetadata,
   getLegalPageTitle,
   getLegalStructuredData,
 } from "@/lib/public/seo";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: { params: Promise<{ locale: string }> },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { locale } = await params;
-  return getLegalMetadata(locale, "legalNotice", "/legalNotice");
+  return getLegalMetadata(locale, "legalNotice", "/legalNotice", await parent);
 }
 
 export default async function legalNotice({

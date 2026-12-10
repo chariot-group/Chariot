@@ -55,14 +55,25 @@ describe("home key features section (FR-public-site — Home page, section 4)", 
     expect(html).not.toContain(escape("Campagnes, groupes et PNJ"));
   });
 
-  it("edge: a feature without screenshot shows its key points and a typographic stand-in, never an empty frame", () => {
+  it("edge: live sessions show the lobby screenshot (taller crop on phones), never a stand-in", () => {
     const html = render(sessionsIndex);
     for (const point of fr.public.features.sessions.points) expect(html).toContain(escape(point.title));
-    expect(html).toMatch(/data-testid="feature-illustration"[\s\S]*Sessions en direct/);
+    expect(html).toContain('src="/site/showcase/live-session.webp"');
+    expect(html).toContain('src="/site/showcase/live-session-mobile.webp"');
+    expect(html).toContain("aspect-[1432/2240]");
+    expect(html).toContain(`alt="${escape(fr.public.features.sessions.alt)}"`);
     expect(html).not.toContain(">03<");
-    expect(html).not.toContain("<img");
-    expect(html).not.toContain("showcase-chrome-frame");
-    expect(html).toContain('data-testid="feature-illustration"');
+    expect(html).not.toContain('data-testid="feature-illustration"');
+  });
+
+  it("nominal: every feature has its own screenshot file, desktop and mobile", () => {
+    const ids = FEATURES.map((feature) => feature.screenshot);
+    expect(new Set(ids).size).toBe(FEATURES.length);
+    for (const index of FEATURES.keys()) {
+      const html = render(index);
+      expect(html).toContain('src="/site/showcase/');
+      expect(html).toContain("showcase-chrome-frame");
+    }
   });
 
   it("edge: arrow keys wrap around, Home and End jump to the ends (tabs pattern)", () => {
@@ -83,7 +94,8 @@ describe("home key features section (FR-public-site — Home page, section 4)", 
         expect(entry.title).toBeTruthy();
         expect(entry.points).toHaveLength(3);
         for (const point of entry.points) expect(point.title && point.text).toBeTruthy();
-        if (screenshot) expect(entry.alt).toBeTruthy();
+        expect(screenshot).toBeTruthy();
+        expect(entry.alt).toBeTruthy();
       }
     }
   });

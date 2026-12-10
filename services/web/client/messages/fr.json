@@ -2428,8 +2428,7 @@
       "builderTitle": "Tout pour tes parties de <accent>D&D 5e</accent>",
       "builderSubtitle": "Fiches de personnage, initiative et combats, sessions en direct : un seul outil pour les joueurs et le MJ.",
       "builderCta": "Créer ma fiche",
-      "accountCta": "Créer mon compte gratuit",
-      "tryHint": "Essaie l'assistant sans compte · Compte gratuit, ton premier Wheel est offert"
+      "accountCta": "Créer mon compte gratuit"
     },
     "credibility": {
       "ariaLabel": "Points clés de Chariot",
@@ -2560,7 +2559,7 @@
     },
     "features": {
       "title": "Tout ce qu'il faut à ta table",
-      "description": "Création de personnage, fiches, sessions, combats et librairie communautaire réunis au même endroit, pour les joueurs comme pour le MJ. Le compte est gratuit ; les sessions en direct utilisent des Wheels, et le premier est offert.",
+      "description": "Création de personnage, fiches, sessions, combats et librairie communautaire réunis au même endroit, pour les joueurs comme pour le MJ. Le compte est gratuit. Les sessions en direct utilisent des Wheels, et le premier t'est offert.",
       "listLabel": "Fonctionnalités de Chariot",
       "autoplayPause": "Mettre en pause le défilement des fonctionnalités",
       "autoplayPlay": "Reprendre le défilement des fonctionnalités",
@@ -2616,7 +2615,8 @@
             "title": "Sur tous les écrans",
             "text": "Sur ordinateur, tablette ou mobile."
           }
-        ]
+        ],
+        "alt": "Salon d'une session en direct sur Chariot, avec le code, le QR code et les joueurs connectés"
       },
       "combat": {
         "title": "Combats et initiative",

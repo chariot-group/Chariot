@@ -1,7 +1,7 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AssetSlot } from "@/components/public/home/AssetSlot";
 import { ShowcaseBrowserFrame, ShowcaseMiniBrowserFrame } from "@/components/public/home/ShowcaseBrowserFrame";
@@ -23,15 +23,15 @@ import { cn } from "@/lib/utils";
 
 export type FeatureKey = "builder" | "characterSheet" | "sessions" | "combat" | "codex";
 
-/** Key features, in display order; `screenshot` only when a capture exists. `codex` is the community library. */
+/** Key features, in display order, each with its app screenshot. `codex` is the community library. */
 export const FEATURES: ReadonlyArray<{
   key: FeatureKey;
   tone: PublicTone;
-  screenshot?: ShowcaseFeatureId;
+  screenshot: ShowcaseFeatureId;
 }> = [
   { key: "builder", tone: "violet", screenshot: "characterBuilder" },
   { key: "characterSheet", tone: "blue", screenshot: "characterSheet" },
-  { key: "sessions", tone: "pink" },
+  { key: "sessions", tone: "pink", screenshot: "liveSession" },
   { key: "combat", tone: "red", screenshot: "combatTracker" },
   { key: "codex", tone: "yellow", screenshot: "codex" },
 ];
@@ -75,6 +75,22 @@ export function FeaturesSection({ initialIndex = 0 }: { initialIndex?: number })
     rootRef: sectionRef,
     onAdvance: () => setSelected((index) => nextAutoplayIndex(index, FEATURES.length)),
   });
+
+  // The tab row scrolls sideways on small screens: keep the selected tab visible inside it (never scrolls the page,
+  // never moves focus), autoplay included.
+  useEffect(() => {
+    const tab = tabRefs.current[selected];
+    const list = tab?.parentElement;
+    if (!tab || !list || list.scrollWidth <= list.clientWidth) return;
+    // Next frame: a smooth scroll started during the panel swap is cancelled by the browser.
+    const frame = requestAnimationFrame(() =>
+      list.scrollTo({
+        left: tab.offsetLeft - list.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2,
+        behavior: "smooth",
+      }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [selected]);
 
   const select = (index: number, trigger: "tab" | "keyboard") => {
     autoplay.stop();
@@ -137,7 +153,9 @@ export function FeaturesSection({ initialIndex = 0 }: { initialIndex?: number })
             <div
               role="tablist"
               aria-label={t("listLabel")}
-              className="flex gap-2 overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 md:flex-wrap md:overflow-visible lg:grid lg:grid-cols-5">
+              // Same joined button group as the character sheet tabs in the app (CharacterTabs): one rounded frame,
+              // thin dividers, the selected tab filled with its domain color (FR-public-site, design.md §2.5).
+              className="scrollbar-none flex w-max max-w-full self-start overflow-x-auto overflow-y-hidden rounded-[13px] border-[0.5px] border-frame bg-card">
               {FEATURES.map(({ key, tone }, index) => {
                 const isSelected = index === selected;
                 return (
@@ -156,34 +174,20 @@ export function FeaturesSection({ initialIndex = 0 }: { initialIndex?: number })
                     onClick={() => select(index, "tab")}
                     onKeyDown={(event) => onKeyDown(event, index)}
                     className={cn(
-                      "relative flex shrink-0 items-baseline gap-2.5 rounded-full border px-4 py-2 text-left transition-colors cursor-pointer lg:rounded-[15px] lg:py-3",
-                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
-                      isSelected ? "border-white/20 bg-white/[0.06]" : "border-transparent hover:bg-white/[0.03]",
+                      "relative flex shrink-0 items-center border-l-[0.5px] border-frame px-3 py-1.5 transition-colors cursor-pointer first:border-l-0 sm:px-4",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                      isSelected
+                        ? cn(TONE_FILL[tone], "text-on-accent")
+                        : "bg-transparent text-white hover:bg-white/10",
                     )}>
-                    <span
-                      aria-hidden="true"
-                      data-testid="feature-dot"
-                      className={cn(
-                        "size-2 shrink-0 self-center rounded-full",
-                        TONE_FILL[tone],
-                        !isSelected && "opacity-50",
-                      )}
-                    />
-                    <span
-                      className={cn(
-                        "whitespace-nowrap text-sm font-semibold lg:whitespace-normal xl:text-base",
-                        isSelected ? "text-white" : "text-white/70",
-                      )}>
-                      {t(`${key}.title`)}
-                    </span>
+                    <span className="whitespace-nowrap text-sm font-medium">{t(`${key}.title`)}</span>
                     {isSelected && autoplay.running && (
                       <span
                         key={`progress-${selected}`}
                         aria-hidden="true"
                         data-testid="feature-autoplay-progress"
                         className={cn(
-                          "feature-autoplay-progress pointer-events-none absolute inset-x-3 bottom-0 h-0.5 origin-left rounded-full",
-                          TONE_FILL[tone],
+                          "feature-autoplay-progress pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-current opacity-50",
                         )}
                       />
                     )}
@@ -198,19 +202,11 @@ export function FeaturesSection({ initialIndex = 0 }: { initialIndex?: number })
               aria-labelledby={`${baseId}-tab-${feature.key}`}
               className="grid items-center gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)] lg:gap-6">
               <div className="w-full lg:order-2">
-                {feature.screenshot ? (
-                  <FeatureScreenshot
-                    key={feature.screenshot}
-                    id={feature.screenshot}
-                    alt={t(`${feature.key}.alt`)}
-                  />
-                ) : (
-                  <FeatureIllustration
-                    key={`illustration-${feature.key}`}
-                    title={t(`${feature.key}.title`)}
-                    tone={feature.tone}
-                  />
-                )}
+                <FeatureScreenshot
+                  key={feature.screenshot}
+                  id={feature.screenshot}
+                  alt={t(`${feature.key}.alt`)}
+                />
               </div>
               <FeaturePoints
                 key={`points-${feature.key}`}
@@ -252,22 +248,6 @@ function FeaturePoints({ points }: { points: FeaturePoint[] }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-/**
- * Typographic stand-in for a feature without screenshot (title and a colored bar, no icon): same footprint as the browser
- * frame, so the page does not jump.
- */
-function FeatureIllustration({ title, tone }: { title: string; tone: PublicTone }) {
-  return (
-    <div
-      data-testid="feature-illustration"
-      aria-hidden="true"
-      className="showcase-carousel-fade flex aspect-[4/3] w-full flex-col items-start justify-end gap-4 rounded-[12px] border border-white/10 bg-background p-6 md:aspect-[16/10] md:p-10">
-      <span className={cn("block h-1.5 w-16 rounded-full", TONE_FILL[tone])} />
-      <span className="text-3xl font-semibold text-white md:text-5xl">{title}</span>
-    </div>
   );
 }
 

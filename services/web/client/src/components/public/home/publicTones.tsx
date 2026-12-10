@@ -17,16 +17,6 @@ export const TONE_FILL: Record<PublicTone, string> = {
   yellow: "bg-yellow",
 };
 
-/** Text in the tone: tab numbers and typographic marks (never body text). No icon tile on public pages (design.md §2.5). */
-export const TONE_TEXT: Record<PublicTone, string> = {
-  violet: "text-primary-light",
-  blue: "text-blue",
-  green: "text-green",
-  red: "text-red",
-  pink: "text-pink",
-  yellow: "text-yellow",
-};
-
 /** Decorative bar under a left-aligned section `h2` (never under a centered one). */
 export function SectionAccent({ tone, className }: { tone: PublicTone; className?: string }) {
   return (
