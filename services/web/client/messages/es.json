@@ -2468,12 +2468,12 @@
       "sheet": "Estadísticas del personaje"
     },
     "spells": {
-      "searchCodex": "Buscar en el Codex",
+      "searchCodex": "Biblioteca comunitaria",
       "addManually": "Añadir a mano",
       "empty": "Ningún conjuro elegido.",
       "remove": "Quitar {name}",
       "edit": "Editar {name}",
-      "sourceCodex": "Codex",
+      "sourceCodex": "Biblioteca comunitaria",
       "sourceManual": "Manual",
       "cantrip": "Truco",
       "level": "Nivel {level, number}",

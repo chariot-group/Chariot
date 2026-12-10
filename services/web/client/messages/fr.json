@@ -2472,12 +2472,12 @@
       "sheet": "Statistiques du personnage"
     },
     "spells": {
-      "searchCodex": "Chercher dans le Codex",
+      "searchCodex": "Librairie communautaire",
       "addManually": "Ajouter à la main",
       "empty": "Aucun sort choisi.",
       "remove": "Retirer {name}",
       "edit": "Modifier {name}",
-      "sourceCodex": "Codex",
+      "sourceCodex": "Librairie communautaire",
       "sourceManual": "Manuel",
       "cantrip": "Sort mineur",
       "level": "Niveau {level, number}",

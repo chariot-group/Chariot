@@ -2468,12 +2468,12 @@
       "sheet": "Character statistics"
     },
     "spells": {
-      "searchCodex": "Search the Codex",
+      "searchCodex": "Community library",
       "addManually": "Add manually",
       "empty": "No spell chosen.",
       "remove": "Remove {name}",
       "edit": "Edit {name}",
-      "sourceCodex": "Codex",
+      "sourceCodex": "Community library",
       "sourceManual": "Manual",
       "cantrip": "Cantrip",
       "level": "Level {level, number}",
