@@ -328,16 +328,17 @@ export default function GroupList({
             companions: deleteCompanionsPreview,
             campaignGroupId: groupId,
           });
-          showToast(
-            t("deletePlayerSuccess", {
-              name: truncateForToast(characterDisplayName(character) || t("unnamedCharacter")),
-            }),
-            "success",
-          );
         } else {
           await CharacterService.deleteCharacter(deletingCharacterId);
           dispatch(removeCharacterFromGroup({ groupId, characterId: deletingCharacterId }));
         }
+        // Players and NPCs alike (FR-sidebar-context-actions — delete toast).
+        showToast(
+          t("deleteCharacterSuccess", {
+            name: truncateForToast(characterDisplayName(character) || t("unnamedCharacter")),
+          }),
+          "success",
+        );
         setCharacterPendingDelete(null);
         navigateAfterGroupCharacterDelete(
           deletingCharacterId,

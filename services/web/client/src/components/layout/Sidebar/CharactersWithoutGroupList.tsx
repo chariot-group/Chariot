@@ -164,17 +164,18 @@ export default function CharactersWithoutGroupList() {
           deleteLinkedCompanions,
           companions: pendingDeleteCompanions,
         });
-        showToast(
-          t("deletePlayerSuccess", {
-            name: truncateForToast(characterDisplayName(characterPendingDelete) || t("unnamedCharacter")),
-          }),
-          "success",
-        );
       } else {
         await CharacterService.deleteCharacter(deletingCharacterId);
         dispatch(removeCharacterWithoutGroup(deletingCharacterId));
         dispatch(removePlayerSpaceNpc(deletingCharacterId));
       }
+      // Players and NPCs alike (FR-sidebar-context-actions — delete toast).
+      showToast(
+        t("deleteCharacterSuccess", {
+          name: truncateForToast(characterDisplayName(characterPendingDelete) || t("unnamedCharacter")),
+        }),
+        "success",
+      );
       setCharacterPendingDelete(null);
       navigateAfterDelete(deletingCharacterId, deleteLinkedCompanions, pendingDeleteCompanions);
     } catch (deleteError) {

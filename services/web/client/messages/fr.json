@@ -67,7 +67,7 @@
     "deleteGroupDialogDescription": "Êtes-vous sûr de vouloir supprimer ce groupe ? Cette action est irréversible.",
     "deleteCharacterDialogTitle": "Supprimer le personnage",
     "deleteCharacterDialogDescription": "Êtes-vous sûr de vouloir supprimer ce personnage ? Cette action est irréversible.",
-    "deletePlayerSuccess": "{name} supprimé avec succès.",
+    "deleteCharacterSuccess": "{name} supprimé avec succès.",
     "deletePlayerWithCompanionsTitle": "Supprimer ce personnage",
     "deletePlayerWithCompanionsDescription": "Des compagnons sont liés à ce personnage. Les compagnons restent dans votre bibliothèque s’ils ne sont pas supprimés avec lui.",
     "deletePlayerWithCompanionsListLabel": "Compagnons liés",

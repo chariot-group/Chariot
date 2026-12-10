@@ -67,7 +67,7 @@
     "deleteGroupDialogDescription": "¿Estás seguro de que quieres eliminar este grupo? Esta acción no se puede deshacer.",
     "deleteCharacterDialogTitle": "Eliminar personaje",
     "deleteCharacterDialogDescription": "¿Estás seguro de que quieres eliminar este personaje? Esta acción no se puede deshacer.",
-    "deletePlayerSuccess": "{name} eliminado con éxito.",
+    "deleteCharacterSuccess": "{name} eliminado con éxito.",
     "deletePlayerWithCompanionsTitle": "Eliminar este personaje",
     "deletePlayerWithCompanionsDescription": "Este personaje tiene compañeros vinculados. Permanecen en tu biblioteca si no los eliminas con él.",
     "deletePlayerWithCompanionsListLabel": "Compañeros vinculados",
