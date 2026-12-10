@@ -3608,6 +3608,7 @@ Each initiative tracker row carries:
 - **Enter** MUST confirm the primary/destructive action when focus is inside the dialog and no text input is focused.
 - **Escape** MUST cancel/close the dialog unless a blocking operation is in progress.
 - Applies to all sidebar-triggered delete confirmations and equivalent shared confirm dialog component.
+- **Focus after a menu action** (decision 2026-12-10, #1537): when an action of the context menu or of the overflow menu opens a dialog, closing the menu MUST NOT move focus back to the row: the dialog keeps its initial focus (e.g. the « Nom du personnage » field of Duplicate, so Enter creates the copy). Closing the menu without choosing an action still returns focus to the row (or the overflow trigger).
 
 **Accessibility**:
 
@@ -3636,6 +3637,7 @@ Each initiative tracker row carries:
 - Move — edge: with a single group in the campaign, « Déplacer » is still offered; creating « Nouveau groupe » from the dialog creates the group and moves the character into it.
 - Move — failure: group creation error keeps the dialog open and moves nothing.
 - Delete toast — nominal: deleting an NPC shows the success toast with its name; failure: an API error shows no success toast.
+- Focus after a menu action — nominal: right-click › Duplicate leaves focus in the name field and Enter creates the copy; edge: same from the overflow menu; guard: closing the menu with Escape returns focus to the row.
 - Edge: deleting the selected campaign leaves its URL; deleting the last campaign switches to the Player space with the « space changed » toast; deleting another campaign keeps the current view.
 - Failure: confirm dialog ignores Enter while `isDeleting` / async in progress.
 - Truncated group names — nominal: a cut group name is shown in full as the first label of the group menu.
@@ -6510,6 +6512,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
   - **Preparation mode** (PC prepared classes): each level ≥ 1 row shows a labelled prepare toggle; the max prepared limit is enforced as today (blocked toggle with its explanation).
 - **Focus and stable rows (fixes the broken autofocus)**:
   - Expanding a row never moves focus by itself; focus stays on the row trigger.
+  - **Spell order** (decision 2026-12-10, #1537): read and edit modes MUST list the spells of each group in the same order: for by-level blocks, prepared spells first (level ≥ 1, prepared classes), then by name; innate blocks by name. In edit mode, a row MUST NOT move while its name field is being typed in or right after its prepared toggle is changed: the order is refreshed when focus leaves the name field, when the prepared toggle loses focus, and when a spell is added or deleted. A new spell is sorted the same way (an empty name sorts first).
   - « Add a spell » appends the spell in its level group, expands it, scrolls it into view inside the bounded list and moves focus to its **name** field — every time, on every breakpoint.
   - « Add from Codex »: when the dialog closes after an import, the imported row is expanded, scrolled into view and focused (row trigger).
   - Changing a spell's level in edit mode moves the row to its new group **without remounting it**: the row stays expanded and focus stays in the level field (rows are siblings of one list with a stable key).
@@ -6534,6 +6537,9 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 **Tests**:
 
+- Spell order — nominal: read and edit modes list the same spells in the same order (prepared first, then by name).
+- Spell order — edge: typing a new name keeps the row in place until the name field loses focus, then the row moves to its sorted place; deleting a spell keeps the others in order.
+- Spell order — guard: a spell with an empty name keeps its place while being edited and sorts first once focus leaves.
 - Nominal: from `xl` the Magic grid takes the panel height with a last `minmax(0, 1fr)` row for the Spells card, whose rows area fills the card (read and edit).
 - Nominal: read and edit render one grid with the Spellcasting and Spells cards; when shown, the block selector is the grid child before the Spellcasting card; spells are rows grouped by level with only non-empty groups; collapsed row shows school · casting time · range · damage; expanded read row shows, in session, the cast controls first (right-aligned), then the definition list; the wide read panel shows the cast controls on its heading line, next to the spell name.
 - Edge: the grid rows match the presence of the block selector; below `xl` the Spells rows keep the shared read / edit caps.
