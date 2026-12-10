@@ -764,7 +764,8 @@
       "errorToast": "Your newsletter subscription could not be updated. Please try again.",
       "unsubscribeTitle": "Unsubscribe from the newsletter?",
       "unsubscribeDescription": "You will no longer receive the Chariot newsletter. You can subscribe again at any time from your profile.",
-      "reasonsLegend": "Why? (optional)",
+      "reasonsLegend": "Why?",
+      "reasonsHint": "Choose at least one reason.",
       "reasons": {
         "too-many-emails": "I get too many e-mails",
         "not-relevant": "The content is not relevant to me",
@@ -774,6 +775,7 @@
       },
       "otherLabel": "Tell us why",
       "errors": {
+        "reasonRequired": "Choose at least one reason.",
         "otherRequired": "Tell us why or untick « Other ».",
         "otherTooLong": "{max} characters maximum."
       },

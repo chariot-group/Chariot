@@ -765,7 +765,8 @@
       "errorToast": "Impossible de mettre à jour votre inscription à la newsletter. Réessayez.",
       "unsubscribeTitle": "Se désinscrire de la newsletter ?",
       "unsubscribeDescription": "Vous ne recevrez plus la newsletter de Chariot. Vous pourrez vous réinscrire à tout moment depuis votre profil.",
-      "reasonsLegend": "Pourquoi ? (facultatif)",
+      "reasonsLegend": "Pourquoi ?",
+      "reasonsHint": "Choisissez au moins un motif.",
       "reasons": {
         "too-many-emails": "Je reçois trop d'e-mails",
         "not-relevant": "Le contenu ne m'intéresse pas",
@@ -775,6 +776,7 @@
       },
       "otherLabel": "Précisez la raison",
       "errors": {
+        "reasonRequired": "Choisissez au moins un motif.",
         "otherRequired": "Précisez la raison ou décochez « Autre ».",
         "otherTooLong": "{max} caractères maximum."
       },

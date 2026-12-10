@@ -764,7 +764,8 @@
       "errorToast": "No se pudo actualizar tu suscripción a la newsletter. Inténtalo de nuevo.",
       "unsubscribeTitle": "¿Darte de baja de la newsletter?",
       "unsubscribeDescription": "Ya no recibirás la newsletter de Chariot. Podrás volver a suscribirte en cualquier momento desde tu perfil.",
-      "reasonsLegend": "¿Por qué? (opcional)",
+      "reasonsLegend": "¿Por qué?",
+      "reasonsHint": "Elige al menos un motivo.",
       "reasons": {
         "too-many-emails": "Recibo demasiados correos",
         "not-relevant": "El contenido no me interesa",
@@ -774,6 +775,7 @@
       },
       "otherLabel": "Indica el motivo",
       "errors": {
+        "reasonRequired": "Elige al menos un motivo.",
         "otherRequired": "Indica el motivo o desmarca « Otro ».",
         "otherTooLong": "{max} caracteres como máximo."
       },
