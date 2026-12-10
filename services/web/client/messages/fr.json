@@ -250,13 +250,13 @@
     "initBattleLoadingGroups": "Chargement des groupes...",
     "initBattleNoGroupSelected": "Aucun groupe sélectionné.",
     "initBattleSearchAndSelectGroups": "Recherche et sélection des groupes",
-    "initBattleSearchGroupPlaceholder": "Rechercher un groupe par nom",
+    "initBattleSelectGroupsPlaceholder": "Choisir les groupes",
     "initBattleSelectAllGroups": "Tout cocher",
     "initBattleDeselectAllGroups": "Tout décocher",
     "initBattleShowAllOpponents": "Montrer tous les adversaires",
     "initBattleAllowPlayerInitiativeInput": "Laisser les joueurs saisir leur initiative",
     "initBattleSettings": "Paramètres",
-    "initBattleNoSearchResult": "Aucun groupe trouvé.",
+    "initBattleNoGroupOptions": "Aucun groupe disponible.",
     "initBattleGroupStats": "Membres : {members}",
     "initBattleNpcCrLabel": "FP",
     "initBattleNpcAvgCr": "FP moy. PNJ : {cr}",
@@ -278,7 +278,7 @@
       "addCombatantsConfirm": "Ajouter la sélection",
       "addCombatantsNoEligible": "Tous les personnages des groupes actifs sont déjà dans l'initiative.",
       "addCombatantsNoGroupSelected": "Sélectionnez au moins un groupe.",
-      "addCombatantsSearchGroupPlaceholder": "Rechercher un groupe…",
+      "addCombatantsSelectGroupsPlaceholder": "Choisir les groupes",
       "addCombatantsSelectAllGroups": "Tout sélectionner",
       "addCombatantsAllInCombat": "Tous les membres de ce groupe sont déjà en combat.",
       "addCombatantsInitiative": "Init.",
@@ -531,9 +531,8 @@
     }
   },
   "multiSelect": {
-    "searchPlaceholder": "Rechercher",
+    "placeholder": "Choisir",
     "emptyText": "Aucun résultat correspondant.",
-    "removeOption": "Retirer {label}",
     "selectedCount": "{count, plural, one {# groupe sélectionné.} other {# groupes sélectionnés.}}"
   },
   "common": {

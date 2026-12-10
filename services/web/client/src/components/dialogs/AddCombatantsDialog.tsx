@@ -370,9 +370,8 @@ export function AddCombatantsDialog({ children }: AddCombatantsDialogProps) {
                 value={selectedGroupIds}
                 onChange={handleSelectedGroupIdsChange}
                 options={groupOptions}
-                placeholder={t("addCombatantsSearchGroupPlaceholder")}
-                searchPlaceholder={t("addCombatantsSearchGroupPlaceholder")}
-                emptyText={tInit("initBattleNoSearchResult")}
+                placeholder={t("addCombatantsSelectGroupsPlaceholder")}
+                emptyText={tInit("initBattleNoGroupOptions")}
                 selectAllLabel={t("addCombatantsSelectAllGroups")}
               />
 

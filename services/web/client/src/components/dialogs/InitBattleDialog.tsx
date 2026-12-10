@@ -517,9 +517,8 @@ export function InitBattleDialog({ children }: InitBattleDialogProps) {
                   value={selectedGroupIds}
                   onChange={handleSelectedGroupIdsChange}
                   options={groupOptions}
-                  placeholder={t("initBattleSearchGroupPlaceholder")}
-                  searchPlaceholder={t("initBattleSearchGroupPlaceholder")}
-                  emptyText={t("initBattleNoSearchResult")}
+                  placeholder={t("initBattleSelectGroupsPlaceholder")}
+                  emptyText={t("initBattleNoGroupOptions")}
                   selectAllLabel={t("initBattleSelectAllGroups")}
                   disabledValues={mandatoryGroupIds}
                   disabledTooltip={t("initBattleParticipantsCannotBeExcluded")}

@@ -1,14 +1,18 @@
 "use client";
 
 import * as React from "react";
-import { CheckIcon, MinusIcon, XIcon } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Input } from "@/components/ui/input";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { menuItemClassName, menuItemSelectedClassName, menuSurfaceClassName } from "@/components/ui/menu-styles";
 
-type MultiSelectOption = {
+export type MultiSelectOption = {
   label: string;
   value: string;
   description?: React.ReactNode;
@@ -18,303 +22,146 @@ interface MultiSelectProps {
   value: string[];
   onChange: (value: string[]) => void;
   options: MultiSelectOption[];
+  /** Trigger text when nothing is selected; also the accessible name of the trigger. */
   placeholder?: string;
-  searchPlaceholder?: string;
   emptyText?: string;
   selectAllLabel?: string;
   className?: string;
   disabledValues?: string[];
+  /** Shown under an option that cannot be changed (e.g. mandatory group). */
   disabledTooltip?: string;
 }
 
+/** Trigger summary: selected labels in option order, or `null` when nothing is selected. */
+export function multiSelectSummary(options: MultiSelectOption[], value: string[]): string | null {
+  const selected = new Set(value);
+  const labels = options.filter((option) => selected.has(option.value)).map((option) => option.label);
+  return labels.length > 0 ? labels.join(", ") : null;
+}
+
+/**
+ * Next value of « select all »: selects every enabled option, or clears every enabled option when all are already
+ * selected. Disabled options keep their state.
+ */
+export function toggleAllMultiSelectValues(
+  options: MultiSelectOption[],
+  value: string[],
+  disabledValues: string[] = [],
+): string[] {
+  const disabled = new Set(disabledValues);
+  const enabledValues = options.map((option) => option.value).filter((optionValue) => !disabled.has(optionValue));
+  const selected = new Set(value);
+  const allSelected = enabledValues.every((optionValue) => selected.has(optionValue));
+
+  if (allSelected) {
+    const enabled = new Set(enabledValues);
+    return value.filter((currentValue) => !enabled.has(currentValue));
+  }
+
+  return [...value, ...enabledValues.filter((optionValue) => !selected.has(optionValue))];
+}
+
+/**
+ * Multiple choice with a select-like trigger (chevron, selected labels) and a checkbox list: no text field, so opening
+ * it never brings up the mobile keyboard. @see FR-combat-initiative-tracker (Battle Configuration)
+ */
 export function MultiSelect({
   value,
   onChange,
   options,
   placeholder,
-  searchPlaceholder,
   emptyText,
   selectAllLabel,
   className,
   disabledValues,
   disabledTooltip,
 }: MultiSelectProps) {
-  const disabledSet = React.useMemo(() => new Set(disabledValues ?? []), [disabledValues]);
   const t = useTranslations("multiSelect");
-  const [open, setOpen] = React.useState(false);
-  const [query, setQuery] = React.useState("");
-  const containerRef = React.useRef<HTMLDivElement>(null);
-  const inputRef = React.useRef<HTMLInputElement>(null);
-  const shouldOpenOnFocusRef = React.useRef(false);
-
+  const disabledSet = React.useMemo(() => new Set(disabledValues ?? []), [disabledValues]);
   const selectedValues = React.useMemo(() => new Set(value), [value]);
+  const summary = multiSelectSummary(options, value);
+  const triggerLabel = placeholder ?? t("placeholder");
 
-  const filteredOptions = React.useMemo(() => {
-    const normalizedSearch = query.trim().toLowerCase();
-    if (!normalizedSearch) {
-      return options;
-    }
-
-    return options.filter((option) => option.label.toLowerCase().includes(normalizedSearch));
-  }, [options, query]);
-
-  const selectedOptions = React.useMemo(
-    () => options.filter((option) => selectedValues.has(option.value)),
-    [options, selectedValues],
-  );
+  const enabledOptions = options.filter((option) => !disabledSet.has(option.value));
+  const allEnabledSelected =
+    enabledOptions.length > 0 && enabledOptions.every((option) => selectedValues.has(option.value));
 
   const toggleValue = (nextValue: string) => {
-    if (selectedValues.has(nextValue)) {
-      onChange(value.filter((currentValue) => currentValue !== nextValue));
-      return;
-    }
-
-    onChange([...value, nextValue]);
-  };
-
-  const updateOpenState = React.useCallback(
-    (nextQuery: string) => {
-      const normalizedQuery = nextQuery.trim().toLowerCase();
-      const nextFilteredOptions =
-        normalizedQuery.length === 0
-          ? options
-          : options.filter((option) => option.label.toLowerCase().includes(normalizedQuery));
-
-      setOpen(nextFilteredOptions.length > 0);
-    },
-    [options],
-  );
-
-  const handleQueryChange = (nextQuery: string) => {
-    setQuery(nextQuery);
-    updateOpenState(nextQuery);
-  };
-
-  const handleFocus = () => {
-    if (shouldOpenOnFocusRef.current) {
-      updateOpenState(query);
-    }
-
-    shouldOpenOnFocusRef.current = false;
-  };
-
-  const handleBlur = (event: React.FocusEvent<HTMLInputElement>) => {
-    const relatedTarget = event.relatedTarget as Node | null;
-    // Don't close if focus moved to an element inside our container (e.g. keyboard nav).
-    if (relatedTarget && containerRef.current?.contains(relatedTarget)) return;
-    // Otherwise (outside element or null = mobile tap outside) → close.
-    setOpen(false);
-  };
-
-  React.useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  const handleInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter" && filteredOptions.length > 0) {
-      event.preventDefault();
-      toggleValue(filteredOptions[0].value);
-    }
-  };
-
-  const hasSelectedOptions = selectedOptions.length > 0;
-
-  const allFilteredSelected =
-    filteredOptions.length > 0 && filteredOptions.every((option) => selectedValues.has(option.value));
-  const someFilteredSelected = filteredOptions.some((option) => selectedValues.has(option.value));
-
-  const handleSelectAll = () => {
-    if (allFilteredSelected) {
-      const filteredValues = new Set(filteredOptions.map((o) => o.value));
-      onChange(value.filter((v) => !filteredValues.has(v)));
-    } else {
-      const filteredValues = filteredOptions.map((o) => o.value);
-      onChange([...value, ...filteredValues.filter((v) => !selectedValues.has(v))]);
-    }
+    onChange(
+      selectedValues.has(nextValue)
+        ? value.filter((currentValue) => currentValue !== nextValue)
+        : [...value, nextValue],
+    );
   };
 
   return (
-    <div
-      ref={containerRef}
-      className="relative w-full">
-      <div
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        type="button"
+        aria-label={summary ? `${triggerLabel} : ${summary}` : triggerLabel}
         className={cn(
-          "flex w-full items-center gap-2 rounded-[15px] bg-gray-middle-light px-3 py-2 shadow-xs",
+          "flex h-9 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[15px] bg-gray-middle-light px-3 py-2 text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
           className,
         )}>
-        <Input
-          ref={inputRef}
-          value={query}
-          onChange={(event) => handleQueryChange(event.target.value)}
-          onPointerDown={() => {
-            shouldOpenOnFocusRef.current = true;
-          }}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
-          onKeyDown={handleInputKeyDown}
-          placeholder={searchPlaceholder ?? placeholder ?? t("searchPlaceholder")}
-          className="h-auto bg-transparent px-0 py-0 rounded-none text-sm shadow-none focus-visible:border-none focus-visible:ring-none"
+        <span className={cn("min-w-0 truncate text-left", !summary && "text-muted-foreground")}>
+          {summary ?? triggerLabel}
+        </span>
+        <ChevronDown
+          className="size-4 shrink-0 text-white opacity-50"
+          aria-hidden="true"
         />
-      </div>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="start"
+        className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-48 p-0">
+        <div className="max-h-60 overflow-y-auto p-1.5">
+          {options.length === 0 ? (
+            <p className="px-3 py-2 text-sm text-muted-foreground">{emptyText ?? t("emptyText")}</p>
+          ) : (
+            <>
+              {selectAllLabel && enabledOptions.length > 0 ? (
+                <>
+                  <DropdownMenuCheckboxItem
+                    className="font-medium"
+                    checked={allEnabledSelected}
+                    onCheckedChange={() => onChange(toggleAllMultiSelectValues(options, value, disabledValues))}
+                    onSelect={(event) => event.preventDefault()}>
+                    {selectAllLabel}
+                  </DropdownMenuCheckboxItem>
+                  <DropdownMenuSeparator />
+                </>
+              ) : null}
+              {options.map((option) => {
+                const isDisabled = disabledSet.has(option.value);
+                const description = isDisabled && disabledTooltip ? disabledTooltip : option.description;
 
-      {open && (
-        <div
-          className={cn(menuSurfaceClassName, "absolute top-[calc(100%+0.25rem)] z-50 w-full")}
-          onPointerDown={(e) => {
-            // Prevent the input from losing focus when tapping anywhere inside the
-            // dropdown (non-interactive areas, badges, etc.). Each interactive element
-            // also calls preventDefault in its own handler, but this covers everything.
-            e.preventDefault();
-          }}>
-          <div
-            className="space-y-1.5"
-            onKeyDown={(event) => event.stopPropagation()}>
-            {selectAllLabel && filteredOptions.length > 0 && (
-              <div
-                role="button"
-                tabIndex={0}
-                onPointerDown={(event) => {
-                  event.preventDefault();
-                  handleSelectAll();
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    handleSelectAll();
-                  }
-                }}
-                className={cn(
-                  menuItemClassName,
-                  "justify-between gap-3 font-medium focus-visible:bg-white/10",
-                  allFilteredSelected && "text-white",
-                )}>
-                <span className="truncate">{selectAllLabel}</span>
-                <span
-                  className={cn(
-                    "flex size-4 shrink-0 items-center justify-center rounded-[4px] border",
-                    allFilteredSelected
-                      ? "border-white bg-white text-on-white"
-                      : someFilteredSelected
-                        ? "border-white bg-white/30 text-white"
-                        : "border-white/30",
-                  )}
-                  aria-hidden="true">
-                  {allFilteredSelected && <CheckIcon className="size-3" />}
-                  {!allFilteredSelected && someFilteredSelected && <MinusIcon className="size-3" />}
-                </span>
-              </div>
-            )}
-
-            {selectedOptions.length > 0 && (
-              <div className="flex flex-wrap gap-2 px-1.5 py-1">
-                {selectedOptions.map((option) => {
-                  const isDisabled = disabledSet.has(option.value);
-
-                  const badge = (
-                    <span
-                      key={option.value}
-                      className="inline-flex items-center gap-1 rounded-[15px] bg-white/10 px-2 py-1 text-sm text-white">
-                      <span className="max-w-48 truncate">{option.label}</span>
-                      {!isDisabled && (
-                        <button
-                          type="button"
-                          onPointerDown={(event) => {
-                            event.preventDefault();
-                            toggleValue(option.value);
-                          }}
-                          className="cursor-pointer rounded-full p-0.5 transition-colors hover:bg-white/10"
-                          aria-label={t("removeOption", { label: option.label })}>
-                          <XIcon className="size-3.5" />
-                        </button>
-                      )}
+                return (
+                  <DropdownMenuCheckboxItem
+                    key={option.value}
+                    checked={selectedValues.has(option.value)}
+                    disabled={isDisabled}
+                    onCheckedChange={() => toggleValue(option.value)}
+                    onSelect={(event) => event.preventDefault()}>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate">{option.label}</span>
+                      {description ? (
+                        <span className="mt-0.5 block text-xs text-foreground/60">{description}</span>
+                      ) : null}
                     </span>
-                  );
-
-                  if (isDisabled && disabledTooltip) {
-                    return (
-                      <Tooltip key={option.value}>
-                        <TooltipTrigger asChild>{badge}</TooltipTrigger>
-                        <TooltipContent>{disabledTooltip}</TooltipContent>
-                      </Tooltip>
-                    );
-                  }
-
-                  return badge;
-                })}
-              </div>
-            )}
-
-            <div className="max-h-60 space-y-0.5 overflow-y-auto">
-              {filteredOptions.length === 0 ? (
-                <p className="px-3 py-2 text-sm text-muted-foreground">{emptyText ?? t("emptyText")}</p>
-              ) : (
-                filteredOptions.map((option) => {
-                  const isSelected = selectedValues.has(option.value);
-                  const isDisabled = disabledSet.has(option.value);
-
-                  return (
-                    <div
-                      key={option.value}
-                      role="button"
-                      tabIndex={isDisabled ? -1 : 0}
-                      onPointerDown={
-                        isDisabled
-                          ? undefined
-                          : (event) => {
-                              event.preventDefault();
-                              toggleValue(option.value);
-                            }
-                      }
-                      onKeyDown={
-                        isDisabled
-                          ? undefined
-                          : (event) => {
-                              if (event.key === "Enter" || event.key === " ") {
-                                event.preventDefault();
-                                toggleValue(option.value);
-                              }
-                            }
-                      }
-                      className={cn(
-                        menuItemClassName,
-                        "justify-between gap-3 focus-visible:bg-white/10",
-                        isDisabled && "cursor-default opacity-60 hover:bg-transparent",
-                        isSelected && menuItemSelectedClassName,
-                      )}>
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate">{option.label}</div>
-                        {option.description && (
-                          <div className="mt-0.5 text-xs text-foreground/60">{option.description}</div>
-                        )}
-                      </div>
-                      <span
-                        className={cn(
-                          "flex size-4 shrink-0 items-center justify-center rounded-[4px] border",
-                          isSelected ? "border-white bg-white text-on-white" : "border-white/30",
-                        )}
-                        aria-hidden="true">
-                        {isSelected && <CheckIcon className="size-3" />}
-                      </span>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-
-            {hasSelectedOptions && (
-              <p className="px-3 pb-1 text-xs text-muted-foreground">
-                {t("selectedCount", { count: selectedOptions.length })}
-              </p>
-            )}
-          </div>
+                  </DropdownMenuCheckboxItem>
+                );
+              })}
+            </>
+          )}
         </div>
-      )}
-    </div>
+        {value.length > 0 ? (
+          <p
+            className="border-t border-white/10 px-3 py-2 text-xs text-muted-foreground"
+            aria-live="polite">
+            {t("selectedCount", { count: value.length })}
+          </p>
+        ) : null}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

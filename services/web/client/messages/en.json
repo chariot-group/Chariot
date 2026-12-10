@@ -250,13 +250,13 @@
     "initBattleLoadingGroups": "Loading groups...",
     "initBattleNoGroupSelected": "No group selected.",
     "initBattleSearchAndSelectGroups": "Search and select groups",
-    "initBattleSearchGroupPlaceholder": "Search groups by name",
+    "initBattleSelectGroupsPlaceholder": "Choose groups",
     "initBattleSelectAllGroups": "Select all",
     "initBattleDeselectAllGroups": "Deselect all",
     "initBattleShowAllOpponents": "Show all opponents",
     "initBattleAllowPlayerInitiativeInput": "Let players enter their initiative",
     "initBattleSettings": "Settings",
-    "initBattleNoSearchResult": "No groups found.",
+    "initBattleNoGroupOptions": "No group available.",
     "initBattleGroupStats": "Members: {members}",
     "initBattleNpcCrLabel": "CR",
     "initBattleNpcAvgCr": "Avg NPC CR: {cr}",
@@ -278,7 +278,7 @@
       "addCombatantsConfirm": "Add selection",
       "addCombatantsNoEligible": "All characters from active groups are already in the initiative order.",
       "addCombatantsNoGroupSelected": "Select at least one group.",
-      "addCombatantsSearchGroupPlaceholder": "Search for a group…",
+      "addCombatantsSelectGroupsPlaceholder": "Choose groups",
       "addCombatantsSelectAllGroups": "Select all",
       "addCombatantsAllInCombat": "Everyone in this group is already in combat.",
       "addCombatantsInitiative": "Init.",
@@ -531,9 +531,8 @@
     }
   },
   "multiSelect": {
-    "searchPlaceholder": "Search",
+    "placeholder": "Choose",
     "emptyText": "No matching results.",
-    "removeOption": "Remove {label}",
     "selectedCount": "{count, plural, one {# group selected.} other {# groups selected.}}"
   },
   "common": {

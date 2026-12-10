@@ -250,13 +250,13 @@
     "initBattleLoadingGroups": "Cargando grupos...",
     "initBattleNoGroupSelected": "Ningún grupo seleccionado.",
     "initBattleSearchAndSelectGroups": "Buscar y seleccionar grupos",
-    "initBattleSearchGroupPlaceholder": "Buscar grupos por nombre",
+    "initBattleSelectGroupsPlaceholder": "Elegir grupos",
     "initBattleSelectAllGroups": "Seleccionar todo",
     "initBattleDeselectAllGroups": "Deseleccionar todo",
     "initBattleShowAllOpponents": "Mostrar todos los adversarios",
     "initBattleAllowPlayerInitiativeInput": "Permitir que los jugadores introduzcan su iniciativa",
     "initBattleSettings": "Parámetros",
-    "initBattleNoSearchResult": "No se encontraron grupos.",
+    "initBattleNoGroupOptions": "No hay grupos disponibles.",
     "initBattleGroupStats": "Miembros: {members}",
     "initBattleNpcCrLabel": "CR",
     "initBattleNpcAvgCr": "CR prom PNJ: {cr}",
@@ -278,7 +278,7 @@
       "addCombatantsConfirm": "Añadir selección",
       "addCombatantsNoEligible": "Todos los personajes de los grupos activos ya están en la iniciativa.",
       "addCombatantsNoGroupSelected": "Selecciona al menos un grupo.",
-      "addCombatantsSearchGroupPlaceholder": "Buscar un grupo…",
+      "addCombatantsSelectGroupsPlaceholder": "Elegir grupos",
       "addCombatantsSelectAllGroups": "Seleccionar todo",
       "addCombatantsAllInCombat": "Todos los miembros de este grupo ya están en combate.",
       "addCombatantsInitiative": "Init.",
@@ -531,9 +531,8 @@
     }
   },
   "multiSelect": {
-    "searchPlaceholder": "Buscar",
+    "placeholder": "Elegir",
     "emptyText": "No hay resultados coincidentes.",
-    "removeOption": "Quitar {label}",
     "selectedCount": "{count, plural, one {# grupo seleccionado.} other {# grupos seleccionados.}}"
   },
   "common": {
