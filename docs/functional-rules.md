@@ -163,12 +163,17 @@ When adding a rule:
 
 **Context Mode Management**:
 
-- Context is **NOT** determined by URL patterns or prefixes
+- Context is **NOT** determined by URL patterns or prefixes, except for the space-owned routes below (decision 2026-12-10, #1537)
 - Context mode (Player/GM) is stored in `userSlice.contextMode`
 - Context switch triggered by a navbar button that dispatches Redux action
 - Each route in the application is inherently either Player-accessible or GM-accessible (but without URL indication)
 - Keycloak roles must validate context authorization before allowing mode switch
 - Context mode persists across route changes until explicitly toggled
+- **Space-owned routes**: a route that can only belong to one space sets the mode when it is displayed (link, browser back / forward, deep link, reload), so a sheet is never shown under the other space's sidebar:
+  - `/{locale}/campaigns/...` → GM
+  - `/{locale}/characters/{id}` without `sessionCode` → Player (with `sessionCode` it is a session view of the GM and keeps the current mode)
+  - Every other route (welcome, profile, sessions, creation pages…) is neutral and keeps the current mode
+- **Space change announcement**: every change of mode shows the same info toast « Vous êtes maintenant dans l'espace {space} », in both directions (GM → Player via « Joueur », Player → GM by choosing a campaign); choosing another campaign while already GM, or a mode set by a space-owned route on browser back / forward, shows no toast
 
 **Accessibility Requirements**:
 
@@ -208,7 +213,7 @@ When adding a rule:
 
 - Using global variables or React Context for navigation state (Redux is mandatory)
 - Hardcoding user roles or context mode without Keycloak validation
-- Detecting context from URL patterns or prefixes
+- Detecting context from URL patterns or prefixes, outside the space-owned routes above
 - Missing accessibility attributes on interactive elements
 - Client-side only routing without proper SSR handling
 - Using `console.log` in production code (respect FR-logging-system)
@@ -217,6 +222,8 @@ When adding a rule:
 
 - Redux slices unit tests (actions, reducers, selectors with all edge cases)
 - Context mode toggle action and state updates
+- Space-owned routes: nominal (campaign route → GM, player sheet route → Player), edge (browser back from a campaign to a player sheet and the reverse → mode follows the route; session view `?sessionCode=` keeps GM), guard (neutral route keeps the mode)
+- Space change toast: nominal (Player → GM by choosing a campaign shows it), guard (campaign change while GM shows none)
 - Sidebar component rendering in both Player and GM contexts
 - Keyboard navigation and accessibility compliance
 - Focus trap functionality in mobile overlay mode
@@ -4829,7 +4836,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 - Laisser `selectedCampaignId` sur la campagne B après un retour navigateur vers une URL de campagne A.
 - Afficher la fiche d’un personnage X (campagne A) sous le chrome / sidebar / groupes de la campagne B.
-- Déduire le mode Player vs GM depuis l’URL (interdit par FR-sidebar-navigation) — hors périmètre de cette règle.
+- Déduire le mode Player vs GM depuis l’URL hors des routes propres à un espace définies par FR-sidebar-navigation (« Space-owned routes ») — ce mode reste géré par FR-sidebar-navigation.
 
 **Tests**:
 
@@ -5721,6 +5728,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
   - Otherwise, navigate to the campaign space destination (first character of an active group, then of an archived group)
 - **Player** (or GM without known campaign):
   - If the current route is the user's own character without group (`/{locale}/characters/{id}`), the user MUST stay on it
+- A GM with a known campaign MUST NOT stay on a `/{locale}/characters/{id}` session view of a player's sheet: access ends with the session, so they are sent to the campaign space destination (decision 2026-12-10, #1537)
   - Otherwise, navigate to the post-authentication destination (FR-post-auth-navigation)
 - Destination resolution (FR-post-auth-navigation clarification): when looking for a character in campaigns, ALL active groups of each campaign MUST be inspected, not only the first group; a campaign whose `groups.archived` list is missing MUST be treated as having no archived groups (not as "no characters")
 - `/{locale}/welcome` is used only when the resolved destination is `no-characters` or when resolution fails
@@ -5741,6 +5749,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Edge: campaign whose first active group is empty but second has characters → resolves to the second group's character, not `/welcome`
 - Edge: both layout and lobby subscribers observe `session:closed` → single navigation, single toast
 - Failure: destination resolution throws → fallback to `/welcome`
+- Edge: GM closes the session while on a player's sheet (`/characters/{id}?sessionCode=…`) → sent to the campaign space destination, not left on the sheet
 
 **References**:
 
