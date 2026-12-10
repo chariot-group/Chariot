@@ -242,11 +242,12 @@ export default function SidebarEnvironment() {
             type="button"
             aria-pressed={isGmMode}
             aria-label={t("gmSpace")}
-            className={cn(buttonVariants({ variant: isGmMode ? "primary" : "secondary" }), "min-w-0 flex-1")}>
+            className={cn(buttonVariants({ variant: isGmMode ? "primary" : "secondary" }), "group min-w-0 flex-1")}>
             <BookOpen aria-hidden="true" />
             <span className="truncate">{t("gmSpaceAbbr")}</span>
             <ChevronDown
-              className="ml-auto size-3 transition-transform duration-150 [[data-state=open]_&]:rotate-180"
+              // Turned by the trigger's own state only: the open mobile drawer also carries data-state="open".
+              className="ml-auto size-3 transition-transform duration-150 group-data-[state=open]:rotate-180"
               aria-hidden="true"
             />
           </button>
