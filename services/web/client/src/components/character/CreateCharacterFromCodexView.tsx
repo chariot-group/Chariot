@@ -15,6 +15,7 @@ import {
   buildCodexDraftFormPath,
   buildCodexPreselectionPath,
   campaignContextFromParams,
+  codexBatchCreateDestination,
   linkedCreateCodexEntityLock,
   parseCodexPreselection,
   shouldRedirectOnCodexClose,
@@ -111,18 +112,12 @@ function CreateCharacterFromCodexContent() {
     [context, dispatch],
   );
 
-  const navigateAfterBatchCreate = useCallback(() => {
-    const linked = linkedPlayerId?.trim();
-    if (linked) {
-      router.replace(`/${locale}/characters/${linked}?tab=companions`);
-      return;
-    }
-    if (context) {
-      router.replace(`/${locale}/campaigns/${context.campaignId}/groups/${context.groupId}`);
-      return;
-    }
-    router.replace(`/${locale}/characters`);
-  }, [context, linkedPlayerId, locale, router]);
+  const navigateAfterBatchCreate = useCallback(
+    (firstCreatedId: string) => {
+      router.replace(codexBatchCreateDestination({ locale, context, linkedPlayerId, firstCreatedId }));
+    },
+    [context, linkedPlayerId, locale, router],
+  );
 
   const handleCharacterSelected = (selection: CodexCreateSelection) => {
     if (selection.kind === "npc") {
@@ -155,7 +150,7 @@ function CreateCharacterFromCodexContent() {
       dispatch(clearCodexDrafts());
       setOpenMobile(false);
       setIsDialogOpen(false);
-      navigateAfterBatchCreate();
+      navigateAfterBatchCreate(created[0]._id);
     } catch (err) {
       console.error("Codex batch character create failed:", err);
       toast.error(tDialog("batchCreateError"));
