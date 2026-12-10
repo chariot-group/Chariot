@@ -237,7 +237,98 @@
     "longRestGroupDialogDescription": "{players, plural, =0 {Ningún PJ} one {1 PJ} other {# PJ}} y {npcs, plural, =0 {ningún PNJ} one {1 PNJ} other {# PNJ}} recuperan sus PG, capacidades y espacios de conjuro. Los personajes que no puedes editar se omiten.",
     "longRestGroupConfirm": "Hacer el descanso largo",
     "longRestGroupSuccess": "{count, plural, =0 {Ningún personaje descansado} one {1 personaje descansado} other {# personajes descansados}}",
-    "longRestGroupSkipped": "{count, plural, one {1 omitido} other {# omitidos}}"
+    "longRestGroupSkipped": "{count, plural, one {1 omitido} other {# omitidos}}",
+    "encounterBuilder": {
+      "openLabel": "Creador de encuentros",
+      "title": "Creador de encuentros",
+      "description": "Describe el combate: Chariot calcula un presupuesto de PX, propone monstruos adecuados de la biblioteca comunitaria y crea el grupo con estos PNJ.",
+      "steps": {
+        "players": {
+          "label": "Jugadores"
+        },
+        "difficulty": {
+          "label": "Dificultad",
+          "help": "Cuanto mayor es la dificultad, mayor es el presupuesto de PX."
+        },
+        "opponents": {
+          "label": "Adversarios",
+          "help": "¿Cuántos adversarios y de qué importancia? Añade una categoría para tener esbirros y un jefe, y luego lugartenientes."
+        },
+        "monsters": {
+          "label": "Monstruos",
+          "help": "Para cada hueco, elige un monstruo de la biblioteca comunitaria en el rango de valor de desafío correcto."
+        },
+        "group": {
+          "label": "Grupo",
+          "help": "Pon nombre al grupo, revisa el encuentro y crea el grupo."
+        }
+      },
+      "playerCountLabel": "Número de PJ",
+      "sameLevelLabel": "Mismo nivel para todos",
+      "sharedLevelLabel": "Nivel de los PJ",
+      "playerLevelLabel": "Jugador {letter}",
+      "difficulty": {
+        "low": {
+          "label": "Baja",
+          "description": "Un calentamiento que pone a prueba al grupo sin ponerlo en peligro. Los PJ reciben poco daño y conservan casi todos sus recursos."
+        },
+        "moderate": {
+          "label": "Moderada",
+          "description": "Un combate real que exige táctica. El grupo gastará recursos (conjuros, puntos de golpe) y un PJ puede pasarlo mal."
+        },
+        "high": {
+          "label": "Alta",
+          "description": "Un enfrentamiento peligroso que puede salir mal. Los recursos se agotan, uno o varios PJ pueden caer y huir sigue siendo una opción."
+        }
+      },
+      "tier": {
+        "adversary": "Adversarios",
+        "minion": "Esbirros",
+        "lieutenant": "Lugartenientes",
+        "boss": "Jefes"
+      },
+      "addTier": "Añadir una categoría",
+      "removeTier": "Quitar una categoría",
+      "budgetTotal": "Presupuesto: {xp} PX",
+      "budgetTier": "{tier} ×{count} · {xp} PX cada uno · valor de desafío {minCr} a {maxCr}",
+      "budgetUnavailable": "Completa los campos para calcular el presupuesto.",
+      "loadingOptions": "Buscando monstruos en la biblioteca comunitaria…",
+      "optionsError": "No se pudo contactar con la biblioteca comunitaria.",
+      "retry": "Reintentar",
+      "noOptions": "Ningún monstruo de la biblioteca comunitaria en este rango de valor de desafío. Vuelve al paso Adversarios para cambiar la composición.",
+      "tierSlotsHeading": "{tier} ×{count} · valor de desafío {minCr} a {maxCr}",
+      "slotLabel": "{tier} {index}",
+      "slotPlaceholder": "Elegir un monstruo",
+      "slotSearchPlaceholder": "Buscar un monstruo",
+      "slotEmpty": "Ningún monstruo encontrado",
+      "unknownMonster": "Monstruo sin nombre",
+      "crOption": "Valor de desafío {cr}",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "create": "Crear un grupo",
+      "createError": "No se pudo crear el encuentro. Inténtalo de nuevo.",
+      "partialFailure": "El grupo se ha creado, pero {count, plural, one {# PNJ no se pudo crear} other {# PNJ no se pudieron crear}}.",
+      "errors": {
+        "playerCount": "Indica entre {min} y {max} PJ.",
+        "playerLevel": "Cada nivel debe estar entre {min} y {max}.",
+        "tierCount": "Indica entre {min} y {max} adversarios."
+      },
+      "levelsLegend": "Nivel de cada PJ",
+      "tiersLegend": "Número de adversarios",
+      "closeConfirmTitle": "¿Salir del creador de encuentros?",
+      "closeConfirmDescription": "Se perderá lo que has introducido.",
+      "closeConfirmAction": "Salir",
+      "closeConfirmCancel": "Continuar",
+      "tierSingular": {
+        "adversary": "Adversario",
+        "minion": "Esbirro",
+        "lieutenant": "Lugarteniente",
+        "boss": "Jefe"
+      },
+      "summaryHeading": "Encuentro · {xp} PX",
+      "beta": "Beta",
+      "difficultyNote": "La dificultad es orientativa: la táctica del grupo, los dados y el terreno pueden volver agotador un encuentro fácil, o resolver uno difícil antes de lo previsto."
+    }
   },
   "initTracker": {
     "noCharacters": "Sin personajes",

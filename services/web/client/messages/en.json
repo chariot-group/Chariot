@@ -237,7 +237,98 @@
     "longRestGroupDialogDescription": "{players, plural, =0 {No PCs} one {1 PC} other {# PCs}} and {npcs, plural, =0 {no NPCs} one {1 NPC} other {# NPCs}} recover their HP, abilities and spell slots. Characters you cannot edit are skipped.",
     "longRestGroupConfirm": "Take the long rest",
     "longRestGroupSuccess": "{count, plural, =0 {No character rested} one {1 character rested} other {# characters rested}}",
-    "longRestGroupSkipped": "{count, plural, one {1 skipped} other {# skipped}}"
+    "longRestGroupSkipped": "{count, plural, one {1 skipped} other {# skipped}}",
+    "encounterBuilder": {
+      "openLabel": "Encounter builder",
+      "title": "Encounter builder",
+      "description": "Describe the fight: Chariot computes an XP budget, suggests fitting monsters from the community library, then creates the group with these NPCs.",
+      "steps": {
+        "players": {
+          "label": "Players"
+        },
+        "difficulty": {
+          "label": "Difficulty",
+          "help": "The higher the difficulty, the larger the XP budget."
+        },
+        "opponents": {
+          "label": "Opponents",
+          "help": "How many opponents, and how important? Add a tier to get minions and a boss, then lieutenants."
+        },
+        "monsters": {
+          "label": "Monsters",
+          "help": "For each slot, pick a community library monster in the right challenge rating range."
+        },
+        "group": {
+          "label": "Group",
+          "help": "Name the group, check the encounter, then create the group."
+        }
+      },
+      "playerCountLabel": "Number of PCs",
+      "sameLevelLabel": "Same level for all",
+      "sharedLevelLabel": "PC level",
+      "playerLevelLabel": "Player {letter}",
+      "difficulty": {
+        "low": {
+          "label": "Low",
+          "description": "A warm-up that tests the party without putting it at risk. The PCs take little damage and keep almost all their resources."
+        },
+        "moderate": {
+          "label": "Moderate",
+          "description": "A real fight that calls for tactics. The party will spend resources (spells, hit points) and a PC may be in trouble."
+        },
+        "high": {
+          "label": "High",
+          "description": "A dangerous clash that can go wrong. Resources melt away, one or more PCs may fall and retreat stays an option."
+        }
+      },
+      "tier": {
+        "adversary": "Opponents",
+        "minion": "Minions",
+        "lieutenant": "Lieutenants",
+        "boss": "Bosses"
+      },
+      "addTier": "Add a tier",
+      "removeTier": "Remove a tier",
+      "budgetTotal": "Budget: {xp} XP",
+      "budgetTier": "{tier} ×{count} · {xp} XP each · challenge rating {minCr} to {maxCr}",
+      "budgetUnavailable": "Fill in the fields to compute the budget.",
+      "loadingOptions": "Searching the community library for monsters…",
+      "optionsError": "Could not reach the community library.",
+      "retry": "Retry",
+      "noOptions": "No community library monster in this challenge rating range. Go back to the Opponents step to change the composition.",
+      "tierSlotsHeading": "{tier} ×{count} · challenge rating {minCr} to {maxCr}",
+      "slotLabel": "{tier} {index}",
+      "slotPlaceholder": "Pick a monster",
+      "slotSearchPlaceholder": "Search a monster",
+      "slotEmpty": "No monster found",
+      "unknownMonster": "Unnamed monster",
+      "crOption": "Challenge rating {cr}",
+      "previous": "Previous",
+      "next": "Next",
+      "create": "Create a group",
+      "createError": "The encounter could not be created. Try again.",
+      "partialFailure": "The group was created, but {count, plural, one {# NPC could not be created} other {# NPCs could not be created}}.",
+      "errors": {
+        "playerCount": "Enter between {min} and {max} PCs.",
+        "playerLevel": "Each level must be between {min} and {max}.",
+        "tierCount": "Enter between {min} and {max} opponents."
+      },
+      "levelsLegend": "Level of each PC",
+      "tiersLegend": "Number of opponents",
+      "closeConfirmTitle": "Leave the encounter builder?",
+      "closeConfirmDescription": "What you entered will be lost.",
+      "closeConfirmAction": "Leave",
+      "closeConfirmCancel": "Continue",
+      "tierSingular": {
+        "adversary": "Opponent",
+        "minion": "Minion",
+        "lieutenant": "Lieutenant",
+        "boss": "Boss"
+      },
+      "summaryHeading": "Encounter · {xp} XP",
+      "beta": "Beta",
+      "difficultyNote": "Difficulty is only a guide: the party's tactics, the dice and the terrain can make an easy encounter grueling, or settle a hard one faster than expected."
+    }
   },
   "initTracker": {
     "noCharacters": "No characters",

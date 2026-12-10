@@ -237,7 +237,98 @@
     "longRestGroupDialogDescription": "{players, plural, =0 {Aucun PJ} one {1 PJ} other {# PJ}} et {npcs, plural, =0 {aucun PNJ} one {1 PNJ} other {# PNJ}} récupèrent leurs PV, capacités et emplacements de sort. Les personnages que vous ne pouvez pas modifier sont ignorés.",
     "longRestGroupConfirm": "Faire le repos long",
     "longRestGroupSuccess": "{count, plural, =0 {Aucun personnage reposé} one {1 personnage reposé} other {# personnages reposés}}",
-    "longRestGroupSkipped": "{count, plural, one {1 ignoré} other {# ignorés}}"
+    "longRestGroupSkipped": "{count, plural, one {1 ignoré} other {# ignorés}}",
+    "encounterBuilder": {
+      "openLabel": "Créateur de rencontres",
+      "title": "Créateur de rencontres",
+      "description": "Décrivez le combat : Chariot calcule un budget d'XP, vous propose des monstres adaptés de la librairie communautaire, puis crée le groupe avec ces PNJ.",
+      "steps": {
+        "players": {
+          "label": "Joueurs"
+        },
+        "difficulty": {
+          "label": "Difficulté",
+          "help": "Plus la difficulté est élevée, plus le budget d'XP est grand."
+        },
+        "opponents": {
+          "label": "Adversaires",
+          "help": "Combien d'adversaires, et de quelle importance ? Ajoutez une catégorie pour avoir des sbires et un boss, puis des lieutenants."
+        },
+        "monsters": {
+          "label": "Monstres",
+          "help": "Pour chaque emplacement, choisissez un monstre de la librairie communautaire dans la bonne plage de facteur de puissance."
+        },
+        "group": {
+          "label": "Groupe",
+          "help": "Donnez un nom au groupe, vérifiez la rencontre, puis créez le groupe."
+        }
+      },
+      "playerCountLabel": "Nombre de PJ",
+      "sameLevelLabel": "Même niveau pour tous",
+      "sharedLevelLabel": "Niveau des PJ",
+      "playerLevelLabel": "Joueur {letter}",
+      "difficulty": {
+        "low": {
+          "label": "Faible",
+          "description": "Un échauffement qui teste le groupe sans le mettre en danger. Les PJ s'en sortent avec peu de dégâts et gardent presque toutes leurs ressources."
+        },
+        "moderate": {
+          "label": "Modérée",
+          "description": "Un vrai combat qui demande de la tactique. Le groupe devra puiser dans ses ressources (sorts, points de vie) et un PJ peut être en difficulté."
+        },
+        "high": {
+          "label": "Élevée",
+          "description": "Un affrontement dangereux qui peut mal tourner. Les ressources fondent, un ou plusieurs PJ peuvent tomber et la fuite reste une option."
+        }
+      },
+      "tier": {
+        "adversary": "Adversaires",
+        "minion": "Sbires",
+        "lieutenant": "Lieutenants",
+        "boss": "Boss"
+      },
+      "addTier": "Ajouter une catégorie",
+      "removeTier": "Retirer une catégorie",
+      "budgetTotal": "Budget : {xp} XP",
+      "budgetTier": "{tier} ×{count} · {xp} XP chacun · facteur de puissance {minCr} à {maxCr}",
+      "budgetUnavailable": "Complétez les champs pour calculer le budget.",
+      "loadingOptions": "Recherche des monstres dans la librairie communautaire…",
+      "optionsError": "Impossible de joindre la librairie communautaire.",
+      "retry": "Réessayer",
+      "noOptions": "Aucun monstre de la librairie communautaire dans cette plage de facteur de puissance. Revenez à l'étape Adversaires pour changer la composition.",
+      "tierSlotsHeading": "{tier} ×{count} · facteur de puissance {minCr} à {maxCr}",
+      "slotLabel": "{tier} {index}",
+      "slotPlaceholder": "Choisir un monstre",
+      "slotSearchPlaceholder": "Rechercher un monstre",
+      "slotEmpty": "Aucun monstre trouvé",
+      "unknownMonster": "Monstre sans nom",
+      "crOption": "Facteur de puissance {cr}",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "create": "Créer un groupe",
+      "createError": "La rencontre n'a pas pu être créée. Réessayez.",
+      "partialFailure": "Le groupe a été créé, mais {count, plural, one {# PNJ n'a pas pu être créé} other {# PNJ n'ont pas pu être créés}}.",
+      "errors": {
+        "playerCount": "Indiquez entre {min} et {max} PJ.",
+        "playerLevel": "Chaque niveau doit être compris entre {min} et {max}.",
+        "tierCount": "Indiquez entre {min} et {max} adversaires."
+      },
+      "levelsLegend": "Niveau de chaque PJ",
+      "tiersLegend": "Nombre d'adversaires",
+      "closeConfirmTitle": "Quitter le créateur de rencontres ?",
+      "closeConfirmDescription": "Ce que vous avez saisi sera perdu.",
+      "closeConfirmAction": "Quitter",
+      "closeConfirmCancel": "Continuer",
+      "tierSingular": {
+        "adversary": "Adversaire",
+        "minion": "Sbire",
+        "lieutenant": "Lieutenant",
+        "boss": "Boss"
+      },
+      "summaryHeading": "Rencontre · {xp} XP",
+      "beta": "Bêta",
+      "difficultyNote": "La difficulté reste indicative : la tactique du groupe, les dés et le terrain peuvent rendre une rencontre facile éprouvante, ou venir à bout d'une rencontre difficile plus vite que prévu."
+    }
   },
   "initTracker": {
     "noCharacters": "Aucun personnage",
