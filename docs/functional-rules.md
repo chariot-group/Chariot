@@ -1550,7 +1550,7 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - Builds selectable groups from campaign active groups and adds a mandatory virtual group for current session participants
 - Session participants group is always forced in selected groups when it has members
 - GM can:
-  - select/deselect eligible groups
+  - select/deselect eligible groups, through a multi-select whose closed trigger looks like a select (chevron, selected groups summary) and whose open list shows a checkbox per group plus « select all »; no free-text search field is rendered, so opening it on mobile MUST NOT bring up the keyboard (decision 2026-12-10, #1537). The same control is used to pick groups in **add combatants**.
   - expand/collapse groups to inspect members
   - include/exclude members per group
 - Validation is allowed only if:
@@ -3324,6 +3324,7 @@ Each initiative tracker row carries:
 - **Single entry, empty queue**: **« Utiliser ce personnage »** MUST keep the current flow (draft in store → create form).
 - **Non-empty queue**: **« Ajouter la sélection »** MUST create every queued character **directly via the character create API** with the same default mapping as the Codex-prefilled create form (`groups` for the current campaign group when applicable, `[]` in Player space, `linkedPlayerId` when in the Companions create-linked flow), then close the dialog **without** opening intermediate create forms.
 - Mixed NPC and Player entries in one batch MUST be allowed when the entity-type filter allows both.
+- **Quantity** (decision 2026-12-10, #1537): each queued **monster** entry MUST expose a quantity (integer, 1 to 20, default 1) in the queue list. Batch creation creates that many NPCs from the entry, in queue order. When the quantity is above 1, the copies are numbered after the Codex name (« Gobelin 1 », « Gobelin 2 », …); with 1 the name is unchanged. Premade player entries have no quantity (always 1). The footer count and **« Ajouter la sélection ({count}) »** count characters to create (sum of quantities), not queue entries. Out-of-range input is clamped to 1–20.
 - `browseOnly` (in-session GM library, FR-session-gm-codex-library) MUST NOT expose the queue or batch create.
 
 **Accessibility (FR-frontend-design)**:
@@ -3337,6 +3338,9 @@ Each initiative tracker row carries:
 - Edge: campaign group batch assigns `groups` to the active group id.
 - Edge: queueing A then B lists B above A in the queue panel, while batch creation still creates A then B.
 - Guard: `browseOnly` shows validate disabled / no queue controls.
+- Quantity — nominal: a goblin queued with quantity 3 creates « Gobelin 1 », « Gobelin 2 », « Gobelin 3 » and the button reads 3.
+- Quantity — edge: quantity 1 keeps the plain Codex name; a premade player shows no quantity control; typing 50 is clamped to 20.
+- Quantity — failure: one creation failing among N does not stop the others (settled batch).
 
 **References**:
 
@@ -3568,7 +3572,10 @@ Each initiative tracker row carries:
 
 - **Edit character** MUST navigate to the character sheet with `?mode=edit` (existing CharacterDetailView behavior).
 - **Move character** MUST open a dialog listing other groups (active and archived) in the current campaign; archived targets MUST be visually distinguishable in the list; moving MUST persist via the character `groups` API and refresh sidebar group data.
+  - The target group MUST be chosen with a select (closed trigger with a chevron, list of groups, keyboard and screen-reader operable), never a free-text search field: opening it MUST NOT bring up the mobile keyboard (decision 2026-12-10, #1537).
+  - The action MUST be offered for every character in a group, even when the campaign has no other group (decision 2026-12-10, #1537). The select MUST end with a **« Créer un groupe »** entry; choosing it (or having no other group) shows a group name field. Confirming creates an active group in the current campaign with that name, then moves the character into it. Name validation follows group creation (required, trimmed). If the group creation fails, nothing is moved and the dialog stays open with the error; if the move fails after the group was created, the new group is kept and the error is shown.
 - **Delete** actions MUST open a confirmation dialog before irreversible deletion.
+- A successful character deletion MUST show a success toast naming the character, for Players **and NPCs**, from the group list and from **Mes personnages** alike (decision 2026-12-10, #1537). A failed deletion shows no success toast.
 - Destructive menu entries MUST use destructive styling consistent with existing sidebar patterns.
 
 **Touch and mobile alternatives**:
@@ -3625,6 +3632,10 @@ Each initiative tracker row carries:
 - Touch: overflow menu reveals actions and triggers the same handler as context menu.
 - Confirmation: Enter confirms, Escape cancels on delete dialogs.
 - Edge: move character excludes current group; delete redirects when viewing deleted entity.
+- Move — nominal: the target group is picked from a select (no text input rendered when closed or open).
+- Move — edge: with a single group in the campaign, « Déplacer » is still offered; creating « Nouveau groupe » from the dialog creates the group and moves the character into it.
+- Move — failure: group creation error keeps the dialog open and moves nothing.
+- Delete toast — nominal: deleting an NPC shows the success toast with its name; failure: an API error shows no success toast.
 - Edge: deleting the selected campaign leaves its URL; deleting the last campaign switches to the Player space with the « space changed » toast; deleting another campaign keeps the current view.
 - Failure: confirm dialog ignores Enter while `isDeleting` / async in progress.
 - Truncated group names — nominal: a cut group name is shown in full as the first label of the group menu.
