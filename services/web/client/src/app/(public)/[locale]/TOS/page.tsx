@@ -1,0 +1,43 @@
+import { Legals } from "@/components/public/Legals";
+import type { Metadata } from "next";
+import {
+  getLegalMetadata,
+  getLegalPageTitle,
+  getLegalStructuredData,
+} from "@/lib/public/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return getLegalMetadata(locale, "tos", "/TOS");
+}
+
+export default async function TOS({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const structuredData = getLegalStructuredData(locale, "tos", "/TOS");
+
+  return (
+    <>
+      {structuredData.map((schema, index) => (
+        <script
+          key={`structured-data-${index}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
+      <main id="main-content" className="flex flex-col items-center">
+        <h1 className="container px-6 w-full mx-auto mt-25 text-3xl font-bold">
+          {getLegalPageTitle(locale, "tos")}
+        </h1>
+        <Legals name="TOS" />
+      </main>
+    </>
+  );
+}

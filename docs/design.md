@@ -6,7 +6,7 @@ It first describes the current state (observable facts), then defines governance
 ## 1. Scope and Analysis Sources
 
 - Main source: `services/web/client/src/` (pages, components, UI primitives, global styles)
-- Token file: `services/web/client/src/app/[locale]/globals.css`
+- Token file: `services/web/client/src/app/(app)/[locale]/globals.css`
 - Core primitives: `components/ui/*` (notably `button`, `tabs`, `sidebar`, `card`, `input`)
 - High-density UI domains: Character, Sidebar, Welcome, Profile, Initiative Tracker
 
@@ -14,7 +14,7 @@ It first describes the current state (observable facts), then defines governance
 
 ## 2.1 Global Theme
 
-Single source of truth: every token value (colors, hovers, opacity curve, radius, breakpoints) is defined in `services/web/client/src/app/[locale]/globals.css` (`:root` for the dark theme, `:root[data-theme="light"]` for the light theme, `@theme inline` for the Tailwind mapping). This document names tokens and their roles only; it never copies their values (section 8, rule 9).
+Single source of truth: every token value (colors, hovers, opacity curve, radius, breakpoints) is defined in `services/web/client/src/app/(app)/[locale]/globals.css` (`:root` for the dark theme, `:root[data-theme="light"]` for the light theme, `@theme inline` for the Tailwind mapping). This document names tokens and their roles only; it never copies their values (section 8, rule 9).
 
 The project relies on a dark theme (default) with a plain background color (no background image); a light theme overrides the same tokens (section 2.1.2):
 
@@ -22,7 +22,7 @@ The project relies on a dark theme (default) with a plain background color (no b
 - Main text: `--foreground`
 - Card/popover surface: `--card` / `--popover`
 - Primary color: `--primary` (Chariot violet)
-- Primary light: `--primary-light` (violet for text and icons, `text-primary-light`; may differ from `--primary` when the fill violet is not readable as text)
+- Primary light: `--primary-light` (violet for text and icons, `text-primary-light`). In dark it is lighter than `--primary`: the fill is dark enough for its light label (4.5:1 at rest and on hover, FR-frontend-button-system), which makes it too dark for text on dark surfaces. The public pages share this stylesheet (FR-public-site).
 - Secondary/accent color: `--secondary` / `--accent`
 
 Violet usage rule:
@@ -119,6 +119,19 @@ The design system is strongly rounded:
 - Pill-shaped controls: `rounded-full`
 
 Implicit rule: prefer strongly rounded corners over square edges.
+
+## 2.5 Public Pages Color (FR-public-site)
+
+The public home page carries the app's domain colors so it matches the colorful app, through the shared tone maps of `components/public/home/publicTones.tsx` (tokens only, both themes):
+
+- Hero: « D&D 5e » in the title is `text-primary-light`, on one line; no light glow on any section. The calls to action keep FR-frontend-button-system (`primary` white, `secondary`).
+- No icon tile (`bg-{tone}/15` round tile holding an icon) on the public home page: it reads as generated (decision 2026-12-10). Color comes from typography and small marks instead.
+- Key features: tabs with a small dot in the feature's color (`size-2 rounded-full`, half opacity when not selected), never numbers (the features are not steps); the autoplay progress bar takes the same color. Key point cards are plain `bg-card` cards (soft border) with a short `font-semibold` title and one muted sentence. A feature without screenshot shows a typographic stand-in of the screenshot's footprint: a bar in its color over its title (no empty frame, no icon). Colors keep the app meaning: builder `primary`, sheets `blue`, live sessions `pink`, combat `red`, community library `yellow`.
+- Persona switch (GM / Player): same pill as the key features tabs; its icon keeps its color (`yellow` GM, `blue` Player) whether selected or not.
+- « What's new » highlights: a small dot in the section color (`size-1.5 rounded-full`), no check icon.
+- Section titles: a short colored bar under each left-aligned `h2` (`SectionAccent`, `aria-hidden`), a different tone from one section to the next; centered titles have no bar.
+- Credibility strip: one colored bullet per item.
+- Color is decoration only: titles and body text stay `text-white` / muted, the meaning is always carried by the text.
 
 ## 3. Spacing (Padding, Margin, Gaps)
 

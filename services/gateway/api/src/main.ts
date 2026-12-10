@@ -64,6 +64,7 @@ async function bootstrap() {
       "Authorization",
       "Accept",
       "X-Guest-Token",
+      "X-Turnstile-Token",
       "traceparent",
       "tracestate",
       "baggage",

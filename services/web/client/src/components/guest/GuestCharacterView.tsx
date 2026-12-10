@@ -35,7 +35,8 @@ import {
   takeGuestReturnAction,
 } from "@/lib/guest/guestCharacterStorage";
 import { buildGuestCharacterPageUrl, GUEST_BUILDER_PATH } from "@/lib/guest/guestRoutes";
-import { PUBLIC_SITE_URL } from "@/constants/publicSite";
+import { publicHomePath } from "@/constants/publicSite";
+import { trackFunnel } from "@/lib/analytics/funnel";
 import { cn } from "@/lib/utils";
 
 type LoadState =
@@ -133,6 +134,7 @@ export default function GuestCharacterView({ token }: { token: string }) {
 
   const signInToSave = () => {
     savePendingGuestSave(window.sessionStorage, token);
+    trackFunnel("guest_sign_in_clicked", { location: "guest-sheet-save" });
     loginHere();
   };
 
@@ -140,6 +142,7 @@ export default function GuestCharacterView({ token }: { token: string }) {
   const editWithBuilder = () => {
     if (authenticated) return openBuilder();
     savePendingGuestEdit(window.sessionStorage, token);
+    trackFunnel("guest_sign_in_clicked", { location: "guest-sheet-edit" });
     loginHere();
   };
 
@@ -198,7 +201,7 @@ export default function GuestCharacterView({ token }: { token: string }) {
           <Button
             asChild
             variant="secondary">
-            <a href={PUBLIC_SITE_URL}>{t("backHome")}</a>
+            <a href={publicHomePath(locale)}>{t("backHome")}</a>
           </Button>
         )}
       </main>

@@ -1489,12 +1489,7 @@
             "Net",
             "Blowgun"
           ],
-          "armors": [
-            "Light Armor",
-            "Medium Armor",
-            "Heavy Armor",
-            "Shields"
-          ],
+          "armors": ["Light Armor", "Medium Armor", "Heavy Armor", "Shields"],
           "backgrounds": [
             "Acolyte",
             "Charlatan",
@@ -2399,6 +2394,879 @@
       "alreadySaved": "This sheet was already saved to an account.",
       "notFound": "This sheet no longer exists.",
       "error": "The character could not be saved. Try again."
+    }
+  },
+  "public": {
+    "header": {
+      "registration": "Registration",
+      "connection": "Sign in",
+      "home": "Home",
+      "packs": "Pricing",
+      "howWorks": "Model",
+      "faq": "FAQ",
+      "features": "Chariot features",
+      "showcase": "Presentation",
+      "myAccount": "My account",
+      "logout": "Logout",
+      "languageSwitcher": "Change language",
+      "openApp": "Open Chariot",
+      "builder": "Create a sheet",
+      "openMenu": "Open the menu"
+    },
+    "hero": {
+      "title": "Forget the hassle and focus on the immersion",
+      "subtitle": "Your tabletop RPG experience optimization tool",
+      "packs": "Our packs",
+      "registration": "Create my account",
+      "seeApp": "Learn more",
+      "myAccount": "My account",
+      "previewAlt": "Chariot app preview during a live game session",
+      "builderTitle": "Everything for your <accent>D&D 5e</accent> games",
+      "builderSubtitle": "Character sheets, initiative and combat, live sessions: one tool for players and the GM.",
+      "builderCta": "Create my sheet",
+      "accountCta": "Create my free account",
+      "tryHint": "Try the builder without an account · Free account, your first Wheel is on us"
+    },
+    "credibility": {
+      "ariaLabel": "Chariot key highlights",
+      "item1": "D&D 5e",
+      "item2": "Real-time multiplayer sessions",
+      "item3": "Built-in combat tracker",
+      "item4": "Multilingual spell & monster library"
+    },
+    "personas": {
+      "title": "One account, two spaces",
+      "description": "One Chariot account: switch between the game master space and the player space depending on your role at the table.",
+      "tabsAria": "Choose which profile to compare",
+      "tabGm": "Game master",
+      "tabPlayer": "Player",
+      "withoutTitle": "Without",
+      "withTitle": "With",
+      "gm": {
+        "without": {
+          "item1": "Your NPC stat blocks are scattered across bookmarks in books, Reddit screenshots and homemade stats on scraps of paper",
+          "item2": "You send more or less subtle messages to tell a player about a new item, or break your flow to help a beginner with their sheet",
+          "item3": "Starting combat completely breaks roleplay immersion around the table",
+          "item4": "Initiative, HP and status are hard to track during combat",
+          "item5": "Your players can't keep up with combat"
+        },
+        "with": {
+          "item1Title": "NPCs organized by groups",
+          "item1Description": "create and manage NPCs sorted for your scenario",
+          "item2Title": "Real-time player sheet management",
+          "item2Description": "manage HP, inventory and PC status from your GM space",
+          "item3Title": "Combat in two clicks",
+          "item3Description": "launch combat without breaking narrative flow",
+          "item4Title": "Detailed combat tracker",
+          "item4Description": "initiative, HP and status centralized in a smooth GM interface",
+          "item5Title": "Configurable player visibility",
+          "item5Description": "control everything players see during combat"
+        }
+      },
+      "player": {
+        "without": {
+          "item1": "Paper or PDF sheets updated by hand",
+          "item2": "Spells and abilities tracked mentally or on paper",
+          "item3": "No visual support to understand turn order in combat",
+          "item4": "Difficult interaction between the GM and your sheet"
+        },
+        "with": {
+          "item1Title": "Dedicated digital sheets",
+          "item1Description": "create and manage your characters from a player space",
+          "item2Title": "Spells and abilities",
+          "item2Description": "automated management of your spells and abilities in play",
+          "item3Title": "Real-time combat",
+          "item3Description": "follow initiative and turns based on what your GM allows you to see",
+          "item4Title": "Synced sheet",
+          "item4Description": "the GM can update your sheet for roleplay reasons or to help you"
+        }
+      }
+    },
+    "packsSection": {
+      "title": "Pricing",
+      "description": "Every pack offers the same Wheel, only the quantity differs. Buy what you need, with no subscription.",
+      "freeWheelOffer": "1 free Wheel when you sign up"
+    },
+    "finalCta": {
+      "title": "Try Chariot now",
+      "description": "Focus on immersion — we handle the rest.",
+      "registration": "Create my account",
+      "myAccount": "My account",
+      "packs": "View packs",
+      "builderTitle": "Your next character is waiting",
+      "builderDescription": "Create your sheet for free, download it as a PDF and find it again on Chariot whenever you want.",
+      "builderCta": "Create my sheet"
+    },
+    "packs": {
+      "custom": {
+        "name": "Our 3 packs",
+        "title": "Custom amount",
+        "description": "Pick exactly how many Wheels you need — no preset pack required.",
+        "fromPrice": "From {price}€ per player for 8h",
+        "cta": "Custom amount"
+      },
+      "explorator": {
+        "name": "EXPLORER",
+        "description": "New to tabletop RPGs or playing occasionally? Try Chariot at your table, with no long-term commitment."
+      },
+      "legendary": {
+        "name": "LEGEND",
+        "description": "Long campaign or active group? Choose peace of mind with a stock that lets you keep sessions going back-to-back."
+      },
+      "aventurer": {
+        "name": "ADVENTURER",
+        "description": "Play regularly? Like most of our players, choose the Wheel volume designed for the majority of groups."
+      },
+      "cta": "Get this pack",
+      "recommended": "Recommended",
+      "pricingFootnote": "One-time purchase, no subscription.",
+      "priceUnavailable": "Price unavailable",
+      "wheelsIncluded": "{count} Wheels",
+      "perPlayerPrice": "{price}€ / player · 8h",
+      "discountOffer": "{percent}% off",
+      "loading": "Loading packs...",
+      "loadError": "Unable to load packs at the moment."
+    },
+    "howWorks": {
+      "title": "Pay only when you play",
+      "step1": {
+        "title": "Preparation",
+        "description": "Prepare the session as Game Master and your character as a player.",
+        "badge": "Free",
+        "bullet1": "Manage multiple characters for players",
+        "bullet2": "Manage campaigns, NPCs, and group sorting"
+      },
+      "step2": {
+        "title": "Invitation and launch",
+        "description": "The Game Master invites players and starts the session.",
+        "bullet1Before": "Starting a session requires 1",
+        "bullet1After": "per participant",
+        "bullet2Prefix": "",
+        "bullet2Suffix": " can be purchased from your profile or in the",
+        "packsLink": "Pricing"
+      },
+      "step3": {
+        "title": "Play in Session mode",
+        "description": "Access interactivity and session options: spell counter, rests, and more.",
+        "bullet1": "The Game Master can stop the session at any time.",
+        "bullet2": "A session cannot exceed 8 hours."
+      },
+      "wheelWord": "Wheel",
+      "wheelsWord": "Wheels"
+    },
+    "features": {
+      "title": "Everything your table needs",
+      "description": "Character creation, sheets, sessions, combat and the community library in one place, for players and game masters alike. The account is free; live sessions use Wheels, and the first one is on us.",
+      "listLabel": "Chariot features",
+      "autoplayPause": "Pause the feature rotation",
+      "autoplayPlay": "Resume the feature rotation",
+      "cta": "Create my free account",
+      "builder": {
+        "title": "Character builder",
+        "points": [
+          {
+            "title": "Step by step",
+            "text": "From race to equipment, each step explains what your choices give you."
+          },
+          {
+            "title": "Rules applied for you",
+            "text": "Modifiers, proficiencies and spell slots computed by the D&D 5e (2014) rules."
+          },
+          {
+            "title": "PDF with a QR code",
+            "text": "A 3-page sheet ready to print, whose QR code opens your sheet online."
+          }
+        ],
+        "alt": "Chariot's D&D 5e character builder, at the choices step"
+      },
+      "characterSheet": {
+        "title": "Character sheets and statblocks",
+        "points": [
+          {
+            "title": "Your whole paper sheet",
+            "text": "Sorted into tabs: general, combat, magic, inventory and story."
+          },
+          {
+            "title": "Actions sorted",
+            "text": "Action, bonus action and reaction, each in its place."
+          },
+          {
+            "title": "Spells a click away",
+            "text": "Slots, preparation and each spell's description."
+          }
+        ],
+        "alt": "Chariot character sheet (General tab) with ability scores and skills"
+      },
+      "sessions": {
+        "title": "Live sessions",
+        "points": [
+          {
+            "title": "One-click invite",
+            "text": "Your players join the session with a link or a QR code."
+          },
+          {
+            "title": "The whole table up to date",
+            "text": "Sheets, hit points and conditions synced in real time."
+          },
+          {
+            "title": "On every screen",
+            "text": "On computer, tablet or phone."
+          }
+        ]
+      },
+      "combat": {
+        "title": "Combat and initiative",
+        "points": [
+          {
+            "title": "Prepared fights",
+            "text": "Start a fight with your players and the enemies you prepared."
+          },
+          {
+            "title": "Initiative tracked",
+            "text": "Turns, hit points and conditions tracked live."
+          },
+          {
+            "title": "Players in the loop",
+            "text": "Your players follow the fight in real time from their session."
+          }
+        ],
+        "alt": "Chariot combat manager with initiative, HP and conditions"
+      },
+      "codex": {
+        "title": "Community library",
+        "points": [
+          {
+            "title": "Shared by the community",
+            "text": "Spells and monsters, in several languages."
+          },
+          {
+            "title": "Fast search",
+            "text": "At hand during the game."
+          },
+          {
+            "title": "One-click import",
+            "text": "A spell or an NPC added, sheet pre-filled."
+          }
+        ],
+        "alt": "Monster search in the Chariot community library, with its detailed sheet"
+      }
+    },
+    "faq": {
+      "title": "FAQ",
+      "q1": "Which game systems do you support?",
+      "a1": "For now, we only support Dungeons & Dragons 5th edition, but we plan to support other game systems in the future. Feel free to share your suggestions!",
+      "q2": "How long does a Wheel last?",
+      "a2": "A Wheel lasts 8 hours once consumed, but as long as it is not spent, you can keep it forever!",
+      "q3": "What does a live session on Chariot include?",
+      "a3": "During a session, the whole group is synchronized in real time: combat and initiative, player sheets, spell casting, rests and in-game actions. The GM controls what players see.",
+      "q4": "Do I need separate accounts for game master and player?",
+      "a4": "No. One Chariot account gives you access to both the game master space and the player space. Switch between them depending on your role at the table.",
+      "q5": "How does a player join a session?",
+      "a5": "The GM launches a session and shares the code. In the player space, use \"Join a session\", pick your character sheet and enter the code.",
+      "q6": "When do I need a Wheel?",
+      "a6": "A Wheel is consumed to launch a live session (1 Wheel = 1 player for 8 hours of play). Creating campaigns, characters and preparing outside a session is free. Your first Wheel is free when you sign up.",
+      "q7": "Can I import my existing preparation in Chariot?",
+      "a7": "For now, you cannot import your preparation, but you can import monsters and spells from the Chariot community library.",
+      "q8": "Is it really worth €2 per player?",
+      "a8": "A Wheel is 8 hours of live play for one player: sheets, combat and spells synced for the whole table. Preparing campaigns and characters stays free. No subscription: you only buy what you play, and your first Wheel is free when you sign up. The price per Wheel decreases thanks to our packs, tailored to different player profiles.",
+      "contactTitle": "Can't find your answer?",
+      "contactDescription": "We'll be happy to help you by email",
+      "contactCta": "Contact us"
+    },
+    "footer": {
+      "mobile": {
+        "tou": "TOU",
+        "tos": "TOS"
+      },
+      "tou": "Terms of use",
+      "tos": "Terms of sale",
+      "privacyPolicy": "Privacy policy",
+      "legalNotice": "Legal notices",
+      "contact": "Contact us",
+      "cookiePreferences": "Cookie preferences"
+    },
+    "notFound": {
+      "message": "Page not found. Redirecting to home..."
+    },
+    "error": {
+      "title": "Oops! Something went wrong",
+      "description": "We encountered an unexpected error while processing your request.",
+      "unknownError": "An unknown error occurred",
+      "suggestion": "Here are some things you can try:",
+      "suggestions": {
+        "refresh": "Refresh the page",
+        "retry": "Try your action again",
+        "contact": "Contact support if the problem persists"
+      },
+      "actions": {
+        "retry": "Try Again",
+        "home": "Back to Home"
+      }
+    },
+    "TOU": {
+      "sections": [
+        {
+          "title": "Article 1 - Purpose",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "These Terms of Use (ToU) aim to define the terms of access and use of the Chariot application provided by CHARIOT, accessible via the website {a}."
+            },
+            {
+              "type": "paragraph",
+              "text": "Chariot is an online service dedicated to supporting Game Masters (GMs) in managing Dungeons & Dragons (D&D) campaigns."
+            }
+          ]
+        },
+        {
+          "title": "Article 2 - Acceptance of the ToU",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The user acknowledges having read these ToU and accepts them without reservation before using the service."
+            }
+          ]
+        },
+        {
+          "title": "Article 3 - Description of the service",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The service offers a freemium version to create, organize, and manage campaigns, as well as one-time Wheel pack purchases (without subscription or automatic renewal) with advanced features."
+            }
+          ]
+        },
+        {
+          "title": "Article 4 - Registration and access",
+          "content": [
+            {
+              "type": "list",
+              "text": "Access to features requires the creation of a user account."
+            },
+            {
+              "type": "list",
+              "text": "The user agrees to provide accurate information."
+            },
+            {
+              "type": "list",
+              "text": "The user is responsible for the confidentiality of their login credentials."
+            }
+          ]
+        },
+        {
+          "title": "Article 5 - Authorized and prohibited use",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The user agrees not to:"
+            },
+            {
+              "type": "list",
+              "text": "use the service for illegal purposes or in violation of the ToU,"
+            },
+            {
+              "type": "list",
+              "text": "infringe on the rights of third parties,"
+            },
+            {
+              "type": "list",
+              "text": "disrupt the functioning of the service,"
+            },
+            {
+              "type": "list",
+              "text": "attempt to access restricted areas of the service."
+            }
+          ]
+        },
+        {
+          "title": "Article 6 - Intellectual property",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Chariot and its content (design, code, logos, etc.) are the exclusive property of CHARIOT."
+            },
+            {
+              "type": "paragraph",
+              "text": "Content generated by the user remains their property, but the user grants CHARIOT a limited license to use it in order to operate the service."
+            }
+          ]
+        },
+        {
+          "title": "Article 7 - Personal data",
+          "content": [
+            {
+              "type": "list",
+              "text": "The handling of personal data is described in the Privacy Policy."
+            },
+            {
+              "type": "list",
+              "text": "The user has rights to access, modify, and delete their data."
+            }
+          ]
+        },
+        {
+          "title": "Article 8 - Liability",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT strives to provide a reliable service but cannot guarantee 100% availability."
+            },
+            {
+              "type": "list",
+              "text": "The user uses the service at their own risk."
+            },
+            {
+              "type": "list",
+              "text": "CHARIOT’s liability is limited to cases of gross negligence or willful misconduct."
+            }
+          ]
+        },
+        {
+          "title": "Article 9 - Modification of the service and ToU",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT may modify the ToU and the service at any time."
+            },
+            {
+              "type": "list",
+              "text": "Users will be informed by email or notification."
+            },
+            {
+              "type": "list",
+              "text": "Continued use constitutes acceptance of the changes."
+            }
+          ]
+        },
+        {
+          "title": "Article 10 - Duration and termination",
+          "content": [
+            {
+              "type": "list",
+              "text": "The user can delete their account at any time."
+            },
+            {
+              "type": "list",
+              "text": "CHARIOT may suspend or delete an account in case of violation of the ToU."
+            }
+          ]
+        },
+        {
+          "title": "Article 11 - Applicable law and disputes",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "These ToU are governed by French law. In the event of a dispute, the competent courts are those of CHARIOT’s registered office."
+            }
+          ]
+        }
+      ]
+    },
+    "TOS": {
+      "sections": [
+        {
+          "title": "Article 1 – Purpose",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "These General Terms and Conditions of Sale govern the sale of Wheel packs and related paid services of the Chariot application by CHARIOT."
+            }
+          ]
+        },
+        {
+          "title": "Article 2 – Offers and Pricing",
+          "content": [
+            {
+              "type": "list",
+              "text": "Paid offers correspond to 4 Wheel packs described on the website."
+            },
+            {
+              "type": "list",
+              "text": "Prices are indicated in euros including VAT, and the quantity of certain packs can be increased at checkout."
+            },
+            {
+              "type": "list",
+              "text": "Prices may change, and users will be informed before being charged."
+            }
+          ]
+        },
+        {
+          "title": "Article 3 – Order",
+          "content": [
+            {
+              "type": "list",
+              "text": "Orders are placed online through Chariot's secure payment service."
+            },
+            {
+              "type": "list",
+              "text": "Order validation constitutes acceptance of the Terms and Conditions of Sale and triggers immediate Wheel crediting."
+            }
+          ]
+        },
+        {
+          "title": "Article 4 – Payment",
+          "content": [
+            {
+              "type": "list",
+              "text": "Payment is made online through Chariot's secure payment service."
+            },
+            {
+              "type": "list",
+              "text": "Accepted payment methods are major credit cards."
+            },
+            {
+              "type": "list",
+              "text": "Payments are secure and charged when the order is validated."
+            }
+          ]
+        },
+        {
+          "title": "Article 5 – Duration and No Renewal",
+          "content": [
+            {
+              "type": "list",
+              "text": "Wheel packs are one-time purchases with no automatic renewal."
+            },
+            {
+              "type": "list",
+              "text": "Credited Wheels remain available on the user account as long as they are not consumed and the account remains active."
+            }
+          ]
+        },
+        {
+          "title": "Article 6 – Right of Withdrawal",
+          "content": [
+            {
+              "type": "list",
+              "text": "A refund request may be submitted within 14 days via the support email."
+            },
+            {
+              "type": "list",
+              "text": "A refund is only possible for purchased and unused packs, provided the user has a sufficient Wheel balance."
+            },
+            {
+              "type": "list",
+              "text": "Refunds are processed per purchased pack (no recomposition into different packs), and the corresponding Wheels are deducted during processing."
+            }
+          ]
+        },
+        {
+          "title": "Article 7 – Termination, Suspension and Access",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT may suspend access in case of non-payment or violation of the Terms of Use."
+            },
+            {
+              "type": "list",
+              "text": "In case of account suspension or deletion, access to unused Wheels may be limited or lost depending on applicable legal and technical constraints."
+            }
+          ]
+        },
+        {
+          "title": "Article 8 – Warranty and Liability",
+          "content": [
+            {
+              "type": "list",
+              "text": "Services are provided “as is.”"
+            },
+            {
+              "type": "list",
+              "text": "CHARIOT’s liability is limited in accordance with the law."
+            }
+          ]
+        },
+        {
+          "title": "Article 9 – Personal Data",
+          "content": [
+            {
+              "type": "list",
+              "text": "See the Privacy Policy."
+            }
+          ]
+        },
+        {
+          "title": "Article 10 – Governing Law and Jurisdiction",
+          "content": [
+            {
+              "type": "list",
+              "text": "French law, courts of CHARIOT’s registered office."
+            }
+          ]
+        }
+      ]
+    },
+    "legalNotice": {
+      "sections": [
+        {
+          "title": "Website Publisher",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The Chariot website {a} is published by:"
+            },
+            {
+              "type": "list",
+              "text": "Publisher name: CHARIOT"
+            },
+            {
+              "type": "list",
+              "text": "Legal status: In progress"
+            },
+            {
+              "type": "list",
+              "text": "Head office address: 82B Allée de Barcelone, 31000 Toulouse, France"
+            },
+            {
+              "type": "list",
+              "text": "SIREN / SIRET number: In progress"
+            },
+            {
+              "type": "list",
+              "text": "Email address: {e}"
+            },
+            {
+              "type": "list",
+              "text": "Publishing directors: Elvis PICHOU & Hugo PIEDANNA, future presidents of CHARIOT SAS"
+            }
+          ]
+        },
+        {
+          "title": "Hosting",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The website is hosted by:"
+            },
+            {
+              "type": "list",
+              "text": "Host: HOSTINGER"
+            },
+            {
+              "type": "list",
+              "text": "Address: 61 Lordou Vironos Street, 6023 Larnaca, Cyprus"
+            },
+            {
+              "type": "list",
+              "text": "Website: https://www.hostinger.com/"
+            },
+            {
+              "type": "list",
+              "text": "Contact email: support@hostinger.com"
+            }
+          ]
+        },
+        {
+          "title": "Intellectual Property",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "All content on the Chariot website—including but not limited to text, images, graphics, logos, icons, interfaces, audio and video elements, as well as source code—is protected by intellectual property laws and is the exclusive property of the publisher, unless otherwise stated."
+            },
+            {
+              "type": "paragraph",
+              "text": "Any reproduction, distribution, modification, adaptation, retransmission, or publication, even partial, is strictly prohibited without prior written consent from the publisher."
+            }
+          ]
+        },
+        {
+          "title": "Liability",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The publisher strives to provide the most accurate information possible on the Chariot website. However, it cannot be held responsible for omissions, inaccuracies, or update failures, whether caused by itself or third parties."
+            },
+            {
+              "type": "paragraph",
+              "text": "The user acknowledges having the skills and resources necessary to access and use this website. They also confirm that their IT setup is virus-free and in proper working condition."
+            },
+            {
+              "type": "paragraph",
+              "text": "Hyperlinks may redirect to websites other than Chariot. The publisher declines any responsibility for the content of those external sites."
+            }
+          ]
+        },
+        {
+          "title": "In-app image credits",
+          "content": [
+            {
+              "type": "list",
+              "text": "Campaign image: designed by liuzishan - Freepik.com"
+            },
+            {
+              "type": "list",
+              "text": "Character image: designed by Freepik"
+            },
+            {
+              "type": "list",
+              "text": "Session image: designed by upklyak - Freepik.com"
+            }
+          ]
+        },
+        {
+          "title": "Personal Data",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "For any information regarding the collection and processing of your personal data, including payment data and Wheel pack purchase history, please refer to our Privacy Policy."
+            }
+          ]
+        }
+      ]
+    },
+    "privacyPolicy": {
+      "sections": [
+        {
+          "title": "Introduction",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "This policy describes the personal data collection and processing principles related to the Chariot service."
+            }
+          ]
+        },
+        {
+          "title": "Collected Data",
+          "content": [
+            {
+              "type": "list",
+              "text": "Identification data,"
+            },
+            {
+              "type": "list",
+              "text": "Connection data,"
+            },
+            {
+              "type": "list",
+              "text": "Data related to service usage,"
+            },
+            {
+              "type": "list",
+              "text": "Transaction data related to Wheel pack purchases and refund requests."
+            }
+          ]
+        },
+        {
+          "title": "Purposes",
+          "content": [
+            {
+              "type": "list",
+              "text": "Account management,"
+            },
+            {
+              "type": "list",
+              "text": "Service delivery,"
+            },
+            {
+              "type": "list",
+              "text": "Management of pack purchases, Wheel crediting, and eligible refunds,"
+            },
+            {
+              "type": "list",
+              "text": "Marketing (with consent),"
+            },
+            {
+              "type": "list",
+              "text": "Service improvement."
+            }
+          ]
+        },
+        {
+          "title": "Data Retention Period",
+          "content": [
+            {
+              "type": "list",
+              "text": "Data is retained for as long as necessary for the intended purpose,"
+            },
+            {
+              "type": "list",
+              "text": "Retention of transaction records according to accounting and tax legal obligations,"
+            },
+            {
+              "type": "list",
+              "text": "Compliance with other legal obligations."
+            }
+          ]
+        },
+        {
+          "title": "User Rights",
+          "content": [
+            {
+              "type": "list",
+              "text": "Access, rectification, deletion,"
+            },
+            {
+              "type": "list",
+              "text": "Objection to processing,"
+            },
+            {
+              "type": "list",
+              "text": "Data portability,"
+            },
+            {
+              "type": "list",
+              "text": "Contact for exercising rights."
+            }
+          ]
+        },
+        {
+          "title": "Security",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Technical and organizational measures to protect data, with the use of Chariot's secure payment service."
+            }
+          ]
+        },
+        {
+          "title": "Cookies",
+          "content": [
+            {
+              "type": "list",
+              "text": "Limited use,"
+            },
+            {
+              "type": "list",
+              "text": "Consent required."
+            },
+            {
+              "type": "paragraph",
+              "text": "With your consent, we use PostHog (hosted in the European Union) to measure site traffic, understand navigation, and track the start of the purchase process. You can withdraw your consent at any time via the banner shown on your first visit."
+            }
+          ]
+        },
+        {
+          "title": "Contact",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Email: {e} for any privacy, GDPR, purchase, or refund-related inquiries."
+            }
+          ]
+        }
+      ]
+    },
+    "auth": {
+      "loading": "Loading...",
+      "pleaseWait": "Please wait while we verify your session",
+      "loginSuccess": "Successfully logged in",
+      "logoutSuccess": "Successfully logged out"
+    },
+    "checkout": {
+      "authRequired": "Access your pack",
+      "authRequiredDescription": "Sign in or create an account to complete your purchase.",
+      "login": "Sign in",
+      "register": "Create an account",
+      "cancel": "Cancel"
+    },
+    "consentBanner": {
+      "title": "Cookie preferences",
+      "description": "We use analytics cookies (PostHog, EU-hosted) to measure traffic and improve the site. You can accept or decline at any time.",
+      "accept": "Accept",
+      "decline": "Decline"
+    },
+    "a11y": {
+      "skipToContent": "Skip to content"
     }
   }
 }

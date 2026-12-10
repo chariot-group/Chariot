@@ -30,6 +30,7 @@ import {
   resolveCurrentPageKey,
 } from "@/lib/characterBuilder/builderNavigation";
 import { clearBuilderProgress, loadBuilderProgress, saveBuilderProgress } from "@/lib/characterBuilder/builderProgress";
+import { preselectAnswers, readPreselect, withoutPreselect, type BuilderPreselect } from "@/lib/characterBuilder/preselect";
 import { buildPlayerDraftFromSheet } from "@/lib/characterBuilder/builderDraft";
 import { handOffBuilderPhoto } from "@/lib/characterBuilder/builderPhoto";
 import { useBuilderPhotoState } from "@/hooks/useBuilderPhotoState";
@@ -118,6 +119,18 @@ export function useCharacterBuilder({
   const dispatch = useAppDispatch();
 
   const [status, setStatus] = useState<CharacterBuilderStatus>("loading");
+  // Player space builder only: `?race=&class=&background=` from the public pages (FR-ruleset-character-builder —
+  // Pre-selection by URL); read once, then applied to the first loaded ruleset or ignored.
+  const preselect = useRef<BuilderPreselect | null | undefined>(undefined);
+  if (preselect.current === undefined) {
+    preselect.current =
+      typeof window === "undefined" || levelUpCharacterId || campaignId ? null : readPreselect(window.location.search);
+  }
+  const settlePreselect = useCallback(() => {
+    if (!preselect.current) return;
+    preselect.current = null;
+    window.history.replaceState(window.history.state, "", withoutPreselect(window.location.href));
+  }, []);
   const [rulesets, setRulesets] = useState<RulesetSummary[]>([]);
   const [rulesetId, setRulesetId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
@@ -160,6 +173,8 @@ export function useCharacterBuilder({
         const saved = restored.current ? null : loadBuilderProgress(sessionStore(), scope);
         restored.current = true;
         if (saved && list.some((ruleset) => ruleset._id === saved.rulesetId)) {
+          // An existing progress always wins over the pre-selection.
+          settlePreselect();
           setAnswers(saved.answers);
           setWantedPageKey(saved.pageKey);
           setVisited(saved.visited);
@@ -174,7 +189,7 @@ export function useCharacterBuilder({
     return () => {
       cancelled = true;
     };
-  }, [scope, campaignId, reloadToken, levelUpCharacterId]);
+  }, [scope, campaignId, reloadToken, levelUpCharacterId, settlePreselect]);
 
   // Level-up mode: the character's stored answers and draft, on the published version of its ruleset.
   useEffect(() => {
@@ -251,13 +266,18 @@ export function useCharacterBuilder({
       .then(([ruleset, entries]) => {
         if (cancelled) return;
         setLoaded({ ruleset, entries });
+        if (preselect.current) {
+          const preselected = preselectAnswers(ruleset, entries, preselect.current);
+          if (Object.keys(preselected).length) setAnswers((current) => ({ ...preselected, ...current }));
+          settlePreselect();
+        }
         setStatus("ready");
       })
       .catch(() => !cancelled && setStatus("error"));
     return () => {
       cancelled = true;
     };
-  }, [rulesetId, reloadToken]);
+  }, [rulesetId, reloadToken, settlePreselect]);
 
   const evaluation: BuilderEvaluation | null = useMemo(
     () =>
@@ -424,7 +444,7 @@ export function useCharacterBuilder({
    * progress has the same QR code). A guest sheet already saved to an account or gone gives way to a new one.
    * @see FR-character-builder-guest — End of the builder without an account
    */
-  const storeGuestSheet = useCallback(async (): Promise<StoredGuestSheet> => {
+  const storeGuestSheet = useCallback(async (humanToken: string | null = null): Promise<StoredGuestSheet> => {
     if (!evaluation || blockingPages.length) throw new Error("builder incomplete");
     const draft = buildPlayerDraftFromSheet(evaluation.sheet, null, rulesetId, answers);
     const storage = sessionStore();
@@ -437,7 +457,7 @@ export function useCharacterBuilder({
         if (status !== 404 && status !== 409) throw error;
       }
     }
-    const created = await guestCharacterService.create(draft);
+    const created = await guestCharacterService.create(draft, humanToken);
     saveGuestBuilderToken(storage, created.token);
     return created;
   }, [evaluation, blockingPages, rulesetId, answers]);

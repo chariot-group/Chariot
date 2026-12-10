@@ -394,7 +394,8 @@ export class KeycloakService {
 
   /**
    * Sends the native Keycloak verification e-mail (`VERIFY_EMAIL` link, themed by the realm).
-   * The link brings the user back to the web app (in their locale) once the address is confirmed.
+   * The link brings the user back to the web app (in their locale) once the address is confirmed: the app welcome
+   * page, since `/{locale}` is the public home page (FR-public-site), where the « validated » toast is not shown.
    * @see FR-user-email-verification
    */
   async sendVerifyEmail(keycloakId: string, locale = 'fr'): Promise<void> {
@@ -403,7 +404,7 @@ export class KeycloakService {
     const clientId = this.configService.get<string>('KEYCLOAK_CLIENT_ID');
     const frontendUrl = this.configService.get<string>('FRONTEND_URL');
     const redirectUri = frontendUrl
-      ? `${frontendUrl.replace(/\/$/, '')}/${locale}`
+      ? `${frontendUrl.replace(/\/$/, '')}/${locale}/welcome`
       : undefined;
     await this.adminClient.users.sendVerifyEmail({
       realm,

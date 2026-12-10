@@ -84,9 +84,11 @@
       "description": "Main Chariot application client",
       "enabled": true,
       "redirectUris": [
+        "https://chariot.tools/*",
         "https://app.chariot.tools/*"
       ],
       "webOrigins": [
+        "https://chariot.tools",
         "https://app.chariot.tools",
         "+"
       ],

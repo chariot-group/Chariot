@@ -28,13 +28,23 @@ describe("GuestCharacterService — FR-character-builder-guest", () => {
     await guestCharacterService.update(TOKEN, { firstname: "Brannok" });
     await guestCharacterService.saveToAccount(TOKEN, { firstname: "Brannok" });
 
-    expect(api.post).toHaveBeenNthCalledWith(1, "/guest-characters", { firstname: "Brannok" });
+    expect(api.post).toHaveBeenNthCalledWith(1, "/guest-characters", { firstname: "Brannok" }, undefined);
     expect(api.get).toHaveBeenCalledWith("/guest-characters/current", header);
     expect(api.put).toHaveBeenCalledWith("/guest-characters/current", { firstname: "Brannok" }, header);
     expect(api.post).toHaveBeenNthCalledWith(2, "/guest-characters/current/save", { firstname: "Brannok" }, header);
     for (const call of [...api.get.mock.calls, ...api.put.mock.calls, ...api.post.mock.calls]) {
       expect(String(call[0])).not.toContain(TOKEN);
     }
+  });
+
+  it("nominal: the Turnstile token goes in its own header on creation only (Anti-abuse)", async () => {
+    api.post.mockResolvedValue({ data: { data: { token: TOKEN, status: "unsaved" } } });
+    await guestCharacterService.create({ firstname: "Brannok" }, "turnstile-token");
+    expect(api.post).toHaveBeenCalledWith(
+      "/guest-characters",
+      { firstname: "Brannok" },
+      { headers: { "X-Turnstile-Token": "turnstile-token" } },
+    );
   });
 
   it("edge: a guest sheet is shown as a Player without id, photo nor group", () => {

@@ -34,7 +34,8 @@ import { LazyExportCharacterSheetPdfDialog } from "@/components/lazy/lazyDialogs
 import { buildPlayerDraftFromSheet } from "@/lib/characterBuilder/builderDraft";
 import { buildGuestCharacterPageUrl, guestCharacterPath } from "@/lib/guest/guestRoutes";
 import { guestSheetAsPlayer, type GuestCharacterSheet } from "@/services/GuestCharacterService";
-import { PUBLIC_SITE_URL } from "@/constants/publicSite";
+import { publicHomePath } from "@/constants/publicSite";
+import { trackFunnel } from "@/lib/analytics/funnel";
 
 /** Scroll area of the builder: page padding and scrollbar tokens of the character sheet (docs/design.md §3.2). */
 const BUILDER_SCROLL_CLASS = cn(
@@ -68,7 +69,7 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
   const { authenticated, loginHere } = useKeycloak();
   // Without an account only the Player space builder is reachable (FR-character-builder-guest).
   const guest = !authenticated && !options.levelUp && !options.campaignId;
-  const builder = useCharacterBuilder({ ...options, guest, guestCancelUrl: PUBLIC_SITE_URL });
+  const builder = useCharacterBuilder({ ...options, guest, guestCancelUrl: publicHomePath(locale) });
   const [guestPdfOpen, setGuestPdfOpen] = useState(false);
   // Guest sheet stored by the last download, announced on the summary (FR-character-builder-guest).
   const preparedGuestToken = useRef<string | null>(null);
@@ -85,6 +86,24 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
     if (lastPageKey.current && lastPageKey.current !== currentPage.key) headingRef.current?.focus();
     lastPageKey.current = currentPage.key;
   }, [currentPage]);
+
+  // Builder funnel (FR-public-site — Analytics): started once, summary reached once per visit; level-up excluded.
+  const trackedStart = useRef(false);
+  const trackedSummary = useRef(false);
+  const onSummary = Boolean(
+    evaluation && currentPage && adjacentPageKey(evaluation.pages, currentPage.key, "next") === null,
+  );
+  useEffect(() => {
+    if (builder.isLevelUp || !currentPage) return;
+    if (!trackedStart.current) {
+      trackedStart.current = true;
+      trackFunnel("builder_started", { guest: builder.isGuest });
+    }
+    if (onSummary && !trackedSummary.current) {
+      trackedSummary.current = true;
+      trackFunnel("builder_summary_reached", { guest: builder.isGuest });
+    }
+  }, [builder.isLevelUp, builder.isGuest, currentPage, onSummary]);
 
   // Announce pages added or removed and answers dropped by the last change.
   useEffect(() => {
@@ -319,9 +338,12 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
             buildPlayerDraftFromSheet(evaluation.sheet, null, null, null) as GuestCharacterSheet,
           )}
           notice={tGuest("savedOnlineNotice")}
-          onExported={() => setOnlineGuestToken(preparedGuestToken.current)}
-          prepareExport={async () => {
-            const stored = await builder.storeGuestSheet();
+          onExported={() => {
+            setOnlineGuestToken(preparedGuestToken.current);
+            trackFunnel("guest_pdf_downloaded");
+          }}
+          prepareExport={async (humanToken) => {
+            const stored = await builder.storeGuestSheet(humanToken);
             preparedGuestToken.current = stored.token;
             return {
               character: guestSheetAsPlayer(stored.sheet),
@@ -463,7 +485,10 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
                 type="button"
                 variant="accent"
                 className="min-w-0 flex-1 sm:flex-none"
-                onClick={loginHere}>
+                onClick={() => {
+                  trackFunnel("guest_sign_in_clicked", { location: "builder" });
+                  loginHere();
+                }}>
                 <LogIn aria-hidden="true" />
                 <span className="truncate">{tGuest("signIn")}</span>
               </Button>

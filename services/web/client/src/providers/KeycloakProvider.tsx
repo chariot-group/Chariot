@@ -12,6 +12,7 @@ import { clearPostLoginCompleted } from "@/lib/postLoginNavigation";
 import { reportClientIssue } from "@/logger/reportClientIssue";
 import AppShellSkeleton from "@/components/layout/AppShellSkeleton";
 import { isGuestRoute } from "@/lib/guest/guestRoutes";
+import { isRegisterIntent, withoutRegisterIntent, writeSignedInHint } from "@/lib/public/authLinks";
 
 interface KeycloakContextType {
   keycloak: Keycloak | null;
@@ -89,6 +90,9 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
       }, 60000);
     };
 
+    // Set while the page leaves for the account creation page: the skeleton stays until then.
+    let leavingForRegistration = false;
+
     const initKeycloak = async () => {
       if (sharedKeycloak?.authenticated) {
         if (cancelled) return;
@@ -116,9 +120,12 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
         }
         sharedKeycloak = new Keycloak(keycloakConfig);
         installKeycloakThemeHint(sharedKeycloak);
+        // « Créer mon compte » on a public page opens the app with `?auth=register`: the account creation page
+        // is shown instead of the login page (FR-public-site — Authentication on public pages).
+        const registerIntent = isRegisterIntent(window.location.href) && !isOidcCallbackUrl(window.location.href);
         const initOptions: KeycloakInitOptions = {
           // Guest routes open without an account: a signed-in user is still recognized (FR-character-builder-guest).
-          onLoad: isGuestRoute(window.location.pathname) ? "check-sso" : "login-required",
+          onLoad: registerIntent ? undefined : isGuestRoute(window.location.pathname) ? "check-sso" : "login-required",
           checkLoginIframe: false,
           pkceMethod: "S256",
           locale: resolveAuthLocale(window.location.pathname),
@@ -134,6 +141,16 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
         const isAuthenticated = await sharedInitPromise;
 
         if (cancelled) return;
+
+        if (!isAuthenticated && isRegisterIntent(window.location.href)) {
+          const { locale } = buildKeycloakAuthOptions(window.location.pathname);
+          saveStoredLocale(locale);
+          leavingForRegistration = true;
+          void kc.register({ locale, redirectUri: withoutRegisterIntent(window.location.href) });
+          return;
+        }
+        // Hint for the public pages (« Ouvrir Chariot »): no token nor personal data (FR-public-site).
+        writeSignedInHint(Boolean(isAuthenticated));
 
         if (isAuthenticated && kc.tokenParsed?.sub) {
           const currentUserId = kc.tokenParsed.sub;
@@ -189,7 +206,7 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
         reportClientIssue("error", "Keycloak initialization failed", "Keycloak", error);
         sharedInitPromise = null;
       } finally {
-        if (!cancelled) {
+        if (!cancelled && !leavingForRegistration) {
           stripOidcCallbackParams();
           setLoading(false);
         }
@@ -241,7 +258,9 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
     }
 
     const { locale } = buildKeycloakAuthOptions(pathname);
-    const redirectUri = buildWelcomeRedirectUri(locale);
+    // Back to the public home page once signed out (FR-public-site, carries FR-lp-auth-redirect over).
+    const redirectUri = `${getSafeAppOrigin()}/${locale}`;
+    writeSignedInHint(false);
 
     try {
       // Loaded on demand: the store is part of the authenticated shell, not of the auth gate.

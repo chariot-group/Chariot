@@ -9,10 +9,9 @@ import { describe, expect, it } from "vitest";
  */
 const SRC = path.resolve(__dirname, "../../..");
 
-/** Client entry points rendered by `app/[locale]/layout.tsx` before Keycloak has authenticated. */
+/** Client entry points rendered by `app/(app)/[locale]/layout.tsx` before Keycloak has authenticated. */
 const AUTH_GATE_ENTRIES = [
-  "app/[locale]/layout.tsx",
-  "app/[locale]/page.tsx",
+  "app/(app)/[locale]/layout.tsx",
   "providers/KeycloakProvider.tsx",
   "components/layout/AuthenticatedShellGate.tsx",
   "components/layout/AppShellSkeleton.tsx",
@@ -31,6 +30,7 @@ const FORBIDDEN_MODULES = [
   "@/components/dialogs/SessionLobbyDialogDynamic",
   "@/lib/sessionSocketPool",
   "@/components/home/RootPageContent",
+  "@/app/(app)/[locale]/welcome/page",
   "@/components/character/CharacterTabs",
   "axios",
   "redux-persist",
@@ -92,10 +92,33 @@ describe("auth gate initial bundle (FR-web-first-load-performance)", () => {
 
   it("guard: session clients are mounted once, by the authenticated shell only (no duplicate socket)", () => {
     const shellSource = readFileSync(path.join(SRC, "components/layout/AuthenticatedShell.tsx"), "utf8");
-    const layoutSource = readFileSync(path.join(SRC, "app/[locale]/layout.tsx"), "utf8");
+    const layoutSource = readFileSync(path.join(SRC, "app/(app)/[locale]/layout.tsx"), "utf8");
 
     expect(shellSource.match(/<SessionCharacterSyncClientDynamic \/>/g)).toHaveLength(1);
     expect(shellSource.match(/<SessionLobbyDialogDynamic \/>/g)).toHaveLength(1);
     expect(layoutSource).not.toMatch(/SessionCharacterSyncClient|SessionLobbyDialog|ReduxProvider/);
+  });
+});
+
+/** Public pages (FR-public-site): server-rendered and cacheable, they never load the app's authentication. */
+const PUBLIC_ENTRIES = [
+  "app/(public)/[locale]/layout.tsx",
+  "app/(public)/[locale]/page.tsx",
+  "components/public/pages/BuilderLandingPage.tsx",
+];
+const PUBLIC_FORBIDDEN = ["keycloak-js", "@/providers/KeycloakProvider", "@/providers/ReduxProvider", "@/store", "@/services/ApiService"];
+
+describe("public pages bundle (FR-public-site)", () => {
+  const reached = reachableModules(PUBLIC_ENTRIES);
+
+  it.each(PUBLIC_FORBIDDEN)("does not statically reach %s", (forbidden) => {
+    const hit = [...reached.entries()].find(
+      ([specifier]) => specifier === forbidden || specifier.startsWith(`${forbidden}/`),
+    );
+    expect(hit?.[1].join(" → ") ?? null).toBeNull();
+  });
+
+  it("nominal: the public home renders the public header", () => {
+    expect([...reached.keys()].some((specifier) => specifier.startsWith("@/components/public/"))).toBe(true);
   });
 });

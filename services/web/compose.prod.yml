@@ -10,6 +10,8 @@ services:
     environment:
       NODE_ENV: production
       NEXT_PUBLIC_ENV_NAME: production
+      # Server-side reads of the public pages (class and race pages, FR-public-site).
+      GATEWAY_INTERNAL_URL: ${GATEWAY_INTERNAL_URL:-http://chariot-gateway-prod:8082}
       OTEL_ENABLED: ${OTEL_ENABLED:-false}
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
       OTEL_ENVIRONMENT: ${OTEL_ENVIRONMENT:-prod}
@@ -27,6 +29,16 @@ services:
       - "traefik.http.services.chariot-frontend-prod.loadbalancer.server.port=3000"
       - "traefik.http.routers.chariot-frontend-prod.service=chariot-frontend-prod"
       - "traefik.docker.network=traefik-public"
+      # Single domain (FR-public-site): app.chariot.tools and www.chariot.tools answer 301 to the same path and query
+      # on chariot.tools, so existing links and printed QR codes keep working.
+      - "traefik.http.routers.chariot-frontend-prod-legacy.rule=Host(`app.chariot.tools`) || Host(`www.chariot.tools`)"
+      - "traefik.http.routers.chariot-frontend-prod-legacy.entrypoints=websecure"
+      - "traefik.http.routers.chariot-frontend-prod-legacy.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.chariot-frontend-prod-legacy.middlewares=chariot-legacy-domain-redirect"
+      - "traefik.http.routers.chariot-frontend-prod-legacy.service=chariot-frontend-prod"
+      - "traefik.http.middlewares.chariot-legacy-domain-redirect.redirectregex.regex=^https?://(?:app|www)\\.chariot\\.tools/(.*)"
+      - "traefik.http.middlewares.chariot-legacy-domain-redirect.redirectregex.replacement=https://chariot.tools/$${1}"
+      - "traefik.http.middlewares.chariot-legacy-domain-redirect.redirectregex.permanent=true"
       - "com.centurylinklabs.watchtower.enable=true"
 
 networks:

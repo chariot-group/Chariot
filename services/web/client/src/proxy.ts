@@ -1,11 +1,13 @@
 import createMiddleware from "next-intl/middleware";
-import { locales, defaultLocale, Locale } from "./i18n/request";
 import { NextRequest } from "next/server";
+import { locales, defaultLocale, Locale } from "@/i18n/request";
+import { publicPathRedirect } from "@/lib/public/publicRoutes";
 
 // Function to get the preferred locale from cookies or headers
 function getPreferredLocale(request: NextRequest): Locale | null {
-    // 1. Check the locale preference cookie
-    const cookieLocale = request.cookies.get("user-preferred-locale")?.value as Locale | undefined;
+    // 1. Check the locale preference cookies (app setting, then the public language switcher)
+    const cookieLocale = (request.cookies.get("user-preferred-locale")?.value ??
+        request.cookies.get("NEXT_LOCALE")?.value) as Locale | undefined;
     if (cookieLocale && locales.includes(cookieLocale)) {
         return cookieLocale;
     }
@@ -39,6 +41,13 @@ const intlProxy = createMiddleware({
 
     // Custom function to determine default locale
     localeDetection: true,
+
+    // No `Link` hreflang header: next-intl cannot know the translated public slugs, so its header contradicted the
+    // `<link rel="alternate">` tags of the pages (FR-public-site — SEO).
+    alternateLinks: false,
+
+    // No `Set-Cookie` on responses: cacheable public pages (CDN); the language switchers write the cookie themselves.
+    localeCookie: false,
 });
 
 export function proxy(request: NextRequest) {
@@ -50,6 +59,14 @@ export function proxy(request: NextRequest) {
         const url = request.nextUrl.clone();
         url.pathname = `/${preferredLocale}`;
         return Response.redirect(url);
+    }
+
+    // A public page reached with another locale's slug goes to its translation (FR-public-site — SEO pages).
+    const translated = publicPathRedirect(request.nextUrl.pathname);
+    if (translated) {
+        const url = request.nextUrl.clone();
+        url.pathname = translated;
+        return Response.redirect(url, 308);
     }
 
     // Call the standard next-intl proxy

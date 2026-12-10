@@ -3358,6 +3358,7 @@ Each initiative tracker row carries:
 - Release notes are stored as static versioned files in `services/web/client/src/data/release-notes/`.
 - Each version file exports a `ReleaseNote` object with: `version` (semver string), `date` (ISO date), and `translations` (record keyed by `SupportedLocale`).
 - Each translation contains a `title` and an array of `highlights` (icon + user-friendly text).
+- Release notes are public text: they are also shown in the public home page « What's new » viewer and date the sitemap `lastmod` of the pages that describe the app (**FR-public-site**), so they MUST stay user-facing and free of internal details.
 - Highlights MUST be written in plain user-facing language, NOT as raw changelog entries.
 - All three supported locales (`fr`, `en`, `es`) MUST be present in every `ReleaseNote`.
 - `CURRENT_APP_VERSION` is exported from `src/data/release-notes/index.ts` and must be bumped alongside `package.json` on each release.
@@ -7739,13 +7740,13 @@ The step-by-step builder of the web client runs the engine on the published rule
 
 ## FR-public-site: Public Site, Single Domain and SEO of the Character Builder
 
-**Rule**: The public site (home, legal pages, character builder landing pages, class and race pages, guides) is part of the web client and served on the single domain `https://chariot.tools`, rendered on the server, indexable, translated in `fr`, `en` and `es`, and leads first to the character builder without an account (**FR-character-builder-guest**).
+**Rule**: The public site (home, legal pages, character builder landing pages) is part of the web client and served on the single domain `https://chariot.tools`, rendered on the server, indexable, translated in `fr`, `en` and `es`, and leads first to the character builder without an account (**FR-character-builder-guest**).
 
-**Scope**: replaces the separate Landing Page repository (its rules FR-lp-* are carried over below and the repository is archived) and the `app.chariot.tools` domain. Complements **FR-character-builder-guest** (builder without an account), **FR-ruleset-character-builder** (pre-selection by URL), **FR-web-first-load-performance** (app routes), **FR-stripe-checkout** (packs). Closest rules considered: FR-welcome-onboarding-fallbacks (signed-in welcome page, not public), FR-character-builder-guest (builder and guest sheet only, no marketing or SEO pages), FR-i18n-navigation (internal links only); none owns public pages, domain or indexing. Out of scope: D&D 2024 rules, other languages, comparison pages naming a competitor (decision 2026-12-09: no offensive competition).
+**Scope**: replaces the separate Landing Page repository (its rules FR-lp-* are carried over below and the repository is archived) and the `app.chariot.tools` domain. Complements **FR-character-builder-guest** (builder without an account), **FR-ruleset-character-builder** (pre-selection by URL), **FR-web-first-load-performance** (app routes), **FR-stripe-checkout** (packs). Closest rules considered: FR-welcome-onboarding-fallbacks (signed-in welcome page, not public), FR-character-builder-guest (builder and guest sheet only, no marketing or SEO pages), FR-i18n-navigation (internal links only); none owns public pages, domain or indexing. Out of scope: D&D 2024 rules, other languages, comparison pages naming a competitor (decision 2026-12-09: no offensive competition), a blog or guides maintained by hand (decision 2026-12-10: the site is refreshed by the app releases, not by editorial publishing).
 
 ### Domain and routes
-- Every page is served on `https://chariot.tools`; `www.chariot.tools` and `app.chariot.tools` redirect with `301` to the same path on `chariot.tools` (query kept), so existing links and printed QR codes keep working.
-- Public routes (no account, no Keycloak at load): `/{locale}` (home), `/{locale}/TOU`, `/{locale}/TOS`, `/{locale}/privacyPolicy`, `/{locale}/legalNotice`, the builder landing pages, class pages, race pages, the PDF sheet page and the guides (below), plus the guest routes of **FR-character-builder-guest**.
+- Every page is served on `https://chariot.tools`; `www.chariot.tools` and `app.chariot.tools` redirect with `301` to the same path on `chariot.tools` (query kept, Traefik router of the web service), so existing links and printed QR codes keep working.
+- Public routes (no account, no Keycloak at load): `/{locale}` (home), `/{locale}/TOU`, `/{locale}/TOS`, `/{locale}/privacyPolicy`, `/{locale}/legalNotice`, the builder landing pages (below), plus the guest routes of **FR-character-builder-guest**.
 - `/{locale}` is the public home page; signed-in users reach the app through `/{locale}/welcome` (Keycloak return, **FR-post-auth-navigation** unchanged) and through the home page action « Ouvrir Chariot ».
 - Every other route keeps its current access rules (login required).
 
@@ -7753,45 +7754,48 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Public pages MUST NOT initialize Keycloak at load (neither `login-required` nor `check-sso`, **FR-web-first-load-performance**). Keycloak code is loaded only when the visitor uses « Se connecter » / « Créer mon compte ».
 - A non-sensitive hint cookie (`chariot_signed_in=1`, no token nor personal data, same lifetime as the SSO session, removed on logout) is set by the app after login; with it, the public header shows « Ouvrir Chariot » (link to `/{locale}/welcome`) in place of « Se connecter ». The hint never grants access: the app still authenticates normally.
 - Login started from a public page returns to `/{locale}/welcome`, except a pack purchase which returns to the checkout (below).
+- No flow of the app sends a signed-in user to `/{locale}` by accident: the app's error page « Accueil », the Keycloak return and the e-mail verification link (**FR-user-email-verification**, Link landing) land on `/{locale}/welcome`; a cancelled Stripe Checkout returns to the public home page. Only logout lands on `/{locale}` on purpose.
 
 ### Home page (`/{locale}`)
 - Section order (carries FR-lp-conversion-flow over, builder first):
-  1. Hero: value proposition centred on the character sheet; **primary action « Crée ta fiche D&D 5e — sans compte »** (opens the builder); secondary action « Créer mon compte » with the free first Wheel copy (decision 2026-12-09, replaces FR-lp-primary-cta).
-  2. Builder strengths: no account, PDF with a QR code, sheet found again and editable, saved to an account in one click.
-  3. Credibility strip.
-  4. « Tout Chariot » : the other features (campaigns, live sessions, combat and initiative, Codex, NPC statblocks) shown as locked cards « Disponible avec un compte gratuit », each with a screenshot from the showcase assets; they do not open the app.
-  5. Product showcase carousel (FR-lp-showcase-carousel carried over; its decorative address shows `https://chariot.tools`).
-  6. Persona split (GM / Player).
-  7. Wheels explanation, then packs pricing.
-  8. FAQ.
-  9. Final call to action (builder first, account second).
-- Monetization sections MUST NOT appear before the showcase.
+  1. Hero: value proposition covering **all of Chariot**, not the builder alone: the `h1` speaks of the whole game (« Tout pour tes parties de D&D 5e »), the line under it names character sheets, initiative and combat, live sessions, for players and the GM, so a visitor who came for the GM tools (initiative, sessions) sees them at once (decision 2026-12-10, replaces « centred on the character sheet, main query in the `h1` »: the query « fiche de personnage D&D 5e » stays in the home `<title>` and is owned by the builder landing pages); **primary action « Créer ma fiche »** (opens the builder); secondary action « Créer mon compte gratuit »; one short line under the actions says the builder can be tried without an account and the account is free with the first Wheel offered. « Sans compte » is not the headline argument: the account is the goal (decision 2026-12-10, refines 2026-12-09, replaces FR-lp-primary-cta).
+  2. Credibility strip.
+  3. Key features, one section (decision 2026-12-10: merges the former « Encore plus avec un compte gratuit » cards and the showcase carousel, which repeated each other): a list of the key features, in this order: character builder, character sheets and statblocks, live sessions, combat and initiative, community library (decision 2026-12-10: the builder joins the list and its former « Une fiche D&D 5e complète en quelques minutes » section is removed; campaigns / groups / NPCs leave the list). They show as a row of tabs (a dot in the feature's color and the title, no number since the features are not steps, no icon) above the panel (decision 2026-12-10). Choosing one shows its screenshot in the decorative browser frame (address `https://chariot.tools`), or a typographic stand-in (its title over a bar in its color) when it has no screenshot, with three key point cards (short title + one sentence, no icon): from `lg` the cards stack **left** of the image, below `lg` they come under it (decision 2026-12-10). No icon tile on the public home page (decision 2026-12-10: colored icon tiles read as generated). The public site says « librairie communautaire » (« community library », « biblioteca comunitaria »), the name the app shows, never « Codex », which visitors do not understand (decision 2026-12-10). Keyboard: arrow keys, Home and End move between features (tabs pattern). Autoplay (decision 2026-12-10, replaces « No autoplay »): the selected feature moves to the next one every 5 seconds, looping, only while the section is on screen; it pauses while the pointer is over the section or focus is inside it, stops for good once the visitor chooses a feature, never runs with `prefers-reduced-motion: reduce`, and a visible pause / play button (accessible name per state) controls it (WCAG 2.2.2). Autoplay never moves focus. The account condition is said once in the section text, with one secondary action « Créer mon compte gratuit »; nothing opens the app.
+  4. Persona split (GM / Player).
+  5. Wheels explanation, then packs pricing.
+  6. What's new: a release notes viewer laid out as the app « What's new » popup (**FR-release-notes**, shared component): a side panel lists every release note of the locale, newest first (version, date, the latest one marked), and the selected note shows its title, date and all its highlights; below `sm` a version select replaces the side panel. The latest note is selected by default and rendered on the server, so the visible home content changes with every release; choosing another version swaps the note in place, without reload. No link to the « What's new » page under it: the viewer is self-sufficient (decision 2026-12-10, replaces « latest note, first 3 highlights »). It keeps the popup's behavior but takes the public page styles: version list as rounded items without the popup's side bar or frame, the note in a `bg-card` card with soft border, highlights marked with a small colored dot (decision 2026-12-10).
+  7. FAQ.
+  8. Final call to action (builder first, account second).
+- Monetization sections MUST NOT appear before the key features section.
 - Pack purchase: the pack action opens the app checkout `/{locale}/checkout` with the pack preselected; the checkout requires login and resumes after it (replaces FR-lp-checkout-auth-gate and FR-lp-auth-redirect: no auth modal on the home page).
 
 ### SEO pages
-- **Builder landing pages**, one per locale with a translated slug: `/fr/creer-fiche-personnage-dnd-5e`, `/en/dnd-5e-character-builder`, `/es/crear-hoja-de-personaje-dnd-5e`. Content: heading and introduction targeting the main queries of the locale, call to action to the builder, strengths, the creation steps, an example sheet visual, FAQ, links to class and race pages and guides.
-- **Class pages** (12) and **race pages** (9), per locale, with translated slugs (e.g. `/fr/classes-dnd-5e/paladin`, `/en/dnd-5e-classes/paladin`, `/es/clases-dnd-5e/paladin`; same pattern for races). Content generated from the default published ruleset data restricted to SRD 5.1 entries (summary, hit die, primary abilities, proficiencies, level 1 features, subclass or subrace names) plus an editorial paragraph; call to action « Créer un {class} » opening the builder pre-selected (**FR-ruleset-character-builder**, Pre-selection by URL); index pages list them.
-- **PDF sheet page** per locale (« Fiche de personnage D&D 5e PDF »): download of a blank sheet and the builder as the automatic way to fill it.
-- **Guides** per locale (5): creating a D&D 5e character, ability scores, point buy, choosing a class, filling the character sheet; each links to the builder.
-- Editorial text is written in the 3 locales and reviewed before publication; ruleset-derived text follows the ruleset translations. Only SRD 5.1 content is published; the CC-BY-4.0 attribution of the SRD is shown in the legal notice and on class and race pages.
+- **Builder landing pages**, one per locale with a translated slug: `/fr/creer-fiche-personnage-dnd-5e`, `/en/dnd-5e-character-builder`, `/es/crear-hoja-de-personaje-dnd-5e`. Content: heading and introduction targeting the main queries of the locale, call to action to the builder, strengths, the creation steps, an example sheet visual, FAQ.
+- **No catalog, PDF or « What's new » page** (decision 2026-12-10: the site is the home page plus the builder landing pages): the class and race pages and their index, the PDF sheet page and the « What's new » page are removed; the release notes are read in the home page viewer (section 7). These pages were never served in production, so their URLs get no redirect: they fall into the app's not-found handling like any unknown path (`noindex`).
+- Editorial text is written in the 3 locales and reviewed before publication; ruleset-derived text follows the ruleset translations. Only SRD 5.1 content is published; the CC-BY-4.0 attribution of the SRD is shown in the footer of every public page.
 - Content MUST NOT name or compare a competitor.
+- **Translated slugs across locales**: a builder landing page reached with another locale's slug (e.g. `/en/creer-fiche-personnage-dnd-5e`) is permanently redirected (`308`) to the same page in the URL's locale (`/en/dnd-5e-character-builder`); the language switcher goes straight to the translated page. An unknown slug still answers `404`.
+- **One target query per page**: the home page targets the brand and the tool as a whole (sheets, campaigns, combat, sessions); the builder landing page owns the « create a free D&D 5e character sheet without an account » query. Their titles and descriptions stay distinct.
 
 ### Indexing
-- Every public page has a locale-specific title and description, a self-referencing canonical on `https://chariot.tools`, `hreflang` alternates for `fr`, `en`, `es` and `x-default` (`fr`), Open Graph / Twitter images per locale.
-- `sitemap.xml` lists every public page of every locale with its alternates; `robots.txt` allows the public pages and points to the sitemap on `https://chariot.tools`.
-- Structured data (JSON-LD): `Organization`, `WebSite`, `SoftwareApplication` on the home page; `WebApplication`, `HowTo` and `FAQPage` on the builder landing pages; `BreadcrumbList` on class, race and guide pages; FAQ structured data matches the visible FAQ (carries FR-lp-seo-faq-sync over).
+- Every public page has a locale-specific title and description, a self-referencing canonical on `https://chariot.tools`, `hreflang` alternates for `fr`, `en`, `es` and `x-default` (`en`, the locale `/` serves when the visitor states no language), Open Graph / Twitter images titled with the page's own title (SEO pages; the home and legal pages keep the locale card). The not found page has a localized title (« Page introuvable | Chariot ») and is `noindex`.
+- `sitemap.xml` lists every public page of every locale with its alternates and a real `lastmod`, never the build date: the pages that describe the app (home, builder landing pages) take the date of the latest release note (**FR-release-notes**), so each release moves them; legal pages keep the date of their last editorial change; `robots.txt` allows the public pages and points to the sitemap on `https://chariot.tools`.
+- Titles stay within 60 characters and descriptions within 160 (brand at the end of the title); legal pages have their own short description.
+- `hreflang` is declared only in the page (`<link rel="alternate">`) and the sitemap: no `Link` hreflang header. Public responses set no cookie, so the CDN can cache them.
+- Structured data (JSON-LD): `Organization`, `WebSite`, `SoftwareApplication` on the home page; `WebApplication`, `HowTo` and `FAQPage` on the builder landing pages; FAQ structured data matches the visible FAQ (carries FR-lp-seo-faq-sync over).
 - App pages and guest sheet pages send `noindex` (meta robots) and are not in the sitemap; the builder route itself is `noindex` (its landing pages are the indexed entry).
 - `llms.txt` at the root summarizes the public pages for AI assistants.
-- Public pages are cacheable by the CDN (`s-maxage`, revalidated on deploy); app pages keep `no-store`.
+- Public pages are cacheable by the CDN (`s-maxage`): public pages are rebuilt on deploy; app pages keep `no-store`. The integration environment's `robots.txt` disallows everything.
 
 ### Performance and accessibility
 - Public pages are rendered on the server; their initial JS MUST NOT contain Keycloak, the Redux store, the authenticated shell or the builder; images are optimized (AVIF/WebP, sized).
 - Target: good Core Web Vitals on mobile (LCP < 2.5 s, CLS < 0.1, INP < 200 ms) for the home page and landing pages.
-- Accessibility (WCAG 2.1 AA): one `h1` per page, landmarks, skip link, visible focus, keyboard-operable carousel and FAQ, `prefers-reduced-motion` respected, locked feature cards announced as such.
+- Accessibility (WCAG 2.1 AA): one `h1` per page, landmarks, skip link, visible focus, keyboard-operable carousel and FAQ, `prefers-reduced-motion` respected.
+- **One design system with the app**: public pages load the app stylesheet (tokens of `docs/design.md`) and use the app's shared components (`components/ui`: Button, Card, Accordion, Select, Sheet); buttons follow **FR-frontend-button-system** (main calls to action `primary` white, alternatives `secondary`, GM / Player selector as a segmented toggle). Only the public motion (reveal, hero, carousel) is specific to the public pages.
 
 ### Analytics (carries FR-lp-analytics and FR-lp-analytics-consent-lifecycle over)
-- PostHog (EU) only after explicit consent; same banner, expiry (refusal 6 months, acceptance 13 months), « Préférences cookies » link in the footer, masking of inputs, nothing loaded before consent.
-- The consent covers the public pages and the app (one domain, one choice).
+- PostHog (EU) only after explicit consent; same banner, expiry (refusal 6 months, acceptance 13 months), « Préférences cookies » link in the footer, masking of inputs, nothing loaded before consent (the PostHog library itself is fetched on demand, never in the initial bundle of the public pages).
+- The consent covers the public pages and the app (one domain, one choice): the app sends the builder funnel events only when the visitor accepted on a public page, loads PostHog on demand, and shows no banner of its own.
 - Funnel events: `public_page_viewed` (page type, locale), `builder_cta_clicked` (location), `builder_started`, `builder_summary_reached`, `guest_pdf_downloaded`, `guest_sign_in_clicked`, `guest_sheet_saved`, `register_cta_clicked`, `pack_cta_clicked`; plus the former LP events (`section_viewed`, `faq_item_expanded`, `showcase_slide_viewed`, `persona_selected`). No guest token, sheet content or personal data in event properties.
 
 **Prohibitions**:
@@ -7802,25 +7806,31 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Tracking before consent.
 
 **Tests**:
-- Nominal (home): `/fr` without a session renders the home page server-side (title, `h1`, hero action « Crée ta fiche D&D 5e — sans compte » linking to the builder), no Keycloak request is made at load.
+- Nominal (home): `/fr` without a session renders the home page server-side (title, `h1`, hero action « Créer ma fiche » linking to the builder), no Keycloak request is made at load.
 - Nominal (hint): with `chariot_signed_in=1`, the header shows « Ouvrir Chariot » linking to `/fr/welcome`; without it, « Se connecter ».
-- Nominal (SEO): each public page has its canonical on `https://chariot.tools`, the 3 `hreflang` plus `x-default`, and appears in `sitemap.xml` with its alternates; `robots.txt` points to `https://chariot.tools/sitemap.xml`.
+- Nominal (SEO): each public page has its canonical on `https://chariot.tools`, the 3 `hreflang` plus `x-default` (English page), and appears in `sitemap.xml` with its alternates and `lastmod`; `robots.txt` points to `https://chariot.tools/sitemap.xml`; a public response carries no `Link` header and no `Set-Cookie`.
 - Nominal (landing): `/es/crear-hoja-de-personaje-dnd-5e` renders in Spanish with `HowTo` and `FAQPage` JSON-LD matching the visible FAQ.
-- Nominal (class): `/fr/classes-dnd-5e/paladin` shows the paladin data from the ruleset and its action opens `/fr/characters/new/builder?class=paladin`.
 - Edge (redirect): `https://app.chariot.tools/fr/characters/guest/{token}?x=1` answers `301` to `https://chariot.tools/fr/characters/guest/{token}?x=1`.
 - Edge (noindex): `/fr/welcome`, `/fr/characters/new/builder` and `/fr/characters/guest/{token}` carry `noindex` and are absent from the sitemap.
 - Edge (pack): a pack action on the home page opens `/fr/checkout` with the pack preselected; without a session it goes through login and comes back to the checkout.
-- Failure (unknown page): an unknown class slug answers `404` with the not found page (not indexed).
+- Failure (unknown page): an unknown path, including a former class, race, PDF or « What's new » URL (`/fr/classes-dnd-5e/paladin`, `/fr/nouveautes`), is not a public page: no public redirect applies and the response carries `noindex`.
+- Nominal (translated slug): `/en/creer-fiche-personnage-dnd-5e` answers `308` to `/en/dnd-5e-character-builder`; switching to Spanish on `/fr/creer-fiche-personnage-dnd-5e` opens `/es/crear-hoja-de-personaje-dnd-5e`; edge: a former guide URL (`/en/dnd-5e-guides/…`) answers `404`.
 - Failure (consent): refusing the banner loads no PostHog script, request, cookie or storage entry; withdrawing removes them.
+- Nominal (home features): `/fr` shows one key features section listing, in order, character builder, sheets, sessions, combat and the community library (no campaigns tab, no « Codex » wording, no separate builder section); choosing « Combats et initiative » shows the combat screenshot and its three key point cards (title + sentence), marked `aria-selected`; edge: a feature without screenshot shows its key point cards and a typographic stand-in (title + colored bar), never an empty frame, and ArrowDown on the last feature moves to the first; guard: no icon tile in the tabs, the cards or the stand-in; the hero `h1` names the whole game, not the builder alone.
+- Autoplay (home features): on screen, the selection moves to the next feature after 5 s and loops from the last to the first; edge: pointer over or focus inside the section pauses it, choosing a feature stops it for good, the pause button toggles it; guard: with `prefers-reduced-motion: reduce` nothing moves.
+- Nominal (home what's new): `/fr` server-renders the latest release note selected (title, date, every highlight) beside a version panel listing every note, newest first, before the FAQ, without a link to `/fr/nouveautes`; choosing another version in the panel shows its title, date and highlights without reload and marks it `aria-current`; edge: below `sm` the panel is replaced by a labelled version select; failure guard: no release note → no section.
+- Edge (social card): the Paladin page's `og:image` is its own card, titled with the page title; the home page keeps the locale card.
+- Nominal (redirects): the verification e-mail link and the Keycloak return land on `/{locale}/welcome`, not on the public home page.
 - Performance: a production build report shows no Keycloak, Redux or shell module in the initial chunks of the public routes.
 - Accessibility: keyboard path through the home page (skip link, hero actions, carousel controls, FAQ), one `h1` per public page, axe check without serious violation.
 
 **References**:
-- `services/web/client/src/app/[locale]/page.tsx` and the public routes under `services/web/client/src/app/[locale]/`
-- `services/web/client/src/app/sitemap.ts`, `services/web/client/src/app/robots.ts`
-- `services/web/client/src/lib/seo/`
-- `services/web/client/src/components/public/`
-- `services/web/client/src/middleware.ts`
-- `services/sso/keycloak/realm-export.prod.json`
+- `services/web/client/src/app/(public)/[locale]/` (home, legal pages, SEO pages; one folder per translated slug), `services/web/client/src/app/(app)/[locale]/` (app, `noindex`)
+- `services/web/client/src/app/sitemap.ts`, `services/web/client/src/app/robots.ts`, `services/web/client/public/llms.txt`
+- `services/web/client/src/lib/public/` (`seo.ts`, `publicRoutes.ts`, `authLinks.ts`, `rulesetContent.ts`), `services/web/client/src/content/public/` (editorial text)
+- `services/web/client/src/components/public/`, `services/web/client/src/lib/analytics/funnel.ts`
+- `services/web/client/src/proxy.ts`, `services/web/client/src/providers/KeycloakProvider.tsx` (hint cookie, `?auth=register`)
+- `services/web/compose.prod.yml` (legacy domain redirects), `services/sso/keycloak/realm-export.prod.json`
 - `services/payment/api/src/resources/stripe/stripe.service.ts`
-- `docs/functional-rules.md` — FR-character-builder-guest, FR-ruleset-character-builder, FR-web-first-load-performance, FR-post-auth-navigation, FR-stripe-checkout, FR-i18n-navigation
+- `services/web/client/src/data/release-notes/` (« What's new » content and `lastmod`), `services/web/client/src/content/public/contentDates.ts`
+- `docs/functional-rules.md` — FR-release-notes, FR-character-builder-guest, FR-ruleset-character-builder, FR-web-first-load-performance, FR-post-auth-navigation, FR-stripe-checkout, FR-i18n-navigation

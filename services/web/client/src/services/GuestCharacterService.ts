@@ -9,6 +9,7 @@ import type { BuilderAnswers } from "@/lib/rulesetEngine/types";
  */
 
 export const GUEST_TOKEN_HEADER = "X-Guest-Token";
+export const TURNSTILE_TOKEN_HEADER = "X-Turnstile-Token";
 
 export type GuestCharacterSheet = Omit<Player, "_id" | "createdBy" | "groups" | "avatar">;
 
@@ -40,8 +41,16 @@ export function guestSheetAsPlayer(sheet: GuestCharacterSheet): Player {
 }
 
 class GuestCharacterService {
-  async create(draft: Partial<Player>): Promise<UnsavedGuestCharacter & { token: string }> {
-    const response = await apiClient().post<ApiResponse<UnsavedGuestCharacter & { token: string }>>(BASE_PATH, draft);
+  /** `humanToken`: Cloudflare Turnstile token, required by the API when it has a secret key (Anti-abuse). */
+  async create(
+    draft: Partial<Player>,
+    humanToken: string | null = null,
+  ): Promise<UnsavedGuestCharacter & { token: string }> {
+    const response = await apiClient().post<ApiResponse<UnsavedGuestCharacter & { token: string }>>(
+      BASE_PATH,
+      draft,
+      humanToken ? { headers: { [TURNSTILE_TOKEN_HEADER]: humanToken } } : undefined,
+    );
     return response.data.data;
   }
 

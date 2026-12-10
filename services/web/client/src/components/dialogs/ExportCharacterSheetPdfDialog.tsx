@@ -4,7 +4,7 @@
 
 import * as React from "react";
 import { AlertCircle, CloudUpload, FileDown, Loader2, Moon, Sun } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { NPC, Player } from "@/types/character";
 import {
   Dialog,
@@ -19,6 +19,7 @@ import { useCharacterSheetPdfExport, type CharacterSheetPdfTarget } from "@/hook
 import type { CharacterSheetPdfTheme } from "@/lib/characterSheetPdf/themes";
 import { cn } from "@/lib/utils";
 import { readAppliedTheme } from "@/lib/theme";
+import { TurnstileWidget, type TurnstileHandle } from "@/components/guest/TurnstileWidget";
 
 interface ExportCharacterSheetPdfDialogProps {
   character: Player | NPC | null;
@@ -28,9 +29,10 @@ interface ExportCharacterSheetPdfDialogProps {
   playerName?: string;
   /**
    * Guest sheet (FR-character-builder-guest): stores the sheet before the PDF and returns the sheet and the page its
-   * QR code opens. When it fails, no PDF is generated and the dialog offers to retry.
+   * QR code opens. When it fails, no PDF is generated and the dialog offers to retry. It receives the Turnstile token
+   * of the dialog (`null` without a site key), required by the API to create a guest sheet (Anti-abuse).
    */
-  prepareExport?: () => Promise<{ character: Player; target: CharacterSheetPdfTarget }>;
+  prepareExport?: (humanToken: string | null) => Promise<{ character: Player; target: CharacterSheetPdfTarget }>;
   /** Short note shown above the actions (e.g. the guest sheet is saved online by the download). */
   notice?: string;
   /** Called once the PDF is downloaded. */
@@ -48,6 +50,8 @@ export function ExportCharacterSheetPdfDialog({
   onExported,
 }: ExportCharacterSheetPdfDialogProps) {
   const t = useTranslations("characterDetail.pdfExport");
+  const locale = useLocale();
+  const turnstile = React.useRef<TurnstileHandle>(null);
   const [theme, setTheme] = React.useState<CharacterSheetPdfTheme>("dark");
   const { exportSheet, isExporting } = useCharacterSheetPdfExport({ sessionCode, playerName });
   const [isPreparing, setIsPreparing] = React.useState(false);
@@ -69,7 +73,7 @@ export function ExportCharacterSheetPdfDialog({
       setPrepareFailed(false);
       let prepared: Awaited<ReturnType<typeof prepareExport>>;
       try {
-        prepared = await prepareExport();
+        prepared = await prepareExport((await turnstile.current?.takeToken()) ?? null);
       } catch {
         // No PDF whose QR code leads nowhere (FR-character-builder-guest).
         setPrepareFailed(true);
@@ -159,6 +163,13 @@ export function ExportCharacterSheetPdfDialog({
             />
             <span>{notice}</span>
           </p>
+        ) : null}
+
+        {prepareExport && open ? (
+          <TurnstileWidget
+            ref={turnstile}
+            locale={locale}
+          />
         ) : null}
 
         {prepareFailed ? (

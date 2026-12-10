@@ -18,6 +18,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { takeBuilderReturnPath } from "@/lib/characterBuilder/builderReturn";
 import { takeBuilderPhoto } from "@/lib/characterBuilder/builderPhoto";
 import guestCharacterService, { guestErrorStatus } from "@/services/GuestCharacterService";
+import { trackFunnel } from "@/lib/analytics/funnel";
 import { loadPendingGuestSave, savePendingGuestSave } from "@/lib/guest/guestCharacterStorage";
 import { useBuilderPhotoState } from "@/hooks/useBuilderPhotoState";
 import { MediaAvatarUpload } from "@/components/media/MediaAvatarUpload";
@@ -120,6 +121,7 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
             try {
               const created = await guestCharacterService.saveToAccount(pendingGuestToken, data);
               savePendingGuestSave(window.sessionStorage, null);
+              trackFunnel("guest_sheet_saved");
               return created;
             } catch (error) {
               const status = guestErrorStatus(error);

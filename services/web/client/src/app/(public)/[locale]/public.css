@@ -1,0 +1,121 @@
+/*
+ * Public pages (FR-public-site): the app design system (tokens, Tailwind theme, base layer) comes from the app
+ * stylesheet, so the public pages and the app share one look (docs/design.md); this file only adds the
+ * public pages' own motion and layout helpers.
+ */
+@import "../../(app)/[locale]/globals.css";
+
+/*
+  Extra CTA clearance on 4K-class viewports only.
+  !important beats lg:translate-y-* (utilities win over unlayered rules otherwise).
+  ≥2560 CSS width, or ≥1920 with DPR ≥1.5 (scaled 4K / Retina).
+*/
+@media (min-width: 2560px), (min-width: 1920px) and (min-resolution: 1.5dppx) {
+  .hero-content-lift {
+    transform: translateY(-0.5rem) !important;
+    z-index: 20;
+  }
+}
+
+@layer utilities {
+  .border-red {
+    border-color: var(--red);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-d1 { transition-delay: 0.12s; }
+.reveal-d2 { transition-delay: 0.24s; }
+.reveal-d3 { transition-delay: 0.36s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ─── Hero entrance animation (above-fold) ─── */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate {
+  animation: hero-in 0.7s ease both;
+}
+
+.hero-animate-delay-1 {
+  animation: hero-in 0.7s 0.15s ease both;
+}
+
+.hero-animate-delay-2 {
+  animation: hero-in 0.7s 0.3s ease both;
+}
+
+/* ─── Showcase carousel slide fade ─── */
+@keyframes showcase-carousel-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.showcase-carousel-fade {
+  animation: showcase-carousel-in 0.45s ease both;
+}
+
+/* Key features autoplay: progress of the selected tab, same length as FEATURE_AUTOPLAY_MS (FR-public-site). */
+@keyframes feature-autoplay-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.feature-autoplay-progress {
+  animation: feature-autoplay-progress 5s linear both;
+}
+
+/* react-chrome-mockup: force fluid width; content pane follows screenshot aspect */
+.showcase-chrome-frame > div {
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
+}
+
+.showcase-chrome-frame > div > div:last-child {
+  flex: 0 0 auto !important;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-animate,
+  .hero-animate-delay-1,
+  .hero-animate-delay-2,
+  .showcase-carousel-fade,
+  .feature-autoplay-progress {
+    animation: none;
+  }
+}
