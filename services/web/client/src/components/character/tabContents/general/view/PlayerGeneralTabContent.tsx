@@ -24,6 +24,7 @@ import CharacterService from "@/services/CharacterService";
 import { toast } from "react-toastify";
 import SensesSection from "@/components/character/tabContents/general/shared/SensesSection";
 import ProficiencyValue from "@/components/character/tabContents/general/shared/ProficiencyValue";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface PlayerGeneralTabContentProps {
   player: Player;
@@ -70,22 +71,25 @@ export default function PlayerGeneralTabContent({
           facts={[
             {
               key: "race",
+              help: "race",
               label: t("raceLabel"),
               value: player?.profile?.race,
               secondary: player?.profile?.subrace,
             },
             {
               key: "level",
+              help: "level",
               label: t("levelLabel"),
               value: player?.progression?.level ?? 0,
               secondary: `${player?.progression?.experience ?? 0} XP`,
             },
             {
               key: "alignment",
+              help: "alignment",
               label: tPlayer("alignment"),
               value: player?.profile?.alignment ? tAlignment(player.profile.alignment) : undefined,
             },
-            { key: "background", label: t("background"), value: player?.profile?.history },
+            { key: "background", label: t("background"), value: player?.profile?.history, help: "background" },
           ]}
           classes={(player?.class ?? []).map((c) => ({ name: tClass(c.name), level: c.level, subclass: c.subclass }))}
         />
@@ -100,6 +104,12 @@ export default function PlayerGeneralTabContent({
         <GeneralTile
           headingId="passive-perception-heading"
           title={t("passivePerception")}
+          titleHelp={
+            <CharacterFieldHelp
+              field="passivePerception"
+              label={t("passivePerception")}
+            />
+          }
           accentColor={accentColor}
           className={SLOTS.tile}>
           <p
@@ -112,6 +122,12 @@ export default function PlayerGeneralTabContent({
         <GeneralTile
           headingId="inspiration-heading"
           title={t("inspiration")}
+          titleHelp={
+            <CharacterFieldHelp
+              field="inspiration"
+              label={t("inspiration")}
+            />
+          }
           accentColor={accentColor}
           className={SLOTS.tile}>
           {isSessionLaunched ? (
@@ -156,6 +172,12 @@ export default function PlayerGeneralTabContent({
         <GeneralTile
           headingId="exhaustion-heading"
           title={t("exhaustion")}
+          titleHelp={
+            <CharacterFieldHelp
+              field="exhaustion"
+              label={t("exhaustion")}
+            />
+          }
           accentColor={accentColor}
           className={SLOTS.tile}>
           <InfoTooltip
@@ -173,6 +195,12 @@ export default function PlayerGeneralTabContent({
         <GeneralTile
           headingId="proficiency-bonus-heading"
           title={t("proficiencyBonus")}
+          titleHelp={
+            <CharacterFieldHelp
+              field="proficiencyBonus"
+              label={t("proficiencyBonus")}
+            />
+          }
           accentColor={accentColor}
           className={SLOTS.tile}>
           <p
@@ -185,6 +213,12 @@ export default function PlayerGeneralTabContent({
         <GeneralSectionCard
           headingId="skills-heading"
           title={t("skills")}
+          titleHelp={
+            <CharacterFieldHelp
+              field="skills"
+              label={t("skills")}
+            />
+          }
           accentColor={accentColor}
           className={SLOTS.skills}>
           <Skills
@@ -202,6 +236,12 @@ export default function PlayerGeneralTabContent({
         <GeneralSectionCard
           headingId="saving-throws-heading"
           title={t("savingThrows")}
+          titleHelp={
+            <CharacterFieldHelp
+              field="savingThrows"
+              label={t("savingThrows")}
+            />
+          }
           accentColor={accentColor}
           className={SLOTS.savingThrows}>
           <div
@@ -223,6 +263,12 @@ export default function PlayerGeneralTabContent({
           abilities={player.abilities}
           accentColor={accentColor}
           title={t("characterAbilities")}
+          titleHelp={
+            <CharacterFieldHelp
+              field="abilitiesAndTraits"
+              label={t("characterAbilities")}
+            />
+          }
           headingId="abilities-heading"
           boundedList
           boundedClassName={GENERAL_ABILITIES_LIST_MAX_HEIGHT_CLASS}
@@ -239,7 +285,14 @@ export default function PlayerGeneralTabContent({
           className={SLOTS.proficiencies}>
           <dl className="grid flex-1 content-start gap-x-6 gap-y-3 @lg:grid-cols-2 @4xl:grid-cols-3">
             <div className="flex flex-col">
-              <dt className="text-sm sm:text-base font-semibold">{t("languages")} :</dt>
+              <dt className="text-sm sm:text-base font-semibold">
+                {t("languages")}{" "}
+                <CharacterFieldHelp
+                  field="languages"
+                  label={t("languages")}
+                />{" "}
+                :
+              </dt>
               <dd>
                 <ProficiencyValue
                   items={player?.stats?.languages}
@@ -248,7 +301,14 @@ export default function PlayerGeneralTabContent({
               </dd>
             </div>
             <div className="flex flex-col gap-1">
-              <dt className="text-sm sm:text-base font-semibold">{t("senses")} :</dt>
+              <dt className="text-sm sm:text-base font-semibold">
+                {t("senses")}{" "}
+                <CharacterFieldHelp
+                  field="senses"
+                  label={t("senses")}
+                />{" "}
+                :
+              </dt>
               <dd>
                 <SensesSection
                   senses={player?.stats?.senses}
@@ -258,7 +318,14 @@ export default function PlayerGeneralTabContent({
               </dd>
             </div>
             <div className="flex flex-col">
-              <dt className="text-sm sm:text-base font-semibold">{t("tools")} :</dt>
+              <dt className="text-sm sm:text-base font-semibold">
+                {t("tools")}{" "}
+                <CharacterFieldHelp
+                  field="tools"
+                  label={t("tools")}
+                />{" "}
+                :
+              </dt>
               <dd>
                 <ProficiencyValue
                   items={player?.stats?.tools}
@@ -267,7 +334,14 @@ export default function PlayerGeneralTabContent({
               </dd>
             </div>
             <div className="flex flex-col">
-              <dt className="text-sm sm:text-base font-semibold">{t("weapons")} :</dt>
+              <dt className="text-sm sm:text-base font-semibold">
+                {t("weapons")}{" "}
+                <CharacterFieldHelp
+                  field="weapons"
+                  label={t("weapons")}
+                />{" "}
+                :
+              </dt>
               <dd>
                 <ProficiencyValue
                   items={player?.stats?.weapons}
@@ -276,7 +350,14 @@ export default function PlayerGeneralTabContent({
               </dd>
             </div>
             <div className="flex flex-col">
-              <dt className="text-sm sm:text-base font-semibold">{t("armors")} :</dt>
+              <dt className="text-sm sm:text-base font-semibold">
+                {t("armors")}{" "}
+                <CharacterFieldHelp
+                  field="armors"
+                  label={t("armors")}
+                />{" "}
+                :
+              </dt>
               <dd>
                 <ProficiencyValue
                   items={player?.stats?.armors}

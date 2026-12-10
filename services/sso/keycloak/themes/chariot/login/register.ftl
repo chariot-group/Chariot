@@ -138,6 +138,30 @@
                 </div>
             </div>
 
+            <#-- Character sheet field help, checked by default (FR-character-field-help). The checkbox has no
+                 name: the hidden input carries "true" / "false" so an unchecked box still sends "false"
+                 (a single-valued attribute). Without JavaScript the help simply stays on. -->
+            <div class="form-fields-row register-newsletter-row">
+                <div class="form-column">
+                    <div class="form-group register-newsletter">
+                        <input type="hidden" id="showFieldHelp" name="showFieldHelp"
+                            value="<#if (register.formData.showFieldHelp!'') == 'false'>false<#else>true</#if>"
+                        />
+                        <input type="checkbox" id="showFieldHelpChoice"
+                            <#if (register.formData.showFieldHelp!'') != 'false'>checked</#if>
+                            aria-describedby="showFieldHelp-hint"
+                            onchange="document.getElementById('showFieldHelp').value = this.checked ? 'true' : 'false';"
+                        />
+                        <div>
+                            <label for="showFieldHelpChoice">${msg('register.fieldHelp')}</label>
+                            <p id="showFieldHelp-hint" class="register-newsletter__hint">
+                                ${msg('register.fieldHelpHint')}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="form-submit">
                 <input class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonBlockClass!} ${properties.kcButtonLargeClass!}" type="submit" value="${msg('doRegister')}"/>
                     

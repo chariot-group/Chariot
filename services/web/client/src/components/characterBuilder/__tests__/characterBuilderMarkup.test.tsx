@@ -364,7 +364,10 @@ describe("character builder ability table — FR-ruleset-character-builder (Fiel
     );
 
     expect(html).toContain('<th scope="col"');
-    expect(html).toMatch(/<th scope="row"[^>]*>.*?<span[^>]*>strength<\/span><\/th>.*?\+1<\/td>.*?>16<\/td>/);
+    // The ability name is followed by its sheet help (FR-character-field-help).
+    expect(html).toMatch(
+      /<th scope="row"[^>]*>.*?<span[^>]*>strength<\/span>(?:<button[^>]*data-slot="field-help"[\s\S]*?<\/button>)?<\/span><\/th>.*?\+1<\/td>.*?>16<\/td>/,
+    );
     expect(html).not.toContain('for="builder-abilities-strengthTotal"');
   });
 });
@@ -601,6 +604,20 @@ describe("character builder markup — FR-ruleset-character-builder (Placeholder
       /<input[^>]*aria-invalid="true"[^>]*placeholder="Ex. : 3"|<input[^>]*placeholder="Ex. : 3"[^>]*aria-invalid="true"/,
     );
   });
+
+  it("nominal: a field naming a sheet help shows the sheet « ? » button next to its label (FR-character-field-help)", () => {
+    const html = renderClassPage({ sheetHelp: "level" });
+
+    expect(html).toMatch(
+      /data-slot="field-help"[^>]*aria-label="Aide : [^"]+"|aria-label="Aide : [^"]+"[^>]*data-slot="field-help"/,
+    );
+    expect(html).toMatch(/aria-label="Aide : [^"]*(Level|Niveau)[^"]*"/);
+  });
+
+  it("edge: without sheetHelp, or with an unknown one, no help button is shown", () => {
+    expect(renderClassPage({})).not.toContain('data-slot="field-help"');
+    expect(renderClassPage({ sheetHelp: "notASheetField" })).not.toContain('data-slot="field-help"');
+  });
 });
 
 describe("character builder field widths — FR-ruleset-character-builder (Field widths)", () => {
@@ -718,7 +735,9 @@ describe("character builder racial bonus — FR-ruleset-character-builder (Abili
     );
 
     // Dwarf: constitution +2, shown while the base is still empty.
-    expect(html).toMatch(/constitution<\/span><\/th>.*?\+2<\/td>/);
+    expect(html).toMatch(
+      /constitution<\/span>(?:<button[^>]*data-slot="field-help"[\s\S]*?<\/button>)?<\/span><\/th>.*?\+2<\/td>/,
+    );
   });
 });
 

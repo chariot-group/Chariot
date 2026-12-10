@@ -2,6 +2,8 @@ import { Card } from "@/components/ui/card";
 import { Character } from "@/types/character";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { abilityHelpId } from "@/lib/characterFieldHelp";
 
 interface AbilityScoresProps {
   character: Character;
@@ -22,11 +24,17 @@ export default function AbilityScores({ character, accentColor, className }: Abi
       className={cn("min-w-0 gap-3 p-4 md:px-6", className)}
       role="region"
       aria-labelledby="characteristics-heading">
-      <h2
-        id="characteristics-heading"
-        className={`text-xl sm:text-2xl font-semibold truncate ${accentColor}`}>
-        {t("characteristics")}
-      </h2>
+      <div className="flex min-w-0 items-center gap-1.5">
+        <h2
+          id="characteristics-heading"
+          className={`text-xl sm:text-2xl font-semibold truncate ${accentColor}`}>
+          {t("characteristics")}
+        </h2>
+        <CharacterFieldHelp
+          field="abilityScores"
+          label={t("characteristics")}
+        />
+      </div>
       <div
         className="grid flex-1 content-evenly grid-cols-3 gap-x-2 gap-y-3"
         role="list"
@@ -42,8 +50,16 @@ export default function AbilityScores({ character, accentColor, className }: Abi
                 className="flex flex-col items-center gap-0 py-1.5 rounded-[10px] hover:bg-gray-middle-light/50 transition-colors"
                 role="listitem"
                 aria-label={`${fullName} : ${value} (${modifier})`}>
-                <span className="text-[0.65rem] font-semibold uppercase tracking-widest text-muted-foreground leading-none mb-1">
-                  {abbr}
+                <span className="mb-1 flex items-center gap-0.5">
+                  <span className="text-[0.65rem] font-semibold uppercase tracking-widest text-muted-foreground leading-none">
+                    {abbr}
+                  </span>
+                  {abilityHelpId(key) && (
+                    <CharacterFieldHelp
+                      field={abilityHelpId(key)!}
+                      label={fullName}
+                    />
+                  )}
                 </span>
                 <span className="text-2xl font-bold leading-none">{modifier}</span>
                 <span className="text-xs font-semibold text-muted-foreground leading-none mt-1">{value}</span>

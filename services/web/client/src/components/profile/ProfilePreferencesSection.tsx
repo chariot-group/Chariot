@@ -9,14 +9,11 @@ import ProfileLocaleSelectImmediate from "@/components/profile/ProfileLocaleSele
 import ProfileMeasurementUnitSelectImmediate from "@/components/profile/ProfileMeasurementUnitSelectImmediate";
 import ProfileShowBothUnitsCheckbox from "@/components/profile/ProfileShowBothUnitsCheckbox";
 import ProfileNewsletterSwitch from "@/components/profile/ProfileNewsletterSwitch";
+import ProfileFieldHelpSwitch from "@/components/profile/ProfileFieldHelpSwitch";
 import ProfileThemeSelect from "@/components/profile/ProfileThemeSelect";
 import ProfileSection from "@/components/profile/ProfileSection";
 import { useTranslations } from "next-intl";
-import {
-  getStoredUserId,
-  isReleaseNotesMuted,
-  setReleaseNotesMuted,
-} from "@/lib/releaseNotesSeen";
+import { getStoredUserId, isReleaseNotesMuted, setReleaseNotesMuted } from "@/lib/releaseNotesSeen";
 
 interface ProfilePreferencesSectionProps {
   onViewReleaseNotes?: () => void;
@@ -52,25 +49,37 @@ export default function ProfilePreferencesSection({ onViewReleaseNotes }: Profil
           <ProfileShowBothUnitsCheckbox />
         </div>
 
-        {/* Newsletter consent, changed here without the profile edit form (FR-profile-gdpr). */}
-        <div
-          role="group"
-          aria-labelledby="profile-preferences-emails"
-          className="flex flex-col gap-2.5 border-t border-border pt-4 mt-4">
-          <span
-            id="profile-preferences-emails"
-            className="text-sm font-medium">
-            {t("newsletter.sectionLabel")}
-          </span>
-          <ProfileNewsletterSwitch />
+        {/* Newsletter consent (FR-profile-gdpr) and field help display (FR-character-field-help), side
+            by side from sm, both changed here without the profile edit form. */}
+        <div className="grid grid-cols-1 gap-4 border-t border-border pt-4 mt-4 sm:grid-cols-2 sm:gap-6">
+          <div
+            role="group"
+            aria-labelledby="profile-preferences-emails"
+            className="flex flex-col gap-2.5">
+            <span
+              id="profile-preferences-emails"
+              className="text-sm font-medium">
+              {t("newsletter.sectionLabel")}
+            </span>
+            <ProfileNewsletterSwitch />
+          </div>
+          <div
+            role="group"
+            aria-labelledby="profile-preferences-character-sheet"
+            className="flex flex-col gap-2.5">
+            <span
+              id="profile-preferences-character-sheet"
+              className="text-sm font-medium">
+              {t("fieldHelp.sectionLabel")}
+            </span>
+            <ProfileFieldHelpSwitch />
+          </div>
         </div>
 
         {onViewReleaseNotes && (
           <div className="flex flex-col gap-2.5 border-t border-border pt-4 mt-4">
             <div className="flex items-center gap-3 flex-wrap">
-              <span className="text-sm font-medium">
-                {t("releaseNotes.label")}
-              </span>
+              <span className="text-sm font-medium">{t("releaseNotes.label")}</span>
               <Button
                 variant="secondary"
                 size="sm"

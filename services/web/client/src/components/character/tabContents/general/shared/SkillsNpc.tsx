@@ -1,6 +1,8 @@
 import { useTranslations } from "next-intl";
 import { SKILL_ICONS } from "@/components/character/skillIcons";
 import { Stats } from "@/types/character";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { skillHelpId } from "@/lib/characterFieldHelp";
 
 interface NpcSkillsEditProps {
   stats: Stats;
@@ -52,7 +54,15 @@ export default function NpcSkillsEdit({ stats }: NpcSkillsEditProps) {
             {/* Nom + caractéristique */}
             <div className="min-w-0 flex-1">
               <div className="min-w-0">
-                <p className="text-sm leading-tight truncate">{skillFullName}</p>
+                <div className="flex min-w-0 items-center gap-1">
+                  <p className="min-w-0 text-sm leading-tight truncate">{skillFullName}</p>
+                  {skillHelpId(key) && (
+                    <CharacterFieldHelp
+                      field={skillHelpId(key)!}
+                      label={skillFullName}
+                    />
+                  )}
+                </div>
               </div>
               <p className="text-xs text-muted-foreground leading-tight">{t(`abilities.${ability}`)}</p>
             </div>

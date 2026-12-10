@@ -14,6 +14,7 @@ import { numberAnswer, numberFieldText } from "@/lib/characterBuilder/numberDraf
 import { cn } from "@/lib/utils";
 import { textSuggestions } from "@/lib/characterBuilder/textSuggestions";
 import { RULESET_DEFAULT_LOCALE, RULESET_LOCALES, type RulesetLocale } from "@/lib/rulesetEngine/types";
+import { builderFieldHelp } from "@/components/characterBuilder/BuilderFieldHelp";
 
 const PLACEHOLDER_CLASS = "placeholder:text-muted-foreground";
 
@@ -123,15 +124,19 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
   const body = (
     <div className="flex min-w-0 flex-col gap-2">
       {/* On its own card the card title shows the label; the label stays for the control's accessible name. */}
-      <Label
-        htmlFor={domId}
-        className={embedded ? "block leading-snug text-white" : "sr-only"}>
-        {field.label}
-        <RequiredMention
-          required={field.required}
-          label={t("required")}
-        />
-      </Label>
+      <div className={embedded ? "leading-snug" : "contents"}>
+        <Label
+          htmlFor={domId}
+          className={embedded ? "inline leading-snug text-white" : "sr-only"}>
+          {field.label}
+          <RequiredMention
+            required={field.required}
+            label={t("required")}
+          />
+        </Label>
+        {/* Next to the label, outside it; on its own card the help follows the card title. */}
+        {embedded ? <> {builderFieldHelp(field)}</> : null}
+      </div>
       {control()}
       {/* Under the field, never next to it: the field keeps its width when the player types. */}
       {showSuggestion ? (
@@ -180,7 +185,8 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
   return (
     <BuilderCard
       headingId={`${domId}-title`}
-      title={field.label}>
+      title={field.label}
+      titleHelp={builderFieldHelp(field)}>
       {body}
     </BuilderCard>
   );

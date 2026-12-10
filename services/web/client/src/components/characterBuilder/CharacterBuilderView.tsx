@@ -86,7 +86,9 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
                 className="size-6 shrink-0 text-primary-light"
                 aria-hidden="true"
               />
-              {builder.isLevelUp && builder.targetLevel ? tLevelUp("title", { level: builder.targetLevel }) : t("title")}
+              {builder.isLevelUp && builder.targetLevel
+                ? tLevelUp("title", { level: builder.targetLevel })
+                : t("title")}
             </h1>
             {builder.ruleset ? (
               <p className="text-sm text-muted-foreground">
@@ -118,7 +120,9 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
       <section
         role="alert"
         className="flex flex-col items-start gap-3">
-        <p className="text-sm text-white">{tLevelUp(`unavailable.${builder.blockedReason ?? "no-ruleset"}`, { value: builder.blockedValue ?? "" })}</p>
+        <p className="text-sm text-white">
+          {tLevelUp(`unavailable.${builder.blockedReason ?? "no-ruleset"}`, { value: builder.blockedValue ?? "" })}
+        </p>
         <Button
           asChild
           variant="secondary">
@@ -305,10 +309,7 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
         className="min-w-0 flex-1 basis-0 sm:flex-none sm:basis-auto"
       />
       <div
-        className={cn(
-          "flex min-w-0 basis-0 gap-2 sm:flex-none sm:basis-auto",
-          levelUpSummary ? "flex-1" : "flex-[2]",
-        )}>
+        className={cn("flex min-w-0 basis-0 gap-2 sm:flex-none sm:basis-auto", levelUpSummary ? "flex-1" : "flex-[2]")}>
         <Button
           type="button"
           variant="secondary"

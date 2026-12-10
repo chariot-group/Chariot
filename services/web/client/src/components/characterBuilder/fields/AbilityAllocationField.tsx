@@ -28,6 +28,9 @@ import {
   standardArrayUse,
 } from "@/lib/characterBuilder/abilityAllocation";
 import type { AbilityAllocationMethod } from "@/lib/rulesetEngine/types";
+import { builderFieldHelp } from "@/components/characterBuilder/BuilderFieldHelp";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { abilityHelpId } from "@/lib/characterFieldHelp";
 
 /** Value of the « — » item that clears a score (Radix forbids an empty item value). */
 const NO_SCORE = "none";
@@ -195,6 +198,7 @@ export function AbilityAllocationField({
     <BuilderFieldFrame
       embedded={embedded}
       headingId={headingId}
+      titleHelp={builderFieldHelp(field)}
       title={
         <>
           {field.label}
@@ -331,19 +335,28 @@ export function AbilityAllocationField({
                   <th
                     scope="row"
                     className="py-2 pr-2 text-left font-medium text-white">
-                    {/* On a phone the sheet abbreviation leaves room for the base score control. */}
-                    {tAbbr.has(ability) ? (
-                      <>
-                        <span
-                          aria-hidden="true"
-                          className="sm:hidden">
-                          {tAbbr(ability)}
-                        </span>
-                        <span className="sr-only sm:not-sr-only sm:block sm:truncate">{label}</span>
-                      </>
-                    ) : (
-                      <span className="block truncate">{label}</span>
-                    )}
+                    <span className="flex min-w-0 items-center gap-1">
+                      {/* On a phone the sheet abbreviation leaves room for the base score control. */}
+                      {tAbbr.has(ability) ? (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="sm:hidden">
+                            {tAbbr(ability)}
+                          </span>
+                          <span className="sr-only sm:not-sr-only sm:block sm:truncate">{label}</span>
+                        </>
+                      ) : (
+                        <span className="block truncate">{label}</span>
+                      )}
+                      {/* Per-ability sheet help (FR-character-field-help). */}
+                      {abilityHelpId(ability) ? (
+                        <CharacterFieldHelp
+                          field={abilityHelpId(ability)!}
+                          label={label}
+                        />
+                      ) : null}
+                    </span>
                   </th>
                   <td className="py-2 pr-2">{scoreControl(ability, label)}</td>
                   <td className="py-2 text-center text-muted-foreground">{bonus ? signed(bonus) : "—"}</td>
