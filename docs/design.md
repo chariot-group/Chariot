@@ -215,6 +215,7 @@ Toggles (`aria-pressed`), never a violet fill:
 Two-state controls (FR-frontend-button-system, decision 2026-12-10):
 
 - `Switch` (`components/ui/switch.tsx`): a setting applied at once, e.g. the Profile preferences (field help, newsletter, release notes); switch first, then its label (`text-sm font-medium`), like the field help switch
+- Registration form (Keycloak theme): the newsletter and field help choices are switches too (native checkbox, `role="switch"`, same look as `Switch`)
 - `Checkbox` (`components/ui/checkbox.tsx`): an option saved with a form or confirmed in a dialog, or the selection of items in a list (tracker rows, filters, multi-select)
 - Toggle button (`aria-pressed`): toolbar filters / modes and segmented choices only (above)
 
