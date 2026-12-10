@@ -66,6 +66,17 @@ describe("sessionEndNavigation (FR-session-end-navigation)", () => {
         expect(path).toBe("/fr/campaigns/camp-1/groups/g2/characters/c9");
     });
 
+    it("edge: MJ sur la fiche d'un joueur en session est renvoyé vers sa campagne", async () => {
+        determineSpaceDestination.mockResolvedValue({ path: "/fr/campaigns/camp-1/groups/g2/characters/c9", reason: "character-in-space" });
+        const context = gmContext("/fr/characters/player-sheet");
+        expect(shouldStayOnRouteAfterSessionEnd(context)).toBe(false);
+        await expect(resolveSessionEndPath(context, dispatch, getState)).resolves.toBe("/fr/campaigns/camp-1/groups/g2/characters/c9");
+    });
+
+    it("guard: MJ sans campagne connue reste sur une fiche sans groupe", () => {
+        expect(shouldStayOnRouteAfterSessionEnd({ ...gmContext("/fr/characters/mine"), campaignId: null })).toBe(true);
+    });
+
     it("edge: MJ sur une autre campagne n'y reste pas", () => {
         expect(shouldStayOnRouteAfterSessionEnd(gmContext("/fr/campaigns/other/groups/g/characters/c"))).toBe(false);
     });
