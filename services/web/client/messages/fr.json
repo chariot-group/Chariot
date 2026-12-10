@@ -936,7 +936,9 @@
   "characterDetail": {
     "loadingSheet": "Chargement de la fiche…",
     "editCharacter": "Modifier le personnage",
+    "editCharacterShort": "Modifier",
     "exportPdf": "Exporter en PDF",
+    "exportPdfShort": "Exporter",
     "pdfExport": {
       "appName": "Chariot",
       "pageOf": "Page {page} / {total}",
