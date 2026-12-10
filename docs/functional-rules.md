@@ -3603,7 +3603,8 @@ Each initiative tracker row carries:
 - Cancelling a dialog (Escape, Cancel) or a failed deletion MUST leave the menu usable (no stuck state; on failure the confirmation stays open so the GM can retry or cancel).
 - After closing, the trigger MUST expose `aria-expanded="false"`, the rest of the page MUST no longer be hidden to assistive technologies (no leftover modal `aria-hidden`), and focus MUST land on a visible element (the trigger when it is still rendered).
 - Applies on desktop and mobile (sidebar drawer), Chrome, Firefox and Safari.
-- Tests: nominal (selection closes the menu), edge (deleting the displayed / last campaign closes it), failure (deletion error keeps the menu usable).
+- The trigger chevron follows the menu's own state only: down while closed, turned up while open, on every width (the open mobile drawer around it MUST NOT turn it).
+- Tests: nominal (selection closes the menu), edge (deleting the displayed / last campaign closes it), failure (deletion error keeps the menu usable); chevron turned only by the trigger's own open state (guard against an open ancestor such as the mobile drawer).
 
 **Truncated group names** (functional decision 2026-11-13):
 
