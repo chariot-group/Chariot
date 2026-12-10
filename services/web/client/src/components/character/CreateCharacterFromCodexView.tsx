@@ -21,7 +21,7 @@ import {
   type CodexCreateSelection,
   type CodexPreselectionKind,
 } from "@/lib/codexCharacterCreate";
-import { createCharactersFromCodexSelections } from "@/lib/codexBatchCharacterCreate";
+import { createCharactersFromCodexSelectionsSettled } from "@/lib/codexBatchCharacterCreate";
 import { upsertCharacterWithoutGroup, upsertPlayerSpaceNpc } from "@/store/slices/characterSlice";
 import { addCharacterToGroup } from "@/store/slices/groupSlice";
 import { isPlayer } from "@/utils/global.utils";
@@ -138,13 +138,19 @@ function CreateCharacterFromCodexContent() {
     if (selections.length === 0) return;
     setBatchCreateInProgress(true);
     try {
-      const created = await createCharactersFromCodexSelections(
+      // Settled: one failed copy does not stop the others (FR-codex-search-filters — Quantity).
+      const { created, failedCount } = await createCharactersFromCodexSelectionsSettled(
         selections,
         { groupId: context?.groupId, linkedPlayerId },
         tZod,
       );
+      if (created.length === 0) {
+        toast.error(tDialog("batchCreateError"));
+        return;
+      }
       created.forEach(syncCreatedCharacterInStore);
       toast.success(tDialog("batchCreateSuccess", { count: created.length }));
+      if (failedCount > 0) toast.error(tDialog("batchCreatePartialError", { count: failedCount }));
       isClosingRef.current = true;
       dispatch(clearCodexDrafts());
       setOpenMobile(false);
