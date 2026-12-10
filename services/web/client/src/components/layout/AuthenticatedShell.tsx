@@ -13,6 +13,7 @@ import SessionCharacterSyncClientDynamic from "@/components/SessionCharacterSync
 import SessionLobbyDialogDynamic from "@/components/dialogs/SessionLobbyDialogDynamic";
 import SessionJoinParamListener from "@/components/SessionJoinParamListener";
 import EmailValidatedParamListener from "@/components/EmailValidatedParamListener";
+import SpaceRouteSync from "@/components/SpaceRouteSync";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import AppSidebar from "@/components/layout/Sidebar";
 import Header from "@/components/layout/Header";
@@ -37,6 +38,7 @@ export default function AuthenticatedShell({ children }: AuthenticatedShellProps
       <Suspense>
         <SessionJoinParamListener />
         <EmailValidatedParamListener />
+        <SpaceRouteSync />
       </Suspense>
       <SidebarProvider className="h-dvh min-h-0 overflow-hidden">
         <AppSidebar />
