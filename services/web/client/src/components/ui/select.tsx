@@ -13,6 +13,21 @@ import {
   menuSurfaceClassName,
 } from "@/components/ui/menu-styles";
 import { useDialogPortalContainer } from "@/components/ui/dialog-portal-container";
+import { useIsTouchDevice } from "@/hooks/use-mobile";
+
+type SelectPosition = React.ComponentProps<typeof SelectPrimitive.Content>["position"];
+
+/**
+ * "item-aligned" lays the list over its field, the selected option under the finger: on a touch device the end of the
+ * opening tap then picks that option. Touch devices and non-portalled lists use "popper" (list below the field).
+ * @see FR-frontend-design (Touch devices)
+ */
+export function resolveSelectPosition(
+  position: SelectPosition,
+  { portalled, isTouch }: { portalled: boolean; isTouch: boolean },
+) {
+  return portalled && !isTouch ? position : "popper";
+}
 
 function Select({ ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return (
@@ -128,7 +143,8 @@ function SelectContent({
   scrollButtons?: "inline" | "overlay";
 }) {
   const dialogPortalContainer = useDialogPortalContainer();
-  const resolvedPosition = portalled ? position : "popper";
+  const isTouch = useIsTouchDevice();
+  const resolvedPosition = resolveSelectPosition(position, { portalled, isTouch });
   const [viewportElement, setViewportElement] = React.useState<HTMLDivElement | null>(null);
   const overflow = useScrollOverflow(scrollButtons === "overlay" ? viewportElement : null);
 
@@ -141,6 +157,7 @@ function SelectContent({
         resolvedPosition === "popper" &&
           "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
         !portalled && "absolute",
+        isTouch && "min-w-(--radix-select-trigger-width)",
         className,
       )}
       position={resolvedPosition}
@@ -178,9 +195,7 @@ function SelectContent({
     return content;
   }
 
-  return (
-    <SelectPrimitive.Portal container={dialogPortalContainer ?? undefined}>{content}</SelectPrimitive.Portal>
-  );
+  return <SelectPrimitive.Portal container={dialogPortalContainer ?? undefined}>{content}</SelectPrimitive.Portal>;
 }
 
 function SelectLabel({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Label>) {

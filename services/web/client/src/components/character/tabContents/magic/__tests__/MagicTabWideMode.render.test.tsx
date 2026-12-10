@@ -8,7 +8,7 @@ import { render, WithForm } from "@/components/character/tabContents/__tests__/b
 import type { Character, Player } from "@/types/character";
 import type { MagicSelectionState } from "@/components/character/tabContents/magic/shared/useMagicSelection";
 
-vi.mock("@/hooks/use-mobile", () => ({ useIsXlUp: () => true }));
+vi.mock("@/hooks/use-mobile", () => ({ useIsXlUp: () => true, useIsTouchDevice: () => false }));
 vi.mock("@/store/hooks", () => ({
   useAppSelector: (select: (state: unknown) => unknown) =>
     select({
