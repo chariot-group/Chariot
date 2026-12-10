@@ -278,7 +278,7 @@ input[type="email"],
   border: 1px solid var(--kc-input-border);
   border-radius: 36px;
   color: var(--kc-text);
-  font-size: 0.95rem;
+  font-size: 1rem; /* ≥ 16px: no iOS zoom on focus (FR-frontend-design, Touch devices) */
   transition: all 0.2s ease;
   height: 56px;
 }
