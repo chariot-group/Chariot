@@ -900,7 +900,7 @@ a.btn.info-action {
   margin-bottom: 1.5rem;
 }
 
-/* The field help checkbox follows the newsletter one: tighter gap between the two (FR-character-field-help). */
+/* The field help switch follows the newsletter one: tighter gap between the two (FR-character-field-help). */
 .register-newsletter-row:has(+ .register-newsletter-row) {
   margin-bottom: 1rem;
 }
@@ -927,31 +927,72 @@ a.btn.info-action {
   content: none;
 }
 
-.register-newsletter input[type="checkbox"] {
+/* Native checkbox drawn as the web client's Switch (role="switch", FR-frontend-button-system): same size,
+   track colors and white thumb, so registration and profile preferences look the same. */
+.register-newsletter input[type="checkbox"][role="switch"] {
+  appearance: none;
+  position: relative;
   flex-shrink: 0;
-  width: 1.25rem;
+  box-sizing: border-box;
+  width: 2.25rem;
   height: 1.25rem;
-  margin: 0.125rem 0 0;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--kc-input-border) 80%, transparent);
   cursor: pointer;
-  accent-color: #4e00de;
+  transition: background-color 0.15s ease;
+}
+
+.register-newsletter input[type="checkbox"][role="switch"]::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform 0.15s ease;
+}
+
+.register-newsletter input[type="checkbox"][role="switch"]:checked {
+  background-color: var(--kc-accent);
+}
+
+.register-newsletter input[type="checkbox"][role="switch"]:checked::before {
+  transform: translateX(1rem);
+}
+
+.register-newsletter input[type="checkbox"][role="switch"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kc-accent) 50%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-newsletter input[type="checkbox"][role="switch"],
+  .register-newsletter input[type="checkbox"][role="switch"]::before {
+    transition: none;
+  }
 }
 
 .register-newsletter label {
   margin: 0;
   cursor: pointer;
-  color: #f7f7f7;
+  color: var(--kc-text);
   font-size: 0.875rem;
   font-weight: 400;
 }
 
 .login-pf-page .card-pf .register-newsletter__hint {
   margin: 0.25rem 0 0;
-  color: #b3b3b3;
+  color: var(--kc-muted);
   font-size: 0.8125rem;
   line-height: 1.4;
 }
 
 .register-newsletter__hint a {
-  color: #a98bff;
+  color: var(--kc-accent);
   text-decoration: underline;
 }
