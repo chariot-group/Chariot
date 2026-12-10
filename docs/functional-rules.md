@@ -5783,6 +5783,12 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
   - Filter toggle (independent on/off chip, e.g. Action / Bonus action / Reaction priority): `secondary`, pressed state = documented selection gray (`docs/design.md` section 5.1).
 - **Copy confirmation** (copy code / copy link buttons, e.g. session lobby invite, profile referral link): after a successful copy the button keeps its **secondary** look (dark fill, minor border, light text); only the content changes — the icon becomes a check mark in the button's own text color (white) and the label becomes the "copied" text. The button width MUST NOT change between states: the label slot reserves the width of the longest of the two labels. While the confirmation is shown the button is disabled but stays at full opacity with no hover change. A green fill or green icon MUST NOT be used. Shared class: `copySuccessButtonClassName`.
 
+**Two-state controls** (decision 2026-12-10, #1537):
+
+- A setting applied at once (Profile preferences: field help, newsletter, release notes) MUST use the `Switch` primitive; the preferences of one section never mix switches and checkboxes.
+- An option saved with a form or confirmed in a dialog, and the selection of items in a list, MUST use the `Checkbox` primitive.
+- Toggle buttons (`aria-pressed`) are reserved to toolbar filters / modes and segmented choices; their pressed state MUST always be visible (on/off: `secondary` + `toggleButtonPressedClassName`; segmented or one-answer suggestion: `primary` when chosen, `secondary` otherwise).
+
 **Sizes**:
 
 - `lg` — large call to action (e.g. sidebar « Lancer une session », « Rejoindre la session »): slightly larger label and icon
@@ -5821,6 +5827,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Edge: `accent` with `tone="red"` uses `text-on-accent` like the other tones; `align="start"` left-aligns content; `lg` is rounder than the other sizes
 - Failure/guard: disabled buttons expose no hover style change; an inactive segmented option renders the secondary style
 - Sheet footer: « Exporter en PDF » has no local font size or weight (nominal); below `sm` the edit button shows « Modifier » with « Modifier le personnage » as accessible name, plain and split (edge)
+- Two-state controls: the Profile preferences use only switches (nominal); every `aria-pressed` button of the tracker toolbar, the damage « AUTO » bonus and the builder suggestions has a visible pressed style (edge); no toggle button uses a violet fill when pressed (guard)
 - Copy confirmation: keeps the secondary fill and text color (nominal); both labels are rendered in the same slot so the width is constant, and the button stays at full opacity while disabled and hovered (edge); never renders a green fill or icon (guard)
 
 **References**:
