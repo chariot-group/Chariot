@@ -4341,6 +4341,12 @@ Each initiative tracker row carries:
 - Boutons +/− avec `aria-label` explicites.
 - Compteur personnel annoncé via `aria-live="polite"`.
 
+**Disposition des actions (FR-frontend-button-system)** :
+
+- Tous les boutons de la barre (−/+, « Déposer le reste », « Tout retirer », « Quitter la session », « Lancer la session ») ont la même taille `sm`, sans hauteur ni police redéfinie localement.
+- Mobile (sous `sm`) : deux lignes alignées à gauche et à droite sur la même largeur ; ligne 1 = compteur −/+ et actions de dépôt, ligne 2 = « Quitter » / « Lancer », qui se partagent la largeur. Aucun bouton ne flotte entre deux lignes.
+- À partir de `sm` : une seule ligne, dépôt à gauche, sortie / lancement à droite, centrés verticalement.
+
 **Interdictions** :
 
 - Cacher le retrait −1 derrière un menu à plusieurs gestes.
@@ -4353,6 +4359,7 @@ Each initiative tracker row carries:
 - Edge : quota plein → max addable = 0.
 - Edge : solde épuisé pour l'utilisateur → max addable = 0.
 - Failure : clamp d'un montant bulk > max → toast partiel.
+- Disposition : aucun bouton de la barre ne redéfinit sa hauteur ou sa police (nominal) ; sous `sm`, les actions de sortie / lancement forment leur propre ligne (edge).
 
 **Références** :
 
@@ -5783,7 +5790,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 - Sidebar session action (« Lancer une session », « Rejoindre la session », « Retour à la session », « Lancer le combat », « Retour à la fiche »): primary colored, `lg`, standard radius.
 - Player / GM space selector (« Joueur » / « MJ »): segmented toggle following the toggle rule above (active = primary white, inactive = secondary), `default` size, standard radius, built on `buttonVariants` even though it stays a distinct component.
-- Character sheet footer: « Modifier le personnage » and « Sauvegarder » = primary white, `default`, independent of the active tab; « Exporter en PDF » and « Annuler » = secondary, `default`.
+- Character sheet footer: « Modifier le personnage » and « Sauvegarder » = primary white, `default`, independent of the active tab; « Exporter en PDF » and « Annuler » = secondary, `default`. All footer buttons share the same label typography (no local font size or weight). « Exporter en PDF » and « Modifier le personnage » (plain or split) left-align their icon and label (`align="start"`). Below `sm`, the edit button (plain or split with the level-up arrow) shows the short label « Modifier » and the export button « Exporter »; their accessible names stay « Modifier le personnage » and the full export label.
 - Sidebar « Créer un personnage » / « Créer un groupe »: primary white, `default`, `align="start"`.
 
 **Accessibility**:
@@ -5803,6 +5810,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Nominal: `buttonVariants` returns the documented classes for each type (`primary`, `accent` per tone, `secondary`) and each size; the default is `accent` + `violet`
 - Edge: `accent` with `tone="red"` uses `text-on-accent` like the other tones; `align="start"` left-aligns content; `lg` is rounder than the other sizes
 - Failure/guard: disabled buttons expose no hover style change; an inactive segmented option renders the secondary style
+- Sheet footer: « Exporter en PDF » has no local font size or weight (nominal); below `sm` the edit button shows « Modifier » with « Modifier le personnage » as accessible name, plain and split (edge)
 - Copy confirmation: keeps the secondary fill and text color (nominal); both labels are rendered in the same slot so the width is constant, and the button stays at full opacity while disabled and hovered (edge); never renders a green fill or icon (guard)
 
 **References**:
