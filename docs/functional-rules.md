@@ -7623,3 +7623,156 @@ The step-by-step builder of the web client runs the engine on the published rule
 - `services/adventure/api/src/resources/character/player/schemas/player.schema.ts`
 - `services/adventure/api/src/resources/character/player/level-up/level-up.service.ts`
 - `docs/functional-rules.md` — FR-ruleset-character-builder, FR-character-detail-view, FR-character-duplicate, FR-character-sheet-pdf-export, FR-character-long-rest, FR-session-combat-sync
+
+---
+
+## FR-group-npc-encounter-builder: Encounter Builder
+
+**Rule**: In a campaign, the Game Master MUST be able to open the **Encounter builder**, next to the group creation button, that guides them step by step: party, levels, difficulty, opponents by tier, choice of a community library monster for every slot, then the group name. Confirming MUST create the group with those NPCs.
+
+**Naming**: « Encounter builder » is the official name of the feature. Translations: fr **Créateur de rencontres**, es **Creador de encuentros**. User-facing text MUST say « librairie communautaire » / « community library » / « biblioteca comunitaria », never « Codex » (« Codex » stays a technical name in code and API).
+
+**Scope**:
+
+- Applies to GM space, wherever the « Créer un groupe » button is shown (sidebar and campaign page). Does not apply to existing groups, Player space or in-session Codex browse (FR-session-gm-codex-library).
+- `CreateGroupDialog` (classic group creation) stays unchanged: name only, no encounter option.
+- Monsters stay NPCs (kind preserved, FR-player-space-codex-character-creation). NPC creation reuses the Codex-prefilled create mapping (FR-codex-search-filters, « Codex Character Search — Multi-Selection Queue »).
+- Only the D&D 5e (2024) encounter budget is supported.
+- Needs a Codex API change (Codex-API repository, `FR-api-monster-cr-filter`): `GET /monsters` MUST accept `minCr` and `maxCr` (inclusive, numeric, fractions as decimals `0.125`, `0.25`, `0.5`), combinable with `name`, `lang` and `gameSystem`.
+
+**Entry**:
+
+- An icon-only button MUST sit immediately to the right of each « Créer un groupe » button, with an icon consistent with the app and the feature (balancing an encounter against the party): `Scale`, next to the groups `LayersPlus` and the library `Book`; it never suggests starting a fight nor magic, an accessible name and a tooltip with the feature name (i18n).
+- It MUST rank below « Créer un groupe »: `secondary` variant (the group creation button stays `primary`).
+- When the community library is unavailable (`useCodexHealth`), the button MUST be disabled (grayed, not focus-trapped), and its tooltip MUST state that the community library is unavailable (reuse the existing `codexUnavailable` copy); the tooltip stays reachable on hover and keyboard focus.
+- It opens a wide modal (Encounter builder).
+
+**Closing**:
+
+- The footer **Annuler** button is `destructive` (red), on the left.
+- Every way of closing before creation (Annuler, ×, Escape, click outside) MUST ask for confirmation in a confirm dialog (« Quitter le créateur de rencontres ? Ce que vous avez saisi sera perdu. »), with a `destructive` confirm action and a `secondary` « Continuer » action that returns to the current step unchanged.
+- Confirming discards every input and creates nothing. No confirmation is asked after a successful creation.
+
+**Steps** (each step has a short explanatory text):
+
+- A breadcrumb shows every step with its state (done, current, to come) and the total, reusing the character builder breadcrumb (`BuilderBreadcrumb`, FR-ruleset-character-builder). A step already reached MUST be selectable to go back (and forward again up to the furthest valid step); **Précédent** goes back one step.
+- Going back MUST keep everything already entered, in every step. Monster choices (step 4) are kept as long as the opponents and the budget are unchanged; when they change, the options of the changed tiers are reloaded and their slots proposed again.
+
+1. **Joueurs**: one page for the party: the number of PCs in the fight (1–10), then their levels. A **« Même niveau pour tous »** toggle, checked by default, shows a single level field (1–20) applied to every PC. Unchecking it shows one level field per PC, initialized with the shared level, labelled by letter in order: **Joueur A**, **Joueur B**, **Joueur C** … (up to **Joueur J**), never by number.
+2. **Difficulté**: **Faible**, **Modérée** or **Élevée** (default: Modérée), each with a short description of two sentences (what the fight feels like, what it costs the party). Under the choices, a neutral information line (info icon, muted) states that the difficulty is indicative: the party's tactics, the dice and the terrain can make an easy encounter hard, or a hard one easy.
+3. **Adversaires**: one to three tiers. By default a single tier **Adversaires**. Adding a tier turns the tiers into **Sbires** + **Boss**; a third tier gives **Sbires** + **Lieutenants** + **Boss**. Removing a tier goes back the same way. Each tier has a count: 1–20 for Adversaires and Sbires, 1–10 for Lieutenants, 1–5 for Boss. The live **encounter summary** (see Design) is shown on this step.
+4. **Monstres**: one slot per monster, grouped by tier, each with a searchable select of community library monsters within the tier's CR range. The open list MUST float above the content (portalled popover): opening it MUST NOT change the height or the scroll of the modal or the page. Slots start **empty** (placeholder « Choisir un monstre »): the GM picks every monster among the options fitting the tier's range. Each slot looks like a select (same trigger as the app `Select`: height, fill, chevron), and the search field only appears once the list is open.
+5. **Groupe**: group name (same validation as group creation, FR-form-field-validation « Group and campaign names ») and the **encounter summary** (see Design) with the chosen monsters. **Créer un groupe** creates the group then its NPCs.
+
+- **Suivant** MUST stay disabled while the current step is invalid, and each invalid field MUST show its own message (FR-form-field-validation).
+- Step 4 (Monstres) is valid only when every slot has a monster.
+
+**Budget**:
+
+- Total budget = sum, over each PC, of the XP per character for its level and the chosen difficulty (table below).
+- Split by tier: one tier 100 %; two tiers Boss 60 % / Sbires 40 %; three tiers Boss 50 % / Lieutenants 30 % / Sbires 20 %.
+- Per-monster budget = tier budget ÷ tier count (rounded down).
+- Target CR range per tier: `maxCr` = highest CR whose XP value is ≤ the per-monster budget; `minCr` = the CR one step below `maxCr` on the CR scale (0, 1/8, 1/4, 1/2, 1, 2 … 30). When no CR fits, the range is CR 0 to CR 0.
+
+XP per character (D&D 5e 2024):
+
+| Level | Faible | Modérée | Élevée |
+| --- | --- | --- | --- |
+| 1 | 50 | 75 | 100 |
+| 2 | 100 | 150 | 200 |
+| 3 | 150 | 225 | 400 |
+| 4 | 250 | 375 | 500 |
+| 5 | 500 | 750 | 1100 |
+| 6 | 600 | 1000 | 1400 |
+| 7 | 750 | 1300 | 1700 |
+| 8 | 1000 | 1700 | 2100 |
+| 9 | 1300 | 2000 | 2600 |
+| 10 | 1600 | 2300 | 3100 |
+| 11 | 1900 | 2900 | 4100 |
+| 12 | 2200 | 3700 | 4700 |
+| 13 | 2600 | 4200 | 5400 |
+| 14 | 2900 | 4900 | 6200 |
+| 15 | 3300 | 5400 | 7800 |
+| 16 | 3800 | 6100 | 9800 |
+| 17 | 4500 | 7200 | 11700 |
+| 18 | 5000 | 8700 | 14200 |
+| 19 | 5500 | 10700 | 17200 |
+| 20 | 6400 | 13200 | 22000 |
+
+**Codex options**:
+
+- Options of a tier MUST come from `GET /monsters` with the tier's `minCr` / `maxCr`, the current `gameSystem` and language.
+- When a tier's range returns no result, the range MUST be widened one CR step down, once. If still empty, the step MUST show a blocking **information** for that tier (neutral style with an info icon and `role="status"`, not the error style), and **Suivant** stays disabled; the GM can go back and change the composition.
+- If the community library cannot be reached, the step MUST show an error with a retry action.
+- Each option shows the monster name and its challenge rating.
+- The challenge rating is written in full in the UI: « facteur de puissance » (fr), « challenge rating » (en), « valor de desafío » (es), never the abbreviations FP / CR / VD.
+
+**Confirmation**:
+
+- Nothing is created before **Créer un groupe**.
+- Confirming MUST create the group, then every NPC in it (`groups` = the new group id, full Codex monster data as in the Codex-prefilled create form), then open the group on its first NPC and close the modal.
+- If the group creation fails on its name (HTTP 400), the error MUST be shown on the name field and nothing else is created.
+- If the group is created but some NPCs fail, the group and the NPCs already created MUST be kept, and an error toast MUST state how many NPCs could not be created. The group MUST NOT be deleted silently.
+
+**Design (docs/design.md)**:
+
+- Sectioned dialog (`dialog-sections.ts`): header with the title only, `border-frame` dividers, footer `border-t border-frame`.
+- **Fixed size**: the modal keeps the same width and height on every step (height `min(40rem, 90dvh)`); the header, the breadcrumb and the footer never move when changing step; only the step content scrolls.
+- **Beta**: a discreet « Bêta » / « Beta » badge sits next to the title (muted pill, `text-xs`), telling the GM the feature is experimental.
+- **Hierarchy**, top to bottom: title (header) → breadcrumb in its own fixed band under the header (no divider under it) → step title (`text-lg font-semibold`) with its muted help line → step content. The feature description is shown once, as the help of the first step, not repeated on every step.
+- **Spacing** (one scale): step title to help `gap-1`; help to content `gap-6`; label to field `gap-2`; fields of one group `gap-4`; field groups (`fieldset`) `gap-6`, legend to its fields `mb-3`.
+- Field groups are plain fields or `fieldset` + muted uppercase `legend`; **no bordered box in the body** (tracker / library dialog rule): the encounter summary is one shared component on steps 3 and 5: a white `font-semibold` title « Rencontre · {XP} XP » (same weight as the group name label), then one line per tier (tier ×count · XP per monster · challenge rating range) and, on step 5, the chosen monsters under each tier, each with its count even when single (« Gobelin ×2, Loup ×1 »), the blocking information and the unreachable library error are plain lines (icon + text, + retry). Option cards (difficulty) follow the builder option card pattern (`optionCardStateClass`).
+- Monster slot labels use the singular tier name and a number (« Sbire 1 », « Boss 1 »); the tier legend carries the count and the CR range.
+- Buttons through `Button` variants only; dialog validation violet; spacing, radius and colors from the design tokens; every interactive element has `cursor-pointer`, a hover state and `transition-colors`.
+
+**Accessibility (FR-frontend-design)**:
+
+- The icon button has an `aria-label` equal to its tooltip and a visible focus ring; disabled, the reason stays perceivable.
+- The breadcrumb exposes the current step (`aria-current="step"`); moving to another step moves focus to its heading.
+- Every input has a visible label; the « Même niveau pour tous » toggle is a labelled switch; tier counts expose their bounds.
+- The budget summary MUST be announced with `aria-live="polite"` when it changes; loading Codex options exposes `aria-busy`.
+- Tiers are named in text, never by color alone. Everything is keyboard-operable inside the Dialog focus trap.
+
+**Prohibitions**:
+
+- An encounter option inside `CreateGroupDialog`.
+- The word « Codex » in user-facing text.
+- Closing the modal with inputs without confirmation.
+- Filtering monsters by CR on the client only (pagination would be wrong).
+- Creating the group or NPCs before **Créer un groupe**.
+- Turning a monster into a Player, or proposing premade players.
+- Hardcoded labels bypassing i18n.
+
+**Tests**:
+
+- Nominal: 4 PCs level 3, Modérée → budget 900 XP; Sbires ×4 + Boss ×1 → boss 540 XP (CR 1 to 2), sbires 90 XP each (CR 1/8 to 1/4).
+- Nominal: three tiers split 50 / 30 / 20; one tier takes 100 %.
+- Nominal: adding then removing tiers gives Adversaires → Sbires + Boss → Sbires + Lieutenants + Boss and back.
+- Nominal: confirming creates the group then one NPC per slot with `groups` = the new group id.
+- Nominal: `CodexService.searchMonsters` forwards `minCr` / `maxCr`, and omits them when unset.
+- Edge: unchecking « Même niveau pour tous » keeps the shared level on every PC, labelled Joueur A, Joueur B, Joueur C ….
+- Nominal: entering the Monstres step leaves every slot empty and **Suivant** disabled until each slot has a monster.
+- Edge: budget below CR 1/8 XP → range CR 0 to CR 0.
+- Edge: empty range → widened once, then a blocking information (not an error) and **Suivant** disabled.
+- Edge: going back from step 5 (Groupe) to step 1 (Joueurs) and forward again keeps every input and monster choice.
+- Edge: community library unavailable → the button is disabled with the unavailability tooltip.
+- Guard: Annuler / Escape ask for confirmation; « Continuer » keeps the current step and inputs.
+- Failure: a PC level outside 1–20 or a tier count outside its bounds disables **Suivant**.
+- Failure: one NPC creation fails → group kept, error toast with the failed count.
+- Failure: a 400 on the group name shows the error on the field and creates no NPC.
+
+**References**:
+
+- `services/web/client/src/components/dialogs/EncounterBuilderDialog.tsx`
+- `services/web/client/src/components/dialogs/EncounterBuilderButton.tsx`
+- `services/web/client/src/components/characterBuilder/BuilderBreadcrumb.tsx`
+- `services/web/client/src/components/layout/Sidebar/SidebarContext.tsx`
+- `services/web/client/src/app/[locale]/campaigns/[idCampaign]/page.tsx`
+- `services/web/client/src/lib/encounterBuilder.ts`
+- `services/web/client/src/lib/encounterProposals.ts`
+- `services/web/client/src/lib/codexBatchCharacterCreate.ts`
+- `services/web/client/src/services/CodexService.ts`
+- `services/web/client/src/utils/challengeRating.utils.ts`
+- Codex-API: `services/codex/api/src/resources/monsters/dtos/find-all.dto.ts`
+- `docs/functional-rules.md` — FR-codex-search-filters, FR-player-space-codex-character-creation, FR-form-field-validation, FR-frontend-design
+- `docs/design.md`
