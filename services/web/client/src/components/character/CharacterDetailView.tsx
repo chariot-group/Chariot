@@ -596,6 +596,7 @@ export default function CharacterDetailView({
       <form
         id="character-update-form"
         className="flex flex-col flex-1 min-h-0"
+        data-pull-to-refresh={isEditing ? "off" : undefined}
         onSubmit={(event) => {
           if (!isEditing) {
             event.preventDefault();

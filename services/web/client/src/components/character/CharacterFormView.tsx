@@ -621,6 +621,7 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
       <form
         id="character-create-form"
         className="flex flex-col flex-1 min-h-0"
+        data-pull-to-refresh="off"
         onSubmit={form.handleSubmit(onCreate, handleInvalid)}
         onKeyDown={(event) => {
           if (isEnterWithModifiers(event)) {

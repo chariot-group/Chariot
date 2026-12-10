@@ -16,6 +16,7 @@ import EmailValidatedParamListener from "@/components/EmailValidatedParamListene
 import { SidebarProvider } from "@/components/ui/sidebar";
 import AppSidebar from "@/components/layout/Sidebar";
 import Header from "@/components/layout/Header";
+import PullToRefresh from "@/components/layout/PullToRefresh";
 
 export interface AuthenticatedShellProps {
   children: ReactNode;
@@ -50,7 +51,7 @@ export default function AuthenticatedShell({ children }: AuthenticatedShellProps
           <ToastContainer />
           <Header />
 
-          <div className="flex min-h-0 flex-1 flex-col overflow-hidden">{children}</div>
+          <PullToRefresh className="flex min-h-0 flex-1 flex-col overflow-hidden">{children}</PullToRefresh>
         </div>
       </SidebarProvider>
     </ReduxProvider>
