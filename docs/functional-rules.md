@@ -1867,6 +1867,14 @@ Keycloak stores every username in lower case. The registration form mirrors it s
   - Keycloak remembers the last received value on its own origin, so later Keycloak pages (and a direct visit to Keycloak) keep it; a missing or invalid value means Dark
   - The theme is applied before the first paint, with the same palette as the app (Keycloak CSS mirrors the `globals.css` tokens, as the PDF themes do)
 
+### Touch devices (mobile, tablet)
+
+- Focusing a text field (input, textarea, number field, search field of a list) MUST NOT zoom the page, in the app and on the Keycloak pages: on touch devices, text fields use at least a 16px font, whatever the component or its local classes
+- Pinch-to-zoom MUST stay available (no `maximum-scale` / `user-scalable=no` in the viewport)
+- Pull to refresh: on a touch device, pulling down the main content while it is scrolled to the top reloads the page, with a visual cue that follows the finger and a threshold before release; below the threshold, releasing does nothing
+  - It is disabled while a character form is in edit mode, while a dialog, sheet or menu is open, and inside the sidebar
+- A select opened by a tap MUST NOT pick the option under the finger at the end of that same tap: the list opens below its field (`popper`) on touch devices
+
 **Prohibitions**:
 
 - Implementing new frontend features without checking documented design conventions first
@@ -1881,6 +1889,8 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - Unit: the Keycloak login and registration URLs carry the current preference as `chariot_theme`; an invalid stored value sends `dark`
 - Manual: Keycloak login, registration and password pages readable in Light; switching the theme in the app then reaching Keycloak shows the new theme
 - Manual: every page readable in Light (text, focus, hover, selection), Dark unchanged
+- Unit (touch): the pull-to-refresh decision reloads only past the threshold, from the top of the content, outside edit mode and dialogs (nominal, below threshold, edit mode guard)
+- Manual (iPhone Safari): focusing a field in the app, the class select and the login page does not zoom; pinch-to-zoom still works; pulling down from the top of a page reloads it; tapping the class select opens the list without picking a class
 
 **References**:
 
