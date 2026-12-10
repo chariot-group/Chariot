@@ -96,8 +96,10 @@ export function SessionWheelDepositBar({
           </p>
         ) : null}
 
-        <div className="flex w-full items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
+        {/* Mobile: deposit row, then exit / launch row sharing the width; from sm: one line.
+            @see FR-session-lobby-wheel-deposit (Disposition des actions) */}
+        <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <div
               className="flex shrink-0 items-center gap-1"
               role="group"
@@ -131,7 +133,7 @@ export function SessionWheelDepositBar({
               <Button
                 type="button"
                 size="sm"
-                className="h-8 shrink-0 px-2.5 text-xs sm:px-3"
+                className="shrink-0"
                 onClick={onDepositRemaining}>
                 {t("depositRemaining", { count: maxAddable })}
               </Button>
@@ -148,26 +150,26 @@ export function SessionWheelDepositBar({
                   type="button"
                   variant="ghost"
                   size="sm"
-                  className="h-8 shrink-0 px-2 text-xs text-destructive hover:bg-destructive/15 hover:text-destructive">
+                  className="shrink-0 text-destructive hover:bg-destructive/15 hover:text-destructive">
                   {t("removeAllButton", { count: myDeposited })}
                 </Button>
               </ConfirmDialog>
             ) : null}
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex w-full items-center gap-2 sm:w-auto sm:shrink-0 max-sm:[&>*]:flex-1">
             {extraActions}
             <SessionExitActions
               isMJ={isMJ}
               isLeaving={isLeaving}
               onLeave={onLeave}
-              buttonClassName="h-8 shrink-0 px-2.5 text-xs sm:px-3"
+              buttonClassName="max-sm:flex-1"
             />
             {quotaFull && isMJ ? (
               <Button
                 type="button"
                 size="sm"
-                className="h-8 shrink-0 px-2.5 text-xs sm:px-3"
+                className="shrink-0"
                 disabled={isLaunching}
                 aria-label={t("launchAria")}
                 onClick={onLaunch}>
