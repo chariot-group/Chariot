@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const appCss = readFileSync(`${process.cwd()}/src/app/[locale]/globals.css`, "utf8");
+const appCss = readFileSync(`${process.cwd()}/src/app/(app)/[locale]/globals.css`, "utf8");
 const keycloakCss = readFileSync(
   `${process.cwd()}/../../sso/keycloak/themes/chariot/login/resources/css/styles.css`,
   "utf8",

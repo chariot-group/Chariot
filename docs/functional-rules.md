@@ -1160,7 +1160,7 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - The payment service (port 9003) handles all Stripe operations; the gateway proxies `/payment/*` routes to it
 
 **Checkout Modes**:
-- **Standard session** (`POST /stripe/checkout`): redirects to Stripe-hosted checkout page
+- **Standard session** (`POST /stripe/checkout`): redirects to Stripe-hosted checkout page; its success URL is the app welcome page `/{locale}/welcome?payment=success` (the locale root `/{locale}` is the public home page, **FR-public-site**), where the balance refresh runs
 - **Embedded session** (`POST /stripe/checkout/embedded`): returns a `clientSecret` for in-app rendering
 - **PaymentIntent** (`POST /stripe/payment-intent`): for single-page PaymentElement flow; amount updatable via `PATCH /stripe/payment-intent/:id`
 
@@ -3009,6 +3009,7 @@ Each initiative tracker row carries:
 - `services/web/client/src/components/AccountLocaleSync.tsx`
 - `services/web/client/src/hooks/useLocalePreference.ts`
 - `services/web/client/src/components/profile/ProfileLocaleSelect.tsx`
+- `services/web/client/src/components/LocaleSelect.tsx` (shared with the public header, FR-public-site)
 - `services/web/client/src/components/profile/ProfileLocaleSelectImmediate.tsx`
 - `services/web/client/src/components/profile/ProfilePreferencesSection.tsx`
 - `services/web/client/src/components/profile/ReadProfile.tsx`
@@ -3379,6 +3380,7 @@ Each initiative tracker row carries:
 - Release notes are stored as static versioned files in `services/web/client/src/data/release-notes/`.
 - Each version file exports a `ReleaseNote` object with: `version` (semver string), `date` (ISO date), and `translations` (record keyed by `SupportedLocale`).
 - Each translation contains a `title` and an array of `highlights` (icon + user-friendly text).
+- Release notes are public text: they are also shown in the public home page « What's new » viewer and date the sitemap `lastmod` of the pages that describe the app (**FR-public-site**), so they MUST stay user-facing and free of internal details.
 - Highlights MUST be written in plain user-facing language, NOT as raw changelog entries.
 - All three supported locales (`fr`, `en`, `es`) MUST be present in every `ReleaseNote`.
 - `CURRENT_APP_VERSION` is exported from `src/data/release-notes/index.ts` and must be bumped alongside `package.json` on each release.
@@ -4674,7 +4676,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 **PDF layout (D&D 5e structure + Chariot styling)**:
 
 - **Page 1 — Core sheet** (always):
-  - Header identity block: avatar thumbnail (when resolvable via presigned read, variant `main`), QR code encoding the absolute character sheet URL (`{origin}/{locale}/characters/{characterId}`), character name, race/type, class & level (PJ) or CR & XP (PNJ), background or creature type, alignment, XP (PJ), player name when resolvable (PJ, optional). Header cards MUST size to content (no uniform min-height); header padding MUST stay compact so content starts near the top margin.
+  - Header identity block: avatar thumbnail (when resolvable via presigned read, variant `main`), QR code encoding the absolute character sheet URL (`{origin}/{locale}/characters/{characterId}`, or `{origin}/{locale}/characters/guest/{token}` for a guest sheet, **FR-character-builder-guest**), character name, race/type, class & level (PJ) or CR & XP (PNJ), background or creature type, alignment, XP (PJ), player name when resolvable (PJ, optional). Header cards MUST size to content (no uniform min-height); header padding MUST stay compact so content starts near the top margin.
     - Header layout (PJ): three text columns between the avatar and the QR code, separated by the same space: (1) character name with class & level under it (no label), vertically centered; (2) XP and race; (3) background and alignment. The QR code sits slightly further from the right edge than its inset above and below it, so it stays clear of the card's rounded corners. Clicking the QR code in the PDF opens the same character page as scanning it. The header is separated from the body by a section gap larger than the gap between cards.
   - Features & traits (`abilities`) MUST render as a structured list: each entry on its own block with the ability name emphasized and description on following line(s), not a single bullet-separated run-on paragraph.
   - Six ability scores with modifiers, inspiration (PJ), proficiency bonus, saving throws, skills (with computed bonuses), passive perception
@@ -6667,12 +6669,13 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
   - Character sheet routes (`/{locale}/characters/{id}`, `/{locale}/campaigns/{id}/groups/{id}/characters/{id}`): the sheet skeleton, with the variant rules of FR-character-sheet-skeleton (`?tab=`, route → PC / NPC).
   - Any other route: a neutral content placeholder (heading bar + a few cards).
 - **Escape hatch**: the "log out" button of the current loading screen stays reachable (visible, focusable, same action), so a user stuck in initialization can still leave.
+  - It is shown only to a user who is, or is presumed, signed in: once authenticated, or while Keycloak initializes when the hint cookie of **FR-public-site** (`chariot_signed_in`) is present. It is hidden when the user is known to have no session: redirect to the SSO login page, guest frame loading (**FR-character-builder-guest**), initialization without the hint (decision 2026-12-11). The hint is read from `document.cookie` only (no Redux, no API).
 - **Motion**: pulse disabled under `prefers-reduced-motion`.
 
 **Accessibility (FR-frontend-design)**:
 
 - One `role="status"` region with `aria-busy="true"` and the translated loading label (`auth.loading`) in `sr-only`; placeholder shapes are `aria-hidden`.
-- The escape-hatch button is the only focusable element and keeps its accessible name and visible focus.
+- When shown, the escape-hatch button is the only focusable element and keeps its accessible name and visible focus; without it the skeleton has no focusable element.
 
 **Prohibitions**:
 
@@ -6686,6 +6689,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Nominal: the content resolver returns the sheet variant on both sheet routes (with `tab`) and the generic content elsewhere.
 - Edge: locale-only path, trailing slash, sheet sub-path without id → generic content; `tab=companions` on the campaign route → PC sheet variant.
 - Failure / guard: the auth skeleton exposes `role="status"` + `aria-busy`, contains exactly one focusable element (the log out button) and no spinner (`animate-spin`).
+- Escape hatch visibility: shown with the hint during initialization and when authenticated; hidden without the hint, during the redirect to the SSO login page and on the guest frame loading.
 
 **References**:
 
@@ -7205,7 +7209,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 
 ### Access
 - Write endpoints (create, update, delete draft, publish, archive, create new version, CRUD on entries) are restricted to the Keycloak `admin` role (`@IsAdmin()`), used by the admin panel.
-- Read endpoints are available to any authenticated user and return only `published` rulesets (admins also see `draft` and `archived`):
+- Read endpoints are available to any user, signed in or not (**FR-character-builder-guest**), and return only `published` rulesets (admins also see `draft` and `archived`):
   - list rulesets (filter by `gameSystem`), without the catalog;
   - get a ruleset by `key` (latest published) or by id, with its flow, formulas and projection;
   - list entries of a ruleset, filterable by `type`, `parentKey`, `level` and `tags`, paginated;
@@ -7276,10 +7280,11 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Changing an answer re-evaluates the builder immediately: pages, options, suggestions and counters follow (e.g. choosing a target level adds or removes level pages); answers dropped by an upstream change are signalled once (warning) and no longer applied.
 - Progress (selected ruleset, answers, current page) is kept in the browser session storage per route, so a reload resumes the builder; leaving with « Cancel » or finishing clears it.
 - « Cancel » drops the whole progress, so it is a critical action: `destructive` button (red, docs/design.md §2.3). Once the player has given at least one answer, it opens a confirmation (`ConfirmDialog`: « Abandonner la création ? », the choices made will be lost) whose `destructive` « Abandonner » clears the progress and leaves, while « Continuer la création » (or Escape) closes it and keeps the builder as it was, focus back on « Cancel ». Without any answer yet, « Cancel » leaves at once (nothing to lose).
+- Footer on a phone (below `sm`, decision 2026-12-11): on the pages before the summary the footer stays on one line, « Annuler », « Précédent » and « Suivant » with their labels. The creation summary uses **two lines**, every button keeping its icon (docs/design.md §5.1): line 1 « Annuler » (critical action, label kept) on the left, then on the right « Précédent » and, for a guest (**FR-character-builder-guest**), « PDF » (short label, accessible name « Télécharger en PDF »); line 2 the final action alone over the full width with its full label (« Continuer vers la fiche », « Enregistrer mon personnage »). No button is icon-only and no label overflows another button. From `sm`, the footer is one line with the full labels. The level-up summary keeps its own layout (**FR-character-level-up-draft**).
 
 **Fields**:
 - `entitySelect`: list of options (label, description on demand) as a radio group or a searchable select when the list is long; `multiSelect` and each grant of `grantedChoices`: checkbox group with the counter « n / expected » (owner label shown for grants).
-- `abilityAllocation`: one row per ability (base score control, bonus, total, modifier) in a single table: `config.totals` maps each ability to a `computed` field of the page, shown in its row (bonus = total − base) instead of a separate field. Modifier column (decision 2026-12-05, to help beginners): `config.modifiers` maps each ability to a ruleset formula (D&D 5e: `strengthModifier`…, the sheet computation, +0 at 10–11 then +1 per 2 points, −1 at 8–9) computed on the total, shown signed (« +2 », « +0 », « −1 ») and updated with every score change; « — » while the base score is not set. The column header reads « Modificateur » (« Mod. » on a phone, full name for screen readers); without `config.modifiers` the column is not shown. On a phone (below `sm`, decision 2026-12-05, the base score control had no room left), each ability is shown by its sheet abbreviation (« FOR », « DEX »…, full name for screen readers; an ability without abbreviation keeps its name) so the base score column keeps about half the table width; from `sm` the full names are shown. Each method is explained from its config (point buy: budget and value range with the remaining points; standard array: the values to place once each; dice roll: the dice to roll with the player's own dice).
+- `abilityAllocation`: one row per ability (base score control, bonus, total, modifier) in a single table: `config.totals` maps each ability to a `computed` field of the page, shown in its row (bonus = total − base) instead of a separate field. Modifier column (decision 2026-12-05, to help beginners): `config.modifiers` maps each ability to a ruleset formula (D&D 5e: `strengthModifier`…, the sheet computation, +0 at 10–11 then +1 per 2 points, −1 at 8–9) computed on the total, shown signed (« +2 », « +0 », « −1 ») and updated with every score change; « — » while the base score is not set. The column header reads « Modificateur » (« Mod. » on a phone, full name for screen readers); without `config.modifiers` the column is not shown. On a phone (below `sm`, decision 2026-12-05, the base score control had no room left), each ability is shown by its sheet abbreviation (« FOR », « DEX »…, full name for screen readers; an ability without abbreviation keeps its name) so the base score column keeps about half the table width; the ability column header then reads « Carac. » (decision 2026-12-11, the full header overflowed onto « Base »; full name for screen readers); from `sm` the full names and header are shown. Each method is explained from its config (point buy: budget and value range with the remaining points; standard array: the values to place once each; dice roll: the dice to roll with the player's own dice).
   - Method choice (decision 2026-11-30, tabs tried then reverted to radios): above the table, the method block is headed « Méthode de répartition » with a one-line intro (« Trois façons d'attribuer tes valeurs de base : choisis-en une. »); the methods are radio cards (Chariot radio, `components/ui/radio.ts`) whose choice shows the method explanation and the table. Each method keeps its own scores in the answer: switching method never loses what was entered in another method, and the scores in effect are those of the chosen method.
   - Point buy is interactive: a budget gauge above the table (« 19 / 27 points dépensés · 8 restants », bar filled accordingly, red when over budget); each row has a − / + stepper on the base score instead of a select, with the cost of the next point shown next to it (« +1 : 2 pts »); + is disabled at the maximum value or when the remaining points do not cover the next step, − at the minimum; the row shows what the current score costs.
   - Standard array: the values to place are chips above the table (« 15 14 13 12 10 8 »), a placed value being shown as used (dimmed, struck through, with its ability); each row keeps its select of the values left.
@@ -7320,6 +7325,7 @@ The step-by-step builder of the web client runs the engine on the published rule
 - « Continue » on the summary stores the projected sheet as a `Player` draft (with `groups` set to the current group in a campaign, empty in Player space) and opens the existing Player creation form pre-filled, like a Codex premade player (`?fromBuilder=1`), replacing the builder in the browser history. « Cancel » in the form, like « Cancel » in the builder, goes back to the page shown when the builder was opened (an existing character, a group), saved in the session when the builder is chosen in the create dialog, whatever the browser history (a full load of the builder or an SSO round trip adds history entries); without saved page it goes to the Player space (`/characters`) or the campaign. Never back to the builder. A successful creation forgets the saved page. The player reviews and saves there; nothing is saved by the builder itself.
 - Photo (decision 2026-12-01): the photo picked in the builder is handed to the Player creation form opened by « Continue », which shows it in its avatar block (preview, « Changer » / « Retirer »). Once the `Player` is created, the photo is uploaded to the new character (`scope character`, FR-media-avatars), then the sheet opens. If the upload fails, the character stays created (no rollback), an error toast says the photo was not saved and can be added from the sheet. A photo removed in the form is not uploaded.
 - Leaving the form without saving drops the draft, like the Codex flow (photo included).
+- Without an account (Player space route only), the summary offers « Enregistrer mon personnage » and « Télécharger en PDF » in place of « Continue », and the photo is disabled: see **FR-character-builder-guest**.
 
 **Accessibility (mandatory, docs/design.md §9)**:
 - Breadcrumb as a `nav` with an ordered list; the current page has `aria-current="step"`; state is not conveyed by color only (icon and text).
@@ -7408,10 +7414,21 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Nominal (builder icon): the builder choice of the create dialog shows its icon in the same neutral color as the Player and NPC choices.
 - Nominal (cancel): with answers given, « Cancel » (red) opens the confirmation; « Abandonner » clears the progress and leaves to the saved page.
 - Edge (cancel): without any answer, « Cancel » leaves at once with no confirmation.
+- Nominal (phone footer): below `sm`, the creation summary shows « Annuler » and « Précédent » on a first line and « Continuer vers la fiche » over the full width of a second line, each with its icon; edge: on a page before the summary the footer is one line with the three labels; guard: no button of the creation summary is icon-only or hides its icon.
 - Failure (cancel): « Continuer la création » or Escape closes the confirmation, answers and current page unchanged, nothing cleared.
 - Failure (lot A): catalog loading error shows a retry; no published ruleset shows the empty state; « Continue » is disabled while a page has errors, which are listed with links to their pages.
 - Nominal (API): `GET /rulesets/:id/catalog` returns every entry of a published version; a second call with `If-None-Match` gets `304`.
 - Failure (API): a non-admin asking the catalog of a draft gets `404`.
+- Nominal (pre-selection): `/fr/characters/new/builder?class=paladin` without progress opens the « Choix » page with Paladin selected; `?race=dwarf&class=fighter` selects both.
+- Edge (pre-selection): with a builder progress already in the tab, the URL parameters are ignored and the progress is resumed; the parameters are removed from the address once applied.
+- Failure (pre-selection): an unknown or non-selectable id (`?class=unknown`) is ignored without error; the builder opens with no answer for that field.
+
+#### Pre-selection by URL (public pages, FR-public-site)
+- The Player space builder (`/{locale}/characters/new/builder`) MAY receive `race`, `class` and `background` query parameters holding catalog entry ids of the default published ruleset.
+- When no builder progress exists for the tab, each valid parameter is applied as the answer of its field, exactly as if the user had chosen it (same evaluation, same suggestions); the builder opens on its first page.
+- An unknown id, an id of the wrong kind or an id not selectable by the ruleset is ignored silently. An existing progress always wins over the parameters.
+- Once applied (or ignored), the parameters are removed from the address (history replaced) so a reload resumes the progress.
+- Works with and without an account (**FR-character-builder-guest**).
 
 ### Engine delivery stages
 1. **Generic core** (web client): expressions, flow and repeated pages, fields, suggestions and values in effect, options, formulas, progressive state, effects (`add`, `set`, `grant`, `remove`), grants with `{key}`, generic state, projection of simple paths, issues. Tested on a small synthetic ruleset.
@@ -7682,6 +7699,216 @@ The step-by-step builder of the web client runs the engine on the published rule
 - `services/adventure/api/src/resources/character/player/schemas/player.schema.ts`
 - `services/adventure/api/src/resources/character/player/level-up/level-up.service.ts`
 - `docs/functional-rules.md` — FR-ruleset-character-builder, FR-character-detail-view, FR-character-duplicate, FR-character-sheet-pdf-export, FR-character-long-rest, FR-session-combat-sync
+
+---
+
+## FR-character-builder-guest: Character Builder Without an Account (Guest Sheet)
+
+**Rule**: A visitor without an account MUST be able to create a player character with the builder, download it as a PDF and come back to it through the PDF QR code; the sheet is kept on the server as a **guest sheet** reachable by an unguessable link, until a signed-in user saves it to their account.
+
+**Scope**:
+- Complements **FR-ruleset-character-builder** (builder, its routes and its end) and **FR-character-sheet-pdf-export** (layout, theme picker, QR code). The builder engine, its pages and the Player PDF layout are unchanged.
+- Only the Player space builder route `/{locale}/characters/new/builder` is open without an account; it is reached by URL only, no new link on the welcome page or elsewhere (decision 2026-12-09). The campaign group builder route, the rest of the app and every other API stay restricted to signed-in users.
+- A signed-in user keeps the current end of the builder (« Continue » to the pre-filled Player form), with no PDF download on the summary (decision 2026-12-09).
+- Out of scope: level-up of a guest sheet (**FR-character-level-up-draft** applies once saved), editing the full sheet as a guest, guest NPCs, bot protection (Cloudflare captcha, later stage, decision 2026-12-09).
+- Closest rules considered: **FR-ruleset-character-builder** owns the builder but not a stored character outside an account; **FR-character-sheet-pdf-export** owns the PDF but not who can read the page its QR code opens; **FR-characters-without-group** and **FR-character-detail-view** own characters of an account. None owns a character without an owner, with its own lifecycle (create, update, claim), public access by link and API contract, hence a new rule.
+
+### Access without an account
+- On the guest routes (`/{locale}/characters/new/builder` and `/{locale}/characters/guest/{token}`), a visitor without a session MUST NOT be sent to the login page; signed-in users are recognized as usual (silent SSO check) and keep their account context.
+- The guest pages show a minimal shell: Chariot logo and a « Se connecter » action, no sidebar, no account data. Nothing from a previous user is shown (**FR-user-cache-isolation**). The logo is centered in the header, at the size of the app header logo, « Se connecter » on the right (decision 2026-12-11).
+- One icon per action on the guest pages (decision 2026-12-11): the login icon is kept for « Se connecter » only; « Modifier avec l'assistant » always shows the builder icon (the one of « PJ avec l'assistant »), with or without an account; « Enregistrer mon personnage » and « Enregistrer dans mes personnages » show the save icon, on the guest sheet page and on the builder summary.
+- The published rulesets and their catalog are readable without an account (read endpoints of **FR-ruleset-character-builder**, « Access »); drafts and archived versions stay admin-only.
+- The Codex read endpoints (spell search of lot B) stay available without an account.
+- The builder « Details » page disables the photo for a visitor without an account: the avatar block is replaced by a short note that a photo can be added once signed in. No media request is made.
+- Leaving the builder with « Cancel » without an account goes to the public home page `/{locale}` of the same site (**FR-public-site**; the welcome page needs an account).
+
+### End of the builder without an account
+- On the summary, a visitor without an account sees two actions in place of « Continue »:
+  - « Enregistrer mon personnage » (primary): opens the SSO (login, with access to account creation), then comes back to the builder summary with the progress restored; the signed-in user then follows the current flow (« Continue » → pre-filled Player form).
+  - « Télécharger en PDF » (secondary): opens the theme picker (**FR-character-sheet-pdf-export**), stores or updates the guest sheet, then generates and downloads the PDF of the projected sheet.
+- The visitor is told that the download stores the sheet online (decision 2026-12-09):
+  - before: the theme picker says that the sheet will be saved online and that the QR code of the PDF opens it;
+  - after a successful download: the summary shows a status message « Fiche enregistrée en ligne » with a « Voir ma fiche en ligne » link to the guest sheet page; it stays while the summary is shown and follows the same guest sheet on a new download.
+- The first download creates the guest sheet and keeps its link with the builder progress; a later download from the same progress (answers changed or not) **updates** the same guest sheet, so every PDF of that character has the same QR code.
+- A visitor who downloaded the PDF then signs in from the summary and saves the pre-filled form saves **that guest sheet** to the account, so the QR code of the PDF already downloaded leads to the character.
+- The PDF of a guest sheet follows the Player layout of **FR-character-sheet-pdf-export** (no avatar, no player name); its QR code and its link encode the guest sheet URL `{origin}/{locale}/characters/guest/{token}`. The file name follows the same pattern.
+- If storing the guest sheet fails, no PDF is generated (a PDF whose QR code leads nowhere is never produced); an error message offers to retry and the builder progress is kept.
+
+### Guest sheet
+- A guest sheet holds: the projected `Player` sheet, the `rulesetId` and the builder answers with the level they cover (like the stored choices of **FR-character-level-up-draft**), creation and update dates, and, once saved to an account, the `characterId` of the saved character.
+- Its `token` is random, at least 128 bits, URL-safe, the only way to reach it; it is never derived from data, never listed, never written in logs or analytics in clear. Only its hash is stored; the API receives it in a request header (`X-Guest-Token`), never in an API URL.
+- Unsaved guest sheets are kept for life: no expiry, no automatic deletion (decision 2026-12-09).
+- Anyone holding the link (the PDF) can read the guest sheet and download it again while it is not saved to an account. Changing it needs an account: the change ends by saving it to that account (decision 2026-12-09, replaces the editing without account of option a). Without an account, only the builder progress that created the guest sheet updates it (new download, same QR code).
+- The server validates a guest sheet like a `Player` creation (same schema and limits, payload size cap); an invalid or oversized sheet is refused and nothing is stored.
+
+### Anti-abuse (decision 2026-12-09, before public traffic)
+- Creating a guest sheet without an account requires a valid Cloudflare Turnstile token, verified by the API with the secret key before anything is stored; a missing, invalid or already used token is refused (`403`) and nothing is stored.
+- The widget runs in the PDF theme picker of the summary (« managed » mode, usually invisible); it is loaded only when the picker opens. Its failure shows the existing error with retry (no PDF, progress kept).
+- Updating an existing guest sheet (`PUT`) needs no new Turnstile token (it already holds a token).
+- Guest sheet creation and update are rate-limited per client IP (target: 10 creations and 60 updates per hour); beyond, the API answers `429` and the error with retry is shown.
+- Without a configured secret key (local development, tests), the Turnstile check is skipped; production MUST have it configured.
+
+### Guest sheet page (`/{locale}/characters/guest/{token}`)
+- Not saved yet: shows the sheet in read mode (as **FR-character-detail-view**, without edit controls, session or level-up actions), with:
+  - « Modifier avec l'assistant », shown with or without an account:
+    - without an account: opens the SSO (login, with access to account creation), then back on the guest sheet page continues as signed-in;
+    - signed-in: opens the Player space builder with the stored answers and ruleset, on the summary; « Continue » opens the pre-filled Player form, and saving it saves **this guest sheet** to the account (see below), so its QR code leads to the character; « Cancel » goes back to the guest sheet page, unchanged;
+  - « Télécharger en PDF »: theme picker then download, same QR code;
+  - « Enregistrer mon personnage » (visitor without an account) or « Enregistrer dans mes personnages » (signed-in user): saves it to the account (see below).
+  - On a phone (below `sm`, decision 2026-12-11) these actions stay on one line: « Modifier avec l'assistant » and « Télécharger en PDF » are icon-only (labels kept as accessible names), the save action keeps its label, cut with « … » if it does not fit. From `sm`, every button shows its label.
+- Saved to an account: the link redirects to `/{locale}/characters/{characterId}`; that page then follows the usual access rules (the owner sees the sheet, anybody else gets the usual not found or forbidden page). A guest link of a deleted character shows a « Cette fiche n'existe plus » page with a link to the welcome page.
+- Unknown or malformed token: a « Fiche introuvable » page; the API answers the same not found for both (no hint whether a token exists).
+
+### Saving a guest sheet to an account
+- « Enregistrer dans mes personnages » (signed-in, or right after the SSO round trip from the guest page) opens the existing Player creation form pre-filled with the guest sheet, like the builder « Continue » (Player space, no group).
+- Saving the form creates the `Player` with its `rulesetId` and stored builder answers (**FR-character-level-up-draft**), then marks the guest sheet as saved with the new `characterId`, in one guarded operation: a guest sheet is saved to an account at most once.
+- From then on, the guest sheet can no longer be changed through its link and its link redirects to the character (above).
+- Leaving the form without saving keeps the guest sheet unchanged and unsaved.
+
+**Prohibitions**:
+- Opening without an account any route or API other than the ones listed above (campaign builder, character pages, sidebar data, media upload, rulesets drafts).
+- Generating a guest PDF whose QR code does not point to a stored guest sheet.
+- Changing a guest sheet through its link once it is saved to an account, or saving it to two accounts.
+- Exposing the token outside the guest URL (logs, analytics, error reports in clear).
+
+**Tests**:
+- Nominal (download): without an account, the builder opens on `/fr/characters/new/builder` without login; « Télécharger en PDF » on the summary stores a guest sheet and downloads a PDF whose QR code and link encode `/fr/characters/guest/{token}`.
+- Edge (cancel): « Cancel » in the builder without an account goes to the public site; signed-in, « Cancel » in a builder reopened from a guest sheet goes back to that guest sheet, unchanged.
+- Nominal (informed): the theme picker of the summary says the sheet will be saved online; after the download the summary announces « Fiche enregistrée en ligne » with a link to `/fr/characters/guest/{token}`.
+- Nominal (comeback): opening the guest link without an account shows the sheet read-only; « Modifier avec l'assistant » opens the SSO; once signed in, it reopens the builder on the summary, then « Continue » and the form save this guest sheet to the account (the link now redirects to the character).
+- Guard (edit): without an account, « Modifier avec l'assistant » never opens the builder.
+- Nominal (save): a signed-in user opens a guest link, « Enregistrer dans mes personnages », saves the form; the `Player` is created with ruleset and answers, and the guest link now redirects to `/fr/characters/{characterId}`.
+- Nominal (login from summary): « Enregistrer mon personnage » on the summary returns after SSO to the summary with the progress, then « Continue » opens the pre-filled form.
+- Edge (signed-in builder): a signed-in user sees « Continue » only, no PDF action on the summary.
+- Nominal (phone footers): below `sm`, the guest summary shows « Annuler », « Précédent » and « PDF » (named « Télécharger en PDF ») on a first line, then « Enregistrer mon personnage » alone over the full width, each with its icon; the guest sheet page shows « Modifier avec l'assistant » and « Télécharger en PDF » as icons and the save action with its label, on one line.
+- Edge (photo): without an account the Details page shows the note in place of the avatar block; no media request is sent.
+- Nominal (icons and header): without an account, the guest sheet page shows the builder icon on « Modifier avec l'assistant » and the save icon on « Enregistrer mon personnage », the login icon only on « Se connecter »; the guest header centers the logo; edge: signed in, the same icons are used.
+- Edge (redirect): a saved guest link opened by another account or without an account ends on the usual not found / forbidden page of the character.
+- Race: two saves of the same guest sheet at once create a single character; the second gets an error and the guest link redirects to the first.
+- Guard: `PUT` on a saved guest sheet is refused; the campaign builder route and `/characters` still send a visitor to the login page; ruleset drafts are not readable without an account.
+- Failure: storing the guest sheet fails → no PDF is downloaded, an error with retry is shown and the progress is kept; an unknown token shows the not found page.
+- Failure (validation): an oversized or invalid sheet is refused by the server; nothing is stored.
+- Guard (anti-abuse): creating a guest sheet without a Turnstile token, or with an invalid one, is refused and nothing is stored; the 11th creation within an hour from the same IP gets `429`; an update with the guest token needs no Turnstile token.
+- Accessibility: the two summary actions and the guest page actions are reachable with the keyboard, have explicit accessible names; the photo note is read in place of the avatar block; errors are announced (status region).
+
+**References**:
+- `services/web/client/src/providers/KeycloakProvider.tsx`
+- `services/web/client/src/app/[locale]/characters/new/builder/page.tsx`
+- `services/web/client/src/app/[locale]/characters/guest/[token]/page.tsx`
+- `services/web/client/src/components/characterBuilder/`
+- `services/web/client/src/lib/characterSheetPdf/buildCharacterSheetPageUrl.ts`
+- `services/adventure/api/src/resources/ruleset/`
+- `services/web/client/src/components/guest/GuestCharacterView.tsx`, `src/components/layout/GuestShell.tsx`
+- `services/web/client/src/lib/guest/`, `src/services/GuestCharacterService.ts`
+- `services/adventure/api/src/resources/character/player/guest/` (guest sheet resource)
+- `services/adventure/api/src/common/decorators/optional-auth.decorator.ts` (ruleset reads without an account)
+- `docs/functional-rules.md` — FR-ruleset-character-builder, FR-character-sheet-pdf-export, FR-character-level-up-draft, FR-character-detail-view, FR-user-cache-isolation, FR-welcome-onboarding-fallbacks
+
+---
+
+## FR-public-site: Public Site, Single Domain and SEO of the Character Builder
+
+**Rule**: The public site (home, legal pages, character builder landing pages) is part of the web client and served on the single domain `https://chariot.tools`, rendered on the server, indexable, translated in `fr`, `en` and `es`, and leads first to the character builder without an account (**FR-character-builder-guest**).
+
+**Scope**: replaces the separate Landing Page repository (its rules FR-lp-* are carried over below and the repository is archived) and the `app.chariot.tools` domain. Complements **FR-character-builder-guest** (builder without an account), **FR-ruleset-character-builder** (pre-selection by URL), **FR-web-first-load-performance** (app routes), **FR-stripe-checkout** (packs). Closest rules considered: FR-welcome-onboarding-fallbacks (signed-in welcome page, not public), FR-character-builder-guest (builder and guest sheet only, no marketing or SEO pages), FR-i18n-navigation (internal links only); none owns public pages, domain or indexing. Out of scope: D&D 2024 rules, other languages, comparison pages naming a competitor (decision 2026-12-09: no offensive competition), a blog or guides maintained by hand (decision 2026-12-10: the site is refreshed by the app releases, not by editorial publishing).
+
+### Domain and routes
+- Every page is served on `https://chariot.tools`; `www.chariot.tools` and `app.chariot.tools` redirect with `301` to the same path on `chariot.tools` (query kept, Traefik router of the web service), so existing links and printed QR codes keep working.
+- Public routes (no account, no Keycloak at load): `/{locale}` (home), `/{locale}/TOU`, `/{locale}/TOS`, `/{locale}/privacyPolicy`, `/{locale}/legalNotice`, the builder landing pages (below), plus the guest routes of **FR-character-builder-guest**.
+- `/{locale}` is the public home page; signed-in users reach the app through `/{locale}/welcome` (Keycloak return, **FR-post-auth-navigation** unchanged) and through the home page action « Ouvrir Chariot ».
+- Every other route keeps its current access rules (login required).
+
+### Authentication on public pages
+- Public pages MUST NOT initialize Keycloak at load (neither `login-required` nor `check-sso`, **FR-web-first-load-performance**). Keycloak code is loaded only when the visitor uses « Se connecter » / « Créer mon compte ».
+- A non-sensitive hint cookie (`chariot_signed_in=1`, no token nor personal data, same lifetime as the SSO session, removed on logout) is set by the app after login; with it, the public header shows « Ouvrir Chariot » (link to `/{locale}/welcome`) in place of « Se connecter ». The hint never grants access: the app still authenticates normally.
+- Login started from a public page returns to `/{locale}/welcome`, except a pack purchase which returns to the checkout (below).
+- No flow of the app sends a signed-in user to `/{locale}` by accident: the app's error page « Accueil », the Keycloak return and the e-mail verification link (**FR-user-email-verification**, Link landing) land on `/{locale}/welcome`; a cancelled Stripe Checkout returns to the public home page. Only logout lands on `/{locale}` on purpose.
+
+### Home page (`/{locale}`)
+- Section order (carries FR-lp-conversion-flow over, builder first):
+  1. Hero: value proposition covering **all of Chariot**, not the builder alone: the `h1` speaks of the whole game (« Tout pour tes parties de D&D 5e »), the line under it names character sheets, initiative and combat, live sessions, for players and the GM, so a visitor who came for the GM tools (initiative, sessions) sees them at once (decision 2026-12-10, replaces « centred on the character sheet, main query in the `h1` »: the query « fiche de personnage D&D 5e » stays in the home `<title>` and is owned by the builder landing pages); **primary action « Créer ma fiche »** (opens the builder); secondary action « Créer mon compte gratuit »; no line of text under the actions (decision 2026-12-10, removes « Essaie l'assistant sans compte · Compte gratuit, ton premier Wheel est offert »). « Sans compte » is not the headline argument: the account is the goal (decision 2026-12-10, refines 2026-12-09, replaces FR-lp-primary-cta).
+  2. Credibility strip.
+  3. Key features, one section (decision 2026-12-10: merges the former « Encore plus avec un compte gratuit » cards and the showcase carousel, which repeated each other): a list of the key features, in this order: character builder, character sheets and statblocks, live sessions, combat and initiative, community library (decision 2026-12-10: the builder joins the list and its former « Une fiche D&D 5e complète en quelques minutes » section is removed; campaigns / groups / NPCs leave the list). They show as the same joined tab panel as the character sheet tabs in the app (one rounded frame, thin dividers, the selected tab filled with the feature's color, its label readable on it at 4.5:1 in dark: white on the violet tab, `on-accent` on the others, decision 2026-12-11; no number since the features are not steps, no icon) above the panel (decision 2026-12-10). Choosing one shows its screenshot in the decorative browser frame (address `https://chariot.tools`), with three key point cards (short title + one sentence, no icon): from `lg` the image is on the **left** and the cards stack on its **right**, below `lg` they come under it (decision 2026-12-11, replaces « cards left of the image »). The browser frame uses the Chariot colors (app surface tokens, never the stock Chrome palette) and keeps a few pixels of the Chariot background around the screenshot, which never touches the frame edges (decision 2026-12-11). No icon tile on the public home page (decision 2026-12-10: colored icon tiles read as generated). The public site says « librairie communautaire » (« community library », « biblioteca comunitaria »), the name the app shows, never « Codex », which visitors do not understand (decision 2026-12-10). Public copy is written in plain sentences, without semicolons (decision 2026-12-10). Every key feature has a current French app screenshot, desktop and mobile, taken on demo data: the builder, a character sheet (General tab), the live session lobby (code, QR code, connected players), the initiative tracker during a combat, the community library monster search; no typographic stand-in remains (decision 2026-12-10). Keyboard: arrow keys, Home and End move between features (tabs pattern). Autoplay (decision 2026-12-10, replaces « No autoplay »): the selected feature moves to the next one every 5 seconds, looping, only while the section is on screen; it pauses while the pointer is over the section or focus is inside it, stops for good once the visitor chooses a feature, never runs with `prefers-reduced-motion: reduce`, and a visible pause / play button (accessible name per state), on the tab bar line at its right end, controls it (WCAG 2.2.2). Autoplay never moves focus. The account condition is said once in the section text; the section has no account action (decision 2026-12-11: the hero, the header and the final call to action carry it) and nothing opens the app.
+  4. Persona split (GM / Player).
+  5. Wheels explanation, then packs pricing. The « Payez uniquement lorsque vous jouez » cards carry no step number (they are not steps, decision 2026-12-11).
+- **Language selector (decision 2026-12-11)**: the header language selector is the app language select (`LocaleSelect`, the one of the profile preferences): flag and language name of the current language on the trigger, the three languages with their flag in the menu; its accessible name stays « Changer de langue ». The public layout forwards the profile language names (`ProfilePage.languages`) for it.
+- **Mobile menu (decision 2026-12-11)**: below `xl`, the burger opens a left drawer laid out like the app mobile sidebar: Chariot logo on top, the section links as menu rows (icon + label, the hover and keyboard highlight of the Chariot menus, no underline animation), then a footer pinned at the bottom with the language select and the account actions full width (main action `primary` white). Choosing a section closes the drawer then scrolls to it.
+  6. What's new: a release notes viewer laid out as the app « What's new » popup (**FR-release-notes**, shared component): a side panel lists every release note of the locale, newest first (version, date, the latest one marked), and the selected note shows its title, date and all its highlights; below `sm` a version select replaces the side panel. The latest note is selected by default and rendered on the server, so the visible home content changes with every release; choosing another version swaps the note in place, without reload. No link to the « What's new » page under it: the viewer is self-sufficient (decision 2026-12-10, replaces « latest note, first 3 highlights »). It keeps the popup's behavior but takes the public page styles: version list as rounded items without the popup's side bar or frame, the note in a Chariot card (no border), highlights marked with a small colored dot (decision 2026-12-10).
+  7. FAQ. The open question carries the section color (decision 2026-12-11): its chevron and a short bar on its left take the section tone; the « Nous contacter » icon takes it too. Questions and answers stay `text-white` / muted.
+  8. Final call to action (builder first, account second), directly on its section, without card nor violet fill (decision 2026-12-11, replaces the violet banner then the card, judged too loud): a `background` section, unlike the `card` footer, content centered; the title highlights a few words in violet (`text-primary-light`, « prochain personnage », « next character », « próximo personaje »), like « D&D 5e » in the hero; muted text; the two buttons of FR-frontend-button-system. No gradient.
+- Monetization sections MUST NOT appear before the key features section.
+- Pack purchase: the pack action opens the app checkout `/{locale}/checkout` with the pack preselected; the checkout requires login and resumes after it (replaces FR-lp-checkout-auth-gate and FR-lp-auth-redirect: no auth modal on the home page).
+
+### SEO pages
+- **Builder landing pages**, one per locale with a translated slug: `/fr/creer-fiche-personnage-dnd-5e`, `/en/dnd-5e-character-builder`, `/es/crear-hoja-de-personaje-dnd-5e`. Content: heading and introduction targeting the main queries of the locale, call to action to the builder, strengths, the creation steps, an example sheet visual, FAQ.
+- **No catalog, PDF or « What's new » page** (decision 2026-12-10: the site is the home page plus the builder landing pages): the class and race pages and their index, the PDF sheet page and the « What's new » page are removed; the release notes are read in the home page viewer (section 7). These pages were never served in production, so their URLs get no redirect: they fall into the app's not-found handling like any unknown path (`noindex`).
+- Editorial text is written in the 3 locales and reviewed before publication; ruleset-derived text follows the ruleset translations. Only SRD 5.1 content is published; the CC-BY-4.0 attribution of the SRD is shown in the footer of every public page.
+- Content MUST NOT name or compare a competitor.
+- **Translated slugs across locales**: a builder landing page reached with another locale's slug (e.g. `/en/creer-fiche-personnage-dnd-5e`) is permanently redirected (`308`) to the same page in the URL's locale (`/en/dnd-5e-character-builder`); the language switcher goes straight to the translated page. An unknown slug still answers `404`.
+- **One target query per page**: the home page targets the brand and the tool as a whole (sheets, campaigns, combat, sessions); the builder landing page owns the « create a free D&D 5e character sheet without an account » query. Their titles and descriptions stay distinct.
+
+### Indexing
+- Every public page has a locale-specific title and description, a self-referencing canonical on `https://chariot.tools`, `hreflang` alternates for `fr`, `en`, `es` and `x-default` (`en`, the locale `/` serves when the visitor states no language), Open Graph / Twitter images titled with the page's own title (SEO pages; the home and legal pages keep the locale card). Social images always use the URL the framework generates for the image route (hashed in production builds), never a hand-written `/{locale}/opengraph-image` path, which serves the app's HTML instead of the image. The home `SoftwareApplication` data declares a free offer (0 EUR: account and preparation are free) and points to the static app screenshots, never to the generated social card (decision 2026-12-10). The not found page has a localized title (« Page introuvable | Chariot ») and is `noindex`.
+- `sitemap.xml` lists every public page of every locale with its alternates and a real `lastmod`, never the build date: the pages that describe the app (home, builder landing pages) take the date of the latest release note (**FR-release-notes**), so each release moves them; legal pages keep the date of their last editorial change; `robots.txt` allows the public pages and points to the sitemap on `https://chariot.tools`.
+- Titles stay within 60 characters and descriptions within 160 (brand at the end of the title); legal pages have their own short description.
+- `hreflang` is declared only in the page (`<link rel="alternate">`) and the sitemap: no `Link` hreflang header. Public responses set no cookie, so the CDN can cache them.
+- Structured data (JSON-LD): `Organization`, `WebSite`, `SoftwareApplication` on the home page; `WebApplication`, `HowTo` and `FAQPage` on the builder landing pages; FAQ structured data matches the visible FAQ (carries FR-lp-seo-faq-sync over).
+- App pages and guest sheet pages send `noindex` (meta robots) and are not in the sitemap; the builder route itself is `noindex` (its landing pages are the indexed entry).
+- `llms.txt` at the root summarizes the public pages for AI assistants.
+- Public pages are cacheable by the CDN (`s-maxage`): public pages are rebuilt on deploy; app pages keep `no-store`. The integration environment's `robots.txt` disallows everything.
+
+### Performance and accessibility
+- Public pages are rendered on the server; their initial JS MUST NOT contain Keycloak, the Redux store, the authenticated shell or the builder; images are optimized (AVIF/WebP, sized).
+- Target: good Core Web Vitals on mobile (LCP < 2.5 s, CLS < 0.1, INP < 200 ms) for the home page and landing pages.
+- Accessibility (WCAG 2.1 AA): one `h1` per page, landmarks, skip link, visible focus, keyboard-operable carousel and FAQ, `prefers-reduced-motion` respected.
+- **One design system with the app**: public pages load the app stylesheet (tokens of `docs/design.md`) and use the app's shared components (`components/ui`: Button, Card, Accordion, Select, Sheet); buttons follow **FR-frontend-button-system** (main calls to action `primary` white, alternatives `secondary`, GM / Player selector as a segmented toggle). Only the public motion (reveal, hero, carousel) is specific to the public pages.
+- **Chariot surfaces (decision 2026-12-11)**: sections and the footer have no border: they are told apart by their alternating surface only (decision 2026-12-11, replaces « section separators in `border-frame` »). Cards are the app `Card` (`rounded-[24px]`, no border, opaque surface), never a home-made bordered or translucent box. Sections alternate two opaque surfaces: `background` and `card`, alternating down to the footer (decision 2026-12-11): hero `background`; credibility strip and key features `card` (one block); personas `background`; how it works and pricing `card` (one pricing block); what's new `background`; FAQ `card`; final call to action `background`; footer `card`, so the last section never shares the footer surface (shared by every public page). A card follows the surface ladder one step above its section: `card` on a `background` section, `gray-middle-light` on a `card` section, so it always stands out.
+- **Alignment (decision 2026-12-11)**: the home sections and the footer share one content width and side padding, so their left edges line up; they are left-aligned at every width, except the hero, the « Payez uniquement lorsque vous jouez » section and the final call to action, which stay centered.
+
+### Analytics (carries FR-lp-analytics and FR-lp-analytics-consent-lifecycle over)
+- PostHog (EU) only after explicit consent; same banner, expiry (refusal 6 months, acceptance 13 months), « Préférences cookies » link in the footer, masking of inputs, nothing loaded before consent (the PostHog library itself is fetched on demand, never in the initial bundle of the public pages).
+- The consent covers the public pages and the app (one domain, one choice): the app sends the builder funnel events only when the visitor accepted on a public page, loads PostHog on demand, and shows no banner of its own.
+- Funnel events: `public_page_viewed` (page type, locale), `builder_cta_clicked` (location), `builder_started`, `builder_summary_reached`, `guest_pdf_downloaded`, `guest_sign_in_clicked`, `guest_sheet_saved`, `register_cta_clicked`, `pack_cta_clicked`; plus the former LP events (`section_viewed`, `faq_item_expanded`, `showcase_slide_viewed`, `persona_selected`). No guest token, sheet content or personal data in event properties.
+
+**Prohibitions**:
+- Serving public pages from a second domain, or redirecting `app.chariot.tools` without keeping the path.
+- Loading Keycloak, the store or the authenticated shell at load on a public page.
+- Indexing app pages, guest sheets or the builder route.
+- Publishing non-SRD content, or content naming a competitor.
+- Tracking before consent.
+
+**Tests**:
+- Nominal (home): `/fr` without a session renders the home page server-side (title, `h1`, hero action « Créer ma fiche » linking to the builder), no Keycloak request is made at load.
+- Nominal (hint): with `chariot_signed_in=1`, the header shows « Ouvrir Chariot » linking to `/fr/welcome`; without it, « Se connecter ».
+- Nominal (SEO): each public page has its canonical on `https://chariot.tools`, the 3 `hreflang` plus `x-default` (English page), and appears in `sitemap.xml` with its alternates and `lastmod`; `robots.txt` points to `https://chariot.tools/sitemap.xml`; a public response carries no `Link` header and no `Set-Cookie`.
+- Nominal (landing): `/es/crear-hoja-de-personaje-dnd-5e` renders in Spanish with `HowTo` and `FAQPage` JSON-LD matching the visible FAQ.
+- Edge (redirect): `https://app.chariot.tools/fr/characters/guest/{token}?x=1` answers `301` to `https://chariot.tools/fr/characters/guest/{token}?x=1`.
+- Edge (noindex): `/fr/welcome`, `/fr/characters/new/builder` and `/fr/characters/guest/{token}` carry `noindex` and are absent from the sitemap.
+- Edge (pack): a pack action on the home page opens `/fr/checkout` with the pack preselected; without a session it goes through login and comes back to the checkout.
+- Failure (unknown page): an unknown path, including a former class, race, PDF or « What's new » URL (`/fr/classes-dnd-5e/paladin`, `/fr/nouveautes`), is not a public page: no public redirect applies and the response carries `noindex`.
+- Nominal (translated slug): `/en/creer-fiche-personnage-dnd-5e` answers `308` to `/en/dnd-5e-character-builder`; switching to Spanish on `/fr/creer-fiche-personnage-dnd-5e` opens `/es/crear-hoja-de-personaje-dnd-5e`; edge: a former guide URL (`/en/dnd-5e-guides/…`) answers `404`.
+- Failure (consent): refusing the banner loads no PostHog script, request, cookie or storage entry; withdrawing removes them.
+- Nominal (home features): `/fr` shows one key features section listing, in order, character builder, sheets, sessions, combat and the community library (no campaigns tab, no « Codex » wording, no separate builder section); choosing « Combats et initiative » shows the combat screenshot and its three key point cards (title + sentence), marked `aria-selected`; edge: a feature without screenshot shows its key point cards and a typographic stand-in (title + colored bar), never an empty frame, and ArrowDown on the last feature moves to the first; guard: no icon tile in the tabs, the cards or the stand-in; the selected violet tab label is `primary-foreground`, never `on-accent` (black on violet); the hero `h1` names the whole game, not the builder alone.
+- Autoplay (home features): on screen, the selection moves to the next feature after 5 s and loops from the last to the first; edge: pointer over or focus inside the section pauses it, choosing a feature stops it for good, the pause button toggles it; guard: with `prefers-reduced-motion: reduce` nothing moves.
+- Nominal (home what's new): `/fr` server-renders the latest release note selected (title, date, every highlight) beside a version panel listing every note, newest first, before the FAQ, without a link to `/fr/nouveautes`; choosing another version in the panel shows its title, date and highlights without reload and marks it `aria-current`; edge: below `sm` the panel is replaced by a labelled version select; failure guard: no release note → no section.
+- Guard (surfaces): no public section, card or layout bar uses a border (`border-white/*`, `border-frame`, `border-y`) or a translucent card surface (`bg-card/*`); cards inside a `card` section use `gray-middle-light`; home surfaces follow the order above (how it works and pricing `card` with `gray-middle-light` cards, what's new `background`, FAQ `card`, final call to action `background`, footer `card`); the final call to action has no card, no violet fill, only violet accent words in its title, and the FAQ open question chevron and bar use the section tone.
+- Guard (alignment): every home section but the hero, how it works and the final call to action uses the shared container and no centering class on its content (`text-center`, `justify-center`).
+- Edge (social card): the Paladin page's `og:image` is its own card, titled with the page title; the home page keeps the locale card.
+- Guard (social card): on a production build, every `og:image` / `twitter:image` of the sitemap pages answers an image (`image/png`), never HTML.
+- Nominal (redirects): the verification e-mail link and the Keycloak return land on `/{locale}/welcome`, not on the public home page.
+- Performance: a production build report shows no Keycloak, Redux or shell module in the initial chunks of the public routes.
+- Accessibility: keyboard path through the home page (skip link, hero actions, carousel controls, FAQ), one `h1` per public page, axe check without serious violation.
+
+**References**:
+- `services/web/client/src/app/(public)/[locale]/` (home, legal pages, SEO pages; one folder per translated slug), `services/web/client/src/app/(app)/[locale]/` (app, `noindex`)
+- `services/web/client/src/app/sitemap.ts`, `services/web/client/src/app/robots.ts`, `services/web/client/public/llms.txt`
+- `services/web/client/src/lib/public/` (`seo.ts`, `publicRoutes.ts`, `authLinks.ts`, `rulesetContent.ts`), `services/web/client/src/content/public/` (editorial text)
+- `services/web/client/src/components/public/`, `services/web/client/src/lib/analytics/funnel.ts`
+- `services/web/client/src/proxy.ts`, `services/web/client/src/providers/KeycloakProvider.tsx` (hint cookie, `?auth=register`)
+- `services/web/compose.prod.yml` (legacy domain redirects), `services/sso/keycloak/realm-export.prod.json`
+- `services/payment/api/src/resources/stripe/stripe.service.ts`
+- `services/web/client/src/data/release-notes/` (« What's new » content and `lastmod`), `services/web/client/src/content/public/contentDates.ts`
+- `docs/functional-rules.md` — FR-release-notes, FR-character-builder-guest, FR-ruleset-character-builder, FR-web-first-load-performance, FR-post-auth-navigation, FR-stripe-checkout, FR-i18n-navigation
 
 ---
 

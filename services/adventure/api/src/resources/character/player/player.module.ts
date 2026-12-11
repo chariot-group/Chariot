@@ -16,10 +16,21 @@ import {
   LevelUpDraft,
   LevelUpDraftSchema,
 } from '@/resources/character/player/level-up/schemas/level-up-draft.schema';
+import { GuestCharacterController } from '@/resources/character/player/guest/guest-character.controller';
+import { GuestCharacterService } from '@/resources/character/player/guest/guest-character.service';
+import {
+  GuestCharacter,
+  GuestCharacterSchema,
+} from '@/resources/character/player/guest/schemas/guest-character.schema';
 
 @Module({
-  controllers: [PlayerController, LevelUpController],
-  providers: [PlayerService, CharacterService, LevelUpService],
+  controllers: [PlayerController, LevelUpController, GuestCharacterController],
+  providers: [
+    PlayerService,
+    CharacterService,
+    LevelUpService,
+    GuestCharacterService,
+  ],
   imports: [
     RulesetModule,
     SessionAccessModule,
@@ -27,6 +38,7 @@ import {
       { name: Group.name, schema: GroupSchema },
       { name: Character.name, schema: CharacterSchema },
       { name: LevelUpDraft.name, schema: LevelUpDraftSchema },
+      { name: GuestCharacter.name, schema: GuestCharacterSchema },
     ]),
   ],
 })

@@ -33,7 +33,12 @@ async function bootstrap() {
     origin: true, // Accepte toutes les origines
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     credentials: true,
-    allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+      'Accept',
+      'X-Guest-Token',
+    ],
     exposedHeaders: ['Authorization'],
     // Browsers cache the preflight (Chrome caps at 7200 s): no OPTIONS round trip before each
     // authenticated call on slow networks (FR-web-first-load-performance, requirement 10).

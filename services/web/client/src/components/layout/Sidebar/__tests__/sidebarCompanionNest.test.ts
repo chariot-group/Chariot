@@ -2,18 +2,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const playerListPath = resolve(
-  process.cwd(),
-  "src/components/layout/Sidebar/CharactersWithoutGroupList.tsx",
-);
-const sessionSectionPath = resolve(
-  process.cwd(),
-  "src/components/layout/Sidebar/GmSessionPlayersSidebarSection.tsx",
-);
-const nestPath = resolve(
-  process.cwd(),
-  "src/components/layout/Sidebar/shared/SidebarCompanionNest.tsx",
-);
+const playerListPath = resolve(process.cwd(), "src/components/layout/Sidebar/CharactersWithoutGroupList.tsx");
+const sessionSectionPath = resolve(process.cwd(), "src/components/layout/Sidebar/GmSessionPlayersSidebarSection.tsx");
+const nestPath = resolve(process.cwd(), "src/components/layout/Sidebar/shared/SidebarCompanionNest.tsx");
 
 /** @see FR-sidebar-npc-link */
 describe("FR-sidebar-npc-link — sidebar UI wiring", () => {

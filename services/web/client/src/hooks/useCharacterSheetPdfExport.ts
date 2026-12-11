@@ -17,6 +17,14 @@ import { CHARACTER_SHEET_PDF_THEMES } from "@/lib/characterSheetPdf/themes";
 import { useToast } from "@/hooks/useToast";
 import { isPlayer } from "@/utils/global.utils";
 
+/**
+ * Page the QR code opens when the sheet is not a character of an account (guest sheet), which also has no photo.
+ * @see FR-character-builder-guest — End of the builder without an account
+ */
+export interface CharacterSheetPdfTarget {
+  pageUrl: string;
+}
+
 export interface UseCharacterSheetPdfExportOptions {
   sessionCode?: string | null;
   playerName?: string;
@@ -60,22 +68,21 @@ export function useCharacterSheetPdfExport(options: UseCharacterSheetPdfExportOp
   );
 
   const exportSheet = useCallback(
-    async (character: Player | NPC, theme: CharacterSheetPdfTheme) => {
-      if (isExporting) return;
+    /** Resolves `true` once the PDF is downloaded. */
+    async (character: Player | NPC, theme: CharacterSheetPdfTheme, target?: CharacterSheetPdfTarget) => {
+      if (isExporting) return false;
       if (!isPlayer(character)) {
         toast.info(tPdf("npcComingSoon"));
-        return;
+        return false;
       }
       setIsExporting(true);
       try {
-        const characterPageUrl = buildCharacterSheetPageUrl(
-          typeof window !== "undefined" ? window.location.origin : "",
-          locale,
-          character._id,
-        );
+        const characterPageUrl =
+          target?.pageUrl ??
+          buildCharacterSheetPageUrl(typeof window !== "undefined" ? window.location.origin : "", locale, character._id);
 
         const [avatarDataUrl, qrCodeDataUrl] = await Promise.all([
-          fetchCharacterAvatarForPdf(character._id, character.avatar, sessionCode),
+          target ? Promise.resolve(null) : fetchCharacterAvatarForPdf(character._id, character.avatar, sessionCode),
           buildCharacterQrCodeDataUrl(characterPageUrl),
         ]);
 
@@ -104,8 +111,10 @@ export function useCharacterSheetPdfExport(options: UseCharacterSheetPdfExportOp
         });
 
         toast.success(tPdf("success"));
+        return true;
       } catch {
         toast.error(tPdf("error"));
+        return false;
       } finally {
         setIsExporting(false);
       }

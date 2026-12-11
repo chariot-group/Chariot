@@ -11,6 +11,9 @@ import { authenticatedShellLoader } from "@/components/layout/authenticatedShell
 import { clearPostLoginCompleted } from "@/lib/postLoginNavigation";
 import { reportClientIssue } from "@/logger/reportClientIssue";
 import AppShellSkeleton from "@/components/layout/AppShellSkeleton";
+import { isGuestRoute } from "@/lib/guest/guestRoutes";
+import { hasSignedInHint, isRegisterIntent, withoutRegisterIntent, writeSignedInHint } from "@/lib/public/authLinks";
+import { shouldOfferLogoutEscape } from "@/components/layout/logoutEscape";
 
 interface KeycloakContextType {
   keycloak: Keycloak | null;
@@ -21,6 +24,8 @@ interface KeycloakContextType {
   login: () => void;
   logout: () => void;
   register: () => void;
+  /** Login (with account creation) that comes back to the current page (FR-character-builder-guest). */
+  loginHere: () => void;
 }
 
 const KeycloakContext = createContext<KeycloakContextType>({
@@ -32,6 +37,7 @@ const KeycloakContext = createContext<KeycloakContextType>({
   login: () => {},
   logout: () => {},
   register: () => {},
+  loginHere: () => {},
 });
 
 /** Survive layout remounts — re-init with login-required causes auth/nav loops. */
@@ -54,6 +60,11 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(!sharedKeycloak?.authenticated);
   const [token, setToken] = useState<string | null>(sharedKeycloak?.token ?? null);
   const [userTransitioning, setUserTransitioning] = useState(false);
+  // Read after mount (no cookie on the server render): the escape hatch only shows for a presumed signed-in user.
+  const [signedInHint, setSignedInHint] = useState(false);
+  useEffect(() => {
+    setSignedInHint(hasSignedInHint(document.cookie));
+  }, []);
 
   const visibilityHandlerRef = useRef<(() => void) | null>(null);
   const refreshIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -85,6 +96,9 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
       }, 60000);
     };
 
+    // Set while the page leaves for the account creation page: the skeleton stays until then.
+    let leavingForRegistration = false;
+
     const initKeycloak = async () => {
       if (sharedKeycloak?.authenticated) {
         if (cancelled) return;
@@ -112,8 +126,12 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
         }
         sharedKeycloak = new Keycloak(keycloakConfig);
         installKeycloakThemeHint(sharedKeycloak);
+        // « Créer mon compte » on a public page opens the app with `?auth=register`: the account creation page
+        // is shown instead of the login page (FR-public-site — Authentication on public pages).
+        const registerIntent = isRegisterIntent(window.location.href) && !isOidcCallbackUrl(window.location.href);
         const initOptions: KeycloakInitOptions = {
-          onLoad: "login-required",
+          // Guest routes open without an account: a signed-in user is still recognized (FR-character-builder-guest).
+          onLoad: registerIntent ? undefined : isGuestRoute(window.location.pathname) ? "check-sso" : "login-required",
           checkLoginIframe: false,
           pkceMethod: "S256",
           locale: resolveAuthLocale(window.location.pathname),
@@ -129,6 +147,16 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
         const isAuthenticated = await sharedInitPromise;
 
         if (cancelled) return;
+
+        if (!isAuthenticated && isRegisterIntent(window.location.href)) {
+          const { locale } = buildKeycloakAuthOptions(window.location.pathname);
+          saveStoredLocale(locale);
+          leavingForRegistration = true;
+          void kc.register({ locale, redirectUri: withoutRegisterIntent(window.location.href) });
+          return;
+        }
+        // Hint for the public pages (« Ouvrir Chariot »): no token nor personal data (FR-public-site).
+        writeSignedInHint(Boolean(isAuthenticated));
 
         if (isAuthenticated && kc.tokenParsed?.sub) {
           const currentUserId = kc.tokenParsed.sub;
@@ -162,6 +190,8 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
 
         const handleVisibilityChange = () => {
           if (document.visibilityState !== "visible") return;
+          // No session (guest routes, FR-character-builder-guest): no token to refresh.
+          if (!kc.authenticated) return;
 
           kc.updateToken(70)
             .then((refreshed) => {
@@ -182,7 +212,7 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
         reportClientIssue("error", "Keycloak initialization failed", "Keycloak", error);
         sharedInitPromise = null;
       } finally {
-        if (!cancelled) {
+        if (!cancelled && !leavingForRegistration) {
           stripOidcCallbackParams();
           setLoading(false);
         }
@@ -202,6 +232,20 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // A visitor without a session leaving the guest routes (client navigation) is sent to the login page.
+  const needsLogin = !loading && !authenticated && Boolean(keycloak) && !isGuestRoute(pathname);
+  useEffect(() => {
+    if (!needsLogin || !keycloak) return;
+    const { locale } = buildKeycloakAuthOptions(window.location.pathname);
+    void keycloak.login({ locale, redirectUri: window.location.href });
+  }, [needsLogin, keycloak]);
+
+  const loginHere = () => {
+    const { locale } = buildKeycloakAuthOptions(pathname);
+    saveStoredLocale(locale);
+    void keycloak?.login({ locale, redirectUri: window.location.href });
+  };
+
   const login = () => {
     const { locale, redirectUri } = buildKeycloakAuthOptions(pathname);
     keycloak?.login({
@@ -220,7 +264,9 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
     }
 
     const { locale } = buildKeycloakAuthOptions(pathname);
-    const redirectUri = buildWelcomeRedirectUri(locale);
+    // Back to the public home page once signed out (FR-public-site, carries FR-lp-auth-redirect over).
+    const redirectUri = `${getSafeAppOrigin()}/${locale}`;
+    writeSignedInHint(false);
 
     try {
       // Loaded on demand: the store is part of the authenticated shell, not of the auth gate.
@@ -270,9 +316,16 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
         login,
         logout,
         register,
+        loginHere,
       }}>
-      {loading || userTransitioning ? (
-        <AppShellSkeleton onLogout={() => void logout()} />
+      {loading || userTransitioning || needsLogin ? (
+        <AppShellSkeleton
+          onLogout={
+            shouldOfferLogoutEscape({ authenticated, knownSignedOut: needsLogin, signedInHint })
+              ? () => void logout()
+              : undefined
+          }
+        />
       ) : (
         children
       )}

@@ -39,6 +39,7 @@
     "lucide-react": "^1.86.0",
     "next": "^16.5.0",
     "next-intl": "^4.16.2",
+    "posthog-js": "^1.458.1",
     "qrcode": "^1.5.4",
     "qrcode.react": "^4.2.0",
     "radix-ui": "^1.8.1",

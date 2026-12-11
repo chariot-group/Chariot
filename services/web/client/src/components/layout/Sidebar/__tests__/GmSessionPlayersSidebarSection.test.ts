@@ -2,10 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const sidebarPath = resolve(
-  process.cwd(),
-  "src/components/layout/Sidebar/GmSessionPlayersSidebarSection.tsx",
-);
+const sidebarPath = resolve(process.cwd(), "src/components/layout/Sidebar/GmSessionPlayersSidebarSection.tsx");
 
 /** @see FR-session-participant-labels — Assigned Character Identity */
 describe("FR-session-participant-labels — GM session players sidebar", () => {

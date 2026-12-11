@@ -128,8 +128,9 @@ export class StripeService implements OnModuleInit, OnModuleDestroy {
                     },
                 ],
                 mode: 'payment',
-                success_url: `${process.env.FRONTEND_URL}/?payment=success`,
-                cancel_url: `${process.env.SHOWCASE_URL}`,
+                success_url: `${process.env.FRONTEND_URL}/welcome?payment=success`,
+                // The showcase now lives on the app domain (FR-public-site): cancelling returns to its home page.
+                cancel_url: `${process.env.FRONTEND_URL}`,
                 metadata: {
                     userId,
                     packId: dto.packId,

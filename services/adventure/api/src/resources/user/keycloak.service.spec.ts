@@ -47,7 +47,7 @@ describe('KeycloakService - sendVerifyEmail', () => {
       realm: 'chariot',
       id: keycloakId,
       clientId: 'chariot-app',
-      redirectUri: 'https://app.chariot.tools/es',
+      redirectUri: 'https://app.chariot.tools/es/welcome',
     });
   });
 

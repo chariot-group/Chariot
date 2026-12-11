@@ -1085,7 +1085,9 @@
       "npcComingSoonAria": "Exportar ficha en PDF — disponible pronto para PNJ",
       "cancel": "Cancelar",
       "success": "Ficha exportada en PDF.",
-      "error": "No se pudo exportar la ficha en PDF."
+      "error": "No se pudo exportar la ficha en PDF.",
+      "guestStoreError": "No se pudo guardar la ficha, no se ha creado ningún PDF. Inténtalo de nuevo.",
+      "retry": "Reintentar"
     },
     "classLevelShort": "{className} Niv. {level}",
     "saveChanges": "Guardar cambios",
@@ -1589,12 +1591,7 @@
             "Red",
             "Cerbatana"
           ],
-          "armors": [
-            "Armadura ligera",
-            "Armadura media",
-            "Armadura pesada",
-            "Escudos"
-          ],
+          "armors": ["Armadura ligera", "Armadura media", "Armadura pesada", "Escudos"],
           "backgrounds": [
             "Acólito",
             "Charlatán",
@@ -2589,6 +2586,7 @@
     "suggestedChoice": "elección sugerida",
     "baseOf": "Base de {ability}",
     "abilityColumn": "Característica",
+    "abilityColumnShort": "Carac.",
     "baseColumn": "Base",
     "bonusColumn": "Bonificador racial",
     "totalColumn": "Total",
@@ -2608,7 +2606,8 @@
       "change": "Cambiar la foto",
       "remove": "Quitar la foto",
       "preview": "Foto del personaje",
-      "none": "Sin foto"
+      "none": "Sin foto",
+      "guestDisabled": "Inicia sesión para añadir una foto a tu personaje."
     },
     "levelUp": {
       "title": "Nivel {level}",
@@ -2640,6 +2639,918 @@
         "ignoredTitle": "No reconocidos por las reglas, ignorados:",
         "ignoredItem": "{kind, select, race {Raza} subrace {Subraza} class {Clase} subclass {Subclase} background {Trasfondo} other {Otro}}: {value}"
       }
+    },
+    "guest": {
+      "download": "Descargar en PDF",
+      "downloadShort": "PDF",
+      "signIn": "Guardar mi personaje",
+      "savedOnlineNotice": "Tu ficha se guardará en línea: el código QR del PDF lleva a ella, para encontrarla, volver a descargarla o guardarla en una cuenta.",
+      "savedOnline": "Ficha guardada en línea.",
+      "viewOnline": "Ver mi ficha en línea"
+    }
+  },
+  "guest": {
+    "logoAlt": "Chariot",
+    "signIn": "Iniciar sesión"
+  },
+  "guestCharacter": {
+    "loading": "Cargando la ficha…",
+    "loadError": "No se pudo cargar la ficha.",
+    "retry": "Reintentar",
+    "untitled": "Personaje sin nombre",
+    "notSaved": "Esta ficha no está guardada en ninguna cuenta. Inicia sesión para modificarla o guardarla en tus personajes.",
+    "notSavedSignedIn": "Esta ficha no está guardada en ninguna cuenta. Modificarla o guardarla la añade a tus personajes.",
+    "noPhoto": "Sin foto",
+    "editWithBuilder": "Modificar con el asistente",
+    "download": "Descargar en PDF",
+    "saveToAccount": "Guardar en mis personajes",
+    "signIn": "Guardar mi personaje",
+    "backHome": "Volver al inicio",
+    "notFound": {
+      "title": "Ficha no encontrada",
+      "description": "Este enlace no corresponde a ninguna ficha."
+    },
+    "deleted": {
+      "title": "Esta ficha ya no existe",
+      "description": "El personaje guardado a partir de esta ficha fue eliminado."
+    },
+    "save": {
+      "alreadySaved": "Esta ficha ya se guardó en una cuenta.",
+      "notFound": "Esta ficha ya no existe.",
+      "error": "No se pudo guardar el personaje. Inténtalo de nuevo."
+    }
+  },
+  "public": {
+    "header": {
+      "registration": "Inscripción",
+      "connection": "Conexión",
+      "home": "Inicio",
+      "packs": "Tarifas",
+      "howWorks": "Modelo",
+      "faq": "FAQ",
+      "features": "Funcionalidades de Chariot",
+      "showcase": "Presentación",
+      "myAccount": "Mi espacio",
+      "logout": "Cerrar sesión",
+      "languageSwitcher": "Cambiar idioma",
+      "openApp": "Abrir Chariot",
+      "builder": "Crear una hoja",
+      "openMenu": "Abrir el menú",
+      "menu": "Menú"
+    },
+    "hero": {
+      "title": "Olvida las complicaciones y concéntrate en la inmersión",
+      "subtitle": "Tu herramienta de optimización de la experiencia de rol",
+      "packs": "Nuestros paquetes",
+      "registration": "Crear mi cuenta",
+      "seeApp": "Saber más",
+      "myAccount": "Mi espacio",
+      "previewAlt": "Vista previa de Chariot durante una sesión de juego",
+      "builderTitle": "Todo para tus partidas de <accent>D&D 5e</accent>",
+      "builderSubtitle": "Hojas de personaje, iniciativa y combates, sesiones en directo: una sola herramienta para jugadores y MJ.",
+      "builderCta": "Crear mi hoja",
+      "accountCta": "Crear mi cuenta gratuita"
+    },
+    "credibility": {
+      "ariaLabel": "Puntos clave de Chariot",
+      "item1": "D&D 5e",
+      "item2": "Sesiones multijugador en tiempo real",
+      "item3": "Rastreador de combate integrado",
+      "item4": "Biblioteca de conjuros y monstruos multilingüe"
+    },
+    "personas": {
+      "title": "Una cuenta, dos espacios",
+      "description": "Una sola cuenta Chariot: cambia entre el espacio de director de juego y el espacio de jugador según tu rol en la mesa.",
+      "tabsAria": "Elegir el perfil a comparar",
+      "tabGm": "Director de juego",
+      "tabPlayer": "Jugador",
+      "withoutTitle": "Sin",
+      "withTitle": "Con",
+      "gm": {
+        "without": {
+          "item1": "Tus bloques de estadísticas de PNJ están repartidos entre marcapáginas en libros, capturas de Reddit y estadísticas caseras en un papel",
+          "item2": "Envías mensajes más o menos sutiles para informar a un jugador de un objeto recién obtenido o rompes el ritmo para ayudar al principiante con su ficha",
+          "item3": "Iniciar un combate rompe por completo la inmersión de rol en la mesa",
+          "item4": "La iniciativa, los PV y los estados son difíciles de seguir durante el combate",
+          "item5": "Tus jugadores no logran seguir el combate"
+        },
+        "with": {
+          "item1Title": "PNJ organizados por grupos",
+          "item1Description": "crea y gestiona tus PNJ ordenados según tu escenario",
+          "item2Title": "Gestión de fichas de jugadores en tiempo real",
+          "item2Description": "gestiona PV, inventario y estado de tus PJ desde tu espacio MJ",
+          "item3Title": "Combates en 2 clics",
+          "item3Description": "lanza un combate sin romper el ritmo narrativo",
+          "item4Title": "Seguimiento detallado del combate",
+          "item4Description": "iniciativa, PV y estados centralizados en una interfaz MJ fluida",
+          "item5Title": "Visibilidad del jugador configurable",
+          "item5Description": "controla todo lo que ven los jugadores durante el combate"
+        }
+      },
+      "player": {
+        "without": {
+          "item1": "Fichas en papel o PDF actualizadas a mano",
+          "item2": "Conjuros y capacidades gestionados mentalmente o en papel",
+          "item3": "Ningún apoyo visual para entender los turnos en combate",
+          "item4": "Interacción difícil entre el MJ y tu ficha"
+        },
+        "with": {
+          "item1Title": "Fichas digitales dedicadas",
+          "item1Description": "crea y gestiona tus personajes desde un espacio jugador",
+          "item2Title": "Conjuros y capacidades",
+          "item2Description": "gestión automatizada de tus conjuros y capacidades en juego",
+          "item3Title": "Combate en tiempo real",
+          "item3Description": "sigue la iniciativa y los turnos según lo que tu MJ te autorice a ver",
+          "item4Title": "Ficha sincronizada",
+          "item4Description": "el MJ puede intervenir en tu ficha por motivos de rol o para ayudarte"
+        }
+      }
+    },
+    "packsSection": {
+      "title": "Tarifas",
+      "description": "Todos los paquetes ofrecen el mismo Wheel: solo cambia la cantidad. Compra según tus necesidades, sin suscripción.",
+      "freeWheelOffer": "1 Wheel gratis al registrarte"
+    },
+    "finalCta": {
+      "title": "Prueba Chariot ahora",
+      "description": "Concéntrate en la inmersión, nosotros nos ocupamos del resto.",
+      "registration": "Crear mi cuenta",
+      "myAccount": "Mi espacio",
+      "packs": "Ver paquetes",
+      "builderTitle": "Tu <accent>próximo personaje</accent> te espera",
+      "builderDescription": "Crea tu hoja gratis, descárgala en PDF y encuéntrala en Chariot cuando quieras.",
+      "builderCta": "Crear mi hoja"
+    },
+    "packs": {
+      "custom": {
+        "name": "Nuestros 3 paquetes",
+        "title": "Importe personalizado",
+        "description": "Elige exactamente cuántos Wheels necesitas, sin paquete predefinido.",
+        "fromPrice": "Desde {price}€ por jugador · 8h",
+        "cta": "Importe personalizado"
+      },
+      "explorator": {
+        "name": "EXPLORADOR",
+        "description": "¿Empiezas en el rol o juegas de vez en cuando? Prueba Chariot en tu mesa, sin compromiso a largo plazo."
+      },
+      "legendary": {
+        "name": "LEYENDA",
+        "description": "¿Campaña larga o grupo activo? Elige la tranquilidad con una reserva que te permite encadenar partidas."
+      },
+      "aventurer": {
+        "name": "AVENTURERO",
+        "description": "¿Juegas con regularidad? Como la mayoría de nuestros jugadores, elige el volumen de Wheels pensado para la mayoría de los grupos."
+      },
+      "cta": "Obtener este paquete",
+      "recommended": "Recomendado",
+      "pricingFootnote": "Compra única, sin suscripción.",
+      "priceUnavailable": "Precio no disponible",
+      "wheelsIncluded": "{count} Wheels",
+      "perPlayerPrice": "{price}€ / jugador · 8h",
+      "discountOffer": "{percent}% de descuento",
+      "loading": "Cargando paquetes...",
+      "loadError": "No se pueden cargar los paquetes en este momento."
+    },
+    "howWorks": {
+      "title": "Paga solo cuando juegas",
+      "step1": {
+        "title": "Preparación",
+        "description": "Preparación de la sesión para el MJ y del personaje para los jugadores.",
+        "badge": "Gratis",
+        "bullet1": "Gestión de múltiples personajes para los jugadores",
+        "bullet2": "Gestión de campañas, PNJ y clasificación por grupos"
+      },
+      "step2": {
+        "title": "Invitación y lanzamiento",
+        "description": "El MJ invita a los jugadores y lanza la sesión.",
+        "bullet1Before": "Lanzar una sesión requiere 1",
+        "bullet1After": "por participante",
+        "bullet2Prefix": "Los",
+        "bullet2Suffix": "se pueden comprar desde tu perfil o en la pestaña",
+        "packsLink": "Tarifas"
+      },
+      "step3": {
+        "title": "Juego en modo Sesión",
+        "description": "Acceso a la interactividad y a las opciones de sesión: contador de conjuros, descansos, etc.",
+        "bullet1": "El MJ puede detener la sesión en cualquier momento.",
+        "bullet2": "Una sesión no puede superar las 8 horas."
+      },
+      "wheelWord": "Wheel",
+      "wheelsWord": "Wheels"
+    },
+    "features": {
+      "title": "Todo lo que necesita tu mesa",
+      "description": "Creación de personajes, hojas, sesiones, combates y la biblioteca comunitaria en un solo lugar, para jugadores y MJ. La cuenta es gratuita. Las sesiones en directo usan Wheels, y el primero te lo regalamos.",
+      "listLabel": "Funciones de Chariot",
+      "autoplayPause": "Pausar el desplazamiento de las funciones",
+      "autoplayPlay": "Reanudar el desplazamiento de las funciones",
+      "builder": {
+        "title": "Creador de personajes",
+        "points": [
+          {
+            "title": "Paso a paso",
+            "text": "De la raza al equipo, cada paso explica lo que te aportan tus elecciones."
+          },
+          {
+            "title": "Reglas aplicadas por ti",
+            "text": "Modificadores, competencias y espacios de conjuro calculados según D&D 5e (2014)."
+          },
+          {
+            "title": "PDF con código QR",
+            "text": "Una hoja de 3 páginas lista para imprimir, cuyo código QR abre tu hoja en línea."
+          }
+        ],
+        "alt": "Asistente de creación de personajes de D&D 5e de Chariot, en el paso de elecciones"
+      },
+      "characterSheet": {
+        "title": "Hojas de personaje y bloques de estadísticas",
+        "points": [
+          {
+            "title": "Toda tu hoja de papel",
+            "text": "Ordenada en pestañas: general, combate, magia, inventario e historia."
+          },
+          {
+            "title": "Acciones ordenadas",
+            "text": "Acción, acción adicional y reacción, cada una en su sitio."
+          },
+          {
+            "title": "Conjuros a un clic",
+            "text": "Espacios, preparación y descripción de cada conjuro."
+          }
+        ],
+        "alt": "Ficha de personaje de Chariot (pestaña General) con características y habilidades"
+      },
+      "sessions": {
+        "title": "Sesiones en directo",
+        "points": [
+          {
+            "title": "Invitación en un clic",
+            "text": "Tus jugadores se unen a la sesión con un enlace o un código QR."
+          },
+          {
+            "title": "Toda la mesa al día",
+            "text": "Hojas, puntos de golpe y estados sincronizados en tiempo real."
+          },
+          {
+            "title": "En todas las pantallas",
+            "text": "En ordenador, tableta o móvil."
+          }
+        ],
+        "alt": "Sala de una sesión en directo en Chariot, con el código, el código QR y los jugadores conectados"
+      },
+      "combat": {
+        "title": "Combate e iniciativa",
+        "points": [
+          {
+            "title": "Combates preparados",
+            "text": "Lanza un combate con tus jugadores y los enemigos preparados de antemano."
+          },
+          {
+            "title": "Iniciativa al día",
+            "text": "Turnos, puntos de golpe y estados en directo."
+          },
+          {
+            "title": "Jugadores al tanto",
+            "text": "Tus jugadores siguen el combate en tiempo real desde su sesión."
+          }
+        ],
+        "alt": "Gestor de combate de Chariot con iniciativa, PV y estados"
+      },
+      "codex": {
+        "title": "Biblioteca comunitaria",
+        "points": [
+          {
+            "title": "Compartida por la comunidad",
+            "text": "Conjuros y monstruos, en varios idiomas."
+          },
+          {
+            "title": "Búsqueda rápida",
+            "text": "A mano durante la partida."
+          },
+          {
+            "title": "Importación en un clic",
+            "text": "Un conjuro o un PNJ añadido, con la hoja ya rellenada."
+          }
+        ],
+        "alt": "Búsqueda de monstruo en la biblioteca comunitaria de Chariot, con su ficha detallada"
+      }
+    },
+    "faq": {
+      "title": "FAQ",
+      "q1": "¿Qué sistemas de juego son compatibles?",
+      "a1": "Por ahora, solo somos compatibles con Dungeons & Dragons 5ª edición, pero tenemos la ambición de añadir otros sistemas de juego en el futuro. ¡No dudes en hacernos llegar tus sugerencias!",
+      "q2": "¿Cuánto dura un Wheel?",
+      "a2": "Un Wheel dura 8 horas una vez consumido, ¡pero mientras no lo gastes, puedes guardarlo de por vida!",
+      "q3": "¿Qué incluye una sesión en vivo en Chariot?",
+      "a3": "Durante una sesión, el grupo está sincronizado en tiempo real: combate e iniciativa, fichas de jugadores, lanzamiento de conjuros, descansos y acciones de partida. El MJ controla lo que ven los jugadores.",
+      "q4": "¿Hace falta una cuenta distinta para director de juego y jugador?",
+      "a4": "No. Una sola cuenta Chariot da acceso al espacio de director de juego y al espacio de jugador. Cambia entre ambos según tu rol en la mesa.",
+      "q5": "¿Cómo se une un jugador a una sesión?",
+      "a5": "El MJ lanza una sesión y comparte el código. En el espacio jugador, usa « Unirse a una sesión », elige tu ficha e introduce el código.",
+      "q6": "¿Cuándo necesito un Wheel?",
+      "a6": "Un Wheel se consume al lanzar una sesión en vivo (1 Wheel = 1 jugador por 8h de partida). Crear campañas, fichas y preparar fuera de sesión es gratis. Tu primer Wheel es gratis al registrarte.",
+      "q7": "¿Puedo importar mi preparación existente en Chariot?",
+      "a7": "Por ahora, no puedes importar tu preparación, pero puedes importar monstruos y conjuros desde la biblioteca comunitaria de Chariot.",
+      "q8": "¿De verdad vale 2 € por jugador?",
+      "a8": "Un Wheel son 8 horas de partida en vivo para un jugador: fichas, combates y conjuros sincronizados para toda la mesa. Preparar campañas y personajes sigue siendo gratis. Sin suscripción: solo compras lo que juegas, y el primer Wheel es gratis al registrarte. El precio por Wheel es decreciente gracias a nuestros paquetes, adaptados a los distintos perfiles de jugadores.",
+      "contactTitle": "¿No encuentras tu respuesta?",
+      "contactDescription": "Estaremos encantados de ayudarte por correo",
+      "contactCta": "Contáctanos"
+    },
+    "footer": {
+      "mobile": {
+        "tou": "TCU",
+        "tos": "TdV"
+      },
+      "tou": "Términos de uso",
+      "tos": "Términos de venta",
+      "privacyPolicy": "Política de privacidad",
+      "legalNotice": "Avisos legales",
+      "contact": "Contacto",
+      "cookiePreferences": "Preferencias de cookies"
+    },
+    "notFound": {
+      "message": "Página no encontrada. Redirigiendo al inicio..."
+    },
+    "error": {
+      "title": "¡Ups! Algo salió mal",
+      "description": "Encontramos un error inesperado al procesar tu solicitud.",
+      "unknownError": "Ocurrió un error desconocido",
+      "suggestion": "Aquí hay algunas cosas que puedes intentar:",
+      "suggestions": {
+        "refresh": "Actualizar la página",
+        "retry": "Intentar tu acción de nuevo",
+        "contact": "Contactar al soporte si el problema persiste"
+      },
+      "actions": {
+        "retry": "Intentar de nuevo",
+        "home": "Volver al Inicio"
+      }
+    },
+    "TOU": {
+      "sections": [
+        {
+          "title": "Artículo 1 - Objeto",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Estas Condiciones Generales de Uso (CGU) tienen como objetivo definir las condiciones de acceso y uso de la aplicación Chariot ofrecida por CHARIOT, accesible a través del sitio web {a}."
+            },
+            {
+              "type": "paragraph",
+              "text": "Chariot es un servicio en línea dedicado a apoyar a los directores de juego (MJ) en la gestión de campañas de Dungeons & Dragons (D&D)."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 2 - Aceptación de las CGU",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "El usuario reconoce haber leído y aceptado sin reservas estas CGU antes de utilizar el servicio."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 3 - Descripción del servicio",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "El servicio ofrece una versión freemium para crear, organizar y gestionar campañas, así como la compra puntual de paquetes de Wheels (sin suscripción ni renovación automática) con funciones avanzadas."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 4 - Registro y acceso",
+          "content": [
+            {
+              "type": "list",
+              "text": "El acceso a las funcionalidades requiere la creación de una cuenta de usuario."
+            },
+            {
+              "type": "list",
+              "text": "El usuario se compromete a proporcionar información precisa."
+            },
+            {
+              "type": "list",
+              "text": "El usuario es responsable de la confidencialidad de sus credenciales."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 5 - Uso permitido y prohibido",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "El usuario se compromete a no:"
+            },
+            {
+              "type": "list",
+              "text": "utilizar el servicio con fines ilegales o contrarios a las CGU,"
+            },
+            {
+              "type": "list",
+              "text": "infringir los derechos de terceros,"
+            },
+            {
+              "type": "list",
+              "text": "interferir con el funcionamiento del servicio,"
+            },
+            {
+              "type": "list",
+              "text": "intentar acceder a áreas restringidas del servicio."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 6 - Propiedad intelectual",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Chariot y su contenido (diseño, código, logotipos, etc.) son propiedad exclusiva de CHARIOT."
+            },
+            {
+              "type": "paragraph",
+              "text": "El contenido generado por el usuario le pertenece, pero este concede a CHARIOT un derecho de uso limitado para permitir el funcionamiento del servicio."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 7 - Datos personales",
+          "content": [
+            {
+              "type": "list",
+              "text": "El tratamiento de datos personales se describe en la Política de Privacidad."
+            },
+            {
+              "type": "list",
+              "text": "El usuario tiene derechos de acceso, modificación y supresión de sus datos."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 8 - Responsabilidad",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT se compromete a proporcionar un servicio fiable pero no puede garantizar una disponibilidad del 100%."
+            },
+            {
+              "type": "list",
+              "text": "El uso del servicio es bajo la responsabilidad del usuario."
+            },
+            {
+              "type": "list",
+              "text": "La responsabilidad de CHARIOT está limitada a casos de negligencia grave o conducta intencionada."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 9 - Modificación del servicio y de las CGU",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT puede modificar las CGU y el servicio en cualquier momento."
+            },
+            {
+              "type": "list",
+              "text": "El usuario será informado por correo electrónico o notificación."
+            },
+            {
+              "type": "list",
+              "text": "El uso continuado del servicio implica la aceptación de dichas modificaciones."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 10 - Duración y terminación",
+          "content": [
+            {
+              "type": "list",
+              "text": "El usuario puede eliminar su cuenta en cualquier momento."
+            },
+            {
+              "type": "list",
+              "text": "CHARIOT puede suspender o eliminar una cuenta en caso de violación de las CGU."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 11 - Ley aplicable y litigios",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Estas CGU se rigen por la legislación francesa. En caso de disputa, los tribunales competentes serán los del domicilio social de CHARIOT."
+            }
+          ]
+        }
+      ]
+    },
+    "TOS": {
+      "sections": [
+        {
+          "title": "Artículo 1 – Objeto",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Estas Condiciones Generales de Venta regulan la venta de paquetes de Wheels y de los servicios de pago asociados de la aplicación Chariot por parte de CHARIOT."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 2 – Ofertas y precios",
+          "content": [
+            {
+              "type": "list",
+              "text": "Las ofertas de pago corresponden a 4 paquetes de Wheels descritos en el sitio web."
+            },
+            {
+              "type": "list",
+              "text": "Los precios se indican en euros con IVA incluido, y la cantidad de ciertos paquetes puede aumentarse durante el pago."
+            },
+            {
+              "type": "list",
+              "text": "Los precios pueden cambiar, los usuarios serán informados antes de la facturación."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 3 – Pedido",
+          "content": [
+            {
+              "type": "list",
+              "text": "El pedido se realiza en línea a través del servicio de pago seguro de Chariot."
+            },
+            {
+              "type": "list",
+              "text": "La validación del pedido implica la aceptación de las Condiciones Generales de Venta y activa el abono inmediato de Wheels."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 4 – Pago",
+          "content": [
+            {
+              "type": "list",
+              "text": "El pago se realiza en línea a través del servicio de pago seguro de Chariot."
+            },
+            {
+              "type": "list",
+              "text": "Los métodos de pago aceptados son las principales tarjetas bancarias."
+            },
+            {
+              "type": "list",
+              "text": "Los pagos son seguros y se cargan en el momento de validar el pedido."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 5 – Duración y ausencia de renovación",
+          "content": [
+            {
+              "type": "list",
+              "text": "Los paquetes de Wheels son compras puntuales sin renovación automática."
+            },
+            {
+              "type": "list",
+              "text": "Los Wheels abonados permanecen disponibles en la cuenta del usuario mientras no se consuman y la cuenta siga activa."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 6 – Derecho de desistimiento",
+          "content": [
+            {
+              "type": "list",
+              "text": "La solicitud de reembolso puede realizarse en un plazo de 14 días por correo electrónico al soporte."
+            },
+            {
+              "type": "list",
+              "text": "El reembolso solo es posible para paquetes comprados y no consumidos, siempre que el usuario disponga de un saldo de Wheels suficiente."
+            },
+            {
+              "type": "list",
+              "text": "El reembolso se procesa por paquete comprado (sin recomposición en paquetes distintos) y los Wheels correspondientes se deducen durante el tratamiento."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 7 – Cancelación, suspensión y acceso",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT puede suspender el acceso en caso de impago o incumplimiento de las Condiciones de Uso."
+            },
+            {
+              "type": "list",
+              "text": "En caso de suspensión o eliminación de la cuenta, el acceso a los Wheels no utilizados puede limitarse o perderse según las obligaciones legales y técnicas aplicables."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 8 – Garantía y responsabilidad",
+          "content": [
+            {
+              "type": "list",
+              "text": "Los servicios se proporcionan “tal cual.”"
+            },
+            {
+              "type": "list",
+              "text": "La responsabilidad de CHARIOT está limitada conforme a la ley."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 9 – Datos personales",
+          "content": [
+            {
+              "type": "list",
+              "text": "Consultar la Política de Privacidad."
+            }
+          ]
+        },
+        {
+          "title": "Artículo 10 – Ley aplicable y jurisdicción",
+          "content": [
+            {
+              "type": "list",
+              "text": "Derecho francés, tribunales del domicilio social de CHARIOT."
+            }
+          ]
+        }
+      ]
+    },
+    "legalNotice": {
+      "sections": [
+        {
+          "title": "Editor del sitio",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "El sitio web de Chariot {a} es editado por:"
+            },
+            {
+              "type": "list",
+              "text": "Nombre del editor: CHARIOT"
+            },
+            {
+              "type": "list",
+              "text": "Estatus legal: En trámite"
+            },
+            {
+              "type": "list",
+              "text": "Dirección de la sede: 82B Allée de Barcelone, 31000 Toulouse, Francia"
+            },
+            {
+              "type": "list",
+              "text": "Número SIREN / SIRET: En trámite"
+            },
+            {
+              "type": "list",
+              "text": "Correo electrónico: {e}"
+            },
+            {
+              "type": "list",
+              "text": "Directores de publicación: Elvis PICHOU y Hugo PIEDANNA, futuros presidentes de la SAS CHARIOT"
+            }
+          ]
+        },
+        {
+          "title": "Alojamiento",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "El sitio está alojado por:"
+            },
+            {
+              "type": "list",
+              "text": "Proveedor: HOSTINGER"
+            },
+            {
+              "type": "list",
+              "text": "Dirección: 61 Lordou Vironos Street, 6023 Lárnaca, Chipre"
+            },
+            {
+              "type": "list",
+              "text": "Sitio web: https://www.hostinger.com/"
+            },
+            {
+              "type": "list",
+              "text": "Correo de contacto: support@hostinger.com"
+            }
+          ]
+        },
+        {
+          "title": "Propiedad intelectual",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Todos los contenidos del sitio Chariot, incluyendo pero no limitándose a textos, imágenes, gráficos, logotipos, iconos, interfaces, elementos de audio y vídeo, así como el código fuente, están protegidos por la legislación vigente sobre propiedad intelectual y son propiedad exclusiva del editor, salvo mención en contrario."
+            },
+            {
+              "type": "paragraph",
+              "text": "Toda reproducción, distribución, modificación, adaptación, retransmisión o publicación, incluso parcial, está estrictamente prohibida sin el consentimiento previo por escrito del editor."
+            }
+          ]
+        },
+        {
+          "title": "Responsabilidad",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "El editor hace todo lo posible para proporcionar en el sitio Chariot información lo más precisa posible. No obstante, no se hace responsable de omisiones, inexactitudes o deficiencias en la actualización, ya sea por su causa o por parte de terceros."
+            },
+            {
+              "type": "paragraph",
+              "text": "El usuario reconoce disponer de la capacidad y los medios necesarios para acceder y utilizar este sitio. También reconoce haber verificado que su configuración informática no contiene virus y que está en perfecto estado de funcionamiento."
+            },
+            {
+              "type": "paragraph",
+              "text": "Pueden existir enlaces hacia otros sitios distintos al de Chariot. El editor no se hace responsable del contenido de dichos sitios externos."
+            }
+          ]
+        },
+        {
+          "title": "Créditos de imágenes dentro de la aplicación",
+          "content": [
+            {
+              "type": "list",
+              "text": "Imagen de campaña: designed by liuzishan - Freepik.com"
+            },
+            {
+              "type": "list",
+              "text": "Imagen de personaje: designed by Freepik"
+            },
+            {
+              "type": "list",
+              "text": "Imagen de sesión: designed by upklyak - Freepik.com"
+            }
+          ]
+        },
+        {
+          "title": "Datos personales",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Para cualquier información sobre la recopilación y el tratamiento de sus datos personales, incluidos los datos de pago y el historial de compra de paquetes de Wheels, consulte nuestra Política de Privacidad."
+            }
+          ]
+        }
+      ]
+    },
+    "privacyPolicy": {
+      "sections": [
+        {
+          "title": "Introducción",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Esta política describe los principios de recogida y tratamiento de datos personales vinculados al servicio Chariot."
+            }
+          ]
+        },
+        {
+          "title": "Datos recogidos",
+          "content": [
+            {
+              "type": "list",
+              "text": "Datos de identificación,"
+            },
+            {
+              "type": "list",
+              "text": "Datos de conexión,"
+            },
+            {
+              "type": "list",
+              "text": "Datos sobre el uso del servicio,"
+            },
+            {
+              "type": "list",
+              "text": "Datos de transacción relacionados con la compra de paquetes de Wheels y las solicitudes de reembolso."
+            }
+          ]
+        },
+        {
+          "title": "Finalidades",
+          "content": [
+            {
+              "type": "list",
+              "text": "Gestión de la cuenta,"
+            },
+            {
+              "type": "list",
+              "text": "Prestación del servicio,"
+            },
+            {
+              "type": "list",
+              "text": "Gestión de compras de paquetes, abono de Wheels y reembolsos elegibles,"
+            },
+            {
+              "type": "list",
+              "text": "Marketing (con consentimiento),"
+            },
+            {
+              "type": "list",
+              "text": "Mejora del servicio."
+            }
+          ]
+        },
+        {
+          "title": "Duración de conservación",
+          "content": [
+            {
+              "type": "list",
+              "text": "Datos conservados durante el tiempo necesario para su finalidad,"
+            },
+            {
+              "type": "list",
+              "text": "Conservación de justificantes de transacción según las obligaciones legales contables y fiscales,"
+            },
+            {
+              "type": "list",
+              "text": "Cumplimiento de las demás obligaciones legales."
+            }
+          ]
+        },
+        {
+          "title": "Derechos de los usuarios",
+          "content": [
+            {
+              "type": "list",
+              "text": "Acceso, rectificación, supresión,"
+            },
+            {
+              "type": "list",
+              "text": "Oposición al tratamiento,"
+            },
+            {
+              "type": "list",
+              "text": "Portabilidad,"
+            },
+            {
+              "type": "list",
+              "text": "Contacto para ejercer sus derechos."
+            }
+          ]
+        },
+        {
+          "title": "Seguridad",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Medidas técnicas y organizativas para proteger los datos, con uso del servicio de pago seguro de Chariot."
+            }
+          ]
+        },
+        {
+          "title": "Cookies",
+          "content": [
+            {
+              "type": "list",
+              "text": "Uso limitado,"
+            },
+            {
+              "type": "list",
+              "text": "Consentimiento requerido."
+            },
+            {
+              "type": "paragraph",
+              "text": "Con su consentimiento, utilizamos PostHog (alojado en la Unión Europea) para medir la afluencia del sitio, comprender la navegación y seguir el inicio del proceso de compra. Puede retirar su consentimiento en cualquier momento a través del banner mostrado en su primera visita."
+            }
+          ]
+        },
+        {
+          "title": "Contacto",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Correo electrónico: {e} para cualquier consulta sobre privacidad, RGPD, compras o reembolsos."
+            }
+          ]
+        }
+      ]
+    },
+    "auth": {
+      "loading": "Cargando...",
+      "pleaseWait": "Por favor, espera mientras verificamos tu sesión",
+      "loginSuccess": "Conexión exitosa",
+      "logoutSuccess": "Sesión cerrada correctamente"
+    },
+    "checkout": {
+      "authRequired": "Accede a tu paquete",
+      "authRequiredDescription": "Inicia sesión o crea una cuenta para completar tu compra.",
+      "login": "Iniciar sesión",
+      "register": "Crear cuenta",
+      "cancel": "Cancelar"
+    },
+    "consentBanner": {
+      "title": "Preferencias de cookies",
+      "description": "Utilizamos cookies analíticas (PostHog, alojado en la UE) para medir la afluencia y mejorar el sitio. Puedes aceptar o rechazar en cualquier momento.",
+      "accept": "Aceptar",
+      "decline": "Rechazar"
+    },
+    "a11y": {
+      "skipToContent": "Ir al contenido"
     }
   }
 }

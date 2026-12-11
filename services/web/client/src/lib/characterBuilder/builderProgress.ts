@@ -15,6 +15,12 @@ export type BuilderProgress = {
 
 type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
+/**
+ * Wanted page that opens the builder on its last page (the summary) with every page visited: progress rebuilt from a
+ * guest sheet. @see FR-character-builder-guest — Guest sheet page
+ */
+export const BUILDER_SUMMARY_PAGE_KEY = "@summary";
+
 const STORAGE_PREFIX = "chariot:character-builder:";
 
 export const builderStorageKey = (scope: string) => `${STORAGE_PREFIX}${scope}`;
