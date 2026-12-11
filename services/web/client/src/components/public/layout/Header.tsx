@@ -11,12 +11,12 @@ import { useSignedInHint } from "@/hooks/public/useSignedInHint";
 import type { Locale } from "@/i18n/request";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Languages, MenuIcon } from "lucide-react";
+import { MenuIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import React from "react";
 import { useLanguageSwitcher } from "@/hooks/public/useLanguageSwitcher";
 import { posthog } from "@/lib/public/posthog";
-import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
+import LocaleSelect from "@/components/LocaleSelect";
 
 interface item {
   libelle: string;
@@ -26,60 +26,12 @@ interface item {
 const navLinkClass =
   "relative inline-block cursor-pointer text-white font-medium bg-transparent border-0 p-0 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 after:content-['']";
 
-type LanguageOption = ReturnType<typeof useLanguageSwitcher>["languageOptions"][number];
-
-/**
- * Header language selector: the app `Select` (Chariot trigger and menu), a translation icon and the current language
- * code, each language named in its own language in the menu (FR-public-site — Language selector).
- */
-function LanguageSelect({
-  locale,
-  languageOptions,
-  switchLocale,
-  ariaLabel,
-}: {
-  locale: Locale;
-  languageOptions: LanguageOption[];
-  switchLocale: (nextLocale: string) => void;
-  ariaLabel: string;
-}) {
-  return (
-    <Select
-      value={locale}
-      onValueChange={switchLocale}>
-      <SelectTrigger
-        size="sm"
-        aria-label={ariaLabel}
-        data-testid="language-select"
-        className="gap-1.5">
-        <Languages
-          className="size-4 text-white"
-          aria-hidden="true"
-        />
-        <span className="text-xs font-semibold uppercase tracking-wide text-white">{locale}</span>
-      </SelectTrigger>
-      <SelectContent
-        position="popper"
-        align="end">
-        {languageOptions.map((language) => (
-          <SelectItem
-            key={language.value}
-            value={language.value}
-            lang={language.value}>
-            {language.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  );
-}
-
 export default function Header() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   const t = useTranslations("public.header");
   const tCheckout = useTranslations("public.checkout");
-  const { locale, languageOptions, switchLocale } = useLanguageSwitcher();
+  const { locale, switchLocale } = useLanguageSwitcher();
   const signedIn = useSignedInHint();
 
   // Public pages never load Keycloak: plain links to the app, which asks for the login itself (FR-public-site).
@@ -176,10 +128,9 @@ export default function Header() {
               </ul>
               <div className="border-t mx-4"></div>
               <div className="flex flex-wrap gap-2 px-4 py-2">
-                <LanguageSelect
-                  locale={locale}
-                  languageOptions={languageOptions}
-                  switchLocale={switchLocale}
+                <LocaleSelect
+                  value={locale}
+                  onValueChange={switchLocale}
                   ariaLabel={t("languageSwitcher")}
                 />
                 <div className="flex flex-wrap items-center gap-2">{accountActions(() => setIsSheetOpen(false))}</div>
@@ -213,10 +164,9 @@ export default function Header() {
         </ul>
       </nav>
       <div className="hidden items-center xl:flex gap-5 xl:justify-self-end">
-        <LanguageSelect
-          locale={locale}
-          languageOptions={languageOptions}
-          switchLocale={switchLocale}
+        <LocaleSelect
+          value={locale}
+          onValueChange={switchLocale}
           ariaLabel={t("languageSwitcher")}
         />
         <div className="flex items-center gap-2">{accountActions()}</div>

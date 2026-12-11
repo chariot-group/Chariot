@@ -2,38 +2,41 @@ import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import Header from "@/components/public/layout/Header";
-import { LANGUAGE_ENDONYMS } from "@/hooks/public/useLanguageSwitcher";
 import fr from "@/../messages/fr.json";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/fr", useRouter: () => ({ push: vi.fn() }) }));
 
-const render = () =>
+/** Same messages as the public layout: the public namespace and the profile language names. */
+const render = (
+  messages: Record<string, unknown> = { public: fr.public, ProfilePage: { languages: fr.ProfilePage.languages } },
+) =>
   renderToStaticMarkup(
     <NextIntlClientProvider
       locale="fr"
-      messages={fr}>
+      messages={messages}>
       <Header />
     </NextIntlClientProvider>,
   );
 
-/** Header language selector (FR-public-site — Language selector, docs/design.md §2.5). */
+/** Header language selector = the app language select (FR-public-site — Language selector). */
 describe("public header language selector", () => {
-  it("nominal: the app Select trigger shows a translation icon and the current language code", () => {
-    const trigger = render().match(/<button[^>]*data-testid="language-select"[\s\S]*?<\/button>/)?.[0] ?? "";
-    expect(trigger).toContain('data-slot="select-trigger"');
-    expect(trigger).toContain(`aria-label="${fr.public.header.languageSwitcher}"`);
-    expect(trigger).toContain("lucide-languages");
-    expect(trigger).toMatch(/>fr</);
-  });
-
-  it("edge: each language is named in its own language", () => {
-    expect(LANGUAGE_ENDONYMS).toEqual({ fr: "Français", en: "English", es: "Español" });
-  });
-
-  it("guard: no globe icon nor flag emoji", () => {
+  it("nominal: reuses the app language select, current language shown with its flag", () => {
     const html = render();
-    expect(html).not.toContain("lucide-globe");
-    expect(html).not.toMatch(/\p{Regional_Indicator}/u);
-    for (const label of Object.values(LANGUAGE_ENDONYMS)) expect(label).not.toMatch(/\p{Regional_Indicator}/u);
+    const trigger = html.match(/<button[^>]*data-slot="select-trigger"[\s\S]*?<\/button>/)?.[0] ?? "";
+    expect(trigger).toContain('role="combobox"');
+    expect(trigger).toContain(`aria-label="${fr.public.header.languageSwitcher}"`);
+    expect(trigger).toContain(fr.ProfilePage.languages.fr);
+    expect(fr.ProfilePage.languages.fr).toMatch(/^🇫🇷 /u);
+  });
+
+  it("edge: both the desktop and the mobile header use the same select", () => {
+    // Desktop header; the mobile sheet renders its own only when opened.
+    expect(render().match(/data-slot="select-trigger"/g)).toHaveLength(1);
+    expect(render()).not.toContain("lucide-languages");
+  });
+
+  it("guard: the public layout forwards the profile language names, without them the label is the raw key", () => {
+    const html = render({ public: fr.public });
+    expect(html).toContain("ProfilePage.languages.fr");
   });
 });

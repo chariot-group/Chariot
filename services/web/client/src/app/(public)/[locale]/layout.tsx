@@ -47,7 +47,12 @@ export default async function PublicLayout({
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-on-white">
           {t?.skipToContent ?? "Skip to content"}
         </a>
-        <NextIntlClientProvider messages={{ public: messages.public }}>
+        {/* The language select is the app one: it reads the language names of the profile (FR-public-site). */}
+        <NextIntlClientProvider
+          messages={{
+            public: messages.public,
+            ProfilePage: { languages: (messages.ProfilePage as { languages: unknown }).languages },
+          }}>
           <PostHogProvider>
             <PostHogPageView />
             <div className="bg-background w-full overflow-hidden">

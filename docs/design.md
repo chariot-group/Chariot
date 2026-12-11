@@ -134,7 +134,7 @@ The public home page carries the app's domain colors so it matches the colorful 
 - Credibility strip: one colored bullet per item.
 - Surfaces (decision 2026-12-11): sections and the footer have no border, only their alternating surface tells them apart; cards are the `Card` primitive without border. Sections alternate `bg-background` and `bg-card` (opaque, never `/50`, no `border-y`); a card sits one step above its section on the ladder (§2.1.1): `bg-card` on `bg-background`, `bg-gray-middle-light` on `bg-card` (`PublicCard surface`). No `border-white/*` nor translucent `bg-card/*` on the public pages.
 - How it works (« Payez uniquement lorsque vous jouez »): no step number on the cards (decision 2026-12-11).
-- Language selector (header): app `Select` trigger (`size="sm"`, `Languages` icon + uppercase locale code, chevron) and the app menu; options are endonyms (« Français », « English », « Español »), no flag emoji.
+- Language selector (header): the app `LocaleSelect` (`components/LocaleSelect.tsx`, shared with the profile preferences): `Select` trigger showing the current flag + language name, menu listing the three languages with their flag (`ProfilePage.languages`).
 - Color is decoration only: titles and body text stay `text-white` / muted, the meaning is always carried by the text.
 
 ## 3. Spacing (Padding, Margin, Gaps)
