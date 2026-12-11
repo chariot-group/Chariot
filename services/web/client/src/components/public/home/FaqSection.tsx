@@ -9,17 +9,8 @@ import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { posthog } from "@/lib/public/posthog";
 import { SectionAccent } from "@/components/public/home/publicTones";
+import { HOME_FAQ_ITEMS } from "@/content/public/homeFaq";
 
-const FAQ_ITEMS = [
-  { question: "q1", answer: "a1" },
-  { question: "q2", answer: "a2" },
-  { question: "q3", answer: "a3" },
-  { question: "q4", answer: "a4" },
-  { question: "q5", answer: "a5" },
-  { question: "q6", answer: "a6" },
-  { question: "q7", answer: "a7" },
-  { question: "q8", answer: "a8" },
-] as const;
 
 export function FaqSection() {
   const t = useTranslations("public.faq");
@@ -58,7 +49,7 @@ export function FaqSection() {
             value={openItems}
             onValueChange={handleAccordionChange}
             className="w-full lg:col-span-2">
-            {FAQ_ITEMS.map(({ question, answer }) => (
+            {HOME_FAQ_ITEMS.map(({ question, answer }) => (
               <AccordionItem
                 key={question}
                 value={question}

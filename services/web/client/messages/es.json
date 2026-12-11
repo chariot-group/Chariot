@@ -2422,7 +2422,7 @@
       "myAccount": "Mi espacio",
       "previewAlt": "Vista previa de Chariot durante una sesión de juego",
       "builderTitle": "Todo para tus partidas de <accent>D&D 5e</accent>",
-      "builderSubtitle": "Hojas de personaje, iniciativa y combates, sesiones en directo: una sola herramienta para jugadores y DJ.",
+      "builderSubtitle": "Hojas de personaje, iniciativa y combates, sesiones en directo: una sola herramienta para jugadores y MJ.",
       "builderCta": "Crear mi hoja",
       "accountCta": "Crear mi cuenta gratuita"
     },
@@ -2555,7 +2555,7 @@
     },
     "features": {
       "title": "Todo lo que necesita tu mesa",
-      "description": "Creación de personajes, hojas, sesiones, combates y la biblioteca comunitaria en un solo lugar, para jugadores y DJ. La cuenta es gratuita. Las sesiones en directo usan Wheels, y el primero te lo regalamos.",
+      "description": "Creación de personajes, hojas, sesiones, combates y la biblioteca comunitaria en un solo lugar, para jugadores y MJ. La cuenta es gratuita. Las sesiones en directo usan Wheels, y el primero te lo regalamos.",
       "listLabel": "Funciones de Chariot",
       "autoplayPause": "Pausar el desplazamiento de las funciones",
       "autoplayPlay": "Reanudar el desplazamiento de las funciones",

@@ -1,6 +1,10 @@
 import type { Metadata, ResolvedMetadata } from "next";
 import { Locale, locales } from "@/i18n/request";
 import { SHOWCASE_ASSETS } from "@/constants/public/showcase-assets";
+import { HOME_FAQ_ITEMS } from "@/content/public/homeFaq";
+import enMessages from "@/../messages/en.json";
+import esMessages from "@/../messages/es.json";
+import frMessages from "@/../messages/fr.json";
 
 /** Public pages default to English (`x-default`, unknown locale), like the app: `/` serves it without a stated language. */
 const defaultLocale: Locale = "en";
@@ -21,7 +25,6 @@ const SEO_BY_LOCALE: Record<
     category: string;
     classification: string;
     alternativeNames: string[];
-    faqItems: { question: string; answer: string }[];
   }
 > = {
   fr: {
@@ -63,50 +66,9 @@ const SEO_BY_LOCALE: Record<
       "Fiches de personnages D&D 5e",
       "Librairie communautaire de sorts et monstres",
     ],
-    category: "Logiciel de jeu de role",
-    classification: "Outil pour maitres du jeu et campagnes D&D",
+    category: "Logiciel de jeu de rôle",
+    classification: "Outil pour maîtres du jeu et campagnes D&D",
     alternativeNames: ["Chariot", "Chariot DnD", "Chariot Donjons et Dragons", "Chariot Jeu de Rôle", "Chariot App"],
-    faqItems: [
-      {
-        question: "Quel système de jeu supportez-vous ?",
-        answer:
-          "Pour le moment, nous supportons uniquement Donjons & Dragons 5ème édition, mais nous avons pour ambition de supporter d'autres systèmes de jeu à l'avenir. N'hésitez pas à nous faire part de vos suggestions !",
-      },
-      {
-        question: "Combien de temps dure un Wheel ?",
-        answer: "Un Wheel dure 8h une fois consommé, mais tant qu'il n'est pas dépensé vous pouvez le garder à vie !",
-      },
-      {
-        question: "Que permet une session live sur Chariot ?",
-        answer:
-          "Pendant une session, le groupe est synchronisé en temps réel : combat et initiative, fiches joueurs, lancer de sorts, repos et actions de partie. Le MJ contrôle ce que les joueurs voient.",
-      },
-      {
-        question: "Faut-il un compte différent pour maître du jeu et joueur ?",
-        answer:
-          "Non. Un seul compte Chariot donne accès à l'espace maître du jeu et à l'espace joueur. Basculez entre les deux selon votre rôle à table.",
-      },
-      {
-        question: "Comment un joueur rejoint une session ?",
-        answer:
-          "Le MJ lance une session et partage le code. Dans l'espace joueur, utilisez « Rejoindre une session », choisissez votre fiche et entrez le code.",
-      },
-      {
-        question: "Quand ai-je besoin d'un Wheel ?",
-        answer:
-          "Un Wheel est consommé pour lancer une session live (1 Wheel = 1 joueur pour 8h de partie). Créer campagnes, fiches et préparer hors session est gratuit. Votre premier Wheel est offert à l'inscription.",
-      },
-      {
-        question: "Puis-je importer ma préparation existante dans Chariot ?",
-        answer:
-          "Pour le moment, vous ne pouvez pas importer vos préparations, cependant, vous pouvez importer des monstres et des sorts depuis la bibliothèque communautaire de Chariot.",
-      },
-      {
-        question: "Est-ce que ça vaut vraiment 2 € par joueur ?",
-        answer:
-          "Un Wheel, c'est 8 heures de session live pour un joueur : fiches, combats et sorts synchronisés pour toute la table. Préparer campagnes et personnages reste gratuit. Pas d'abonnement : vous n'achetez que ce que vous jouez, et le premier Wheel est offert à l'inscription. Le prix au Wheel est dégressif grâce à nos packs adaptés aux différents profils de joueurs.",
-      },
-    ],
   },
   en: {
     title: "D&D 5e Character Sheet Builder and GM Tool | Chariot",
@@ -148,50 +110,9 @@ const SEO_BY_LOCALE: Record<
     category: "Role-playing game software",
     classification: "Game master software for D&D and TTRPG campaigns",
     alternativeNames: ["Chariot", "Chariot Tools", "Chariot App", "Chariot DnD", "Chariot TTRPG"],
-    faqItems: [
-      {
-        question: "Which game systems do you support?",
-        answer:
-          "For now, we only support Dungeons & Dragons 5th edition, but we plan to support other game systems in the future. Feel free to share your suggestions!",
-      },
-      {
-        question: "How long does a Wheel last?",
-        answer: "A Wheel lasts 8 hours once consumed, but as long as it is not spent, you can keep it forever!",
-      },
-      {
-        question: "What does a live session on Chariot include?",
-        answer:
-          "During a session, the whole group is synchronized in real time: combat and initiative, player sheets, spell casting, rests and in-game actions. The GM controls what players see.",
-      },
-      {
-        question: "Do I need separate accounts for game master and player?",
-        answer:
-          "No. One Chariot account gives you access to both the game master space and the player space. Switch between them depending on your role at the table.",
-      },
-      {
-        question: "How does a player join a session?",
-        answer:
-          'The GM launches a session and shares the code. In the player space, use "Join a session", pick your character sheet and enter the code.',
-      },
-      {
-        question: "When do I need a Wheel?",
-        answer:
-          "A Wheel is consumed to launch a live session (1 Wheel = 1 player for 8 hours of play). Creating campaigns, characters and preparing outside a session is free. Your first Wheel is free when you sign up.",
-      },
-      {
-        question: "Can I import my existing preparation in Chariot?",
-        answer:
-          "For now, you cannot import your preparation, but you can import monsters and spells from the Chariot community library.",
-      },
-      {
-        question: "Is it really worth €2 per player?",
-        answer:
-          "A Wheel is 8 hours of live play for one player: sheets, combat and spells synced for the whole table. Preparing campaigns and characters stays free. No subscription: you only buy what you play, and your first Wheel is free when you sign up. The price per Wheel decreases thanks to our packs, tailored to different player profiles.",
-      },
-    ],
   },
   es: {
-    title: "Hoja de personaje D&D 5e y herramienta para DJ | Chariot",
+    title: "Hoja de personaje D&D 5e y herramienta para MJ | Chariot",
     description:
       "Crea tu hoja de personaje de D&D 5e con un asistente guiado gratuito y juega con tu mesa: hojas sincronizadas, combates, iniciativa y campañas.",
     keywords: [
@@ -210,7 +131,7 @@ const SEO_BY_LOCALE: Record<
       "herramienta campañas rol de mesa",
     ],
     ogLocale: "es_ES",
-    socialEyebrow: "Aplicacion web para directores de juego",
+    socialEyebrow: "Aplicación web para directores de juego",
     socialSubtitle:
       "Gestiona campañas, combates, iniciativa y biblioteca de conjuros y monstruos para D&D y otros juegos de rol de mesa.",
     softwareFeatures: [
@@ -222,49 +143,23 @@ const SEO_BY_LOCALE: Record<
     category: "Software de juego de rol",
     classification: "Herramienta para directores de juego y campañas de D&D",
     alternativeNames: ["Chariot", "Chariot App", "Chariot DnD", "Chariot Rol de Mesa"],
-    faqItems: [
-      {
-        question: "¿Qué sistemas de juego soportaís?",
-        answer:
-          "Por ahora, solo soportamos Dungeons & Dragons 5ª edición, pero tenemos la ambición de soportar otros sistemas de juego en el futuro. ¡No dudes en hacernos llegar tus sugerencias!",
-      },
-      {
-        question: "¿Cuánto dura un Wheel?",
-        answer: "Un Wheel dura 8 horas una vez consumido, ¡pero mientras no lo gastes, puedes guardarlo de por vida!",
-      },
-      {
-        question: "¿Qué incluye una sesión en vivo en Chariot?",
-        answer:
-          "Durante una sesión, el grupo está sincronizado en tiempo real: combate e iniciativa, fichas de jugadores, lanzamiento de conjuros, descansos y acciones de partida. El MJ controla lo que ven los jugadores.",
-      },
-      {
-        question: "¿Hace falta una cuenta distinta para director de juego y jugador?",
-        answer:
-          "No. Una sola cuenta Chariot da acceso al espacio de director de juego y al espacio de jugador. Cambia entre ambos según tu rol en la mesa.",
-      },
-      {
-        question: "¿Cómo se une un jugador a una sesión?",
-        answer:
-          "El MJ lanza una sesión y comparte el código. En el espacio jugador, usa « Unirse a una sesión », elige tu ficha e introduce el código.",
-      },
-      {
-        question: "¿Cuándo necesito un Wheel?",
-        answer:
-          "Un Wheel se consume al lanzar una sesión en vivo (1 Wheel = 1 jugador por 8h de partida). Crear campañas, fichas y preparar fuera de sesión es gratis. Tu primer Wheel es gratis al registrarte.",
-      },
-      {
-        question: "¿Puedo importar mi preparación existente en Chariot?",
-        answer:
-          "Por ahora, no puedes importar tu preparación, pero puedes importar monstruos y conjuros desde la biblioteca comunitaria de Chariot.",
-      },
-      {
-        question: "¿De verdad vale 2 € por jugador?",
-        answer:
-          "Un Wheel son 8 horas de partida en vivo para un jugador: fichas, combates y conjuros sincronizados para toda la mesa. Preparar campañas y personajes sigue siendo gratis. Sin suscripción: solo compras lo que juegas, y el primer Wheel es gratis al registrarte. El precio por Wheel es decreciente gracias a nuestros paquetes, adaptados a los distintos perfiles de jugadores.",
-      },
-    ],
   },
 };
+
+const PUBLIC_FAQ_MESSAGES: Record<Locale, Record<string, string>> = {
+  fr: frMessages.public.faq,
+  en: enMessages.public.faq,
+  es: esMessages.public.faq,
+};
+
+/**
+ * Questions and answers of the home `FAQPage`, read from the same messages as the visible FAQ so both never diverge.
+ * @see FR-public-site — Indexing (FAQ structured data matches the visible FAQ)
+ */
+export function getHomeFaqItems(locale: string): { question: string; answer: string }[] {
+  const faq = PUBLIC_FAQ_MESSAGES[resolveLocale(locale)];
+  return HOME_FAQ_ITEMS.map(({ question, answer }) => ({ question: faq[question], answer: faq[answer] }));
+}
 
 const LEGAL_PAGE_TITLES: Record<Locale, Record<"tou" | "tos" | "privacyPolicy" | "legalNotice", string>> = {
   fr: {
@@ -490,7 +385,6 @@ export function getLegalStructuredData(
   pathname: string,
 ) {
   const resolvedLocale = resolveLocale(locale);
-  const seo = getLocaleSeo(locale);
   const pageTitle = getLegalPageTitle(locale, page);
   const fullTitle = `${pageTitle} | ${APP_NAME}`;
   const siteUrl = getSiteBaseUrl().origin;
@@ -522,7 +416,8 @@ export function getLegalStructuredData(
       "@id": pageUrl,
       url: pageUrl,
       name: fullTitle,
-      description: `${pageTitle} - ${seo.description}`,
+      // Same short description as the meta description (getLegalMetadata).
+      description: LEGAL_PAGE_DESCRIPTION[resolvedLocale].replace("{title}", pageTitle),
       inLanguage: resolvedLocale,
       isPartOf: { "@id": `${siteUrl}#website` },
       publisher: { "@id": `${siteUrl}#organization` },
@@ -597,7 +492,7 @@ export function getHomepageStructuredData(locale: string) {
       "@type": "FAQPage",
       "@id": `${localizedUrl}#faq`,
       inLanguage: resolvedLocale,
-      mainEntity: seo.faqItems.map((item) => ({
+      mainEntity: getHomeFaqItems(locale).map((item) => ({
         "@type": "Question",
         name: item.question,
         acceptedAnswer: {

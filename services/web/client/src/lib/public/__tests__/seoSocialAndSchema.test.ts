@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { getHomepageMetadata, getHomepageStructuredData, getLegalMetadata } from "@/lib/public/seo";
+import {
+  getHomeFaqItems,
+  getHomepageMetadata,
+  getHomepageStructuredData,
+  getLegalMetadata,
+  getLegalStructuredData,
+  getLocaleSeo,
+} from "@/lib/public/seo";
+import enMessages from "@/../messages/en.json";
+import esMessages from "@/../messages/es.json";
+import frMessages from "@/../messages/fr.json";
 import { SHOWCASE_ASSETS } from "@/constants/public/showcase-assets";
 
 const LOCALES = ["fr", "en", "es"] as const;
@@ -42,6 +52,41 @@ describe("public social images and app structured data (FR-public-site — Index
   it("guard: no structured data points to the unhashed social card route, which serves the app's HTML", () => {
     for (const locale of [...LOCALES, "xx"]) {
       expect(JSON.stringify(getHomepageStructuredData(locale))).not.toMatch(/opengraph-image|twitter-image/);
+    }
+  });
+
+  it("nominal: the home FAQPage carries the visible FAQ texts of each locale, in order", () => {
+    const visible = { fr: frMessages, en: enMessages, es: esMessages };
+    for (const locale of LOCALES) {
+      const faq = visible[locale].public.faq as Record<string, string>;
+      const page = getHomepageStructuredData(locale).find((node) => node["@type"] === "FAQPage") as {
+        mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+      };
+      expect(page.mainEntity).toHaveLength(8);
+      page.mainEntity.forEach((entry, index) => {
+        expect(entry.name).toBe(faq[`q${index + 1}`]);
+        expect(entry.acceptedAnswer.text).toBe(faq[`a${index + 1}`]);
+      });
+    }
+  });
+
+  it("edge: an unknown locale falls back to the English FAQ, with no missing text", () => {
+    const items = getHomeFaqItems("xx");
+    expect(items).toEqual(getHomeFaqItems("en"));
+    for (const item of items) {
+      expect(item.question).toEqual(expect.any(String));
+      expect(item.answer).toEqual(expect.any(String));
+    }
+  });
+
+  it("guard: legal pages give the same short description in their meta tag and their WebPage schema", () => {
+    for (const locale of LOCALES) {
+      for (const page of LEGAL_PAGES) {
+        const meta = getLegalMetadata(locale, page, `/${page}`);
+        const webPage = getLegalStructuredData(locale, page, `/${page}`).find((node) => node["@type"] === "WebPage");
+        expect(webPage?.description).toBe(meta.description);
+        expect(webPage?.description).not.toContain(getLocaleSeo(locale).description);
+      }
     }
   });
 });

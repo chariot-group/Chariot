@@ -1,7 +1,7 @@
 import type { BuilderAnswers, BuilderRuleset, RulesetEntry } from "@/lib/rulesetEngine/types";
 
 /**
- * Builder pre-selection by URL (`?race=&class=&background=`), from the public class and race pages.
+ * Builder pre-selection by URL (`?race=&class=&background=`), for links that open the builder on a given choice.
  * Data only: a parameter fills the creation `entitySelect` field whose source is the same catalog type.
  * @see FR-ruleset-character-builder — Pre-selection by URL
  */

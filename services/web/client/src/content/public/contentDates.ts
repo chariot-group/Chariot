@@ -6,7 +6,7 @@ import { ALL_RELEASE_NOTES } from "@/data/release-notes/versions";
  * pages keep their own date, bumped only when their text changes, never on a mere rebuild.
  */
 
-/** Last editorial change of the classes and races pages (ISO date). */
+/** Last editorial change of the public pages that do not follow the releases (ISO date; fallback of `LATEST_RELEASE_DATE`). */
 export const PUBLIC_PAGES_UPDATED_AT = "2026-12-10";
 
 /** Last change of the legal pages (ISO date). */
@@ -18,7 +18,7 @@ export function latestReleaseDate(notes: readonly { date: string }[], fallback: 
 }
 
 /**
- * Date of the latest release (FR-release-notes): `lastmod` of the home, builder, PDF and « What's new » pages.
+ * Date of the latest release (FR-release-notes): `lastmod` of the home and builder landing pages.
  * @see FR-public-site — Indexing
  */
 export const LATEST_RELEASE_DATE = latestReleaseDate(ALL_RELEASE_NOTES, PUBLIC_PAGES_UPDATED_AT);
