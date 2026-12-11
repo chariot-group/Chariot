@@ -64,6 +64,35 @@ const defaultOverflowTriggerClassName = "text-white/40 hover:bg-white/20 hover:t
 /** Above the sidebar and the GM space dropdown (campaign rows open their own menu inside it). */
 const defaultMenuContentClassName = "z-[100] w-56 focus-visible:outline-none";
 
+/**
+ * Focus handling of the sidebar menus: a chosen action runs once the menu has closed, and the menu then does not take
+ * focus back to the row. Otherwise the closing menu steals focus from the dialog the action opens (e.g. the Duplicate
+ * name field, so Enter would no longer create the copy). Closing the menu without an action keeps the default (focus
+ * back to the row).
+ * @see FR-sidebar-context-actions (Focus after a menu action)
+ */
+export function createSidebarMenuActionFocus() {
+  let pendingAction: (() => void) | null = null;
+
+  return {
+    onActionChosen: (action: () => void) => {
+      pendingAction = action;
+    },
+    onCloseAutoFocus: (event: Pick<Event, "preventDefault">) => {
+      const action = pendingAction;
+      pendingAction = null;
+      if (!action) return;
+      event.preventDefault();
+      action();
+    },
+  };
+}
+
+function useSidebarMenuActionFocus() {
+  const [focus] = React.useState(createSidebarMenuActionFocus);
+  return focus;
+}
+
 export function SidebarActionLabel({ action }: { action: SidebarActionItem }) {
   const DefaultIcon = SIDEBAR_ACTION_ICONS[action.id];
   const icon = action.icon ?? (DefaultIcon ? <DefaultIcon /> : null);
@@ -85,9 +114,11 @@ export function SidebarActionLabel({ action }: { action: SidebarActionItem }) {
 function SidebarActionMenuItems({
   actions,
   variant,
+  onActionChosen,
 }: {
   actions: SidebarActionItem[];
   variant: "context" | "dropdown";
+  onActionChosen: (action: () => void) => void;
 }) {
   if (variant === "context") {
     return actions.map((action) => {
@@ -101,7 +132,7 @@ function SidebarActionMenuItems({
               event.preventDefault();
               return;
             }
-            action.onSelect();
+            onActionChosen(action.onSelect);
           }}
           title={action.labelTitle ?? action.label}>
           <SidebarActionLabel action={action} />
@@ -134,7 +165,7 @@ function SidebarActionMenuItems({
             event.preventDefault();
             return;
           }
-          action.onSelect();
+          onActionChosen(action.onSelect);
         }}
         title={action.labelTitle ?? action.label}>
         <SidebarActionLabel action={action} />
@@ -169,6 +200,8 @@ function SidebarOverflowDropdown({
   menuContentClassName?: string;
   menuTitle?: string;
 }) {
+  const { onActionChosen, onCloseAutoFocus } = useSidebarMenuActionFocus();
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -192,7 +225,8 @@ function SidebarOverflowDropdown({
         align="end"
         sideOffset={4}
         className={menuContentClassName ?? defaultMenuContentClassName}
-        aria-label={contextMenuLabel}>
+        aria-label={contextMenuLabel}
+        onCloseAutoFocus={onCloseAutoFocus}>
         {menuTitle ? (
           <SidebarMenuTitle
             title={menuTitle}
@@ -202,6 +236,7 @@ function SidebarOverflowDropdown({
         <SidebarActionMenuItems
           actions={actions}
           variant="dropdown"
+          onActionChosen={onActionChosen}
         />
       </DropdownMenuContent>
     </DropdownMenu>
@@ -220,6 +255,7 @@ export function SidebarItemWithActions({
   menuTitle,
 }: SidebarItemWithActionsProps) {
   const showOverflowMenu = useIsTabletOrMobile();
+  const { onActionChosen, onCloseAutoFocus } = useSidebarMenuActionFocus();
   const hasActions = !disabled && actions.length > 0;
 
   if (!hasActions) {
@@ -262,7 +298,8 @@ export function SidebarItemWithActions({
           </ContextMenuTrigger>
           <ContextMenuContent
             className={menuContentClassName ?? defaultMenuContentClassName}
-            aria-label={contextMenuLabel}>
+            aria-label={contextMenuLabel}
+            onCloseAutoFocus={onCloseAutoFocus}>
             {menuTitle ? (
               <SidebarMenuTitle
                 title={menuTitle}
@@ -272,6 +309,7 @@ export function SidebarItemWithActions({
             <SidebarActionMenuItems
               actions={actions}
               variant="context"
+              onActionChosen={onActionChosen}
             />
           </ContextMenuContent>
         </ContextMenu>
@@ -287,7 +325,8 @@ export function SidebarItemWithActions({
       </ContextMenuTrigger>
       <ContextMenuContent
         className={menuContentClassName ?? defaultMenuContentClassName}
-        aria-label={contextMenuLabel}>
+        aria-label={contextMenuLabel}
+        onCloseAutoFocus={onCloseAutoFocus}>
         {menuTitle ? (
           <SidebarMenuTitle
             title={menuTitle}
@@ -297,6 +336,7 @@ export function SidebarItemWithActions({
         <SidebarActionMenuItems
           actions={actions}
           variant="context"
+          onActionChosen={onActionChosen}
         />
       </ContextMenuContent>
     </ContextMenu>

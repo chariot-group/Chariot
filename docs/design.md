@@ -221,7 +221,16 @@ Content and alignment:
 Toggles (`aria-pressed`), never a violet fill:
 
 - Segmented selector (one option among a few: Player / GM, attack ability suggestion, codex preview language): active = `primary`, inactive = `secondary`
-- On/off filter toggle (Action / Bonus action / Reaction priority, prepared spells edit mode, tracker selection modes): `secondary` + `toggleButtonPressedClassName` when pressed (`border-frame bg-white/15 font-semibold text-white`)
+- Segmented selector also covers one-answer suggestion chips (character builder suggestions): the chosen chip is `primary`
+- On/off filter toggle (Action / Bonus action / Reaction priority, prepared spells edit mode, tracker selection modes, « AUTO » ability bonus of a damage line): `secondary` + `toggleButtonPressedClassName` when pressed (`border-frame bg-white/15 font-semibold text-white`)
+- A pressed state is always visible: a button with `aria-pressed` never looks the same pressed and not pressed
+
+Two-state controls (FR-frontend-button-system, decision 2026-12-10):
+
+- `Switch` (`components/ui/switch.tsx`): a setting applied at once, e.g. the Profile preferences (field help, newsletter, release notes); switch first, then its label (`text-sm font-medium`), like the field help switch
+- Registration form (Keycloak theme): the newsletter and field help choices are switches too (native checkbox, `role="switch"`, same look as `Switch`)
+- `Checkbox` (`components/ui/checkbox.tsx`): an option saved with a form or confirmed in a dialog, or the selection of items in a list (tracker rows, filters, multi-select)
+- Toggle button (`aria-pressed`): toolbar filters / modes and segmented choices only (above)
 
 ## 5.2 Tabs
 

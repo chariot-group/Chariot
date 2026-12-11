@@ -117,11 +117,12 @@
                 </div>
             </div>
 
-            <#-- Optional newsletter consent, unchecked by default; unchecked sends nothing. Wrapped in the same row / column / group structure as the fields so it shares their edges at every width (FR-profile-gdpr). -->
+            <#-- Optional newsletter consent, a switch off by default (native checkbox with role="switch", like the
+                 profile preferences, FR-frontend-button-system); off sends nothing. Wrapped in the same row / column / group structure as the fields so it shares their edges at every width (FR-profile-gdpr). -->
             <div class="form-fields-row register-newsletter-row">
                 <div class="form-column">
                     <div class="form-group register-newsletter">
-                        <input type="checkbox" id="newsletterOptIn" name="newsletterOptIn" value="true"
+                        <input type="checkbox" role="switch" id="newsletterOptIn" name="newsletterOptIn" value="true"
                             <#if (register.formData.newsletterOptIn!'') == 'true'>checked</#if>
                             aria-describedby="newsletterOptIn-hint"
                         />
@@ -138,8 +139,8 @@
                 </div>
             </div>
 
-            <#-- Character sheet field help, checked by default (FR-character-field-help). The checkbox has no
-                 name: the hidden input carries "true" / "false" so an unchecked box still sends "false"
+            <#-- Character sheet field help, a switch on by default (FR-character-field-help). The switch has no
+                 name: the hidden input carries "true" / "false" so a switch turned off still sends "false"
                  (a single-valued attribute). Without JavaScript the help simply stays on. -->
             <div class="form-fields-row register-newsletter-row">
                 <div class="form-column">
@@ -147,7 +148,7 @@
                         <input type="hidden" id="showFieldHelp" name="showFieldHelp"
                             value="<#if (register.formData.showFieldHelp!'') == 'false'>false<#else>true</#if>"
                         />
-                        <input type="checkbox" id="showFieldHelpChoice"
+                        <input type="checkbox" role="switch" id="showFieldHelpChoice"
                             <#if (register.formData.showFieldHelp!'') != 'false'>checked</#if>
                             aria-describedby="showFieldHelp-hint"
                             onchange="document.getElementById('showFieldHelp').value = this.checked ? 'true' : 'false';"

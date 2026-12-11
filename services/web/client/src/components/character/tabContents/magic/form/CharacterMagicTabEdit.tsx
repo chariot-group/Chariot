@@ -296,6 +296,24 @@ export default function CharacterMagicTabEdit({
     !isInnate &&
     spellcastingFields.length > 0 &&
     classWithSpellPrepared({ ...(watchedBlocks[sc] as Spellcasting), className: currentClassName });
+  // Same order as read mode, from a snapshot refreshed when focus leaves a field: a row never moves while its name is
+  // typed or right after its prepared toggle (FR-character-magic-list-card — Spell order).
+  const [spellSortSource, setSpellSortSource] = useState<Spell[]>(spells);
+  // `form` may be a new object on each render: read it through a ref so the refresh only runs on blur and on add /
+  // delete / block switch, not on every keystroke.
+  const formRef = useRef(form);
+  formRef.current = form;
+  const refreshSpellOrder = useCallback(() => {
+    const current = formRef.current.getValues(charPath(`spellcasting.${sc}.spells`)) as Spell[] | undefined;
+    // Copy: the form mutates its spell objects in place, so a plain reference would follow the typed name.
+    setSpellSortSource((current ?? EMPTY_SPELLS).map((spell) => ({ ...spell })));
+  }, [sc]);
+  useEffect(() => {
+    refreshSpellOrder();
+  }, [refreshSpellOrder, spells.length]);
+  const buildEditSpellGroups = (list: Spell[]) =>
+    buildSpellGroups(list, { isInnate, sort: true, preparedFirst: usesPreparedMechanic, sortSource: spellSortSource });
+
   const showPreparedToggle =
     usesPreparedMechanic && hasLevel1OrHigherSpells({ ...(watchedBlocks[sc] as Spellcasting), spells });
   useEffect(() => {
@@ -400,13 +418,13 @@ export default function CharacterMagicTabEdit({
         }),
     );
     // Next row in display order, else previous, else « Add a spell » (FR-character-list-card).
-    const order = buildSpellGroups(list, { isInnate, sort: false }).flatMap((group) => group.indices);
+    const order = buildEditSpellGroups(list).flatMap((group) => group.indices);
     const position = order.indexOf(index);
     const target = order[position + 1] ?? order[position - 1];
     const shifted = target === undefined ? null : target > index ? target - 1 : target;
     // Wide mode: the deleted spell's panel moves to the spell receiving focus; others keep theirs.
     setSelectedSpell((prev) => {
-      const current = resolveSelectedSpellIndex(buildSpellGroups(list, { isInnate, sort: false }), prev);
+      const current = resolveSelectedSpellIndex(buildEditSpellGroups(list), prev);
       if (current === null || current === index) return shifted;
       return current > index ? current - 1 : current;
     });
@@ -478,7 +496,7 @@ export default function CharacterMagicTabEdit({
   );
   const invalidSpells = new Set(getSpellIndicesWithErrors(errors, sc));
 
-  const groups = buildSpellGroups(spells, { isInnate, sort: false });
+  const groups = buildEditSpellGroups(spells);
   const shownSpell = isWide ? resolveSelectedSpellIndex(groups, selectedSpell) : null;
   const showSelectorEarly = blockLabels.length > 1 || canAddBlock;
   const wideSlots = magicWideSlots(showSelectorEarly);
@@ -599,7 +617,9 @@ export default function CharacterMagicTabEdit({
   const showSelector = showSelectorEarly;
 
   return (
-    <div className={magicBentoGridClass(showSelector)}>
+    <div
+      className={magicBentoGridClass(showSelector)}
+      onBlurCapture={refreshSpellOrder}>
       {showSelector && (
         <SpellcastingSelector
           className={MAGIC_SLOTS.selector}

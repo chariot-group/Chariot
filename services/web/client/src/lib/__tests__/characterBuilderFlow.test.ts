@@ -5,8 +5,8 @@ import { evaluateBuilder } from "@/lib/rulesetEngine/engine";
 import type { BuilderAnswers, BuilderEvaluation, BuilderRuleset, RulesetEntry } from "@/lib/rulesetEngine/types";
 
 /**
- * Creation flow of the D&D 5e seed: Choices → recap → level pages → Ability scores → Skills → Proficiencies and
- * languages → Class options → Equipment → Spells → Details → Summary, each grant on the page of its kind.
+ * Creation flow of the D&D 5e seed: Choices → recap → Ability scores → Skills → Proficiencies and languages → Class
+ * options → Equipment → Spells → level pages → Details → Summary, each grant on the page of its kind.
  * @see FR-ruleset-character-builder — Creation flow, Grouped choices, Ability scores / Skills / Proficiencies pages
  */
 
@@ -81,7 +81,7 @@ describe("builder creation flow — FR-ruleset-character-builder (Creation flow,
     expect(skills).toHaveLength(18);
   });
 
-  it("edge: at level 4 the level pages come right after Ability scores, the improvement applies to the score", () => {
+  it("edge: at level 4 the level pages come after every level-1 page, the improvement applies to the score", () => {
     const result = evaluate({
       race: "human",
       class: "fighter",
@@ -91,8 +91,12 @@ describe("builder creation flow — FR-ruleset-character-builder (Creation flow,
     });
     const keys = result.pages.map((page) => page.key);
 
-    expect(keys.indexOf("ability-scores")).toBeLessThan(keys.indexOf("level-up:2"));
-    expect(keys.indexOf("level-up:4")).toBeLessThan(keys.indexOf("skills"));
+    // Decision 2026-12-10 (ticket #1537): every level-1 choice first, then the level pages.
+    expect(keys.slice(0, keys.indexOf("level-up:2"))).toEqual(
+      expect.arrayContaining(["choices", "ability-scores", "skills", "equipment"]),
+    );
+    expect(keys.indexOf("equipment")).toBeLessThan(keys.indexOf("level-up:2"));
+    expect(keys.indexOf("level-up:4")).toBeLessThan(keys.indexOf("details"));
     expect(result.state.abilityBonuses).toMatchObject({ strength: 2 });
     // The level-1 fighter grants stay on their thematic pages, not on the level pages.
     expect(grantsByPage(result)["level-up:2"]).toBeUndefined();
@@ -248,7 +252,7 @@ describe("builder multiclass from Choices — FR-ruleset-character-builder (Mult
     );
   });
 
-  it("edge: with 8 in Wisdom, Druide stays selectable on a level page with its prerequisite as a warning", () => {
+  it("edge: with 8 in Wisdom, Druide stays selectable on a level page without any prerequisite warning", () => {
     const result = evaluate({
       ...fighterRogue,
       secondClass: undefined,
@@ -261,7 +265,8 @@ describe("builder multiclass from Choices — FR-ruleset-character-builder (Mult
 
     expect(field(result, "choices", "targetLevel")?.value).toBe(3);
     expect(druid?.disabled).toBeUndefined();
-    expect(druid?.warning).toBe("13 en Sagesse conseillé pour multiclasser");
+    expect(druid?.warning).toBeUndefined();
+    expect(druid?.hint).toBe("Caractéristique conseillée : Sagesse");
     // Fighter alone: every class is offered (raise the fighter or add a class).
     expect(field(result, "level-up:2", "levelClass")?.options?.length).toBeGreaterThan(2);
   });
@@ -333,9 +338,9 @@ describe("builder multiclass from Choices — FR-ruleset-character-builder (Mult
     // Roublard: its own 13 in Dextérité is met, so no warning (the Barbare's Force is reported on Ability scores).
     expect(option("rogue")?.warning).toBeUndefined();
     expect(option("rogue")?.hint).toBe("Caractéristique conseillée : Dextérité");
-    // The class already taken never warns; a class whose own prerequisite is unmet does.
+    // No class ever warns about a multiclass prerequisite (decision 2026-12-10), met or not.
     expect(option("barbarian")?.warning).toBeUndefined();
-    expect(option("wizard")?.warning).toBe("13 en Intelligence conseillé pour multiclasser");
+    expect(option("wizard")?.warning).toBeUndefined();
   });
 
   it("edge: with two classes planned, the level pages offer only those two classes", () => {
@@ -348,16 +353,13 @@ describe("builder multiclass from Choices — FR-ruleset-character-builder (Mult
     ).toEqual(["fighter", "rogue"]);
   });
 
-  it("failure: Roublard planned with 10 in Dexterity warns on Ability scores without blocking « Next »", () => {
+  it("failure: Roublard planned with 10 in Dexterity raises no multiclass warning on Ability scores", () => {
     const result = evaluate({ ...fighterRogue, abilityScores: scores(10, 13) });
     const issue = result.issues.find(
       (candidate) => candidate.fieldId === "abilityScores" && candidate.code === "validation-failed",
     );
 
-    expect(issue?.message).toBe(
-      "Guerrier : 13 en Force ou en Dextérité conseillé pour multiclasser · Roublard : 13 en Dextérité conseillé pour multiclasser.",
-    );
-    expect(issue?.severity).toBe("warning");
+    expect(issue).toBeUndefined();
     expect(result.pages.find((page) => page.key === "ability-scores")?.complete).toBe(true);
   });
 });
@@ -400,5 +402,55 @@ describe("Choices page order — FR-ruleset-character-builder (Choices page orde
       ]),
     );
     expect(field(result, "choices", "raceChoices")?.value).not.toHaveProperty("elf-subrace");
+  });
+});
+
+describe("Spells page — FR-ruleset-character-builder (Level-page spells, decision 2026-12-10)", () => {
+  const caster = (className: string, classLevels: number) =>
+    evaluate({ race: "human", class: className, classLevels, background: "acolyte" });
+  const keys = (result: BuilderEvaluation) => result.pages.map((page) => page.key);
+
+  it("nominal: a Wizard 1 sees the Spells page, before the Details page", () => {
+    const result = caster("wizard", 1);
+
+    expect(keys(result)).toContain("spells");
+    expect(field(result, "spells", "cantrips")).toBeDefined();
+    expect(keys(result).indexOf("equipment")).toBeLessThan(keys(result).indexOf("spells"));
+  });
+
+  it("edge: a Paladin 1 and a Ranger 1 have spellcasting but nothing to pick, so no empty Spells page", () => {
+    for (const className of ["paladin", "ranger"]) {
+      const result = caster(className, 1);
+
+      expect(keys(result)).not.toContain("spells");
+      expect(keys(result)).toContain("details");
+    }
+  });
+
+  it("edge: a Paladin 2 prepares all its spells on the Niveau 2 page (none counted at level 1)", () => {
+    // Charisme 14 (+2): a level-2 Paladin prepares 2 + 1 = 3 spells, all new (no spell slot at level 1).
+    const result = evaluate({
+      race: "human",
+      class: "paladin",
+      classLevels: 2,
+      background: "acolyte",
+      abilityScores: {
+        method: "standardArray",
+        scores: { strength: 15, dexterity: 10, constitution: 13, intelligence: 8, wisdom: 12, charisma: 14 },
+      },
+    });
+
+    expect(keys(result)).not.toContain("spells");
+    expect(field(result, "level-up:2", "levelSpells")?.expectedCount).toBe(3);
+  });
+
+  it("edge: a Wizard 3 picks its level-1 spells on the Spells page, before the level pages", () => {
+    const result = caster("wizard", 3);
+
+    expect(keys(result).indexOf("spells")).toBeLessThan(keys(result).indexOf("level-up:2"));
+  });
+
+  it("failure: a Fighter 1 (no spellcasting) has no Spells page", () => {
+    expect(keys(caster("fighter", 1))).not.toContain("spells");
   });
 });

@@ -123,6 +123,7 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
     <main
       id="characterBuilderView"
       className="flex min-h-0 flex-1 flex-col overflow-hidden"
+      data-pull-to-refresh="off"
       aria-busy={busy || undefined}>
       <div className={BUILDER_SCROLL_CLASS}>
         <div className={BUILDER_COLUMN_CLASS}>

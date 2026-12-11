@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
+  clampCodexQueueQuantity,
+  expandQueueSelections,
   toggleCharacterInQueue,
+  queueCharacterCount,
+  queueEntryQuantity,
   queuedCharacterKeys,
   isCharacterQueued,
   queueEntriesNewestFirst,
+  setQueueEntryQuantity,
+  type QueuedCharacterEntry,
 } from "@/lib/codexCharacterQueue";
 import type { CodexCreateSelection } from "@/lib/codexCharacterCreate";
 
@@ -63,5 +69,50 @@ describe("codexCharacterQueue", () => {
 
   it("failure guard: empty queue displays nothing", () => {
     expect(queueEntriesNewestFirst([])).toEqual([]);
+  });
+});
+
+describe("FR-codex-search-filters — queue quantity", () => {
+  const goblin: CodexCreateSelection = { kind: "npc", draft: { firstname: "Gobelin" } };
+  const hero: CodexCreateSelection = { kind: "player", draft: { firstname: "Héros" } };
+  const queue: QueuedCharacterEntry[] = [
+    { key: "monster:g:fr", selection: goblin },
+    { key: "player:h:fr", selection: hero },
+  ];
+
+  it("nominal: quantity 3 creates three numbered goblins and counts them", () => {
+    const withQuantity = setQueueEntryQuantity(queue, "monster:g:fr", 3);
+
+    expect(queueCharacterCount(withQuantity)).toBe(4);
+    expect(expandQueueSelections(withQuantity).map((selection) => selection.draft.firstname)).toEqual([
+      "Gobelin 1",
+      "Gobelin 2",
+      "Gobelin 3",
+      "Héros",
+    ]);
+  });
+
+  it("edge: quantity 1 keeps the plain Codex name", () => {
+    expect(expandQueueSelections(queue).map((selection) => selection.draft.firstname)).toEqual(["Gobelin", "Héros"]);
+  });
+
+  it("edge: a premade player has no quantity", () => {
+    const withQuantity = setQueueEntryQuantity(queue, "player:h:fr", 5);
+
+    expect(queueEntryQuantity(withQuantity[1])).toBe(1);
+    expect(queueCharacterCount(withQuantity)).toBe(2);
+  });
+
+  it("guard: out-of-range or invalid input is clamped to 1–20", () => {
+    expect(clampCodexQueueQuantity(50)).toBe(20);
+    expect(clampCodexQueueQuantity(0)).toBe(1);
+    expect(clampCodexQueueQuantity(Number.NaN)).toBe(1);
+    expect(clampCodexQueueQuantity(2.7)).toBe(2);
+  });
+
+  it("guard: copies do not share the draft object", () => {
+    const [first, second] = expandQueueSelections(setQueueEntryQuantity(queue, "monster:g:fr", 2));
+    expect(first.draft).not.toBe(second.draft);
+    expect(goblin.draft.firstname).toBe("Gobelin");
   });
 });

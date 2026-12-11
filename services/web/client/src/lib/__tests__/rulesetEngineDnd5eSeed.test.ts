@@ -155,13 +155,15 @@ describe("dnd5e-2014 seed on the generic engine — FR-ruleset-character-builder
     ]);
     expect(stats.masteriesAbility).toMatchObject({ dexterity: false, intelligence: false });
     expect(stats.tools).toContain("Outils de voleur");
-    // Grouped choices: the level-1 multiclass skill of the rogue is on the Skills page, not on the level page.
+    // The Skills page comes before the level pages (decision 2026-12-10): the level-1 multiclass skill of the rogue
+    // is on the level page that takes the rogue, never on the Skills page.
     expect(
       result.pages
         .find((page) => page.key === "skills")
         ?.fields.find((f) => f.id === "skillChoices")
         ?.grants?.map((g) => g.id),
-    ).toContain("rogue-multiclass-skill");
+    ).not.toContain("rogue-multiclass-skill");
+    expect(levelGrants(result, 5)).toContain("rogue-multiclass-skill");
   });
 
   it("edge: in levelUp mode the saved creation is replayed and only the new level is shown", () => {
@@ -180,7 +182,7 @@ describe("dnd5e-2014 seed on the generic engine — FR-ruleset-character-builder
     expect(sheet(result).stats.maxHitPoints).toBe(14 + 27 + 4);
   });
 
-  it("failure: a second class without 13 in its primary ability is taken with a warning naming its prerequisite", () => {
+  it("failure: a second class without 13 in its primary ability is taken without any prerequisite warning", () => {
     const result = evaluate({
       ...fighterAnswers,
       classLevels: 2,
@@ -194,16 +196,10 @@ describe("dnd5e-2014 seed on the generic engine — FR-ruleset-character-builder
 
     expect(options?.find((option) => option.key === "fighter")?.warning).toBeUndefined();
     expect(wizard?.disabled).toBeUndefined();
-    expect(wizard?.warning).toBe("13 en Intelligence conseillé pour multiclasser");
-    expect(result.issues).toContainEqual(
-      expect.objectContaining({
-        code: "validation-failed",
-        severity: "warning",
-        fieldId: "levelClass",
-        index: 2,
-        message: "Magicien : 13 en Intelligence conseillé pour multiclasser",
-      }),
-    );
+    // Decision 2026-12-10 (ticket #1537): no multiclass prerequisite is ever shown, on the card or on the field.
+    expect(wizard?.warning).toBeUndefined();
+    expect(result.issues.filter((issue) => issue.fieldId === "levelClass")).toEqual([]);
+    expect(JSON.stringify(result.issues)).not.toContain("conseillé pour multiclasser");
     expect(sheet(result).class.map(({ name, level }) => ({ name, level }))).toEqual([
       { name: "Fighter", level: 1 },
       { name: "Wizard", level: 1 },
@@ -610,7 +606,7 @@ describe("dnd5e-2014 expertise — FR-ruleset-character-builder (Expertise, Gran
     expect((sheet(result).stats.masteries as Record<string, number>).stealth ?? 0).toBeLessThan(2);
   });
 
-  it("edge: in creation a Bard 3 finds its Expertise on the Skills page, after its class skills", () => {
+  it("edge: in creation a Bard 3 finds its Expertise on the Niveau 3 page, after the Skills page", () => {
     const result = evaluate({
       ...rogueAnswers,
       class: "bard",
@@ -618,9 +614,13 @@ describe("dnd5e-2014 expertise — FR-ruleset-character-builder (Expertise, Gran
       skillChoices: { "bard-skills": ["arcana", "history", "performance"] },
     });
 
-    expect(levelGrants(result, 3)).not.toContain("bard-expertise-3");
+    expect(levelGrants(result, 3)).toContain("bard-expertise-3");
+    expect(skillGrant(result, "bard-expertise-3")).toBeUndefined();
     expect(
-      skillGrant(result, "bard-expertise-3")
+      result.pages
+        .find((page) => page.key === "level-up:3")
+        ?.fields.find((field) => field.id === "levelChoices")
+        ?.grants?.find((grant) => grant.id === "bard-expertise-3")
         ?.options.map((option) => option.key)
         .sort(),
     ).toEqual(["arcana", "deception", "history", "performance", "sleight-of-hand"]);

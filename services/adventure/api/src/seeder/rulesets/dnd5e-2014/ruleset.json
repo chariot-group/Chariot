@@ -1,7 +1,7 @@
 {
   "key": "dnd5e-2014",
   "gameSystem": "DND_5E",
-  "version": 38,
+  "version": 39,
   "status": "published",
   "name": {
     "en": "Dungeons & Dragons 5e (2014)",
@@ -16,7 +16,11 @@
   "data": {
     "sheetImport": {
       "fields": [
-        { "field": "race", "from": "profile.race", "types": ["race"] },
+        {
+          "field": "race",
+          "from": "profile.race",
+          "types": ["race"]
+        },
         {
           "field": "raceChoices",
           "from": "profile.subrace",
@@ -30,7 +34,10 @@
           "dataKey": "sheetName",
           "required": true
         },
-        { "field": "classLevels", "from": "class.0.level" },
+        {
+          "field": "classLevels",
+          "from": "class.0.level"
+        },
         {
           "field": "identityChoices",
           "levelField": "levelChoices",
@@ -45,7 +52,10 @@
           "dataKey": "sheetName",
           "required": true
         },
-        { "field": "secondClassLevels", "from": "class.1.level" },
+        {
+          "field": "secondClassLevels",
+          "from": "class.1.level"
+        },
         {
           "field": "background",
           "from": "profile.history",
@@ -512,38 +522,7 @@
                 "wisdom": "wisdomModifier",
                 "charisma": "charismaModifier"
               },
-              "bonusPath": "abilityBonuses",
-              "validationSeverity": "warning"
-            },
-            "validation": {
-              "or": [
-                {
-                  "!": {
-                    "var": "secondClass"
-                  }
-                },
-                {
-                  "and": [
-                    {
-                      "var": [
-                        "state.entries.class.values.multiclassAllowed",
-                        false
-                      ]
-                    },
-                    {
-                      "var": [
-                        "state.entries.secondClass.values.multiclassAllowed",
-                        false
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            "validationMessage": {
-              "en": "{var:state.entries.class.label}: {var:state.entries.class.data.multiclassPrerequisite} · {var:state.entries.secondClass.label}: {var:state.entries.secondClass.data.multiclassPrerequisite}.",
-              "fr": "{var:state.entries.class.label} : {var:state.entries.class.data.multiclassPrerequisite} · {var:state.entries.secondClass.label} : {var:state.entries.secondClass.data.multiclassPrerequisite}.",
-              "es": "{var:state.entries.class.label}: {var:state.entries.class.data.multiclassPrerequisite} · {var:state.entries.secondClass.label}: {var:state.entries.secondClass.data.multiclassPrerequisite}."
+              "bonusPath": "abilityBonuses"
             }
           },
           {
@@ -621,8 +600,648 @@
         ]
       },
       {
-        "id": "level-up",
+        "id": "skills",
         "order": 4,
+        "title": {
+          "en": "Skills",
+          "fr": "Compétences",
+          "es": "Habilidades"
+        },
+        "breadcrumb": {
+          "en": "Skills",
+          "fr": "Compétences",
+          "es": "Habilidades"
+        },
+        "description": {
+          "en": "Choose the skills your class, race and background let you master; the list shows the ones you already have and where they come from.",
+          "fr": "Choisis les compétences que ta classe, ta race et ton historique te laissent maîtriser ; la liste montre celles que tu as déjà et d'où elles viennent.",
+          "es": "Elige las habilidades que tu clase, raza y trasfondo te permiten dominar; la lista muestra las que ya tienes y de dónde vienen."
+        },
+        "modes": ["creation"],
+        "fields": [
+          {
+            "id": "skillChoices",
+            "type": "grantedChoices",
+            "label": {
+              "en": "Skill choices",
+              "fr": "Compétences à choisir",
+              "es": "Habilidades a elegir"
+            },
+            "fromFields": ["race", "class", "background"],
+            "config": {
+              "optionTypes": ["skill"]
+            }
+          },
+          {
+            "id": "skillList",
+            "type": "masteryList",
+            "sheetHelp": "skills",
+            "label": {
+              "en": "Your skills recap",
+              "fr": "Récapitulatif de tes compétences",
+              "es": "Resumen de tus habilidades"
+            },
+            "config": {
+              "entryType": "skill",
+              "path": "skills"
+            },
+            "help": {
+              "en": "Read only: your choices are made in the cards above.",
+              "fr": "Lecture seule : tes choix se font dans les cartes ci-dessus.",
+              "es": "Solo lectura: tus elecciones se hacen en las tarjetas de arriba."
+            }
+          }
+        ],
+        "hideWhenEmpty": true
+      },
+      {
+        "id": "proficiencies",
+        "order": 5,
+        "title": {
+          "en": "Tools and languages",
+          "fr": "Outils et langues",
+          "es": "Herramientas e idiomas"
+        },
+        "breadcrumb": {
+          "en": "Tools and languages",
+          "fr": "Outils et langues",
+          "es": "Herramientas e idiomas"
+        },
+        "description": {
+          "en": "The tools and languages your choices let you pick.",
+          "fr": "Les outils et langues que tes choix te laissent choisir.",
+          "es": "Las herramientas e idiomas que tus elecciones te permiten elegir."
+        },
+        "modes": ["creation"],
+        "fields": [
+          {
+            "id": "toolLanguageChoices",
+            "type": "grantedChoices",
+            "label": {
+              "en": "Tools and languages to choose",
+              "fr": "Outils et langues à choisir",
+              "es": "Herramientas e idiomas a elegir"
+            },
+            "fromFields": ["race", "class", "background"],
+            "config": {
+              "optionTypes": ["tool", "language"]
+            }
+          }
+        ],
+        "hideWhenEmpty": true
+      },
+      {
+        "id": "options",
+        "order": 6,
+        "title": {
+          "en": "Class options",
+          "fr": "Options de classe",
+          "es": "Opciones de clase"
+        },
+        "breadcrumb": {
+          "en": "Options",
+          "fr": "Options",
+          "es": "Opciones"
+        },
+        "description": {
+          "en": "The other choices your class, race or background offer.",
+          "fr": "Les autres choix que t'offrent ta classe, ta race ou ton historique.",
+          "es": "Las demás elecciones que te ofrecen tu clase, raza o trasfondo."
+        },
+        "modes": ["creation"],
+        "hideWhenEmpty": true,
+        "fields": [
+          {
+            "id": "otherChoices",
+            "type": "grantedChoices",
+            "label": {
+              "en": "Options",
+              "fr": "Options",
+              "es": "Opciones"
+            },
+            "fromFields": ["race", "class", "background"]
+          }
+        ]
+      },
+      {
+        "id": "equipment",
+        "order": 7,
+        "modes": ["creation"],
+        "title": {
+          "en": "Starting equipment",
+          "fr": "Équipement de départ",
+          "es": "Equipo inicial"
+        },
+        "breadcrumb": {
+          "en": "Equipment",
+          "fr": "Équipement",
+          "es": "Equipo"
+        },
+        "fields": [
+          {
+            "id": "equipmentPack",
+            "type": "entitySelect",
+            "label": {
+              "en": "Class equipment pack",
+              "fr": "Pack d'équipement de classe",
+              "es": "Paquete de equipo de clase"
+            },
+            "source": {
+              "type": "equipment-pack"
+            },
+            "optionsFilter": {
+              "==": [
+                {
+                  "var": "option.parentKey"
+                },
+                {
+                  "var": "class"
+                }
+              ]
+            },
+            "default": {
+              "cat": [
+                {
+                  "var": "class"
+                },
+                "-equipment-pack-a"
+              ]
+            },
+            "config": {
+              "optionHint": "contents"
+            }
+          },
+          {
+            "id": "equipmentChoices",
+            "type": "grantedChoices",
+            "label": {
+              "en": "Equipment choices",
+              "fr": "Choix d'équipement",
+              "es": "Elecciones de equipo"
+            },
+            "from": "equipmentPack",
+            "config": {
+              "optionSummaries": [
+                {
+                  "types": ["weapon"],
+                  "values": {
+                    "modifier": {
+                      "if": [
+                        {
+                          "or": [
+                            {
+                              "==": [
+                                {
+                                  "var": "option.data.kind"
+                                },
+                                "ranged"
+                              ]
+                            },
+                            {
+                              "and": [
+                                {
+                                  "in": [
+                                    "finesse",
+                                    {
+                                      "var": ["option.data.properties", []]
+                                    }
+                                  ]
+                                },
+                                {
+                                  ">": [
+                                    {
+                                      "var": "dexterityModifier"
+                                    },
+                                    {
+                                      "var": "strengthModifier"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "var": "dexterityModifier"
+                        },
+                        {
+                          "var": "strengthModifier"
+                        }
+                      ]
+                    },
+                    "damageBonus": {
+                      "if": [
+                        {
+                          ">": [
+                            {
+                              "var": "values.modifier"
+                            },
+                            0
+                          ]
+                        },
+                        {
+                          "cat": [
+                            " + ",
+                            {
+                              "var": "values.modifier"
+                            }
+                          ]
+                        },
+                        {
+                          "<": [
+                            {
+                              "var": "values.modifier"
+                            },
+                            0
+                          ]
+                        },
+                        {
+                          "cat": [
+                            " − ",
+                            {
+                              "-": [
+                                0,
+                                {
+                                  "var": "values.modifier"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        ""
+                      ]
+                    },
+                    "attackBonus": {
+                      "+": [
+                        {
+                          "var": "proficiencyBonus"
+                        },
+                        {
+                          "var": "values.modifier"
+                        }
+                      ]
+                    },
+                    "attack": {
+                      "cat": [
+                        {
+                          "if": [
+                            {
+                              ">=": [
+                                {
+                                  "var": "values.attackBonus"
+                                },
+                                0
+                              ]
+                            },
+                            "+",
+                            "−"
+                          ]
+                        },
+                        {
+                          "if": [
+                            {
+                              ">=": [
+                                {
+                                  "var": "values.attackBonus"
+                                },
+                                0
+                              ]
+                            },
+                            {
+                              "var": "values.attackBonus"
+                            },
+                            {
+                              "-": [
+                                0,
+                                {
+                                  "var": "values.attackBonus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "versatileDie": {
+                      "reduce": [
+                        {
+                          "var": ["option.data.properties", []]
+                        },
+                        {
+                          "if": [
+                            {
+                              "==": [
+                                {
+                                  "substr": [
+                                    {
+                                      "var": "current"
+                                    },
+                                    0,
+                                    10
+                                  ]
+                                },
+                                "versatile:"
+                              ]
+                            },
+                            {
+                              "substr": [
+                                {
+                                  "var": "current"
+                                },
+                                10
+                              ]
+                            },
+                            {
+                              "var": "accumulator"
+                            }
+                          ]
+                        },
+                        ""
+                      ]
+                    },
+                    "damageType": {
+                      "cat": [
+                        {
+                          "var": "option.data.damageType"
+                        },
+                        "-damage"
+                      ]
+                    }
+                  },
+                  "texts": [
+                    {
+                      "when": {
+                        "and": [
+                          {
+                            "!!": [
+                              {
+                                "var": "option.data.damage"
+                              }
+                            ]
+                          },
+                          {
+                            "!=": [
+                              {
+                                "var": "values.versatileDie"
+                              },
+                              ""
+                            ]
+                          }
+                        ]
+                      },
+                      "text": {
+                        "en": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} two-handed · {label:values.damageType} · {var:values.attack} to hit",
+                        "fr": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} à deux mains · {label:values.damageType} · {var:values.attack} au toucher",
+                        "es": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} a dos manos · {label:values.damageType} · {var:values.attack} al ataque"
+                      }
+                    },
+                    {
+                      "when": {
+                        "!!": [
+                          {
+                            "var": "option.data.damage"
+                          }
+                        ]
+                      },
+                      "text": {
+                        "en": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} to hit",
+                        "fr": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} au toucher",
+                        "es": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} al ataque"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "spells",
+        "order": 8,
+        "visibleWhen": {
+          "or": [
+            {
+              "var": "isSpellcaster"
+            },
+            {
+              "!!": [
+                {
+                  "var": "state.racialCantrip"
+                }
+              ]
+            },
+            {
+              "!!": [
+                {
+                  "var": "state.featSpell"
+                }
+              ]
+            },
+            {
+              "!!": [
+                {
+                  "var": "state.subclassCantrip"
+                }
+              ]
+            }
+          ]
+        },
+        "modes": ["creation"],
+        "title": {
+          "en": "Spells",
+          "fr": "Sorts",
+          "es": "Conjuros"
+        },
+        "breadcrumb": {
+          "en": "Spells",
+          "fr": "Sorts",
+          "es": "Conjuros"
+        },
+        "description": {
+          "en": "Pick spells from the community library or add them manually. The suggested numbers follow your class table.",
+          "fr": "Choisis tes sorts dans la librairie communautaire ou ajoute-les à la main. Les nombres suggérés suivent la table de ta classe.",
+          "es": "Elige conjuros de la biblioteca comunitaria o añádelos a mano. Las cantidades sugeridas siguen la tabla de tu clase."
+        },
+        "fields": [
+          {
+            "id": "racialCantrip",
+            "type": "spellSelect",
+            "label": {
+              "en": "Racial cantrip",
+              "fr": "Sort mineur racial",
+              "es": "Truco racial"
+            },
+            "visibleWhen": {
+              ">": [
+                {
+                  "var": ["state.racialCantrip.count", 0]
+                },
+                0
+              ]
+            },
+            "count": {
+              "var": ["state.racialCantrip.count", 0]
+            },
+            "spellFilter": {
+              "className": {
+                "var": "state.racialCantrip.className"
+              },
+              "minLevel": 0,
+              "maxLevel": 0
+            },
+            "spellGroup": "innate"
+          },
+          {
+            "id": "featSpells",
+            "type": "spellSelect",
+            "label": {
+              "en": "Feat spells",
+              "fr": "Sorts de don",
+              "es": "Conjuros de dote"
+            },
+            "visibleWhen": {
+              ">": [
+                {
+                  "var": ["state.featSpell.count", 0]
+                },
+                0
+              ]
+            },
+            "count": {
+              "var": ["state.featSpell.count", 0]
+            },
+            "spellFilter": {
+              "className": {
+                "var": "state.featSpell.className"
+              },
+              "minLevel": 1,
+              "maxLevel": {
+                "var": ["state.featSpell.level", 1]
+              }
+            },
+            "spellGroup": "feat"
+          },
+          {
+            "id": "subclassCantrip",
+            "type": "spellSelect",
+            "label": {
+              "en": "Subclass cantrip",
+              "fr": "Sort mineur de sous-classe",
+              "es": "Truco de subclase"
+            },
+            "visibleWhen": {
+              ">": [
+                {
+                  "var": ["state.subclassCantrip.count", 0]
+                },
+                0
+              ]
+            },
+            "count": {
+              "var": ["state.subclassCantrip.count", 0]
+            },
+            "spellFilter": {
+              "className": {
+                "var": "state.subclassCantrip.className"
+              },
+              "minLevel": 0,
+              "maxLevel": 0
+            },
+            "spellGroup": {
+              "var": "class"
+            }
+          },
+          {
+            "id": "cantrips",
+            "type": "spellSelect",
+            "label": {
+              "en": "Cantrips",
+              "fr": "Sorts mineurs",
+              "es": "Trucos"
+            },
+            "count": {
+              "var": "cantripsKnown"
+            },
+            "visibleWhen": {
+              "and": [
+                {
+                  "var": "isSpellcaster"
+                },
+                {
+                  ">": [
+                    {
+                      "var": "cantripsKnown"
+                    },
+                    0
+                  ]
+                }
+              ]
+            },
+            "spellFilter": {
+              "className": {
+                "var": "class"
+              },
+              "minLevel": 0,
+              "maxLevel": 0
+            },
+            "spellGroup": {
+              "var": "class"
+            }
+          },
+          {
+            "id": "spells",
+            "type": "spellSelect",
+            "label": {
+              "en": "Spells",
+              "fr": "Sorts",
+              "es": "Conjuros"
+            },
+            "count": {
+              "var": "spellsKnown"
+            },
+            "visibleWhen": {
+              "and": [
+                {
+                  "var": "isSpellcaster"
+                },
+                {
+                  ">": [
+                    {
+                      "var": "maxSpellLevel"
+                    },
+                    0
+                  ]
+                },
+                {
+                  ">": [
+                    {
+                      "var": "spellsKnown"
+                    },
+                    0
+                  ]
+                }
+              ]
+            },
+            "spellFilter": {
+              "className": {
+                "var": "class"
+              },
+              "minLevel": 1,
+              "maxLevel": {
+                "var": "maxSpellLevel"
+              }
+            },
+            "spellGroup": {
+              "var": "class"
+            }
+          }
+        ],
+        "hideWhenEmpty": true
+      },
+      {
+        "id": "level-up",
+        "order": 9,
         "modes": ["creation", "levelUp"],
         "title": {
           "en": "Level up to {repeat.index}",
@@ -763,65 +1382,8 @@
               ]
             },
             "requiredWhen": true,
-            "optionsEnabled": {
-              "or": [
-                {
-                  ">": [
-                    {
-                      "-": [
-                        {
-                          "var": [
-                            {
-                              "cat": [
-                                "state.classes.of.",
-                                {
-                                  "var": "option.key"
-                                }
-                              ]
-                            },
-                            0
-                          ]
-                        },
-                        {
-                          "if": [
-                            {
-                              "==": [
-                                {
-                                  "var": "option.key"
-                                },
-                                {
-                                  "var": "levelClass"
-                                }
-                              ]
-                            },
-                            1,
-                            0
-                          ]
-                        }
-                      ]
-                    },
-                    0
-                  ]
-                },
-                {
-                  "==": [
-                    {
-                      "var": "option.key"
-                    },
-                    {
-                      "var": "class"
-                    }
-                  ]
-                },
-                {
-                  "var": ["option.values.multiclassAllowed", false]
-                }
-              ]
-            },
             "config": {
               "optionHint": "recommendedAbilities",
-              "disabledReason": "multiclassPrerequisite",
-              "optionsEnabledSeverity": "warning",
               "selectableWhen": {
                 "or": [
                   {
@@ -1048,34 +1610,6 @@
             },
             "from": "levelClass",
             "config": {
-              "minGrantLevel": {
-                "if": [
-                  {
-                    "==": [
-                      {
-                        "var": "context.mode"
-                      },
-                      "creation"
-                    ]
-                  },
-                  2,
-                  0
-                ]
-              },
-              "excludeOptionTypes": {
-                "if": [
-                  {
-                    "==": [
-                      {
-                        "var": "context.mode"
-                      },
-                      "creation"
-                    ]
-                  },
-                  ["skill"],
-                  []
-                ]
-              },
               "optionSummaries": [
                 {
                   "types": ["ability"],
@@ -1536,645 +2070,6 @@
               "es": "Clase y multiclase"
             },
             "fields": ["multiclass", "levelClass"]
-          }
-        ]
-      },
-      {
-        "id": "skills",
-        "order": 5,
-        "title": {
-          "en": "Skills",
-          "fr": "Compétences",
-          "es": "Habilidades"
-        },
-        "breadcrumb": {
-          "en": "Skills",
-          "fr": "Compétences",
-          "es": "Habilidades"
-        },
-        "description": {
-          "en": "Choose the skills your class, race and background let you master; the list shows the ones you already have and where they come from.",
-          "fr": "Choisis les compétences que ta classe, ta race et ton historique te laissent maîtriser ; la liste montre celles que tu as déjà et d'où elles viennent.",
-          "es": "Elige las habilidades que tu clase, raza y trasfondo te permiten dominar; la lista muestra las que ya tienes y de dónde vienen."
-        },
-        "modes": ["creation"],
-        "fields": [
-          {
-            "id": "skillChoices",
-            "type": "grantedChoices",
-            "label": {
-              "en": "Skill choices",
-              "fr": "Compétences à choisir",
-              "es": "Habilidades a elegir"
-            },
-            "fromFields": ["race", "class", "background", "levelClass"],
-            "config": {
-              "optionTypes": ["skill"]
-            }
-          },
-          {
-            "id": "skillList",
-            "type": "masteryList",
-            "sheetHelp": "skills",
-            "label": {
-              "en": "Your skills recap",
-              "fr": "Récapitulatif de tes compétences",
-              "es": "Resumen de tus habilidades"
-            },
-            "config": {
-              "entryType": "skill",
-              "path": "skills"
-            },
-            "help": {
-              "en": "Read only: your choices are made in the cards above.",
-              "fr": "Lecture seule : tes choix se font dans les cartes ci-dessus.",
-              "es": "Solo lectura: tus elecciones se hacen en las tarjetas de arriba."
-            }
-          }
-        ],
-        "hideWhenEmpty": true
-      },
-      {
-        "id": "proficiencies",
-        "order": 6,
-        "title": {
-          "en": "Tools and languages",
-          "fr": "Outils et langues",
-          "es": "Herramientas e idiomas"
-        },
-        "breadcrumb": {
-          "en": "Tools and languages",
-          "fr": "Outils et langues",
-          "es": "Herramientas e idiomas"
-        },
-        "description": {
-          "en": "The tools and languages your choices let you pick.",
-          "fr": "Les outils et langues que tes choix te laissent choisir.",
-          "es": "Las herramientas e idiomas que tus elecciones te permiten elegir."
-        },
-        "modes": ["creation"],
-        "fields": [
-          {
-            "id": "toolLanguageChoices",
-            "type": "grantedChoices",
-            "label": {
-              "en": "Tools and languages to choose",
-              "fr": "Outils et langues à choisir",
-              "es": "Herramientas e idiomas a elegir"
-            },
-            "fromFields": ["race", "class", "background", "levelClass"],
-            "config": {
-              "optionTypes": ["tool", "language"]
-            }
-          }
-        ],
-        "hideWhenEmpty": true
-      },
-      {
-        "id": "options",
-        "order": 7,
-        "title": {
-          "en": "Class options",
-          "fr": "Options de classe",
-          "es": "Opciones de clase"
-        },
-        "breadcrumb": {
-          "en": "Options",
-          "fr": "Options",
-          "es": "Opciones"
-        },
-        "description": {
-          "en": "The other choices your class, race or background offer.",
-          "fr": "Les autres choix que t'offrent ta classe, ta race ou ton historique.",
-          "es": "Las demás elecciones que te ofrecen tu clase, raza o trasfondo."
-        },
-        "modes": ["creation"],
-        "hideWhenEmpty": true,
-        "fields": [
-          {
-            "id": "otherChoices",
-            "type": "grantedChoices",
-            "label": {
-              "en": "Options",
-              "fr": "Options",
-              "es": "Opciones"
-            },
-            "fromFields": ["race", "class", "background", "levelClass"]
-          }
-        ]
-      },
-      {
-        "id": "equipment",
-        "order": 8,
-        "modes": ["creation"],
-        "title": {
-          "en": "Starting equipment",
-          "fr": "Équipement de départ",
-          "es": "Equipo inicial"
-        },
-        "breadcrumb": {
-          "en": "Equipment",
-          "fr": "Équipement",
-          "es": "Equipo"
-        },
-        "fields": [
-          {
-            "id": "equipmentPack",
-            "type": "entitySelect",
-            "label": {
-              "en": "Class equipment pack",
-              "fr": "Pack d'équipement de classe",
-              "es": "Paquete de equipo de clase"
-            },
-            "source": {
-              "type": "equipment-pack"
-            },
-            "optionsFilter": {
-              "==": [
-                {
-                  "var": "option.parentKey"
-                },
-                {
-                  "var": "class"
-                }
-              ]
-            },
-            "default": {
-              "cat": [
-                {
-                  "var": "class"
-                },
-                "-equipment-pack-a"
-              ]
-            },
-            "config": {
-              "optionHint": "contents"
-            }
-          },
-          {
-            "id": "equipmentChoices",
-            "type": "grantedChoices",
-            "label": {
-              "en": "Equipment choices",
-              "fr": "Choix d'équipement",
-              "es": "Elecciones de equipo"
-            },
-            "from": "equipmentPack",
-            "config": {
-              "optionSummaries": [
-                {
-                  "types": ["weapon"],
-                  "values": {
-                    "modifier": {
-                      "if": [
-                        {
-                          "or": [
-                            {
-                              "==": [
-                                {
-                                  "var": "option.data.kind"
-                                },
-                                "ranged"
-                              ]
-                            },
-                            {
-                              "and": [
-                                {
-                                  "in": [
-                                    "finesse",
-                                    {
-                                      "var": ["option.data.properties", []]
-                                    }
-                                  ]
-                                },
-                                {
-                                  ">": [
-                                    {
-                                      "var": "dexterityModifier"
-                                    },
-                                    {
-                                      "var": "strengthModifier"
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "var": "dexterityModifier"
-                        },
-                        {
-                          "var": "strengthModifier"
-                        }
-                      ]
-                    },
-                    "damageBonus": {
-                      "if": [
-                        {
-                          ">": [
-                            {
-                              "var": "values.modifier"
-                            },
-                            0
-                          ]
-                        },
-                        {
-                          "cat": [
-                            " + ",
-                            {
-                              "var": "values.modifier"
-                            }
-                          ]
-                        },
-                        {
-                          "<": [
-                            {
-                              "var": "values.modifier"
-                            },
-                            0
-                          ]
-                        },
-                        {
-                          "cat": [
-                            " − ",
-                            {
-                              "-": [
-                                0,
-                                {
-                                  "var": "values.modifier"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        ""
-                      ]
-                    },
-                    "attackBonus": {
-                      "+": [
-                        {
-                          "var": "proficiencyBonus"
-                        },
-                        {
-                          "var": "values.modifier"
-                        }
-                      ]
-                    },
-                    "attack": {
-                      "cat": [
-                        {
-                          "if": [
-                            {
-                              ">=": [
-                                {
-                                  "var": "values.attackBonus"
-                                },
-                                0
-                              ]
-                            },
-                            "+",
-                            "−"
-                          ]
-                        },
-                        {
-                          "if": [
-                            {
-                              ">=": [
-                                {
-                                  "var": "values.attackBonus"
-                                },
-                                0
-                              ]
-                            },
-                            {
-                              "var": "values.attackBonus"
-                            },
-                            {
-                              "-": [
-                                0,
-                                {
-                                  "var": "values.attackBonus"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    "versatileDie": {
-                      "reduce": [
-                        {
-                          "var": ["option.data.properties", []]
-                        },
-                        {
-                          "if": [
-                            {
-                              "==": [
-                                {
-                                  "substr": [
-                                    {
-                                      "var": "current"
-                                    },
-                                    0,
-                                    10
-                                  ]
-                                },
-                                "versatile:"
-                              ]
-                            },
-                            {
-                              "substr": [
-                                {
-                                  "var": "current"
-                                },
-                                10
-                              ]
-                            },
-                            {
-                              "var": "accumulator"
-                            }
-                          ]
-                        },
-                        ""
-                      ]
-                    },
-                    "damageType": {
-                      "cat": [
-                        {
-                          "var": "option.data.damageType"
-                        },
-                        "-damage"
-                      ]
-                    }
-                  },
-                  "texts": [
-                    {
-                      "when": {
-                        "and": [
-                          {
-                            "!!": [
-                              {
-                                "var": "option.data.damage"
-                              }
-                            ]
-                          },
-                          {
-                            "!=": [
-                              {
-                                "var": "values.versatileDie"
-                              },
-                              ""
-                            ]
-                          }
-                        ]
-                      },
-                      "text": {
-                        "en": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} two-handed · {label:values.damageType} · {var:values.attack} to hit",
-                        "fr": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} à deux mains · {label:values.damageType} · {var:values.attack} au toucher",
-                        "es": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} a dos manos · {label:values.damageType} · {var:values.attack} al ataque"
-                      }
-                    },
-                    {
-                      "when": {
-                        "!!": [
-                          {
-                            "var": "option.data.damage"
-                          }
-                        ]
-                      },
-                      "text": {
-                        "en": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} to hit",
-                        "fr": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} au toucher",
-                        "es": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} al ataque"
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "id": "spells",
-        "order": 9,
-        "visibleWhen": {
-          "or": [
-            {
-              "var": "isSpellcaster"
-            },
-            {
-              "!!": [
-                {
-                  "var": "state.racialCantrip"
-                }
-              ]
-            },
-            {
-              "!!": [
-                {
-                  "var": "state.featSpell"
-                }
-              ]
-            },
-            {
-              "!!": [
-                {
-                  "var": "state.subclassCantrip"
-                }
-              ]
-            }
-          ]
-        },
-        "modes": ["creation"],
-        "title": {
-          "en": "Spells",
-          "fr": "Sorts",
-          "es": "Conjuros"
-        },
-        "breadcrumb": {
-          "en": "Spells",
-          "fr": "Sorts",
-          "es": "Conjuros"
-        },
-        "description": {
-          "en": "Pick spells from the Codex or add them manually. The suggested numbers follow your class table.",
-          "fr": "Choisis tes sorts dans le Codex ou ajoute-les à la main. Les nombres suggérés suivent la table de ta classe.",
-          "es": "Elige conjuros del Codex o añádelos a mano. Las cantidades sugeridas siguen la tabla de tu clase."
-        },
-        "fields": [
-          {
-            "id": "racialCantrip",
-            "type": "spellSelect",
-            "label": {
-              "en": "Racial cantrip",
-              "fr": "Sort mineur racial",
-              "es": "Truco racial"
-            },
-            "visibleWhen": {
-              ">": [
-                {
-                  "var": ["state.racialCantrip.count", 0]
-                },
-                0
-              ]
-            },
-            "count": {
-              "var": ["state.racialCantrip.count", 0]
-            },
-            "spellFilter": {
-              "className": {
-                "var": "state.racialCantrip.className"
-              },
-              "minLevel": 0,
-              "maxLevel": 0
-            },
-            "spellGroup": "innate"
-          },
-          {
-            "id": "featSpells",
-            "type": "spellSelect",
-            "label": {
-              "en": "Feat spells",
-              "fr": "Sorts de don",
-              "es": "Conjuros de dote"
-            },
-            "visibleWhen": {
-              ">": [
-                {
-                  "var": ["state.featSpell.count", 0]
-                },
-                0
-              ]
-            },
-            "count": {
-              "var": ["state.featSpell.count", 0]
-            },
-            "spellFilter": {
-              "className": {
-                "var": "state.featSpell.className"
-              },
-              "minLevel": 1,
-              "maxLevel": {
-                "var": ["state.featSpell.level", 1]
-              }
-            },
-            "spellGroup": "feat"
-          },
-          {
-            "id": "subclassCantrip",
-            "type": "spellSelect",
-            "label": {
-              "en": "Subclass cantrip",
-              "fr": "Sort mineur de sous-classe",
-              "es": "Truco de subclase"
-            },
-            "visibleWhen": {
-              ">": [
-                {
-                  "var": ["state.subclassCantrip.count", 0]
-                },
-                0
-              ]
-            },
-            "count": {
-              "var": ["state.subclassCantrip.count", 0]
-            },
-            "spellFilter": {
-              "className": {
-                "var": "state.subclassCantrip.className"
-              },
-              "minLevel": 0,
-              "maxLevel": 0
-            },
-            "spellGroup": {
-              "var": "class"
-            }
-          },
-          {
-            "id": "cantrips",
-            "type": "spellSelect",
-            "label": {
-              "en": "Cantrips",
-              "fr": "Sorts mineurs",
-              "es": "Trucos"
-            },
-            "count": {
-              "var": "cantripsKnown"
-            },
-            "visibleWhen": {
-              "and": [
-                {
-                  "var": "isSpellcaster"
-                },
-                {
-                  ">": [
-                    {
-                      "var": "cantripsKnown"
-                    },
-                    0
-                  ]
-                }
-              ]
-            },
-            "spellFilter": {
-              "className": {
-                "var": "class"
-              },
-              "minLevel": 0,
-              "maxLevel": 0
-            },
-            "spellGroup": {
-              "var": "class"
-            }
-          },
-          {
-            "id": "spells",
-            "type": "spellSelect",
-            "label": {
-              "en": "Spells",
-              "fr": "Sorts",
-              "es": "Conjuros"
-            },
-            "count": {
-              "var": "spellsKnown"
-            },
-            "visibleWhen": {
-              "and": [
-                {
-                  "var": "isSpellcaster"
-                },
-                {
-                  ">": [
-                    {
-                      "var": "maxSpellLevel"
-                    },
-                    0
-                  ]
-                },
-                {
-                  ">": [
-                    {
-                      "var": "spellsKnown"
-                    },
-                    0
-                  ]
-                }
-              ]
-            },
-            "spellFilter": {
-              "className": {
-                "var": "class"
-              },
-              "minLevel": 1,
-              "maxLevel": {
-                "var": "maxSpellLevel"
-              }
-            },
-            "spellGroup": {
-              "var": "class"
-            }
           }
         ]
       },
@@ -3528,11 +3423,38 @@
                   {
                     "if": [
                       {
-                        "<": [
+                        "or": [
                           {
-                            "var": "levelClassLevel"
+                            "<": [
+                              {
+                                "var": "levelClassLevel"
+                              },
+                              1
+                            ]
                           },
-                          1
+                          {
+                            "==": [
+                              {
+                                "var": [
+                                  {
+                                    "cat": [
+                                      "levelSpellcasting.maxSpellLevelByLevel.",
+                                      {
+                                        "-": [
+                                          {
+                                            "var": "levelClassLevel"
+                                          },
+                                          1
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  0
+                                ]
+                              },
+                              0
+                            ]
+                          }
                         ]
                       },
                       0,
@@ -3663,16 +3585,43 @@
                   {
                     "if": [
                       {
-                        "<": [
+                        "or": [
                           {
-                            "-": [
+                            "<": [
                               {
-                                "var": "levelClassLevel"
+                                "-": [
+                                  {
+                                    "var": "levelClassLevel"
+                                  },
+                                  1
+                                ]
                               },
                               1
                             ]
                           },
-                          1
+                          {
+                            "==": [
+                              {
+                                "var": [
+                                  {
+                                    "cat": [
+                                      "levelSpellcasting.maxSpellLevelByLevel.",
+                                      {
+                                        "-": [
+                                          {
+                                            "var": "levelClassLevel"
+                                          },
+                                          2
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  0
+                                ]
+                              },
+                              0
+                            ]
+                          }
                         ]
                       },
                       0,

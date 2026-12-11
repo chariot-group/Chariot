@@ -15,13 +15,14 @@ import {
   buildCodexDraftFormPath,
   buildCodexPreselectionPath,
   campaignContextFromParams,
+  codexBatchCreateDestination,
   linkedCreateCodexEntityLock,
   parseCodexPreselection,
   shouldRedirectOnCodexClose,
   type CodexCreateSelection,
   type CodexPreselectionKind,
 } from "@/lib/codexCharacterCreate";
-import { createCharactersFromCodexSelections } from "@/lib/codexBatchCharacterCreate";
+import { createCharactersFromCodexSelectionsSettled } from "@/lib/codexBatchCharacterCreate";
 import { upsertCharacterWithoutGroup, upsertPlayerSpaceNpc } from "@/store/slices/characterSlice";
 import { addCharacterToGroup } from "@/store/slices/groupSlice";
 import { isPlayer } from "@/utils/global.utils";
@@ -111,18 +112,12 @@ function CreateCharacterFromCodexContent() {
     [context, dispatch],
   );
 
-  const navigateAfterBatchCreate = useCallback(() => {
-    const linked = linkedPlayerId?.trim();
-    if (linked) {
-      router.replace(`/${locale}/characters/${linked}?tab=companions`);
-      return;
-    }
-    if (context) {
-      router.replace(`/${locale}/campaigns/${context.campaignId}/groups/${context.groupId}`);
-      return;
-    }
-    router.replace(`/${locale}/characters`);
-  }, [context, linkedPlayerId, locale, router]);
+  const navigateAfterBatchCreate = useCallback(
+    (firstCreatedId: string) => {
+      router.replace(codexBatchCreateDestination({ locale, context, linkedPlayerId, firstCreatedId }));
+    },
+    [context, linkedPlayerId, locale, router],
+  );
 
   const handleCharacterSelected = (selection: CodexCreateSelection) => {
     if (selection.kind === "npc") {
@@ -138,18 +133,24 @@ function CreateCharacterFromCodexContent() {
     if (selections.length === 0) return;
     setBatchCreateInProgress(true);
     try {
-      const created = await createCharactersFromCodexSelections(
+      // Settled: one failed copy does not stop the others (FR-codex-search-filters — Quantity).
+      const { created, failedCount } = await createCharactersFromCodexSelectionsSettled(
         selections,
         { groupId: context?.groupId, linkedPlayerId },
         tZod,
       );
+      if (created.length === 0) {
+        toast.error(tDialog("batchCreateError"));
+        return;
+      }
       created.forEach(syncCreatedCharacterInStore);
       toast.success(tDialog("batchCreateSuccess", { count: created.length }));
+      if (failedCount > 0) toast.error(tDialog("batchCreatePartialError", { count: failedCount }));
       isClosingRef.current = true;
       dispatch(clearCodexDrafts());
       setOpenMobile(false);
       setIsDialogOpen(false);
-      navigateAfterBatchCreate();
+      navigateAfterBatchCreate(created[0]._id);
     } catch (err) {
       console.error("Codex batch character create failed:", err);
       toast.error(tDialog("batchCreateError"));

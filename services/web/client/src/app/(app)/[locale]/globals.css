@@ -409,6 +409,29 @@
   }
 }
 
+/* Touch devices: iOS zooms the page on focus of a field below 16px. Kept outside any layer so it wins over the
+   component classes (`md:text-sm`, local `text-sm`). Pinch-to-zoom stays available.
+   @see FR-frontend-design (Touch devices) */
+@media (hover: none) and (pointer: coarse) {
+  input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="color"],
+      [type="file"],
+      [type="button"],
+      [type="submit"],
+      [type="reset"],
+      [type="image"],
+      [type="hidden"]
+    ),
+  textarea,
+  select,
+  [contenteditable="true"] {
+    font-size: 16px;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -4,6 +4,7 @@ import { replaceCharacterTabInUrl } from "@/lib/characterTabUrl";
 import { SquarePen, X, Save, FileDown } from "lucide-react";
 import { Player, NPC } from "@/types/character";
 import { useTranslations } from "next-intl";
+import EditCharacterLabel from "@/components/character/EditCharacterLabel";
 import { Tabs } from "@/components/ui/tabs";
 import React, { useEffect, useMemo, useState } from "react";
 import CharacterTabs, { CharacterTab, tabsForCharacterSheet } from "@/components/character/CharacterTabs";
@@ -431,6 +432,7 @@ export default function CharacterDetailView({
     <Button
       type="button"
       variant="secondary"
+      align="start"
       onClick={() => {
         if (isNpcPdfExportDisabled) return;
         setIsExportPdfDialogOpen(true);
@@ -438,14 +440,15 @@ export default function CharacterDetailView({
       disabled={isNpcPdfExportDisabled}
       tabIndex={0}
       className={cn(
-        "max-w-full min-w-0 lg:text-sm text-xs font-semibold",
+        "max-w-full min-w-0",
         FOOTER_ACTION_FILL_INNER_CLASS,
         isNpcPdfExportDisabled && "pointer-events-none",
       )}
       aria-label={isNpcPdfExportDisabled ? t("pdfExport.npcComingSoonAria") : t("pdfExport.exportAria")}
       aria-disabled={isNpcPdfExportDisabled || undefined}>
       <FileDown aria-hidden="true" />
-      <span className="truncate">{t("exportPdf")}</span>
+      <span className="truncate sm:hidden">{t("exportPdfShort")}</span>
+      <span className="hidden truncate sm:inline">{t("exportPdf")}</span>
     </Button>
   );
 
@@ -548,10 +551,11 @@ export default function CharacterDetailView({
               }
             }}
             variant="primary"
+            align="start"
             className={cn("max-w-full min-w-0", FOOTER_ACTION_FILL_CLASS)}
             aria-label={t("editCharacter")}>
             <SquarePen aria-hidden="true" />
-            <span className="truncate">{t("editCharacter")}</span>
+            <EditCharacterLabel />
           </Button>
           )}
           {exportPdfWithLinkedPlayer}
@@ -596,6 +600,7 @@ export default function CharacterDetailView({
       <form
         id="character-update-form"
         className="flex flex-col flex-1 min-h-0"
+        data-pull-to-refresh={isEditing ? "off" : undefined}
         onSubmit={(event) => {
           if (!isEditing) {
             event.preventDefault();
