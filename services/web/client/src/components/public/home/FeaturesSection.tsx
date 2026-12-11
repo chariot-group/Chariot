@@ -2,9 +2,10 @@
 
 import { Pause, Play } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { AssetSlot } from "@/components/public/home/AssetSlot";
 import { ShowcaseBrowserFrame, ShowcaseMiniBrowserFrame } from "@/components/public/home/ShowcaseBrowserFrame";
+import { PUBLIC_SECTION_SURFACE_CLASS, publicCardClass } from "@/components/public/PublicCard";
 import { SectionAccent, TONE_FILL, type PublicTone } from "@/components/public/home/publicTones";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,11 +16,10 @@ import {
   SHOWCASE_MOBILE_IMAGE_DIMENSIONS,
   type ShowcaseFeatureId,
 } from "@/constants/public/showcase-assets";
-import type { Locale } from "@/i18n/request";
 import { nextAutoplayIndex, useFeatureAutoplay } from "@/hooks/public/useFeatureAutoplay";
-import { registerHref } from "@/lib/public/authLinks";
 import { posthog } from "@/lib/public/posthog";
 import { cn } from "@/lib/utils";
+import { PUBLIC_CONTAINER_CLASS } from "@/components/public/layout/publicContainer";
 
 export type FeatureKey = "builder" | "characterSheet" | "sessions" | "combat" | "codex";
 
@@ -65,7 +65,6 @@ export function nextFeatureIndex(key: string, index: number, count: number): num
  */
 export function FeaturesSection({ initialIndex = 0 }: { initialIndex?: number }) {
   const t = useTranslations("public.features");
-  const locale = useLocale() as Locale;
   const [selected, setSelected] = useState(initialIndex);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const sectionRef = useRef<HTMLElement>(null);
@@ -112,8 +111,8 @@ export function FeaturesSection({ initialIndex = 0 }: { initialIndex?: number })
       id="features"
       aria-labelledby="features-title"
       data-analytics-section="features"
-      className="scroll-mt-20 py-12 md:py-20 bg-card/50 border-y border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col gap-8">
+      className={cn("scroll-mt-20 py-12 md:py-20", PUBLIC_SECTION_SURFACE_CLASS.card)}>
+      <div className={cn(PUBLIC_CONTAINER_CLASS, "flex flex-col gap-8")}>
         <div className="flex flex-col gap-3 reveal">
           <h2
             id="features-title"
@@ -124,38 +123,17 @@ export function FeaturesSection({ initialIndex = 0 }: { initialIndex?: number })
           <p className="text-base md:text-lg text-gray-light leading-relaxed max-w-3xl">{t("description")}</p>
         </div>
 
-        <div className="flex flex-col gap-3 reveal reveal-d1">
-          {!autoplay.reducedMotion && (
-            <div className="flex justify-end">
-              <button
-                type="button"
-                data-testid="features-autoplay-toggle"
-                onClick={autoplay.togglePaused}
-                aria-label={autoplay.isPaused ? t("autoplayPlay") : t("autoplayPause")}
-                className="flex size-9 items-center justify-center rounded-full border border-white/10 text-white/70 transition-colors cursor-pointer hover:bg-white/[0.06] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                {autoplay.isPaused ? (
-                  <Play
-                    className="size-4"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <Pause
-                    className="size-4"
-                    aria-hidden="true"
-                  />
-                )}
-              </button>
-            </div>
-          )}
-          <div
-            className="flex flex-col gap-6 lg:gap-8"
-            {...autoplay.handlers}>
+        <div
+          className="flex flex-col gap-6 lg:gap-8 reveal reveal-d1"
+          {...autoplay.handlers}>
+          {/* Tab bar, then the autoplay pause / play button at the right end of its line (FR-public-site). */}
+          <div className="flex items-center justify-between gap-3">
             <div
               role="tablist"
               aria-label={t("listLabel")}
               // Same joined button group as the character sheet tabs in the app (CharacterTabs): one rounded frame,
               // thin dividers, the selected tab filled with its domain color (FR-public-site, design.md §2.5).
-              className="scrollbar-none flex w-max max-w-full self-start overflow-x-auto overflow-y-hidden rounded-[13px] border-[0.5px] border-frame bg-card">
+              className="scrollbar-none flex w-max max-w-full min-w-0 overflow-x-auto overflow-y-hidden rounded-[13px] border-[0.5px] border-frame bg-card">
               {FEATURES.map(({ key, tone }, index) => {
                 const isSelected = index === selected;
                 return (
@@ -195,54 +173,61 @@ export function FeaturesSection({ initialIndex = 0 }: { initialIndex?: number })
                 );
               })}
             </div>
-
-            <div
-              id={`${baseId}-panel`}
-              role="tabpanel"
-              aria-labelledby={`${baseId}-tab-${feature.key}`}
-              className="grid items-center gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)] lg:gap-6">
-              <div className="w-full lg:order-2">
-                <FeatureScreenshot
-                  key={feature.screenshot}
-                  id={feature.screenshot}
-                  alt={t(`${feature.key}.alt`)}
-                />
-              </div>
-              <FeaturePoints
-                key={`points-${feature.key}`}
-                points={t.raw(`${feature.key}.points`) as FeaturePoint[]}
-              />
-            </div>
+            {!autoplay.reducedMotion && (
+              <Button
+                type="button"
+                variant="secondary"
+                size="icon"
+                data-testid="features-autoplay-toggle"
+                onClick={autoplay.togglePaused}
+                aria-label={autoplay.isPaused ? t("autoplayPlay") : t("autoplayPause")}
+                className="shrink-0 rounded-full">
+                {autoplay.isPaused ? (
+                  <Play
+                    className="size-4"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Pause
+                    className="size-4"
+                    aria-hidden="true"
+                  />
+                )}
+              </Button>
+            )}
           </div>
-        </div>
 
-        <div className="flex justify-center">
-          <Button
-            asChild
-            variant="secondary"
-            size="lg">
-            <a
-              href={registerHref(locale)}
-              onClick={() => posthog.capture("register_cta_clicked", { location: "features" })}>
-              {t("cta")}
-            </a>
-          </Button>
+          <div
+            id={`${baseId}-panel`}
+            role="tabpanel"
+            aria-labelledby={`${baseId}-tab-${feature.key}`}
+            className="grid items-center gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,2fr)] lg:gap-6">
+            <FeatureScreenshot
+              key={feature.screenshot}
+              id={feature.screenshot}
+              alt={t(`${feature.key}.alt`)}
+            />
+            <FeaturePoints
+              key={`points-${feature.key}`}
+              points={t.raw(`${feature.key}.points`) as FeaturePoint[]}
+            />
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-/** Key point cards of the selected feature (title + one sentence, no icon): left of the image from `lg`, under it below. */
+/** Key point cards of the selected feature (title + one sentence, no icon): right of the image from `lg`, under it below. */
 function FeaturePoints({ points }: { points: FeaturePoint[] }) {
   return (
     <ul
       data-testid="feature-points"
-      className="showcase-carousel-fade grid w-full gap-3 sm:grid-cols-3 lg:order-1 lg:grid-cols-1 lg:gap-4">
+      className="showcase-carousel-fade grid w-full gap-3 sm:grid-cols-3 lg:grid-cols-1 lg:gap-4">
       {points.map((point) => (
         <li
           key={point.title}
-          className="flex flex-col gap-1 rounded-[15px] border border-white/10 bg-card p-4 lg:p-5">
+          className={cn("flex flex-col gap-1 p-4 lg:p-5", publicCardClass("card"))}>
           <span className="text-sm font-semibold text-white md:text-base">{point.title}</span>
           <span className="text-sm leading-relaxed text-white/70">{point.text}</span>
         </li>
@@ -253,10 +238,10 @@ function FeaturePoints({ points }: { points: FeaturePoint[] }) {
 
 function FeatureScreenshot({ id, alt }: { id: ShowcaseFeatureId; alt: string }) {
   return (
-    <div className="showcase-carousel-fade">
+    <div className="showcase-carousel-fade w-full">
       <div className="md:hidden">
         <ShowcaseMiniBrowserFrame>
-          <div className={cn("relative w-full overflow-hidden", SHOWCASE_MOBILE_ASPECT_CLASS[id])}>
+          <div className={cn("relative w-full overflow-hidden rounded-[8px]", SHOWCASE_MOBILE_ASPECT_CLASS[id])}>
             <AssetSlot
               src={SHOWCASE_ASSETS.featuresMobile[id]}
               alt={alt}
@@ -270,7 +255,7 @@ function FeatureScreenshot({ id, alt }: { id: ShowcaseFeatureId; alt: string }) 
       </div>
       <div className="hidden md:block">
         <ShowcaseBrowserFrame>
-          <div className={cn("relative w-full overflow-hidden", SHOWCASE_FRAME.aspectClass)}>
+          <div className={cn("relative w-full overflow-hidden rounded-[8px]", SHOWCASE_FRAME.aspectClass)}>
             <AssetSlot
               src={SHOWCASE_ASSETS.features[id]}
               alt={alt}

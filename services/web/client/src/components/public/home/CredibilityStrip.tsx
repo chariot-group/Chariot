@@ -2,7 +2,9 @@
 
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import { PUBLIC_SECTION_SURFACE_CLASS } from "@/components/public/PublicCard";
 import { TONE_FILL, type PublicTone } from "@/components/public/home/publicTones";
+import { PUBLIC_CONTAINER_CLASS } from "@/components/public/layout/publicContainer";
 
 const CREDIBILITY_ITEMS: ReadonlyArray<{ key: "item1" | "item2" | "item3" | "item4"; tone: PublicTone }> = [
   { key: "item1", tone: "blue" },
@@ -18,8 +20,8 @@ export function CredibilityStrip() {
     <section
       aria-label={t("ariaLabel")}
       data-analytics-section="credibility"
-      className="border-y border-white/10 bg-card/80 backdrop-blur-sm">
-      <ul className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-6 flex flex-wrap justify-center gap-x-6 gap-y-3 md:gap-x-10">
+      className={PUBLIC_SECTION_SURFACE_CLASS.card}>
+      <ul className={cn(PUBLIC_CONTAINER_CLASS, "py-6 flex flex-wrap gap-x-6 gap-y-3 md:gap-x-10")}>
         {CREDIBILITY_ITEMS.map(({ key, tone }, index) => (
           <li
             key={key}

@@ -8,6 +8,8 @@ import { CookiePreferencesButton } from "@/components/public/analytics/CookiePre
 import { PUBLIC_COMMON } from "@/content/public/common";
 import { locales, type Locale } from "@/i18n/request";
 import { sectionPath } from "@/lib/public/publicRoutes";
+import { PUBLIC_CONTAINER_CLASS } from "@/components/public/layout/publicContainer";
+import { cn } from "@/lib/utils";
 
 function TikTokIcon({ size = 18 }: { size?: number }) {
   return (
@@ -74,8 +76,8 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-card/50 text-white pt-10 py-5 border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-4 flex flex-row flex-wrap justify-between items-start gap-6">
+    <footer className="bg-card text-white pt-10 py-5">
+      <div className={cn(PUBLIC_CONTAINER_CLASS, "flex flex-row flex-wrap justify-between items-start gap-6")}>
         <nav
           aria-label={common.builder}
           className="flex flex-col gap-2">
@@ -149,7 +151,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <p className="max-w-7xl mx-auto mt-6 px-4 text-[11px] leading-relaxed text-white/55">{common.srdNotice}</p>
+      <p className={cn(PUBLIC_CONTAINER_CLASS, "mt-6 text-[11px] leading-relaxed text-white/55")}>{common.srdNotice}</p>
     </footer>
   );
 }

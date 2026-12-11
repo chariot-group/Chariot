@@ -123,7 +123,9 @@ describe("ReleaseNotesViewer", () => {
     expect(app).toContain("border-frame");
     expect(pub).not.toContain("border-l-accent");
     expect(pub).not.toContain("border-frame");
-    expect(pub).toContain("rounded-[15px] border border-white/10 bg-card");
+    // Chariot card for the note: no border, opaque card surface (FR-public-site — Chariot surfaces).
+    expect(pub).toContain("rounded-[24px] text-card-foreground shadow-sm bg-card");
+    expect(pub).not.toMatch(/border-white|bg-card\//);
     expect(pub).toContain('data-testid="release-highlight-dot"');
     expect(pub).not.toContain("bg-pink/15");
     expect(pub.match(/<li/g)?.length).toBe(app.match(/<li/g)?.length);

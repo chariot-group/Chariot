@@ -10,25 +10,13 @@ import { appHomeHref, loginHref, registerHref } from "@/lib/public/authLinks";
 import { useSignedInHint } from "@/hooks/public/useSignedInHint";
 import type { Locale } from "@/i18n/request";
 import { useState } from "react";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import { Globe, MenuIcon } from "lucide-react";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Languages, MenuIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import React from "react";
 import { useLanguageSwitcher } from "@/hooks/public/useLanguageSwitcher";
 import { posthog } from "@/lib/public/posthog";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 
 interface item {
   libelle: string;
@@ -38,42 +26,49 @@ interface item {
 const navLinkClass =
   "relative inline-block cursor-pointer text-white font-medium bg-transparent border-0 p-0 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 after:content-['']";
 
-const languageSelectTriggerClass =
-  "size-9 border-0 bg-transparent shadow-none p-0 cursor-pointer text-white justify-center dark:bg-transparent dark:hover:bg-transparent hover:bg-transparent focus-visible:ring-0 [&>svg:last-child]:hidden";
+type LanguageOption = ReturnType<typeof useLanguageSwitcher>["languageOptions"][number];
 
-type LanguageOption = {
-  value: string;
-  label: string;
-};
-
+/**
+ * Header language selector: the app `Select` (Chariot trigger and menu), a translation icon and the current language
+ * code, each language named in its own language in the menu (FR-public-site — Language selector).
+ */
 function LanguageSelect({
   locale,
   languageOptions,
   switchLocale,
   ariaLabel,
 }: {
-  locale: string;
+  locale: Locale;
   languageOptions: LanguageOption[];
   switchLocale: (nextLocale: string) => void;
   ariaLabel: string;
 }) {
   return (
-    <Select value={locale} onValueChange={switchLocale}>
-      <SelectTrigger aria-label={ariaLabel} className={languageSelectTriggerClass}>
-        <Globe className="size-5 shrink-0" aria-hidden="true" />
+    <Select
+      value={locale}
+      onValueChange={switchLocale}>
+      <SelectTrigger
+        size="sm"
+        aria-label={ariaLabel}
+        data-testid="language-select"
+        className="gap-1.5">
+        <Languages
+          className="size-4 text-white"
+          aria-hidden="true"
+        />
+        <span className="text-xs font-semibold uppercase tracking-wide text-white">{locale}</span>
       </SelectTrigger>
-      <SelectContent position="popper" align="center" className="w-max">
-        <SelectGroup>
-          {languageOptions.map((language) => (
-            <SelectItem
-              className="cursor-pointer"
-              key={language.value}
-              value={language.value}
-            >
-              {language.label}
-            </SelectItem>
-          ))}
-        </SelectGroup>
+      <SelectContent
+        position="popper"
+        align="end">
+        {languageOptions.map((language) => (
+          <SelectItem
+            key={language.value}
+            value={language.value}
+            lang={language.value}>
+            {language.label}
+          </SelectItem>
+        ))}
       </SelectContent>
     </Select>
   );
@@ -94,7 +89,7 @@ export default function Header() {
         asChild
         variant="primary">
         <a
-          href={appHomeHref(locale as Locale)}
+          href={appHomeHref(locale)}
           onClick={() => {
             posthog.capture("open_app_clicked", { location: "header" });
             onAction?.();
@@ -108,16 +103,16 @@ export default function Header() {
           asChild
           variant="secondary">
           <a
-            href={loginHref(locale as Locale)}
+            href={loginHref(locale)}
             onClick={() => posthog.capture("login_cta_clicked", { location: "header" })}>
             {t("connection")}
           </a>
         </Button>
         <Button
-        asChild
-        variant="primary">
+          asChild
+          variant="primary">
           <a
-            href={registerHref(locale as Locale)}
+            href={registerHref(locale)}
             onClick={() => posthog.capture("register_cta_clicked", { location: "header" })}>
             {tCheckout("register")}
           </a>
@@ -134,11 +129,14 @@ export default function Header() {
   return (
     <header
       id="site-header"
-      className="xl:px-15 px-10 py-4 flex items-center justify-between xl:grid xl:grid-cols-3 fixed top-0 left-0 right-0 z-50 bg-linear-to-b from-background to-transparent"
-    >
+      className="xl:px-15 px-10 py-4 flex items-center justify-between xl:grid xl:grid-cols-3 fixed top-0 left-0 right-0 z-50 bg-linear-to-b from-background to-transparent">
       <div className="flex items-center gap-15 xl:justify-self-start">
-        <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-          <SheetTrigger asChild className="xl:hidden">
+        <Sheet
+          open={isSheetOpen}
+          onOpenChange={setIsSheetOpen}>
+          <SheetTrigger
+            asChild
+            className="xl:hidden">
             <Button
               variant="secondary"
               size="icon"
@@ -170,8 +168,7 @@ export default function Header() {
                         window.setTimeout(() => {
                           scrollToSection(item.id);
                         }, 0);
-                      }}
-                    >
+                      }}>
                       {item.libelle}
                     </button>
                   </li>
@@ -185,17 +182,22 @@ export default function Header() {
                   switchLocale={switchLocale}
                   ariaLabel={t("languageSwitcher")}
                 />
-                <div className="flex flex-wrap items-center gap-2">
-                  {accountActions(() => setIsSheetOpen(false))}
-                </div>
+                <div className="flex flex-wrap items-center gap-2">{accountActions(() => setIsSheetOpen(false))}</div>
               </div>
             </nav>
           </SheetContent>
         </Sheet>
-        <Link href={`/${locale}`} className="flex">
-          <Image src={LogoTypo} alt="Chariot Logo" width={120} height={40} />
+        <Link
+          href={`/${locale}`}
+          className="flex">
+          <Image
+            src={LogoTypo}
+            alt="Chariot Logo"
+            width={120}
+            height={40}
+          />
         </Link>
-              </div>
+      </div>
       <nav className="hidden xl:flex xl:justify-self-center">
         <ul className="flex items-center gap-6">
           {buttons.map((button) => (
@@ -203,8 +205,7 @@ export default function Header() {
               <button
                 type="button"
                 className={`${navLinkClass} text-base`}
-                onClick={() => scrollToSection(button.id)}
-              >
+                onClick={() => scrollToSection(button.id)}>
                 {button.libelle}
               </button>
             </li>
@@ -218,9 +219,7 @@ export default function Header() {
           switchLocale={switchLocale}
           ariaLabel={t("languageSwitcher")}
         />
-        <div className="flex items-center gap-2">
-          {accountActions()}
-        </div>
+        <div className="flex items-center gap-2">{accountActions()}</div>
       </div>
     </header>
   );

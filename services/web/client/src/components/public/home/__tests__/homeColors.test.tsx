@@ -5,6 +5,10 @@ import { describe, expect, it } from "vitest";
 import { HeroSection } from "@/components/public/home/HeroSection";
 import { PersonaSection } from "@/components/public/home/PersonaSection";
 import { FeaturesSection } from "@/components/public/home/FeaturesSection";
+import { CredibilityStrip } from "@/components/public/home/CredibilityStrip";
+import { FaqSection } from "@/components/public/home/FaqSection";
+import { HowWheelsSection } from "@/components/public/home/HowWheelsSection";
+import { PUBLIC_CONTAINER_CLASS } from "@/components/public/layout/publicContainer";
 import { SectionAccent, TONE_FILL } from "@/components/public/home/publicTones";
 import fr from "@/../messages/fr.json";
 import en from "@/../messages/en.json";
@@ -47,9 +51,9 @@ describe("public home colors (docs/design.md §2.5, FR-public-site)", () => {
     const [gm, player] = tabs;
     expect(gm).toContain('aria-selected="true"');
     expect(player).toContain('aria-selected="false"');
-    // Selected or not, each icon keeps its tone (GM yellow, Player blue).
+    // Selected or not, each icon keeps its tone (GM yellow, Player violet, 2026-12-11).
     expect(gm).toMatch(/<svg[^>]*text-yellow/);
-    expect(player).toMatch(/<svg[^>]*text-blue/);
+    expect(player).toMatch(/<svg[^>]*text-primary-light/);
     // No white-on-black primary button when selected: same pill as the key features tabs.
     expect(gm).toContain("bg-white/[0.06]");
     expect(gm).not.toMatch(/bg-white text-|bg-primary/);
@@ -69,6 +73,64 @@ describe("public home colors (docs/design.md §2.5, FR-public-site)", () => {
     const html = render(<HeroSection />);
     expect(html).toContain('<span class="whitespace-nowrap text-primary-light text-shadow-none">D&amp;D 5e</span>');
     expect(html).not.toContain("&lt;accent&gt;");
+  });
+
+  it("guard: Chariot surfaces — borderless sections and cards, cards one step above their section (2026-12-11)", () => {
+    const sections = [
+      <CredibilityStrip key="c" />,
+      <FeaturesSection key="f" />,
+      <HowWheelsSection key="h" />,
+      <FaqSection key="q" />,
+    ];
+    for (const section of sections) {
+      const html = render(section);
+      // No thin translucent gray border nor translucent card surface anywhere.
+      expect(html).not.toMatch(/border-white\/|bg-card\/\d/);
+      // Tinted sections are opaque `bg-card`, without border: only the surface tells them apart.
+      expect(html).toMatch(/<section[^>]*class="[^"]*bg-card/);
+      expect(html).not.toMatch(/<section[^>]*class="[^"]*border/);
+    }
+    // Cards on a card section use the next surface, without border.
+    const features = render(<FeaturesSection />);
+    const points = features.match(/data-testid="feature-points"[\s\S]*?<\/ul>/)?.[0] ?? "";
+    expect(points).toContain("rounded-[24px]");
+    expect(points).toContain("bg-gray-middle-light");
+    expect(points).not.toMatch(/\bborder\b/);
+    expect(render(<FaqSection />)).toMatch(/data-slot="card"[^>]*bg-gray-middle-light/);
+  });
+
+  it("nominal: every home section shares one container, so their left edges line up (2026-12-11)", () => {
+    expect(PUBLIC_CONTAINER_CLASS).toBe("max-w-7xl mx-auto px-4 sm:px-6 md:px-8");
+    const sections = [HeroSection, CredibilityStrip, FeaturesSection, PersonaSection, HowWheelsSection, FaqSection];
+    for (const Section of sections) {
+      const html = render(<Section />);
+      expect(html).toContain(PUBLIC_CONTAINER_CLASS);
+      expect(html).not.toMatch(/max-w-6xl mx-auto/);
+    }
+  });
+
+  it("edge: only the hero and « Payez uniquement lorsque vous jouez » keep a centered title", () => {
+    expect(render(<HeroSection />)).toMatch(/<div class="[^"]*items-center[^"]*text-center/);
+    expect(render(<HowWheelsSection />)).toMatch(/<h2[^>]*class="[^"]*text-center/);
+    for (const html of [render(<FeaturesSection />), render(<PersonaSection />), render(<FaqSection />)]) {
+      expect(html).not.toMatch(/<h2[^>]*class="[^"]*text-center/);
+    }
+  });
+
+  it("guard: left-aligned sections carry no centering on their content, at any width", () => {
+    for (const html of [render(<CredibilityStrip />), render(<FaqSection />)]) {
+      expect(html).not.toMatch(/justify-center|text-center/);
+    }
+    // No « centered on mobile, left from md » variant left behind.
+    expect(render(<PersonaSection />)).not.toMatch(/justify-center md:justify-start|text-center/);
+  });
+
+  it("nominal: « Payez uniquement lorsque vous jouez » shows its three cards without step numbers (2026-12-11)", () => {
+    const html = render(<HowWheelsSection />);
+    expect(html.match(/<h3/g)).toHaveLength(3);
+    // The former numbered blue discs are gone: these cards are not steps.
+    expect(html).not.toMatch(/rounded-full bg-blue/);
+    expect(html).not.toMatch(/>\s*[123]\s*</);
   });
 
   it("guard: color is decoration only — accents are hidden from assistive tech and every tone maps to a token", () => {

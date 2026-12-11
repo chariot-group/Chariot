@@ -5,12 +5,13 @@ import Link from "next/link";
 import { Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { Card } from "@/components/ui/card";
+import { PUBLIC_SECTION_SURFACE_CLASS, PublicCard } from "@/components/public/PublicCard";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { cn } from "@/lib/utils";
 import { posthog } from "@/lib/public/posthog";
 import { SectionAccent } from "@/components/public/home/publicTones";
 import { HOME_FAQ_ITEMS } from "@/content/public/homeFaq";
-
+import { PUBLIC_CONTAINER_CLASS } from "@/components/public/layout/publicContainer";
 
 export function FaqSection() {
   const t = useTranslations("public.faq");
@@ -29,8 +30,8 @@ export function FaqSection() {
       id="faq"
       data-analytics-section="faq"
       aria-labelledby="faq-title"
-      className="py-12 md:py-16 lg:py-20 bg-card/50 border-y border-white/5">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col gap-8 md:gap-10">
+      className={cn("py-12 md:py-16 lg:py-20", PUBLIC_SECTION_SURFACE_CLASS.card)}>
+      <div className={cn(PUBLIC_CONTAINER_CLASS, "flex flex-col gap-8 md:gap-10")}>
         <div className="reveal">
           <h2
             id="faq-title"
@@ -53,15 +54,17 @@ export function FaqSection() {
               <AccordionItem
                 key={question}
                 value={question}
-                className="border-b px-4">
+                className="border-b">
                 <AccordionTrigger>{t(question)}</AccordionTrigger>
                 <AccordionContent>{t(answer)}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
 
-          <Card className="h-fit w-full rounded-[15px] p-6">
-            <div className="flex flex-col items-center text-center gap-4">
+          <PublicCard
+            surface="card"
+            className="h-fit w-full p-6">
+            <div className="flex flex-col items-start gap-4">
               <div className="flex flex-col gap-3">
                 <h3 className="md:text-2xl text-xl font-semibold">{t("contactTitle")}</h3>
                 <p className="md:text-sm text-xs text-muted-foreground">{t("contactDescription")}</p>
@@ -76,7 +79,7 @@ export function FaqSection() {
                 {t("contactCta")}
               </Link>
             </div>
-          </Card>
+          </PublicCard>
         </div>
       </div>
     </section>

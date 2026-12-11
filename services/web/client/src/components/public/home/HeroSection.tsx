@@ -7,6 +7,8 @@ import { scrollToSection } from "@/lib/public/global.util";
 import { builderHref, registerHref } from "@/lib/public/authLinks";
 import { posthog } from "@/lib/public/posthog";
 import type { Locale } from "@/i18n/request";
+import { PUBLIC_CONTAINER_CLASS } from "@/components/public/layout/publicContainer";
+import { cn } from "@/lib/utils";
 
 /**
  * Hero of the public home page: the character sheet and what Chariot adds for the whole table; the builder is the
@@ -26,7 +28,11 @@ export function HeroSection() {
         aria-hidden="true"
         className="flex-1"
       />
-      <div className="hero-content-lift relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-8 flex flex-col items-center gap-6 lg:gap-8 text-center translate-y-7 sm:translate-y-10 lg:translate-y-14">
+      <div
+        className={cn(
+          PUBLIC_CONTAINER_CLASS,
+          "hero-content-lift relative z-10 w-full flex flex-col items-center gap-6 lg:gap-8 text-center translate-y-7 sm:translate-y-10 lg:translate-y-14",
+        )}>
         <h1
           id="hero-title"
           className="w-full max-w-6xl text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight text-white text-shadow-sm text-shadow-white hero-animate">

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/request";
 import { BuilderCta } from "@/components/public/BuilderCta";
 import { PublicArticle, PublicSection } from "@/components/public/PublicArticle";
+import { publicCardClass } from "@/components/public/PublicCard";
+import { cn } from "@/lib/utils";
 import { PublicFaq } from "@/components/public/PublicFaq";
 import { StructuredData } from "@/components/public/StructuredData";
 import { BUILDER_LANDING } from "@/content/public/builderLanding";
@@ -63,7 +65,7 @@ export function BuilderLandingPage({ folderSlug, locale }: { folderSlug: string;
             {content.strengths.map((strength) => (
               <li
                 key={strength.title}
-                className="rounded-[15px] border border-white/10 bg-card/60 p-5">
+                className={cn("p-5", publicCardClass())}>
                 <h3 className="text-base font-semibold text-white">{strength.title}</h3>
                 <p className="mt-2 text-sm text-white/75">{strength.text}</p>
               </li>
@@ -77,7 +79,7 @@ export function BuilderLandingPage({ folderSlug, locale }: { folderSlug: string;
             {content.steps.map((step, index) => (
               <li
                 key={step.name}
-                className="flex gap-4 rounded-[15px] border border-white/10 bg-card/60 p-5">
+                className={cn("flex gap-4 p-5", publicCardClass())}>
                 <span
                   aria-hidden="true"
                   className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
@@ -106,7 +108,7 @@ export function BuilderLandingPage({ folderSlug, locale }: { folderSlug: string;
             width={4112}
             height={2570}
             sizes="(min-width: 896px) 832px, 100vw"
-            className="h-auto w-full rounded-[15px] border border-white/10"
+            className="h-auto w-full rounded-[24px]"
           />
         </PublicSection>
         <PublicFaq

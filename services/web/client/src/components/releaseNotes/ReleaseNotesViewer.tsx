@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { ReleaseNote, SupportedLocale } from "@/data/release-notes";
 import { cn } from "@/lib/utils";
+import { publicCardClass } from "@/components/public/PublicCard";
 
 /**
  * Release notes viewer: version side panel (a select below `sm`) and the selected note. Shared by the app « What's
@@ -165,10 +166,9 @@ export function VersionSidebar({
               "w-full shrink-0 text-left transition-colors cursor-pointer",
               isPublic
                 ? cn(
-                    "rounded-[15px] border px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
-                    isActive
-                      ? "border-white/20 bg-white/[0.06] text-white"
-                      : "border-transparent text-white/55 hover:bg-white/[0.03] hover:text-white/80",
+                    // Chariot card surface for the selected note, no border (FR-public-site — Chariot surfaces).
+                    "rounded-[15px] px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+                    isActive ? "bg-card text-white" : "text-muted-foreground hover:text-white",
                   )
                 : cn(
                     "px-4 py-3 lg:px-5 lg:py-4 border-l-[3px]",
@@ -214,7 +214,7 @@ export function ReleaseNoteContent({
       <div
         className={cn(
           "pl-5 pr-12 pt-5 pb-3 sm:pr-5 sm:pb-4 lg:px-8 lg:pt-7 lg:pb-5 border-b shrink-0",
-          isPublic ? "border-white/10" : "border-frame",
+          isPublic ? "border-border" : "border-frame",
         )}>
         <Heading className="text-base sm:text-[15px] lg:text-xl font-medium text-white/90 leading-snug lg:leading-snug">
           {translation.title}
@@ -322,7 +322,7 @@ export function ReleaseNotesViewer({
         id={contentId}
         className={cn(
           "flex-1 flex flex-col min-w-0 min-h-0",
-          appearance === "public" && "overflow-hidden rounded-[15px] border border-white/10 bg-card",
+          appearance === "public" && cn("overflow-hidden", publicCardClass()),
         )}>
         <ReleaseNoteContent
           note={note}

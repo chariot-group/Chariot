@@ -10,7 +10,9 @@ import Token from "@public/assets/token.svg";
 import PaymentService from "@/services/public/payment.service";
 import { ChariotProduct, Products } from "@/types/publicPayment.type";
 import { cn } from "@/lib/utils";
+import { publicCardClass } from "@/components/public/PublicCard";
 import { SectionAccent } from "@/components/public/home/publicTones";
+import { PUBLIC_CONTAINER_CLASS } from "@/components/public/layout/publicContainer";
 
 type PacksSectionProps = {
   onCheckout: (packId: string, displayName: string) => void;
@@ -76,8 +78,8 @@ function FreeWheelOffer() {
   const t = useTranslations("public.packsSection");
 
   return (
-    <div className="rounded-[15px] border border-white/15 bg-card/80 overflow-hidden">
-      <div className="flex w-full items-center justify-center gap-3 px-5 py-3 md:px-6 md:py-3.5">
+    <div className={cn("overflow-hidden", publicCardClass())}>
+      <div className="flex w-full items-center gap-3 px-5 py-3 md:px-6 md:py-3.5">
         <Image
           src={Token}
           alt=""
@@ -110,11 +112,7 @@ function PricingCard({ product, isRecommended, referenceUnitAmount, onCheckout, 
   const discountPercent = computeDiscountPercent(unitAmount, wheelCount, referenceUnitAmount);
 
   return (
-    <Card
-      className={cn(
-        "relative flex h-full flex-col gap-0 rounded-[15px] px-8 pt-8 pb-8 md:px-10 md:pt-10 md:pb-10 min-h-[420px] md:min-h-[460px]",
-        isRecommended && "border-primary",
-      )}>
+    <Card className="relative flex h-full flex-col gap-0 p-8 md:p-10 min-h-[420px] md:min-h-[460px]">
       {isRecommended && (
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground whitespace-nowrap">
           <Star
@@ -233,7 +231,7 @@ export function PacksSection({ onCheckout }: PacksSectionProps) {
       data-analytics-section="packs"
       aria-labelledby="packs-title"
       className="py-12 md:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col gap-8 md:gap-10">
+      <div className={cn(PUBLIC_CONTAINER_CLASS, "flex flex-col gap-8 md:gap-10")}>
         <div className="flex flex-col gap-2 reveal">
           <h2
             id="packs-title"
@@ -250,13 +248,13 @@ export function PacksSection({ onCheckout }: PacksSectionProps) {
 
         <div className="reveal reveal-d2 flex flex-col gap-4 md:gap-6">
           {productsError && (
-            <div className="flex justify-center py-10">
+            <div className="py-10">
               <p className="text-sm text-muted-foreground">{t("packs.loadError")}</p>
             </div>
           )}
 
           {!productsError && !products && (
-            <div className="flex justify-center py-10">
+            <div className="py-10">
               <p className="text-sm text-muted-foreground">{t("packs.loading")}</p>
             </div>
           )}
@@ -282,7 +280,7 @@ export function PacksSection({ onCheckout }: PacksSectionProps) {
           )}
 
           {unit && (
-            <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-card/80 border border-white/10 p-5 md:p-6">
+            <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 md:p-6">
               <div className="flex flex-col gap-1">
                 <h3 className="text-base md:text-lg font-semibold text-white">{t("packs.custom.title")}</h3>
                 <p className="text-sm text-white/70">{t("packs.custom.description")}</p>

@@ -2,6 +2,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { FEATURES, FeaturesSection, nextFeatureIndex } from "@/components/public/home/FeaturesSection";
+import { CHARIOT_CHROME_THEME, SHOWCASE_SCREEN_PADDING_CLASS } from "@/components/public/home/ShowcaseBrowserFrame";
+import { registerHref } from "@/lib/public/authLinks";
 import fr from "@/../messages/fr.json";
 import en from "@/../messages/en.json";
 import es from "@/../messages/es.json";
@@ -19,6 +21,27 @@ const escape = (text: string) => renderToStaticMarkup(<>{text}</>);
 const combatIndex = FEATURES.findIndex((feature) => feature.key === "combat");
 const sessionsIndex = FEATURES.findIndex((feature) => feature.key === "sessions");
 
+describe("illustrated browser frame (FR-public-site — Chariot colors)", () => {
+  it("nominal: every color of the mockup theme is a Chariot token", () => {
+    const values = Object.values(CHARIOT_CHROME_THEME);
+    expect(values.length).toBeGreaterThanOrEqual(20);
+    for (const value of values) expect(value).toMatch(/^var\(--[a-z-]+\)$/);
+    expect(CHARIOT_CHROME_THEME.frame).toBe("var(--background)");
+    expect(CHARIOT_CHROME_THEME.omniboxBg).toBe("var(--gray-middle-light)");
+  });
+
+  it("edge: the screenshot sits on a few pixels of Chariot background, on desktop and mobile", () => {
+    expect(SHOWCASE_SCREEN_PADDING_CLASS).toBe("bg-background p-1.5 md:p-2");
+    const html = render();
+    expect(html.match(new RegExp(SHOWCASE_SCREEN_PADDING_CLASS.replace(/[.]/g, "\\."), "g"))).toHaveLength(2);
+  });
+
+  it("guard: no stock Chrome or hardcoded neutral color on the frame (window dots aside)", () => {
+    const html = render();
+    expect(html).not.toMatch(/bg-black\/|#3C4043|#9AA0A6/i);
+  });
+});
+
 describe("home key features section (FR-public-site — Home page, section 4)", () => {
   it("nominal: lists every key feature as a tab; the selected one shows its screenshot and its key point cards", () => {
     const html = render(combatIndex);
@@ -31,14 +54,16 @@ describe("home key features section (FR-public-site — Home page, section 4)", 
       expect(html).toContain(escape(point.title));
       expect(html).toContain(escape(point.text));
     }
-    // Cards left of the image from lg (order classes), under it below.
-    expect(html).toMatch(/data-testid="feature-points"[^>]*lg:order-1/);
-    expect(html).toContain("lg:order-2");
+    // Image first (left from lg), cards after it (right from lg, under it below): DOM order, no order classes.
+    expect(html.indexOf("feature-points")).toBeGreaterThan(html.indexOf("https://chariot.tools"));
+    expect(html).toContain("lg:grid-cols-[minmax(0,5fr)_minmax(0,2fr)]");
+    expect(html).not.toMatch(/lg:order-/);
     // Server render: autoplay controls are there (motion preference is only known on the client).
     expect(html).toContain('data-testid="features-autoplay-toggle"');
     expect(html).toContain(`aria-label="${escape(fr.public.features.autoplayPause)}"`);
-    // One account action, said once; the former cards and carousel are gone.
-    expect(html.match(new RegExp(fr.public.features.cta, "g"))).toHaveLength(1);
+    // No account action in the section (2026-12-11): the hero, header and final call to action carry it.
+    expect(html).not.toContain(escape(registerHref("fr")));
+    expect(html).not.toContain("Créer mon compte gratuit");
     expect(html).not.toContain('aria-roledescription="carousel"');
   });
 

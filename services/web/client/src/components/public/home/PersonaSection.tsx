@@ -8,6 +8,7 @@ import LogoTypo from "@public/site/logo_typo.svg";
 import { cn } from "@/lib/utils";
 import { posthog } from "@/lib/public/posthog";
 import { SectionAccent } from "@/components/public/home/publicTones";
+import { PUBLIC_CONTAINER_CLASS } from "@/components/public/layout/publicContainer";
 
 type PersonaTab = "gm" | "player";
 
@@ -36,7 +37,7 @@ export function PersonaSection() {
       data-analytics-section="personas"
       aria-labelledby="personas-title"
       className="py-12 md:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col gap-8 md:gap-10">
+      <div className={cn(PUBLIC_CONTAINER_CLASS, "flex flex-col gap-8 md:gap-10")}>
         <div className="flex flex-col gap-2 reveal">
           <h2
             id="personas-title"
@@ -61,7 +62,7 @@ export function PersonaSection() {
               handleTabChange(next);
               document.getElementById(`${tablistId}-${next}`)?.focus();
             }}
-            className="flex flex-wrap gap-2 justify-center md:justify-start">
+            className="flex flex-wrap gap-2">
             <PersonaTabButton
               id={`${tablistId}-gm`}
               active={activeTab === "gm"}
@@ -78,7 +79,7 @@ export function PersonaSection() {
               controls={playerPanelId}
               icon={UserRound}
               label={t("tabPlayer")}
-              accentClassName="text-blue"
+              accentClassName="text-primary-light"
             />
           </div>
 
@@ -136,9 +137,7 @@ function PersonaTabButton({
       className={cn(
         "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors cursor-pointer",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
-        active
-          ? "border-white/20 bg-white/[0.06] text-white"
-          : "border-transparent text-white/70 hover:bg-white/[0.03]",
+        active ? "border-frame bg-white/[0.06] text-white" : "border-transparent text-white/70 hover:bg-white/[0.03]",
       )}>
       {/* Same pill as the key features tabs; the icon keeps its color in both states. */}
       <Icon
@@ -163,7 +162,7 @@ function ComparisonColumn({
 
   return (
     <div className="flex flex-col gap-5 md:gap-6">
-      <div className="flex items-center justify-center md:justify-start gap-2.5 min-h-9">
+      <div className="flex items-center gap-2.5 min-h-9">
         <h3 className="text-lg md:text-xl font-semibold text-white">{title}</h3>
         <Image
           src={LogoTypo}
