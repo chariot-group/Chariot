@@ -717,12 +717,21 @@ class CodexService {
         page: number = 1,
         offset: number = 10,
         gameSystem?: CodexGameSystem,
+        crRange?: { minCr?: number; maxCr?: number },
     ): Promise<CodexMonsterResponse> {
         try {
             const params: Record<string, string | number> = {
                 page,
                 offset,
             };
+
+            // FR-group-npc-encounter-builder : bornes de FP inclusives, filtrées côté Codex
+            if (crRange?.minCr !== undefined) {
+                params.minCr = crRange.minCr;
+            }
+            if (crRange?.maxCr !== undefined) {
+                params.maxCr = crRange.maxCr;
+            }
 
             // Ajouter la langue seulement si elle est spécifiée
             if (lang) {
