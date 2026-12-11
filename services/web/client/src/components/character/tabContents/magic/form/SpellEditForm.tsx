@@ -13,7 +13,6 @@ import { DeleteIconButton } from "@/components/ui/delete-icon-button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ComboboxInput } from "@/components/ui/combobox-input";
 import { DamageTypeInput } from "@/components/ui/damage-type-input";
-import { DiceHelp } from "@/components/ui/dice-help";
 import { DiceInput } from "@/components/ui/dice-input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
@@ -31,6 +30,8 @@ import {
   type SpellDiceFields,
 } from "@/utils/spell-damage.utils";
 import ListFormSection from "@/components/character/tabContents/shared/listCard/ListFormSection";
+import { CharacterFieldHelp, LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { fieldBounds, type CharacterFieldHelpId } from "@/lib/characterFieldHelp";
 
 /** Dynamic RHF paths (template strings) widen to `string`; cast back to Path without changing runtime. */
 const charPath = (path: string) => path as Path<Character>;
@@ -54,6 +55,7 @@ function SpellInput({
   path,
   id,
   label,
+  help,
   type = "text",
   min,
   max,
@@ -66,6 +68,7 @@ function SpellInput({
   path: string;
   id: string;
   label: string;
+  help: CharacterFieldHelpId;
   type?: "text" | "number";
   min?: number;
   max?: number;
@@ -84,11 +87,12 @@ function SpellInput({
           data-invalid={fieldState.invalid}
           orientation="vertical"
           className={cn("min-w-0 gap-1", className)}>
-          <label
+          <LabelWithHelp
+            field={help}
             htmlFor={id}
             className={LABEL_CLASS}>
             {label}
-          </label>
+          </LabelWithHelp>
           <Input
             {...field}
             ref={(element) => {
@@ -270,16 +274,17 @@ export default function SpellEditForm({
             form={form}
             path={`${base}.name`}
             id={id("name")}
+            help="spellName"
             label={tEdit("spellName")}
           />
           <SpellInput
             form={form}
             path={`${base}.level`}
             id={id("level")}
+            help="spellLevel"
             label={tEdit("spellLevelLabel")}
             type="number"
-            min={0}
-            max={9}
+            {...fieldBounds("spellLevel")}
             onValue={(raw) => {
               // The row moves to its new level group; keep the focus in this field.
               requestAnimationFrame(() => {
@@ -302,11 +307,12 @@ export default function SpellEditForm({
                 data-invalid={fieldState.invalid}
                 orientation="vertical"
                 className="min-w-0 gap-1">
-                <label
+                <LabelWithHelp
+                  field="spellSchool"
                   htmlFor={id("school")}
                   className={LABEL_CLASS}>
                   {tMagic("spellDetails.school")}
-                </label>
+                </LabelWithHelp>
                 <ComboboxInput
                   id={id("school")}
                   value={(field.value as string | undefined) ?? ""}
@@ -324,11 +330,17 @@ export default function SpellEditForm({
             control={form.control}
             render={({ field }) => (
               <div className="flex min-w-0 flex-col gap-1">
-                <span
-                  id={id("effect-type-label")}
-                  className={LABEL_CLASS}>
-                  {tEdit("spellEffectType")}
-                </span>
+                <div className="flex min-w-0 items-center gap-1">
+                  <span
+                    id={id("effect-type-label")}
+                    className={LABEL_CLASS}>
+                    {tEdit("spellEffectType")}
+                  </span>
+                  <CharacterFieldHelp
+                    field="spellEffectType"
+                    label={tEdit("spellEffectType")}
+                  />
+                </div>
                 <Select
                   value={(field.value as string | undefined) || "utility"}
                   onValueChange={field.onChange}>
@@ -356,9 +368,10 @@ export default function SpellEditForm({
               form={form}
               path={`${base}.usesPerDay`}
               id={id("uses-per-day")}
+              help="spellUsesPerDay"
               label={tMagic("npc.usesPerDayLabel")}
               type="number"
-              min={1}
+              {...fieldBounds("spellUsesPerDay")}
               placeholder={tMagic("npc.atWill")}
               onValue={(raw) => (raw === "" ? null : Number(raw))}
             />
@@ -366,9 +379,10 @@ export default function SpellEditForm({
               form={form}
               path={`${base}.used`}
               id={id("used")}
+              help="spellUsed"
               label={tMagic("npc.usedSpellLabel")}
               type="number"
-              min={0}
+              {...fieldBounds("spellUsed")}
               onValue={(raw) => Number(raw)}
             />
           </Row>
@@ -381,18 +395,21 @@ export default function SpellEditForm({
             form={form}
             path={`${base}.castingTime`}
             id={id("casting-time")}
+            help="spellCastingTime"
             label={tMagic("spellDetails.castingTime")}
           />
           <SpellInput
             form={form}
             path={`${base}.range`}
             id={id("range")}
+            help="spellRange"
             label={tMagic("spellDetails.range")}
           />
           <SpellInput
             form={form}
             path={`${base}.duration`}
             id={id("duration")}
+            help="spellDuration"
             label={tMagic("spellDetails.duration")}
           />
         </Row>
@@ -403,7 +420,18 @@ export default function SpellEditForm({
             const components = (field.value as string[] | undefined) ?? [];
             return (
               <fieldset className="flex min-w-0 flex-col gap-1">
-                <legend className={LABEL_CLASS}>{tMagic("spellDetails.components")}</legend>
+                <legend className="sr-only">{tMagic("spellDetails.components")}</legend>
+                <div className="flex min-w-0 items-center gap-1">
+                  <span
+                    className={LABEL_CLASS}
+                    aria-hidden="true">
+                    {tMagic("spellDetails.components")}
+                  </span>
+                  <CharacterFieldHelp
+                    field="spellComponents"
+                    label={tMagic("spellDetails.components")}
+                  />
+                </div>
                 <div className="mt-1 flex flex-wrap gap-4">
                   {["V", "S", "M"].map((component) => (
                     <div
@@ -435,11 +463,12 @@ export default function SpellEditForm({
       <ListFormSection title={tMagic("formSections.effects")}>
         {effectType === "attack" && (
           <div className="flex max-w-40 min-w-0 flex-col gap-1">
-            <label
+            <LabelWithHelp
+              field="spellAttackBonus"
               htmlFor={id("attack-bonus")}
               className={LABEL_CLASS}>
               {tMagic("attackBonus")}
-            </label>
+            </LabelWithHelp>
             <Input
               id={id("attack-bonus")}
               value={formatSignedBonus(attackBonus)}
@@ -474,7 +503,10 @@ export default function SpellEditForm({
               <div className="flex min-w-0 flex-col gap-2">
                 <div className="flex items-center gap-1">
                   <span className={LABEL_CLASS}>{tEdit("spellDamage")}</span>
-                  <DiceHelp />
+                  <CharacterFieldHelp
+                    field="spellDamage"
+                    label={tEdit("spellDamage")}
+                  />
                 </div>
                 {damages.map((damage, damageIndex) => {
                   const typePath = charPath(`${base}.damageDetails.${damageIndex}.damageType`);
@@ -493,11 +525,13 @@ export default function SpellEditForm({
                         data-invalid={typeState.invalid}
                         orientation="vertical"
                         className="min-w-0 gap-1">
-                        <label
+                        <LabelWithHelp
+                          field="damageType"
+                          showHelp={damageIndex === 0}
                           htmlFor={`${rowId}-type`}
                           className="text-xs font-medium text-muted-foreground">
                           {tEdit("damageType")}
-                        </label>
+                        </LabelWithHelp>
                         <DamageTypeInput
                           id={`${rowId}-type`}
                           value={damage?.damageType ?? ""}
@@ -538,7 +572,13 @@ export default function SpellEditForm({
           }}
         />
         <div className="flex min-w-0 flex-col gap-2">
-          <span className={LABEL_CLASS}>{tEdit("spellHealing")}</span>
+          <div className="flex items-center gap-1">
+            <span className={LABEL_CLASS}>{tEdit("spellHealing")}</span>
+            <CharacterFieldHelp
+              field="spellHealing"
+              label={tEdit("spellHealing")}
+            />
+          </div>
           <Controller
             name={charPath(`${base}.healingDetails`)}
             control={form.control}
@@ -564,11 +604,12 @@ export default function SpellEditForm({
               data-invalid={fieldState.invalid}
               orientation="vertical"
               className="gap-1">
-              <label
+              <LabelWithHelp
+                field="spellDescription"
                 htmlFor={id("description")}
                 className="sr-only">
                 {tMagic("spellDetails.description")}
-              </label>
+              </LabelWithHelp>
               <Textarea
                 {...field}
                 value={(field.value as string | undefined) ?? ""}

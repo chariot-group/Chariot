@@ -81,6 +81,13 @@ export class UserInfoDto {
   showBothUnits?: boolean;
 
   @ApiProperty({
+    description:
+      'Show the help buttons of the character sheet fields (FR-character-field-help)',
+    example: true,
+  })
+  showFieldHelp: boolean;
+
+  @ApiProperty({
     description: 'Newsletter consent (FR-profile-gdpr)',
     example: false,
   })

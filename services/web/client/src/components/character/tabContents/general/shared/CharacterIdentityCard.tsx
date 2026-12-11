@@ -4,6 +4,8 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { FACT_CELL_CLASS, FACT_CELLS_FRAME_CLASS } from "@/components/character/tabContents/shared/factCell";
 import { cn } from "@/lib/utils";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import type { CharacterFieldHelpId } from "@/lib/characterFieldHelp";
 
 /** One key fact cell (PC race / level, NPC type). */
 export interface IdentityFact {
@@ -12,6 +14,8 @@ export interface IdentityFact {
   value?: ReactNode;
   /** Muted line under the value (subrace, XP, subtype). */
   secondary?: ReactNode;
+  /** Field help shown after the label (FR-character-field-help). */
+  help?: CharacterFieldHelpId;
 }
 
 /** One row of the PC classes list. */
@@ -36,12 +40,10 @@ interface CharacterIdentityCardProps {
 
 /** Two columns; an odd last cell spans the row so no empty slot suggests a missing fact. */
 /** One column below `@md` card width (mobile); two from `@md` so type / alignment / FP are not squeezed. */
-export const FACTS_TWO_COLUMNS_CLASS =
-  "grid-cols-1 @md:grid-cols-2 @md:[&>div:last-child:nth-child(odd)]:col-span-2";
+export const FACTS_TWO_COLUMNS_CLASS = "grid-cols-1 @md:grid-cols-2 @md:[&>div:last-child:nth-child(odd)]:col-span-2";
 
 /** Identity column beside avatar (sheet + Companions): two columns on typical widths. */
-export const FACTS_DENSE_TWO_COLUMNS_CLASS =
-  "grid-cols-2 [&>div:last-child:nth-child(odd)]:col-span-2";
+export const FACTS_DENSE_TWO_COLUMNS_CLASS = "grid-cols-2 [&>div:last-child:nth-child(odd)]:col-span-2";
 
 /** @deprecated Use FACTS_DENSE_TWO_COLUMNS_CLASS */
 export const FACTS_COMPANION_TWO_COLUMNS_CLASS = FACTS_DENSE_TWO_COLUMNS_CLASS;
@@ -71,26 +73,24 @@ export function IdentityFactCells({
   if (visibleFacts.length === 0) return null;
 
   const columnsClass =
-    visibleFacts.length <= 1
-      ? "grid-cols-1"
-      : useDense
-        ? FACTS_DENSE_TWO_COLUMNS_CLASS
-        : FACTS_TWO_COLUMNS_CLASS;
+    visibleFacts.length <= 1 ? "grid-cols-1" : useDense ? FACTS_DENSE_TWO_COLUMNS_CLASS : FACTS_TWO_COLUMNS_CLASS;
 
   return (
     <div className={cn(useDense ? null : "@container", FACT_CELLS_FRAME_CLASS)}>
-      <dl
-        className={cn(
-          "grid gap-y-2",
-          useDense ? "gap-x-2 sm:gap-x-3" : "gap-x-4 gap-y-3 @md:gap-y-2",
-          columnsClass,
-        )}>
+      <dl className={cn("grid gap-y-2", useDense ? "gap-x-2 sm:gap-x-3" : "gap-x-4 gap-y-3 @md:gap-y-2", columnsClass)}>
         {visibleFacts.map((fact) => (
           <div
             key={fact.key}
             className={FACT_CELL_CLASS}>
-            <dt className="truncate text-[0.7rem] font-semibold uppercase tracking-wider text-muted-foreground">
-              {fact.label}
+            <dt className="flex min-w-0 items-center gap-1 text-[0.7rem] font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="truncate">{fact.label}</span>
+              {fact.help && (
+                <CharacterFieldHelp
+                  field={fact.help}
+                  label={fact.label}
+                  className="normal-case tracking-normal"
+                />
+              )}
             </dt>
             {/* Secondary info on the value line: every cell is two lines, side-by-side cells keep the same height */}
             <dd className="flex min-w-0 flex-col gap-0.5 text-base font-bold wrap-break-word @md:block sm:text-lg">
@@ -160,18 +160,18 @@ export default function CharacterIdentityCard({
                 </TruncatedText>
                 <div className="min-h-[1.375rem] sm:min-h-[1.5rem]">
                   {surname ? (
-                  <dl className="min-w-0">
-                    <div>
-                      <dt className="sr-only">{tEdit("surname")}</dt>
-                      <TruncatedText
-                        as="dd"
-                        lines={2}
-                        text={`« ${surname} »`}
-                        className="text-sm italic text-muted-foreground sm:text-base"
-                      />
-                    </div>
-                  </dl>
-                ) : null}
+                    <dl className="min-w-0">
+                      <div>
+                        <dt className="sr-only">{tEdit("surname")}</dt>
+                        <TruncatedText
+                          as="dd"
+                          lines={2}
+                          text={`« ${surname} »`}
+                          className="text-sm italic text-muted-foreground sm:text-base"
+                        />
+                      </div>
+                    </dl>
+                  ) : null}
                 </div>
               </div>
             </div>
@@ -186,11 +186,17 @@ export default function CharacterIdentityCard({
 
         {classes.length > 0 && (
           <div className="flex flex-col gap-1.5">
-            <p
-              id="character-classes-heading"
-              className="text-[0.7rem] font-semibold uppercase tracking-wider text-muted-foreground">
-              {t("classes")}
-            </p>
+            <div className="flex min-w-0 items-center gap-1">
+              <p
+                id="character-classes-heading"
+                className="text-[0.7rem] font-semibold uppercase tracking-wider text-muted-foreground">
+                {t("classes")}
+              </p>
+              <CharacterFieldHelp
+                field="className"
+                label={t("classes")}
+              />
+            </div>
             <ul
               className="flex flex-col gap-2"
               aria-labelledby="character-classes-heading">

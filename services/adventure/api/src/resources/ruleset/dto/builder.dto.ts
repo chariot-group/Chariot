@@ -90,6 +90,16 @@ export class BuilderFieldDto {
   @IsTranslatedLabel()
   readonly placeholder?: TranslatedLabel;
 
+  @ApiPropertyOptional({
+    description:
+      'Id of the character sheet field help shown next to the field title (FR-character-field-help)',
+    example: 'alignment',
+  })
+  @IsOptional()
+  @IsString()
+  @Matches(/^[A-Za-z]+$/, { message: 'sheetHelp must be a plain identifier' })
+  readonly sheetHelp?: string;
+
   @ApiPropertyOptional({ type: EntrySourceDto })
   @IsOptional()
   @ValidateNested()

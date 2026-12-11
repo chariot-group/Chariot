@@ -6,6 +6,9 @@ import { BuilderFieldFrame } from "@/components/characterBuilder/BuilderCard";
 import type { BuilderFieldProps } from "@/components/characterBuilder/builderFieldTypes";
 import { cn } from "@/lib/utils";
 import { MasteryIcon } from "@/components/character/StatIcons";
+import { builderFieldHelp } from "@/components/characterBuilder/BuilderFieldHelp";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { skillHelpId } from "@/lib/characterFieldHelp";
 
 /**
  * `masteryList` (Skills page): every catalog entry of the configured type as a sheet row — icon, label, mastery
@@ -22,6 +25,7 @@ export function MasteryListField({ field, domId, embedded }: BuilderFieldProps) 
       embedded={embedded}
       headingId={`${domId}-title`}
       title={field.label}
+      titleHelp={builderFieldHelp(field)}
       subtitle={field.help}>
       <ul className="@container grid min-w-0 grid-cols-1 gap-x-4 sm:grid-cols-2 xl:grid-cols-3">
         {rows.map(({ entry, level, sources }) => {
@@ -42,6 +46,14 @@ export function MasteryListField({ field, domId, embedded }: BuilderFieldProps) 
                 <span className={cn("shrink-0 text-sm", mastered ? "italic text-white" : "text-muted-foreground")}>
                   {entry.label}
                 </span>
+                {/* Per-skill sheet help, from the skill's sheet key (FR-character-field-help). */}
+                {typeof entry.data.sheetKey === "string" && skillHelpId(entry.data.sheetKey) ? (
+                  <CharacterFieldHelp
+                    field={skillHelpId(entry.data.sheetKey)!}
+                    label={entry.label}
+                    className="self-center"
+                  />
+                ) : null}
                 {sources.length ? (
                   <span
                     className="min-w-0 truncate text-xs text-muted-foreground"

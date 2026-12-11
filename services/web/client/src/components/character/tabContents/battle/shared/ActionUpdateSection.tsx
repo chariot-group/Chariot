@@ -27,7 +27,6 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Plus, X } from "lucide-react";
 import { Field, FieldError } from "@/components/ui/field";
 import { DamageTypeInput } from "@/components/ui/damage-type-input";
-import { DiceHelp } from "@/components/ui/dice-help";
 import { DiceInput } from "@/components/ui/dice-input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AbilityScores } from "@/types/character";
@@ -44,6 +43,7 @@ import {
   parseStoredFeetRange,
   formatStoredFeetRange,
 } from "@/utils/unit.utils";
+import { CharacterFieldHelp, LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface ActionUpdateSectionProps {
   title: string;
@@ -354,12 +354,13 @@ const ActionUpdateSection = ({
                 <ListFormSection title={t("formSections.general")}>
                   <div className="grid min-w-0 gap-3 @md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
                     <div className="flex min-w-0 flex-col gap-1">
-                      <label
+                      <LabelWithHelp
+                        field="actionName"
                         id={actionNameLabelId}
                         htmlFor={`${actionItemId}-name`}
                         className="text-sm font-medium">
                         {t("name")}
-                      </label>
+                      </LabelWithHelp>
                       <Controller
                         name={`${fieldArrayName}.${index}.name`}
                         control={form.control}
@@ -423,12 +424,13 @@ const ActionUpdateSection = ({
                 <ListFormSection title={t("formSections.attack")}>
                   <div className="grid min-w-0 gap-3 @md:grid-cols-2">
                     <div className="flex min-w-0 flex-col gap-1">
-                      <label
+                      <LabelWithHelp
+                        field="actionAttack"
                         id={attackLabelId}
                         htmlFor={`${actionItemId}-attack-bonus`}
                         className="text-sm font-medium">
                         {t("attackDC")}
-                      </label>
+                      </LabelWithHelp>
                       <Controller
                         name={`${fieldArrayName}.${index}.attackAbility`}
                         control={form.control}
@@ -511,12 +513,13 @@ const ActionUpdateSection = ({
                       </div>
                     </div>
                     <div className="flex min-w-0 flex-col gap-1">
-                      <label
+                      <LabelWithHelp
+                        field="actionRange"
                         id={rangeLabelId}
                         htmlFor={`${actionItemId}-range`}
                         className="text-sm font-medium">
                         {t("range")}
-                      </label>
+                      </LabelWithHelp>
                       <Controller
                         name={`${fieldArrayName}.${index}.range`}
                         control={form.control}
@@ -701,12 +704,13 @@ const ActionUpdateSection = ({
                                   className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_auto] items-end gap-2 @2xl:grid-cols-[minmax(0,10rem)_auto_minmax(0,1fr)_auto]">
                                   <div className="flex min-w-0 flex-col gap-1">
                                     <div className="flex items-center gap-1">
-                                      <label
+                                      <LabelWithHelp
+                                        field="actionDamage"
+                                        showHelp={damageIndex === 0}
                                         htmlFor={`${actionItemId}-damage-${damageIndex}-dice`}
                                         className="text-xs font-medium text-muted-foreground">
                                         {tEdit("spellDamage")}
-                                      </label>
-                                      {damageIndex === 0 && <DiceHelp />}
+                                      </LabelWithHelp>
                                     </div>
                                     <DiceInput
                                       id={`${actionItemId}-damage-${damageIndex}-dice`}
@@ -755,11 +759,13 @@ const ActionUpdateSection = ({
                                     data-invalid={damageTypeState.invalid}
                                     orientation="vertical"
                                     className="order-last col-span-full min-w-0 gap-1 @2xl:order-none @2xl:col-span-1">
-                                    <label
+                                    <LabelWithHelp
+                                      field="damageType"
+                                      showHelp={damageIndex === 0}
                                       htmlFor={damageTypePath}
                                       className="text-xs font-medium text-muted-foreground">
                                       {tEdit("damageType")}
-                                    </label>
+                                    </LabelWithHelp>
                                     <DamageTypeInput
                                       id={damageTypePath}
                                       value={damage?.type ?? ""}
@@ -809,7 +815,14 @@ const ActionUpdateSection = ({
                     />
                   </div>
                 </ListFormSection>
-                <ListFormSection title={t("formSections.description")}>
+                <ListFormSection
+                  title={t("formSections.description")}
+                  titleHelp={
+                    <CharacterFieldHelp
+                      field="actionDescription"
+                      label={t("description")}
+                    />
+                  }>
                   <div className="flex min-w-0 flex-col gap-1">
                     <label
                       id={descriptionLabelId}

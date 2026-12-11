@@ -67,6 +67,10 @@ export class User {
   @Prop({ type: Boolean, required: false, default: false })
   newsletterOptIn?: boolean;
 
+  /** Character sheet field help shown (FR-character-field-help); existing accounts default to on. */
+  @Prop({ type: Boolean, required: false, default: true })
+  showFieldHelp?: boolean;
+
   /** Date of the last newsletter consent change; null when never opted in. */
   @Prop({ type: Date, required: false, default: null })
   newsletterConsentAt?: Date | null;

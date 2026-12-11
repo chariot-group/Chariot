@@ -16,6 +16,8 @@ import { useToast } from "@/hooks/useToast";
 import { useDistanceUnit } from "@/hooks/useDistanceUnit";
 import { SpellcastingSelector } from "@/components/character/tabContents/magic/shared/SpellcastingParts";
 import { currentHitPointsFollowsMax, syncCurrentHitPointsOnMaxChange } from "@/utils/hitPoints.utils";
+import { LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { fieldBounds } from "@/lib/characterFieldHelp";
 
 const SIZES = ["Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan"] as const;
 interface StatisticsProps {
@@ -132,11 +134,12 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="armorClass"
                     htmlFor="armor-class"
                     className="text-sm font-medium truncate">
                     {t("armorClass")}
-                  </label>
+                  </LabelWithHelp>
                   <NumberInput
                     {...field}
                     value={field.value ?? ""}
@@ -144,7 +147,7 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                     aria-invalid={fieldState.invalid}
                     aria-describedby={fieldState.error ? "armor-class-error" : undefined}
                     placeholder={t("armorClass")}
-                    min={0}
+                    min={fieldBounds("armorClass").min}
                     startAdornment={
                       <Image
                         src={ShieldIcon}
@@ -174,11 +177,12 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="initiative"
                     htmlFor="initiative"
                     className="text-sm font-medium">
                     {tEdit("initiative")}
-                  </label>
+                  </LabelWithHelp>
                   <NumberInput
                     {...field}
                     value={field.value ?? ""}
@@ -214,11 +218,12 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="size"
                     htmlFor="size"
                     className="text-sm font-medium">
                     {tEdit("size")}
-                  </label>
+                  </LabelWithHelp>
                   <div className="flex items-center gap-1 bg-gray-middle-light rounded-[15px] pl-2">
                     <RulerIcon
                       size={20}
@@ -271,11 +276,12 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="speedWalk"
                     htmlFor="speed-walk"
                     className="text-xs">
                     {tEdit("walk")}
-                  </label>
+                  </LabelWithHelp>
                   <StoredUnitNumberInput
                     {...field}
                     storedValue={field.value}
@@ -285,7 +291,7 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                     id="speed-walk"
                     inputMode="decimal"
                     step="any"
-                    min={0}
+                    min={fieldBounds("speedWalk").min}
                     className="text-sm"
                     startAdornment={
                       <Image
@@ -308,11 +314,12 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="speedClimb"
                     htmlFor="speed-climb"
                     className="text-xs">
                     {tEdit("climb")}
-                  </label>
+                  </LabelWithHelp>
                   <StoredUnitNumberInput
                     {...field}
                     storedValue={field.value}
@@ -323,7 +330,7 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                     inputMode="decimal"
                     step="any"
                     className="text-sm"
-                    min={0}
+                    min={fieldBounds("speedClimb").min}
                     startAdornment={
                       <Mountain
                         size={24}
@@ -344,11 +351,12 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="speedSwim"
                     htmlFor="speed-swim"
                     className="text-xs">
                     {tEdit("swim")}
-                  </label>
+                  </LabelWithHelp>
                   <StoredUnitNumberInput
                     {...field}
                     storedValue={field.value}
@@ -358,7 +366,7 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                     id="speed-swim"
                     inputMode="decimal"
                     step="any"
-                    min={0}
+                    min={fieldBounds("speedSwim").min}
                     className="text-sm"
                     startAdornment={
                       <Waves
@@ -380,11 +388,12 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="speedFly"
                     htmlFor="speed-fly"
                     className="text-xs">
                     {tEdit("fly")}
-                  </label>
+                  </LabelWithHelp>
                   <StoredUnitNumberInput
                     {...field}
                     storedValue={field.value}
@@ -395,7 +404,7 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                     inputMode="decimal"
                     step="any"
                     className="text-sm"
-                    min={0}
+                    min={fieldBounds("speedFly").min}
                     startAdornment={
                       <Bird
                         size={24}
@@ -416,11 +425,12 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="speedBurrow"
                     htmlFor="speed-burrow"
                     className="text-xs">
                     {tEdit("burrow")}
-                  </label>
+                  </LabelWithHelp>
                   <StoredUnitNumberInput
                     {...field}
                     storedValue={field.value}
@@ -431,7 +441,7 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                     inputMode="decimal"
                     step="any"
                     className="text-sm"
-                    min={0}
+                    min={fieldBounds("speedBurrow").min}
                     startAdornment={
                       <Shovel
                         size={24}
@@ -463,15 +473,16 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                   <Field
                     data-invalid={fieldState.invalid}
                     orientation="vertical">
-                    <label
+                    <LabelWithHelp
+                      field="currentHitPoints"
                       htmlFor="health-current"
                       className="text-xs truncate">
                       {tEdit("currentHP")}
-                    </label>
+                    </LabelWithHelp>
                     <QuickNumberCalculator
                       value={field.value ?? ""}
                       currentValue={field.value}
-                      min={0}
+                      min={fieldBounds("currentHitPoints").min}
                       max={safeMaxHitPoints}
                       onValueChange={(nextValue) => field.onChange(nextValue)}
                       onApply={(nextValue) => field.onChange(nextValue)}
@@ -501,11 +512,12 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                   <Field
                     data-invalid={fieldState.invalid}
                     orientation="vertical">
-                    <label
+                    <LabelWithHelp
+                      field="maxHitPoints"
                       htmlFor="health-max"
                       className="text-xs truncate">
                       {tEdit("maxHP")}
-                    </label>
+                    </LabelWithHelp>
                     <QuickNumberCalculator
                       value={field.value ?? ""}
                       currentValue={field.value}
@@ -538,15 +550,16 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                   <Field
                     data-invalid={fieldState.invalid}
                     orientation="vertical">
-                    <label
+                    <LabelWithHelp
+                      field="tempHitPoints"
                       htmlFor="health-temp"
                       className="text-xs truncate">
                       {tEdit("tempHP")}
-                    </label>
+                    </LabelWithHelp>
                     <QuickNumberCalculator
                       value={field.value ?? ""}
                       currentValue={field.value}
-                      min={0}
+                      min={fieldBounds("tempHitPoints").min}
                       onValueChange={(nextValue) => field.onChange(nextValue)}
                       onApply={(nextValue) => field.onChange(nextValue)}
                       triggerLabel={`${tEdit("tempHP")} quick calculator`}
@@ -616,19 +629,19 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                         <Field
                           data-invalid={fieldState.invalid}
                           orientation="vertical">
-                          <label
+                          <LabelWithHelp
+                            field="classLevel"
                             htmlFor={`class-${index}-level`}
                             className="text-xs">
-                            {t("hitLevel")}
-                            {className ? ` (${tClass(className)})` : ""}
-                          </label>
+                            {className ? `${t("hitLevel")} (${tClass(className)})` : t("hitLevel")}
+                          </LabelWithHelp>
                           <Input
                             {...field}
                             value={field.value === undefined || field.value === null ? "" : field.value}
                             id={`class-${index}-level`}
                             type="number"
                             className="text-sm"
-                            min={1}
+                            min={fieldBounds("classLevel").min}
                             max={maxLevelForThisClass}
                             onChange={(e) => {
                               const raw = e.target.value.trim();
@@ -673,11 +686,12 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                         <Field
                           data-invalid={fieldState.invalid}
                           orientation="vertical">
-                          <label
+                          <LabelWithHelp
+                            field="hitDice"
                             htmlFor={`class-${index}-hitdice`}
                             className="text-xs">
                             {t("hitDice")}
-                          </label>
+                          </LabelWithHelp>
                           <Select
                             value={field.value ? String(field.value) : ""}
                             onValueChange={(value) => field.onChange(Number(value))}>
@@ -719,15 +733,16 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                           <Field
                             data-invalid={fieldState.invalid}
                             orientation="vertical">
-                            <label
+                            <LabelWithHelp
+                              field="hitDiceRemaining"
                               htmlFor={`class-${index}-hit-dice-left`}
                               className="text-xs">
                               {t("hitDiceRemaining")}
-                            </label>
+                            </LabelWithHelp>
                             <QuickNumberCalculator
                               value={displayRem}
                               currentValue={currentForDiceOps}
-                              min={0}
+                              min={fieldBounds("hitDiceRemaining").min}
                               max={dicePoolCeiling}
                               onEmptyInput={() => field.onChange(dicePoolCeiling)}
                               onValueChange={(nextValue) =>

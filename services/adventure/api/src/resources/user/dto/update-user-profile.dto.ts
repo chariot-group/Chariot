@@ -118,4 +118,14 @@ export class UpdateUserProfileDto {
   @IsOptional()
   @IsBoolean()
   showBothUnits?: boolean;
+
+  @ApiProperty({
+    description:
+      'Show the help buttons of the character sheet fields (FR-character-field-help)',
+    example: true,
+    required: false,
+  })
+  @IsOptional()
+  @IsBoolean()
+  showFieldHelp?: boolean;
 }

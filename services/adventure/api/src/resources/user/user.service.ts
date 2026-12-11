@@ -27,6 +27,10 @@ import {
   readRegistrationNewsletterChoice,
 } from '@/resources/user/newsletter-consent';
 import {
+  readRegistrationFieldHelpChoice,
+  resolveShowFieldHelp,
+} from '@/resources/user/field-help-preference';
+import {
   EmailLocale,
   KEYCLOAK_LOCALE_ATTRIBUTE,
   resolveEmailLocale,
@@ -276,6 +280,8 @@ export class UserService {
           ...initialNewsletterConsent(
             readRegistrationNewsletterChoice(keycloakUser),
           ),
+          // Registration choice, on unless explicitly unchecked (FR-character-field-help)
+          showFieldHelp: readRegistrationFieldHelpChoice(keycloakUser),
         });
         // First connection: names typed at registration are only normalized client-side
         await this.syncNameCaseOnFirstConnection(id, keycloakUser);
@@ -301,6 +307,7 @@ export class UserService {
         preferredLocale: user.preferredLocale,
         preferredMeasurementUnit: user.preferredMeasurementUnit,
         showBothUnits: user.showBothUnits,
+        showFieldHelp: resolveShowFieldHelp(user.showFieldHelp),
         newsletterOptIn: user.newsletterOptIn === true,
         newsletterConsentAt: user.newsletterConsentAt ?? null,
         accountStatus: {
@@ -428,6 +435,7 @@ export class UserService {
       preferredLocale?: string;
       preferredMeasurementUnit?: string;
       showBothUnits?: boolean;
+      showFieldHelp?: boolean;
     },
     siteLocale?: string | string[],
   ): Promise<IResponse<UserInfoDto>> {
@@ -438,6 +446,7 @@ export class UserService {
         preferredLocale,
         preferredMeasurementUnit,
         showBothUnits,
+        showFieldHelp,
         ...keycloakUpdateData
       } = updateData;
 
@@ -522,10 +531,14 @@ export class UserService {
       if (showBothUnits !== undefined) {
         user.showBothUnits = showBothUnits;
       }
+      if (showFieldHelp !== undefined) {
+        user.showFieldHelp = showFieldHelp;
+      }
       if (
         preferredLocale !== undefined ||
         preferredMeasurementUnit !== undefined ||
-        showBothUnits !== undefined
+        showBothUnits !== undefined ||
+        showFieldHelp !== undefined
       ) {
         await user.save();
       }
@@ -552,6 +565,7 @@ export class UserService {
         preferredLocale: user.preferredLocale,
         preferredMeasurementUnit: user.preferredMeasurementUnit,
         showBothUnits: user.showBothUnits,
+        showFieldHelp: resolveShowFieldHelp(user.showFieldHelp),
         newsletterOptIn: user.newsletterOptIn === true,
         newsletterConsentAt: user.newsletterConsentAt ?? null,
         accountStatus: computeAccountStatus(keycloakUser, user),
@@ -627,6 +641,7 @@ export class UserService {
         preferredLocale: user.preferredLocale,
         preferredMeasurementUnit: user.preferredMeasurementUnit,
         showBothUnits: user.showBothUnits,
+        showFieldHelp: resolveShowFieldHelp(user.showFieldHelp),
         newsletterOptIn: user.newsletterOptIn === true,
         newsletterConsentAt: user.newsletterConsentAt ?? null,
         accountStatus: computeAccountStatus(keycloakUser, user),

@@ -2,6 +2,8 @@ import { Controller, UseFormReturn, FieldValues } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { useTranslations } from "next-intl";
 import { SKILL_ICONS } from "@/components/character/skillIcons";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { skillHelpId } from "@/lib/characterFieldHelp";
 
 interface NpcSkillsEditProps {
   form: UseFormReturn<FieldValues>;
@@ -52,7 +54,15 @@ export default function NpcSkillsEdit({ form }: NpcSkillsEditProps) {
                     aria-hidden="true"
                   />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm truncate">{t(`skillNames.${key}`)}</p>
+                    <div className="flex min-w-0 items-center gap-1">
+                      <p className="min-w-0 truncate text-sm">{t(`skillNames.${key}`)}</p>
+                      {skillHelpId(key) && (
+                        <CharacterFieldHelp
+                          field={skillHelpId(key)!}
+                          label={t(`skillNames.${key}`)}
+                        />
+                      )}
+                    </div>
                     <p className="text-xs text-muted-foreground truncate">{t(`abilities.${ability}`)}</p>
                     <p className="text-xs text-muted-foreground">
                       ({abilityModifier >= 0 ? `+${abilityModifier}` : abilityModifier})

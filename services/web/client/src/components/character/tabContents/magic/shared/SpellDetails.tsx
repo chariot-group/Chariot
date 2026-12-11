@@ -5,10 +5,9 @@ import { useDistanceUnit } from "@/hooks/useDistanceUnit";
 import { formatSignedBonus } from "@/utils/attack.utils";
 import { formatDamageFormula, hydrateSpellDamageDetails } from "@/utils/spell-damage.utils";
 import { cn } from "@/lib/utils";
-import {
-  FACT_CELL_CLASS,
-  FACT_CELLS_FRAME_CLASS,
-} from "@/components/character/tabContents/shared/factCell";
+import { FACT_CELL_CLASS, FACT_CELLS_FRAME_CLASS } from "@/components/character/tabContents/shared/factCell";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import type { CharacterFieldHelpId } from "@/lib/characterFieldHelp";
 
 interface SpellDetailsProps {
   spell: Spell;
@@ -58,10 +57,26 @@ type CellSpan = "short" | "full";
 const SPAN_CLASS: Record<CellSpan, string> = { short: "flex-1 basis-[8.5rem]", full: "basis-full" };
 
 /** Damage or healing cell: entries side by side, wrapping when there are many. */
-function EffectCell({ label, lines, span }: { label: string; lines: SpellEffectLine[]; span: CellSpan }) {
+function EffectCell({
+  label,
+  lines,
+  span,
+  help,
+}: {
+  label: string;
+  lines: SpellEffectLine[];
+  span: CellSpan;
+  help: CharacterFieldHelpId;
+}) {
   return (
     <div className={cn(CELL_CLASS, SPAN_CLASS[span])}>
-      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dt className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
+        {label}
+        <CharacterFieldHelp
+          field={help}
+          label={label}
+        />
+      </dt>
       <dd className="flex min-w-0 flex-wrap gap-x-4 gap-y-1">
         {lines.map((line, index) => (
           <span
@@ -96,7 +111,7 @@ export default function SpellDetails({ spell, attackBonus = null, isNpc = false,
   const damageLines = spellDamageLines(spell);
   const healingLine = spellHealingLine(spell);
 
-  type Entry = [string, ReactNode, CellSpan];
+  type Entry = [string, ReactNode, CellSpan, CharacterFieldHelpId?];
   const isFilled = ([, value]: Entry) => value !== null && value !== undefined && value !== "";
 
   /** First lines: short traits growing to fill their lines. */
@@ -106,19 +121,22 @@ export default function SpellDetails({ spell, attackBonus = null, isNpc = false,
         tMagic("spellDetails.level"),
         spell.level === 0 ? tMagic("cantrips") : tMagic("spellLevelShort", { level: spell.level }),
         "short",
+        "spellLevel",
       ],
-      [tMagic("spellDetails.school"), spell.school, "short"],
-      [tMagic("spellDetails.castingTime"), spell.castingTime, "short"],
-      [tMagic("spellDetails.range"), spell.range ? convertRange(spell.range) : "", "short"],
+      [tMagic("spellDetails.school"), spell.school, "short", "spellSchool"],
+      [tMagic("spellDetails.castingTime"), spell.castingTime, "short", "spellCastingTime"],
+      [tMagic("spellDetails.range"), spell.range ? convertRange(spell.range) : "", "short", "spellRange"],
       [
         tMagic("attackBonus"),
         spell.effectType === "attack" && attackBonus !== null ? formatSignedBonus(Number(attackBonus)) : "",
         "short",
+        "spellAttackBonus",
       ],
       [
         tMagic("spellDetails.usesTracker"),
         isNpc && spell.usesPerDay != null ? `${spell.used ?? 0} / ${spell.usesPerDay}` : "",
         "short",
+        "spellUsesPerDay",
       ],
     ] satisfies Entry[]
   ).filter(isFilled);
@@ -126,18 +144,26 @@ export default function SpellDetails({ spell, attackBonus = null, isNpc = false,
   /** Line of its own: duration and components (then healing, rendered apart). */
   const longTraits = (
     [
-      [tMagic("spellDetails.duration"), spell.duration, "short"],
-      [tMagic("spellDetails.components"), spell.components?.join(", "), "short"],
+      [tMagic("spellDetails.duration"), spell.duration, "short", "spellDuration"],
+      [tMagic("spellDetails.components"), spell.components?.join(", "), "short", "spellComponents"],
     ] satisfies Entry[]
   ).filter(isFilled);
 
   const classes = spell.classes?.map((c) => tClasses(c.charAt(0).toUpperCase() + c.slice(1))).join(", ");
 
-  const renderCell = ([label, value, span]: Entry) => (
+  const renderCell = ([label, value, span, help]: Entry) => (
     <div
       key={label}
       className={cn(CELL_CLASS, SPAN_CLASS[span])}>
-      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dt className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
+        {label}
+        {help && (
+          <CharacterFieldHelp
+            field={help}
+            label={label}
+          />
+        )}
+      </dt>
       <dd className="wrap-break-word text-sm font-semibold">{value}</dd>
     </div>
   );
@@ -159,6 +185,7 @@ export default function SpellDetails({ spell, attackBonus = null, isNpc = false,
                 {damageLines.length > 0 && (
                   <EffectCell
                     label={tMagic("damage")}
+                    help="spellDamage"
                     lines={damageLines}
                     span="full"
                   />
@@ -172,6 +199,7 @@ export default function SpellDetails({ spell, attackBonus = null, isNpc = false,
                 {healingLine && (
                   <EffectCell
                     label={tMagic("healing")}
+                    help="spellHealing"
                     lines={[healingLine]}
                     span="short"
                   />
@@ -184,9 +212,15 @@ export default function SpellDetails({ spell, attackBonus = null, isNpc = false,
       )}
       {spell.description && (
         <div className="flex min-w-0 flex-col gap-1.5 border-t border-border pt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            {tMagic("spellDetails.description")}
-          </p>
+          <div className="flex min-w-0 items-center gap-1">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              {tMagic("spellDetails.description")}
+            </p>
+            <CharacterFieldHelp
+              field="spellDescription"
+              label={tMagic("spellDetails.description")}
+            />
+          </div>
           <p className="whitespace-pre-wrap wrap-break-word leading-relaxed">{spell.description}</p>
         </div>
       )}

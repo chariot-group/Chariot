@@ -215,6 +215,19 @@ cat > /tmp/user-profile-update.json <<'PROFILE_EOF'
         "edit": ["admin", "user"]
       },
       "multivalued": false
+    },
+    {
+      "name": "showFieldHelp",
+      "displayName": "${register.fieldHelp}",
+      "validations": {
+        "options": { "options": ["true", "false"] }
+      },
+      "annotations": {},
+      "permissions": {
+        "view": ["admin", "user"],
+        "edit": ["admin", "user"]
+      },
+      "multivalued": false
     }
   ],
   "groups": [
@@ -229,6 +242,7 @@ PROFILE_EOF
 
 echo "Updating user profile with avatar and newsletter attributes..."
 # newsletterOptIn: registration choice, copied by the API on first connection (FR-profile-gdpr).
+# showFieldHelp: field help registration choice, copied the same way (FR-character-field-help).
 /opt/keycloak/bin/kcadm.sh update realms/chariot/users/profile -f /tmp/user-profile-update.json
 
 echo "User profile configuration completed!"

@@ -3,6 +3,8 @@ import { MasteryIcon } from "@/components/character/StatIcons";
 import { calculateSkillBonus } from "@/utils/global.utils";
 import { SKILL_ICONS } from "@/components/character/skillIcons";
 import { useTranslations } from "next-intl";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { skillHelpId } from "@/lib/characterFieldHelp";
 
 interface SkillsProps {
   accentColor: string;
@@ -84,8 +86,16 @@ export default function Skills({ accentColor, stats }: SkillsProps) {
             {/* Nom + caractéristique */}
             <div className="min-w-0 flex-1">
               <div className="min-w-0">
-                <span className={`text-sm leading-tight truncate block${isActive ? " italic" : ""}`}>
-                  {skillFullName}
+                <span className="flex min-w-0 items-center gap-1">
+                  <span className={`text-sm leading-tight truncate block${isActive ? " italic" : ""}`}>
+                    {skillFullName}
+                  </span>
+                  {skillHelpId(key) && (
+                    <CharacterFieldHelp
+                      field={skillHelpId(key)!}
+                      label={skillFullName}
+                    />
+                  )}
                 </span>
               </div>
               <div className="text-xs text-muted-foreground leading-tight">{t(`abilities.${abilityKey}`)}</div>

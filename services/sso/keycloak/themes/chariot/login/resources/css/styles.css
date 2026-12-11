@@ -902,6 +902,11 @@ a.btn.info-action {
   margin-bottom: 1.5rem;
 }
 
+/* The field help checkbox follows the newsletter one: tighter gap between the two (FR-character-field-help). */
+.register-newsletter-row:has(+ .register-newsletter-row) {
+  margin-bottom: 1rem;
+}
+
 /* Some widths cap each column (two side by side); the single newsletter column spans the row,
    so it starts at the left edge of the first input instead of being centered. */
 .register-newsletter-row > .form-column {

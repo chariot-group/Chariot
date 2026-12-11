@@ -81,6 +81,14 @@ export class BuilderField {
   @Prop({ type: TranslatedLabelSchema })
   placeholder?: TranslatedLabel;
 
+  @ApiProperty({
+    required: false,
+    description:
+      'Id of the character sheet field help shown next to the field title (FR-character-field-help)',
+  })
+  @Prop({ type: String })
+  sheetHelp?: string;
+
   @ApiProperty({ type: EntrySource, required: false })
   @Prop({ type: EntrySourceSchema })
   source?: EntrySource;

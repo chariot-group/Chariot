@@ -14,6 +14,8 @@ export interface User {
     newsletterOptIn?: boolean;
     /** Date of the last consent change (ISO), null if never opted in. */
     newsletterConsentAt?: string | null;
+    /** Character sheet field help shown (FR-character-field-help); missing means on. */
+    showFieldHelp?: boolean;
     /** Account gate conditions computed by the API (FR-user-profile-keycloak). */
     accountStatus?: AccountStatus;
 }
@@ -50,6 +52,7 @@ export interface UpdateUserDto {
     preferredLocale?: 'fr' | 'en' | 'es';
     preferredMeasurementUnit?: 'metric' | 'imperial';
     showBothUnits?: boolean;
+    showFieldHelp?: boolean;
 }
 
 export interface UserState {
