@@ -7,7 +7,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import type { BuilderAnswers } from "@/lib/rulesetEngine/types";
 import { cn } from "@/lib/utils";
 
-/** Square icon-only button below `sm` (footer bar of the level-up summary). */
+/** Square icon-only button below `sm` (level-up summary footer, guest sheet page footer). */
 export const COMPACT_BUTTON_CLASS = "max-sm:w-9 max-sm:flex-none max-sm:basis-auto max-sm:px-0";
 
 /** True once the player has given at least one answer (a chosen ruleset alone is nothing to lose). */

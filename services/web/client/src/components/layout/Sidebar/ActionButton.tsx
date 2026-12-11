@@ -108,7 +108,8 @@ export function ActionButton() {
     sessionService
       .getMySessions()
       .then((sessions) => {
-        if (!cancelled) setHasActiveCampaignSession(
+        if (!cancelled)
+          setHasActiveCampaignSession(
             shouldGmReturnToSession(findActiveCampaignSession(sessions, selectedCampaignId, userId), userId),
           );
       })

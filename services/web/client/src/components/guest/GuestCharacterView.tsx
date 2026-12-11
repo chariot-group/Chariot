@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useForm, type FieldValues } from "react-hook-form";
-import { AlertCircle, FileDown, Loader2, LogIn, RefreshCw, Save, ScrollText } from "lucide-react";
+import { AlertCircle, Loader2, RefreshCw, ScrollText } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { GuestSheetActions } from "@/components/guest/GuestSheetActions";
 import { Tabs } from "@/components/ui/tabs";
 import CharacterTabs from "@/components/character/CharacterTabs";
 import CharacterTabPanels from "@/components/character/CharacterTabPanels";
@@ -270,42 +271,14 @@ export default function GuestCharacterView({ token }: { token: string }) {
         </div>
       </Tabs>
       <footer className="shrink-0 border-t border-layout-divider px-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] sm:px-6 md:px-8">
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          <Button
-            type="button"
-            variant="secondary"
-            disabled={!guest?.rulesetId}
-            aria-describedby={authenticated ? undefined : "guest-edit-needs-account"}
-            onClick={editWithBuilder}>
-            {authenticated ? <ScrollText aria-hidden="true" /> : <LogIn aria-hidden="true" />}
-            {t("editWithBuilder")}
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            aria-haspopup="dialog"
-            onClick={() => setPdfOpen(true)}>
-            <FileDown aria-hidden="true" />
-            {t("download")}
-          </Button>
-          {authenticated ? (
-            <Button
-              type="button"
-              variant="primary"
-              onClick={openSaveForm}>
-              <Save aria-hidden="true" />
-              {t("saveToAccount")}
-            </Button>
-          ) : (
-            <Button
-              type="button"
-              variant="primary"
-              onClick={signInToSave}>
-              <LogIn aria-hidden="true" />
-              {t("signIn")}
-            </Button>
-          )}
-        </div>
+        <GuestSheetActions
+          authenticated={authenticated}
+          canEdit={Boolean(guest?.rulesetId)}
+          editDescriptionId="guest-edit-needs-account"
+          onEdit={editWithBuilder}
+          onDownload={() => setPdfOpen(true)}
+          onSave={authenticated ? openSaveForm : signInToSave}
+        />
       </footer>
       <LazyExportCharacterSheetPdfDialog
         open={pdfOpen}

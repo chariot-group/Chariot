@@ -6669,12 +6669,13 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
   - Character sheet routes (`/{locale}/characters/{id}`, `/{locale}/campaigns/{id}/groups/{id}/characters/{id}`): the sheet skeleton, with the variant rules of FR-character-sheet-skeleton (`?tab=`, route → PC / NPC).
   - Any other route: a neutral content placeholder (heading bar + a few cards).
 - **Escape hatch**: the "log out" button of the current loading screen stays reachable (visible, focusable, same action), so a user stuck in initialization can still leave.
+  - It is shown only to a user who is, or is presumed, signed in: once authenticated, or while Keycloak initializes when the hint cookie of **FR-public-site** (`chariot_signed_in`) is present. It is hidden when the user is known to have no session: redirect to the SSO login page, guest frame loading (**FR-character-builder-guest**), initialization without the hint (decision 2026-12-11). The hint is read from `document.cookie` only (no Redux, no API).
 - **Motion**: pulse disabled under `prefers-reduced-motion`.
 
 **Accessibility (FR-frontend-design)**:
 
 - One `role="status"` region with `aria-busy="true"` and the translated loading label (`auth.loading`) in `sr-only`; placeholder shapes are `aria-hidden`.
-- The escape-hatch button is the only focusable element and keeps its accessible name and visible focus.
+- When shown, the escape-hatch button is the only focusable element and keeps its accessible name and visible focus; without it the skeleton has no focusable element.
 
 **Prohibitions**:
 
@@ -6688,6 +6689,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Nominal: the content resolver returns the sheet variant on both sheet routes (with `tab`) and the generic content elsewhere.
 - Edge: locale-only path, trailing slash, sheet sub-path without id → generic content; `tab=companions` on the campaign route → PC sheet variant.
 - Failure / guard: the auth skeleton exposes `role="status"` + `aria-busy`, contains exactly one focusable element (the log out button) and no spinner (`animate-spin`).
+- Escape hatch visibility: shown with the hint during initialization and when authenticated; hidden without the hint, during the redirect to the SSO login page and on the guest frame loading.
 
 **References**:
 
@@ -7278,6 +7280,7 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Changing an answer re-evaluates the builder immediately: pages, options, suggestions and counters follow (e.g. choosing a target level adds or removes level pages); answers dropped by an upstream change are signalled once (warning) and no longer applied.
 - Progress (selected ruleset, answers, current page) is kept in the browser session storage per route, so a reload resumes the builder; leaving with « Cancel » or finishing clears it.
 - « Cancel » drops the whole progress, so it is a critical action: `destructive` button (red, docs/design.md §2.3). Once the player has given at least one answer, it opens a confirmation (`ConfirmDialog`: « Abandonner la création ? », the choices made will be lost) whose `destructive` « Abandonner » clears the progress and leaves, while « Continuer la création » (or Escape) closes it and keeps the builder as it was, focus back on « Cancel ». Without any answer yet, « Cancel » leaves at once (nothing to lose).
+- Footer on a phone (below `sm`, decision 2026-12-11): on the pages before the summary the footer stays on one line, « Annuler », « Précédent » and « Suivant » with their labels. The creation summary uses **two lines**, every button keeping its icon (docs/design.md §5.1): line 1 « Annuler » (critical action, label kept) on the left, then on the right « Précédent » and, for a guest (**FR-character-builder-guest**), « PDF » (short label, accessible name « Télécharger en PDF »); line 2 the final action alone over the full width with its full label (« Continuer vers la fiche », « Enregistrer mon personnage »). No button is icon-only and no label overflows another button. From `sm`, the footer is one line with the full labels. The level-up summary keeps its own layout (**FR-character-level-up-draft**).
 
 **Fields**:
 - `entitySelect`: list of options (label, description on demand) as a radio group or a searchable select when the list is long; `multiSelect` and each grant of `grantedChoices`: checkbox group with the counter « n / expected » (owner label shown for grants).
@@ -7411,6 +7414,7 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Nominal (builder icon): the builder choice of the create dialog shows its icon in the same neutral color as the Player and NPC choices.
 - Nominal (cancel): with answers given, « Cancel » (red) opens the confirmation; « Abandonner » clears the progress and leaves to the saved page.
 - Edge (cancel): without any answer, « Cancel » leaves at once with no confirmation.
+- Nominal (phone footer): below `sm`, the creation summary shows « Annuler » and « Précédent » on a first line and « Continuer vers la fiche » over the full width of a second line, each with its icon; edge: on a page before the summary the footer is one line with the three labels; guard: no button of the creation summary is icon-only or hides its icon.
 - Failure (cancel): « Continuer la création » or Escape closes the confirmation, answers and current page unchanged, nothing cleared.
 - Failure (lot A): catalog loading error shows a retry; no published ruleset shows the empty state; « Continue » is disabled while a page has errors, which are listed with links to their pages.
 - Nominal (API): `GET /rulesets/:id/catalog` returns every entry of a published version; a second call with `If-None-Match` gets `304`.
@@ -7711,7 +7715,8 @@ The step-by-step builder of the web client runs the engine on the published rule
 
 ### Access without an account
 - On the guest routes (`/{locale}/characters/new/builder` and `/{locale}/characters/guest/{token}`), a visitor without a session MUST NOT be sent to the login page; signed-in users are recognized as usual (silent SSO check) and keep their account context.
-- The guest pages show a minimal shell: Chariot logo and a « Se connecter » action, no sidebar, no account data. Nothing from a previous user is shown (**FR-user-cache-isolation**).
+- The guest pages show a minimal shell: Chariot logo and a « Se connecter » action, no sidebar, no account data. Nothing from a previous user is shown (**FR-user-cache-isolation**). The logo is centered in the header, at the size of the app header logo, « Se connecter » on the right (decision 2026-12-11).
+- One icon per action on the guest pages (decision 2026-12-11): the login icon is kept for « Se connecter » only; « Modifier avec l'assistant » always shows the builder icon (the one of « PJ avec l'assistant »), with or without an account; « Enregistrer mon personnage » and « Enregistrer dans mes personnages » show the save icon, on the guest sheet page and on the builder summary.
 - The published rulesets and their catalog are readable without an account (read endpoints of **FR-ruleset-character-builder**, « Access »); drafts and archived versions stay admin-only.
 - The Codex read endpoints (spell search of lot B) stay available without an account.
 - The builder « Details » page disables the photo for a visitor without an account: the avatar block is replaced by a short note that a photo can be added once signed in. No media request is made.
@@ -7750,6 +7755,7 @@ The step-by-step builder of the web client runs the engine on the published rule
     - signed-in: opens the Player space builder with the stored answers and ruleset, on the summary; « Continue » opens the pre-filled Player form, and saving it saves **this guest sheet** to the account (see below), so its QR code leads to the character; « Cancel » goes back to the guest sheet page, unchanged;
   - « Télécharger en PDF »: theme picker then download, same QR code;
   - « Enregistrer mon personnage » (visitor without an account) or « Enregistrer dans mes personnages » (signed-in user): saves it to the account (see below).
+  - On a phone (below `sm`, decision 2026-12-11) these actions stay on one line: « Modifier avec l'assistant » and « Télécharger en PDF » are icon-only (labels kept as accessible names), the save action keeps its label, cut with « … » if it does not fit. From `sm`, every button shows its label.
 - Saved to an account: the link redirects to `/{locale}/characters/{characterId}`; that page then follows the usual access rules (the owner sees the sheet, anybody else gets the usual not found or forbidden page). A guest link of a deleted character shows a « Cette fiche n'existe plus » page with a link to the welcome page.
 - Unknown or malformed token: a « Fiche introuvable » page; the API answers the same not found for both (no hint whether a token exists).
 
@@ -7774,7 +7780,9 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Nominal (save): a signed-in user opens a guest link, « Enregistrer dans mes personnages », saves the form; the `Player` is created with ruleset and answers, and the guest link now redirects to `/fr/characters/{characterId}`.
 - Nominal (login from summary): « Enregistrer mon personnage » on the summary returns after SSO to the summary with the progress, then « Continue » opens the pre-filled form.
 - Edge (signed-in builder): a signed-in user sees « Continue » only, no PDF action on the summary.
+- Nominal (phone footers): below `sm`, the guest summary shows « Annuler », « Précédent » and « PDF » (named « Télécharger en PDF ») on a first line, then « Enregistrer mon personnage » alone over the full width, each with its icon; the guest sheet page shows « Modifier avec l'assistant » and « Télécharger en PDF » as icons and the save action with its label, on one line.
 - Edge (photo): without an account the Details page shows the note in place of the avatar block; no media request is sent.
+- Nominal (icons and header): without an account, the guest sheet page shows the builder icon on « Modifier avec l'assistant » and the save icon on « Enregistrer mon personnage », the login icon only on « Se connecter »; the guest header centers the logo; edge: signed in, the same icons are used.
 - Edge (redirect): a saved guest link opened by another account or without an account ends on the usual not found / forbidden page of the character.
 - Race: two saves of the same guest sheet at once create a single character; the second gets an error and the guest link redirects to the first.
 - Guard: `PUT` on a saved guest sheet is refused; the campaign builder route and `/characters` still send a visitor to the login page; ruleset drafts are not readable without an account.

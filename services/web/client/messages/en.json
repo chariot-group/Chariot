@@ -2550,6 +2550,7 @@
     },
     "guest": {
       "download": "Download as PDF",
+      "downloadShort": "PDF",
       "signIn": "Save my character",
       "savedOnlineNotice": "Your sheet will be saved online: the PDF QR code leads to it, so you can find it, download it again or save it to an account.",
       "savedOnline": "Sheet saved online.",

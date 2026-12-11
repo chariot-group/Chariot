@@ -12,7 +12,8 @@ import { clearPostLoginCompleted } from "@/lib/postLoginNavigation";
 import { reportClientIssue } from "@/logger/reportClientIssue";
 import AppShellSkeleton from "@/components/layout/AppShellSkeleton";
 import { isGuestRoute } from "@/lib/guest/guestRoutes";
-import { isRegisterIntent, withoutRegisterIntent, writeSignedInHint } from "@/lib/public/authLinks";
+import { hasSignedInHint, isRegisterIntent, withoutRegisterIntent, writeSignedInHint } from "@/lib/public/authLinks";
+import { shouldOfferLogoutEscape } from "@/components/layout/logoutEscape";
 
 interface KeycloakContextType {
   keycloak: Keycloak | null;
@@ -59,6 +60,11 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(!sharedKeycloak?.authenticated);
   const [token, setToken] = useState<string | null>(sharedKeycloak?.token ?? null);
   const [userTransitioning, setUserTransitioning] = useState(false);
+  // Read after mount (no cookie on the server render): the escape hatch only shows for a presumed signed-in user.
+  const [signedInHint, setSignedInHint] = useState(false);
+  useEffect(() => {
+    setSignedInHint(hasSignedInHint(document.cookie));
+  }, []);
 
   const visibilityHandlerRef = useRef<(() => void) | null>(null);
   const refreshIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -313,7 +319,13 @@ export function KeycloakProvider({ children }: { children: ReactNode }) {
         loginHere,
       }}>
       {loading || userTransitioning || needsLogin ? (
-        <AppShellSkeleton onLogout={() => void logout()} />
+        <AppShellSkeleton
+          onLogout={
+            shouldOfferLogoutEscape({ authenticated, knownSignedOut: needsLogin, signedInHint })
+              ? () => void logout()
+              : undefined
+          }
+        />
       ) : (
         children
       )}

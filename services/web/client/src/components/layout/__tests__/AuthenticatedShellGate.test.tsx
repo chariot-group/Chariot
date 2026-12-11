@@ -78,4 +78,13 @@ describe("AuthenticatedShellGate (FR-web-first-load-performance, FR-auth-loading
     expect(html).toContain(">Log out</button>");
     expect(html).not.toContain("page content");
   });
+
+  it("guard: guest frame loading without a session shows no log out button (FR-auth-loading-skeleton, Escape hatch)", () => {
+    auth.authenticated = false;
+
+    const html = render();
+
+    expect(html).toMatch(/role="status"[^>]*aria-busy="true"/);
+    expect(html).not.toContain("Log out");
+  });
 });

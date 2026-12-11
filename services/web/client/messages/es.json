@@ -2550,6 +2550,7 @@
     },
     "guest": {
       "download": "Descargar en PDF",
+      "downloadShort": "PDF",
       "signIn": "Guardar mi personaje",
       "savedOnlineNotice": "Tu ficha se guardará en línea: el código QR del PDF lleva a ella, para encontrarla, volver a descargarla o guardarla en una cuenta.",
       "savedOnline": "Ficha guardada en línea.",

@@ -50,7 +50,8 @@ export default function AuthenticatedShellGate({ children }: { children: ReactNo
 
   return (
     <AppShellSkeleton
-      onLogout={() => void logout()}
+      // Guest frame without a session: nothing to log out of (FR-auth-loading-skeleton, Escape hatch).
+      onLogout={authenticated ? () => void logout() : undefined}
       onRetry={failed ? () => setFailed(false) : undefined}
     />
   );

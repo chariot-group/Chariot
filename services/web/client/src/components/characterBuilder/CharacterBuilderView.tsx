@@ -10,8 +10,8 @@ import {
   CloudUpload,
   FileDown,
   Loader2,
-  LogIn,
   RefreshCw,
+  Save,
   ScrollText,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -266,6 +266,8 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
   // « Next » stays disabled while the page has an error (shown on its fields); count warnings never block.
   const nextBlocked = pageErrorFields(evaluation, currentPage).length > 0;
   const levelUpSummary = builder.isLevelUp && !hasNext;
+  // Creation summary on a phone: two lines, navigation then final actions (FR-ruleset-character-builder).
+  const creationSummary = !builder.isLevelUp && !hasNext;
 
   return shell(
     <>
@@ -370,6 +372,9 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
     // Level-up summary (4 actions): still one line on a phone, « Annuler », « Précédent » and « Enregistrer le
     // brouillon » become icon-only (labels kept as accessible names), « Valider le niveau » takes the rest
     // (FR-character-level-up-draft — Builder in level-up mode).
+    // Creation summary on a phone: the row wraps and its buttons are direct items (`contents` group): line 1
+    // « Annuler » left, « Précédent » (and guest « PDF ») right, line 2 the final action alone over the full width,
+    // icons kept (FR-ruleset-character-builder, FR-character-builder-guest).
     <>
       {builder.isGuest && !hasNext && onlineGuestToken ? (
         <p
@@ -387,23 +392,31 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
           </Link>
         </p>
       ) : null}
-      <div className="flex items-center gap-2 sm:justify-between">
+      <div className={cn("flex items-center gap-2 sm:justify-between", creationSummary && "max-sm:flex-wrap")}>
         <BuilderCancelButton
           answers={builder.answers}
           onCancel={builder.cancel}
           mode={builder.isLevelUp ? "levelUp" : "creation"}
           compact={levelUpSummary}
-          className="min-w-0 flex-1 basis-0 sm:flex-none sm:basis-auto"
+          className={cn(
+            "min-w-0 flex-1 basis-0 sm:flex-none sm:basis-auto",
+            creationSummary && "max-sm:mr-auto max-sm:flex-none max-sm:basis-auto",
+          )}
         />
         <div
           className={cn(
             "flex min-w-0 basis-0 gap-2 sm:flex-none sm:basis-auto",
             levelUpSummary ? "flex-1" : "flex-[2]",
+            creationSummary && "max-sm:contents",
           )}>
           <Button
             type="button"
             variant="secondary"
-            className={cn("min-w-0 flex-1 sm:flex-none", levelUpSummary && COMPACT_BUTTON_CLASS)}
+            className={cn(
+              "min-w-0 flex-1 sm:flex-none",
+              levelUpSummary && COMPACT_BUTTON_CLASS,
+              creationSummary && "max-sm:flex-none",
+            )}
             disabled={!hasPrevious}
             onClick={() => builder.goToAdjacent("previous")}>
             <ArrowLeft aria-hidden="true" />
@@ -474,23 +487,27 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
               <Button
                 type="button"
                 variant="secondary"
-                className="min-w-0 flex-1 sm:flex-none"
+                className="min-w-0 flex-none"
                 disabled={blockingPages.length > 0}
+                aria-label={tGuest("download")}
                 aria-describedby={blockingPages.length ? blockingId : undefined}
                 aria-haspopup="dialog"
                 onClick={() => setGuestPdfOpen(true)}>
                 <FileDown aria-hidden="true" />
-                <span className="truncate">{tGuest("download")}</span>
+                {/* « PDF » below `sm` (the full label stays the accessible name), full label above. */}
+                <span className="truncate sm:hidden">{tGuest("downloadShort")}</span>
+                <span className="hidden truncate sm:inline">{tGuest("download")}</span>
               </Button>
               <Button
                 type="button"
                 variant="accent"
-                className="min-w-0 flex-1 sm:flex-none"
+                className="min-w-0 flex-1 sm:flex-none max-sm:basis-full"
                 onClick={() => {
                   trackFunnel("guest_sign_in_clicked", { location: "builder" });
                   loginHere();
                 }}>
-                <LogIn aria-hidden="true" />
+                {/* Save icon: the login icon belongs to « Se connecter » only (FR-character-builder-guest). */}
+                <Save aria-hidden="true" />
                 <span className="truncate">{tGuest("signIn")}</span>
               </Button>
             </>
@@ -498,11 +515,11 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
             <Button
               type="button"
               variant="accent"
-              className="min-w-0 flex-1 sm:flex-none"
+              className="min-w-0 flex-1 sm:flex-none max-sm:basis-full"
               disabled={blockingPages.length > 0}
               aria-describedby={blockingPages.length ? blockingId : undefined}
               onClick={builder.finish}>
-              {t("continue")}
+              <span className="truncate">{t("continue")}</span>
               <ArrowRight aria-hidden="true" />
             </Button>
           )}

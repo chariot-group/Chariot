@@ -64,12 +64,20 @@ function ContentPlaceholder() {
   const searchParams = useSearchParams();
   const content = resolveAuthSkeletonContent(pathname, searchParams.get("tab"));
 
-  return content.type === "sheet" ? <CharacterSheetSkeletonFrame {...content.variant} /> : <GenericContentPlaceholder />;
+  return content.type === "sheet" ? (
+    <CharacterSheetSkeletonFrame {...content.variant} />
+  ) : (
+    <GenericContentPlaceholder />
+  );
 }
 
 interface AppShellSkeletonProps {
-  /** Escape hatch: a user stuck in authentication can still log out. */
-  onLogout: () => void;
+  /**
+   * Escape hatch: a signed-in user stuck in authentication can still log out.
+   * Omitted when the user has no session: no « log out » button is shown.
+   * @see FR-auth-loading-skeleton (Escape hatch)
+   */
+  onLogout?: () => void;
   /**
    * The authenticated shell could not be fetched (slow or lost network): the frame stays,
    * the content area shows an alert with a retry instead of the placeholders.
@@ -115,7 +123,7 @@ export default function AppShellSkeleton({ onLogout, onRetry }: AppShellSkeleton
       <SidebarPlaceholder />
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        {/* Same box as `Header`: trigger, centered logo, profile slot (here the log out escape hatch) */}
+        {/* Same box as `Header`: trigger, centered logo, profile slot (here the log out escape hatch, if any) */}
         <div className="w-full shrink-0 flex flex-row justify-between items-center px-2 sm:px-4">
           <Skeleton
             aria-hidden="true"
@@ -125,12 +133,20 @@ export default function AppShellSkeleton({ onLogout, onRetry }: AppShellSkeleton
             aria-hidden="true"
             className={cn(SKELETON_BAR_CLASS, "h-16 w-16 rounded-[15px] sm:h-20 sm:w-20 md:h-22.5 md:w-22.5")}
           />
-          <button
-            type="button"
-            onClick={onLogout}
-            className="cursor-pointer rounded-md border border-white/40 px-3 py-2 text-sm text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-            {t("logoutEscape")}
-          </button>
+          {onLogout ? (
+            <button
+              type="button"
+              onClick={onLogout}
+              className="cursor-pointer rounded-md border border-white/40 px-3 py-2 text-sm text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              {t("logoutEscape")}
+            </button>
+          ) : (
+            // Keeps the logo centered when there is no escape hatch.
+            <div
+              aria-hidden="true"
+              className="size-7"
+            />
+          )}
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden">

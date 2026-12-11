@@ -4,9 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const sidebarSourcePath = resolve(fileURLToPath(new URL("..", import.meta.url)), "index.tsx");
-const layoutSourcePath = resolve(
-  fileURLToPath(new URL("../../../../app/(app)/[locale]/layout.tsx", import.meta.url)),
-);
+const layoutSourcePath = resolve(fileURLToPath(new URL("../../../../app/(app)/[locale]/layout.tsx", import.meta.url)));
 const profilePreferencesSectionPath = resolve(
   fileURLToPath(new URL("../../../../components/profile/ProfilePreferencesSection.tsx", import.meta.url)),
 );

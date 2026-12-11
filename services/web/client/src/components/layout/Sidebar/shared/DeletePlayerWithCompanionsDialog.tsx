@@ -4,13 +4,7 @@
 
 import * as React from "react";
 import { Loader2 } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { CompanionLinkedInlineList } from "@/components/character/CompanionLinkedInlineList";
 import { characterDisplayName } from "@/lib/duplicateName";
@@ -64,10 +58,7 @@ export function DeletePlayerWithCompanionsDialog({
     [companions],
   );
 
-  const companionSummary = React.useMemo(
-    () => companionNamesLine(sortedCompanions),
-    [sortedCompanions],
-  );
+  const companionSummary = React.useMemo(() => companionNamesLine(sortedCompanions), [sortedCompanions]);
 
   const actionsDisabled = isLoading || isLoadingCompanions;
 

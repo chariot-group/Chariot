@@ -2554,6 +2554,7 @@
     },
     "guest": {
       "download": "Télécharger en PDF",
+      "downloadShort": "PDF",
       "signIn": "Enregistrer mon personnage",
       "savedOnlineNotice": "Ta fiche sera enregistrée en ligne : le QR code du PDF y mène, pour la retrouver, la retélécharger ou l'enregistrer dans un compte.",
       "savedOnline": "Fiche enregistrée en ligne.",

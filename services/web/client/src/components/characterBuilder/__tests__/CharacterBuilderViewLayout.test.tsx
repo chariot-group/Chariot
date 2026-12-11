@@ -116,11 +116,81 @@ describe("CharacterBuilderView layout — docs/design.md §5.3.10 (FR-ruleset-ch
         expect(html).toContain(icon);
     });
 
-    it("guard: a level-up page with « Suivant » and the creation summary keep their visible labels", () => {
-      for (const html of [footer(ready(pages[0])), footer(ready(pages[1], false))]) {
+    it("guard: a level-up page with « Suivant » keeps its visible labels", () => {
+      const html = footer(ready(pages[0]));
+
+      expect(html).not.toContain("max-sm:sr-only");
+      expect(classesWith(html, "max-sm:w-9")).toHaveLength(0);
+    });
+  });
+
+  describe("creation summary footer on a phone — FR-ruleset-character-builder, FR-character-builder-guest", () => {
+    const pages = [
+      { key: "details", title: "Détails", fields: [] },
+      { key: "summary", title: "Récapitulatif", fields: [] },
+    ];
+    const ready = (currentPage: (typeof pages)[number], isGuest = false) =>
+      render("ready", {
+        evaluation: { pages, issues: [], sheet: {} },
+        currentPage,
+        answers: {},
+        isLevelUp: false,
+        isGuest,
+        targetLevel: null,
+        levelUpFromSheet: false,
+        levelUpIgnored: [],
+      });
+    const footer = (html: string) => html.slice(html.indexOf("<footer"));
+
+    const buttons = (html: string) => [...html.matchAll(/<button\b[^>]*>/g)].map((match) => match[0]);
+    const shortLabel = (html: string, label: string) =>
+      html.includes(`<span class="truncate sm:hidden">${label}</span>`);
+
+    it("nominal: signed in, « Annuler » and « Précédent » on line 1, « Continuer vers la fiche » alone on line 2", () => {
+      const html = footer(ready(pages[1]));
+
+      expect(classesWith(html, "max-sm:flex-wrap")).toHaveLength(1);
+      expect(classesWith(html, "max-sm:contents")).toHaveLength(1);
+      const [cancel, previous, finish] = buttons(html);
+      expect(cancel).toContain("max-sm:mr-auto");
+      expect(previous).toContain("max-sm:flex-none");
+      expect(finish).toContain("max-sm:basis-full");
+      expect(html).toContain('<span class="truncate">Précédent</span>');
+      expect(html).toContain('<span class="truncate">Continuer vers la fiche</span>');
+      for (const icon of ["lucide-arrow-left", "lucide-arrow-right"]) expect(html).toContain(icon);
+    });
+
+    it("nominal: as a guest, « PDF » joins line 1 and « Enregistrer mon personnage » is alone on line 2", () => {
+      const html = footer(ready(pages[1], true));
+
+      const [, previous, pdf, save] = buttons(html);
+      expect(previous).toContain("max-sm:flex-none");
+      expect(pdf).toMatch(/class="[^"]*\bflex-none\b/);
+      expect(pdf).toContain('aria-label="Télécharger en PDF"');
+      expect(shortLabel(html, "PDF")).toBe(true);
+      expect(save).toContain("max-sm:basis-full");
+      expect(html).toContain('<span class="truncate">Enregistrer mon personnage</span>');
+      for (const icon of ["lucide-file-down", "lucide-save"]) expect(html).toContain(icon);
+      // The login icon belongs to « Se connecter » only (FR-character-builder-guest).
+      expect(html).not.toContain("lucide-log-in");
+    });
+
+    it("guard: no button of the creation summary is icon-only nor hides its icons", () => {
+      for (const html of [footer(ready(pages[1])), footer(ready(pages[1], true))]) {
         expect(html).not.toContain("max-sm:sr-only");
+        expect(html).not.toContain("[&amp;_svg]:hidden");
         expect(classesWith(html, "max-sm:w-9")).toHaveLength(0);
       }
+    });
+
+    it("edge: a page before the summary keeps « Annuler », « Précédent » and « Suivant » visible", () => {
+      const html = footer(ready(pages[0]));
+
+      expect(html).not.toContain("max-sm:sr-only");
+      expect(html).not.toContain("max-sm:contents");
+      expect(html).not.toContain("max-sm:flex-wrap");
+      expect(classesWith(html, "max-sm:w-9")).toHaveLength(0);
+      expect(html).toContain("Suivant");
     });
   });
 });

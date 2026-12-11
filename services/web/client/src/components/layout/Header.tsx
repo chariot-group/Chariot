@@ -43,10 +43,10 @@ export default function Header() {
       ? liveTone === "preparing"
         ? t("logoAriaLabelInSessionPreparing")
         : liveTone === "critical"
-        ? t("logoAriaLabelInSessionCritical")
-        : liveTone === "warning"
-          ? t("logoAriaLabelInSessionWarning")
-          : t("logoAriaLabelInSession")
+          ? t("logoAriaLabelInSessionCritical")
+          : liveTone === "warning"
+            ? t("logoAriaLabelInSessionWarning")
+            : t("logoAriaLabelInSession")
       : t("logoAriaLabelHome");
 
   const handleLogoClick = () => {

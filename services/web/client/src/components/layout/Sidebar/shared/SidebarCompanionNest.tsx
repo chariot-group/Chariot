@@ -116,7 +116,11 @@ export function SidebarCompanionNest({
         title={activeTooltip ?? undefined}
         className={cn(
           "flex w-full items-center rounded-[12px] py-2 px-1.5 pl-3",
-          headerSelected ? "bg-white/15 text-white" : activeTooltip ? "bg-card ring-1 ring-inset ring-white/25" : "bg-card",
+          headerSelected
+            ? "bg-white/15 text-white"
+            : activeTooltip
+              ? "bg-card ring-1 ring-inset ring-white/25"
+              : "bg-card",
         )}>
         {hasActions ? (
           <SidebarItemWithActions
