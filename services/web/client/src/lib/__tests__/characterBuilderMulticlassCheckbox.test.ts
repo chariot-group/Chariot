@@ -38,7 +38,7 @@ const option = (result: BuilderEvaluation, level: number, key: string) =>
   field(result, level, "levelClass")?.options?.find((candidate) => candidate.key === key);
 
 describe("« Multiclasser à ce niveau » — FR-ruleset-character-builder (Multiclass in creation)", () => {
-  it("nominal: unchecked, only the current class can take the level; checked, another class can (with its advice)", () => {
+  it("nominal: unchecked, only the current class can take the level; checked, another class can (no prerequisite warning)", () => {
     const unchecked = evaluate(fighter());
     expect(field(unchecked, 2, "multiclass")).toMatchObject({ type: "checkbox", value: false });
     expect(option(unchecked, 2, "fighter")?.disabled).toBeUndefined();
@@ -49,7 +49,7 @@ describe("« Multiclasser à ce niveau » — FR-ruleset-character-builder (Mult
 
     const checked = evaluate(fighter({ multiclass: { "2": true }, levelClass: { "2": "rogue" } }));
     expect(option(checked, 2, "rogue")?.disabled).toBeUndefined();
-    expect(option(checked, 2, "rogue")?.warning).toBe("13 en Dextérité conseillé pour multiclasser");
+    expect(option(checked, 2, "rogue")?.warning).toBeUndefined();
     expect(field(checked, 2, "levelClass")?.value).toBe("rogue");
     expect(checked.state.classes).toMatchObject({ of: { fighter: 2, rogue: 1 } });
   });

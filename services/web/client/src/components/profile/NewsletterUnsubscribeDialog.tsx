@@ -61,6 +61,8 @@ export default function NewsletterUnsubscribeDialog({ open, onOpenChange, onConf
   const otherChecked = selected.includes("other");
   const otherFieldId = `${id}-other`;
   const otherErrorId = `${id}-other-error`;
+  const reasonsHintId = `${id}-reasons-hint`;
+  const hasReason = selected.length > 0;
 
   const toggle = (reason: NewsletterUnsubscribeReason, checked: boolean) => {
     setSelected((current) => (checked ? [...current, reason] : current.filter((item) => item !== reason)));
@@ -89,10 +91,18 @@ export default function NewsletterUnsubscribeDialog({ open, onOpenChange, onConf
         </DialogHeader>
         <div className={`${DIALOG_SECTION_BODY_CLASS} flex flex-col gap-4`}>
           <DialogDescription>{t("unsubscribeDescription")}</DialogDescription>
-          <fieldset className="flex flex-col gap-3">
-            <legend className="mb-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          <fieldset
+            className="flex flex-col gap-3"
+            aria-describedby={reasonsHintId}>
+            <legend className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
               {t("reasonsLegend")}
             </legend>
+            {/* At least one reason is required: Confirm stays disabled until one is ticked (FR-profile-gdpr). */}
+            <p
+              id={reasonsHintId}
+              className="-mt-1 mb-1 text-xs text-muted-foreground">
+              {t("reasonsHint")}
+            </p>
             {NEWSLETTER_UNSUBSCRIBE_REASONS.map((reason) => {
               const checkboxId = `${id}-${reason}`;
               return (
@@ -160,7 +170,7 @@ export default function NewsletterUnsubscribeDialog({ open, onOpenChange, onConf
           <Button
             type="button"
             onClick={handleConfirm}
-            disabled={isSubmitting}
+            disabled={isSubmitting || !hasReason}
             aria-busy={isSubmitting}>
             {t("confirmUnsubscribe")}
           </Button>

@@ -163,7 +163,7 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
             <Button
               key={suggestion}
               type="button"
-              variant="secondary"
+              variant={value === suggestion ? "primary" : "secondary"}
               size="sm"
               aria-pressed={value === suggestion}
               className="h-auto max-w-full whitespace-normal py-1.5 text-left text-xs"

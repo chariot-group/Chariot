@@ -17,8 +17,11 @@ import { useSidebar } from "@/components/ui/sidebar";
 import { useCodexHealth } from "@/hooks/useCodexHealth";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
 import {
   CREATE_CHARACTER_BUILDER_BUTTON,
+  CREATE_CHARACTER_BUILDER_DESCRIPTION,
+  CREATE_CHARACTER_CHOICES,
   CREATE_CHARACTER_DIALOG_CONTENT,
   CREATE_CHARACTER_LIBRARY_SECTION,
   CREATE_CHARACTER_MANUAL_GROUP,
@@ -47,7 +50,9 @@ interface CreateCharacterDialogProps {
 }
 
 /**
- * Dialog for choosing how to create a character (manual player/NPC or community library import)
+ * Dialog for choosing how to create a character: builder (recommended for a Player), blank Player/NPC sheet, or
+ * community library import.
+ * @see FR-ruleset-character-builder
  * @see FR-player-space-codex-character-creation
  * @see FR-npc-player-link
  */
@@ -91,30 +96,12 @@ export function CreateCharacterDialog({
         </DialogHeader>
 
         <div className="flex flex-col gap-4">
+          {/* Builder first: the default way to create a Player, focused when the dialog opens (Radix focuses the first
+              control). @see FR-ruleset-character-builder — Entry point, default choice */}
           <div
-            className={cn(CREATE_CHARACTER_MANUAL_GROUP, npcOnly && "sm:grid-cols-1")}
+            className={CREATE_CHARACTER_CHOICES}
             role="group"
             aria-label={t("createCharacterDialogDescription")}>
-            {!npcOnly ? (
-              <Button
-                type="button"
-                variant="secondary"
-                aria-label={t("createCharacterPlayerAriaLabel")}
-                className={CREATE_CHARACTER_PLAYER_BUTTON}
-                onClick={() => handleSelectType("players")}>
-                <User aria-hidden="true" />
-                {t("playerCharacter")}
-              </Button>
-            ) : null}
-            <Button
-              type="button"
-              variant="secondary"
-              aria-label={t("createCharacterNpcAriaLabel")}
-              className={CREATE_CHARACTER_NPC_BUTTON}
-              onClick={() => handleSelectType("npcs")}>
-              <Bot aria-hidden="true" />
-              {t("npcCharacter")}
-            </Button>
             {!npcOnly ? (
               <Button
                 type="button"
@@ -122,10 +109,40 @@ export function CreateCharacterDialog({
                 aria-label={t("createCharacterBuilderAriaLabel")}
                 className={CREATE_CHARACTER_BUILDER_BUTTON}
                 onClick={() => handleSelectType("builder")}>
-                <ScrollText aria-hidden="true" />
-                {t("createCharacterBuilder")}
+                <span className="flex w-full items-center gap-2">
+                  <ScrollText aria-hidden="true" />
+                  <span className="truncate">{t("createCharacterBuilder")}</span>
+                  <Badge
+                    variant="outline"
+                    className="ml-auto">
+                    {t("createCharacterBuilderRecommended")}
+                  </Badge>
+                </span>
+                <span className={CREATE_CHARACTER_BUILDER_DESCRIPTION}>{t("createCharacterBuilderDescription")}</span>
               </Button>
             ) : null}
+            <div className={cn(CREATE_CHARACTER_MANUAL_GROUP, npcOnly && "sm:grid-cols-1")}>
+              {!npcOnly ? (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  aria-label={t("createCharacterPlayerAriaLabel")}
+                  className={CREATE_CHARACTER_PLAYER_BUTTON}
+                  onClick={() => handleSelectType("players")}>
+                  <User aria-hidden="true" />
+                  {t("playerCharacter")}
+                </Button>
+              ) : null}
+              <Button
+                type="button"
+                variant="secondary"
+                aria-label={t("createCharacterNpcAriaLabel")}
+                className={CREATE_CHARACTER_NPC_BUTTON}
+                onClick={() => handleSelectType("npcs")}>
+                <Bot aria-hidden="true" />
+                {t("npcCharacter")}
+              </Button>
+            </div>
           </div>
 
           <div className="flex items-center gap-3">

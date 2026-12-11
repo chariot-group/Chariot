@@ -7,15 +7,7 @@ import { Character as GroupCharacter, Group } from "@/types/campaign";
 import Link from "next/link";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { selectSelectedCampaignId } from "@/store/slices/campaignContextSlice";
-import {
-  addCharacterToGroup,
-  addGroupToStore,
-  removeCharacterFromGroup,
-  selectActiveGroupsHasMore,
-  selectActiveGroupsTotal,
-  selectArchivedGroupsHasMore,
-  selectArchivedGroupsTotal,
-} from "@/store/slices/groupSlice";
+import { addCharacterToGroup, addGroupToStore, removeCharacterFromGroup } from "@/store/slices/groupSlice";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useSidebar } from "@/components/ui/sidebar";
@@ -49,7 +41,6 @@ import CharacterService from "@/services/CharacterService";
 import GroupService from "@/services/GroupService";
 import { moveCharacterToGroup } from "@/lib/moveCharacterToGroup";
 import { showToast } from "@/lib/toast";
-import { canMoveCharacterToAnotherGroup } from "@/lib/canMoveCharacterToAnotherGroup";
 import { buildSequentialCopyNames, characterDisplayName } from "@/lib/duplicateName";
 import { truncateForToast } from "@/lib/truncateForSidebarMenuLabel";
 import {
@@ -88,8 +79,6 @@ interface GroupListProps {
   onArchiveGroup: (groupId: string) => Promise<void>;
   onUnarchiveGroup: (groupId: string) => Promise<void>;
   onDeleteGroup: (groupId: string) => Promise<void>;
-  loadedActiveGroupIds: string[];
-  loadedArchivedGroupIds: string[];
   onRefreshGroups: () => Promise<void>;
 }
 
@@ -142,18 +131,12 @@ export default function GroupList({
   onArchiveGroup,
   onUnarchiveGroup,
   onDeleteGroup,
-  loadedActiveGroupIds,
-  loadedArchivedGroupIds,
   onRefreshGroups,
 }: GroupListProps) {
   const t = useTranslations("sidebar");
   const dispatch = useAppDispatch();
   const router = useRouter();
   const selectedCampaignId = useAppSelector(selectSelectedCampaignId);
-  const activeGroupsTotal = useAppSelector(selectActiveGroupsTotal);
-  const activeGroupsHasMore = useAppSelector(selectActiveGroupsHasMore);
-  const archivedGroupsTotal = useAppSelector(selectArchivedGroupsTotal);
-  const archivedGroupsHasMore = useAppSelector(selectArchivedGroupsHasMore);
   const pathname = usePathname();
   const { isMobile, setOpenMobile } = useSidebar();
   const isInSession = useAppSelector(selectIsInSession);
@@ -328,16 +311,17 @@ export default function GroupList({
             companions: deleteCompanionsPreview,
             campaignGroupId: groupId,
           });
-          showToast(
-            t("deletePlayerSuccess", {
-              name: truncateForToast(characterDisplayName(character) || t("unnamedCharacter")),
-            }),
-            "success",
-          );
         } else {
           await CharacterService.deleteCharacter(deletingCharacterId);
           dispatch(removeCharacterFromGroup({ groupId, characterId: deletingCharacterId }));
         }
+        // Players and NPCs alike (FR-sidebar-context-actions — delete toast).
+        showToast(
+          t("deleteCharacterSuccess", {
+            name: truncateForToast(characterDisplayName(character) || t("unnamedCharacter")),
+          }),
+          "success",
+        );
         setCharacterPendingDelete(null);
         navigateAfterGroupCharacterDelete(
           deletingCharacterId,
@@ -686,23 +670,12 @@ export default function GroupList({
         onSelect: () => setCharacterToDuplicate({ character, groupId }),
       });
 
-      if (
-        canMoveCharacterToAnotherGroup({
-          activeGroupsTotal,
-          activeGroupsHasMore,
-          archivedGroupsTotal,
-          archivedGroupsHasMore,
-          loadedActiveGroupIds,
-          loadedArchivedGroupIds,
-          currentGroupId: groupId,
-        })
-      ) {
-        items.push({
-          id: "move",
-          label: t("move"),
-          onSelect: () => setCharacterToMove({ character, groupId }),
-        });
-      }
+      // Always offered: the dialog can create the target group (FR-sidebar-context-actions — Move character).
+      items.push({
+        id: "move",
+        label: t("move"),
+        onSelect: () => setCharacterToMove({ character, groupId }),
+      });
 
       items.push(
         {
@@ -725,16 +698,10 @@ export default function GroupList({
     },
     [
       actionsDisabled,
-      activeGroupsHasMore,
-      activeGroupsTotal,
-      archivedGroupsHasMore,
-      archivedGroupsTotal,
       gmGuestCharacterIds,
       handleAddGmGuestToSession,
       handleRemoveGmGuestFromSession,
       isMobile,
-      loadedActiveGroupIds,
-      loadedArchivedGroupIds,
       requestCharacterPdfExport,
       router,
       selectedCampaignId,

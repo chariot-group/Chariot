@@ -50,19 +50,3 @@ export async function createCharactersFromCodexSelectionsSettled(
 
   return { created, failedCount };
 }
-
-export async function createCharactersFromCodexSelections(
-  selections: CodexCreateSelection[],
-  context: CodexCharacterCreateContext,
-  tZod: Translate,
-): Promise<(Player | NPC)[]> {
-  const zm = makeZodMessages(tZod);
-  const schemas = { player: createPlayerSchema(zm), npc: createNpcSchema(zm) };
-  const created: (Player | NPC)[] = [];
-
-  for (const selection of selections) {
-    created.push(await createOne(selection, context, schemas));
-  }
-
-  return created;
-}

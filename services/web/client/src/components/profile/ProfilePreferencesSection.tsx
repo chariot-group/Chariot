@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import ProfileLocaleSelectImmediate from "@/components/profile/ProfileLocaleSelectImmediate";
 import ProfileMeasurementUnitSelectImmediate from "@/components/profile/ProfileMeasurementUnitSelectImmediate";
-import ProfileShowBothUnitsCheckbox from "@/components/profile/ProfileShowBothUnitsCheckbox";
+import ProfileShowBothUnitsSwitch from "@/components/profile/ProfileShowBothUnitsSwitch";
 import ProfileNewsletterSwitch from "@/components/profile/ProfileNewsletterSwitch";
 import ProfileFieldHelpSwitch from "@/components/profile/ProfileFieldHelpSwitch";
 import ProfileThemeSelect from "@/components/profile/ProfileThemeSelect";
@@ -46,7 +46,7 @@ export default function ProfilePreferencesSection({ onViewReleaseNotes }: Profil
           <ProfileLocaleSelectImmediate />
           <ProfileThemeSelect />
           <ProfileMeasurementUnitSelectImmediate />
-          <ProfileShowBothUnitsCheckbox />
+          <ProfileShowBothUnitsSwitch />
         </div>
 
         {/* Newsletter consent (FR-profile-gdpr) and field help display (FR-character-field-help), side
@@ -95,15 +95,16 @@ export default function ProfilePreferencesSection({ onViewReleaseNotes }: Profil
               )}
             </div>
             <div className="flex items-center gap-2">
-              <Checkbox
+              {/* A preference applied at once: switch, like the other preferences (FR-frontend-button-system). */}
+              <Switch
                 id="mute-release-notes"
                 checked={muted}
-                onCheckedChange={(val) => handleMuteChange(val === true)}
+                onCheckedChange={(val) => handleMuteChange(val)}
                 aria-label={t("releaseNotes.muteAriaLabel")}
               />
               <Label
                 htmlFor="mute-release-notes"
-                className="text-xs text-white/50 cursor-pointer select-none">
+                className="text-sm font-medium cursor-pointer select-none">
                 {t("releaseNotes.muteLabel")}
               </Label>
             </div>

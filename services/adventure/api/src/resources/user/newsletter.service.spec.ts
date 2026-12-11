@@ -101,14 +101,13 @@ describe('NewsletterService', () => {
     expect(feedbackModel.create).not.toHaveBeenCalled();
   });
 
-  it('edge: an opt-out without reasons is accepted and stored with empty reasons', async () => {
-    await service.updateSubscription(keycloakId, { optIn: false });
-
-    expect(feedbackModel.create).toHaveBeenCalledWith({
-      keycloakId,
-      reasons: [],
-      comment: null,
-    });
+  it('failure: an opt-out without any reason is refused before any write', async () => {
+    await expect(
+      service.updateSubscription(keycloakId, { optIn: false }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(keycloakService.updateUserAttributes).not.toHaveBeenCalled();
+    expect(user.save).not.toHaveBeenCalled();
+    expect(feedbackModel.create).not.toHaveBeenCalled();
   });
 
   it('edge: an unchanged value writes nothing and keeps the date', async () => {
@@ -138,7 +137,10 @@ describe('NewsletterService', () => {
     );
 
     await expect(
-      service.updateSubscription(keycloakId, { optIn: false }),
+      service.updateSubscription(keycloakId, {
+        optIn: false,
+        reasons: ['not-relevant'],
+      }),
     ).rejects.toThrow('keycloak down');
     expect(user.save).not.toHaveBeenCalled();
     expect(user.newsletterOptIn).toBe(true);

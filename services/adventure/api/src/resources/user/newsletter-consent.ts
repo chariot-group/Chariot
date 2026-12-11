@@ -73,9 +73,9 @@ export interface UnsubscribeFeedback {
 }
 
 /**
- * Checks the optional opt-out feedback and returns it normalized (deduplicated reasons, trimmed
- * comment), or the reason it is refused. Feedback is only accepted with an opt-out; « other »
- * needs a comment and a comment needs « other ».
+ * Checks the opt-out feedback and returns it normalized (deduplicated reasons, trimmed comment),
+ * or the reason it is refused. Feedback is only accepted with an opt-out, which needs at least one
+ * reason; « other » needs a comment and a comment needs « other ».
  */
 export function parseUnsubscribeFeedback(
   request: NewsletterChangeRequest,
@@ -87,6 +87,9 @@ export function parseUnsubscribeFeedback(
     return reasons.length > 0 || comment
       ? { error: 'Unsubscribe reasons are only accepted when opting out' }
       : { feedback: { reasons: [], comment: null } };
+  }
+  if (reasons.length === 0) {
+    return { error: 'At least one unsubscribe reason is required' };
   }
   const unknown = reasons.filter(
     (reason) =>

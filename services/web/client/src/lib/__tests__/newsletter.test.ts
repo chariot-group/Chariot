@@ -9,11 +9,22 @@ describe("buildNewsletterUnsubscribe", () => {
     });
   });
 
-  it("edge: confirming without any reason is allowed; a leftover text is dropped once « other » is unticked", () => {
-    expect(buildNewsletterUnsubscribe([], "")).toEqual({ payload: { optIn: false, reasons: [] } });
+  it("edge: a leftover text is dropped once « other » is unticked", () => {
     expect(buildNewsletterUnsubscribe(["not-relevant"], "texte oublié")).toEqual({
       payload: { optIn: false, reasons: ["not-relevant"] },
     });
+  });
+
+  it("failure: no reason ticked blocks confirmation (FR-profile-gdpr, decision 2026-12-10)", () => {
+    expect(buildNewsletterUnsubscribe([], "")).toEqual({ error: "reasonRequired" });
+    expect(buildNewsletterUnsubscribe([], "texte sans motif")).toEqual({ error: "reasonRequired" });
+  });
+
+  it("guard: the dialog keeps Confirm disabled until a reason is ticked and explains why", async () => {
+    const { readFileSync } = await import("node:fs");
+    const dialog = readFileSync(`${process.cwd()}/src/components/profile/NewsletterUnsubscribeDialog.tsx`, "utf8");
+    expect(dialog).toContain("disabled={isSubmitting || !hasReason}");
+    expect(dialog).toContain("aria-describedby={reasonsHintId}");
   });
 
   it("failure: « other » with an empty or too long text blocks confirmation", () => {

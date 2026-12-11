@@ -83,13 +83,17 @@ describe('parseUnsubscribeFeedback', () => {
     });
   });
 
-  it('edge: no reason at all is a valid opt-out', () => {
-    expect(parseUnsubscribeFeedback({ optIn: false })).toEqual({
-      feedback: { reasons: [], comment: null },
+  it('edge: a single reason without comment is a valid opt-out', () => {
+    expect(
+      parseUnsubscribeFeedback({ optIn: false, reasons: ['too-many-emails'] }),
+    ).toEqual({
+      feedback: { reasons: ['too-many-emails'], comment: null },
     });
   });
 
   it.each([
+    [{ optIn: false }],
+    [{ optIn: false, reasons: [] }],
     [{ optIn: false, reasons: ['spam'] }],
     [{ optIn: false, reasons: ['other'] }],
     [{ optIn: false, reasons: ['other'], comment: '   ' }],
