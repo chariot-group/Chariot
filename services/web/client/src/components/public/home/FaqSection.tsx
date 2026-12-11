@@ -13,6 +13,16 @@ import { SectionAccent } from "@/components/public/home/publicTones";
 import { HOME_FAQ_ITEMS } from "@/content/public/homeFaq";
 import { PUBLIC_CONTAINER_CLASS } from "@/components/public/layout/publicContainer";
 
+/** Section tone (green), carried by the open question's chevron and bar and by the contact icon (design.md §2.5). */
+const FAQ_TONE_TEXT = "text-green";
+
+/** Short bar on the left of the open question, in the section tone; hidden while closed. */
+const FAQ_ITEM_CLASS =
+  "relative border-b pl-4 before:absolute before:left-0 before:top-4 before:h-5 before:w-1 before:rounded-full before:bg-transparent before:transition-colors data-[state=open]:before:bg-green";
+
+/** Chevron of the open question in the section tone. */
+const FAQ_TRIGGER_CLASS = "[&[data-state=open]>svg]:text-green";
+
 export function FaqSection() {
   const t = useTranslations("public.faq");
   const [openItems, setOpenItems] = useState<string[]>([]);
@@ -54,8 +64,8 @@ export function FaqSection() {
               <AccordionItem
                 key={question}
                 value={question}
-                className="border-b">
-                <AccordionTrigger>{t(question)}</AccordionTrigger>
+                className={FAQ_ITEM_CLASS}>
+                <AccordionTrigger className={FAQ_TRIGGER_CLASS}>{t(question)}</AccordionTrigger>
                 <AccordionContent>{t(answer)}</AccordionContent>
               </AccordionItem>
             ))}
@@ -75,6 +85,7 @@ export function FaqSection() {
                 <Send
                   size={15}
                   aria-hidden="true"
+                  className={FAQ_TONE_TEXT}
                 />
                 {t("contactCta")}
               </Link>

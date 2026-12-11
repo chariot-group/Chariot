@@ -8,7 +8,6 @@ import Link from "next/link";
 import { scrollToSection } from "@/lib/public/global.util";
 import { appHomeHref, loginHref, registerHref } from "@/lib/public/authLinks";
 import { useSignedInHint } from "@/hooks/public/useSignedInHint";
-import type { Locale } from "@/i18n/request";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Coins, LayoutGrid, MenuIcon, Tag, type LucideIcon } from "lucide-react";

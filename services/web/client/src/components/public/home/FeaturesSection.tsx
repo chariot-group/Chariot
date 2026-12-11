@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { AssetSlot } from "@/components/public/home/AssetSlot";
 import { ShowcaseBrowserFrame, ShowcaseMiniBrowserFrame } from "@/components/public/home/ShowcaseBrowserFrame";
 import { PUBLIC_SECTION_SURFACE_CLASS, publicCardClass } from "@/components/public/PublicCard";
-import { SectionAccent, TONE_FILL, type PublicTone } from "@/components/public/home/publicTones";
+import { SectionAccent, TONE_FILL, TONE_ON_FILL, type PublicTone } from "@/components/public/home/publicTones";
 import { Button } from "@/components/ui/button";
 import {
   SHOWCASE_ASSETS,
@@ -155,7 +155,7 @@ export function FeaturesSection({ initialIndex = 0 }: { initialIndex?: number })
                       "relative flex shrink-0 items-center border-l-[0.5px] border-frame px-3 py-1.5 transition-colors cursor-pointer first:border-l-0 sm:px-4",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
                       isSelected
-                        ? cn(TONE_FILL[tone], "text-on-accent")
+                        ? cn(TONE_FILL[tone], TONE_ON_FILL[tone])
                         : "bg-transparent text-white hover:bg-white/10",
                     )}>
                     <span className="whitespace-nowrap text-sm font-medium">{t(`${key}.title`)}</span>

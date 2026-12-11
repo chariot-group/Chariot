@@ -2689,7 +2689,7 @@
       "registration": "Créer mon compte",
       "myAccount": "Mon espace",
       "packs": "Voir les packs",
-      "builderTitle": "Ton prochain personnage t’attend",
+      "builderTitle": "Ton <accent>prochain personnage</accent> t’attend",
       "builderDescription": "Crée ta fiche gratuitement, télécharge-la en PDF et retrouve-la sur Chariot quand tu veux.",
       "builderCta": "Créer ma fiche"
     },

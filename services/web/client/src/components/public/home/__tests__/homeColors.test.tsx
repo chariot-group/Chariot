@@ -7,9 +7,12 @@ import { PersonaSection } from "@/components/public/home/PersonaSection";
 import { FeaturesSection } from "@/components/public/home/FeaturesSection";
 import { CredibilityStrip } from "@/components/public/home/CredibilityStrip";
 import { FaqSection } from "@/components/public/home/FaqSection";
+import { FinalCtaSection } from "@/components/public/home/FinalCtaSection";
+import { LatestReleaseSection } from "@/components/public/home/LatestReleaseSection";
+import { PacksSection } from "@/components/public/home/PacksSection";
 import { HowWheelsSection } from "@/components/public/home/HowWheelsSection";
 import { PUBLIC_CONTAINER_CLASS } from "@/components/public/layout/publicContainer";
-import { SectionAccent, TONE_FILL } from "@/components/public/home/publicTones";
+import { SectionAccent, TONE_FILL, TONE_ON_FILL } from "@/components/public/home/publicTones";
 import fr from "@/../messages/fr.json";
 import en from "@/../messages/en.json";
 import es from "@/../messages/es.json";
@@ -36,12 +39,29 @@ describe("public home colors (docs/design.md §2.5, FR-public-site)", () => {
     ]);
     // Same joined tab panel as the character sheet tabs: the selected tab is filled with its color.
     expect(features).toContain("rounded-[13px] border-[0.5px] border-frame bg-card");
-    expect(features).toMatch(/aria-selected="true"[^>]*data-tone="violet"[^>]*class="[^"]*bg-primary text-on-accent/);
+    // The violet tab keeps white text: black on violet is 3.6:1 in dark (2026-12-11).
+    expect(features).toMatch(
+      /aria-selected="true"[^>]*data-tone="violet"[^>]*class="[^"]*bg-primary text-primary-foreground/,
+    );
     expect(features).not.toContain('data-testid="feature-dot"');
     expect(features).not.toContain('data-testid="feature-number"');
     // No icon tile anywhere in the section (design.md §2.5, 2026-12-10).
     expect(features).not.toMatch(/bg-(primary|blue|green|red|pink|yellow)\/15/);
     expect(features).not.toContain('<svg class="lucide lucide-check');
+  });
+
+  it("edge: text on a tone fill stays readable — white on violet, on-accent on the domain colors", () => {
+    expect(TONE_ON_FILL.violet).toBe("text-primary-foreground");
+    for (const tone of ["blue", "green", "red", "pink", "yellow"] as const) {
+      expect(TONE_ON_FILL[tone]).toBe("text-on-accent");
+    }
+  });
+
+  it("guard: the selected violet tab never carries black on-accent text", () => {
+    const features = render(<FeaturesSection />);
+    const violet = features.match(/<button[^>]*data-tone="violet"[^>]*>/)?.[0] ?? "";
+    expect(violet).toContain('aria-selected="true"');
+    expect(violet).not.toContain("text-on-accent");
   });
 
   it("edge: the GM / Player switch keeps its icon colors whether selected or not, in the features tab pill", () => {
@@ -96,6 +116,7 @@ describe("public home colors (docs/design.md §2.5, FR-public-site)", () => {
     expect(points).toContain("rounded-[24px]");
     expect(points).toContain("bg-gray-middle-light");
     expect(points).not.toMatch(/\bborder\b/);
+    // The FAQ sits on `card`: its contact card is one step above, on `gray-middle-light`.
     expect(render(<FaqSection />)).toMatch(/data-slot="card"[^>]*bg-gray-middle-light/);
   });
 
@@ -137,8 +158,63 @@ describe("public home colors (docs/design.md §2.5, FR-public-site)", () => {
     const html = renderToStaticMarkup(<SectionAccent tone="yellow" />);
     expect(html).toContain('aria-hidden="true"');
     expect(html).toContain("bg-yellow");
-    for (const map of [TONE_FILL]) {
+    for (const map of [TONE_FILL, TONE_ON_FILL]) {
       expect(Object.values(map).join(" ")).not.toMatch(/#|rgb|\[/);
     }
+  });
+});
+
+describe("public home end of page (FR-public-site — Home page, sections 6 to 8, 2026-12-11)", () => {
+  const sectionSurface = (html: string) => html.match(/<section[^>]*class="[^"]*\b(bg-background|bg-card)\b/)?.[1];
+
+  it("nominal: pricing joins « Payez uniquement lorsque vous jouez » on `card`, its cards one step above", () => {
+    const html = render(<PacksSection onCheckout={() => {}} />);
+    expect(sectionSurface(html)).toBe("bg-card");
+    expect(sectionSurface(render(<HowWheelsSection />))).toBe("bg-card");
+    expect(html).toMatch(/rounded-\[24px\] text-card-foreground shadow-sm bg-gray-middle-light/);
+  });
+
+  it("nominal: the last sections alternate their surface, the final call to action standing apart from the footer", () => {
+    expect(sectionSurface(render(<LatestReleaseSection locale="fr" />))).toBe("bg-background");
+    expect(sectionSurface(render(<FaqSection />))).toBe("bg-card");
+    // Never the footer surface (`bg-card`): the last section must not read as part of the footer.
+    expect(sectionSurface(render(<FinalCtaSection />))).toBe("bg-background");
+  });
+
+  it("nominal: the final call to action sits on its section without card, a few title words in violet, with both buttons", () => {
+    const html = render(<FinalCtaSection />);
+    expect(html).not.toContain('data-slot="card"');
+    expect(html).toContain('<span class="text-primary-light">prochain personnage</span>');
+    expect(html).not.toContain("&lt;accent&gt;");
+    expect(html).toContain('data-variant="primary"');
+    expect(html).toContain('data-variant="secondary"');
+    expect(html).toContain(PUBLIC_CONTAINER_CLASS);
+  });
+
+  it("edge: every locale highlights its accent words in the final call to action title", () => {
+    for (const messages of [fr, en, es]) {
+      expect(messages.public.finalCta.builderTitle).toMatch(/^[^<]*<accent>[^<]+<\/accent>[^<]*$/);
+    }
+  });
+
+  it("edge: the release notes viewer follows its background section, its note card one step above (card)", () => {
+    const html = render(<LatestReleaseSection locale="fr" />);
+    expect(html).toMatch(/aria-current="true"[^>]*class="[^"]*bg-card/);
+    expect(html).toMatch(/rounded-\[24px\] text-card-foreground shadow-sm bg-card/);
+    expect(html).not.toContain("bg-gray-middle-light");
+  });
+
+  it("edge: the open FAQ question carries the section tone on its chevron and bar, the contact icon too", () => {
+    const html = render(<FaqSection />);
+    expect(html).toContain("data-[state=open]:before:bg-green");
+    expect(html).toContain("[&amp;[data-state=open]&gt;svg]:text-green");
+    expect(html).toMatch(/<svg[^>]*lucide-send[^>]*text-green/);
+    // Color is decoration: question text stays neutral.
+    expect(html).not.toMatch(/data-slot="accordion-trigger"[^>]*class="[^"]*(?<!svg\]:)text-green/);
+  });
+
+  it("guard: no violet fill, dark gradient nor translucent white text in the final call to action", () => {
+    const html = render(<FinalCtaSection />);
+    expect(html).not.toMatch(/bg-primary[\s"]|bg-linear-to|from-background|text-white\/\d/);
   });
 });

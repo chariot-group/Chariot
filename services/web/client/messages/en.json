@@ -2685,7 +2685,7 @@
       "registration": "Create my account",
       "myAccount": "My account",
       "packs": "View packs",
-      "builderTitle": "Your next character is waiting",
+      "builderTitle": "Your <accent>next character</accent> is waiting",
       "builderDescription": "Create your sheet for free, download it as a PDF and find it again on Chariot whenever you want.",
       "builderCta": "Create my sheet"
     },

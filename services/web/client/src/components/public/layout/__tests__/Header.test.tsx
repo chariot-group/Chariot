@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -54,7 +55,7 @@ const renderMenu = () =>
       label={fr.public.header.menu}
       items={MENU_ITEMS}
       onSelect={() => {}}>
-      <a href="/fr/welcome">footer</a>
+      <Link href="/fr/welcome">footer</Link>
     </MobileMenuNav>,
   );
 

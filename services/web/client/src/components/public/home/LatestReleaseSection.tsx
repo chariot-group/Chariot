@@ -5,6 +5,7 @@ import { SectionAccent } from "@/components/public/home/publicTones";
 import { ReleaseNotesViewer } from "@/components/releaseNotes/ReleaseNotesViewer";
 import { PUBLIC_CONTAINER_CLASS } from "@/components/public/layout/publicContainer";
 import { cn } from "@/lib/utils";
+import { PUBLIC_SECTION_SURFACE_CLASS } from "@/components/public/PublicCard";
 
 /** Most recent release note (by date), or `undefined` when there is none. */
 export function latestReleaseNote(notes = ALL_RELEASE_NOTES) {
@@ -38,7 +39,7 @@ export function LatestReleaseSection({
       id="whats-new"
       data-analytics-section="whats-new"
       aria-labelledby="whats-new-title"
-      className="py-12 md:py-16 lg:py-20">
+      className={cn("py-12 md:py-16 lg:py-20", PUBLIC_SECTION_SURFACE_CLASS.background)}>
       <div className={cn(PUBLIC_CONTAINER_CLASS, "flex flex-col gap-6 md:gap-8")}>
         <div className="flex flex-col gap-3">
           <h2

@@ -2685,7 +2685,7 @@
       "registration": "Crear mi cuenta",
       "myAccount": "Mi espacio",
       "packs": "Ver paquetes",
-      "builderTitle": "Tu próximo personaje te espera",
+      "builderTitle": "Tu <accent>próximo personaje</accent> te espera",
       "builderDescription": "Crea tu hoja gratis, descárgala en PDF y encuéntrala en Chariot cuando quieras.",
       "builderCta": "Crear mi hoja"
     },

@@ -5,12 +5,11 @@ import { Star } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useMessages, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import Token from "@public/assets/token.svg";
 import PaymentService from "@/services/public/payment.service";
 import { ChariotProduct, Products } from "@/types/publicPayment.type";
 import { cn } from "@/lib/utils";
-import { publicCardClass } from "@/components/public/PublicCard";
+import { PUBLIC_SECTION_SURFACE_CLASS, PublicCard, publicCardClass } from "@/components/public/PublicCard";
 import { SectionAccent } from "@/components/public/home/publicTones";
 import { PUBLIC_CONTAINER_CLASS } from "@/components/public/layout/publicContainer";
 
@@ -78,7 +77,7 @@ function FreeWheelOffer() {
   const t = useTranslations("public.packsSection");
 
   return (
-    <div className={cn("overflow-hidden", publicCardClass())}>
+    <div className={cn("overflow-hidden", publicCardClass("card"))}>
       <div className="flex w-full items-center gap-3 px-5 py-3 md:px-6 md:py-3.5">
         <Image
           src={Token}
@@ -112,7 +111,9 @@ function PricingCard({ product, isRecommended, referenceUnitAmount, onCheckout, 
   const discountPercent = computeDiscountPercent(unitAmount, wheelCount, referenceUnitAmount);
 
   return (
-    <Card className="relative flex h-full flex-col gap-0 p-8 md:p-10 min-h-[420px] md:min-h-[460px]">
+    <PublicCard
+      surface="card"
+      className="relative flex h-full flex-col gap-0 p-8 md:p-10 min-h-[420px] md:min-h-[460px]">
       {isRecommended && (
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground whitespace-nowrap">
           <Star
@@ -186,7 +187,7 @@ function PricingCard({ product, isRecommended, referenceUnitAmount, onCheckout, 
           {t("cta")}
         </Button>
       </div>
-    </Card>
+    </PublicCard>
   );
 }
 
@@ -230,7 +231,7 @@ export function PacksSection({ onCheckout }: PacksSectionProps) {
       id="packs"
       data-analytics-section="packs"
       aria-labelledby="packs-title"
-      className="py-12 md:py-16">
+      className={cn("py-12 md:py-16", PUBLIC_SECTION_SURFACE_CLASS.card)}>
       <div className={cn(PUBLIC_CONTAINER_CLASS, "flex flex-col gap-8 md:gap-10")}>
         <div className="flex flex-col gap-2 reveal">
           <h2
@@ -280,7 +281,9 @@ export function PacksSection({ onCheckout }: PacksSectionProps) {
           )}
 
           {unit && (
-            <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 md:p-6">
+            <PublicCard
+              surface="card"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 md:p-6">
               <div className="flex flex-col gap-1">
                 <h3 className="text-base md:text-lg font-semibold text-white">{t("packs.custom.title")}</h3>
                 <p className="text-sm text-white/70">{t("packs.custom.description")}</p>
@@ -298,7 +301,7 @@ export function PacksSection({ onCheckout }: PacksSectionProps) {
                   </span>
                 )}
               </div>
-            </Card>
+            </PublicCard>
           )}
         </div>
       </div>
