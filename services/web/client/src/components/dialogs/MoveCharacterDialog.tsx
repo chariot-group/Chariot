@@ -11,11 +11,19 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { SearchableSelect, type SearchableSelectOption } from "@/components/ui/searchable-select";
-import { Loader2 } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { NameLabelField } from "@/components/dialogs/NameLabelField";
+import { Loader2, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Group } from "@/types/campaign";
 import { moveCharacterToGroup } from "@/lib/moveCharacterToGroup";
+import {
+  MOVE_NEW_GROUP_VALUE,
+  moveCharacterToNewOrExistingGroup,
+  resolveMoveTarget,
+} from "@/lib/moveCharacterToNewOrExistingGroup";
+import { isNameLabelValidationError } from "@/lib/nameLabel";
+import { showToast } from "@/lib/toast";
 import GroupService from "@/services/GroupService";
 
 interface MoveCharacterDialogProps {
@@ -56,15 +64,6 @@ export async function fetchMoveTargetGroups(campaignId: string): Promise<MoveTar
   ]);
 }
 
-export function buildMoveGroupOptions(groups: MoveTargetGroup[], archivedBadgeLabel: string): SearchableSelectOption[] {
-  return groups.map((group) => ({
-    value: group._id,
-    label: group.label,
-    description: group.isArchived ? archivedBadgeLabel : undefined,
-    inputLabel: group.isArchived ? `${group.label} (${archivedBadgeLabel})` : group.label,
-  }));
-}
-
 export function MoveCharacterDialog({
   character,
   campaignId,
@@ -79,15 +78,23 @@ export function MoveCharacterDialog({
   const [targetGroups, setTargetGroups] = React.useState<MoveTargetGroup[]>([]);
   const [isLoadingGroups, setIsLoadingGroups] = React.useState(false);
   const [selectedGroupId, setSelectedGroupId] = React.useState<string | null>(null);
+  const [newGroupName, setNewGroupName] = React.useState("");
+  const [newGroupNameServerError, setNewGroupNameServerError] = React.useState(false);
   const [isMoving, setIsMoving] = React.useState(false);
 
   const availableGroups = React.useMemo(
     () => filterMoveTargetGroups(targetGroups, currentGroupId),
     [currentGroupId, targetGroups],
   );
+  const hasOtherGroups = availableGroups.length > 0;
+  // No other group, or « Créer un groupe » chosen: the GM names the new group (FR-sidebar-context-actions).
+  const createsGroup = !isLoadingGroups && (!hasOtherGroups || selectedGroupId === MOVE_NEW_GROUP_VALUE);
+  const moveTarget = resolveMoveTarget({ selectedValue: selectedGroupId, hasOtherGroups, newGroupName });
 
   React.useEffect(() => {
-    if (!open || !campaignId) {
+    // Keep the loaded groups while the dialog fades out: clearing them would flash the « no other group » state.
+    if (!open) return;
+    if (!campaignId) {
       setTargetGroups([]);
       return;
     }
@@ -121,20 +128,51 @@ export function MoveCharacterDialog({
   React.useEffect(() => {
     if (open) {
       setSelectedGroupId(null);
+      setNewGroupName("");
+      setNewGroupNameServerError(false);
     }
   }, [open]);
 
   const handleMove = async () => {
-    if (!character || !selectedGroupId || isMoving) return;
+    if (!character || !campaignId || isMoving) return;
+    if (!moveTarget) {
+      if (createsGroup && !newGroupName.trim()) showToast(tCommon("errors.groupNameRequired"), "error");
+      return;
+    }
 
     setIsMoving(true);
     try {
-      await moveCharacterToGroup(character._id, currentGroupId, selectedGroupId);
-      await onMovedToGroup?.(selectedGroupId);
+      const result = await moveCharacterToNewOrExistingGroup({
+        target: moveTarget,
+        createGroup: (label) => GroupService.createGroup(campaignId, { label }),
+        move: (targetGroupId) => moveCharacterToGroup(character._id, currentGroupId, targetGroupId),
+      });
+
+      if (result.status === "createFailed") {
+        console.error("Error creating group for move:", result.error);
+        if (isNameLabelValidationError(result.error)) {
+          setNewGroupNameServerError(true);
+        } else {
+          showToast(tCommon("errors.groupCreationFailed"), "error");
+        }
+        return;
+      }
+
+      if (result.status === "moveFailed") {
+        console.error("Error moving character:", result.error);
+        showToast(t("moveCharacterFailed"), "error");
+        // The new group was created: show it in the sidebar and let the GM pick it again.
+        if (result.createdGroup) {
+          await onMoved?.();
+          setTargetGroups(await fetchMoveTargetGroups(campaignId).catch(() => []));
+          setSelectedGroupId(result.targetGroupId);
+        }
+        return;
+      }
+
+      await onMovedToGroup?.(result.targetGroupId);
       await onMoved?.();
       onOpenChange(false);
-    } catch (error) {
-      console.error("Error moving character:", error);
     } finally {
       setIsMoving(false);
     }
@@ -142,23 +180,18 @@ export function MoveCharacterDialog({
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     const target = event.target;
-    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
-      return;
-    }
+    if (target instanceof HTMLTextAreaElement) return;
+    // The open select list handles its own Enter.
+    if (target instanceof HTMLElement && target.closest("[role='listbox']")) return;
 
-    if (event.key === "Enter" && !isMoving && !isLoadingGroups && selectedGroupId) {
+    if (event.key === "Enter" && !isMoving && !isLoadingGroups && moveTarget) {
       event.preventDefault();
       void handleMove();
     }
   };
 
-  const groupOptions = React.useMemo(
-    () => buildMoveGroupOptions(availableGroups, t("moveCharacterArchivedGroupBadge")),
-    [availableGroups, t],
-  );
-
   const moveGroupSelectId = React.useId();
-  const moveGroupLabelId = `${moveGroupSelectId}-label`;
+  const newGroupNameId = React.useId();
 
   const displayName =
     [character?.firstname, character?.lastname]
@@ -190,26 +223,75 @@ export function MoveCharacterDialog({
               aria-hidden
             />
           </div>
-        ) : availableGroups.length === 0 ? (
-          <p className="text-sm text-white/60">{t("moveCharacterNoTargetGroups")}</p>
         ) : (
-          <div className="grid gap-2 py-2">
-            <Label
-              id={moveGroupLabelId}
-              htmlFor={moveGroupSelectId}>
-              {t("moveCharacterSelectGroup")}
-            </Label>
-            <SearchableSelect
-              id={moveGroupSelectId}
-              aria-labelledby={moveGroupLabelId}
-              value={selectedGroupId}
-              onChange={setSelectedGroupId}
-              options={groupOptions}
-              placeholder={t("moveCharacterSelectGroup")}
-              searchPlaceholder={t("moveCharacterSearchGroupPlaceholder")}
-              emptyText={t("moveCharacterNoSearchResult")}
-              disabled={isMoving}
-            />
+          <div className="grid gap-4 py-2">
+            {hasOtherGroups ? (
+              <div className="grid gap-2">
+                <Label htmlFor={moveGroupSelectId}>{t("moveCharacterSelectGroup")}</Label>
+                <Select
+                  value={selectedGroupId ?? undefined}
+                  onValueChange={(value) => {
+                    setSelectedGroupId(value);
+                    setNewGroupNameServerError(false);
+                  }}
+                  disabled={isMoving}>
+                  <SelectTrigger
+                    id={moveGroupSelectId}
+                    className="w-full">
+                    <SelectValue placeholder={t("moveCharacterSelectGroupPlaceholder")} />
+                  </SelectTrigger>
+                  <SelectContent
+                    position="popper"
+                    className="w-(--radix-select-trigger-width)">
+                    {availableGroups.map((group) => (
+                      <SelectItem
+                        key={group._id}
+                        value={group._id}
+                        textValue={group.label}>
+                        <span className="flex min-w-0 items-center gap-2">
+                          <span className="truncate">{group.label}</span>
+                          {group.isArchived ? (
+                            <span className="shrink-0 rounded-[8px] bg-white/10 px-1.5 py-0.5 text-xs text-white/60">
+                              {t("moveCharacterArchivedGroupBadge")}
+                            </span>
+                          ) : null}
+                        </span>
+                      </SelectItem>
+                    ))}
+                    <SelectSeparator />
+                    <SelectItem
+                      value={MOVE_NEW_GROUP_VALUE}
+                      textValue={t("moveCharacterCreateGroupOption")}>
+                      <span className="flex items-center gap-2">
+                        <Plus
+                          className="size-4"
+                          aria-hidden
+                        />
+                        {t("moveCharacterCreateGroupOption")}
+                      </span>
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            ) : (
+              <p className="text-sm text-white/60">{t("moveCharacterNoTargetGroups")}</p>
+            )}
+
+            {createsGroup ? (
+              <NameLabelField
+                id={newGroupNameId}
+                label={t("moveCharacterNewGroupName")}
+                placeholder={t("groupNamePlaceholder")}
+                value={newGroupName}
+                onChange={(value) => {
+                  setNewGroupName(value);
+                  setNewGroupNameServerError(false);
+                }}
+                disabled={isMoving}
+                autoFocus
+                serverError={newGroupNameServerError}
+              />
+            ) : null}
           </div>
         )}
 
@@ -223,7 +305,7 @@ export function MoveCharacterDialog({
           </Button>
           <Button
             type="button"
-            disabled={isMoving || isLoadingGroups || !selectedGroupId || availableGroups.length === 0}
+            disabled={isMoving || isLoadingGroups || !moveTarget}
             onClick={() => void handleMove()}>
             {isMoving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {t("moveCharacterConfirm")}

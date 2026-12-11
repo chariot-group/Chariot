@@ -163,12 +163,17 @@ When adding a rule:
 
 **Context Mode Management**:
 
-- Context is **NOT** determined by URL patterns or prefixes
+- Context is **NOT** determined by URL patterns or prefixes, except for the space-owned routes below (decision 2026-12-10, #1537)
 - Context mode (Player/GM) is stored in `userSlice.contextMode`
 - Context switch triggered by a navbar button that dispatches Redux action
 - Each route in the application is inherently either Player-accessible or GM-accessible (but without URL indication)
 - Keycloak roles must validate context authorization before allowing mode switch
 - Context mode persists across route changes until explicitly toggled
+- **Space-owned routes**: a route that can only belong to one space sets the mode when it is displayed (link, browser back / forward, deep link, reload), so a sheet is never shown under the other space's sidebar:
+  - `/{locale}/campaigns/...` → GM
+  - `/{locale}/characters/{id}` without `sessionCode` → Player (with `sessionCode` it is a session view of the GM and keeps the current mode)
+  - Every other route (welcome, profile, sessions, creation pages…) is neutral and keeps the current mode
+- **Space change announcement**: every change of mode shows the same info toast « Vous êtes maintenant dans l'espace {space} », in both directions (GM → Player via « Joueur », Player → GM by choosing a campaign); choosing another campaign while already GM, or a mode set by a space-owned route on browser back / forward, shows no toast
 
 **Accessibility Requirements**:
 
@@ -208,7 +213,7 @@ When adding a rule:
 
 - Using global variables or React Context for navigation state (Redux is mandatory)
 - Hardcoding user roles or context mode without Keycloak validation
-- Detecting context from URL patterns or prefixes
+- Detecting context from URL patterns or prefixes, outside the space-owned routes above
 - Missing accessibility attributes on interactive elements
 - Client-side only routing without proper SSR handling
 - Using `console.log` in production code (respect FR-logging-system)
@@ -217,6 +222,8 @@ When adding a rule:
 
 - Redux slices unit tests (actions, reducers, selectors with all edge cases)
 - Context mode toggle action and state updates
+- Space-owned routes: nominal (campaign route → GM, player sheet route → Player), edge (browser back from a campaign to a player sheet and the reverse → mode follows the route; session view `?sessionCode=` keeps GM), guard (neutral route keeps the mode)
+- Space change toast: nominal (Player → GM by choosing a campaign shows it), guard (campaign change while GM shows none)
 - Sidebar component rendering in both Player and GM contexts
 - Keyboard navigation and accessibility compliance
 - Focus trap functionality in mobile overlay mode
@@ -1550,7 +1557,7 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - Builds selectable groups from campaign active groups and adds a mandatory virtual group for current session participants
 - Session participants group is always forced in selected groups when it has members
 - GM can:
-  - select/deselect eligible groups
+  - select/deselect eligible groups, through a multi-select whose closed trigger looks like a select (chevron, selected groups summary) and whose open list shows a checkbox per group plus « select all »; no free-text search field is rendered, so opening it on mobile MUST NOT bring up the keyboard (decision 2026-12-10, #1537). The same control is used to pick groups in **add combatants**.
   - expand/collapse groups to inspect members
   - include/exclude members per group
 - Validation is allowed only if:
@@ -1867,6 +1874,14 @@ Keycloak stores every username in lower case. The registration form mirrors it s
   - Keycloak remembers the last received value on its own origin, so later Keycloak pages (and a direct visit to Keycloak) keep it; a missing or invalid value means Dark
   - The theme is applied before the first paint, with the same palette as the app (Keycloak CSS mirrors the `globals.css` tokens, as the PDF themes do)
 
+### Touch devices (mobile, tablet)
+
+- Focusing a text field (input, textarea, number field, search field of a list) MUST NOT zoom the page, in the app and on the Keycloak pages: on touch devices, text fields use at least a 16px font, whatever the component or its local classes
+- Pinch-to-zoom MUST stay available (no `maximum-scale` / `user-scalable=no` in the viewport)
+- Pull to refresh: on a touch device, pulling down the main content while it is scrolled to the top reloads the page, with a visual cue that follows the finger and a threshold before release; below the threshold, releasing does nothing
+  - It is disabled while a character form is in edit mode, while a dialog, sheet or menu is open, and inside the sidebar
+- A select opened by a tap MUST NOT pick the option under the finger at the end of that same tap: the list opens below its field (`popper`) on touch devices
+
 **Prohibitions**:
 
 - Implementing new frontend features without checking documented design conventions first
@@ -1881,6 +1896,8 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - Unit: the Keycloak login and registration URLs carry the current preference as `chariot_theme`; an invalid stored value sends `dark`
 - Manual: Keycloak login, registration and password pages readable in Light; switching the theme in the app then reaching Keycloak shows the new theme
 - Manual: every page readable in Light (text, focus, hover, selection), Dark unchanged
+- Unit (touch): the pull-to-refresh decision reloads only past the threshold, from the top of the content, outside edit mode and dialogs (nominal, below threshold, edit mode guard)
+- Manual (iPhone Safari): focusing a field in the app, the class select and the login page does not zoom; pinch-to-zoom still works; pulling down from the top of a page reloads it; tapping the class select opens the list without picking a class
 
 **References**:
 
@@ -2774,11 +2791,11 @@ Each initiative tracker row carries:
 
 ### Newsletter consent
 
-- **Registration**: the Keycloak registration form shows an optional newsletter checkbox, **unchecked by default**, never required, with a short translated label (fr/en/es) and a link to the privacy policy when the SSO variable `CHARIOT_PRIVACY_POLICY_URL` is set (the Keycloak theme cannot read the web client's `NEXT_PUBLIC_PRIVACY_POLICY_URL`). The choice travels as the Keycloak user attribute `newsletterOptIn` (absent when unchecked). The hint under the label MUST NOT carry an « Optional » mention (the unchecked box already says so); it keeps « you can unsubscribe at any time from your profile ». The checkbox block is aligned with the form fields at every width (the checkbox lines up with the text inside the inputs), placed right under the last field, not centered above the submit button.
+- **Registration**: the Keycloak registration form shows an optional newsletter switch (decision 2026-12-10, #1537: a native checkbox exposed and drawn as a switch, `role="switch"`), **off by default**, never required, with a short translated label (fr/en/es) and a link to the privacy policy when the SSO variable `CHARIOT_PRIVACY_POLICY_URL` is set (the Keycloak theme cannot read the web client's `NEXT_PUBLIC_PRIVACY_POLICY_URL`). The choice travels as the Keycloak user attribute `newsletterOptIn` (absent when unchecked). The hint under the label MUST NOT carry an « Optional » mention (the switch off already says so); it keeps « you can unsubscribe at any time from your profile ». The switch block is aligned with the form fields at every width (the switch lines up with the text inside the inputs), placed right under the last field, not centered above the submit button.
 - **Storage**: consent is stored on the Mongo `User` as `newsletterOptIn` (boolean, default `false`) and `newsletterConsentAt` (date of the last change, `null` if never opted in). It is recorded server-side from the registration choice (the API copies the Keycloak attribute when it creates the Mongo user on first connection), not by the client alone. Existing users read as `false` with no date (schema default, no migration script); they are never opted in implicitly.
 - **Subscribe / unsubscribe from the profile**: the profile **Preferences** card shows a « Receive the newsletter » switch reflecting `newsletterOptIn`, in its own sub-section (« E-mails », divided like the release-notes sub-section) right under the language / units row; it is usable **without entering « Edit profile »**. The profile edit form no longer contains a newsletter checkbox and `PUT /user/me` no longer changes the consent. The switch calls a dedicated endpoint `PUT /user/me/newsletter` (`{ optIn, reasons?, comment? }`). Any change of value updates `newsletterConsentAt` (an unchanged value keeps the date).
   - **Opt in** (off → on): applied immediately, no dialog, success toast.
-  - **Opt out** (on → off): opens a confirmation dialog first; the switch only changes after confirmation. The dialog asks, optionally, why: multiple checkboxes « Too many e-mails » (`too-many-emails`), « Content not relevant » (`not-relevant`), « I never signed up » (`never-subscribed`), « I no longer use Chariot » (`no-longer-using`), « Other (please specify) » (`other`). Ticking « Other » reveals a text field that then becomes required (trimmed, 1–500 characters) and cannot be resized by the user; other reasons need no text. Confirming without any reason is allowed. Cancel / Escape closes the dialog, sends nothing and keeps the subscription.
+  - **Opt out** (on → off): opens a confirmation dialog first; the switch only changes after confirmation. The dialog asks why (decision 2026-12-10, #1537: **at least one reason is required**): multiple checkboxes « Too many e-mails » (`too-many-emails`), « Content not relevant » (`not-relevant`), « I never signed up » (`never-subscribed`), « I no longer use Chariot » (`no-longer-using`), « Other (please specify) » (`other`). Ticking « Other » reveals a text field that then becomes required (trimmed, 1–500 characters) and cannot be resized by the user; other reasons need no text. Confirm stays disabled while no reason is ticked, and a hint under the legend says to pick at least one reason (linked to the group); the API also refuses an opt-out without a reason (400). Cancel / Escape closes the dialog, sends nothing and keeps the subscription.
   - **Feedback history**: each confirmed opt-out stores one entry in a dedicated Mongo collection (user reference, date, reason codes, optional comment), never overwritten. The API validates reason codes against the list above and rejects `other` without a comment, or a comment without `other` (400). Entries are returned by `GET /user/me/newsletter/feedback`, included in the profile data export, and are personal data deleted with the account.
   - **Failure**: if the call fails, the switch keeps its previous value and an error toast is shown; the dialog stays open on an opt-out failure so the user can retry.
 - **Keycloak kept in sync**: every change also writes the Keycloak attribute `newsletterOptIn` (`true` / `false`, other attributes kept) before Mongo; if Keycloak fails, nothing is saved and an error is shown. Mongo stays the source of truth. It is exposed in `GET /user/me` and MUST appear in the profile data export (it is personal data).
@@ -2809,8 +2826,8 @@ Each initiative tracker row carries:
 - Newsletter — edge: registering without touching the box stores `false`; migrated existing users are `false` with no date.
 - Newsletter — failure: the opt-in/out API call fails → switch reverts and an error toast is shown; export JSON contains the newsletter fields.
 - Newsletter profile switch — nominal: off → on subscribes immediately with a toast; on → off opens the dialog, confirming with reasons stores one feedback entry and turns the switch off.
-- Newsletter profile switch — edge: cancelling the dialog sends nothing and keeps the switch on; ticking « Other » with an empty text blocks confirmation; confirming with no reason is accepted.
-- Newsletter API — failure/guard: unknown reason code, `other` without comment, or comment over 500 characters → 400 and nothing saved.
+- Newsletter profile switch — edge: cancelling the dialog sends nothing and keeps the switch on; ticking « Other » with an empty text blocks confirmation; with no reason ticked, Confirm is disabled and sends nothing.
+- Newsletter API — failure/guard: opt-out without any reason, unknown reason code, `other` without comment, or comment over 500 characters → 400 and nothing saved.
 - Registration page: the hint has no « Optional » wording; the newsletter block is aligned with the inputs.
 - E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): export downloads `chariot-profile-YYYY-MM-DD.json` from a fresh `GET /user/me` (account profile fields, no internal auth identifiers at any depth) with a success toast; a failing `GET /user/me` shows `aria-busy` then the error toast, downloads nothing and re-enables the button; "Request all my data" opens a `mailto:` to the privacy contact with the account email and no internal auth identifiers
 - E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): the delete dialog shows its warning; Cancel closes it without any request; Confirm opens a `mailto:` to the privacy contact without internal auth identifiers, and the account stays usable
@@ -3324,6 +3341,7 @@ Each initiative tracker row carries:
 - **Single entry, empty queue**: **« Utiliser ce personnage »** MUST keep the current flow (draft in store → create form).
 - **Non-empty queue**: **« Ajouter la sélection »** MUST create every queued character **directly via the character create API** with the same default mapping as the Codex-prefilled create form (`groups` for the current campaign group when applicable, `[]` in Player space, `linkedPlayerId` when in the Companions create-linked flow), then close the dialog **without** opening intermediate create forms.
 - Mixed NPC and Player entries in one batch MUST be allowed when the entity-type filter allows both.
+- **Quantity** (decision 2026-12-10, #1537): each queued **monster** entry MUST expose a quantity (integer, 1 to 20, default 1) in the queue list. Batch creation creates that many NPCs from the entry, in queue order. When the quantity is above 1, the copies are numbered after the Codex name (« Gobelin 1 », « Gobelin 2 », …); with 1 the name is unchanged. Premade player entries have no quantity (always 1). The footer count and **« Ajouter la sélection ({count}) »** count characters to create (sum of quantities), not queue entries. Out-of-range input is clamped to 1–20.
 - `browseOnly` (in-session GM library, FR-session-gm-codex-library) MUST NOT expose the queue or batch create.
 
 **Accessibility (FR-frontend-design)**:
@@ -3337,6 +3355,9 @@ Each initiative tracker row carries:
 - Edge: campaign group batch assigns `groups` to the active group id.
 - Edge: queueing A then B lists B above A in the queue panel, while batch creation still creates A then B.
 - Guard: `browseOnly` shows validate disabled / no queue controls.
+- Quantity — nominal: a goblin queued with quantity 3 creates « Gobelin 1 », « Gobelin 2 », « Gobelin 3 » and the button reads 3.
+- Quantity — edge: quantity 1 keeps the plain Codex name; a premade player shows no quantity control; typing 50 is clamped to 20.
+- Quantity — failure: one creation failing among N does not stop the others (settled batch).
 
 **References**:
 
@@ -3568,7 +3589,10 @@ Each initiative tracker row carries:
 
 - **Edit character** MUST navigate to the character sheet with `?mode=edit` (existing CharacterDetailView behavior).
 - **Move character** MUST open a dialog listing other groups (active and archived) in the current campaign; archived targets MUST be visually distinguishable in the list; moving MUST persist via the character `groups` API and refresh sidebar group data.
+  - The target group MUST be chosen with a select (closed trigger with a chevron, list of groups, keyboard and screen-reader operable), never a free-text search field: opening it MUST NOT bring up the mobile keyboard (decision 2026-12-10, #1537).
+  - The action MUST be offered for every character in a group, even when the campaign has no other group (decision 2026-12-10, #1537). The select MUST end with a **« Créer un groupe »** entry; choosing it (or having no other group) shows a group name field. Confirming creates an active group in the current campaign with that name, then moves the character into it. Name validation follows group creation (required, trimmed). If the group creation fails, nothing is moved and the dialog stays open with the error; if the move fails after the group was created, the new group is kept and the error is shown.
 - **Delete** actions MUST open a confirmation dialog before irreversible deletion.
+- A successful character deletion MUST show a success toast naming the character, for Players **and NPCs**, from the group list and from **Mes personnages** alike (decision 2026-12-10, #1537). A failed deletion shows no success toast.
 - Destructive menu entries MUST use destructive styling consistent with existing sidebar patterns.
 
 **Touch and mobile alternatives**:
@@ -3586,7 +3610,8 @@ Each initiative tracker row carries:
 - Cancelling a dialog (Escape, Cancel) or a failed deletion MUST leave the menu usable (no stuck state; on failure the confirmation stays open so the GM can retry or cancel).
 - After closing, the trigger MUST expose `aria-expanded="false"`, the rest of the page MUST no longer be hidden to assistive technologies (no leftover modal `aria-hidden`), and focus MUST land on a visible element (the trigger when it is still rendered).
 - Applies on desktop and mobile (sidebar drawer), Chrome, Firefox and Safari.
-- Tests: nominal (selection closes the menu), edge (deleting the displayed / last campaign closes it), failure (deletion error keeps the menu usable).
+- The trigger chevron follows the menu's own state only: down while closed, turned up while open, on every width (the open mobile drawer around it MUST NOT turn it).
+- Tests: nominal (selection closes the menu), edge (deleting the displayed / last campaign closes it), failure (deletion error keeps the menu usable); chevron turned only by the trigger's own open state (guard against an open ancestor such as the mobile drawer).
 
 **Truncated group names** (functional decision 2026-11-13):
 
@@ -3601,6 +3626,7 @@ Each initiative tracker row carries:
 - **Enter** MUST confirm the primary/destructive action when focus is inside the dialog and no text input is focused.
 - **Escape** MUST cancel/close the dialog unless a blocking operation is in progress.
 - Applies to all sidebar-triggered delete confirmations and equivalent shared confirm dialog component.
+- **Focus after a menu action** (decision 2026-12-10, #1537): when an action of the context menu or of the overflow menu opens a dialog, closing the menu MUST NOT move focus back to the row: the dialog keeps its initial focus (e.g. the « Nom du personnage » field of Duplicate, so Enter creates the copy). Closing the menu without choosing an action still returns focus to the row (or the overflow trigger).
 
 **Accessibility**:
 
@@ -3625,6 +3651,11 @@ Each initiative tracker row carries:
 - Touch: overflow menu reveals actions and triggers the same handler as context menu.
 - Confirmation: Enter confirms, Escape cancels on delete dialogs.
 - Edge: move character excludes current group; delete redirects when viewing deleted entity.
+- Move — nominal: the target group is picked from a select (no text input rendered when closed or open).
+- Move — edge: with a single group in the campaign, « Déplacer » is still offered; creating « Nouveau groupe » from the dialog creates the group and moves the character into it.
+- Move — failure: group creation error keeps the dialog open and moves nothing.
+- Delete toast — nominal: deleting an NPC shows the success toast with its name; failure: an API error shows no success toast.
+- Focus after a menu action — nominal: right-click › Duplicate leaves focus in the name field and Enter creates the copy; edge: same from the overflow menu; guard: closing the menu with Escape returns focus to the row.
 - Edge: deleting the selected campaign leaves its URL; deleting the last campaign switches to the Player space with the « space changed » toast; deleting another campaign keeps the current view.
 - Failure: confirm dialog ignores Enter while `isDeleting` / async in progress.
 - Truncated group names — nominal: a cut group name is shown in full as the first label of the group menu.
@@ -4318,6 +4349,12 @@ Each initiative tracker row carries:
 - Boutons +/− avec `aria-label` explicites.
 - Compteur personnel annoncé via `aria-live="polite"`.
 
+**Disposition des actions (FR-frontend-button-system)** :
+
+- Tous les boutons de la barre (−/+, « Déposer le reste », « Tout retirer », « Quitter la session », « Lancer la session ») ont la même taille `sm`, sans hauteur ni police redéfinie localement.
+- Mobile (sous `sm`) : deux lignes alignées à gauche et à droite sur la même largeur ; ligne 1 = compteur −/+ et actions de dépôt, ligne 2 = « Quitter » / « Lancer », qui se partagent la largeur. Aucun bouton ne flotte entre deux lignes.
+- À partir de `sm` : une seule ligne, dépôt à gauche, sortie / lancement à droite, centrés verticalement.
+
 **Interdictions** :
 
 - Cacher le retrait −1 derrière un menu à plusieurs gestes.
@@ -4330,6 +4367,7 @@ Each initiative tracker row carries:
 - Edge : quota plein → max addable = 0.
 - Edge : solde épuisé pour l'utilisateur → max addable = 0.
 - Failure : clamp d'un montant bulk > max → toast partiel.
+- Disposition : aucun bouton de la barre ne redéfinit sa hauteur ou sa police (nominal) ; sous `sm`, les actions de sortie / lancement forment leur propre ligne (edge).
 
 **Références** :
 
@@ -4798,7 +4836,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 - Laisser `selectedCampaignId` sur la campagne B après un retour navigateur vers une URL de campagne A.
 - Afficher la fiche d’un personnage X (campagne A) sous le chrome / sidebar / groupes de la campagne B.
-- Déduire le mode Player vs GM depuis l’URL (interdit par FR-sidebar-navigation) — hors périmètre de cette règle.
+- Déduire le mode Player vs GM depuis l’URL hors des routes propres à un espace définies par FR-sidebar-navigation (« Space-owned routes ») — ce mode reste géré par FR-sidebar-navigation.
 
 **Tests**:
 
@@ -5204,6 +5242,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 **Sidebar entry**:
 
 - The **Créer un personnage** control in `CharactersWithoutGroupList` MUST open the existing create-character dialog (same copy, layout, and Codex availability state as campaigns), not navigate directly to `/characters/new/players`.
+- Choice order and labels (builder first, « PJ – fiche vierge », « PNJ – fiche vierge ») follow FR-ruleset-character-builder (Entry point, decision 2026-12-10).
 - Manual **Player** MUST navigate to `/characters/new/players`.
 - Manual **NPC** MUST navigate to `/characters/new/npcs`.
 - **Community library** MUST open the same Codex search dialog as campaigns when Codex is available; the control MUST stay disabled with the existing `codexUnavailable` message when Codex is down (`useCodexHealth`).
@@ -5689,6 +5728,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
   - Otherwise, navigate to the campaign space destination (first character of an active group, then of an archived group)
 - **Player** (or GM without known campaign):
   - If the current route is the user's own character without group (`/{locale}/characters/{id}`), the user MUST stay on it
+- A GM with a known campaign MUST NOT stay on a `/{locale}/characters/{id}` session view of a player's sheet: access ends with the session, so they are sent to the campaign space destination (decision 2026-12-10, #1537)
   - Otherwise, navigate to the post-authentication destination (FR-post-auth-navigation)
 - Destination resolution (FR-post-auth-navigation clarification): when looking for a character in campaigns, ALL active groups of each campaign MUST be inspected, not only the first group; a campaign whose `groups.archived` list is missing MUST be treated as having no archived groups (not as "no characters")
 - `/{locale}/welcome` is used only when the resolved destination is `no-characters` or when resolution fails
@@ -5709,6 +5749,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Edge: campaign whose first active group is empty but second has characters → resolves to the second group's character, not `/welcome`
 - Edge: both layout and lobby subscribers observe `session:closed` → single navigation, single toast
 - Failure: destination resolution throws → fallback to `/welcome`
+- Edge: GM closes the session while on a player's sheet (`/characters/{id}?sessionCode=…`) → sent to the campaign space destination, not left on the sheet
 
 **References**:
 
@@ -5742,6 +5783,13 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
   - Filter toggle (independent on/off chip, e.g. Action / Bonus action / Reaction priority): `secondary`, pressed state = documented selection gray (`docs/design.md` section 5.1).
 - **Copy confirmation** (copy code / copy link buttons, e.g. session lobby invite, profile referral link): after a successful copy the button keeps its **secondary** look (dark fill, minor border, light text); only the content changes — the icon becomes a check mark in the button's own text color (white) and the label becomes the "copied" text. The button width MUST NOT change between states: the label slot reserves the width of the longest of the two labels. While the confirmation is shown the button is disabled but stays at full opacity with no hover change. A green fill or green icon MUST NOT be used. Shared class: `copySuccessButtonClassName`.
 
+**Two-state controls** (decision 2026-12-10, #1537):
+
+- A setting applied at once (Profile preferences: field help, newsletter, release notes) MUST use the `Switch` primitive; the preferences of one section never mix switches and checkboxes.
+- The account preferences of the registration form (newsletter, field help) are switches too, like their profile counterparts (Keycloak theme: native checkbox with `role="switch"`, drawn as the `Switch` primitive).
+- Any other option saved with a form or confirmed in a dialog, and the selection of items in a list, MUST use the `Checkbox` primitive.
+- Toggle buttons (`aria-pressed`) are reserved to toolbar filters / modes and segmented choices; their pressed state MUST always be visible (on/off: `secondary` + `toggleButtonPressedClassName`; segmented or one-answer suggestion: `primary` when chosen, `secondary` otherwise).
+
 **Sizes**:
 
 - `lg` — large call to action (e.g. sidebar « Lancer une session », « Rejoindre la session »): slightly larger label and icon
@@ -5759,7 +5807,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 - Sidebar session action (« Lancer une session », « Rejoindre la session », « Retour à la session », « Lancer le combat », « Retour à la fiche »): primary colored, `lg`, standard radius.
 - Player / GM space selector (« Joueur » / « MJ »): segmented toggle following the toggle rule above (active = primary white, inactive = secondary), `default` size, standard radius, built on `buttonVariants` even though it stays a distinct component.
-- Character sheet footer: « Modifier le personnage » and « Sauvegarder » = primary white, `default`, independent of the active tab; « Exporter en PDF » and « Annuler » = secondary, `default`.
+- Character sheet footer: « Modifier le personnage » and « Sauvegarder » = primary white, `default`, independent of the active tab; « Exporter en PDF » and « Annuler » = secondary, `default`. All footer buttons share the same label typography (no local font size or weight). « Exporter en PDF » and « Modifier le personnage » (plain or split) left-align their icon and label (`align="start"`). Below `sm`, the edit button (plain or split with the level-up arrow) shows the short label « Modifier » and the export button « Exporter »; their accessible names stay « Modifier le personnage » and the full export label.
 - Sidebar « Créer un personnage » / « Créer un groupe »: primary white, `default`, `align="start"`.
 
 **Accessibility**:
@@ -5779,6 +5827,8 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Nominal: `buttonVariants` returns the documented classes for each type (`primary`, `accent` per tone, `secondary`) and each size; the default is `accent` + `violet`
 - Edge: `accent` with `tone="red"` uses `text-on-accent` like the other tones; `align="start"` left-aligns content; `lg` is rounder than the other sizes
 - Failure/guard: disabled buttons expose no hover style change; an inactive segmented option renders the secondary style
+- Sheet footer: « Exporter en PDF » has no local font size or weight (nominal); below `sm` the edit button shows « Modifier » with « Modifier le personnage » as accessible name, plain and split (edge)
+- Two-state controls: the Profile preferences use only switches (nominal); every `aria-pressed` button of the tracker toolbar, the damage « AUTO » bonus and the builder suggestions has a visible pressed style (edge); no toggle button uses a violet fill when pressed (guard)
 - Copy confirmation: keeps the secondary fill and text color (nominal); both labels are rendered in the same slot so the width is constant, and the button stays at full opacity while disabled and hovered (edge); never renders a green fill or icon (guard)
 
 **References**:
@@ -6498,6 +6548,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
   - **Preparation mode** (PC prepared classes): each level ≥ 1 row shows a labelled prepare toggle; the max prepared limit is enforced as today (blocked toggle with its explanation).
 - **Focus and stable rows (fixes the broken autofocus)**:
   - Expanding a row never moves focus by itself; focus stays on the row trigger.
+  - **Spell order** (decision 2026-12-10, #1537): read and edit modes MUST list the spells of each group in the same order: for by-level blocks, prepared spells first (level ≥ 1, prepared classes), then by name; innate blocks by name. In edit mode, a row MUST NOT move while its name field is being typed in or right after its prepared toggle is changed: the order is refreshed when focus leaves the name field, when the prepared toggle loses focus, and when a spell is added or deleted. A new spell is sorted the same way (an empty name sorts first).
   - « Add a spell » appends the spell in its level group, expands it, scrolls it into view inside the bounded list and moves focus to its **name** field — every time, on every breakpoint.
   - « Add from Codex »: when the dialog closes after an import, the imported row is expanded, scrolled into view and focused (row trigger).
   - Changing a spell's level in edit mode moves the row to its new group **without remounting it**: the row stays expanded and focus stays in the level field (rows are siblings of one list with a stable key).
@@ -6522,6 +6573,9 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 **Tests**:
 
+- Spell order — nominal: read and edit modes list the same spells in the same order (prepared first, then by name).
+- Spell order — edge: typing a new name keeps the row in place until the name field loses focus, then the row moves to its sorted place; deleting a spell keeps the others in order.
+- Spell order — guard: a spell with an empty name keeps its place while being edited and sorts first once focus leaves.
 - Nominal: from `xl` the Magic grid takes the panel height with a last `minmax(0, 1fr)` row for the Spells card, whose rows area fills the card (read and edit).
 - Nominal: read and edit render one grid with the Spellcasting and Spells cards; when shown, the block selector is the grid child before the Spellcasting card; spells are rows grouped by level with only non-empty groups; collapsed row shows school · casting time · range · damage; expanded read row shows, in session, the cast controls first (right-aligned), then the definition list; the wide read panel shows the cast controls on its heading line, next to the spell name.
 - Edge: the grid rows match the presence of the block selector; below `xl` the Spells rows keep the shared read / edit caps.
@@ -7164,7 +7218,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - Counts given by grants or fields (skills to pick, tools, languages, spells known, …) are imposed (decision 2026-11-30, replacing « guide but never block »): fewer or more choices is an error on the field that disables « Next »; once a multiple choice reaches its count, the options not chosen are disabled (unchecking one frees them). Options already acquired elsewhere cannot be picked, so the count never requires more than the options left.
 
 ### Spells
-- Field type `spellSelect`: the player picks spells from the **Codex** (search filtered by class and spell level computed by the ruleset) or enters a spell **manually** with the same fields as the sheet Magic tab. Both sources are equivalent in the builder.
+- Field type `spellSelect`: the player picks spells from the **Codex** (named « Librairie communautaire » in the builder UI, decision 2026-12-10) (search filtered by class and spell level computed by the ruleset) or enters a spell **manually** with the same fields as the sheet Magic tab. Both sources are equivalent in the builder.
 - Suggested counts and maximum spell level come from the ruleset (cantrips known, spells known or prepared, slots by level).
 
 ### Builder engine
@@ -7210,6 +7264,7 @@ The step-by-step builder of the web client runs the engine on the published rule
 
 **Entry point and routes** (complements **FR-player-space-codex-character-creation**):
 - The create-character dialog (Player space and campaign group) offers, next to the manual Player form, a **builder** choice (Player only, hidden when the dialog is limited to NPCs). It opens `/characters/new/builder` in Player space or `/campaigns/{id}/groups/{idGroup}/characters/new/builder` in a group. Its icon is neutral like the other choices of the dialog (no accent color, decision 2026-12-01).
+- Default choice (decision 2026-12-10, ticket #1537): the builder is the **first** choice of the dialog and receives the initial focus, labelled « PJ avec l'assistant » with a « Recommandé » text badge and the line « Pas à pas, pour les personnages joueurs » (it is for Player characters only); the manual forms follow, renamed « PJ – fiche vierge » and « PNJ – fiche vierge ». The recommendation is carried by text, never by color only. When the dialog is limited to NPCs, the builder is absent and the first manual choice takes the initial focus.
 - The builder loads the published rulesets (no game system written in the client); with one ruleset it starts directly, with several the player picks one (name and description in their locale). Then it loads the ruleset and its catalog (`/catalog`) once.
 - In a campaign group, the builder starts directly on the campaign ruleset (**FR-game-system**, Ruleset reference): the campaign `rulesetId`, or the published version of its `key` when that version is archived, or, when the campaign has no `rulesetId`, the published ruleset of the campaign `gameSystem`. Only when none of them resolves does it fall back to the choice above. A saved progress on another ruleset is not restored in that campaign.
 - « Continue » sends the `rulesetId` of the ruleset used with the `Player` draft, so the created character keeps it.
@@ -7253,7 +7308,8 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Count errors give the numbers: « Encore 1 à choisir (2 au total) », « 1 de trop (2 au maximum) ». Required fields are not marked with an asterisk (same as the other forms): the requirement is announced to assistive technologies and a missing value is a field error.
 
 **Spells (lot B)**:
-- A `spellSelect` field lists the chosen spells (name, level, source « Codex » or « manual ») with a counter « n / expected », the class list and level range of its `spellFilter` as a hint, and per spell a remove action (and edit for a manual spell).
+- A `spellSelect` field lists the chosen spells (name, level, source « Librairie communautaire » or « manual ») with a counter « n / expected », the class list and level range of its `spellFilter` as a hint, and per spell a remove action (and edit for a manual spell).
+- The word « Codex » is never shown in the builder (decision 2026-12-10, ticket #1537): the community library is named « Librairie communautaire », like the create-character dialog (search button « Librairie communautaire », spell source « Librairie communautaire », Spells page description).
 - The add buttons come first (« Search the Codex » then « Add manually », always in this order), then the chosen spells. The manual dialog has an accent title and no description.
 - « Search the Codex » opens the Codex spell search of the Magic tab (FR-codex-search-filters), pre-filtered on the field class (when it is a Codex class) and on the level when `minLevel` = `maxLevel` (cantrips); every selected spell (queue included) is added. The control is disabled when the Codex is down, the existing « Codex unavailable » message being its tooltip and accessible description (`aria-describedby`), not a text below.
 - « Add manually » opens a dialog with the same spell fields as the Magic tab edit form; saving adds the spell, cancelling adds nothing. Manual entry stays fully available when the Codex is down.
@@ -7274,13 +7330,14 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Verification (2026-11-27): axe-core 4.11 (WCAG 2.0/2.1/2.2 A and AA + best practices) reports no violation on every page of the builder, color contrast included (all text nodes pass, none undetermined); keyboard pass done (tab order, arrows in radio groups, Space on checkboxes, focus moved to the page title on page change).
 
 **Tests (UI)**:
+- Nominal (create dialog, 2026-12-10): the builder is the first choice « PJ avec l'assistant », focused on open, with its « Recommandé » badge; the manual choices read « PJ – fiche vierge » and « PNJ – fiche vierge ». Edge: limited to NPCs, the builder is absent and « PNJ – fiche vierge » is focused. Failure: Codex down still disables only the library browse.
 - Nominal (lot A): from the create dialog, the builder choice opens the builder; a level-1 Hill Dwarf Fighter goes through every page and « Continue » opens the Player form pre-filled with the projected sheet (race, class, ability scores, hit points, features).
 - Edge (lot A): « Next » is disabled on a page whose required choice is missing or whose count is not reached (error shown on the field); it becomes available once the choices are made.
 - Nominal (ability methods): the three methods are radio cards; in point buy, + on Force from 8 to 9 shows « 1 / 27 points dépensés », and + is disabled once the remaining points cannot pay the next step; switching to Tableau standard then back to Achat de points restores the point-buy scores.
 - Edge (ability methods): in Tableau standard, placing 15 on Force shows the chip 15 as used by Force and removes 15 from the other selects.
 - Nominal (multiclass): on Choices, checking Guerrier then Roublard shows « Guerrier », « Roublard » and « Niveau total » on one row; 3 and 2 levels give « Niveau total : 5 »; the level pages 2–3 are pre-filled Guerrier and 4–5 Roublard; the Overview shows a Roublard block.
 - Edge (multiclass): with 8 in Wisdom, Druide is shown on a level page with « Caractéristique conseillée : Sagesse » and no warning on its card (still selectable), every class showing its recommended abilities; with Guerrier and Roublard checked the other classes are disabled; unchecking Roublard brings the level back to the starting class levels; unchecking Guerrier makes Roublard (with its levels) the starting class.
-- Failure (multiclass): Roublard planned with 10 in Dexterity: the Ability scores page shows the warning « Multiclasse : Roublard nécessite 13 en Dextérité » and « Next » stays enabled; on a level page Roublard shows its prerequisite as a warning and stays selectable.
+- Failure (multiclass): Roublard planned with 10 in Dexterity: the Ability scores page shows no multiclass warning and « Next » stays enabled; on a level page Roublard shows no prerequisite (no « conseillé pour multiclasser ») and stays selectable.
 - Edge (multiclass, level pages): Guerrier + Roublard planned: the level pages list only Guerrier and Roublard; Guerrier alone: every class is listed.
 - Edge (total level): Guerrier 15 + Roublard 8 shows « Le niveau total ne peut pas dépasser 20. » on Choices and the breadcrumb stops at level 20 (no level 21–23 pages).
 - Edge (level spells): a level where a Ranger learns no new spell shows no « Nouveaux sorts » field.
@@ -7306,14 +7363,15 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Edge (widths): a lone short field on the last row of a card fills the row (no hole); on a phone each field takes the full width.
 - Nominal (facts): the « ? » of « Elfe » shows its description then Capacités et traits …, Caractéristiques Dextérité +2, Taille Moyenne, Vitesse 9 m, Vision dans le noir (18 m), Langues Commun, Elfique; « Drow » shows Charisme +1 and Vision dans le noir (36 m); « Guerrier » shows Capacités et traits first and Dé de vie d10, without Caractéristiques principales nor Jets de sauvegarde.
 - Nominal (flow): on the Choices page the player picks Elfe (subrace Drow), Guerrier level 1 and Acolyte; « Aperçu de ton personnage » shows the blocks (Elfe / Drow, Guerrier, Acolyte); Ability scores shows the « Bonus de race » column (Dextérité +2, Charisme +1); Skills shows Perception (Elfe), Perspicacité and Religion (Acolyte) acquired and the fighter skill choice (2); Tools and languages shows the Acolyte language choice (2) with Commun and Elfique shown « Déjà acquis : Elfe » and locked; Class options shows the fighter fighting style.
-- Edge (flow): at target level 4 the level pages come right after Ability scores and the level 4 improvement is in the ability bonuses; a class without option choices has no Class options page; the subrace choice stays on Choices.
+- Edge (flow): at target level 4 the level pages come after Spells (or Equipment for a non-caster) and the level 4 improvement is in the ability bonuses; a class without option choices has no Class options page; the subrace choice stays on Choices.
 - Failure (flow): a grant is never offered twice nor lost: each race, class and background grant appears on exactly one page.
 - Nominal (overview): after choosing Guerrier level 3, the recap page shows the fighter description, Dé de vie, Jets de sauvegarde Force, Constitution, the proficiencies, then each feature up to level 3 (Style de combat, Second souffle, Fougue; the subclass, chosen on the level 3 page, is not known yet) with its level and description; « Next » is enabled.
 - Edge (overview): a feature above the chosen level is not shown; changing the level from 1 to 3 adds the level 2 and 3 features; a multiSelect `from` shows one block per chosen entry.
 - Failure (overview): an `entryOverview` or `grantedChoices` without `from` nor `fromFields`, or reading a field that is not a select field, is rejected on write.
 - Edge (dice roll): typing « 1a » or « e » in a dice roll score keeps « 1 » / an empty field; pasting « 15 » fills it; pasting « -3 », « 1.5 » or « 1e2 » is ignored; Backspace, arrows and Tab still work.
 - Nominal (expertise): a level-1 Rogue with Acrobaties and Discrétion (class) and Tromperie and Escamotage (Charlatan) is offered exactly those four skills for Expertise; checking Perception in the class skills adds it to the Expertise options.
-- Edge (expertise, creation): a Bard 3 finds « Expertise » on the Skills page (not on the Niveau 3 page), offering its three class skills and its background skills; in levelUp mode from 2 to 3 it is on the Niveau 3 page with the skills already mastered.
+- Edge (expertise, creation): a Bard 3 finds « Expertise » on the Niveau 3 page (not on the Skills page, which comes before), offering its three class skills and its background skills, like in levelUp mode from 2 to 3.
+- Edge (multiclass grants, creation): a Fighter taking Roublard on the Niveau 2 page finds the Roublard multiclass skill choice on that page, not on the Skills page.
 - Edge (expertise): unchecking a class skill already chosen for Expertise drops that Expertise answer with a warning and the sheet keeps proficiency only; a Bard 3 is offered the skills mastered at levels 1–2 only.
 - Failure (expertise): an answer naming a skill not mastered (saved progress, crafted answer) is dropped, never applied (no level 3 on an unmastered skill); a grant `optionsFilter` with an unknown variable is rejected on write.
 - Failure (dice roll, range 3–18): typing « 9 » then « 9 » keeps « 9 »; typing « 2 », « 0 » or pasting « 25 » is ignored; typing « 1 » then « 5 » gives « 15 »; leaving « 1 » shows the field error.
@@ -7341,7 +7399,7 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Nominal (ability choices): a Fighter with STR 14 choosing « +2 à une caractéristique » at level 4 sees « 14 (+2) » under each ability, and « 14 (+2) → 16 (+3) » under Force once chosen.
 - Edge (ability choices): with « +1 à deux caractéristiques », DEX 15 chosen reads « 15 (+2) → 16 (+3) »; at level 6 the improvement of level 4 is part of the starting score.
 - Failure (ability choices): the race ability choices (half-elf, Ability scores page) show no summary; `before` is rejected outside `optionSummaries`.
-- Nominal (multiclass checkbox): a level-1 Fighter going to level 3 sees « Multiclasser à ce niveau » unchecked on page 2, Guerrier selectable and every other class disabled with its reason; checked, Roublard can take the level (with its advice warning if DEX < 13).
+- Nominal (multiclass checkbox): a level-1 Fighter going to level 3 sees « Multiclasser à ce niveau » unchecked on page 2, Guerrier selectable and every other class disabled with its reason; checked, Roublard can take the level (no prerequisite warning, even with DEX < 13).
 - Edge (multiclass checkbox): with Roublard planned on Choices, or once Roublard was taken on page 2, page 3 shows no checkbox and only Guerrier and Roublard.
 - Failure (multiclass checkbox): unchecking after choosing Roublard gives the level back to Guerrier with an « answer-dropped » warning; a `checkbox` field with a non-boolean answer raises « invalid-value »; a `config.selectableWhen` with an unknown variable is rejected on write.
 - Nominal (skills recap): a Soldier Fighter with Athlétisme and Perception sees them in white with their blue pastille and sources, under « Récapitulatif de tes compétences » and its read-only sentence.
@@ -7376,13 +7434,13 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Nominal (stage 4): a level-3 High Elf Wizard gets one wizard block (INT, save DC 8 + proficiency + INT modifier, its chosen cantrips and spells, slots 4/2 only on levels 1 and 2 that hold a spell) and an innate block with the racial cantrip; prepared casters (cleric) get `max(1, modifier + level)` spells to choose as a suggestion.
 - Edge (stage 4): a Paladin 2 / Sorcerer 3 (caster level 4) gets the multiclass slots on the first block only; a Warlock 2 / Sorcerer 1 keeps its pact slots on the warlock block and the sorcerer its own table; a Fighter 3 Eldritch Knight gets a fighter block with INT and 2 level-1 slots.
 - Failure (stage 4): a spell level without chosen spell gets no slot entry; `spellGroup` on another field type, or a ruleset `data` that is not an object, is rejected on write.
-- Failure (stage 3): a third class is refused (not offered on the level pages); a second class without 13 in its primary ability only raises a warning (decision 2026-12-01); the seed check fails on a `state.*` root nobody produces, on a `state.page.*` / `state.labels.*` path no effect produces, or on a `repeat.*` value other than `repeat.index`.
+- Failure (stage 3): a third class is refused (not offered on the level pages); a second class without 13 in its primary ability raises no issue (decision 2026-12-10); the seed check fails on a `state.*` root nobody produces, on a `state.page.*` / `state.labels.*` path no effect produces, or on a `repeat.*` value other than `repeat.index`.
 
 ### Seed `dnd5e-2014`
 - One ruleset `dnd5e-2014` (`gameSystem: DND_5E`, version 20 since the equipment packs of 2026-12-01; earlier versions 1 to 4 (before the engine migration, without grant labels, without grant descriptions and step cards, with identical equipment grant labels) may exist in development databases) with its entries, stored as JSON files in `services/adventure/api/src/seeder/rulesets/dnd5e-2014/` (`ruleset.json` plus one file per entry type) and imported with status `published`. Every text is written in `en`, `fr` and `es`, with full descriptions.
 - **Catalog**: the D&D 5e 2014 races and subraces; the 13 classes offered by Chariot (`Artificer` included) with their subclasses and class features from level 1 to 20; backgrounds; feats; the equipment packs of each class; reference entries for skills, languages, tools, weapons and armors.
-- **Creation flow** (in order, decision 2026-11-30 replacing Race → Class → Ability scores → Background…): **Choices** (race, class and target level, background, with the identity choices they offer: subrace, level-1 subclass, draconic ancestry) → **Overview** (« Aperçu de ton personnage », breadcrumb « Aperçu », decision 2026-11-30 renaming « Récap » to avoid the confusion with the final Summary: read-only overview of race, class and background: features and traits, bonuses, proficiencies) → **Ability scores** → level pages (levels 2 to the target level, `repeat`, also the `levelUp` mode pages; after Ability scores since 2026-11-30 so the multiclass prerequisites are known) → **Skills** → **Tools and languages** → **Class options** (fighting style, favored enemy, favored terrain, maneuvers…, only when there is one) → Equipment → Spells (only for spellcasting classes, with the racial and feat spells) → Details (photo, name, alignment, personality, appearance; the `avatar` field opens the « Identité » card, beside the name fields like the sheet edit card) → Summary. The player picks a target level (1–20, default 1).
-- **Grouped choices** (decision 2026-11-30): a grant is no longer shown on the page of its owner but on the page of its kind. A `grantedChoices` field may read several select fields (`fromFields`) and keep only the grants whose options are of given entry types (`config.optionTypes`); a field without `optionTypes` takes the grants not offered by an earlier page. `config.minGrantLevel` (JSON Logic) skips the grants of a lower explicit level: the level pages use 2 in creation (the level-1 grants of a class taken on a level page go to the thematic pages) and 0 in `levelUp` mode. A step with `hideWhenEmpty` is not shown when there is nothing to choose on it: its `grantedChoices` fields offer nothing and its other fields only display (skills list, overview, summary) (decision 2026-11-30: a page without choice is not shown; D&D 5e: Skills, Tools and languages, Class options). `config.excludeOptionTypes` (JSON Logic giving a list of entry types) skips the grants whose options are of these types, so a later thematic page offers them (decision 2026-12-01). A grant is offered on one page only. In the D&D 5e seed: subrace, subclass, draconic ancestry on Choices; ability choices (half-elf, variant human) on Ability scores; skill choices (class, race, feat, expertise) on Skills; tool and language choices on Tools and languages; every other race, class and background choice on Class options. Level pages keep the choices of their level, except skill choices in creation (decision 2026-12-01, option 1 of the expertise conflict): the level pages exclude the `skill` grants in `creation` mode (`excludeOptionTypes`), so the skill choices gained at level 2 or above (Bard and Rogue Expertise at 3, 6, 10, a feat such as Skilled) are on the Skills page, after the class skills they depend on; in `levelUp` mode they stay on the level page (the skills are already known).
+- **Creation flow** (in order, decision 2026-11-30 replacing Race → Class → Ability scores → Background…): **Choices** (race, class and target level, background, with the identity choices they offer: subrace, level-1 subclass, draconic ancestry) → **Overview** (« Aperçu de ton personnage », breadcrumb « Aperçu », decision 2026-11-30 renaming « Récap » to avoid the confusion with the final Summary: read-only overview of race, class and background: features and traits, bonuses, proficiencies) → **Ability scores** → **Skills** → **Tools and languages** → **Class options** (fighting style, favored enemy, favored terrain, maneuvers…, only when there is one) → Equipment → Spells (level-1 spells only, shown only when there is at least one spell to choose, with the racial and feat spells) → level pages (levels 2 to the target level, `repeat`, also the `levelUp` mode pages) → Details (photo, name, alignment, personality, appearance; the `avatar` field opens the « Identité » card, beside the name fields like the sheet edit card) → Summary. The player picks a target level (1–20, default 1). Decision 2026-12-10 (ticket #1537, replacing the level pages right after Ability scores): every level-1 choice comes before the level pages, so a beginner builds the level-1 character first, then levels it up; the level pages then work as in `levelUp` mode.
+- **Grouped choices** (decision 2026-11-30): a grant is no longer shown on the page of its owner but on the page of its kind. A `grantedChoices` field may read several select fields (`fromFields`) and keep only the grants whose options are of given entry types (`config.optionTypes`); a field without `optionTypes` takes the grants not offered by an earlier page. `config.minGrantLevel` (JSON Logic) skips the grants of a lower explicit level: the level pages use 2 in creation (the level-1 grants of a class taken on a level page go to the thematic pages) and 0 in `levelUp` mode. A step with `hideWhenEmpty` is not shown when there is nothing to choose on it: its `grantedChoices` fields offer nothing and its other fields only display (skills list, overview, summary) (decision 2026-11-30: a page without choice is not shown; D&D 5e: Skills, Tools and languages, Class options). `config.excludeOptionTypes` (JSON Logic giving a list of entry types) skips the grants whose options are of these types, so a later thematic page offers them (decision 2026-12-01). A grant is offered on one page only. In the D&D 5e seed: subrace, subclass, draconic ancestry on Choices; ability choices (half-elf, variant human) on Ability scores; skill choices (class, race, feat, expertise) on Skills; tool and language choices on Tools and languages; every other race, class and background choice on Class options. Level pages keep every choice of their level, in creation as in `levelUp` mode (decision 2026-12-10, replacing the skill exclusion of 2026-12-01, now pointless since the Skills page comes first): the skill choices gained at level 2 or above (Bard and Rogue Expertise at 3, 6, 10, a feat such as Skilled) are on their level page, the class skills being already known; a class taken for the first time on a level page (multiclass) offers its level-1 grants (multiclass skill, tools) on that level page, since the thematic pages only read the race, the starting class and the background.
 - **Ability scores page**: the allocation table keeps its base / bonus / total columns, the bonus column being titled « Bonus de race » (decision 2026-11-30: no source list under the ability names). The bonus is always shown, even before a base score is entered: it is read from the state path named by the allocation field `config.bonusPath` (D&D 5e: `abilityBonuses`), else total − base. The ability choice cards (half-elf, variant human: « Caractéristiques (+1 chacune) ») come first, above the allocation table (decision 2026-11-30).
 - **Breakdowns**: ruleset `breakdowns[]` (`{ id, path }`) make the engine record which selected entry or grant choice wrote under `path` (skills, proficiencies, languages): they feed the sources of the Skills page and the « Déjà acquis » locks. A grant choice is labelled by its owner and the grant label, or by its owner and the level page (« +2 à une caractéristique · Niveau 4 »).
 - **Skills page**: every skill of the catalog (entry type from the field config, never a list in the client) as a sheet row (icon, label, mastery pastille) with its sources on the same line as the label (muted, truncated, full text as title) so every row keeps the same height; above them the skill choice grants (counters, pastilles); a skill already acquired from another source is locked in the choice cards. Read-only recap (decision 2026-12-06, the list looked editable): titled « Récapitulatif de tes compétences » with « Lecture seule : tes choix se font dans les cartes ci-dessus. » under the title (field `help`); a skill not mastered shows its icon and name muted and the **empty sheet pastille**, like every unmastered skill of the app (decision 2026-12-07, replacing the hidden pastille of 2026-12-06: consistency with the sheet wins; the read-only sentence and the absence of hover, pointer and focus keep it from reading as a radio button), read « non maîtrisée » by screen readers; a mastered skill shows its name, its sources and its blue pastille (mastery level read); no row has a hover, a pointer cursor or a focus stop other than its skill help button (FR-character-field-help, decision 2026-12-09).
@@ -7398,12 +7456,13 @@ The step-by-step builder of the web client runs the engine on the published rule
 - **Multiclass in creation** (decision 2026-11-30, replacing the single class of the Choices page):
   - Choices page, one « Classes et niveaux » card (decision 2026-12-01, replacing the « Classe et niveau » card and the optional « Deuxième classe » card): every class as a **checkbox** option card, each showing its **recommended abilities** under its label (« Caractéristique conseillée : Dextérité », « Caractéristiques conseillées : Force ou Dextérité », translated `data.recommendedAbilities`, from its primary abilities), shown whether the class is checked or not (decision 2026-12-05, replacing the multiclass prerequisite on the card: a class never requires a score, the PHB prerequisite only matters for a second class and is a warning on the Ability scores and level pages), at most two checked (once two are checked the others are disabled, unchecking stays possible). The **first class checked is the starting class** (said by the card description, no badge, decision 2026-12-01); under the list, **on one row**: the number of levels of each checked class, labelled with the class name, starting class first (1–20 for the starting class, starts at 1, 1–19 for the second, no suggestion line), then the computed total level. Unchecking the starting class makes the second class (with its levels) the starting class. The character level is computed (« Niveau total : 5 », at most 20, error beyond) and drives the level pages, which never go beyond level 20 even while the total is in error (decision 2026-12-01).
   - The second class chosen on Choices is a plan: its effects only apply through the levels taken in it on the level pages (no double application); the Overview shows a block for it, with its features up to its own number of levels (`entryOverview` `config.levelByField`: a level expression per source field, the starting class using its own levels).
-  - Level pages: the class of each level is pre-filled in order (the starting class levels, then the second class levels) and stays editable. Offered classes (decision 2026-12-01): with two classes already taken or planned, **only those two**; with a single class, that class (to raise it) and every other class (to add it). **« Multiclasser à ce niveau »** (decision 2026-12-06, replacing every other class selectable by default: a beginner must not add a class by mistake): with a single class and no second class planned on Choices, the level page shows above the class list a checkbox « Multiclasser à ce niveau », unchecked by default; unchecked, every other class stays listed but **disabled**, its card saying why (« Coche « Multiclasser à ce niveau » pour prendre une autre classe », read by screen readers), only the current class can take the level; checked, the other classes become selectable (with their multiclass advice warning below). Unchecking after choosing another class gives the level back to the current class (the other class answer and its page choices are dropped with the usual « answer-dropped » warnings). The checkbox is not shown when two classes are taken or planned; it is a page answer (one per level page), never in the summary. Every offered class shows its recommended abilities, like the Choices page (« Caractéristique conseillée : Sagesse »). A new class whose **own** multiclass prerequisite is not met stays selectable and its card keeps the same recommended abilities hint as every other class, with no prerequisite warning on the card (decision 2026-12-08, replacing the card warning of 2026-12-05); once chosen, the field warning names that class's prerequisite (translated `data.multiclassPrerequisite`) and reads « Druide : 13 en Sagesse conseillé pour multiclasser ») and choosing it raises a non-blocking warning (decision 2026-12-05, replacing « Nécessite 13 en Sagesse »: never worded as an obligation, and never shown on a class for the starting class's prerequisite, which only the Ability scores page reports, naming that class). A class already taken shows no warning.
-  - Ability scores page: while a second class is planned, scores that do not meet both prerequisites raise a **warning** that never blocks « Next » (decision 2026-12-01: the PHB prerequisites are advised, not enforced), with an explicit message naming each class (« Guerrier : 13 en Force ou en Dextérité conseillé pour multiclasser · Roublard : 13 en Dextérité conseillé pour multiclasser. »), not the generic « not allowed by the rules ».
+  - Level pages: the class of each level is pre-filled in order (the starting class levels, then the second class levels) and stays editable. Offered classes (decision 2026-12-01): with two classes already taken or planned, **only those two**; with a single class, that class (to raise it) and every other class (to add it). **« Multiclasser à ce niveau »** (decision 2026-12-06, replacing every other class selectable by default: a beginner must not add a class by mistake): with a single class and no second class planned on Choices, the level page shows above the class list a checkbox « Multiclasser à ce niveau », unchecked by default; unchecked, every other class stays listed but **disabled**, its card saying why (« Coche « Multiclasser à ce niveau » pour prendre une autre classe », read by screen readers), only the current class can take the level; checked, the other classes become selectable (with their multiclass advice warning below). Unchecking after choosing another class gives the level back to the current class (the other class answer and its page choices are dropped with the usual « answer-dropped » warnings). The checkbox is not shown when two classes are taken or planned; it is a page answer (one per level page), never in the summary. Every offered class shows its recommended abilities, like the Choices page (« Caractéristique conseillée : Sagesse »). A new class whose **own** multiclass prerequisite is not met stays selectable and its card keeps the same recommended abilities hint as every other class. No multiclass prerequisite is ever shown, on the card or on the field (decision 2026-12-10, ticket #1537, replacing the field warning « Druide : 13 en Sagesse conseillé pour multiclasser » of 2026-12-08): the recommended abilities are the only guidance.
+  - Ability scores page: no multiclass prerequisite warning (decision 2026-12-10, ticket #1537, replacing the warning of 2026-12-01 naming each class): the PHB prerequisites are neither enforced nor reminded by the builder.
   - Data: each class entry carries its prerequisite advice (translated `data.multiclassPrerequisite`, « 13 en Dextérité conseillé pour multiclasser », never « Nécessite ») and its recommended abilities text (translated `data.recommendedAbilities`, the `optionHint` of the class field); engine and API primitives: a step card `selectSlots` (ordered slots `{ select, fields }`: the slot selects, which share the options of the first one, are shown as one checkbox list filled in slot order; the fields of each filled slot, labelled with the chosen option, share one row with the other card fields; unchecking shifts the next slots' answers up), a select whose choice applies no effect (`config.noEffects`), options shown disabled instead of hidden (`optionsEnabled`, with `config.disabledReason`, a data path of the option giving the text; with `config.optionsEnabledSeverity: "warning"` they stay selectable, the reason shown as a warning, and choosing one raises a warning), a field `validationMessage` (translated) and `config.validationSeverity: "warning"` (a failed `validation` warns instead of blocking). Decision 2026-12-06: a `checkbox` field type (boolean answer, `default` false unless declared, a real labelled checkbox, never in the summary) and select options locked by `config.selectableWhen` (JSON Logic with `option`; a failing option is disabled whatever `optionsEnabledSeverity`, its reason the translated `config.unselectableReason`).
   - Level-up of an existing character from its sheet stays out of the UI for now.
-- **Multiclass**: at most two classes (FR-character-general-bento-layout); the PHB asks 13 in the primary abilities of both classes for a second class: the builder warns when they are not met but never blocks (decision 2026-12-01). The starting class has no prerequisite.
-- **Level-page spells** (decision 2026-12-01): a spell choice (new spells, new cantrips, feat spells) is shown on a level page only when it has at least one spell to choose (never « 0 / 0 »); same on the Spells page.
+- **Multiclass**: at most two classes (FR-character-general-bento-layout); the PHB asks 13 in the primary abilities of both classes for a second class: the builder neither warns nor blocks (decision 2026-12-10, replacing the warning of 2026-12-01). The starting class has no prerequisite.
+- **Level-page spells** (decision 2026-12-01): a spell choice (new spells, new cantrips, feat spells) is shown on a level page only when it has at least one spell to choose (never « 0 / 0 »); same on the Spells page, which is not shown at all when none of its spell choices has a spell to choose (decision 2026-12-10, ticket #1537: a Paladin or Ranger 1 has spellcasting but nothing to pick at level 1, so no empty Spells page).
+  - Tests: Nominal: a Wizard 1 sees the Spells page with cantrips and spells. Edge: a Paladin 1 and a Ranger 1 have no Spells page; a Paladin 2 gets its spells on the Niveau 2 page, all of them new (a level without spell slot prepares no spell: Charisme 14 gives 3 spells, not 3 − 1). Failure: a Fighter 1 (no spellcasting) has no Spells page.
 - **Projection to the Player sheet** (FR-character-universal-fields, FR-character-general-bento-layout):
   - race, subrace, background (`profile.history`), subclass, languages and proficiencies (`armors`, `weapons`, `tools`) are written as **labels in the user's locale** at creation time, like the rest of the sheet;
   - class name, level, hit die and remaining hit dice go to `class[]`; global level and minimum XP to `progression`;
@@ -7666,7 +7725,7 @@ The step-by-step builder of the web client runs the engine on the published rule
 - **Off**: no help button is rendered anywhere on the character sheet (edit and read mode, PC and NPC, in and outside session) nor in the character builder (the ruleset `help` texts of the builder stay shown); labels, layout and input constraints are unchanged (the bounds stay enforced, only their display disappears). **On**: the behavior of the sections above.
 - The change applies at once on every open sheet of the current user (no reload); before the user is loaded, the help is shown (default `true`).
 - **Profile**: the **Preferences** card (FR-profile-gdpr) shows a switch « Afficher l'aide des champs » with a one-line hint, in its own sub-section « Fiche de personnage » placed beside the « E-mails » sub-section (side by side from `sm`, stacked on a phone). It saves immediately, without « Edit profile »; on API failure the switch reverts and an error toast is shown.
-- **Registration**: the Keycloak registration form shows a checkbox « Afficher l'aide sur les champs de la fiche de personnage », **checked by default**, never required, translated (fr/en/es), aligned like the newsletter checkbox and placed right under it. The choice travels as the Keycloak user attribute `showFieldHelp` (`true` / `false`, an unchecked box MUST send `false`); the API copies it when it creates the Mongo user on first connection. A missing or unreadable attribute (social login, account created in the console) means `true`.
+- **Registration**: the Keycloak registration form shows a switch « Afficher l'aide sur les champs de la fiche de personnage » (native checkbox with `role="switch"`, decision 2026-12-10), **on by default**, never required, translated (fr/en/es), aligned like the newsletter switch and placed right under it. The choice travels as the Keycloak user attribute `showFieldHelp` (`true` / `false`, a switch turned off MUST send `false`); the API copies it when it creates the Mongo user on first connection. A missing or unreadable attribute (social login, account created in the console) means `true`.
 
 **Prohibitions**:
 
@@ -7684,7 +7743,7 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Builder — nominal: a builder field with `sheetHelp: "alignment"` shows « Aide : Alignement » next to its title with the sheet popover; each ability row of the ability allocation and each row of the skills recap shows its own help.
 - Builder — edge: a field without `sheetHelp` (granted choices, spells, summary) shows no help button; an unknown `sheetHelp` id shows none and breaks nothing.
 - Preference — nominal: turning the profile switch off hides every help button of the open sheet at once and stores `showFieldHelp=false`; turning it on shows them again.
-- Preference — edge: an existing account without the field reads `true`; registering with the box unchecked stores `false`, with the attribute missing stores `true`.
+- Preference — edge: an existing account without the field reads `true`; registering with the switch off stores `false`, with the attribute missing stores `true`.
 - Preference — failure: the update API call fails → the switch reverts, an error toast is shown, the help display is unchanged.
 - Failure / guard: a parity test fails when a help key exists in one locale and is missing in another, or when an edit-mode field declared in the help catalog has no text.
 

@@ -8,7 +8,7 @@ import type {
   InitiativeTrackerConditionEntry,
   InitiativeTrackerRow,
 } from "@/store/slices/sessionSlice";
-import { Button } from "@/components/ui/button";
+import { Button, toggleButtonPressedClassName } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   ContextMenu,
@@ -438,6 +438,7 @@ export function InitiativeTrackerTable({
           size="sm"
           aria-label={label}
           aria-pressed={pressed}
+          className={cn(pressed && toggleButtonPressedClassName)}
           onClick={onClick}>
           {icon}
           <span className="sr-only xl:not-sr-only">{label}</span>

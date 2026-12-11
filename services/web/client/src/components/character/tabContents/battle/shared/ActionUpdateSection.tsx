@@ -8,7 +8,8 @@ import {
   formatActionDamage,
   normalizeUsageType,
 } from "@/components/character/tabContents/battle/shared/actionSummary";
-import { Button } from "@/components/ui/button";
+import { Button, toggleButtonPressedClassName } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { DeleteIconButton } from "@/components/ui/delete-icon-button";
 import { Input } from "@/components/ui/input";
 import { StoredUnitFeetRangeInput } from "@/components/ui/stored-unit-feet-range-input";
@@ -723,7 +724,7 @@ const ActionUpdateSection = ({
                                   </div>
                                   <Button
                                     type="button"
-                                    variant={damage?.applyAbilityBonus ? "primary" : "secondary"}
+                                    variant="secondary"
                                     size="sm"
                                     disabled={!hasSelectedAttackAbility}
                                     onClick={() => {
@@ -752,7 +753,10 @@ const ActionUpdateSection = ({
                                         : t("attackDC")
                                     }
                                     aria-pressed={Boolean(damage?.applyAbilityBonus)}
-                                    className="h-9 w-22 shrink-0 self-end px-0 text-xs">
+                                    className={cn(
+                                      "h-9 w-22 shrink-0 self-end px-0 text-xs",
+                                      damage?.applyAbilityBonus && toggleButtonPressedClassName,
+                                    )}>
                                     AUTO {hasSelectedAttackAbility ? formatSignedBonus(selectedDamageModifier) : ""}
                                   </Button>
                                   <Field

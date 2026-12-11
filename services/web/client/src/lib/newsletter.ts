@@ -31,17 +31,18 @@ export interface NewsletterFeedbackEntry {
   createdAt: string;
 }
 
-export type UnsubscribeFormError = "otherRequired" | "otherTooLong";
+export type UnsubscribeFormError = "reasonRequired" | "otherRequired" | "otherTooLong";
 
 /**
  * Builds the opt-out payload from the dialog state, or the error that blocks confirmation.
- * Reasons are optional; « other » needs a text, which is only sent with « other ».
+ * At least one reason is required; « other » needs a text, which is only sent with « other ».
  */
 export function buildNewsletterUnsubscribe(
   selected: readonly NewsletterUnsubscribeReason[],
   otherText: string,
 ): { payload: NewsletterUpdateDto } | { error: UnsubscribeFormError } {
   const reasons = NEWSLETTER_UNSUBSCRIBE_REASONS.filter((reason) => selected.includes(reason));
+  if (reasons.length === 0) return { error: "reasonRequired" };
   if (!reasons.includes("other")) {
     return { payload: { optIn: false, reasons } };
   }

@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CircleHelp } from "lucide-react";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { useToast } from "@/hooks/useToast";
@@ -11,7 +11,11 @@ import UserService from "@/services/UserService";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { updateUser } from "@/store/slices/userSlice";
 
-export default function ProfileShowBothUnitsCheckbox() {
+/**
+ * Switch of the profile Preferences showing both units (metric and imperial). Saved at once; on failure an error
+ * toast is shown. A preference applied at once is a switch (FR-frontend-button-system, Two-state controls).
+ */
+export default function ProfileShowBothUnitsSwitch() {
   const dispatch = useAppDispatch();
   const toast = useToast();
   const t = useTranslations("ProfilePage");
@@ -36,10 +40,10 @@ export default function ProfileShowBothUnitsCheckbox() {
 
   return (
     <div className="flex items-center gap-2 sm:self-end sm:mb-[10px]">
-      <Checkbox
+      <Switch
         id="show-both-units"
         checked={current}
-        onCheckedChange={(checked) => handleChange(Boolean(checked))}
+        onCheckedChange={(checked) => handleChange(checked)}
         disabled={isSaving}
       />
       <Label

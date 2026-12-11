@@ -222,7 +222,9 @@ describe("character builder spells markup — FR-ruleset-character-builder (Spel
     expect(html).toContain('aria-label="1 choix sur 2 suggérés"');
     expect(html).toContain("Magicien · Sort mineur");
     expect(html).toContain("Fire Bolt");
-    expect(html).toContain("Codex");
+    // The builder never says « Codex »: the community library keeps the name of the create dialog.
+    expect(html).toContain("Librairie communautaire");
+    expect(html).not.toContain("Codex");
     expect(html).toContain('aria-label="Retirer Fire Bolt"');
     // Magic tab row (docs/design.md §5.3.7): plain row, never a card, level and source as pills.
     const row = html.slice(
@@ -232,7 +234,7 @@ describe("character builder spells markup — FR-ruleset-character-builder (Spel
     expect(row).toContain("border-b border-border");
     expect(row).not.toMatch(/border-input|bg-gray-middle-light px-3/);
     expect(row.match(/rounded-full bg-gray-middle-light/g)).toHaveLength(2);
-    expect(html).toContain("Chercher dans le Codex");
+    expect(html).toContain("Librairie communautaire</button>");
     expect(html).toContain("Ajouter à la main");
   });
 
@@ -255,7 +257,7 @@ describe("character builder spells markup — FR-ruleset-character-builder (Spel
     // The explanation is the accessible description (and tooltip), not a visible text below.
     expect(html).toMatch(/<span id="[^"]*-codex-unavailable" class="sr-only">La librairie communautaire/);
     // Same order as with the Codex: search first, then manual entry (the main action).
-    expect(html.indexOf("Chercher dans le Codex")).toBeLessThan(html.indexOf("Ajouter à la main"));
+    expect(html.indexOf("Librairie communautaire</button>")).toBeLessThan(html.indexOf("Ajouter à la main"));
   });
 
   it("failure: without spell the field says so and warns about the count", () => {

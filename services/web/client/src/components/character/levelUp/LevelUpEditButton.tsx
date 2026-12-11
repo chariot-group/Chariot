@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Check, ChevronDown, ChevronUp, FilePen, SquarePen, Trash2, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
+import EditCharacterLabel from "@/components/character/EditCharacterLabel";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -119,10 +120,11 @@ export function LevelUpEditButton({
           type="button"
           onClick={onEdit}
           variant="primary"
+          align="start"
           className={cn(SPLIT_PART_CLASS, "min-w-0 flex-1")}
           aria-label={t("editCharacter")}>
           <SquarePen aria-hidden="true" />
-          <span className="truncate">{t("editCharacter")}</span>
+          <EditCharacterLabel />
         </Button>
         <DropdownMenu
           open={menuOpen}

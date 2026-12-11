@@ -87,7 +87,7 @@ export function SessionExitActions({
             className={cn(
               "rounded-l-none border-l border-white/30 [&[data-state=open]>svg]:rotate-180 [&>svg]:transition-transform",
               buttonClassName,
-              "px-2 sm:px-2",
+              "flex-none px-2 sm:px-2",
             )}
             disabled={isLeaving}>
             <ChevronUp aria-hidden="true" />
