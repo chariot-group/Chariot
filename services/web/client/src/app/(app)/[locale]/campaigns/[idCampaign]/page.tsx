@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { LayersPlus, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CreateGroupDialog } from "@/components/dialogs/CreateGroupDialog";
+import { EncounterBuilderButton } from "@/components/dialogs/EncounterBuilderButton";
 import FallbackLayout from "@/components/layout/Welcome/FallbackLayout";
 import { useGroups } from "@/hooks/useGroups";
 import { useAppSelector } from "@/store/hooks";
@@ -26,16 +27,23 @@ export default function CampaignFallbackPage() {
       description={t("description")}
       actions={
         <>
-          <CreateGroupDialog
-            onCreateGroup={createGroup}
-            onRefreshGroups={refreshGroups}>
-            <Button
-              type="button"
-              className="min-h-10 justify-center sm:min-h-11">
-              <LayersPlus aria-hidden="true" />
-              {t("createGroup")}
-            </Button>
-          </CreateGroupDialog>
+          <div className="flex gap-2">
+            <CreateGroupDialog
+              onCreateGroup={createGroup}
+              onRefreshGroups={refreshGroups}>
+              <Button
+                type="button"
+                className="min-h-10 flex-1 justify-center sm:min-h-11">
+                <LayersPlus aria-hidden="true" />
+                {t("createGroup")}
+              </Button>
+            </CreateGroupDialog>
+            <EncounterBuilderButton
+              onCreateGroup={createGroup}
+              onRefreshGroups={refreshGroups}
+              className="size-10 shrink-0 sm:size-11"
+            />
+          </div>
           {firstGroup && (
             <Button
               type="button"
