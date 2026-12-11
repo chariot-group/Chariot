@@ -2495,6 +2495,7 @@
     "suggestedChoice": "elección sugerida",
     "baseOf": "Base de {ability}",
     "abilityColumn": "Característica",
+    "abilityColumnShort": "Carac.",
     "baseColumn": "Base",
     "bonusColumn": "Bonificador racial",
     "totalColumn": "Total",

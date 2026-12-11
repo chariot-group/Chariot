@@ -440,6 +440,20 @@ describe("character builder modifier column — FR-ruleset-character-builder (ab
     expect(html).not.toContain(">Mod.<");
   });
 
+  it("nominal: the ability header reads « Carac. » on a phone, the full name for screen readers", () => {
+    const html = renderAbilities({ modifiers: { strength: "strengthMod" } }, { strength: 15 });
+
+    expect(html).toContain('<span aria-hidden="true" class="sm:hidden">Carac.</span>');
+    expect(html).toContain('<span class="sr-only sm:not-sr-only">Caractéristique</span>');
+  });
+
+  it("edge: without config.modifiers the ability header keeps its short phone label", () => {
+    const html = renderAbilities({}, { strength: 15 });
+
+    expect(html).toContain('<span aria-hidden="true" class="sm:hidden">Carac.</span>');
+    expect(html).toContain('<span class="sr-only sm:not-sr-only">Caractéristique</span>');
+  });
+
   /** Opening tag of the header cell whose text ends with `text`. */
   const headerCell = (html: string, text: string) => {
     const end = html.indexOf(text);

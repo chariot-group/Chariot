@@ -2495,6 +2495,7 @@
     "suggestedChoice": "suggested choice",
     "baseOf": "{ability} base",
     "abilityColumn": "Ability",
+    "abilityColumnShort": "Abil.",
     "baseColumn": "Base",
     "bonusColumn": "Racial bonus",
     "totalColumn": "Total",

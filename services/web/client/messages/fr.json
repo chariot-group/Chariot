@@ -2499,6 +2499,7 @@
     "suggestedChoice": "choix suggéré",
     "baseOf": "Base de {ability}",
     "abilityColumn": "Caractéristique",
+    "abilityColumnShort": "Carac.",
     "baseColumn": "Base",
     "bonusColumn": "Bonus de race",
     "totalColumn": "Total",
