@@ -135,6 +135,7 @@ The public home page carries the app's domain colors so it matches the colorful 
 - Surfaces (decision 2026-12-11): sections and the footer have no border, only their alternating surface tells them apart; cards are the `Card` primitive without border. Sections alternate `bg-background` and `bg-card` (opaque, never `/50`, no `border-y`); a card sits one step above its section on the ladder (§2.1.1): `bg-card` on `bg-background`, `bg-gray-middle-light` on `bg-card` (`PublicCard surface`). No `border-white/*` nor translucent `bg-card/*` on the public pages.
 - How it works (« Payez uniquement lorsque vous jouez »): no step number on the cards (decision 2026-12-11).
 - Language selector (header): the app `LocaleSelect` (`components/LocaleSelect.tsx`, shared with the profile preferences): `Select` trigger showing the current flag + language name, menu listing the three languages with their flag (`ProfilePage.languages`).
+- Mobile menu (burger, below `xl`): left `Sheet` sized like the app mobile sidebar (`w-72`, `p-0`, `border-frame`), three zones: logo header, section links as menu rows (`menuItemClassName` + `menuItemIconClassName` from `menu-styles`: `rounded-[10px]`, `hover:bg-white/10`, muted leading icon), footer pinned at the bottom (`mt-auto`, `bg-card`, like `SidebarFooter`) with the `LocaleSelect` and the account buttons full width (`primary` main action last, `secondary` login).
 - Color is decoration only: titles and body text stay `text-white` / muted, the meaning is always carried by the text.
 
 ## 3. Spacing (Padding, Margin, Gaps)

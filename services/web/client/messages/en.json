@@ -2602,7 +2602,8 @@
       "languageSwitcher": "Change language",
       "openApp": "Open Chariot",
       "builder": "Create a sheet",
-      "openMenu": "Open the menu"
+      "openMenu": "Open the menu",
+      "menu": "Menu"
     },
     "hero": {
       "title": "Forget the hassle and focus on the immersion",

@@ -2606,7 +2606,8 @@
       "languageSwitcher": "Changer de langue",
       "openApp": "Ouvrir Chariot",
       "builder": "Créer une fiche",
-      "openMenu": "Ouvrir le menu"
+      "openMenu": "Ouvrir le menu",
+      "menu": "Menu"
     },
     "hero": {
       "title": "Oubliez la gestion et concentrez-vous sur l'immersion",

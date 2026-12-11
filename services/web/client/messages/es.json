@@ -2602,7 +2602,8 @@
       "languageSwitcher": "Cambiar idioma",
       "openApp": "Abrir Chariot",
       "builder": "Crear una hoja",
-      "openMenu": "Abrir el menú"
+      "openMenu": "Abrir el menú",
+      "menu": "Menú"
     },
     "hero": {
       "title": "Olvida las complicaciones y concéntrate en la inmersión",
