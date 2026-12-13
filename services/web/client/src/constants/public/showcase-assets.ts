@@ -1,11 +1,6 @@
 export type ShowcaseAccent = "green" | "red" | "blue" | "pink" | "yellow";
 
-export type ShowcaseFeatureId =
-  | "combatTracker"
-  | "characterSheet"
-  | "characterBuilder"
-  | "liveSession"
-  | "codex";
+export type ShowcaseFeatureId = "combatTracker" | "characterSheet" | "characterBuilder" | "liveSession" | "codex";
 
 export const SHOWCASE_ASSETS = {
   hero: {
@@ -30,10 +25,7 @@ export const SHOWCASE_ASSETS = {
   },
 } as const;
 
-export const SHOWCASE_IMAGE_DIMENSIONS: Record<
-  ShowcaseFeatureId,
-  { width: number; height: number }
-> = {
+export const SHOWCASE_IMAGE_DIMENSIONS: Record<ShowcaseFeatureId, { width: number; height: number }> = {
   combatTracker: { width: 4110, height: 2568 },
   characterSheet: { width: 4110, height: 2568 },
   characterBuilder: { width: 4112, height: 2568 },
@@ -41,25 +33,24 @@ export const SHOWCASE_IMAGE_DIMENSIONS: Record<
   codex: { width: 4110, height: 2568 },
 };
 
-/** Mobile art-directed crops (~41:46). Used below `md` with mini browser chrome. */
-export const SHOWCASE_MOBILE_IMAGE_DIMENSIONS: Record<
-  ShowcaseFeatureId,
-  { width: number; height: number }
-> = {
-  combatTracker: { width: 1432, height: 1600 },
-  characterSheet: { width: 1432, height: 1600 },
-  characterBuilder: { width: 1432, height: 1600 },
-  liveSession: { width: 1432, height: 2240 },
-  codex: { width: 1432, height: 1600 },
+/** Phone viewport the mobile screenshots are captured at, in CSS pixels (FR-public-site, key features). */
+export const SHOWCASE_PHONE_VIEWPORT = { width: 393, height: 852 } as const;
+
+/** Device pixel ratio of the mobile screenshots: 393×852 captured at 3× gives 1179×2556 files. */
+const SHOWCASE_PHONE_SCALE = 3;
+
+const SHOWCASE_PHONE_IMAGE = {
+  width: SHOWCASE_PHONE_VIEWPORT.width * SHOWCASE_PHONE_SCALE,
+  height: SHOWCASE_PHONE_VIEWPORT.height * SHOWCASE_PHONE_SCALE,
 };
 
-export const SHOWCASE_MOBILE_ASPECT_CLASS: Record<ShowcaseFeatureId, string> = {
-  combatTracker: "aspect-[1432/1600]",
-  characterSheet: "aspect-[1432/1600]",
-  characterBuilder: "aspect-[1432/1600]",
-  // Taller crop: the session lobby needs its participant list visible on a phone.
-  liveSession: "aspect-[1432/2240]",
-  codex: "aspect-[1432/1600]",
+/** Mobile screenshots: full phone screens, shown in the phone frame below `md`. */
+export const SHOWCASE_MOBILE_IMAGE_DIMENSIONS: Record<ShowcaseFeatureId, { width: number; height: number }> = {
+  combatTracker: SHOWCASE_PHONE_IMAGE,
+  characterSheet: SHOWCASE_PHONE_IMAGE,
+  characterBuilder: SHOWCASE_PHONE_IMAGE,
+  liveSession: SHOWCASE_PHONE_IMAGE,
+  codex: SHOWCASE_PHONE_IMAGE,
 };
 
 /** Shared carousel frame (16:10). Overlap into hero = 1/10 of frame height ≈ 6.25% of width. */

@@ -1,8 +1,15 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { FEATURES, FeaturesSection, nextFeatureIndex } from "@/components/public/home/FeaturesSection";
 import { CHARIOT_CHROME_THEME, SHOWCASE_SCREEN_PADDING_CLASS } from "@/components/public/home/ShowcaseBrowserFrame";
+import {
+  SHOWCASE_ASSETS,
+  SHOWCASE_MOBILE_IMAGE_DIMENSIONS,
+  SHOWCASE_PHONE_VIEWPORT,
+} from "@/constants/public/showcase-assets";
 import { registerHref } from "@/lib/public/authLinks";
 import fr from "@/../messages/fr.json";
 import en from "@/../messages/en.json";
@@ -30,15 +37,57 @@ describe("illustrated browser frame (FR-public-site — Chariot colors)", () => 
     expect(CHARIOT_CHROME_THEME.omniboxBg).toBe("var(--gray-middle-light)");
   });
 
-  it("edge: the screenshot sits on a few pixels of Chariot background, on desktop and mobile", () => {
-    expect(SHOWCASE_SCREEN_PADDING_CLASS).toBe("bg-background p-1.5 md:p-2");
+  it("edge: the desktop screenshot sits on a few pixels of Chariot background", () => {
+    expect(SHOWCASE_SCREEN_PADDING_CLASS).toBe("bg-background p-2");
     const html = render();
-    expect(html.match(new RegExp(SHOWCASE_SCREEN_PADDING_CLASS.replace(/[.]/g, "\\."), "g"))).toHaveLength(2);
+    expect(html.match(new RegExp(SHOWCASE_SCREEN_PADDING_CLASS, "g"))).toHaveLength(1);
   });
 
   it("guard: no stock Chrome or hardcoded neutral color on the frame (window dots aside)", () => {
     const html = render();
     expect(html).not.toMatch(/bg-black\/|#3C4043|#9AA0A6/i);
+  });
+});
+
+describe("mobile phone frame (FR-public-site — key features, decision 2026-12-13)", () => {
+  const mobilePart = (html: string) =>
+    html.slice(html.indexOf('class="md:hidden"'), html.indexOf('class="hidden md:block"'));
+
+  it("nominal: below md the screenshot sits in a centred phone, at most 18rem, with no browser chrome", () => {
+    const mobile = mobilePart(render());
+    expect(mobile).toContain('data-testid="showcase-phone-frame"');
+    expect(mobile).toContain("max-w-[18rem]");
+    expect(mobile).toContain("mx-auto");
+    expect(mobile).not.toContain("chariot.tools");
+    expect(mobile).not.toMatch(/#ff5f57|#febc2e|#28c840/i);
+    expect(mobile).toContain(`alt="${escape(fr.public.features.builder.alt)}"`);
+  });
+
+  it("edge: every mobile screenshot keeps the 393×852 phone ratio", () => {
+    const ratio = SHOWCASE_PHONE_VIEWPORT.width / SHOWCASE_PHONE_VIEWPORT.height;
+    for (const { width, height } of Object.values(SHOWCASE_MOBILE_IMAGE_DIMENSIONS)) {
+      expect(width / height).toBeCloseTo(ratio, 3);
+    }
+  });
+
+  it("edge: every mobile screenshot file really has its declared size (no leftover crop)", () => {
+    for (const [id, src] of Object.entries(SHOWCASE_ASSETS.featuresMobile)) {
+      const file = readFileSync(join(process.cwd(), "public", src));
+      expect(webpSize(file), id).toEqual(
+        SHOWCASE_MOBILE_IMAGE_DIMENSIONS[id as keyof typeof SHOWCASE_MOBILE_IMAGE_DIMENSIONS],
+      );
+    }
+  });
+
+  it("guard: the phone decoration is hidden from assistive technology; the desktop keeps the browser frame only", () => {
+    const html = render();
+    const mobile = mobilePart(html);
+    expect(mobile).toMatch(
+      /aria-hidden="true"[^>]*data-testid="showcase-phone-status-bar"|data-testid="showcase-phone-status-bar"[^>]*aria-hidden="true"/,
+    );
+    expect(mobile).not.toMatch(/<img(?![^>]*alt=)[^>]*>/);
+    const desktop = html.slice(html.indexOf('class="hidden md:block"'));
+    expect(desktop).not.toContain('data-testid="showcase-phone-frame"');
   });
 });
 
@@ -80,12 +129,11 @@ describe("home key features section (FR-public-site — Home page, section 4)", 
     expect(html).not.toContain(escape("Campagnes, groupes et PNJ"));
   });
 
-  it("edge: live sessions show the lobby screenshot (taller crop on phones), never a stand-in", () => {
+  it("edge: live sessions show the lobby screenshot, desktop and phone, never a stand-in", () => {
     const html = render(sessionsIndex);
     for (const point of fr.public.features.sessions.points) expect(html).toContain(escape(point.title));
     expect(html).toContain('src="/site/showcase/live-session.webp"');
     expect(html).toContain('src="/site/showcase/live-session-mobile.webp"');
-    expect(html).toContain("aspect-[1432/2240]");
     expect(html).toContain(`alt="${escape(fr.public.features.sessions.alt)}"`);
     expect(html).not.toContain(">03<");
     expect(html).not.toContain('data-testid="feature-illustration"');
@@ -125,3 +173,14 @@ describe("home key features section (FR-public-site — Home page, section 4)", 
     }
   });
 });
+
+/** Width and height read from a WebP header (lossy `VP8 `, lossless `VP8L` or extended `VP8X`). */
+function webpSize(file: Buffer): { width: number; height: number } {
+  const chunk = file.toString("ascii", 12, 16);
+  if (chunk === "VP8X") return { width: 1 + file.readUIntLE(24, 3), height: 1 + file.readUIntLE(27, 3) };
+  if (chunk === "VP8L") {
+    const bits = file.readUInt32LE(21);
+    return { width: 1 + (bits & 0x3fff), height: 1 + ((bits >> 14) & 0x3fff) };
+  }
+  return { width: file.readUInt16LE(26) & 0x3fff, height: file.readUInt16LE(28) & 0x3fff };
+}

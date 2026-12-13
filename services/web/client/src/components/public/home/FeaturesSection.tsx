@@ -4,7 +4,8 @@ import { Pause, Play } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslations } from "next-intl";
 import { AssetSlot } from "@/components/public/home/AssetSlot";
-import { ShowcaseBrowserFrame, ShowcaseMiniBrowserFrame } from "@/components/public/home/ShowcaseBrowserFrame";
+import { ShowcaseBrowserFrame } from "@/components/public/home/ShowcaseBrowserFrame";
+import { ShowcasePhoneFrame } from "@/components/public/home/ShowcasePhoneFrame";
 import { PUBLIC_SECTION_SURFACE_CLASS, publicCardClass } from "@/components/public/PublicCard";
 import { SectionAccent, TONE_FILL, TONE_ON_FILL, type PublicTone } from "@/components/public/home/publicTones";
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,6 @@ import {
   SHOWCASE_ASSETS,
   SHOWCASE_FRAME,
   SHOWCASE_IMAGE_DIMENSIONS,
-  SHOWCASE_MOBILE_ASPECT_CLASS,
   SHOWCASE_MOBILE_IMAGE_DIMENSIONS,
   type ShowcaseFeatureId,
 } from "@/constants/public/showcase-assets";
@@ -240,18 +240,16 @@ function FeatureScreenshot({ id, alt }: { id: ShowcaseFeatureId; alt: string }) 
   return (
     <div className="showcase-carousel-fade w-full">
       <div className="md:hidden">
-        <ShowcaseMiniBrowserFrame>
-          <div className={cn("relative w-full overflow-hidden rounded-[8px]", SHOWCASE_MOBILE_ASPECT_CLASS[id])}>
-            <AssetSlot
-              src={SHOWCASE_ASSETS.featuresMobile[id]}
-              alt={alt}
-              variant="bare"
-              width={SHOWCASE_MOBILE_IMAGE_DIMENSIONS[id].width}
-              height={SHOWCASE_MOBILE_IMAGE_DIMENSIONS[id].height}
-              className="absolute inset-0 h-full w-full max-w-none rounded-none border-0 shadow-none object-contain object-top"
-            />
-          </div>
-        </ShowcaseMiniBrowserFrame>
+        <ShowcasePhoneFrame>
+          <AssetSlot
+            src={SHOWCASE_ASSETS.featuresMobile[id]}
+            alt={alt}
+            variant="bare"
+            width={SHOWCASE_MOBILE_IMAGE_DIMENSIONS[id].width}
+            height={SHOWCASE_MOBILE_IMAGE_DIMENSIONS[id].height}
+            className="block h-auto w-full rounded-none border-0 shadow-none"
+          />
+        </ShowcasePhoneFrame>
       </div>
       <div className="hidden md:block">
         <ShowcaseBrowserFrame>

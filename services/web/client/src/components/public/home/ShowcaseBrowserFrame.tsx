@@ -42,9 +42,9 @@ export const CHARIOT_CHROME_THEME: ChromeTheme = {
 };
 
 /** Few pixels of Chariot background around the screenshot, so it never touches the frame edges. */
-export const SHOWCASE_SCREEN_PADDING_CLASS = "bg-background p-1.5 md:p-2";
+export const SHOWCASE_SCREEN_PADDING_CLASS = "bg-background p-2";
 
-/** Full Chrome mockup — desktop (`md+`). */
+/** Full Chrome mockup — from `md`; below, the phone frame takes over (ShowcasePhoneFrame). */
 export function ShowcaseBrowserFrame({ children, className }: FrameShellProps) {
   return (
     <div className={cn("showcase-chrome-frame w-full", className)}>
@@ -61,29 +61,6 @@ export function ShowcaseBrowserFrame({ children, className }: FrameShellProps) {
         onNewTab={() => undefined}>
         <div className={cn("relative h-full w-full", SHOWCASE_SCREEN_PADDING_CLASS)}>{children}</div>
       </ChromeWindow>
-    </div>
-  );
-}
-
-/** Slim mini-browser chrome — mobile (below `md`). */
-export function ShowcaseMiniBrowserFrame({ children, className }: FrameShellProps) {
-  return (
-    <div className={cn("w-full overflow-hidden rounded-[12px] bg-card shadow-2xl shadow-black/40", className)}>
-      <div
-        className="flex items-center gap-2 border-b border-border px-3 py-2"
-        aria-hidden="true">
-        {/* Window controls of the illustrated browser: decorative, fixed colors on purpose. */}
-        <div className="flex shrink-0 items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-          <span className="size-2.5 rounded-full bg-[#febc2e]" />
-          <span className="size-2.5 rounded-full bg-[#28c840]" />
-        </div>
-        <div className="flex h-6 min-w-0 flex-1 items-center justify-center gap-1.5 truncate rounded-md bg-gray-middle-light px-2.5 text-[10px] text-muted-foreground">
-          <span className="size-2.5 shrink-0 rounded-[2px] border border-muted-foreground" />
-          <span className="truncate">{SHOWCASE_BROWSER_URL}</span>
-        </div>
-      </div>
-      <div className={SHOWCASE_SCREEN_PADDING_CLASS}>{children}</div>
     </div>
   );
 }
