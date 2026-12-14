@@ -45,7 +45,7 @@ The source is mounted, so the report lands in `services/adventure/api/` on the h
 
 ## Run in production
 
-Shortcut from the repository root: `make users-names-cleanup ENV=integ` (dry run), then `make users-names-cleanup ENV=integ ARGS=--apply`; the report is copied to `user-names-report-integ.csv` (git-ignored, personal data: delete it after use).
+On the server, the image provides the command directly: `docker exec chariot-adventure-integ users-names-cleanup --out /tmp/user-names-report.csv` (add `--apply` to fix), then `docker cp chariot-adventure-integ:/tmp/user-names-report.csv .`. Shortcut from a repository checkout: `make users-names-cleanup ENV=integ` (dry run), then `make users-names-cleanup ENV=integ ARGS=--apply`; the report is copied to `user-names-report-integ.csv` (git-ignored, personal data: delete it after use).
 
 The production image has no `npm` nor `ts-node`: run the compiled script with `node`. The `/app` directory is not writable by the runtime user, so write the report to `/tmp` and copy it out.
 

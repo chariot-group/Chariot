@@ -7491,7 +7491,7 @@ The step-by-step builder of the web client runs the engine on the published rule
 
 ### Seed import
 - The command `npm run ruleset:import` (adventure service) loads every seed folder of `src/seeder/rulesets/` into `rulesets` and `ruleset_entries`. Options: `--key=<key>` to import one ruleset, `--dry-run` to validate without writing.
-- The seed JSON files are build assets (`nest-cli.json`), so the command also runs in the integration and production images, which hold only `dist/` (no npm, no ts-node): `node dist/seeder/rulesets/import-rulesets.js`, wrapped by `make ruleset-import ENV=<dev|integ|prod> [ARGS="--dry-run"]`. It is run after each deployment that changes a seed.
+- The seed JSON files are build assets (`nest-cli.json`), so the command also runs in the integration and production images, which hold only `dist/` (no npm, no ts-node): the image puts the `ruleset-import` command on its `PATH` (`docker exec <adventure-container> ruleset-import [--dry-run] [--key=<key>]`, no repository checkout needed); from a repository checkout, `make ruleset-import ENV=<dev|integ|prod> [ARGS="--dry-run"]`. It is run after each deployment that changes a seed.
 - Before writing, the seed is checked with the same DTO and integrity rules as the admin API (plus parents and grant targets); an invalid seed writes nothing and the command exits with an error.
 - Each imported ruleset stores a content hash. For a seed (`key`, `version`):
   - not in the database: it is created, its entries inserted, then it is published and the previously published version of the key is archived;

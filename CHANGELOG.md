@@ -37,7 +37,7 @@
 
 ### Deployment
 - Session: the `session_launch_members` migration runs at startup
-- Adventure: run `npm run ruleset:import` after deployment (the builder answers `No published ruleset` until then), then `users:names-cleanup` and `users:email-verification-reset` (dry run first, then `--apply`)
+- Adventure: after deployment run `docker exec chariot-adventure-<env> ruleset-import` (the builder answers `No published ruleset` until then; seeds are embedded in the image), then `users-names-cleanup` and `users-email-verification-reset` (dry run first, then `--apply`)
 - New variables: `TURNSTILE_SECRET_KEY` (adventure), `CHARIOT_EMAIL_LOGO_URL` and `CHARIOT_PRIVACY_POLICY_URL` (sso), build secrets `*_SITE_URL`, `*_POSTHOG_KEY` and `*_TURNSTILE_SITE_KEY` (web); `SHOWCASE_URL` removed (adventure, payment)
 - Keycloak: `KC_HOSTNAME` is now the full public URL; `keycloak-config.sh` enables e-mail verification and the new user profile validators; add the `chariot.tools` redirect URIs and web origins to the `chariot-app` client of existing realms
 - Single domain, redirected at the Cloudflare edge (no Traefik router): with the `app` and `www` records proxied, add a dynamic Redirect Rule `http.host in {"app.chariot.tools" "www.chariot.tools"}` → `concat("https://chariot.tools", http.request.uri.path)`, query string preserved, `301`; point the `chariot.tools` apex to the VPS
