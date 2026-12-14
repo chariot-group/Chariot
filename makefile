@@ -1,5 +1,5 @@
 # Makefile principal pour gérer tous les microservices
-.PHONY: help up down restart logs ps clean build test test-watch test-cov test-e2e e2e e2e-install e2e-perf web-prod-local web-dev-local e2e-ui e2e-report deploy pull deploy-prod deploy-integ stripe-login stripe-listen stripe-trigger-checkout lint lint-status lint-adventure lint-gateway lint-session lint-payment lint-media lint-web lint-admin lint-fix lint-fix-adventure lint-fix-gateway lint-fix-session lint-fix-payment lint-fix-media lint-fix-web lint-fix-admin
+.PHONY: help up down restart logs ps clean build test test-watch test-cov test-e2e e2e e2e-install e2e-perf web-prod-local web-dev-local e2e-ui e2e-report deploy pull deploy-prod deploy-integ stripe-login stripe-listen stripe-trigger-checkout lint lint-status lint-adventure lint-gateway lint-session lint-payment lint-media lint-web lint-admin lint-fix lint-fix-adventure lint-fix-gateway lint-fix-session lint-fix-payment lint-fix-media lint-fix-web lint-fix-admin ruleset-import users-names-cleanup users-email-verification-reset
 
 # Configuration
 SERVICES_DIR := services
@@ -433,6 +433,22 @@ seed-clean: ## Lance le seeder avec nettoyage pour adventure
 	@echo "$(YELLOW)Nettoyage et exécution du seeder pour adventure...$(NC)"
 	@cd $(SERVICES_DIR)/adventure && docker compose -f compose.$(ENV).yml exec chariot-adventure npm run seed:clean
 	@echo "$(GREEN)✓ Base de données nettoyée et seeder exécuté$(NC)"
+# --- Scripts de données adventure ---
+# En dev, le conteneur exécute les sources (ts-node) ; en integ/prod, l'image ne contient que dist/ (ni npm ni ts-node).
+adventure_script = $(if $(filter dev,$(ENV)),npm run $(1) --,node dist/$(2).js)
+ADVENTURE_EXEC = cd $(SERVICES_DIR)/adventure && docker compose -f compose.$(ENV).yml exec chariot-adventure
+
+ruleset-import: ## Importe les rulesets (ENV=dev|integ|prod, ARGS="--dry-run" ou "--key=dnd5e-2014")
+	@$(ADVENTURE_EXEC) $(call adventure_script,ruleset:import,seeder/rulesets/import-rulesets) $(ARGS)
+
+users-names-cleanup: ## Régularise les noms Keycloak (dry run ; ARGS=--apply) et copie le rapport CSV (données personnelles) ici
+	@$(ADVENTURE_EXEC) $(call adventure_script,users:names-cleanup,scripts/user-names-cleanup/run-user-names-cleanup) --out /tmp/user-names-report.csv $(ARGS)
+	@cd $(SERVICES_DIR)/adventure && docker compose -f compose.$(ENV).yml cp chariot-adventure:/tmp/user-names-report.csv $(CURDIR)/user-names-report-$(ENV).csv
+	@echo "$(YELLOW)Rapport : user-names-report-$(ENV).csv (données personnelles, à supprimer après usage)$(NC)"
+
+users-email-verification-reset: ## Réinitialise la vérification d'e-mail (dry run ; ARGS=--apply)
+	@$(ADVENTURE_EXEC) $(call adventure_script,users:email-verification-reset,scripts/email-verification-reset/run-email-verification-reset) $(ARGS)
+
 # --- Scénarios E2E navigateur (Playwright, tools/e2e) ---
 E2E_DIR := tools/e2e
 

@@ -5,6 +5,7 @@ See **FR-ruleset-character-builder** in `docs/functional-rules.md`.
 
 - `ruleset.json`: meta, builder pages (`flow`), formulas, projection to the `Player` sheet and the engine declarations (`counters`, `levels`, `attachments`, `collections`).
 - Import: `npm run ruleset:import` (options `-- --key=dnd5e-2014`, `-- --dry-run`), with `CHARIOT_MONGO_URL` set.
+- Integration / production (image without npm): `make ruleset-import ENV=integ ARGS="--dry-run"`, then without `ARGS` (runs `node dist/seeder/rulesets/import-rulesets.js` in the adventure container).
   To publish a change, raise `version` in `ruleset.json`: a published version is never modified.
 - `entries/*.json`: catalog entries, one file per family. `dnd5e-2014.seed.spec.ts` checks every file
   against the DTOs and the integrity rules (keys unique across types, parents and grant targets resolve).
