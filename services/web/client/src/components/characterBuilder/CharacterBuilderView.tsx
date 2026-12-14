@@ -1,8 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertCircle, FilePen, Check, ArrowLeft, ArrowRight, Loader2, RefreshCw, ScrollText } from "lucide-react";
-import { useTranslations } from "next-intl";
+import {
+  AlertCircle,
+  FilePen,
+  Check,
+  ArrowLeft,
+  ArrowRight,
+  CloudUpload,
+  FileDown,
+  Loader2,
+  RefreshCw,
+  Save,
+  ScrollText,
+} from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useToast } from "@/hooks/useToast";
@@ -17,6 +29,13 @@ import { LevelUpUncertainNote } from "@/components/character/levelUp/LevelUpUnce
 import { BuilderCancelButton, COMPACT_BUTTON_CLASS } from "@/components/characterBuilder/BuilderCancelButton";
 import { useCharacterBuilder, type UseCharacterBuilderOptions } from "@/hooks/useCharacterBuilder";
 import { adjacentPageKey, droppedAnswerIssues, pageErrorFields } from "@/lib/characterBuilder/builderNavigation";
+import { useKeycloak } from "@/providers/KeycloakProvider";
+import { LazyExportCharacterSheetPdfDialog } from "@/components/lazy/lazyDialogs";
+import { buildPlayerDraftFromSheet } from "@/lib/characterBuilder/builderDraft";
+import { buildGuestCharacterPageUrl, guestCharacterPath } from "@/lib/guest/guestRoutes";
+import { guestSheetAsPlayer, type GuestCharacterSheet } from "@/services/GuestCharacterService";
+import { publicHomePath } from "@/constants/publicSite";
+import { trackFunnel } from "@/lib/analytics/funnel";
 
 /** Scroll area of the builder: page padding and scrollbar tokens of the character sheet (docs/design.md §3.2). */
 const BUILDER_SCROLL_CLASS = cn(
@@ -44,8 +63,17 @@ const BUILDER_FOOTER_CLASS =
 export default function CharacterBuilderView(options: UseCharacterBuilderOptions & { manualFormPath: string }) {
   const t = useTranslations("characterBuilder");
   const tLevelUp = useTranslations("characterBuilder.levelUp");
+  const tGuest = useTranslations("characterBuilder.guest");
   const toast = useToast();
-  const builder = useCharacterBuilder(options);
+  const locale = useLocale();
+  const { authenticated, loginHere } = useKeycloak();
+  // Without an account only the Player space builder is reachable (FR-character-builder-guest).
+  const guest = !authenticated && !options.levelUp && !options.campaignId;
+  const builder = useCharacterBuilder({ ...options, guest, guestCancelUrl: publicHomePath(locale) });
+  const [guestPdfOpen, setGuestPdfOpen] = useState(false);
+  // Guest sheet stored by the last download, announced on the summary (FR-character-builder-guest).
+  const preparedGuestToken = useRef<string | null>(null);
+  const [onlineGuestToken, setOnlineGuestToken] = useState<string | null>(null);
   const { status, evaluation, currentPage, breadcrumb, blockingPages, pageChanges } = builder;
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [announcement, setAnnouncement] = useState("");
@@ -58,6 +86,24 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
     if (lastPageKey.current && lastPageKey.current !== currentPage.key) headingRef.current?.focus();
     lastPageKey.current = currentPage.key;
   }, [currentPage]);
+
+  // Builder funnel (FR-public-site — Analytics): started once, summary reached once per visit; level-up excluded.
+  const trackedStart = useRef(false);
+  const trackedSummary = useRef(false);
+  const onSummary = Boolean(
+    evaluation && currentPage && adjacentPageKey(evaluation.pages, currentPage.key, "next") === null,
+  );
+  useEffect(() => {
+    if (builder.isLevelUp || !currentPage) return;
+    if (!trackedStart.current) {
+      trackedStart.current = true;
+      trackFunnel("builder_started", { guest: builder.isGuest });
+    }
+    if (onSummary && !trackedSummary.current) {
+      trackedSummary.current = true;
+      trackFunnel("builder_summary_reached", { guest: builder.isGuest });
+    }
+  }, [builder.isLevelUp, builder.isGuest, currentPage, onSummary]);
 
   // Announce pages added or removed and answers dropped by the last change.
   useEffect(() => {
@@ -220,6 +266,8 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
   // « Next » stays disabled while the page has an error (shown on its fields); count warnings never block.
   const nextBlocked = pageErrorFields(evaluation, currentPage).length > 0;
   const levelUpSummary = builder.isLevelUp && !hasNext;
+  // Creation summary on a phone: two lines, navigation then final actions (FR-ruleset-character-builder).
+  const creationSummary = !builder.isLevelUp && !hasNext;
 
   return shell(
     <>
@@ -242,7 +290,8 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
         {builder.isLevelUp && builder.levelUpFromSheet ? (
           <LevelUpUncertainNote ignored={builder.levelUpIgnored} />
         ) : null}
-        <BuilderPhotoContext.Provider value={{ photo: builder.photo, setPhotoFile: builder.setPhotoFile }}>
+        <BuilderPhotoContext.Provider
+          value={{ photo: builder.photo, setPhotoFile: builder.setPhotoFile, disabled: builder.isGuest }}>
           <BuilderPageFields
             page={currentPage}
             evaluation={evaluation}
@@ -284,6 +333,28 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
           </ul>
         </section>
       ) : null}
+      {builder.isGuest && !hasNext ? (
+        <LazyExportCharacterSheetPdfDialog
+          open={guestPdfOpen}
+          onOpenChange={setGuestPdfOpen}
+          character={guestSheetAsPlayer(
+            buildPlayerDraftFromSheet(evaluation.sheet, null, null, null) as GuestCharacterSheet,
+          )}
+          notice={tGuest("savedOnlineNotice")}
+          onExported={() => {
+            setOnlineGuestToken(preparedGuestToken.current);
+            trackFunnel("guest_pdf_downloaded");
+          }}
+          prepareExport={async (humanToken) => {
+            const stored = await builder.storeGuestSheet(humanToken);
+            preparedGuestToken.current = stored.token;
+            return {
+              character: guestSheetAsPlayer(stored.sheet),
+              target: { pageUrl: buildGuestCharacterPageUrl(window.location.origin, locale, stored.token) },
+            };
+          }}
+        />
+      ) : null}
       {builder.saveFailed ? (
         <p
           role="alert"
@@ -301,97 +372,159 @@ export default function CharacterBuilderView(options: UseCharacterBuilderOptions
     // Level-up summary (4 actions): still one line on a phone, « Annuler », « Précédent » and « Enregistrer le
     // brouillon » become icon-only (labels kept as accessible names), « Valider le niveau » takes the rest
     // (FR-character-level-up-draft — Builder in level-up mode).
-    <div className="flex items-center gap-2 sm:justify-between">
-      <BuilderCancelButton
-        answers={builder.answers}
-        onCancel={builder.cancel}
-        mode={builder.isLevelUp ? "levelUp" : "creation"}
-        compact={levelUpSummary}
-        className="min-w-0 flex-1 basis-0 sm:flex-none sm:basis-auto"
-      />
-      <div
-        className={cn("flex min-w-0 basis-0 gap-2 sm:flex-none sm:basis-auto", levelUpSummary ? "flex-1" : "flex-[2]")}>
-        <Button
-          type="button"
-          variant="secondary"
-          className={cn("min-w-0 flex-1 sm:flex-none", levelUpSummary && COMPACT_BUTTON_CLASS)}
-          disabled={!hasPrevious}
-          onClick={() => builder.goToAdjacent("previous")}>
-          <ArrowLeft aria-hidden="true" />
-          <span className={cn("truncate", levelUpSummary && "max-sm:sr-only")}>{t("previous")}</span>
-        </Button>
-        {hasNext ? (
+    // Creation summary on a phone: the row wraps and its buttons are direct items (`contents` group): line 1
+    // « Annuler » left, « Précédent » (and guest « PDF ») right, line 2 the final action alone over the full width,
+    // icons kept (FR-ruleset-character-builder, FR-character-builder-guest).
+    <>
+      {builder.isGuest && !hasNext && onlineGuestToken ? (
+        <p
+          role="status"
+          className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/80">
+          <CloudUpload
+            className="size-4 shrink-0 text-primary-light"
+            aria-hidden="true"
+          />
+          <span>{tGuest("savedOnline")}</span>
+          <Link
+            href={guestCharacterPath(onlineGuestToken)}
+            className="font-semibold text-primary-light underline underline-offset-2 hover:text-white focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            {tGuest("viewOnline")}
+          </Link>
+        </p>
+      ) : null}
+      <div className={cn("flex items-center gap-2 sm:justify-between", creationSummary && "max-sm:flex-wrap")}>
+        <BuilderCancelButton
+          answers={builder.answers}
+          onCancel={builder.cancel}
+          mode={builder.isLevelUp ? "levelUp" : "creation"}
+          compact={levelUpSummary}
+          className={cn(
+            "min-w-0 flex-1 basis-0 sm:flex-none sm:basis-auto",
+            creationSummary && "max-sm:mr-auto max-sm:flex-none max-sm:basis-auto",
+          )}
+        />
+        <div
+          className={cn(
+            "flex min-w-0 basis-0 gap-2 sm:flex-none sm:basis-auto",
+            levelUpSummary ? "flex-1" : "flex-[2]",
+            creationSummary && "max-sm:contents",
+          )}>
           <Button
             type="button"
-            variant="accent"
-            className="min-w-0 flex-1 sm:flex-none"
-            disabled={nextBlocked}
-            onClick={() => builder.goToAdjacent("next")}>
-            {t("next")}
-            <ArrowRight aria-hidden="true" />
+            variant="secondary"
+            className={cn(
+              "min-w-0 flex-1 sm:flex-none",
+              levelUpSummary && COMPACT_BUTTON_CLASS,
+              creationSummary && "max-sm:flex-none",
+            )}
+            disabled={!hasPrevious}
+            onClick={() => builder.goToAdjacent("previous")}>
+            <ArrowLeft aria-hidden="true" />
+            <span className={cn("truncate", levelUpSummary && "max-sm:sr-only")}>{t("previous")}</span>
           </Button>
-        ) : levelUpSummary && builder.targetLevel ? (
-          <>
+          {hasNext ? (
             <Button
               type="button"
-              variant="secondary"
-              className={cn("min-w-0 flex-1 sm:flex-none", COMPACT_BUTTON_CLASS)}
-              disabled={blockingPages.length > 0 || builder.saving}
-              aria-describedby={blockingPages.length ? blockingId : undefined}
-              onClick={() => void builder.saveLevelUpDraft()}>
-              <FilePen aria-hidden="true" />
-              <span className="truncate max-sm:sr-only">{tLevelUp("saveDraft")}</span>
+              variant="accent"
+              className="min-w-0 flex-1 sm:flex-none"
+              disabled={nextBlocked}
+              onClick={() => builder.goToAdjacent("next")}>
+              {t("next")}
+              <ArrowRight aria-hidden="true" />
             </Button>
-            {/* FR-character-level-up-draft — the summary was the recap: a simple confirmation, then applied. */}
-            <ConfirmDialog
-              title={tLevelUp("confirm.title", { level: builder.targetLevel })}
-              description={tLevelUp("confirm.description", { level: builder.targetLevel })}
-              confirmLabel={tLevelUp("confirm.confirm")}
-              cancelLabel={tLevelUp("confirm.cancel")}
-              confirmVariant="accent"
-              onConfirm={() => {
-                const level = builder.targetLevel ?? 0;
-                void builder.validateLevelUp().then((result) => {
-                  if (!result.ok) return;
-                  toast.success(
-                    tLevelUp("applied", {
-                      name: formatCharacterName(result.updated),
-                      level: result.updated.progression?.level ?? level,
-                    }),
-                  );
-                });
-              }}>
+          ) : levelUpSummary && builder.targetLevel ? (
+            <>
+              <Button
+                type="button"
+                variant="secondary"
+                className={cn("min-w-0 flex-1 sm:flex-none", COMPACT_BUTTON_CLASS)}
+                disabled={blockingPages.length > 0 || builder.saving}
+                aria-describedby={blockingPages.length ? blockingId : undefined}
+                onClick={() => void builder.saveLevelUpDraft()}>
+                <FilePen aria-hidden="true" />
+                <span className="truncate max-sm:sr-only">{tLevelUp("saveDraft")}</span>
+              </Button>
+              {/* FR-character-level-up-draft — the summary was the recap: a simple confirmation, then applied. */}
+              <ConfirmDialog
+                title={tLevelUp("confirm.title", { level: builder.targetLevel })}
+                description={tLevelUp("confirm.description", { level: builder.targetLevel })}
+                confirmLabel={tLevelUp("confirm.confirm")}
+                cancelLabel={tLevelUp("confirm.cancel")}
+                confirmVariant="accent"
+                onConfirm={() => {
+                  const level = builder.targetLevel ?? 0;
+                  void builder.validateLevelUp().then((result) => {
+                    if (!result.ok) return;
+                    toast.success(
+                      tLevelUp("applied", {
+                        name: formatCharacterName(result.updated),
+                        level: result.updated.progression?.level ?? level,
+                      }),
+                    );
+                  });
+                }}>
+                <Button
+                  type="button"
+                  variant="accent"
+                  className="min-w-0 flex-1 sm:flex-none"
+                  disabled={blockingPages.length > 0 || builder.saving}
+                  aria-describedby={blockingPages.length ? blockingId : undefined}>
+                  {builder.saving ? (
+                    <Loader2
+                      aria-hidden="true"
+                      className="animate-spin"
+                    />
+                  ) : (
+                    <Check aria-hidden="true" />
+                  )}
+                  <span className="truncate">{tLevelUp("apply", { level: builder.targetLevel })}</span>
+                </Button>
+              </ConfirmDialog>
+            </>
+          ) : builder.isGuest ? (
+            // FR-character-builder-guest — End of the builder without an account: sign in, or download the PDF.
+            <>
+              <Button
+                type="button"
+                variant="secondary"
+                className="min-w-0 flex-none"
+                disabled={blockingPages.length > 0}
+                aria-label={tGuest("download")}
+                aria-describedby={blockingPages.length ? blockingId : undefined}
+                aria-haspopup="dialog"
+                onClick={() => setGuestPdfOpen(true)}>
+                <FileDown aria-hidden="true" />
+                {/* « PDF » below `sm` (the full label stays the accessible name), full label above. */}
+                <span className="truncate sm:hidden">{tGuest("downloadShort")}</span>
+                <span className="hidden truncate sm:inline">{tGuest("download")}</span>
+              </Button>
               <Button
                 type="button"
                 variant="accent"
-                className="min-w-0 flex-1 sm:flex-none"
-                disabled={blockingPages.length > 0 || builder.saving}
-                aria-describedby={blockingPages.length ? blockingId : undefined}>
-                {builder.saving ? (
-                  <Loader2
-                    aria-hidden="true"
-                    className="animate-spin"
-                  />
-                ) : (
-                  <Check aria-hidden="true" />
-                )}
-                <span className="truncate">{tLevelUp("apply", { level: builder.targetLevel })}</span>
+                className="min-w-0 flex-1 sm:flex-none max-sm:basis-full"
+                onClick={() => {
+                  trackFunnel("guest_sign_in_clicked", { location: "builder" });
+                  loginHere();
+                }}>
+                {/* Save icon: the login icon belongs to « Se connecter » only (FR-character-builder-guest). */}
+                <Save aria-hidden="true" />
+                <span className="truncate">{tGuest("signIn")}</span>
               </Button>
-            </ConfirmDialog>
-          </>
-        ) : (
-          <Button
-            type="button"
-            variant="accent"
-            className="min-w-0 flex-1 sm:flex-none"
-            disabled={blockingPages.length > 0}
-            aria-describedby={blockingPages.length ? blockingId : undefined}
-            onClick={builder.finish}>
-            {t("continue")}
-            <ArrowRight aria-hidden="true" />
-          </Button>
-        )}
+            </>
+          ) : (
+            <Button
+              type="button"
+              variant="accent"
+              className="min-w-0 flex-1 sm:flex-none max-sm:basis-full"
+              disabled={blockingPages.length > 0}
+              aria-describedby={blockingPages.length ? blockingId : undefined}
+              onClick={builder.finish}>
+              <span className="truncate">{t("continue")}</span>
+              <ArrowRight aria-hidden="true" />
+            </Button>
+          )}
+        </div>
       </div>
-    </div>,
+    </>,
   );
 }

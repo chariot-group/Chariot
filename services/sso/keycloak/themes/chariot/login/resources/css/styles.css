@@ -14,8 +14,9 @@
   --kc-input-border: #353538;      /* --input */
   --kc-text: #f7f7f7;              /* --card-foreground */
   --kc-muted: #98989c;             /* --muted-foreground */
-  --kc-accent: #9362ff;            /* --primary */
-  --kc-accent-hover: color-mix(in oklab, #9362ff, white 15%); /* --primary-hover */
+  --kc-accent: #633bff;            /* --primary */
+  --kc-accent-hover: color-mix(in oklab, #633bff, white 7%); /* --primary-hover */
+  --kc-accent-text: #9362ff;       /* --primary-light (violet text and links) */
   --kc-on-accent: #f7f7f7;         /* --primary-foreground */
   --kc-secondary: #1f1f22;         /* secondary button: --gray-middle-light */
   --kc-secondary-hover: #27272b;   /* --gray */
@@ -36,6 +37,7 @@
   --kc-muted: #5c5c62;             /* --muted-foreground */
   --kc-accent: #633bff;            /* --primary */
   --kc-accent-hover: color-mix(in oklab, #633bff, black 15%); /* --primary-hover */
+  --kc-accent-text: #633bff;       /* --primary-light */
   --kc-on-accent: #ffffff;         /* --primary-foreground */
   --kc-secondary: #ebebef;         /* --gray-middle-light */
   --kc-secondary-hover: #e2e2e7;   /* --gray */
@@ -381,7 +383,7 @@ input[aria-invalid="true"] {
 }
 
 #kc-form-options a {
-  color: var(--kc-accent);
+  color: var(--kc-accent-text);
   text-decoration: none;
   font-size: 0.875rem;
   font-weight: 400;
@@ -493,7 +495,7 @@ span[id^="input-error"] {
 
 #kc-info-wrapper a,
 #kc-registration a {
-  color: var(--kc-accent);
+  color: var(--kc-accent-text);
   text-decoration: none;
   font-weight: 600;
   transition: opacity 0.2s ease;

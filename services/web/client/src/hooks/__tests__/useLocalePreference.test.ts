@@ -57,7 +57,7 @@ describe("buildKeycloakAuthOptions", () => {
   it("builds redirect URI and locale from stored preference", () => {
     expect(buildKeycloakAuthOptions("/fr/profile")).toEqual({
       locale: "fr",
-      redirectUri: "https://chariot.tools/fr",
+      redirectUri: "https://chariot.tools/fr/welcome",
     });
   });
 });

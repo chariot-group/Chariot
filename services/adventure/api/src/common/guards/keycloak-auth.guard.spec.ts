@@ -10,6 +10,7 @@ import { ConfigService } from '@nestjs/config';
 import { KeycloakAuthGuard } from '@/common/guards/keycloak-auth.guard';
 import * as jwt from 'jsonwebtoken';
 import { ALLOW_UNVERIFIED_EMAIL_KEY } from '@/common/decorators/allow-unverified-email.decorator';
+import { IS_OPTIONAL_AUTH_KEY } from '@/common/decorators/optional-auth.decorator';
 
 jest.mock('jsonwebtoken');
 // jwks-rsa pulls the ESM-only `jose`, which jest cannot load as CommonJS
@@ -98,6 +99,32 @@ describe('KeycloakAuthGuard', () => {
       const result = await guard.canActivate(context);
 
       expect(result).toBe(true);
+    });
+
+    it('FR-character-builder-guest: lets an optional-auth route through without token, no user set', async () => {
+      jest
+        .spyOn(reflector, 'getAllAndOverride')
+        .mockImplementation((key) => key === IS_OPTIONAL_AUTH_KEY);
+      const request: Record<string, unknown> = { method: 'GET', headers: {} };
+
+      const result = await guard.canActivate(mockExecutionContext(request));
+
+      expect(result).toBe(true);
+      expect(request.user).toBeUndefined();
+    });
+
+    it('FR-character-builder-guest: still verifies a token sent to an optional-auth route', async () => {
+      jest
+        .spyOn(reflector, 'getAllAndOverride')
+        .mockImplementation((key) => key === IS_OPTIONAL_AUTH_KEY);
+      const context = mockExecutionContext({
+        method: 'GET',
+        headers: { authorization: 'InvalidFormat token123' },
+      });
+
+      await expect(guard.canActivate(context)).rejects.toThrow(
+        UnauthorizedException,
+      );
     });
 
     it('should throw UnauthorizedException when no authorization header', async () => {

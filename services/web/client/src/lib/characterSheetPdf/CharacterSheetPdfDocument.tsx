@@ -98,8 +98,8 @@ const PDF_HEADER_QR_INSET = (PDF_HEADER.rowHeight - PDF_HEADER.qrSize) / 2;
 const PDF_TREASURE_WRITE_IN_MIN_HEIGHT = 110;
 
 /** Site address printed in the footer, linked in the PDF. */
-export const PDF_FOOTER_SITE_LABEL = "www.chariot.tools";
-export const PDF_FOOTER_SITE_URL = "https://www.chariot.tools";
+export const PDF_FOOTER_SITE_LABEL = "chariot.tools";
+export const PDF_FOOTER_SITE_URL = "https://chariot.tools";
 
 /** Narrative cards of page 1 keep their text short; the biography page shows it in full. */
 const PDF_PAGE_ONE_NARRATIVE_MAX_CHARS = 180;

@@ -77,6 +77,11 @@ const createApiClient = (): AxiosInstance => {
       // Get token directly from Keycloak instance
       const token = getKeycloakInstance()?.token;
 
+      // Keycloak initialized without a session (guest routes, FR-character-builder-guest): no token will come.
+      if (!token && getKeycloakInstance() && getKeycloakInstance()?.authenticated === false) {
+        return config;
+      }
+
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;
       } else if (typeof window !== 'undefined') {

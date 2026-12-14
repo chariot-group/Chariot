@@ -28,14 +28,22 @@ export default function FallbackLayout({ image, eyebrow, title, description, act
           className="h-44 w-full rounded-lg object-cover sm:h-60"
         />
         <div className="mt-6 flex w-full flex-col items-center gap-3 text-center">
-          {eyebrow && <p className="max-w-full truncate text-xs font-medium uppercase tracking-wide text-primary-light sm:text-sm" title={eyebrow}>{eyebrow}</p>}
+          {eyebrow && (
+            <p
+              className="max-w-full truncate text-xs font-medium uppercase tracking-wide text-primary-light sm:text-sm"
+              title={eyebrow}>
+              {eyebrow}
+            </p>
+          )}
           <h1
             id="fallback-title"
             className="text-xl font-bold leading-tight sm:text-2xl md:text-3xl">
             {title}
           </h1>
           <p className="max-w-md text-sm text-muted-foreground sm:text-base">{description}</p>
-          <div className="mt-2 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row">{actions}</div>
+          <div className="mt-2 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row">
+            {actions}
+          </div>
           {hint && <p className="text-xs text-muted-foreground sm:text-sm">{hint}</p>}
         </div>
       </section>

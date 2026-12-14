@@ -17,6 +17,9 @@ import { useFormState } from "react-hook-form";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { takeBuilderReturnPath } from "@/lib/characterBuilder/builderReturn";
 import { takeBuilderPhoto } from "@/lib/characterBuilder/builderPhoto";
+import guestCharacterService, { guestErrorStatus } from "@/services/GuestCharacterService";
+import { trackFunnel } from "@/lib/analytics/funnel";
+import { loadPendingGuestSave, savePendingGuestSave } from "@/lib/guest/guestCharacterStorage";
 import { useBuilderPhotoState } from "@/hooks/useBuilderPhotoState";
 import { MediaAvatarUpload } from "@/components/media/MediaAvatarUpload";
 import MediaService from "@/services/MediaService";
@@ -102,6 +105,36 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
   const resolvedGroupId = groupId || (params.idGroup as string);
 
   const fromBuilder = searchParams.get("fromBuilder") === "1";
+
+  // Saving a guest sheet to the account: the form creates the character through the guest sheet, so its link (the
+  // PDF QR code) then leads to it. @see FR-character-builder-guest — Saving a guest sheet to an account
+  const [pendingGuestToken] = React.useState(() =>
+    fromBuilder && characterType === "players" && !campaignId && typeof window !== "undefined"
+      ? loadPendingGuestSave(window.sessionStorage)
+      : null,
+  );
+  const tGuestSave = useTranslations("guestCharacter.save");
+  const createThroughGuestSheet = useMemo(
+    () =>
+      pendingGuestToken
+        ? async (_type: unknown, data: unknown) => {
+            try {
+              const created = await guestCharacterService.saveToAccount(pendingGuestToken, data);
+              savePendingGuestSave(window.sessionStorage, null);
+              trackFunnel("guest_sheet_saved");
+              return created;
+            } catch (error) {
+              const status = guestErrorStatus(error);
+              if (status === 409 || status === 404) {
+                savePendingGuestSave(window.sessionStorage, null);
+                throw new Error(tGuestSave(status === 409 ? "alreadySaved" : "notFound"));
+              }
+              throw new Error(tGuestSave("error"));
+            }
+          }
+        : undefined,
+    [pendingGuestToken, tGuestSave],
+  );
 
   // Photo picked in the character builder: shown in the « Personnage » card, uploaded once the character exists.
   // @see FR-ruleset-character-builder — End of the builder (Photo)
@@ -256,6 +289,7 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
     characterId: null,
     type: characterType,
     defaultValues,
+    createCharacter: createThroughGuestSheet,
     onSuccess: async (created) => {
       let createdCharacter = created;
       // The page saved by the character builder is no longer needed once the character exists.
@@ -529,6 +563,8 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
 
   const handleCancel = useCallback(() => {
     onCancel();
+    // The guest sheet stays unchanged and unsaved (FR-character-builder-guest).
+    if (pendingGuestToken) savePendingGuestSave(window.sessionStorage, null);
     // Opened by the character builder: go back to the page shown before the builder, never to the builder.
     // @see FR-ruleset-character-builder — Web builder UI (End of the builder)
     if (fromBuilder) {
@@ -542,7 +578,7 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
       return;
     }
     router.back();
-  }, [onCancel, router, characterType, campaignId, hasPlayerSpaceCharacter, fromBuilder]);
+  }, [onCancel, router, characterType, campaignId, hasPlayerSpaceCharacter, fromBuilder, pendingGuestToken]);
 
   const handleInvalid = useCallback((errors: Record<string, unknown>) => {
     const firstErrorTab = getFirstCharacterTabWithError(errors);

@@ -1,0 +1,66 @@
+"use client";
+
+import { ChromeWindow, type ChromeTheme } from "@/vendor/react-chrome-mockup/react-chrome-mockup.js";
+import "@/vendor/react-chrome-mockup/react-chrome-mockup.css";
+import { cn } from "@/lib/utils";
+
+/** Decorative marketing URL — not derived from env (avoids localhost in local/dev). */
+export const SHOWCASE_BROWSER_URL = "https://chariot.tools";
+
+const SHOWCASE_TABS = [{ id: 1, title: "Chariot", favicon: "/favicon.svg" }] as const;
+
+type FrameShellProps = {
+  children: React.ReactNode;
+  className?: string;
+};
+
+/**
+ * Chariot colors for the illustrated browser (FR-public-site, docs/design.md §2.5): app surface tokens instead of the
+ * stock Chrome palette, so the frame follows both themes. Every key of the mockup theme is set.
+ */
+export const CHARIOT_CHROME_THEME: ChromeTheme = {
+  frame: "var(--background)",
+  frameInactive: "var(--background)",
+  tabStripBg: "var(--background)",
+  headerContainerBg: "var(--background)",
+  toolbar: "var(--card)",
+  activeTabBg: "var(--card)",
+  toolbarText: "var(--foreground)",
+  activeTabText: "var(--foreground)",
+  omniboxText: "var(--foreground)",
+  toolbarIcon: "var(--muted-foreground)",
+  inactiveTabText: "var(--muted-foreground)",
+  omniboxTextDim: "var(--muted-foreground)",
+  inactiveTabHover: "var(--gray-middle-light)",
+  omniboxBg: "var(--gray-middle-light)",
+  omniboxBgHover: "var(--gray)",
+  omniboxActionHover: "var(--gray)",
+  toolbarBtnHover: "var(--gray)",
+  separator: "var(--border)",
+  tabDivider: "var(--border)",
+  accent: "var(--primary)",
+};
+
+/** Few pixels of Chariot background around the screenshot, so it never touches the frame edges. */
+export const SHOWCASE_SCREEN_PADDING_CLASS = "bg-background p-2";
+
+/** Full Chrome mockup — from `md`; below, the phone frame takes over (ShowcasePhoneFrame). */
+export function ShowcaseBrowserFrame({ children, className }: FrameShellProps) {
+  return (
+    <div className={cn("showcase-chrome-frame w-full", className)}>
+      <ChromeWindow
+        tabs={[...SHOWCASE_TABS]}
+        activeTabId={1}
+        theme={CHARIOT_CHROME_THEME}
+        url={SHOWCASE_BROWSER_URL}
+        width="100%"
+        height="auto"
+        platform="mac"
+        onTabClick={() => undefined}
+        onTabClose={() => undefined}
+        onNewTab={() => undefined}>
+        <div className={cn("relative h-full w-full", SHOWCASE_SCREEN_PADDING_CLASS)}>{children}</div>
+      </ChromeWindow>
+    </div>
+  );
+}

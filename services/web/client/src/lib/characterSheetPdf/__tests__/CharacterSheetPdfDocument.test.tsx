@@ -490,14 +490,14 @@ describe("FR-character-sheet-pdf-export — hand-filled values and page 1 column
     expect(blank).toBeDefined();
   });
 
-  it("nominal: the footer links www.chariot.tools", () => {
+  it("nominal: the footer links chariot.tools (FR-public-site)", () => {
     const links = nodesOf(documentNodes(data), Link).filter((node) => node.props.src !== data.characterPageUrl);
     expect(links.length).toBeGreaterThan(0);
     for (const link of links) {
       expect(link.props.src).toBe(PDF_FOOTER_SITE_URL);
       expect(link.props.children).toBe(PDF_FOOTER_SITE_LABEL);
     }
-    expect(PDF_FOOTER_SITE_LABEL).toBe("www.chariot.tools");
-    expect(PDF_FOOTER_SITE_URL).toBe("https://www.chariot.tools");
+    expect(PDF_FOOTER_SITE_LABEL).toBe("chariot.tools");
+    expect(PDF_FOOTER_SITE_URL).toBe("https://chariot.tools");
   });
 });

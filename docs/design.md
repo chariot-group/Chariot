@@ -6,7 +6,7 @@ It first describes the current state (observable facts), then defines governance
 ## 1. Scope and Analysis Sources
 
 - Main source: `services/web/client/src/` (pages, components, UI primitives, global styles)
-- Token file: `services/web/client/src/app/[locale]/globals.css`
+- Token file: `services/web/client/src/app/(app)/[locale]/globals.css`
 - Core primitives: `components/ui/*` (notably `button`, `tabs`, `sidebar`, `card`, `input`)
 - High-density UI domains: Character, Sidebar, Welcome, Profile, Initiative Tracker
 
@@ -14,7 +14,7 @@ It first describes the current state (observable facts), then defines governance
 
 ## 2.1 Global Theme
 
-Single source of truth: every token value (colors, hovers, opacity curve, radius, breakpoints) is defined in `services/web/client/src/app/[locale]/globals.css` (`:root` for the dark theme, `:root[data-theme="light"]` for the light theme, `@theme inline` for the Tailwind mapping). This document names tokens and their roles only; it never copies their values (section 8, rule 9).
+Single source of truth: every token value (colors, hovers, opacity curve, radius, breakpoints) is defined in `services/web/client/src/app/(app)/[locale]/globals.css` (`:root` for the dark theme, `:root[data-theme="light"]` for the light theme, `@theme inline` for the Tailwind mapping). This document names tokens and their roles only; it never copies their values (section 8, rule 9).
 
 The project relies on a dark theme (default) with a plain background color (no background image); a light theme overrides the same tokens (section 2.1.2):
 
@@ -22,7 +22,7 @@ The project relies on a dark theme (default) with a plain background color (no b
 - Main text: `--foreground`
 - Card/popover surface: `--card` / `--popover`
 - Primary color: `--primary` (Chariot violet)
-- Primary light: `--primary-light` (violet for text and icons, `text-primary-light`; may differ from `--primary` when the fill violet is not readable as text)
+- Primary light: `--primary-light` (violet for text and icons, `text-primary-light`). In dark it is lighter than `--primary`: the fill is dark enough for its light label (4.5:1 at rest and on hover, FR-frontend-button-system), which makes it too dark for text on dark surfaces. The public pages share this stylesheet (FR-public-site).
 - Secondary/accent color: `--secondary` / `--accent`
 
 Violet usage rule:
@@ -119,6 +119,27 @@ The design system is strongly rounded:
 - Pill-shaped controls: `rounded-full`
 
 Implicit rule: prefer strongly rounded corners over square edges.
+
+## 2.5 Public Pages Color (FR-public-site)
+
+The public home page carries the app's domain colors so it matches the colorful app, through the shared tone maps of `components/public/home/publicTones.tsx` (tokens only, both themes):
+
+- Hero: « D&D 5e » in the title is `text-primary-light`, on one line; no light glow on any section. The calls to action keep FR-frontend-button-system (`primary` white, `secondary`).
+- No icon tile (`bg-{tone}/15` round tile holding an icon) on the public home page: it reads as generated (decision 2026-12-10). Color comes from typography and small marks instead.
+- Key features: the joined tab panel of the character sheet tabs (`CharacterTabs`: `rounded-[13px] border-[0.5px] border-frame bg-card`, `border-l-[0.5px]` dividers), the selected tab filled with the feature's color and `text-on-accent`, except the violet one, which keeps `text-primary-foreground` like violet buttons (black on violet is 3.6:1 in dark, decision 2026-12-11; `TONE_ON_FILL` in `publicTones.tsx`), the others `text-white` on transparent; never numbers (the features are not steps); the autoplay progress bar is `bg-current` on the selected tab. The pause / play button sits at the right end of the tab bar line. From `lg` the screenshot is on the left and the key point cards stack on its right. The decorative browser frame takes the Chariot tokens (frame `--background`, toolbar and active tab `--card`, address bar `--gray-middle-light`, text `--foreground` / `--muted-foreground`, dividers `--border`), and the screenshot sits on a few pixels of `bg-background` padding. Key point cards are plain Chariot cards (no border, surface one step above the section) with a short `font-semibold` title and one muted sentence. Every feature shows an app screenshot (no stand-in); a mobile crop may be taller when the screen needs it (the session lobby). Colors keep the app meaning: builder `primary`, sheets `blue`, live sessions `pink`, combat `red`, community library `yellow`.
+- Persona switch (GM / Player): same pill as the key features tabs; its icon keeps its color (`yellow` GM, `text-primary-light` Player, decision 2026-12-11) whether selected or not.
+- « What's new » highlights: a small dot in the section color (`size-1.5 rounded-full`), no check icon.
+- Alignment (decision 2026-12-11): every home section, the footer included, sits in one shared container (`PUBLIC_CONTAINER_CLASS`: `max-w-7xl mx-auto px-4 sm:px-6 md:px-8`), so their left edges line up. Sections are left-aligned (titles, text, lists, toggles), at every width; only the hero, « Payez uniquement lorsque vous jouez » (how it works) and the final call to action are centered. Inside a card, pricing cards keep their centered content.
+- Section titles: a short colored bar under each left-aligned `h2` (`SectionAccent`, `aria-hidden`), a different tone from one section to the next; centered titles have no bar.
+- Credibility strip: one colored bullet per item.
+- Surfaces (decision 2026-12-11): sections and the footer have no border, only their alternating surface tells them apart; cards are the `Card` primitive without border. Sections alternate `bg-background` and `bg-card` (opaque, never `/50`, no `border-y`); a card sits one step above its section on the ladder (§2.1.1): `bg-card` on `bg-background`, `bg-gray-middle-light` on `bg-card` (`PublicCard surface`). No `border-white/*` nor translucent `bg-card/*` on the public pages.
+- Section order and surfaces (decision 2026-12-11): sections alternate down to the footer. Hero `background`, credibility strip + key features `card`, personas `background`, how it works + pricing `card` (one pricing block, cards on `gray-middle-light`), what's new `background`, FAQ `card`, final call to action `background`, footer `card`: the last section never shares the footer surface.
+- FAQ: the open question shows the section tone on its chevron and on a short bar at its left (`before:` pseudo-element, `w-1 rounded-full`); the « Nous contacter » icon takes the same tone. Question and answer text stay neutral.
+- Final call to action: no card, directly on its `bg-background` section (never the footer surface), centered; a few title words in `text-primary-light` (same accent as the hero), muted text, buttons `primary` + `secondary` (FR-frontend-button-system). No violet fill, no gradient, no glow.
+- How it works (« Payez uniquement lorsque vous jouez »): no step number on the cards (decision 2026-12-11).
+- Language selector (header): the app `LocaleSelect` (`components/LocaleSelect.tsx`, shared with the profile preferences): `Select` trigger showing the current flag + language name, menu listing the three languages with their flag (`ProfilePage.languages`).
+- Mobile menu (burger, below `xl`): left `Sheet` sized like the app mobile sidebar (`w-72`, `p-0`, `border-frame`), three zones: logo header, section links as menu rows (`menuItemClassName` + `menuItemIconClassName` from `menu-styles`: `rounded-[10px]`, `hover:bg-white/10`, muted leading icon), footer pinned at the bottom (`mt-auto`, `bg-card`, like `SidebarFooter`) with the `LocaleSelect` and the account buttons full width (`primary` main action last, `secondary` login).
+- Color is decoration only: titles and body text stay `text-white` / muted, the meaning is always carried by the text.
 
 ## 3. Spacing (Padding, Margin, Gaps)
 

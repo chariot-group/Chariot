@@ -1,7 +1,7 @@
 "use client";
 
 import { ToastContainer } from "react-toastify";
-import "@/app/[locale]/globals.css";
+import "@/app/(app)/[locale]/globals.css";
 
 const CustomToastContainer = () => {
   return (

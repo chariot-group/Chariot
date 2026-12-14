@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AlertCircle, ImagePlus, Trash2 } from "lucide-react";
+import { AlertCircle, ImageOff, ImagePlus, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { MediaAvatar } from "@/components/media/MediaAvatar";
@@ -21,7 +21,7 @@ import { MEDIA_AVATAR_ACCEPT_MIME, MEDIA_AVATAR_MAX_UPLOAD_MB } from "@/utils/me
 export function AvatarField({ field, domId, embedded }: BuilderFieldProps) {
   const t = useTranslations("characterBuilder.photo");
   const tMedia = useTranslations("mediaAvatar");
-  const { photo, setPhotoFile } = useBuilderPhoto();
+  const { photo, setPhotoFile, disabled } = useBuilderPhoto();
   const inputRef = useRef<HTMLInputElement>(null);
   const chooseRef = useRef<HTMLButtonElement>(null);
   const [error, setError] = useState<BuilderPhotoError | null>(null);
@@ -46,7 +46,26 @@ export function AvatarField({ field, domId, embedded }: BuilderFieldProps) {
     chooseRef.current?.focus();
   };
 
-  const body = (
+  // Without an account the photo is disabled: a note replaces the avatar block (FR-character-builder-guest).
+  const body = disabled ? (
+    <div
+      role="group"
+      aria-labelledby={labelId}
+      className="flex min-w-0 flex-col gap-2">
+      <span
+        id={labelId}
+        className={embedded ? "text-sm font-medium text-white" : "sr-only"}>
+        {field.label}
+      </span>
+      <p className="flex items-start gap-2 text-sm text-muted-foreground">
+        <ImageOff
+          className="mt-0.5 size-4 shrink-0"
+          aria-hidden="true"
+        />
+        <span>{t("guestDisabled")}</span>
+      </p>
+    </div>
+  ) : (
     <div
       role="group"
       aria-labelledby={labelId}

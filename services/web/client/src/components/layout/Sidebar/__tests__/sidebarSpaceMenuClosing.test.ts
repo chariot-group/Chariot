@@ -59,13 +59,17 @@ describe("GM space menu — closing after an action", () => {
   describe("wiring in SidebarEnvironment", () => {
     it("nominal: the menu is controlled and choosing a campaign closes it first", () => {
       expect(environment).toMatch(/<DropdownMenu\s+open=\{isSpaceMenuOpen\}\s+onOpenChange=\{setIsSpaceMenuOpen\}>/);
-      expect(environment).toMatch(/const handleCampaignSelect = async \(campaignId: string\) => \{\s+closeSpaceMenu\(\);/);
+      expect(environment).toMatch(
+        /const handleCampaignSelect = async \(campaignId: string\) => \{\s+closeSpaceMenu\(\);/,
+      );
       // Enter / Space on the row button fire the same click handler.
       expect(environment).toContain("onSelect={() => void handleCampaignSelect(campaign._id)}");
     });
 
     it("nominal: creating or editing a campaign closes the menu once the dialog succeeded", () => {
-      expect(environment).toMatch(/<CreateCampaignDialog\s+open=\{isCreateCampaignOpen\}[\s\S]*?onCreated=\{closeSpaceMenu\}/);
+      expect(environment).toMatch(
+        /<CreateCampaignDialog\s+open=\{isCreateCampaignOpen\}[\s\S]*?onCreated=\{closeSpaceMenu\}/,
+      );
       expect(environment).toMatch(/onUpdated=\{async \(\) => \{\s+await refreshCampaigns\(\);\s+closeSpaceMenu\(\);/);
       // The create dialog lives outside the menu content so closing the menu cannot unmount it.
       const menuContent = environment.match(/<DropdownMenuContent[\s\S]*?<\/DropdownMenuContent>/)?.[0] ?? "";

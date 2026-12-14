@@ -282,7 +282,13 @@ export function AbilityAllocationField({
               <th
                 scope="col"
                 className="w-[15%] pb-2 font-medium sm:w-[34%]">
-                {t("abilityColumn")}
+                {/* « Carac. » on a phone (the full name overflowed onto « Base »), the full name for screen readers. */}
+                <span
+                  aria-hidden="true"
+                  className="sm:hidden">
+                  {t("abilityColumnShort")}
+                </span>
+                <span className="sr-only sm:not-sr-only">{t("abilityColumn")}</span>
               </th>
               <th
                 scope="col"

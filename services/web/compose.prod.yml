@@ -27,6 +27,16 @@ services:
       - "traefik.http.services.chariot-frontend-prod.loadbalancer.server.port=3000"
       - "traefik.http.routers.chariot-frontend-prod.service=chariot-frontend-prod"
       - "traefik.docker.network=traefik-public"
+      # Single domain (FR-public-site): app.chariot.tools and www.chariot.tools answer 301 to the same path and query
+      # on chariot.tools, so existing links and printed QR codes keep working.
+      - "traefik.http.routers.chariot-frontend-prod-legacy.rule=Host(`app.chariot.tools`) || Host(`www.chariot.tools`)"
+      - "traefik.http.routers.chariot-frontend-prod-legacy.entrypoints=websecure"
+      - "traefik.http.routers.chariot-frontend-prod-legacy.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.chariot-frontend-prod-legacy.middlewares=chariot-legacy-domain-redirect"
+      - "traefik.http.routers.chariot-frontend-prod-legacy.service=chariot-frontend-prod"
+      - "traefik.http.middlewares.chariot-legacy-domain-redirect.redirectregex.regex=^https?://(?:app|www)\\.chariot\\.tools/(.*)"
+      - "traefik.http.middlewares.chariot-legacy-domain-redirect.redirectregex.replacement=https://chariot.tools/$${1}"
+      - "traefik.http.middlewares.chariot-legacy-domain-redirect.redirectregex.permanent=true"
       - "com.centurylinklabs.watchtower.enable=true"
 
 networks:
