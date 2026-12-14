@@ -1,0 +1,11 @@
+# Chariot
+
+> Chariot is a web app for tabletop role-playing games (D&D 5e, 2014 rules). Its free guided builder creates a D&D 5e character sheet step by step and exports it as a PDF with a QR code to the online sheet. With a free account, Chariot also runs campaigns, groups and NPCs, initiative tracking, combats and live sessions for game masters and players. Available in French, English and Spanish.
+
+## Character builder
+- [Free D&D 5e character builder (English)](https://chariot.tools/en/dnd-5e-character-builder): guided builder, PDF export, can be tried without an account
+- [Créer une fiche de personnage D&D 5e (français)](https://chariot.tools/fr/creer-fiche-personnage-dnd-5e)
+- [Crear una hoja de personaje de D&D 5e (español)](https://chariot.tools/es/crear-hoja-de-personaje-dnd-5e)
+
+## Optional
+- [Home page](https://chariot.tools/en): all Chariot features, packs and the release notes of each version

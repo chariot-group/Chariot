@@ -2,6 +2,7 @@ import { Controller, type FieldValues, type UseFormReturn } from "react-hook-for
 import { useTranslations } from "next-intl";
 import { Field, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface CharacterNameFieldsProps {
   form: UseFormReturn<FieldValues>;
@@ -25,11 +26,12 @@ export default function CharacterNameFields({ form }: CharacterNameFieldsProps) 
           <Field
             data-invalid={fieldState.invalid}
             orientation="vertical">
-            <label
+            <LabelWithHelp
+              field="firstname"
               htmlFor="character-firstname"
               className="text-sm font-medium">
               {tEdit("firstname")}
-            </label>
+            </LabelWithHelp>
             <Input
               {...field}
               value={field.value || ""}
@@ -56,11 +58,12 @@ export default function CharacterNameFields({ form }: CharacterNameFieldsProps) 
           <Field
             data-invalid={fieldState.invalid}
             orientation="vertical">
-            <label
+            <LabelWithHelp
+              field="lastname"
               htmlFor="character-lastname"
               className="text-sm font-medium">
               {tEdit("lastname")}
-            </label>
+            </LabelWithHelp>
             <Input
               {...field}
               value={field.value || ""}
@@ -88,11 +91,12 @@ export default function CharacterNameFields({ form }: CharacterNameFieldsProps) 
             data-invalid={fieldState.invalid}
             orientation="vertical"
             className="@sm:col-span-2">
-            <label
+            <LabelWithHelp
+              field="surname"
               htmlFor="character-surname"
               className="text-sm font-medium">
               {tEdit("surname")}
-            </label>
+            </LabelWithHelp>
             <Input
               {...field}
               value={field.value || ""}

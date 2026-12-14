@@ -18,10 +18,7 @@ describe("FR-sidebar-character-avatars — sidebar lists", () => {
   });
 
   it("nominal: GM GroupList renders SidebarCharacterAvatar with batch hook", () => {
-    const source = readFileSync(
-      resolve(process.cwd(), "src/components/layout/Sidebar/GroupList.tsx"),
-      "utf8",
-    );
+    const source = readFileSync(resolve(process.cwd(), "src/components/layout/Sidebar/GroupList.tsx"), "utf8");
     expect(source).toContain("SidebarCharacterAvatar");
     expect(source).toContain("buildSidebarCharacterAvatarBatchItems");
     expect(source).toContain("useMediaAvatarBatch");

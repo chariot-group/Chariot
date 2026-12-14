@@ -10,6 +10,7 @@ import { AnalyticsService } from '@/resources/analytics/analytics.service';
 import { User } from '@/resources/user/schemas/user.schema';
 import { Campaign } from '@/resources/campaign/schemas/campaign.schema';
 import { Character } from '@/resources/character/core/schemas/character.schema';
+import { KeycloakService } from '@/resources/user/keycloak.service';
 
 function leanExec<T>(value: T) {
   return { lean: () => ({ exec: jest.fn().mockResolvedValue(value) }) };
@@ -28,6 +29,7 @@ describe('FR-admin-business-kpis — Adventure AnalyticsService', () => {
   };
   let campaignModel: { find: jest.Mock };
   let characterModel: { find: jest.Mock };
+  let keycloakService: { listRealmUsers: jest.Mock };
 
   const from = new Date('2026-09-01T00:00:00.000Z');
   const to = new Date('2026-09-30T23:59:59.999Z');
@@ -40,6 +42,7 @@ describe('FR-admin-business-kpis — Adventure AnalyticsService', () => {
     };
     campaignModel = { find: jest.fn() };
     characterModel = { find: jest.fn() };
+    keycloakService = { listRealmUsers: jest.fn() };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -47,6 +50,7 @@ describe('FR-admin-business-kpis — Adventure AnalyticsService', () => {
         { provide: getModelToken(User.name), useValue: userModel },
         { provide: getModelToken(Campaign.name), useValue: campaignModel },
         { provide: getModelToken(Character.name), useValue: characterModel },
+        { provide: KeycloakService, useValue: keycloakService },
       ],
     }).compile();
 
@@ -190,6 +194,195 @@ describe('FR-admin-business-kpis — Adventure AnalyticsService', () => {
     });
 
     await expect(service.getBusiness('daily', from, to)).rejects.toBeInstanceOf(
+      InternalServerErrorException,
+    );
+  });
+});
+
+describe('FR-admin-business-kpis — Acquired Accounts Drill-Down', () => {
+  let service: AnalyticsService;
+  let userModel: { find: jest.Mock };
+  let keycloakService: {
+    listRealmUsers: jest.Mock;
+    listLastSessionAccess: jest.Mock;
+  };
+  let query: { sort: jest.Mock; lean: jest.Mock };
+
+  const from = new Date('2026-09-01T00:00:00.000Z');
+  const to = new Date('2026-09-30T23:59:59.999Z');
+  const idA = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  const idB = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+  const idC = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+
+  function mockUsers(users: unknown[]) {
+    query = {
+      sort: jest.fn(),
+      lean: jest.fn(() => ({ exec: jest.fn().mockResolvedValue(users) })),
+    };
+    query.sort.mockReturnValue(query);
+    userModel.find.mockReturnValue(query);
+  }
+
+  function realm(...ids: string[]) {
+    return new Map(
+      ids.map((id) => [
+        id,
+        {
+          id,
+          username: `user-${id[0]}`,
+          firstName: 'Hugo',
+          lastName: 'P',
+          email: `${id[0]}@example.com`,
+        },
+      ]),
+    );
+  }
+
+  beforeEach(async () => {
+    userModel = { find: jest.fn() };
+    keycloakService = {
+      listRealmUsers: jest.fn(),
+      listLastSessionAccess: jest.fn().mockResolvedValue(new Map()),
+    };
+
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        AnalyticsService,
+        { provide: getModelToken(User.name), useValue: userModel },
+        { provide: getModelToken(Campaign.name), useValue: {} },
+        { provide: getModelToken(Character.name), useValue: {} },
+        { provide: KeycloakService, useValue: keycloakService },
+      ],
+    }).compile();
+
+    service = module.get(AnalyticsService);
+  });
+
+  it('nominal: lists period accounts newest first with identity and hides deleted ones by default', async () => {
+    const createdAt = new Date('2026-09-10T12:00:00.000Z');
+    const lastSeenAt = new Date('2026-09-12T08:00:00.000Z');
+    mockUsers([
+      { keycloakId: idA, createdAt, lastSeenAt, balance: 3 },
+      { keycloakId: idB, balance: 0 },
+    ]);
+    keycloakService.listRealmUsers.mockResolvedValue(realm(idA));
+
+    const result = await service.getAccounts(from, to);
+
+    expect(result.total).toBe(1);
+    expect(result.deletedCount).toBe(1);
+    expect(result.includeDeleted).toBe(false);
+    expect(result.data).toEqual([
+      {
+        keycloakId: idA,
+        createdAt: createdAt.toISOString(),
+        lastSeenAt: lastSeenAt.toISOString(),
+        balance: 3,
+        identity: 'ok',
+        username: 'user-a',
+        firstName: 'Hugo',
+        lastName: 'P',
+        email: 'a@example.com',
+      },
+    ]);
+    expect(userModel.find.mock.calls[0][0]).toEqual({
+      createdAt: { $gte: from, $lte: to },
+    });
+    expect(query.sort).toHaveBeenCalledWith({ createdAt: -1, _id: -1 });
+  });
+
+  it('edge: includeDeleted lists every period account and total equals acquisition', async () => {
+    mockUsers([{ keycloakId: idA }, { keycloakId: idB }]);
+    keycloakService.listRealmUsers.mockResolvedValue(realm(idA));
+
+    const result = await service.getAccounts(from, to, true);
+
+    expect(result.total).toBe(2);
+    expect(result.deletedCount).toBe(1);
+    expect(result.data.map((row) => row.identity)).toEqual(['ok', 'deleted']);
+    expect(result.data[1]).toMatchObject({ username: null, email: null });
+  });
+
+  it('edge: returns every listed account of the period, not a page', async () => {
+    mockUsers([{ keycloakId: idA }, { keycloakId: idB }, { keycloakId: idC }]);
+    keycloakService.listRealmUsers.mockResolvedValue(realm(idA, idC));
+
+    const result = await service.getAccounts(from, to);
+
+    expect(result.total).toBe(2);
+    expect(result.data.map((row) => row.keycloakId)).toEqual([idA, idC]);
+  });
+
+  it('edge: empty period', async () => {
+    mockUsers([]);
+    keycloakService.listRealmUsers.mockResolvedValue(new Map());
+
+    const result = await service.getAccounts(from, to);
+
+    expect(result).toEqual({
+      data: [],
+      total: 0,
+      deletedCount: 0,
+      includeDeleted: false,
+    });
+  });
+
+  it('failure: Keycloak down falls back to all accounts as unavailable', async () => {
+    mockUsers([{ keycloakId: idA }, { keycloakId: idB }]);
+    keycloakService.listRealmUsers.mockRejectedValue(new Error('kc down'));
+
+    const result = await service.getAccounts(from, to);
+
+    expect(result.total).toBe(2);
+    expect(result.deletedCount).toBeNull();
+    expect(result.data.map((row) => row.identity)).toEqual([
+      'unavailable',
+      'unavailable',
+    ]);
+  });
+
+  it('nominal: last connection is the latest of lastSeenAt and Keycloak session access', async () => {
+    mockUsers([
+      { keycloakId: idA, lastSeenAt: new Date('2026-09-02T00:00:00.000Z') },
+      { keycloakId: idB, lastSeenAt: new Date('2026-09-05T00:00:00.000Z') },
+      { keycloakId: idC },
+    ]);
+    keycloakService.listRealmUsers.mockResolvedValue(realm(idA, idB, idC));
+    keycloakService.listLastSessionAccess.mockResolvedValue(
+      new Map([
+        [idA, new Date('2026-09-04T00:00:00.000Z')],
+        [idB, new Date('2026-09-03T00:00:00.000Z')],
+      ]),
+    );
+
+    const result = await service.getAccounts(from, to);
+
+    expect(result.data.map((row) => row.lastSeenAt)).toEqual([
+      '2026-09-04T00:00:00.000Z',
+      '2026-09-05T00:00:00.000Z',
+      null,
+    ]);
+  });
+
+  it('failure: Keycloak session read failure falls back to lastSeenAt', async () => {
+    mockUsers([
+      { keycloakId: idA, lastSeenAt: new Date('2026-09-02T00:00:00.000Z') },
+    ]);
+    keycloakService.listRealmUsers.mockResolvedValue(realm(idA));
+    keycloakService.listLastSessionAccess.mockRejectedValue(new Error('down'));
+
+    const result = await service.getAccounts(from, to);
+
+    expect(result.data[0].lastSeenAt).toBe('2026-09-02T00:00:00.000Z');
+    expect(result.data[0].identity).toBe('ok');
+  });
+
+  it('failure: wraps repository errors', async () => {
+    userModel.find.mockImplementation(() => {
+      throw new Error('mongo down');
+    });
+
+    await expect(service.getAccounts(from, to)).rejects.toBeInstanceOf(
       InternalServerErrorException,
     );
   });

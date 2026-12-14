@@ -16,6 +16,7 @@ import {
   BATTLE_BENTO_STACK_GAP_CLASS,
   NPC_BATTLE_SLOTS as SLOTS,
 } from "@/components/character/tabContents/battle/shared/battleBentoLayout";
+import { LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface NPCBattleTabEditProps {
   npc: NPC;
@@ -101,11 +102,12 @@ export default function NPCBattleTabEdit({ npc, accentColor, form }: NPCBattleTa
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="resistances"
                   htmlFor="battle-npc-resistances"
                   className="text-sm font-medium">
                   {t("resistances")}
-                </label>
+                </LabelWithHelp>
                 <DamageTypeTagInput
                   id="battle-npc-resistances"
                   value={field.value || []}
@@ -131,11 +133,12 @@ export default function NPCBattleTabEdit({ npc, accentColor, form }: NPCBattleTa
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="vulnerabilities"
                   htmlFor="battle-npc-vulnerabilities"
                   className="text-sm font-medium">
                   {t("vulnerabilities")}
-                </label>
+                </LabelWithHelp>
                 <DamageTypeTagInput
                   id="battle-npc-vulnerabilities"
                   value={field.value || []}
@@ -161,11 +164,12 @@ export default function NPCBattleTabEdit({ npc, accentColor, form }: NPCBattleTa
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="immunities"
                   htmlFor="battle-npc-immunities"
                   className="text-sm font-medium">
                   {t("immunities")}
-                </label>
+                </LabelWithHelp>
                 <DamageTypeTagInput
                   id="battle-npc-immunities"
                   value={field.value || []}

@@ -1,14 +1,13 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { DiceInput } from "@/components/ui/dice-input";
-import { DiceHelp } from "@/components/ui/dice-help";
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 
 const noop = () => {};
 
-/** @see FR-character-list-card (dice help and suggestions) */
-describe("DiceInput / DiceHelp", () => {
+/** @see FR-character-list-card (dice suggestions); the dice help is the field help (FR-character-field-help). */
+describe("DiceInput", () => {
   it("nominal: the dice field is a combobox that keeps the typed value", () => {
     const html = renderToStaticMarkup(
       <DiceInput
@@ -37,12 +36,5 @@ describe("DiceInput / DiceHelp", () => {
 
     expect(html).toContain('aria-expanded="false"');
     expect(html).not.toContain('role="listbox"');
-  });
-
-  it("a11y: the help is a button with an explicit accessible name, not a hover-only tooltip", () => {
-    const html = renderToStaticMarkup(<DiceHelp />);
-
-    expect(html).toMatch(/<button[^>]*type="button"[^>]*aria-label="diceHelpLabel"/);
-    expect(html).toContain('aria-haspopup="dialog"');
   });
 });

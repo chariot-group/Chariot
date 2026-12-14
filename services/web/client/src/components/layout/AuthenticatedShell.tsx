@@ -8,12 +8,16 @@ import AccountLocaleSync from "@/components/AccountLocaleSync";
 import CampaignContextUrlSync from "@/components/CampaignContextUrlSync";
 import PostLoginNavigator from "@/components/PostLoginNavigator";
 import ReleaseNotesProvider from "@/components/ReleaseNotesProvider";
+import AccountGateProvider from "@/components/AccountGateProvider";
 import SessionCharacterSyncClientDynamic from "@/components/SessionCharacterSyncClientDynamic";
 import SessionLobbyDialogDynamic from "@/components/dialogs/SessionLobbyDialogDynamic";
 import SessionJoinParamListener from "@/components/SessionJoinParamListener";
+import EmailValidatedParamListener from "@/components/EmailValidatedParamListener";
+import SpaceRouteSync from "@/components/SpaceRouteSync";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import AppSidebar from "@/components/layout/Sidebar";
 import Header from "@/components/layout/Header";
+import PullToRefresh from "@/components/layout/PullToRefresh";
 
 export interface AuthenticatedShellProps {
   children: ReactNode;
@@ -33,12 +37,15 @@ export default function AuthenticatedShell({ children }: AuthenticatedShellProps
       <SessionLobbyDialogDynamic />
       <Suspense>
         <SessionJoinParamListener />
+        <EmailValidatedParamListener />
+        <SpaceRouteSync />
       </Suspense>
       <SidebarProvider className="h-dvh min-h-0 overflow-hidden">
         <AppSidebar />
 
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden relative">
           <PostLoginNavigator />
+          <AccountGateProvider />
           <ReleaseNotesProvider />
           <LocaleDetector />
           <AccountLocaleSync />
@@ -46,7 +53,7 @@ export default function AuthenticatedShell({ children }: AuthenticatedShellProps
           <ToastContainer />
           <Header />
 
-          <div className="flex min-h-0 flex-1 flex-col overflow-hidden">{children}</div>
+          <PullToRefresh className="flex min-h-0 flex-1 flex-col overflow-hidden">{children}</PullToRefresh>
         </div>
       </SidebarProvider>
     </ReduxProvider>

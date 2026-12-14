@@ -30,7 +30,7 @@ const CharacterHealthBar = ({ currentHP, maxHP, tempHP, interactive = false, onC
     <Tooltip>
       <TooltipTrigger asChild>
         <div
-          className={`relative h-9 bg-white border border-black rounded-full overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 ${interactive ? "cursor-pointer" : "cursor-help"}`}
+          className={`relative h-9 bg-static-white border border-black rounded-full overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 ${interactive ? "cursor-pointer" : "cursor-help"}`}
           tabIndex={0}
           role={interactive ? "button" : "img"}
           onClick={interactive ? onClick : undefined}

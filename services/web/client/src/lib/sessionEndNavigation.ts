@@ -44,10 +44,12 @@ export function captureSessionEndContext(
 /** True when the current route stays valid after the session ended. */
 export function shouldStayOnRouteAfterSessionEnd(context: SessionEndContext): boolean {
     const [, section, id] = context.pathname.split("/").filter(Boolean);
-    if (section === "characters" && Boolean(id)) {
-        return true;
+    // A GM of a known campaign only stays inside that campaign: a `/characters/{id}` page is then the session view
+    // of a player's sheet, whose access ends with the session (FR-session-end-navigation).
+    if (context.isGameMaster && context.campaignId) {
+        return section === "campaigns" && id === context.campaignId;
     }
-    return Boolean(context.isGameMaster && context.campaignId && section === "campaigns" && id === context.campaignId);
+    return section === "characters" && Boolean(id);
 }
 
 /** Returns the path to navigate to, or null to stay on the current page. */

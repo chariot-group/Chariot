@@ -23,6 +23,7 @@ import { Plus, Moon, Clock } from "lucide-react";
 import { Field, FieldError } from "@/components/ui/field";
 import { useAppSelector } from "@/store/hooks";
 import { selectIsSessionLaunched } from "@/store/slices/sessionSlice";
+import { CharacterFieldHelp, LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 type AbilityCounterMode = "player" | "npc";
 
@@ -208,11 +209,12 @@ const AbilitiesUpdateSection = ({
                     <Field
                       data-invalid={fieldState.invalid}
                       orientation="vertical">
-                      <label
+                      <LabelWithHelp
+                        field="abilityName"
                         htmlFor={`${fieldArrayName}-name-${index}`}
                         className="text-sm font-medium">
                         {tBattle("name")}
-                      </label>
+                      </LabelWithHelp>
                       <Input
                         {...nameField}
                         id={`${fieldArrayName}-name-${index}`}
@@ -231,11 +233,12 @@ const AbilitiesUpdateSection = ({
                     <Field
                       data-invalid={fieldState.invalid}
                       orientation="vertical">
-                      <label
+                      <LabelWithHelp
+                        field="abilityDescription"
                         htmlFor={`${fieldArrayName}-description-${index}`}
                         className="text-sm font-medium">
                         {tBattle("description")}
-                      </label>
+                      </LabelWithHelp>
                       <Textarea
                         {...descField}
                         id={`${fieldArrayName}-description-${index}`}
@@ -298,6 +301,10 @@ const AbilitiesUpdateSection = ({
                             className="text-sm font-medium leading-none cursor-pointer">
                             {tBattle("abilityHasCounter")}
                           </Label>
+                          <CharacterFieldHelp
+                            field="abilityHasCounter"
+                            label={tBattle("abilityHasCounter")}
+                          />
                         </div>
                       </div>
                     )}
@@ -311,11 +318,12 @@ const AbilitiesUpdateSection = ({
                           <Field
                             data-invalid={fieldState.invalid}
                             orientation="vertical">
-                            <label
+                            <LabelWithHelp
+                              field="abilityCounterMax"
                               htmlFor={`${fieldArrayName}-counterMax-${index}`}
                               className="text-sm font-medium">
                               {tBattle("abilityCounterMax")}
-                            </label>
+                            </LabelWithHelp>
                             <Input
                               name={maxField.name}
                               ref={maxField.ref}
@@ -373,11 +381,12 @@ const AbilitiesUpdateSection = ({
                             <Field
                               data-invalid={fieldState.invalid}
                               orientation="vertical">
-                              <label
+                              <LabelWithHelp
+                                field="abilityCounterCurrent"
                                 htmlFor={`${fieldArrayName}-counterCurrent-${index}`}
                                 className="text-sm font-medium">
                                 {tBattle("abilityCounterCurrent")}
-                              </label>
+                              </LabelWithHelp>
                               <Input
                                 name={curField.name}
                                 ref={curField.ref}
@@ -423,6 +432,17 @@ const AbilitiesUpdateSection = ({
                       )}
                       <fieldset className="min-w-0 border-0 p-0 m-0 @md:col-span-2">
                         <legend className="sr-only">{tBattle("abilityCounterResetLegend")}</legend>
+                        <div className="mb-2 flex min-w-0 items-center gap-1">
+                          <span
+                            className="text-sm font-medium"
+                            aria-hidden="true">
+                            {tBattle("abilityCounterResetLegend")}
+                          </span>
+                          <CharacterFieldHelp
+                            field="abilityCounterReset"
+                            label={tBattle("abilityCounterResetLegend")}
+                          />
+                        </div>
                         <div className="grid grid-cols-1 gap-2 @md:grid-cols-2">
                           <Controller
                             name={`${fieldArrayName}.${index}.counterResetsOnShortRest`}

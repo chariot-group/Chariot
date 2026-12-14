@@ -50,6 +50,8 @@ services:
       ADVENTURE_URL: ${ADVENTURE_URL}
       ADVENTURE_VERSION: ${ADVENTURE_VERSION}
       FRONTEND_URL: ${FRONTEND_URL}
+      # Cloudflare Turnstile on guest sheet creation (FR-character-builder-guest). Empty: check skipped (dev only).
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
       SMTP_HOST: ${SMTP_HOST}
       SMTP_PORT: ${SMTP_PORT}
       SMTP_SECURE: ${SMTP_SECURE}

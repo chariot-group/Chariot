@@ -3,6 +3,14 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import {
+  DIALOG_SECTIONED_CONTENT_CLASS,
+  DIALOG_SECTION_BODY_CLASS,
+  DIALOG_SECTION_FOOTER_CLASS,
+  DIALOG_SECTION_HEADER_CLASS,
+  DIALOG_SECTION_TITLE_CLASS,
+} from "@/components/ui/dialog-sections";
+import { cn } from "@/lib/utils";
+import {
   Dialog,
   DialogClose,
   DialogContent,
@@ -87,15 +95,9 @@ export function AddCombatantsDialog({ children }: AddCombatantsDialogProps) {
   const sessionCompanionNpcs = useAppSelector(selectSessionCompanionNpcs);
   const trackerRows = useAppSelector(selectInitiativeTrackerRows);
 
-  const inCombatCharacterIds = React.useMemo(
-    () => new Set(trackerRows.map((row) => row.characterId)),
-    [trackerRows],
-  );
+  const inCombatCharacterIds = React.useMemo(() => new Set(trackerRows.map((row) => row.characterId)), [trackerRows]);
 
-  const groupIdsInInitiative = React.useMemo(
-    () => new Set(trackerRows.map((row) => row.groupId)),
-    [trackerRows],
-  );
+  const groupIdsInInitiative = React.useMemo(() => new Set(trackerRows.map((row) => row.groupId)), [trackerRows]);
 
   const [open, setOpen] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
@@ -108,10 +110,7 @@ export function AddCombatantsDialog({ children }: AddCombatantsDialogProps) {
   const dialogInitializedRef = React.useRef(false);
 
   const eligibleGroups = React.useMemo(
-    () =>
-      groups.filter((group) =>
-        (group.characters ?? []).some((member) => !inCombatCharacterIds.has(member._id)),
-      ),
+    () => groups.filter((group) => (group.characters ?? []).some((member) => !inCombatCharacterIds.has(member._id))),
     [groups, inCombatCharacterIds],
   );
 
@@ -174,7 +173,15 @@ export function AddCombatantsDialog({ children }: AddCombatantsDialogProps) {
     return () => {
       mounted = false;
     };
-  }, [open, selectedCampaignId, session?.code, session?.participants, gmGuestCharacterIds, participantDisplayNames, sessionCompanionNpcs]);
+  }, [
+    open,
+    selectedCampaignId,
+    session?.code,
+    session?.participants,
+    gmGuestCharacterIds,
+    participantDisplayNames,
+    sessionCompanionNpcs,
+  ]);
 
   React.useEffect(() => {
     if (!open) {
@@ -240,10 +247,7 @@ export function AddCombatantsDialog({ children }: AddCombatantsDialogProps) {
     const updates: Record<string, number> = {};
     (group.characters ?? []).forEach((member) => {
       if (inCombatCharacterIds.has(member._id) || excluded.has(member._id)) return;
-      updates[member._id] = initiativeTotalFromRoll(
-        roll,
-        resolveInitiativeModifierFromStats(member.stats),
-      );
+      updates[member._id] = initiativeTotalFromRoll(roll, resolveInitiativeModifierFromStats(member.stats));
     });
     setInitiativeByMemberId((current) => ({ ...current, ...updates }));
   };
@@ -255,10 +259,7 @@ export function AddCombatantsDialog({ children }: AddCombatantsDialogProps) {
     }));
   };
 
-  const resolveMemberInitiative = (
-    memberId: string,
-    stats?: { initiative?: number | null } | null,
-  ): number => {
+  const resolveMemberInitiative = (memberId: string, stats?: { initiative?: number | null } | null): number => {
     const value = initiativeByMemberId[memberId];
     if (Number.isFinite(value)) return value as number;
     return resolveInitiativeModifierFromStats(stats);
@@ -318,26 +319,22 @@ export function AddCombatantsDialog({ children }: AddCombatantsDialogProps) {
 
             return {
               ...createInitiativeTrackerRow({
-              groupId: group._id,
-              groupLabel: group.label,
-              characterId: member._id,
-              firstname: character.firstname ?? "",
-              lastname: character.lastname ?? "",
-              surname: character.surname ?? "",
-              avatar: character.avatar ?? "",
-              initiative: resolveMemberInitiative(member._id, stats),
-              hitPoints: Number.isFinite(currentHitPoints)
-                ? Number(currentHitPoints)
-                : Number(maxHitPoints ?? 0),
-              maxHitPoints: Number.isFinite(maxHitPoints) ? Number(maxHitPoints) : 0,
-              tempHitPoints: Number.isFinite(tempHitPoints) ? Number(tempHitPoints) : 0,
-              armorClass: Number.isFinite(armorClass) ? Number(armorClass) : 0,
-              kind,
-              deathSavesFailures: isHydrated
-                ? trackerDeathSavesFailuresFromCharacter(hydrated as Character)
-                : 0,
-              initiativeModifier: Number.isFinite(stats?.initiative) ? Number(stats?.initiative) : 0,
-            }),
+                groupId: group._id,
+                groupLabel: group.label,
+                characterId: member._id,
+                firstname: character.firstname ?? "",
+                lastname: character.lastname ?? "",
+                surname: character.surname ?? "",
+                avatar: character.avatar ?? "",
+                initiative: resolveMemberInitiative(member._id, stats),
+                hitPoints: Number.isFinite(currentHitPoints) ? Number(currentHitPoints) : Number(maxHitPoints ?? 0),
+                maxHitPoints: Number.isFinite(maxHitPoints) ? Number(maxHitPoints) : 0,
+                tempHitPoints: Number.isFinite(tempHitPoints) ? Number(tempHitPoints) : 0,
+                armorClass: Number.isFinite(armorClass) ? Number(armorClass) : 0,
+                kind,
+                deathSavesFailures: isHydrated ? trackerDeathSavesFailuresFromCharacter(hydrated as Character) : 0,
+                initiativeModifier: Number.isFinite(stats?.initiative) ? Number(stats?.initiative) : 0,
+              }),
               isGmGuest: guestIdSet.has(member._id),
               isPlayerCompanion: companionIdSet.has(member._id) && !guestIdSet.has(member._id),
             };
@@ -356,15 +353,15 @@ export function AddCombatantsDialog({ children }: AddCombatantsDialogProps) {
       open={open}
       onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="!flex h-[min(88dvh,760px)] flex-col p-4 sm:max-w-3xl sm:p-6">
-        <DialogHeader>
-          <DialogTitle>{t("addCombatantsDialogTitle")}</DialogTitle>
+      <DialogContent className={cn(DIALOG_SECTIONED_CONTENT_CLASS, "!flex h-[min(88dvh,760px)] flex-col sm:max-w-3xl")}>
+        <DialogHeader className={DIALOG_SECTION_HEADER_CLASS}>
+          <DialogTitle className={DIALOG_SECTION_TITLE_CLASS}>{t("addCombatantsDialogTitle")}</DialogTitle>
+        </DialogHeader>
+
+        <div className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-hidden", DIALOG_SECTION_BODY_CLASS)}>
           {groupIdsInInitiative.size > 0 ? (
             <p className="text-sm text-white/65">{t("addCombatantsGroupsInCombatHint")}</p>
           ) : null}
-        </DialogHeader>
-
-        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden">
           {eligibleGroups.length === 0 && !isLoading ? (
             <p className="text-sm text-muted-foreground">{t("addCombatantsNoEligible")}</p>
           ) : (
@@ -373,9 +370,8 @@ export function AddCombatantsDialog({ children }: AddCombatantsDialogProps) {
                 value={selectedGroupIds}
                 onChange={handleSelectedGroupIdsChange}
                 options={groupOptions}
-                placeholder={t("addCombatantsSearchGroupPlaceholder")}
-                searchPlaceholder={t("addCombatantsSearchGroupPlaceholder")}
-                emptyText={tInit("initBattleNoSearchResult")}
+                placeholder={t("addCombatantsSelectGroupsPlaceholder")}
+                emptyText={tInit("initBattleNoGroupOptions")}
                 selectAllLabel={t("addCombatantsSelectAllGroups")}
               />
 
@@ -389,9 +385,7 @@ export function AddCombatantsDialog({ children }: AddCombatantsDialogProps) {
                   <p className="text-sm text-muted-foreground">{t("addCombatantsNoGroupSelected")}</p>
                 ) : (
                   selectedGroups.map((group) => {
-                    const availableMembers = (group.characters ?? []).filter(
-                      (m) => !inCombatCharacterIds.has(m._id),
-                    );
+                    const availableMembers = (group.characters ?? []).filter((m) => !inCombatCharacterIds.has(m._id));
                     const excluded = new Set(excludedMembersByGroup[group._id] ?? []);
                     const isExpanded = expandedGroupIds.includes(group._id);
                     return (
@@ -435,13 +429,9 @@ export function AddCombatantsDialog({ children }: AddCombatantsDialogProps) {
                                   linkedTo: tInit("initBattleLinkedTo"),
                                   linkedCompanion: tInit("initBattleLinkedCompanion"),
                                 }}
-                                onToggleMember={(memberId, include) =>
-                                  toggleMember(group._id, memberId, include)
-                                }
+                                onToggleMember={(memberId, include) => toggleMember(group._id, memberId, include)}
                                 onMemberInitiativeChange={setMemberInitiative}
-                                onApplyGroupInitiative={(initiative) =>
-                                  applyGroupInitiative(group._id, initiative)
-                                }
+                                onApplyGroupInitiative={(initiative) => applyGroupInitiative(group._id, initiative)}
                                 onClearMemberSelection={() =>
                                   clearGroupMemberSelection(
                                     group._id,
@@ -461,7 +451,7 @@ export function AddCombatantsDialog({ children }: AddCombatantsDialogProps) {
           )}
         </div>
 
-        <DialogFooter>
+        <DialogFooter className={DIALOG_SECTION_FOOTER_CLASS}>
           <DialogClose asChild>
             <Button variant="secondary">{tCommon("cancel")}</Button>
           </DialogClose>

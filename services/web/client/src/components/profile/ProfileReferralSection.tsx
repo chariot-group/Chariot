@@ -199,9 +199,10 @@ export default function ProfileReferralSection({
                       : isReached
                         ? "bg-primary/60 text-primary-foreground"
                         : isPendingCurrentTier
-                          ? "bg-yellow text-black shadow-inner"
+                          ? "bg-yellow text-on-accent shadow-inner"
                           : isPendingReachable
-                            ? "bg-yellow/60 text-black"
+                            ? // Translucent fill: black stays readable in both themes, white would not in Light (design.md 2.2)
+                              "bg-yellow/60 text-black"
                             : "bg-gray-middle-light text-muted-foreground",
                   )}>
                   <span className="text-xs font-bold tabular-nums leading-none">

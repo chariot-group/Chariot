@@ -170,7 +170,10 @@ describe("Combat tab — single bento grid", () => {
   it("edge: affinity values start on the label line", () => {
     const html = CASES["player view"]();
 
-    expect(html).toMatch(/<dt class="inline font-semibold">resistances :<\/dt> <dd class="inline">fire<\/dd>/);
+    // The label carries its field help button (FR-character-field-help).
+    expect(html).toMatch(
+      /<dt class="inline font-semibold">resistances <button[\s\S]*?<\/button> :<\/dt> <dd class="inline">fire<\/dd>/,
+    );
   });
 
   it("nominal: in read mode every action list and the abilities list are bounded; edit mode never scrolls", () => {

@@ -1,12 +1,13 @@
 import { useState, useEffect, useCallback, useMemo, useRef, type Dispatch, type SetStateAction } from 'react';
 import { createInFlightGuard } from '@/lib/inFlightGuard';
+import { fetchPlayerSpaceNpcs, loadPlayerSpaceNpcs } from '@/lib/playerSpaceNpcs';
 import CharacterService from '@/services/CharacterService';
 import {
     isCharacterAccessDeniedError,
     shouldClearCharacterAccessDeniedOnSessionCodeChange,
 } from '@/lib/characterAccessError';
 import { Character } from '@/types/character';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { useAppDispatch, useAppSelector, useAppStore } from '@/store/hooks';
 import {
     fetchCharactersWithoutGroupStart,
     fetchCharactersWithoutGroupSuccess,
@@ -20,6 +21,8 @@ import {
     selectCharactersWithoutGroupHasMore,
     selectCharactersWithoutGroupCurrentPage,
     selectCharactersWithoutGroupLastFetch,
+    selectCharactersWithoutGroupNeedsLoad,
+    selectCharactersWithoutGroupIncomplete,
     selectLinkedNpcs,
     selectUnlinkedNpcsWithoutGroup,
     setLinkedNpcs,
@@ -205,8 +208,18 @@ export function useCharacter(characterId: string | null, sessionCode?: string | 
 /**
  * Hook pour récupérer tous les joueurs sans groupe avec infinite scroll et cache persistant
  */
-export function usePlayersWithoutGroup(pageSize: number = 10, options: { autoFetch?: boolean } = {}): UsePlayersWithoutGroupReturn {
-    const { autoFetch = true } = options;
+export function usePlayersWithoutGroup(
+    pageSize: number = 10,
+    options: {
+        autoFetch?: boolean;
+        /**
+         * Page arrival key (e.g. the pathname): when it changes, a list left without its NPCs
+         * (failed / aborted NPC load) is reloaded, players kept on screen (FR-sidebar-navigation).
+         */
+        reloadIncompleteOn?: string | null;
+    } = {},
+): UsePlayersWithoutGroupReturn {
+    const { autoFetch = true, reloadIncompleteOn } = options;
     const dispatch = useAppDispatch();
     const rawCharacters = useAppSelector(selectCharactersWithoutGroup);
     // Garde-fou rendu : un état persisté antérieur au dedupe côté reducer peut encore contenir des `_id` dupliqués.
@@ -231,36 +244,32 @@ export function usePlayersWithoutGroup(pageSize: number = 10, options: { autoFet
     const hasMore = useAppSelector(selectCharactersWithoutGroupHasMore);
     const currentPage = useAppSelector(selectCharactersWithoutGroupCurrentPage);
     const lastFetchWithoutGroup = useAppSelector(selectCharactersWithoutGroupLastFetch);
+    const needsLoad = useAppSelector(selectCharactersWithoutGroupNeedsLoad);
+    const store = useAppStore();
     const linkedNpcs = useAppSelector(selectLinkedNpcs) ?? [];
     const unlinkedNpcs = useAppSelector(selectUnlinkedNpcsWithoutGroup) ?? [];
-
-    const loadPlayerSpaceNpcs = useCallback(async (players: Character[]) => {
-        const playerIds = players.map((player) => player._id).filter(Boolean);
-        const [unlinkedResponse, linked] = await Promise.all([
-            CharacterService.getUnlinkedNpcsWithoutGroup(1, 50),
-            CharacterService.getNpcsByLinkedPlayers(playerIds),
-        ]);
-        dispatch(setUnlinkedNpcsWithoutGroup((unlinkedResponse.data ?? []) as NPC[]));
-        dispatch(setLinkedNpcs(linked));
-    }, [dispatch]);
 
     /**
      * Récupère la première page des joueurs sans groupe
      */
     const fetchCharacters = useCallback(async () => {
+        let players: Character[];
         try {
             dispatch(fetchCharactersWithoutGroupStart());
             const response = await CharacterService.getPlayersWithoutGroup(1, pageSize);
+            players = response.data;
             dispatch(fetchCharactersWithoutGroupSuccess({
-                characters: response.data,
+                characters: players,
                 total: response.pagination.totalItems
             }));
-            await loadPlayerSpaceNpcs(response.data);
         } catch (err) {
             const errorMessage = err instanceof Error ? err.message : 'Failed to fetch characters without group';
             dispatch(fetchCharactersWithoutGroupFailure(errorMessage));
+            return;
         }
-    }, [dispatch, pageSize, loadPlayerSpaceNpcs]);
+        // Marks the list loaded only once the NPCs are in; a failure keeps the players and leaves it reloadable.
+        await loadPlayerSpaceNpcs(dispatch, players);
+    }, [dispatch, pageSize]);
 
     /**
      * Charge la page suivante des joueurs sans groupe
@@ -279,8 +288,9 @@ export function usePlayersWithoutGroup(pageSize: number = 10, options: { autoFet
                     characters: response.data,
                     total: response.pagination.totalItems
                 }));
-                const allPlayers = [...characters, ...response.data];
-                await loadPlayerSpaceNpcs(allPlayers);
+                const { unlinked, linked } = await fetchPlayerSpaceNpcs([...characters, ...response.data]);
+                dispatch(setUnlinkedNpcsWithoutGroup(unlinked));
+                dispatch(setLinkedNpcs(linked));
             } catch (err) {
                 const errorMessage = err instanceof Error ? err.message : 'Failed to load more characters';
                 dispatch(fetchCharactersWithoutGroupFailure(errorMessage));
@@ -288,7 +298,7 @@ export function usePlayersWithoutGroup(pageSize: number = 10, options: { autoFet
                 setLoadMoreInFlight(false);
             }
         });
-    }, [dispatch, currentPage, pageSize, loadingMore, hasMore, characters, loadPlayerSpaceNpcs]);
+    }, [dispatch, currentPage, pageSize, loadingMore, hasMore, characters]);
 
     /**
      * Rafraîchit les données en invalidant le cache
@@ -306,16 +316,23 @@ export function usePlayersWithoutGroup(pageSize: number = 10, options: { autoFet
 
         // Skip if:
         // - autoFetch is disabled
-        // - Characters already loaded
-        // - Currently loading
+        // - List fully loaded (players + NPCs) or a load in flight (FR-sidebar-navigation)
         // - Previous error
         // - Fetched within last 3 seconds (cooldown prevents loop)
-        if (!autoFetch || characters.length > 0 || loading || error || timeSinceLastFetch < 3000) {
+        if (!autoFetch || !needsLoad || error || timeSinceLastFetch < 3000) {
             return;
         }
 
         fetchCharacters();
-    }, [autoFetch, characters.length, loading, error, fetchCharacters, lastFetchWithoutGroup]);
+    }, [autoFetch, needsLoad, error, fetchCharacters, lastFetchWithoutGroup]);
+
+    // Page arrival: recover a list left without its NPCs (failed / aborted NPC request). FR-sidebar-navigation.
+    // Read from the store, not a render value: only a page change triggers it, never the NPC failure itself.
+    useEffect(() => {
+        if (reloadIncompleteOn === undefined) return;
+        if (!selectCharactersWithoutGroupIncomplete(store.getState())) return;
+        void fetchCharacters();
+    }, [reloadIncompleteOn, fetchCharacters, store]);
 
     return {
         characters,

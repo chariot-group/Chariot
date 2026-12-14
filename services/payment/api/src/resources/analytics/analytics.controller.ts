@@ -1,6 +1,9 @@
 import {
+    Body,
     Controller,
     Get,
+    HttpCode,
+    Post,
     Query,
     Logger,
 } from '@nestjs/common';
@@ -12,6 +15,7 @@ import {
 } from '@nestjs/swagger';
 import { AnalyticsService, Period } from '@/resources/analytics/analytics.service';
 import { IsAdmin } from '@/common/decorators/is-admin.decorator';
+import { UsersActivityDto } from '@/resources/analytics/users-activity.dto';
 
 @ApiTags('Analytics (Admin)')
 @IsAdmin()
@@ -91,5 +95,16 @@ export class AnalyticsController {
         const fromDate = from ? new Date(from) : undefined;
         const toDate = to ? new Date(`${to}T23:59:59.999Z`) : undefined;
         return this.analyticsService.getBusiness(period, fromDate, toDate);
+    }
+
+    /** @see FR-admin-business-kpis (Acquired Accounts Drill-Down) */
+    @Post('business/users-activity')
+    @HttpCode(200)
+    @ApiOperation({ summary: '[Admin] Activité achats par utilisateur (liste des comptes créés)' })
+    @ApiResponse({ status: 200, description: 'Activité par utilisateur' })
+    @ApiResponse({ status: 400, description: 'Plus de 1000 IDs ou ID invalide' })
+    @ApiResponse({ status: 403, description: 'Accès admin requis' })
+    async getUsersActivity(@Body() body: UsersActivityDto) {
+        return this.analyticsService.getUsersActivity(body.userIds);
     }
 }

@@ -43,8 +43,8 @@
       "alias": "VERIFY_EMAIL",
       "name": "Verify Email",
       "providerId": "VERIFY_EMAIL",
-      "enabled": false,
-      "defaultAction": false,
+      "enabled": true,
+      "defaultAction": true,
       "priority": 50,
       "config": {}
     },
@@ -84,9 +84,11 @@
       "description": "Main Chariot application client",
       "enabled": true,
       "redirectUris": [
+        "https://chariot.tools/*",
         "https://app.chariot.tools/*"
       ],
       "webOrigins": [
+        "https://chariot.tools",
         "https://app.chariot.tools",
         "+"
       ],

@@ -41,6 +41,8 @@ import { selectIsSessionLaunched } from "@/store/slices/sessionSlice";
 import SensesUpdateSection from "@/components/character/tabContents/general/shared/SensesUpdateSection";
 import { addClassLevels, defaultHitDie, MAX_CLASSES } from "@/utils/multiclass.utils";
 import { SpellcastingSelector } from "@/components/character/tabContents/magic/shared/SpellcastingParts";
+import { CharacterFieldHelp, LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { fieldBounds } from "@/lib/characterFieldHelp";
 
 interface PlayerGeneralTabEditProps {
   player: Player;
@@ -184,11 +186,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                       data-invalid={fieldState.invalid}
                       orientation="vertical"
                       className="flex-1">
-                      <label
+                      <LabelWithHelp
+                        field="race"
                         htmlFor="character-race"
                         className="text-sm font-medium">
                         {t("race")}
-                      </label>
+                      </LabelWithHelp>
                       <Input
                         {...field}
                         value={field.value || ""}
@@ -216,11 +219,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                       data-invalid={fieldState.invalid}
                       orientation="vertical"
                       className="flex-1">
-                      <label
+                      <LabelWithHelp
+                        field="subrace"
                         htmlFor="character-subrace"
                         className="text-sm font-medium">
                         {t("subrace")}
-                      </label>
+                      </LabelWithHelp>
                       <Input
                         {...field}
                         value={field.value || ""}
@@ -253,11 +257,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                         data-invalid={fieldState.invalid}
                         orientation="vertical"
                         className="flex-1">
-                        <label
+                        <LabelWithHelp
+                          field="level"
                           htmlFor="character-level"
                           className="text-sm font-medium">
                           {t("level")}
-                        </label>
+                        </LabelWithHelp>
                         <Input
                           {...field}
                           value={field.value || ""}
@@ -266,8 +271,8 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                           aria-describedby={fieldState.error ? "character-level-error" : undefined}
                           placeholder={tEdit("levelPlaceholder")}
                           type="number"
-                          min="1"
-                          max="20"
+                          min={fieldBounds("level").min}
+                          max={fieldBounds("level").max}
                         />
                         {fieldState.error && (
                           <FieldError
@@ -288,11 +293,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                         data-invalid={fieldState.invalid}
                         orientation="vertical"
                         className="flex-1">
-                        <label
+                        <LabelWithHelp
+                          field="experience"
                           htmlFor="character-xp"
                           className="text-sm font-medium">
                           {t("experience")}
-                        </label>
+                        </LabelWithHelp>
                         <Input
                           {...field}
                           value={field.value || ""}
@@ -301,7 +307,7 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                           aria-describedby={fieldState.error ? "character-xp-error" : undefined}
                           placeholder={tEdit("zeroPlaceholder")}
                           type="number"
-                          min="0"
+                          min={fieldBounds("experience").min}
                         />
                         {fieldState.error && (
                           <FieldError
@@ -382,11 +388,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                       <Field
                         data-invalid={fieldState.invalid}
                         orientation="vertical">
-                        <label
+                        <LabelWithHelp
+                          field="alignment"
                           htmlFor="alignment"
                           className="text-sm font-medium">
                           {t("alignment")}
-                        </label>
+                        </LabelWithHelp>
                         <Select
                           value={field.value || ""}
                           onValueChange={field.onChange}>
@@ -416,11 +423,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                       <Field
                         data-invalid={fieldState.invalid}
                         orientation="vertical">
-                        <label
+                        <LabelWithHelp
+                          field="background"
                           htmlFor="background"
                           className="text-sm font-medium">
                           {t("background")}
-                        </label>
+                        </LabelWithHelp>
                         <ComboboxInput
                           id="background"
                           value={field.value || ""}
@@ -503,11 +511,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                               className="col-span-2">
                               {/* Level warning and delete sit on the label row (no extra row above the fields) */}
                               <div className="flex min-h-5 items-center justify-between gap-2">
-                                <label
+                                <LabelWithHelp
+                                  field="className"
                                   htmlFor={`class-name-${index}`}
                                   className="text-sm font-medium">
                                   {t("className")}
-                                </label>
+                                </LabelWithHelp>
                                 <div className="-my-2 flex items-center gap-2">
                                   {totalClassLevels > globalLevel && (
                                     <span className="text-xs text-red px-2 py-1 bg-red/10 rounded">
@@ -567,11 +576,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                             <Field
                               data-invalid={fieldState.invalid}
                               orientation="vertical">
-                              <label
+                              <LabelWithHelp
+                                field="classLevel"
                                 htmlFor={`class-level-${index}`}
                                 className="text-sm font-medium truncate">
                                 {t("classLevel")}
-                              </label>
+                              </LabelWithHelp>
                               <Input
                                 {...field}
                                 value={field.value === undefined || field.value === null ? "" : field.value}
@@ -586,7 +596,7 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                                 }
                                 placeholder={tEdit("levelPlaceholder")}
                                 type="number"
-                                min="1"
+                                min={fieldBounds("classLevel").min}
                                 max={maxLevelForThisClass}
                                 onChange={(e) => {
                                   const raw = e.target.value.trim();
@@ -642,11 +652,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                             <Field
                               data-invalid={fieldState.invalid}
                               orientation="vertical">
-                              <label
+                              <LabelWithHelp
+                                field="subclass"
                                 htmlFor={`class-subclass-${index}`}
                                 className="text-sm font-medium">
                                 {t("subclass")}
-                              </label>
+                              </LabelWithHelp>
                               <Input
                                 {...field}
                                 value={field.value || ""}
@@ -710,11 +721,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="passivePerception"
                     htmlFor="passive-perception"
                     className="text-sm font-medium">
                     {t("passivePerceptionOverride")}
-                  </label>
+                  </LabelWithHelp>
                   <Input
                     {...field}
                     value={field.value || ""}
@@ -723,8 +735,8 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                     aria-describedby={fieldState.error ? "passive-perception-error" : undefined}
                     placeholder={calculatePassivePerception().toString()}
                     type="number"
-                    min="1"
-                    max="40"
+                    min={fieldBounds("passivePerception").min}
+                    max={fieldBounds("passivePerception").max}
                   />
                   {fieldState.error && (
                     <FieldError
@@ -760,11 +772,17 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
           role="region"
           aria-labelledby="inspiration-heading-edit">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2
-              id="inspiration-heading-edit"
-              className={`text-xl sm:text-2xl font-semibold truncate ${accentColor}`}>
-              {t("inspiration")}
-            </h2>
+            <div className="flex min-w-0 items-center gap-1.5">
+              <h2
+                id="inspiration-heading-edit"
+                className={`text-xl sm:text-2xl font-semibold truncate ${accentColor}`}>
+                {t("inspiration")}
+              </h2>
+              <CharacterFieldHelp
+                field="inspiration"
+                label={t("inspiration")}
+              />
+            </div>
             <Controller
               name="inspiration"
               control={form.control}
@@ -815,11 +833,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                 data-invalid={fieldState.invalid}
                 orientation="vertical"
                 className="flex-1">
-                <label
+                <LabelWithHelp
+                  field="exhaustion"
                   htmlFor="exhaustion-level"
                   className="text-sm font-medium">
                   {t("exhaustionLevel")}
-                </label>
+                </LabelWithHelp>
                 <Select
                   value={field.value?.toString() || "0"}
                   onValueChange={(value) => field.onChange(parseInt(value))}
@@ -879,6 +898,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
         <GeneralSectionCard
           headingId="character-characteristics-edit"
           title={t("characteristics")}
+          titleHelp={
+            <CharacterFieldHelp
+              field="abilityScores"
+              label={t("characteristics")}
+            />
+          }
           accentColor={accentColor}
           className={SLOTS.abilityScores}>
           <AbilityScoresEdit
@@ -890,6 +915,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
         <GeneralSectionCard
           headingId="character-savingthrows-edit"
           title={t("savingThrows")}
+          titleHelp={
+            <CharacterFieldHelp
+              field="savingThrows"
+              label={t("savingThrows")}
+            />
+          }
           accentColor={accentColor}
           className={SLOTS.savingThrows}>
           <SavingThrowsEdit
@@ -928,11 +959,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="languages"
                     htmlFor="proficiency-languages"
                     className="text-sm font-medium">
                     {t("languages")}
-                  </label>
+                  </LabelWithHelp>
                   <TagInput
                     id="proficiency-languages"
                     value={field.value || []}
@@ -960,11 +992,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="tools"
                     htmlFor="proficiency-tools"
                     className="text-sm font-medium">
                     {t("tools")}
-                  </label>
+                  </LabelWithHelp>
                   <TagInput
                     id="proficiency-tools"
                     value={field.value || []}
@@ -992,11 +1025,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="weapons"
                     htmlFor="proficiency-weapons"
                     className="text-sm font-medium">
                     {t("weapons")}
-                  </label>
+                  </LabelWithHelp>
                   <TagInput
                     id="proficiency-weapons"
                     value={field.value || []}
@@ -1024,11 +1058,12 @@ export default function PlayerGeneralTabEdit({ player, accentColor, avatar, form
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="armors"
                     htmlFor="proficiency-armors"
                     className="text-sm font-medium">
                     {t("armors")}
-                  </label>
+                  </LabelWithHelp>
                   <TagInput
                     id="proficiency-armors"
                     value={field.value || []}

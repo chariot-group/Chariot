@@ -212,7 +212,15 @@ export default function GmSessionPlayersSidebarSection() {
     return () => {
       cancelled = true;
     };
-  }, [fetchCharacterMeta, isGm, isSessionLaunched, remoteVersions, rosterRemoteVersionsKey, rosterStableKey, sessionCode]);
+  }, [
+    fetchCharacterMeta,
+    isGm,
+    isSessionLaunched,
+    remoteVersions,
+    rosterRemoteVersionsKey,
+    rosterStableKey,
+    sessionCode,
+  ]);
 
   /** Chargement initial / changement de roster : requêtes espacées pour rester sous le rate limit gateway. */
   React.useEffect(() => {
@@ -317,7 +325,12 @@ export default function GmSessionPlayersSidebarSection() {
     Boolean(isSessionLaunched && isGm && sessionCode && avatarBatchItems.length > 0),
   );
 
-  if (!isSessionLaunched || !isGm || !sessionCode || (presenceRoster.length === 0 && gmGuestCharacterIds.length === 0)) {
+  if (
+    !isSessionLaunched ||
+    !isGm ||
+    !sessionCode ||
+    (presenceRoster.length === 0 && gmGuestCharacterIds.length === 0)
+  ) {
     return null;
   }
 

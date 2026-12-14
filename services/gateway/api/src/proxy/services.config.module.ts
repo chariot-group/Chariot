@@ -1,5 +1,5 @@
 import { Module } from "@nestjs/common";
-import { ServicesConfig } from "./services.config";
+import { ServicesConfig } from "@/proxy/services.config";
 
 @Module({
   providers: [ServicesConfig],

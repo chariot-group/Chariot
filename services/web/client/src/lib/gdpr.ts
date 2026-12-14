@@ -1,4 +1,5 @@
 import type { User } from "@/types/user";
+import type { NewsletterFeedbackEntry } from "@/lib/newsletter";
 
 export const PRIVACY_CONTACT_EMAIL =
   process.env.NEXT_PUBLIC_PRIVACY_EMAIL ?? "contact@chariot.tools";
@@ -13,6 +14,8 @@ export type GdprMailtoAction = "dataRequest" | "deleteAccount";
 export interface GdprProfileExportPayload {
   exportedAt: string;
   profile: Omit<User, "keycloakId">;
+  /** Newsletter opt-out reasons given by the user (FR-profile-gdpr: Newsletter consent). */
+  newsletterFeedback: NewsletterFeedbackEntry[];
 }
 
 interface MailtoContent {
@@ -42,12 +45,14 @@ export function sanitizeForGdprExport<T>(value: T): T {
 export function buildProfileExportPayload(
   user: User,
   exportedAt: Date = new Date(),
+  newsletterFeedback: NewsletterFeedbackEntry[] = [],
 ): GdprProfileExportPayload {
   const { ...profile } = user;
 
   return sanitizeForGdprExport({
     exportedAt: exportedAt.toISOString(),
     profile,
+    newsletterFeedback,
   });
 }
 

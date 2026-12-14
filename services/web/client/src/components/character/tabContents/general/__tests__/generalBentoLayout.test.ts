@@ -247,7 +247,7 @@ describe("General tab bento layout", () => {
   });
 
   it("failure: the container sizes used by the General slots are declared in the theme", () => {
-    const css = readFileSync(`${process.cwd()}/src/app/[locale]/globals.css`, "utf8");
+    const css = readFileSync(`${process.cwd()}/src/app/(app)/[locale]/globals.css`, "utf8");
 
     for (const size of ["sm", "md", "lg", "xl"])
       expect(css).toMatch(new RegExp(`--container-sheet-${size}:\\s*\\d+rem;`));

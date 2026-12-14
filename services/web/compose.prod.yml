@@ -27,6 +27,8 @@ services:
       - "traefik.http.services.chariot-frontend-prod.loadbalancer.server.port=3000"
       - "traefik.http.routers.chariot-frontend-prod.service=chariot-frontend-prod"
       - "traefik.docker.network=traefik-public"
+      # Single domain (FR-public-site): app.chariot.tools and www.chariot.tools are redirected (301) by a Cloudflare
+      # Redirect Rule, not by Traefik.
       - "com.centurylinklabs.watchtower.enable=true"
 
 networks:

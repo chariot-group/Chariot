@@ -89,25 +89,27 @@ export function SpellcastingStats({ abilityName, attackBonus, saveDC, prepared, 
 
   return (
     <div className={cn(FACT_CELLS_FRAME_CLASS, className)}>
-      <div
-        className={cn(
-          "grid min-w-0 gap-x-4 gap-y-2",
-          prepared ? "grid-cols-2 @sm:grid-cols-4" : "grid-cols-3",
-        )}>
+      <div className={cn("grid min-w-0 gap-x-4 gap-y-2", prepared ? "grid-cols-2 @sm:grid-cols-4" : "grid-cols-3")}>
         <KeyStat
           label={tMagic("abilityShort")}
+          help="spellcastingAbility"
+          helpLabel={tMagic("spellcastingAbility")}
           accessibleLabel={`${tMagic("spellcastingAbility")} ${abilityName || "—"}`}
           icon={<WandSparkles className={ICON_CLASS} />}
           value={abilityName || "—"}
         />
         <KeyStat
           label={tMagic("attackShort")}
+          help="spellcastingAttackBonus"
+          helpLabel={tMagic("attackBonus")}
           accessibleLabel={`${tMagic("attackBonus")} ${attackText}`}
           icon={<Target className={ICON_CLASS} />}
           value={attackText}
         />
         <KeyStat
           label={tMagic("saveDCShort")}
+          help="spellSaveDc"
+          helpLabel={tMagic("saveDC")}
           accessibleLabel={`${tMagic("saveDC")} ${dcText}`}
           icon={<Dice5 className={ICON_CLASS} />}
           value={dcText}
@@ -115,6 +117,8 @@ export function SpellcastingStats({ abilityName, attackBonus, saveDC, prepared, 
         {prepared && (
           <KeyStat
             label={tMagic("preparedShort")}
+            help="preparedSpells"
+            helpLabel={tMagic("preparedSpells")}
             accessibleLabel={`${tMagic("preparedSpells")} ${preparedText}`}
             icon={<Book className={ICON_CLASS} />}
             value={preparedText}

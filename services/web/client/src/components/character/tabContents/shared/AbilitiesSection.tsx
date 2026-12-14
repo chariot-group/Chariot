@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/useToast";
 import { useAppSelector } from "@/store/hooks";
 import { selectIsSessionLaunched } from "@/store/slices/sessionSlice";
 import { useActiveSessionCode } from "@/hooks/useActiveSessionCode";
+import type { ReactNode } from "react";
 
 type CharacterTypeFilter = "players" | "npcs";
 
@@ -19,6 +20,8 @@ interface AbilitiesSectionProps {
   abilities: Ability[];
   accentColor: string;
   title: string;
+  /** Help button after the list title (FR-character-field-help). */
+  titleHelp?: ReactNode;
   headingId: string;
   className?: string;
   characterId: string;
@@ -35,6 +38,7 @@ const AbilitiesSection = ({
   abilities,
   accentColor,
   title,
+  titleHelp,
   headingId,
   className = "",
   characterId,
@@ -125,6 +129,7 @@ const AbilitiesSection = ({
     <ListCard
       headingId={headingId}
       title={title}
+      titleHelp={titleHelp}
       count={abilities.length}
       accentColor={accentColor}
       className={className}

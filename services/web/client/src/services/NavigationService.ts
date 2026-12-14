@@ -8,12 +8,10 @@ import {
     fetchCharactersWithoutGroupSuccess,
     fetchCharactersWithoutGroupFailure,
     selectCharactersWithoutGroup,
-    selectCharactersWithoutGroupLoading,
+    selectCharactersWithoutGroupNeedsLoad,
     clearCharacters,
-    setLinkedNpcs,
-    setUnlinkedNpcsWithoutGroup,
 } from '@/store/slices/characterSlice';
-import type { NPC } from '@/types/character';
+import { loadPlayerSpaceNpcs } from '@/lib/playerSpaceNpcs';
 import { isCharacterAccessDeniedError } from '@/lib/characterAccessError';
 import { reportClientIssue } from "@/logger/reportClientIssue";
 import {
@@ -41,30 +39,11 @@ type CampaignGroup = { _id: string; characters?: Array<{ _id: string }> };
 type GroupRef = string | { _id?: string };
 
 class NavigationService {
-    private async loadPlayerSpaceNpcs(dispatch: AppDispatch, players: Array<{ _id?: string }>): Promise<void> {
-        const playerIds = players.map((player) => player._id).filter((id): id is string => Boolean(id));
-        try {
-            const [unlinkedResponse, linked] = await Promise.all([
-                CharacterService.getUnlinkedNpcsWithoutGroup(1, 50),
-                CharacterService.getNpcsByLinkedPlayers(playerIds),
-            ]);
-            dispatch(setUnlinkedNpcsWithoutGroup((unlinkedResponse.data ?? []) as NPC[]));
-            dispatch(setLinkedNpcs(linked));
-        } catch {
-            dispatch(setLinkedNpcs([]));
-            dispatch(setUnlinkedNpcsWithoutGroup([]));
-        }
-    }
-
     private async loadCharactersWithoutGroup(
         dispatch: AppDispatch,
         getState: () => RootState,
         options?: { forceRefresh?: boolean },
     ): Promise<void> {
-        const state = getState();
-        const isLoading = selectCharactersWithoutGroupLoading(state);
-        const characters = selectCharactersWithoutGroup(state);
-
         if (options?.forceRefresh) {
             // Always refetch after account switch — ignore in-flight/cached list (FR-user-cache-isolation).
             dispatch(clearCharacters());
@@ -77,7 +56,7 @@ class NavigationService {
                 }));
                 // Sidebar data, not needed to choose a destination: do not delay navigation
                 // (FR-web-first-load-performance, slow-network round trip).
-                void this.loadPlayerSpaceNpcs(dispatch, response.data);
+                void loadPlayerSpaceNpcs(dispatch, response.data);
             } catch (error) {
                 dispatch(fetchCharactersWithoutGroupFailure(
                     error instanceof Error ? error.message : 'Failed to fetch characters'
@@ -86,7 +65,8 @@ class NavigationService {
             return;
         }
 
-        if (isLoading || characters.length > 0) return;
+        // Empty, or players without their NPCs (failed / aborted NPC load): FR-sidebar-navigation.
+        if (!selectCharactersWithoutGroupNeedsLoad(getState())) return;
 
         dispatch(fetchCharactersWithoutGroupStart());
         try {
@@ -97,7 +77,7 @@ class NavigationService {
             }));
             // Sidebar data, not needed to choose a destination: do not delay navigation
             // (FR-web-first-load-performance, slow-network round trip).
-            void this.loadPlayerSpaceNpcs(dispatch, response.data);
+            void loadPlayerSpaceNpcs(dispatch, response.data);
         } catch (error) {
             dispatch(fetchCharactersWithoutGroupFailure(
                 error instanceof Error ? error.message : 'Failed to fetch characters'

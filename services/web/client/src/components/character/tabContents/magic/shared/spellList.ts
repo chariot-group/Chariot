@@ -74,12 +74,15 @@ export interface SpellGroup {
 interface BuildSpellGroupsOptions {
   /** Innate blocks group by uses per day instead of level. */
   isInnate: boolean;
-  /**
-   * Read mode sorts each group (prepared first for level ≥ 1 when `preparedFirst`, then by name).
-   * Edit mode keeps the list order so a row never moves while its name is typed.
-   */
+  /** Sorts each group: prepared first for level ≥ 1 when `preparedFirst`, then by name. */
   sort: boolean;
   preparedFirst?: boolean;
+  /**
+   * Names and prepared flags to sort by, by spell index (default: `spells`). Edit mode passes a snapshot refreshed when
+   * focus leaves a field, so a row never moves while its name is typed. Ignored when its length differs from `spells`
+   * (a spell was just added or deleted).
+   */
+  sortSource?: Spell[];
 }
 
 const byName = (spells: Spell[]) => (a: number, b: number) =>
@@ -89,8 +92,12 @@ const byName = (spells: Spell[]) => (a: number, b: number) =>
  * Spell groups of one spellcasting block, only for levels / uses that have spells.
  * @see FR-character-magic-list-card, FR-magic-spell-level-categories
  */
-export function buildSpellGroups(spells: Spell[], { isInnate, sort, preparedFirst = false }: BuildSpellGroupsOptions) {
+export function buildSpellGroups(
+  spells: Spell[],
+  { isInnate, sort, preparedFirst = false, sortSource }: BuildSpellGroupsOptions,
+) {
   const groups: SpellGroup[] = [];
+  const keys = sortSource && sortSource.length === spells.length ? sortSource : spells;
 
   if (isInnate) {
     const uses = Array.from(new Set(spells.map((spell) => spell.usesPerDay ?? null))).sort((a, b) => {
@@ -100,7 +107,7 @@ export function buildSpellGroups(spells: Spell[], { isInnate, sort, preparedFirs
     });
     for (const value of uses) {
       const indices = spells.flatMap((spell, index) => ((spell.usesPerDay ?? null) === value ? [index] : []));
-      if (sort) indices.sort(byName(spells));
+      if (sort) indices.sort(byName(keys));
       groups.push({ key: npcUsesKey(value), kind: "uses", value, indices });
     }
     return groups;
@@ -109,11 +116,11 @@ export function buildSpellGroups(spells: Spell[], { isInnate, sort, preparedFirs
   for (const level of getSpellLevelsFromSpells(spells)) {
     const indices = spells.flatMap((spell, index) => (Number(spell.level) === level ? [index] : []));
     if (sort) {
-      const name = byName(spells);
+      const name = byName(keys);
       indices.sort((a, b) => {
         if (preparedFirst && level > 0) {
-          const pa = spells[a]?.prepared === true ? 0 : 1;
-          const pb = spells[b]?.prepared === true ? 0 : 1;
+          const pa = keys[a]?.prepared === true ? 0 : 1;
+          const pb = keys[b]?.prepared === true ? 0 : 1;
           if (pa !== pb) return pa - pb;
         }
         return name(a, b);

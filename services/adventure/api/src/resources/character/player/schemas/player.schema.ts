@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Document } from 'mongoose';
+import mongoose, { Document } from 'mongoose';
 import { Character } from '@/resources/character/core/schemas/character.schema';
 import { Progression } from '@/resources/character/player/schemas/progression/progression.schema';
 import { Class } from '@/resources/character/player/schemas/class/class.schema';
@@ -13,6 +13,28 @@ export type PlayerDocument = Player & Document;
 
 @Schema()
 export class Player extends Character {
+  /** @see FR-game-system — Ruleset reference (immutable, defaults to the published ruleset of the game system) */
+  @ApiProperty({
+    example: '507f1f77bcf86cd799439011',
+    required: false,
+    nullable: true,
+  })
+  @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'Ruleset', default: null })
+  rulesetId?: mongoose.Types.ObjectId | null;
+
+  /**
+   * Builder answers stored at creation and replaced at each applied level-up (builder input only, never the sheet).
+   * Not selected by default: read only by the owner through the level-up endpoints.
+   * @see FR-character-level-up-draft — Stored builder choices
+   */
+  @Prop({ type: mongoose.Schema.Types.Mixed, default: null, select: false })
+  builderAnswers?: Record<string, unknown> | null;
+
+  /** Level covered by `builderAnswers` (`null` for a character created without the builder). @see FR-character-level-up-draft */
+  @ApiProperty({ example: 4, required: false, nullable: true })
+  @Prop({ type: Number, default: null, min: 1, max: 20 })
+  builderLevel?: number | null;
+
   @ApiProperty({ type: [Action] })
   @Prop({ type: [Action], default: [] })
   actions: Action[];

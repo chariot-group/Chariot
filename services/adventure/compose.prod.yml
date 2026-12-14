@@ -37,6 +37,8 @@ services:
       NODE_ENV: production
       CHARIOT_MONGO_URL: ${CHARIOT_MONGO_URL}
       FRONTEND_URL: ${FRONTEND_URL}
+      # Cloudflare Turnstile on guest sheet creation (FR-character-builder-guest). Empty: check skipped (dev only).
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
       ADVENTURE_URL: ${ADVENTURE_URL}
       ADVENTURE_VERSION: ${ADVENTURE_VERSION}
       SMTP_HOST: ${SMTP_HOST}

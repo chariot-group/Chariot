@@ -11,7 +11,12 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(navigation.search),
 }));
 
-const renderAt = (pathname: string, search = "", onRetry?: () => void) => {
+const renderAt = (
+  pathname: string,
+  search = "",
+  onRetry?: () => void,
+  onLogout: (() => void) | null = () => undefined,
+) => {
   navigation.pathname = pathname;
   navigation.search = search;
   return renderToStaticMarkup(
@@ -23,7 +28,7 @@ const renderAt = (pathname: string, search = "", onRetry?: () => void) => {
         common: { lazyLoadError: "Could not load", retry: "Retry" },
       }}>
       <AppShellSkeleton
-        onLogout={() => undefined}
+        onLogout={onLogout ?? undefined}
         onRetry={onRetry}
       />
     </NextIntlClientProvider>,
@@ -93,5 +98,13 @@ describe("AppShellSkeleton — rendering and accessibility", () => {
     expect(html.match(/<button/g)).toHaveLength(2);
     expect(html).toContain(">Retry</button>");
     expect(html).toContain(">Log out</button>");
+  });
+
+  it("edge: without a session (no onLogout), no log out button and no focusable element (FR-auth-loading-skeleton, Escape hatch)", () => {
+    const html = renderAt("/fr/welcome", "", undefined, null);
+
+    expect(html).not.toContain("Log out");
+    expect(html.match(/<(button|a|input|select|textarea)\b/g)).toBeNull();
+    expect(html).toMatch(/role="status"[^>]*aria-busy="true"/);
   });
 });

@@ -1,4 +1,5 @@
 import {
+  latestDate,
   median,
   spentGiftNeverBoughtFilter,
   unusedGiftUsersFilter,
@@ -34,5 +35,26 @@ describe('FR-admin-business-kpis shop conversion filters', () => {
     expect(unusedGiftUsersFilter().balance).not.toBe(
       spentGiftNeverBoughtFilter('Shop').balance,
     );
+  });
+});
+
+describe('FR-admin-business-kpis — latestDate', () => {
+  it('nominal: returns the most recent date', () => {
+    expect(
+      latestDate(
+        new Date('2026-09-01T00:00:00.000Z'),
+        new Date('2026-09-03T00:00:00.000Z'),
+      ),
+    ).toBe('2026-09-03T00:00:00.000Z');
+  });
+
+  it('edge: ignores missing values', () => {
+    expect(latestDate(undefined, new Date('2026-09-01T00:00:00.000Z'))).toBe(
+      '2026-09-01T00:00:00.000Z',
+    );
+  });
+
+  it('failure: returns null when nothing is valid', () => {
+    expect(latestDate(undefined, null, new Date('invalid'))).toBeNull();
   });
 });

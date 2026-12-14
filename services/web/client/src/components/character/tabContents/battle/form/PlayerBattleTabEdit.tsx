@@ -1,13 +1,11 @@
 import { Player } from "@/types/character";
+import { DeathSavePip } from "@/components/character/StatIcons";
 import { useFieldArray, UseFormReturn, FieldValues } from "react-hook-form";
 import { Card } from "@/components/ui/card";
 import { useTranslations } from "next-intl";
 import AbilitiesUpdateSection from "@/components/character/tabContents/shared/AbilitiesUpdateSection";
 import ActionUpdateSection from "@/components/character/tabContents/battle/shared/ActionUpdateSection";
 import SavingThrowsEdit from "@/components/character/tabContents/general/form/SavingThrowsEdit";
-import Image from "next/image";
-import RedCircle from "@public/assets/icons/red-circle.svg";
-import WhiteCircle from "@public/assets/icons/white-circle.svg";
 import { Button } from "@/components/ui/button";
 import { RefreshCcw } from "lucide-react";
 import StatisticsUpdate from "@/components/character/tabContents/shared/StatisticsUpdate";
@@ -23,6 +21,7 @@ import {
   BATTLE_BENTO_STACK_GAP_CLASS,
   PLAYER_BATTLE_SLOTS as SLOTS,
 } from "@/components/character/tabContents/battle/shared/battleBentoLayout";
+import { LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface PlayerBattleTabEditProps {
   player: Player;
@@ -112,13 +111,9 @@ export default function PlayerBattleTabEdit({ player, accentColor, form }: Playe
                     index: index + 1,
                     state: isSelected ? t("performedThrow") : t("unperformedThrow"),
                   })}>
-                  <Image
-                    src={isSelected ? RedCircle : WhiteCircle}
-                    alt=""
-                    width={20}
-                    height={20}
+                  <DeathSavePip
+                    checked={isSelected}
                     className="shrink-0 w-5 h-5"
-                    aria-hidden="true"
                   />
                 </button>
               );
@@ -145,13 +140,9 @@ export default function PlayerBattleTabEdit({ player, accentColor, form }: Playe
                     index: index + 1,
                     state: isSelected ? t("performedThrow") : t("unperformedThrow"),
                   })}>
-                  <Image
-                    src={isSelected ? RedCircle : WhiteCircle}
-                    alt=""
-                    width={20}
-                    height={20}
+                  <DeathSavePip
+                    checked={isSelected}
                     className="shrink-0 w-5 h-5"
-                    aria-hidden="true"
                   />
                 </button>
               );
@@ -196,11 +187,12 @@ export default function PlayerBattleTabEdit({ player, accentColor, form }: Playe
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="resistances"
                   htmlFor="battle-player-resistances"
                   className="text-sm font-medium">
                   {t("resistances")}
-                </label>
+                </LabelWithHelp>
                 <DamageTypeTagInput
                   id="battle-player-resistances"
                   value={field.value || []}
@@ -226,11 +218,12 @@ export default function PlayerBattleTabEdit({ player, accentColor, form }: Playe
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="vulnerabilities"
                   htmlFor="battle-player-vulnerabilities"
                   className="text-sm font-medium">
                   {t("vulnerabilities")}
-                </label>
+                </LabelWithHelp>
                 <DamageTypeTagInput
                   id="battle-player-vulnerabilities"
                   value={field.value || []}
@@ -256,11 +249,12 @@ export default function PlayerBattleTabEdit({ player, accentColor, form }: Playe
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="immunities"
                   htmlFor="battle-player-immunities"
                   className="text-sm font-medium">
                   {t("immunities")}
-                </label>
+                </LabelWithHelp>
                 <DamageTypeTagInput
                   id="battle-player-immunities"
                   value={field.value || []}

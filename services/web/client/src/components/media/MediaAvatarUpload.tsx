@@ -214,9 +214,10 @@ export function MediaAvatarUpload({
               size="icon"
               disabled={disabled || isUploading}
               onClick={() => inputRef.current?.click()}
+              aria-label={t("upload")}
               aria-controls={`avatar-upload-${scope}-${entityId}`}
               aria-describedby={requirementsId}
-              className="size-7 text-white hover:bg-white/20 hover:text-white">
+              className="size-7 text-static-white hover:bg-static-white/20 hover:text-static-white">
               <ImagePlus
                 className="size-4"
                 aria-hidden="true"
@@ -229,7 +230,7 @@ export function MediaAvatarUpload({
                 size="icon"
                 disabled={disabled || isUploading}
                 onClick={() => void handleRemove()}
-                className="size-7 text-white hover:bg-red/30 hover:text-red"
+                className="size-7 text-static-white hover:bg-red/30 hover:text-red"
                 aria-label={t("remove")}>
                 <Trash2
                   className="size-4"

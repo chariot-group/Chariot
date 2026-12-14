@@ -28,6 +28,7 @@ import {
   type CoinKey,
   type CoinOperation,
 } from "@/components/character/tabContents/inventory/shared/coins";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface CharacterInventoryViewProps {
   accentColor: string;
@@ -156,6 +157,12 @@ function InventoryTextCard({
     <GeneralSectionCard
       headingId={headingId}
       title={t(field)}
+      titleHelp={
+        <CharacterFieldHelp
+          field={field}
+          label={t(field)}
+        />
+      }
       accentColor={accentColor}
       className={className}
       headerAction={
@@ -340,6 +347,12 @@ export default function CharacterInventoryView({
       <GeneralSectionCard
         headingId="coins-heading"
         title={t("coins")}
+        titleHelp={
+          <CharacterFieldHelp
+            field="coins"
+            label={t("coins")}
+          />
+        }
         accentColor={accentColor}
         className={cn(INVENTORY_SLOTS.coins, "justify-between")}>
         <div className="grid min-w-0 grid-cols-3 gap-x-2 gap-y-3 @sm:grid-cols-5 @sm:gap-x-1.5 @sm:gap-y-0">

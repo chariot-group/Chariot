@@ -83,8 +83,11 @@ const sanitizePersistedCharacters = (value: unknown): unknown => {
 
 const characterTransform = createTransform(
     (inboundState: Record<string, unknown>) => {
-        const { loadingWithoutGroup, loadingMoreWithoutGroup, errorWithoutGroup, loadingAll, errorAll, ...rest } = inboundState;
+        const {
+            loadingWithoutGroup, loadingMoreWithoutGroup, loadingNpcsWithoutGroup, errorWithoutGroup, loadingAll, errorAll, ...rest
+        } = inboundState;
         void loadingWithoutGroup;
+        void loadingNpcsWithoutGroup;
         void loadingMoreWithoutGroup;
         void errorWithoutGroup;
         void loadingAll;
@@ -100,6 +103,9 @@ const characterTransform = createTransform(
             unlinkedNpcsWithoutGroup: sanitizePersistedCharacters(outboundState.unlinkedNpcsWithoutGroup) ?? [],
             loadingWithoutGroup: false,
             loadingMoreWithoutGroup: false,
+            loadingNpcsWithoutGroup: false,
+            // Older persisted states have no mark: treat them as not loaded so a frozen list self-heals.
+            npcsLoadedWithoutGroup: outboundState.npcsLoadedWithoutGroup === true,
             errorWithoutGroup: null,
             loadingAll: false,
             errorAll: null,

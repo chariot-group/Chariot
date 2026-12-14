@@ -13,6 +13,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toSpellcastingAbilityKey } from "@/utils/magic.utils";
 import GeneralSectionCard from "@/components/character/tabContents/general/shared/GeneralSectionCard";
+import { CharacterFieldHelp, LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 const ABILITY_KEYS = ["strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"] as const;
 const LABEL_CLASS = "text-sm font-medium";
@@ -139,11 +140,17 @@ export default function SpellcastingEditCard({
                 data-invalid={fieldState.invalid}
                 orientation="vertical"
                 className="min-w-0 gap-1">
-                <span
-                  id={`sc-${sc}-class-label`}
-                  className={LABEL_CLASS}>
-                  {tEdit("className")}
-                </span>
+                <div className="flex min-w-0 items-center gap-1">
+                  <span
+                    id={`sc-${sc}-class-label`}
+                    className={LABEL_CLASS}>
+                    {tEdit("className")}
+                  </span>
+                  <CharacterFieldHelp
+                    field="spellcastingClass"
+                    label={tEdit("className")}
+                  />
+                </div>
                 <Select
                   value={(field.value as string | undefined) ?? ""}
                   onValueChange={field.onChange}
@@ -182,11 +189,17 @@ export default function SpellcastingEditCard({
               data-invalid={fieldState.invalid}
               orientation="vertical"
               className="min-w-0 gap-1">
-              <span
-                id={`sc-${sc}-ability-label`}
-                className={LABEL_CLASS}>
-                {tEdit("spellcastingAbility")}
-              </span>
+              <div className="flex min-w-0 items-center gap-1">
+                <span
+                  id={`sc-${sc}-ability-label`}
+                  className={LABEL_CLASS}>
+                  {tEdit("spellcastingAbility")}
+                </span>
+                <CharacterFieldHelp
+                  field="spellcastingAbility"
+                  label={tEdit("spellcastingAbility")}
+                />
+              </div>
               <Select
                 value={toSpellcastingAbilityKey(field.value) ?? ""}
                 onValueChange={field.onChange}>
@@ -255,11 +268,12 @@ export default function SpellcastingEditCard({
                   data-invalid={fieldState.invalid}
                   orientation="vertical"
                   className="min-w-0 gap-1">
-                  <label
+                  <LabelWithHelp
+                    field={entry.key === "saveDC" ? "spellSaveDc" : "spellcastingAttackBonus"}
                     htmlFor={`sc-${sc}-${entry.key}`}
                     className={LABEL_CLASS}>
                     {entry.label}
-                  </label>
+                  </LabelWithHelp>
                   <Input
                     {...field}
                     value={(field.value as number | string | null | undefined) ?? ""}
@@ -301,6 +315,10 @@ export default function SpellcastingEditCard({
                 className="cursor-pointer select-none text-sm">
                 {tMagic("displayMode.byUses")}
               </label>
+              <CharacterFieldHelp
+                field="innateByUses"
+                label={tMagic("displayMode.byUses")}
+              />
             </div>
           )}
         />

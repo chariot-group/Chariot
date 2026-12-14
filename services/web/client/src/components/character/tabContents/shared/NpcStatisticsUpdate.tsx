@@ -16,6 +16,8 @@ import { QuickNumberCalculator } from "@/components/ui/quick-number-calculator";
 import { useToast } from "@/hooks/useToast";
 import { useDistanceUnit } from "@/hooks/useDistanceUnit";
 import { currentHitPointsFollowsMax, syncCurrentHitPointsOnMaxChange } from "@/utils/hitPoints.utils";
+import { LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { fieldBounds } from "@/lib/characterFieldHelp";
 
 const SIZES = ["Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan"] as const;
 
@@ -108,11 +110,12 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
             <Field
               data-invalid={fieldState.invalid}
               orientation="vertical">
-              <label
+              <LabelWithHelp
+                field="armorClass"
                 htmlFor="armor-class"
                 className="text-sm font-medium truncate">
                 {t("armorClass")}
-              </label>
+              </LabelWithHelp>
               <NumberInput
                 {...field}
                 value={field.value ?? ""}
@@ -120,7 +123,7 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
                 aria-invalid={fieldState.invalid}
                 aria-describedby={fieldState.error ? "armor-class-error" : undefined}
                 placeholder={t("armorClass")}
-                min={0}
+                min={fieldBounds("armorClass").min}
                 startAdornment={
                   <Image
                     src={ShieldIcon}
@@ -151,11 +154,12 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
             <Field
               data-invalid={fieldState.invalid}
               orientation="vertical">
-              <label
+              <LabelWithHelp
+                field="initiative"
                 htmlFor="initiative"
                 className="text-sm font-medium">
                 {tEdit("initiative")}
-              </label>
+              </LabelWithHelp>
               <NumberInput
                 {...field}
                 value={field.value ?? ""}
@@ -191,11 +195,12 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
             <Field
               data-invalid={fieldState.invalid}
               orientation="vertical">
-              <label
+              <LabelWithHelp
+                field="size"
                 htmlFor="size"
                 className="text-sm font-medium">
                 {tEdit("size")}
-              </label>
+              </LabelWithHelp>
               <div className="flex items-center gap-1 bg-gray-middle-light rounded-[15px] pl-2">
                 <RulerIcon
                   size={20}
@@ -245,11 +250,12 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="speedWalk"
                   htmlFor="speed-walk"
                   className="text-sm">
                   {tEdit("walk")}
-                </label>
+                </LabelWithHelp>
                 <StoredUnitNumberInput
                   {...field}
                   storedValue={field.value}
@@ -259,7 +265,7 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
                   id="speed-walk"
                   inputMode="decimal"
                   step="any"
-                  min={0}
+                  min={fieldBounds("speedWalk").min}
                   className="text-sm"
                   startAdornment={
                     <Image
@@ -282,11 +288,12 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="speedClimb"
                   htmlFor="speed-climb"
                   className="text-sm">
                   {tEdit("climb")}
-                </label>
+                </LabelWithHelp>
                 <StoredUnitNumberInput
                   {...field}
                   storedValue={field.value}
@@ -297,7 +304,7 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
                   inputMode="decimal"
                   step="any"
                   className="text-sm"
-                  min={0}
+                  min={fieldBounds("speedClimb").min}
                   startAdornment={
                     <Mountain
                       size={24}
@@ -318,11 +325,12 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="speedSwim"
                   htmlFor="speed-swim"
                   className="text-sm">
                   {tEdit("swim")}
-                </label>
+                </LabelWithHelp>
                 <StoredUnitNumberInput
                   {...field}
                   storedValue={field.value}
@@ -332,7 +340,7 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
                   id="speed-swim"
                   inputMode="decimal"
                   step="any"
-                  min={0}
+                  min={fieldBounds("speedSwim").min}
                   className="text-sm"
                   startAdornment={
                     <Waves
@@ -354,11 +362,12 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="speedFly"
                   htmlFor="speed-fly"
                   className="text-sm">
                   {tEdit("fly")}
-                </label>
+                </LabelWithHelp>
                 <StoredUnitNumberInput
                   {...field}
                   storedValue={field.value}
@@ -369,7 +378,7 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
                   inputMode="decimal"
                   step="any"
                   className="text-sm"
-                  min={0}
+                  min={fieldBounds("speedFly").min}
                   startAdornment={
                     <Bird
                       size={24}
@@ -390,11 +399,12 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="speedBurrow"
                   htmlFor="speed-burrow"
                   className="text-sm">
                   {tEdit("burrow")}
-                </label>
+                </LabelWithHelp>
                 <StoredUnitNumberInput
                   {...field}
                   storedValue={field.value}
@@ -405,7 +415,7 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
                   inputMode="decimal"
                   step="any"
                   className="text-sm"
-                  min={0}
+                  min={fieldBounds("speedBurrow").min}
                   startAdornment={
                     <Shovel
                       size={24}
@@ -433,15 +443,16 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="currentHitPoints"
                   htmlFor="health-current"
                   className="text-sm truncate">
                   {tEdit("currentHP")}
-                </label>
+                </LabelWithHelp>
                 <QuickNumberCalculator
                   value={field.value ?? ""}
                   currentValue={field.value}
-                  min={0}
+                  min={fieldBounds("currentHitPoints").min}
                   max={safeMaxHitPoints}
                   onValueChange={(nextValue) => field.onChange(nextValue)}
                   onApply={(nextValue) => field.onChange(nextValue)}
@@ -471,11 +482,12 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="maxHitPoints"
                   htmlFor="health-max"
                   className="text-sm truncate">
                   {tEdit("maxHP")}
-                </label>
+                </LabelWithHelp>
                 <QuickNumberCalculator
                   value={field.value ?? ""}
                   currentValue={field.value}
@@ -506,15 +518,16 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="tempHitPoints"
                   htmlFor="health-temp"
                   className="text-sm truncate">
                   {tEdit("tempHP")}
-                </label>
+                </LabelWithHelp>
                 <QuickNumberCalculator
                   value={field.value ?? ""}
                   currentValue={field.value}
-                  min={0}
+                  min={fieldBounds("tempHitPoints").min}
                   onValueChange={(nextValue) => field.onChange(nextValue)}
                   onApply={(nextValue) => field.onChange(nextValue)}
                   triggerLabel={`${tEdit("tempHP")} quick calculator`}
@@ -552,15 +565,16 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="npcHitDiceCount"
                   htmlFor="hit-points-roll-level"
                   className="text-sm">
                   {t("multiplicator")}
-                </label>
+                </LabelWithHelp>
                 <Input
                   id="hit-points-roll-level"
                   className="text-sm"
-                  min={1}
+                  min={fieldBounds("npcHitDiceCount").min}
                   type="number"
                   value={level}
                   onChange={(e) => {
@@ -579,11 +593,12 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="hitDice"
                   htmlFor="hit-points-roll-dice"
                   className="text-sm truncate">
                   {t("hitDice")}
-                </label>
+                </LabelWithHelp>
                 <Select
                   value={dice}
                   onValueChange={(value) => {
@@ -612,15 +627,16 @@ export default function NpcStatisticsUpdate({ accentColor, form, className, chil
               <Field
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <label
+                <LabelWithHelp
+                  field="npcHitDiceBonus"
                   htmlFor="hit-points-roll-modifier"
                   className="text-sm truncate">
                   {t("bonusHealthDice")}
-                </label>
+                </LabelWithHelp>
                 <Input
                   id="hit-points-roll-modifier"
                   className="text-sm"
-                  min={0}
+                  min={fieldBounds("npcHitDiceBonus").min}
                   type="number"
                   value={modifier}
                   onChange={(e) => {

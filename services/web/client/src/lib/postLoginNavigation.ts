@@ -1,3 +1,5 @@
+import { locales, type Locale } from "@/i18n/request";
+
 /**
  * One-shot post-login redirect guard (FR-post-auth-navigation, FR-user-cache-isolation).
  * Survives React remounts so /locale ↔ character loops cannot re-trigger navigation.
@@ -76,4 +78,36 @@ export function shouldAttemptPostLoginRedirect(
   if (!shouldRedirectAfterLogin(currentPath)) return false;
   if (hasCompletedPostLogin(userId)) return false;
   return true;
+}
+
+/**
+ * Locale of the post-login destination: account preference when valid, otherwise the URL locale
+ * (FR-post-auth-navigation, FR-profile-language-preference).
+ */
+export function resolvePostLoginLocale(pathname: string, preferredLocale: string | null | undefined): string {
+  if (preferredLocale && locales.includes(preferredLocale as Locale)) {
+    return preferredLocale;
+  }
+  return pathname.split("/")[1] || "fr";
+}
+
+/**
+ * Whether the user record is settled enough to pick the destination locale: loaded, or failed
+ * (fallback to the URL locale instead of blocking the redirect).
+ */
+export function isPostLoginUserSettled(state: {
+  user: unknown;
+  loading: boolean;
+  error: string | null | undefined;
+}): boolean {
+  if (state.loading) return false;
+  return state.user != null || !!state.error;
+}
+
+/**
+ * Transit paths (`/`, `/{locale}`, `/auth/...`) belong to the post-login navigation: the account locale
+ * sync must not redirect there, or it races the post-login redirect (FR-post-auth-navigation).
+ */
+export function shouldDeferAccountLocaleSync(pathname: string): boolean {
+  return shouldRedirectAfterLogin(pathname);
 }

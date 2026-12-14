@@ -51,8 +51,9 @@ jobs:
           push: false
           load: true
           tags: web:scan
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # Pas de cache : la couche `apk upgrade` doit être rejouée pour scanner les paquets à jour
+          no-cache: true
+          pull: true
 
       - name: Create reports directory
         if: steps.check_dockerfile.outputs.exists == 'true'
@@ -141,8 +142,9 @@ jobs:
           push: false
           load: true
           tags: adventure:scan
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # Pas de cache : la couche `apk upgrade` doit être rejouée pour scanner les paquets à jour
+          no-cache: true
+          pull: true
 
       - name: Create reports directory
         if: steps.check_dockerfile.outputs.exists == 'true'
@@ -231,8 +233,9 @@ jobs:
           push: false
           load: true
           tags: media:scan
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # Pas de cache : la couche `apk upgrade` doit être rejouée pour scanner les paquets à jour
+          no-cache: true
+          pull: true
 
       - name: Create reports directory
         if: steps.check_dockerfile.outputs.exists == 'true'

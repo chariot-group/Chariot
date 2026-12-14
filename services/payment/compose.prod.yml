@@ -55,7 +55,6 @@ services:
       LOKI_LOG_LEVEL: ${LOKI_LOG_LEVEL:-info}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
       STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
-      SHOWCASE_URL: ${SHOWCASE_URL}
       ADVENTURE_SERVICE_URL: ${ADVENTURE_SERVICE_URL}
     depends_on:
       chariot-payment-postgres:

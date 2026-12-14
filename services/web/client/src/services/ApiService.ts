@@ -1,9 +1,20 @@
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from "axios";
 import Keycloak from "keycloak-js";
-import { buildKeycloakAuthOptions } from "@/hooks/useLocalePreference";
+import { buildKeycloakAuthOptions, getSiteLocale } from "@/hooks/useLocalePreference";
 import { reportClientIssue } from "@/logger/reportClientIssue";
 import { getKeycloakInstance } from "@/lib/keycloakInstance";
 import { createDedupeInFlightGetAdapter } from "@/lib/http/dedupeInFlightGetAdapter";
+
+declare module "axios" {
+  interface AxiosRequestConfig {
+    /**
+     * Treat a 401 as a business error: no forced token refresh, no replay, no login redirect.
+     * Needed when the 401 is not about the access token (e.g. wrong current password,
+     * where a replay would trip the Keycloak quick-login lockout — FR-user-password-change).
+     */
+    skipAuthRetry?: boolean;
+  }
+}
 
 let loginRedirectInFlight = false;
 
@@ -17,6 +28,12 @@ function redirectToLogin(kc: Keycloak): void {
   const { locale } = buildKeycloakAuthOptions(window.location.pathname);
   const redirectUri = `${window.location.origin}/${locale}/welcome`;
   kc.login({ locale, redirectUri });
+}
+
+/** 403 returned by the API while the user's e-mail is unverified (FR-user-email-verification). */
+export function isEmailNotVerifiedError(error: unknown): boolean {
+  const response = (error as AxiosError<{ code?: string }> | undefined)?.response;
+  return response?.status === 403 && response.data?.code === "EMAIL_NOT_VERIFIED";
 }
 
 // Create a single shared axios instance
@@ -52,8 +69,18 @@ const createApiClient = (): AxiosInstance => {
         await new Promise(resolve => setTimeout(resolve, 100));
       }
 
+      // Site language, fallback language of the mails the API sends (FR-user-email-verification)
+      if (typeof window !== 'undefined') {
+        config.headers['Accept-Language'] = getSiteLocale(window.location.pathname);
+      }
+
       // Get token directly from Keycloak instance
       const token = getKeycloakInstance()?.token;
+
+      // Keycloak initialized without a session (guest routes, FR-character-builder-guest): no token will come.
+      if (!token && getKeycloakInstance() && getKeycloakInstance()?.authenticated === false) {
+        return config;
+      }
 
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;
@@ -79,10 +106,18 @@ const createApiClient = (): AxiosInstance => {
   instance.interceptors.response.use(
     (response) => response,
     async (error: AxiosError) => {
-      const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean };
+      const originalRequest = error.config as InternalAxiosRequestConfig & {
+        _retry?: boolean;
+        _emailVerifiedRetry?: boolean;
+      };
       const keycloakInstance = getKeycloakInstance();
 
-      if (error.response?.status === 401 && !originalRequest._retry && keycloakInstance) {
+      if (
+        error.response?.status === 401 &&
+        !originalRequest.skipAuthRetry &&
+        !originalRequest._retry &&
+        keycloakInstance
+      ) {
         originalRequest._retry = true;
 
         try {
@@ -112,6 +147,25 @@ const createApiClient = (): AxiosInstance => {
         } catch (refreshError) {
           reportClientIssue("error", "Token refresh failed", "Keycloak", refreshError);
           redirectToLogin(keycloakInstance);
+          return Promise.reject(error);
+        }
+      }
+
+      // The token may predate the e-mail confirmation (verified in another tab): refresh it once
+      // and retry before letting the account gate handle the error (FR-user-email-verification).
+      if (
+        isEmailNotVerifiedError(error) &&
+        !originalRequest._emailVerifiedRetry &&
+        keycloakInstance?.authenticated
+      ) {
+        originalRequest._emailVerifiedRetry = true;
+        try {
+          await keycloakInstance.updateToken(-1);
+          if (keycloakInstance.token && originalRequest.headers) {
+            originalRequest.headers.Authorization = `Bearer ${keycloakInstance.token}`;
+          }
+          return instance(originalRequest);
+        } catch {
           return Promise.reject(error);
         }
       }

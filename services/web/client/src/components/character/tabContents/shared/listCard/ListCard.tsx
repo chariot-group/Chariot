@@ -19,6 +19,8 @@ interface ListCardProps {
   actions?: ReactNode;
   /** Line under the title (usage-type filter, rest legend). */
   toolbar?: ReactNode;
+  /** Help button shown right after the title, outside it (FR-character-field-help). */
+  titleHelp?: ReactNode;
   expanded?: boolean;
   /** Expand / collapse all; the button is hidden when omitted (rows that do not expand). */
   onToggleAll?: () => void;
@@ -56,6 +58,7 @@ export default function ListCard({
   className,
   actions,
   toolbar,
+  titleHelp,
   expanded = false,
   onToggleAll,
   expandLabel,
@@ -75,16 +78,19 @@ export default function ListCard({
       aria-labelledby={headingId}>
       <div className="flex min-w-0 flex-col gap-2">
         <div className="flex min-w-0 items-center justify-between gap-2">
-          <h2
-            id={headingId}
-            className={cn("flex min-w-0 flex-1 items-center gap-2 text-xl font-semibold sm:text-2xl", accentColor)}>
-            <span className="min-w-0 truncate">{title}</span>
-            <span
-              className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-gray-middle-light px-2 text-xs font-semibold leading-none tabular-nums text-card-foreground"
-              aria-hidden="true">
-              {count}
-            </span>
-          </h2>
+          <div className="flex min-w-0 flex-1 items-center gap-1.5">
+            <h2
+              id={headingId}
+              className={cn("flex min-w-0 items-center gap-2 text-xl font-semibold sm:text-2xl", accentColor)}>
+              <span className="min-w-0 truncate">{title}</span>
+              <span
+                className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-gray-middle-light px-2 text-xs font-semibold leading-none tabular-nums text-card-foreground"
+                aria-hidden="true">
+                {count}
+              </span>
+            </h2>
+            {titleHelp}
+          </div>
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             {actions}
             {onToggleAll && (

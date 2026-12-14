@@ -21,10 +21,14 @@ export function SortableHead<T extends string>({
   const Icon = active ? (sortDir === "asc" ? ChevronUp : ChevronDown) : ChevronsUpDown;
   return (
     <button
-      className="flex items-center gap-1 hover:text-foreground transition-colors"
+      type="button"
+      className="flex cursor-pointer items-center gap-1 rounded-sm hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       onClick={() => onToggle(field)}>
       {children}
-      <Icon className="h-3 w-3 opacity-60" />
+      <Icon
+        className="h-3 w-3 opacity-60"
+        aria-hidden="true"
+      />
     </button>
   );
 }

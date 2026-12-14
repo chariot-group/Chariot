@@ -15,6 +15,8 @@ import {
 } from "@/components/character/tabContents/history/shared/historyBentoLayout";
 import { cn } from "@/lib/utils";
 import { FACT_CELL_CLASS, FACT_CELLS_FRAME_CLASS } from "@/components/character/tabContents/shared/factCell";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import type { CharacterFieldHelpId } from "@/lib/characterFieldHelp";
 
 interface CharacterHistoryViewProps {
   character: Character;
@@ -31,7 +33,9 @@ function AppearanceCell({
   value,
   accessibleValue,
   emptyLabel,
+  help,
 }: {
+  help: CharacterFieldHelpId;
   label: string;
   icon: typeof Eye;
   value: ReactNode;
@@ -45,11 +49,17 @@ function AppearanceCell({
       className={FACT_CELL_CLASS}
       role="group"
       aria-label={`${label} : ${isEmpty ? emptyLabel : accessibleValue}`}>
-      <span
-        className="flex min-w-0 items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-wider text-muted-foreground"
-        aria-hidden="true">
-        <Icon className="size-3.5 shrink-0" />
-        <span className="wrap-break-word">{label}</span>
+      <span className="flex min-w-0 items-center gap-1">
+        <span
+          className="flex min-w-0 items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-wider text-muted-foreground"
+          aria-hidden="true">
+          <Icon className="size-3.5 shrink-0" />
+          <span className="wrap-break-word">{label}</span>
+        </span>
+        <CharacterFieldHelp
+          field={help}
+          label={label}
+        />
       </span>
       <span
         className={cn(
@@ -176,12 +186,12 @@ export default function CharacterHistoryView({ character, accentColor }: Charact
         accentColor={accentColor}
         className={HISTORY_SLOTS.appearance}>
         <div className={FACT_CELLS_FRAME_CLASS}>
-          <div
-            className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-2 @sm:grid-cols-3 @3xl:grid-cols-6">
+          <div className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-2 @sm:grid-cols-3 @3xl:grid-cols-6">
             {cells.map((cell) => (
               <AppearanceCell
                 key={cell.key}
                 label={t(cell.key)}
+                help={cell.key}
                 icon={cell.icon}
                 value={"node" in cell ? cell.node : cell.value}
                 accessibleValue={cell.value}
@@ -191,11 +201,17 @@ export default function CharacterHistoryView({ character, accentColor }: Charact
           </div>
         </div>
         <div className="flex min-w-0 flex-col gap-1.5">
-          <h3
-            id={historyHeadingId(APPEARANCE_DESCRIPTION_FIELD.key)}
-            className={HISTORY_SUBHEADING_CLASS}>
-            {t(APPEARANCE_DESCRIPTION_FIELD.key)}
-          </h3>
+          <div className="flex min-w-0 items-center gap-1">
+            <h3
+              id={historyHeadingId(APPEARANCE_DESCRIPTION_FIELD.key)}
+              className={HISTORY_SUBHEADING_CLASS}>
+              {t(APPEARANCE_DESCRIPTION_FIELD.key)}
+            </h3>
+            <CharacterFieldHelp
+              field="appearanceDescription"
+              label={t(APPEARANCE_DESCRIPTION_FIELD.key)}
+            />
+          </div>
           <HistoryText
             value={appearance.description}
             labelledBy={historyHeadingId(APPEARANCE_DESCRIPTION_FIELD.key)}
@@ -211,6 +227,12 @@ export default function CharacterHistoryView({ character, accentColor }: Charact
             key={key}
             headingId={headingId}
             title={t(key)}
+            titleHelp={
+              <CharacterFieldHelp
+                field={key}
+                label={t(key)}
+              />
+            }
             accentColor={accentColor}
             className={slot}>
             <HistoryText

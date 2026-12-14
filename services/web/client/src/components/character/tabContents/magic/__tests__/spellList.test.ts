@@ -38,10 +38,40 @@ describe("Magic tab — spell groups", () => {
     expect(groups[1].indices.map((i) => SPELLS[i].name)).toEqual(["Alarm", "Shield"]);
   });
 
-  it("edge: edit mode keeps the list order inside a group (a row never moves while its name is typed)", () => {
+  it("edge: without sorting, the list order is kept inside a group", () => {
     const groups = buildSpellGroups(SPELLS, { isInnate: false, sort: false });
 
     expect(groups[1].indices).toEqual([0, 3]);
+  });
+
+  it("nominal (spell order): edit mode with an up-to-date snapshot lists spells like read mode", () => {
+    const read = buildSpellGroups(SPELLS, { isInnate: false, sort: true, preparedFirst: true });
+    const edit = buildSpellGroups(SPELLS, { isInnate: false, sort: true, preparedFirst: true, sortSource: SPELLS });
+
+    expect(edit).toEqual(read);
+  });
+
+  it("edge (spell order): a name being typed does not move its row until the snapshot is refreshed", () => {
+    const typing = SPELLS.map((s, i) => (i === 3 ? { ...s, name: "Zephyr" } : s));
+
+    const frozen = buildSpellGroups(typing, { isInnate: false, sort: true, preparedFirst: false, sortSource: SPELLS });
+    expect(frozen[1].indices.map((i) => typing[i].name)).toEqual(["Zephyr", "Shield"]);
+
+    const refreshed = buildSpellGroups(typing, {
+      isInnate: false,
+      sort: true,
+      preparedFirst: false,
+      sortSource: typing,
+    });
+    expect(refreshed[1].indices.map((i) => typing[i].name)).toEqual(["Shield", "Zephyr"]);
+  });
+
+  it("guard (spell order): a snapshot of another length (spell just added) falls back to the live list", () => {
+    const added = [...SPELLS, spell({ name: "", level: 1 })];
+
+    const groups = buildSpellGroups(added, { isInnate: false, sort: true, sortSource: SPELLS });
+
+    expect(groups[1].indices.map((i) => added[i].name)).toEqual(["", "Alarm", "Shield"]);
   });
 
   it("edge: innate blocks group by uses per day, at will first", () => {

@@ -163,12 +163,17 @@ When adding a rule:
 
 **Context Mode Management**:
 
-- Context is **NOT** determined by URL patterns or prefixes
+- Context is **NOT** determined by URL patterns or prefixes, except for the space-owned routes below (decision 2026-12-10, #1537)
 - Context mode (Player/GM) is stored in `userSlice.contextMode`
 - Context switch triggered by a navbar button that dispatches Redux action
 - Each route in the application is inherently either Player-accessible or GM-accessible (but without URL indication)
 - Keycloak roles must validate context authorization before allowing mode switch
 - Context mode persists across route changes until explicitly toggled
+- **Space-owned routes**: a route that can only belong to one space sets the mode when it is displayed (link, browser back / forward, deep link, reload), so a sheet is never shown under the other space's sidebar:
+  - `/{locale}/campaigns/...` → GM
+  - `/{locale}/characters/{id}` without `sessionCode` → Player (with `sessionCode` it is a session view of the GM and keeps the current mode)
+  - Every other route (welcome, profile, sessions, creation pages…) is neutral and keeps the current mode
+- **Space change announcement**: every change of mode shows the same info toast « Vous êtes maintenant dans l'espace {space} », in both directions (GM → Player via « Joueur », Player → GM by choosing a campaign); choosing another campaign while already GM, or a mode set by a space-owned route on browser back / forward, shows no toast
 
 **Accessibility Requirements**:
 
@@ -196,13 +201,19 @@ When adding a rule:
 
 - While a next page is loading, the « Load more » button is replaced by skeleton rows shaped like the list items (avatar circle + name bar for characters, name bar for groups and campaigns), same style as the app shell sidebar skeleton (FR-auth-loading-skeleton, `docs/design.md` §5.3.8) — never a spinner.
 - A single request at a time per list: a synchronous in-flight guard ignores any further call until the whole load is over (for characters, including the linked NPCs fetch). On failure the button comes back and can be retried.
+
+**Player space list « Vos personnages » (players + NPCs without group)**:
+
+- The list counts as loaded only once both the players page and the player-space NPCs (unlinked NPCs without group + NPCs linked to those players) are loaded. This loaded mark is persisted with the cached list.
+- If the NPC load fails or is aborted (navigation, page reload, network loss), the already loaded players stay displayed (no list error state, no blank sidebar), the list stays marked not loaded, and no cooldown or persisted cache may block a new attempt.
+- A list not marked loaded is reloaded on the next page arrival (route change or app reload); it never stays frozen until the cache is cleared.
 - Accessibility: the skeleton is a `role="status"` region with `aria-busy="true"` and a translated `sr-only` label (en, es, fr); shapes are `aria-hidden`, not focusable, pulse disabled under `prefers-reduced-motion`. The button has a translated `aria-label`.
 
 **Prohibitions**:
 
 - Using global variables or React Context for navigation state (Redux is mandatory)
 - Hardcoding user roles or context mode without Keycloak validation
-- Detecting context from URL patterns or prefixes
+- Detecting context from URL patterns or prefixes, outside the space-owned routes above
 - Missing accessibility attributes on interactive elements
 - Client-side only routing without proper SSR handling
 - Using `console.log` in production code (respect FR-logging-system)
@@ -211,11 +222,14 @@ When adding a rule:
 
 - Redux slices unit tests (actions, reducers, selectors with all edge cases)
 - Context mode toggle action and state updates
+- Space-owned routes: nominal (campaign route → GM, player sheet route → Player), edge (browser back from a campaign to a player sheet and the reverse → mode follows the route; session view `?sessionCode=` keeps GM), guard (neutral route keeps the mode)
+- Space change toast: nominal (Player → GM by choosing a campaign shows it), guard (campaign change while GM shows none)
 - Sidebar component rendering in both Player and GM contexts
 - Keyboard navigation and accessibility compliance
 - Focus trap functionality in mobile overlay mode
 - SSR hydration without Redux state mismatches
 - « Load more » guard: nominal (one call → one page), edge (second call while in flight → ignored, single request), failure (request error → guard released, retry possible)
+- Player space list: nominal (players + NPCs loaded → marked loaded), failure (NPC load fails → players kept, not marked loaded, reload on next page arrival), aborted (NPC request never settles before reload → persisted list not marked loaded → reloaded)
 
 **References**:
 
@@ -293,6 +307,8 @@ When adding a rule:
 - If no characters without group, fetch campaigns with `GET /campaigns` and extract the first character from the first campaign's first group
 - `GET /characters/players/without-group` and `GET /campaigns` MAY be issued in parallel to save a round trip on slow networks; the priority above is applied to their results unchanged, and data not needed to choose the destination MUST NOT delay the navigation (FR-web-first-load-performance)
 - Redirection must preserve locale prefix in URL (e.g., `/fr/characters/...`)
+- The destination locale MUST be the account locale (`preferredLocale`, FR-profile-language-preference) when set, otherwise the URL locale. The redirection therefore waits for the user record (`GET /user/me`); if that fetch fails, it MUST fall back to the URL locale instead of blocking
+- On a post-auth transit path (`/`, `/{locale}`, `/auth/...`), only the post-login navigation may redirect: the account locale sync MUST NOT switch the locale there, so the two cannot race and leave the user on an empty `/{locale}` page
 - Navigation must not trigger on every page load, only on the initial post-authentication event
 - Must use Next.js router for navigation to maintain proper history
 - Loading state should be maintained during data fetching to avoid flickering
@@ -326,12 +342,18 @@ When adding a rule:
 - Authenticated user already on a valid page does not get redirected
 - Locale is preserved in all redirect URLs
 - Navigation logic executes only once per authentication
+- Account locale `en` arriving on `/fr` after SSO: a single redirect to the destination under `/en` (no intermediate `/en` root)
+- Account locale sync does nothing on a transit path while post-login navigation is pending
+- User record fetch fails: destination is computed with the URL locale; destination lookup fails: `/{account locale}/welcome`
+- E2E (`tools/e2e/scenarios/profil/inscription.spec.ts`): an account created through the Keycloak registration page lands on the welcome page; registering with a taken username keeps the user on Keycloak with a field error
 
 **References**:
 
 - `services/web/client/src/providers/KeycloakProvider.tsx` - Authentication flow
 - `services/web/client/src/services/CharacterService.ts` - Character data fetching
 - `services/web/client/src/services/CampaignService.ts` - Campaign data fetching
+- `services/web/client/src/components/PostLoginNavigator.tsx` - Post-login redirect
+- `services/web/client/src/lib/postLoginNavigation.ts` - Redirect guard and locale resolution
 
 ---
 
@@ -363,6 +385,7 @@ When adding a rule:
 - History is immutable once created (no updates or deletions of history entries)
 - Session lobby token deposits (`session:add-token`, `session:add-tokens`) MUST be rejected server-side when `alreadyDepositedInSession + requestedAmount > user.balance`
 - Session launch debits (`PUT /user/me/history`) MUST be rejected when `value > user.balance`
+- Internal token credits (`POST /user/internal/tokens`) MUST carry a validated body (`userId` required, `amount` integer, strictly positive) — see FR-security-internal-routes
 
 **Prohibitions**:
 
@@ -447,7 +470,7 @@ When adding a rule:
 - Rounded corners (`rounded-[18px]`)
 - Gray background (`bg-gray`)
 - Positioned in the **General** tab, inside the « Personnage » card, to the right of the character information (read mode) or of the card heading (edit mode)
-- In edit mode, the avatar upload control (deferred upload until save) lives at the same place; the creation form shows no avatar (the character does not exist yet)
+- In edit mode, the avatar upload control (deferred upload until save) lives at the same place; the creation form shows no avatar (the character does not exist yet), except when the character builder hands it a photo: the form then shows that photo with the same deferred control, uploaded once the character is created (FR-ruleset-character-builder — End of the builder, Photo)
 - Image crop: `object-cover object-center` (see FR-media-avatars)
 
 **Accessibility Requirements**:
@@ -920,6 +943,14 @@ When adding a rule:
 - Hook displays specific error message on failure
 - Hook returns react-hook-form instance
 
+**E2E Tests (Playwright, `tools/e2e/scenarios/profil/profil.spec.ts`)**:
+
+- Nominal: changing the password shows the success toast, empties the three fields and keeps the user signed in; Keycloak then accepts the new password and refuses the old one, and a fresh SSO login with the new password succeeds; no password appears in `localStorage`, `sessionStorage`, cookies or the URL
+- Failure: a wrong current password shows `incorrectPassword` on the current-password field, sends exactly one `PUT /users/me/password` (a replayed 401 would trigger the Keycloak quick-login lockout) and leaves the password unchanged
+- Failure: empty fields, a new password shorter than 8 characters and a mismatched confirmation show field errors and send no request
+- Failure: a 403 policy response (simulated, no policy in the local realm) shows `complexityError` on the new-password field; the submit button is `aria-busy` and disabled while the request is pending
+- Edge: the show / hide buttons toggle `aria-pressed` and the input type of the new and confirmation fields
+
 **References**:
 
 - `services/adventure/api/src/resources/user/dto/change-password.dto.ts` - Backend DTO
@@ -944,8 +975,8 @@ When adding a rule:
 - Endpoint `PUT /users/me` accepts partial updates to user profile
 - DTO `UpdateUserProfileDto` with optional fields: `firstName`, `lastName`, `email`
 - Validation rules:
-  - `firstName`: Optional string, minimum 2 characters when provided
-  - `lastName`: Optional string, minimum 2 characters when provided
+  - `firstName`: Optional string, person name rules when provided (see "Person name rules")
+  - `lastName`: Optional string, person name rules when provided (see "Person name rules")
   - `email`: Optional valid email format when provided
 - Updates are applied to Keycloak via `KeycloakService.updateUser(keycloakId, userData)`
 - Winston logging for all update operations (success and errors) - respects FR-logging-system
@@ -957,8 +988,8 @@ When adding a rule:
 - Hook `useProfileForm()` centralizes profile update logic
 - React Hook Form with Zod resolver for client-side validation
 - Zod schema validation:
-  - `firstName`: Required, min 2 characters
-  - `lastName`: Required, min 2 characters
+  - `firstName`: Required, person name rules (see "Person name rules")
+  - `lastName`: Required, person name rules (see "Person name rules")
   - `email`: Required, valid email format
 - Form states: `isLoading`, `isSaving`, `error`, `success`
 - Returns form instance for component integration
@@ -971,11 +1002,41 @@ When adding a rule:
 **Validation Rules**:
 
 - All field updates are optional (partial update)
-- Empty strings are rejected (must be min 2 characters or omitted)
+- Empty strings are rejected (must be 1 character or more, or omitted); single-letter first or last names are valid
 - Email format must be standard RFC 5322
 - Username is **NOT** editable (immutable field)
 - Avatar is **NOT** managed by this endpoint (separate feature)
 - Updates are applied atomically in Keycloak
+
+### Person name rules (firstName, lastName)
+
+Applies to registration (Keycloak form), `PUT /users/me`, and every profile form. These rules replace the former "min 2 characters" check: single-letter first or last names exist and MUST be accepted.
+
+- **Allowed characters**: Unicode letters (accents included), spaces, apostrophes (`'` and `’`) and hyphens (`-`). Digits and any other character are rejected.
+- **Shape**: after cleanup, 1 to 50 characters; MUST start and end with a letter; no two consecutive separators (space, apostrophe, hyphen).
+- **Cleanup before validation**: trim, collapse repeated whitespace to one space, Unicode NFC normalization, `’` stored as `'`.
+- **Case normalization** (applied before saving, never left to the client): first letter of each word upper-case, the rest lower-case, where a word starts after a space, hyphen or apostrophe (`JEAN-pierre o'NEIL` → `Jean-Pierre O'Neil`). No exception list for particles. Exception: a word of exactly 2 letters written entirely in upper case is kept as is, as initials or an acronym (`MJ` stays `MJ`, `Jean MJ` stays `Jean MJ`), unless the value also contains an upper-case word of 3 letters or more, in which case the whole value is treated as typed in capitals and normalized (`DE LA FONTAINE` → `De La Fontaine`, `JO-ANNE` → `Jo-Anne`). A lower-case 2-letter word is normalized (`mj` → `Mj`).
+- **Enforcement**: the same rules MUST be enforced in Keycloak (registration form and user profile validators) and in the Adventure API (`UpdateUserProfileDto`); the API MUST normalize before calling Keycloak and MUST return 400 with the field name on violation. The web client mirrors the rules for instant feedback (FR-form-field-validation) but is never the only check.
+- **Registration case normalization**: Keycloak validators cannot transform values, so a registration that bypasses the form script is normalized by the API on the user's **first connection** (when the application user record is created): valid names are renormalized in Keycloak, invalid names are left untouched, and a Keycloak failure never blocks the connection. The registration form MUST reject invalid names with field-level errors (Keycloak validators, not only client script).
+- **One source**: the rule set is defined once and shared (constant/regex) by API and client; Keycloak validators MUST be configured to the same pattern via `keycloak-config.sh` and the realm exports.
+
+### Username rules (registration)
+
+Keycloak stores every username in lower case. The registration form mirrors it so what the user sees is what gets saved.
+
+- **Lower case only**: the username field of the Keycloak registration form turns every upper-case letter into lower case as it is typed or pasted (`Elvis` → `elvis`, locale-independent). The caret stays where it was; no error and no hint text are shown for upper case.
+- **Enforcement**: the script is a convenience only. Without it, Keycloak still saves the username in lower case.
+
+### Irregular account regularization (existing accounts)
+
+- **Irregular account**: an existing user whose `firstName` or `lastName` violates the person name rules above (after safe cleanup).
+- **Data cleanup (one-off script)**: a script MUST support a dry-run mode and a report. It MAY auto-fix only safe cases (case and whitespace normalization). It MUST NOT alter values that need the user's correction (digits, special characters, empty/too short). It MUST output an exportable list of irregular accounts (user id, e-mail, offending fields) for a future mailing; sending that mailing is out of scope.
+- **Detection**: `GET /users/me` exposes an account status: the list of invalid fields. It is computed server-side from the current Keycloak values, not inferred from the token.
+- **Gate**: while at least one condition of the account gate is unmet (irregular name, unverified e-mail, see FR-user-email-verification), the web client MUST show a single blocking modal in steps. It cannot be closed (no Escape, no backdrop click) and the application behind it is unreachable. Logout stays available.
+- **Name step** (« Compte irrégulier »): explains why, shows only the offending fields pre-filled with the current values, and corrects them through `PUT /users/me`. Field-level errors follow FR-form-field-validation. On success the step disappears without reload and the gate moves to the next unmet condition, or closes.
+- Accounts created after the rollout can never be irregular (rules enforced at creation); the gate does not appear for them on the name step.
+- The gate applies after authentication and does not alter the post-authentication destination logic (FR-post-auth-navigation), which resumes once the gate closes. Service/internal accounts are excluded.
+- Accessibility: modal with focus trap, initial focus on the first invalid field, title and description wired with `aria-labelledby`/`aria-describedby`, errors with `aria-invalid` and `aria-describedby`, usable on mobile (design baseline `docs/design.md`).
 
 **Prohibitions**:
 
@@ -1031,7 +1092,7 @@ When adding a rule:
 
 - **Backend**:
   - Unit: UserService calls KeycloakService with correct parameters
-  - Unit: Validation rejects firstName/lastName < 2 characters
+  - Unit: Validation rejects empty firstName/lastName and accepts single-letter ones
   - Unit: Validation rejects invalid email format
   - Unit: Winston logger called on success and error
   - E2E: PUT /users/me returns 401 without authentication
@@ -1049,6 +1110,22 @@ When adding a rule:
   - Integration: Form submission with valid data updates user in Redux
   - Integration: Form submission with invalid email shows validation error
   - Integration: Network error displays translated error message
+- **Person names**:
+  - Nominal: `JEAN-pierre o'NEIL` is saved as `Jean-Pierre O'Neil`; `  Élise   Dupont ` becomes `Élise Dupont`; the same input is accepted at registration and by `PUT /users/me`.
+  - Edge: `MJ` and `Jean MJ` are kept, `DE LA FONTAINE` → `De La Fontaine`, `JO-ANNE` → `Jo-Anne`, `mj` → `Mj`; `’` is stored as `'`; a 50-character name is accepted, 51 rejected; accented and non-Latin letters accepted; single-letter names (`J`, `Li`-style short names) accepted; `Jean--Pierre` and `-Jean` rejected.
+  - Failure: `Jean2`, `J@ne` and empty values return 400 on the offending field; Keycloak rejects them on the registration form even if the API is bypassed.
+  - Username (registration): nominal, typing `Elvis` shows `elvis`; edge, pasting `JoHn_DOE` gives `john_doe` and editing in the middle keeps the caret in place; failure/guard, with scripts disabled Keycloak still saves `JoHn` as `john`.
+  - Nominal (registration): a first connection with `JEAN` / `dupont` renormalizes them to `Jean` / `Dupont` in Keycloak; edge: later connections and already-normalized names trigger no update, an invalid name is never altered; failure: a Keycloak error during the sync does not block the connection.
+- **Regularization**:
+  - Nominal: an account with `Jean2` sees the blocking modal, corrects it, the modal closes without reload.
+  - Edge: only the invalid field is editable; closing via Escape/backdrop does nothing; an account valid on names never sees the name step.
+  - Failure: the correction is rejected (400) → field-level message, modal stays; script dry-run changes nothing and lists the irregular accounts; script never modifies a value containing digits or special characters.
+- **E2E (Playwright, `tools/e2e/scenarios/profil/profil.spec.ts`)**:
+  - Nominal: the profile page shows username, full name and email of the signed-in account
+  - Nominal: editing first name, last name and email shows the success toast, and the new values persist after reload
+  - Edge: Cancel restores the last loaded values without saving
+  - Failure: a one-character first name or an invalid email shows a field error and saves nothing
+  - Failure: an email already used by another account shows the `emailAlreadyInUse` field error
 
 **References**:
 
@@ -1056,6 +1133,8 @@ When adding a rule:
 - `services/adventure/api/src/resources/user/user.service.ts` - updateUser method
 - `services/adventure/api/src/resources/user/keycloak.service.ts` - updateUser method
 - `services/adventure/api/src/resources/user/dto/update-user-profile.dto.ts` - DTO definition
+- `services/adventure/api/src/common/person-name/person-name.ts` - Person name rules (API); mirror in `services/web/client/src/lib/personName.ts`
+- `services/adventure/api/src/scripts/user-names-cleanup/` - One-off names cleanup script (`npm run users:names-cleanup [-- --apply] [-- --out <file>]`)
 - `services/web/client/src/hooks/useProfileForm.ts` - Profile form hook
 - `services/web/client/src/services/UserService.ts` - updateCurrentUser method
 - `services/web/client/src/types/user.ts` - UpdateUserDto type
@@ -1081,7 +1160,7 @@ When adding a rule:
 - The payment service (port 9003) handles all Stripe operations; the gateway proxies `/payment/*` routes to it
 
 **Checkout Modes**:
-- **Standard session** (`POST /stripe/checkout`): redirects to Stripe-hosted checkout page
+- **Standard session** (`POST /stripe/checkout`): redirects to Stripe-hosted checkout page; its success URL is the app welcome page `/{locale}/welcome?payment=success` (the locale root `/{locale}` is the public home page, **FR-public-site**), where the balance refresh runs
 - **Embedded session** (`POST /stripe/checkout/embedded`): returns a `clientSecret` for in-app rendering
 - **PaymentIntent** (`POST /stripe/payment-intent`): for single-page PaymentElement flow; amount updatable via `PATCH /stripe/payment-intent/:id`
 
@@ -1220,6 +1299,43 @@ When adding a rule:
 
 ---
 
+### Checkout Outcomes (Success, Failure, Cancel)
+
+**Rule**: Every checkout ends in exactly one of three outcomes. Only a confirmed payment (Stripe `payment_intent.succeeded` webhook, or a free order) credits tokens and consumes discounts.
+
+**Requirements**:
+
+- **Success**: the return page shows the success state; the balance is credited with `token_number × quantity` of the pack; the token history gains one purchase entry for that amount
+- **Failure** (card declined, insufficient funds, 3-D Secure authentication failed): the error is shown on the checkout page (`role="alert"`), the user stays on the checkout and can retry; no tokens are credited
+- **Cancel** (the user leaves the checkout with « Retour » before paying): no tokens are credited
+- The return page MUST show the failure state for any `redirect_status` other than `succeeded` or `processing`, and when no status can be determined
+- Promo code usage, affiliation usage and referral discounts (referee 15 %, referrer tier) are consumed only on a confirmed payment; after a failure or a cancel, the same code or referral discount MUST still be available on the next checkout
+- A referee is validated (counted toward the referrer's tier) only on a confirmed payment
+- When a referral discount applies, the manual code field is disabled and the « Non cumulable » notice is shown
+
+**Prohibitions**:
+
+- Crediting tokens, recording a promo/affiliation usage or consuming a referral discount when the payment failed or was cancelled
+- Showing an empty return page (neither success nor failure state)
+
+**Tests**:
+
+- Return page: `redirect_status=succeeded` → success; `redirect_status=failed` → failure; no parameter → failure
+- E2E coverage (`tools/e2e/scenarios/boutique/`):
+  - `packs.spec.ts`: success, failure (declined card) and cancel for each pack of the catalog (Explorateur, Aventurier, Légendaire, pay per unit); 3-D Secure accepted / failed / abandoned, insufficient funds, retry after a decline credited once, quantity 2; return page states
+  - `codes-promo.spec.ts`: percentage promo code success (then consumed) / failure / cancel (code still usable), 100 % code free order, « Cadeau » line below the Stripe minimum, unknown / inactive / first-order-only / minimum-order / exhausted codes, code removal
+  - `affiliation.spec.ts`: affiliation code success (one usage recorded) / failure / cancel (no usage recorded, code still usable), inactive code
+  - `parrainage.spec.ts`: referee 15 % success / failure / cancel (discount still available and referee not validated after failure or cancel), discount consumed after the first payment, referrer 10 % once the referee paid and tier reset after use, referrer discount kept after a declined card, not cumulative with a manual code (field disabled), own referral code refused
+
+**References**:
+
+- `services/web/client/src/app/[locale]/checkout/return/page.tsx`
+- `services/web/client/src/components/checkout/CheckoutForm.tsx`
+- `services/payment/api/src/resources/stripe/stripe.service.ts`
+- `tools/e2e/scenarios/boutique/`
+
+---
+
 ## FR-admin-sidebar-links: Admin Sidebar External Navigation Links
 
 **Rule**: The admin client sidebar must expose configurable external links to third-party administration consoles (Keycloak, Stripe). URLs must be defined per environment via environment variables and must not be hardcoded.
@@ -1289,6 +1405,9 @@ When adding a rule:
 - Links include an accessible indication that they open a new tab (`aria-label` with supplementary text)
 - Visible focus indicators on all interactive link elements
 
+**Pre-filtered user view**:
+- `/payments?userId={keycloakId}` opens the payments list with the user filter pre-filled from the query parameter (all statuses); clearing the filter field lists every payment again. Used by the acquired accounts list (FR-admin-business-kpis, Acquired Accounts Drill-Down)
+
 **Scope**:
 - Paiements: user Keycloak ID and Stripe order ID
 - Parrainage: user Keycloak ID
@@ -1306,6 +1425,7 @@ When adding a rule:
 - URL builder returns correct Stripe checkout session and payment intent paths
 - URL builder falls back to Stripe dashboard search for unknown ID prefixes
 - URL builder returns null when Stripe dashboard URL is missing
+- Opening `/payments?userId=X` pre-fills the user filter with X; without the parameter the filter is empty
 
 **References**:
 - `services/admin/client/src/lib/external-links.ts`
@@ -1437,7 +1557,7 @@ When adding a rule:
 - Builds selectable groups from campaign active groups and adds a mandatory virtual group for current session participants
 - Session participants group is always forced in selected groups when it has members
 - GM can:
-  - select/deselect eligible groups
+  - select/deselect eligible groups, through a multi-select whose closed trigger looks like a select (chevron, selected groups summary) and whose open list shows a checkbox per group plus « select all »; no free-text search field is rendered, so opening it on mobile MUST NOT bring up the keyboard (decision 2026-12-10, #1537). The same control is used to pick groups in **add combatants**.
   - expand/collapse groups to inspect members
   - include/exclude members per group
 - Validation is allowed only if:
@@ -1511,6 +1631,8 @@ When adding a rule:
 
 - In-session tracker HP cell opens session health dialog
 - Saving HP updates both backend character state (through session flow) and tracker row mirror (`hitPoints`, `maxHitPoints`, `tempHitPoints`)
+- The HP dialog follows the sectioned dialog style (see Tracker Table Layout): its sections (current HP, temporary HP, death saves) are separated by spacing only, never by framed / bordered boxes.
+- **Death saving throws (GM)**: for a player character row, the tracker HP dialog MUST also let the GM enter the death saves (3 successes, 3 failures, each toggleable, plus a reset). Each change is saved to the character (`deathSaves`, through the session flow) and refreshes the row mirror (`deathSavesFailures`), so the vital status (FR-tracker-vital-status) updates at once. The dialog MUST stay open and still during these changes: no close / reopen, no loader flash, no reload of the character (it is fetched again only when the dialog opens or targets another character). On opening, the dialog MUST appear at once with the values the row already mirrors (HP, max, temporary HP, death save failures, last known successes), its controls disabled until the full character is loaded: no separate loader dialog. The death saves section MUST appear only while the player character is at **0 HP** (current HP ≤ 0, as shown in the dialog); above 0 HP it is not rendered. NPC rows show no death saves section. The player tracker stays read-only (FR-session-combat-navigation): players do not open this dialog.
 
 **Mid-Combat Roster (GM)**:
 
@@ -1539,6 +1661,26 @@ When adding a rule:
   - a counter shows how many initiatives remain to be entered (e.g. "3 initiatives à saisir");
   - the start-combat control states what remains to be done.
 - Starting combat with missing initiatives is allowed but MUST require an explicit confirmation that names the number of missing initiatives.
+
+### Tracker Table Layout (GM and player)
+
+- The tracker is **one table card** (`bg-card`): a header, then the column headings, then the rows, then a footer. Rows are never separate cards.
+- **Header** (top bar of the card, constant height so the rows never move): selection tools on the left (FR-tracker-bulk-actions), GM roster actions (add combatants / remove a group) on the right. The round number is not shown in the header.
+- **Tones**: header and footer sit on the card surface; the rows area uses a distinct, lighter gray (raised level) so the content reads apart from the header and footer; fields inside rows use the next lighter gray so they stay visible.
+- **Rows**: square (no radius), separated by a very thin gray line (`border-border`). A colored row (active turn, dead, unconscious) changes its **background only**: no ring, border or outline on the row. The only exception is the temporary reveal halo of FR-tracker-combatant-reveal.
+- **Columns**: order is selection, show, initiative, character, armor class, hit points, conditions, group. Every value and heading is left-aligned, except the hit points value, centered inside its button; the selection, show and initiative columns are narrow; a single gap is used between all columns, with the spacing scale of the app (not cramped). The conditions column MUST always fit at least one full condition pill next to its edit button: its minimum width is raised, and when space runs short the group column gives up width first. Condition badges are never collapsed to an icon, hidden behind a "…" counter, or moved to an extra expandable line: there is no chevron / second details line on the desktop or tablet table (badges wrap inside the cell).
+- Every character row shows an avatar bubble before the name: the character image when it has one, otherwise a neutral profile placeholder (decorative, same size and shape). A hidden identity in the player view also gets the placeholder, never the image.
+- Character name and group label show at most **20 characters**, then `…`; the full value stays available as tooltip and accessible name.
+- A read-only initiative (locked, or another combatant's in the player view) is plain text without a field frame; only the editable initiative input keeps its frame.
+- Buttons inside a row (show, conditions, concentration) look like real buttons (secondary fill and border), icon only (accessible name kept), with their current icon colors. Exception: the mobile expand-details toggle is a ghost button (no box), like the other disclosure toggles of the app.
+- **Leave initiative** (selection toolbar, per-row and grouped display configuration dialogs) is the standard danger button (`destructive`), at the size of its context.
+- **Condition badges** carry no help icon: the condition (or custom effect) help appears when the badge is hovered for about 0.5 s, focused with the keyboard, or clicked / tapped (click toggles it).
+- **Tracker dialogs** (add combatants, remove a group, per-row display, grouped display) follow the sectioned dialog style: header and footer separated from the body by the structural layout line. The header holds the title only; a description or hint is the first element of the body. The body uses no framed box (the display field list is a plain labelled group).
+- **Footer** (GM): before combat start, the preparation status on the left and **Cancel combat** / **Start combat** on the right; once started, one joined control `previous | Round N | next` centered in the footer and **End combat** on the right. On mobile (below `sm`) the joined control sits on the left (previous / next icon only) and End combat on the right with a short label (e.g. « Clôturer »), so the footer stays on one line. The player footer shows the read-only round number once combat has started.
+- **Fixed header and footer, scrolling rows**: when the rows do not fit the screen, the card fits the available height: its header (toolbar + column headings) and footer stay in place with their rounded corners, and only the rows area scrolls (its own scrollbar, nothing passes behind the header or footer), at every width. On very short screens (height below `30rem`, e.g. phone landscape) the whole page scrolls instead so the rows keep usable space.
+- **Very large screens** (`2xl`): the table, capped in width, is centered horizontally and vertically in the page when it is shorter than the screen.
+- **Mobile** (below `md`): same single card, header and footer; each combatant is a thin stacked block separated from the next by the same thin line; the parts of one block are separated by spacing only, never by a line. **Collapsed line**: selection checkbox, small avatar bubble + name (remaining width), the hit points value (fixed width sized for `000/000` plus the status icon, clickable for the GM, no visible label) and the expand chevron. **Expandable only when useful**: the chevron (and the expanded block) MUST be offered only when the viewer has access to at least one piece of information of the expanded block (initiative, armor class, group, conditions / concentration, or the display configuration button for the GM); in the player view, a row whose expanded fields are all hidden by the GM shows no chevron and cannot be expanded (hidden placeholders do not count as information). The chevron's room MUST stay reserved even when the chevron is not shown, so the hit points column sits at the same place on every row; in the player view the hit points column is right-aligned against the chevron slot, and a hidden hit points value shows its hidden icon on that same right edge. The own character badge ("You") is aligned to the right of the name area, leaving the room to the name. **Expanded**: a second line with initiative, armor class and group, each with its visible label (the group shows its name only, no group icon on mobile); each label sits right above its value with the same tight spacing as the character sheet label / value cells (FR-character-statistics-card), read-only values carry no field height; a third line with the display configuration button (GM) and the condition editor button followed by the badges, both icon only (accessible names kept) and vertically centered on the same line. The active turn is marked by the row background and its accessible label only: no "active turn" pill.
+- **Active turn scroll**: when the active turn changes (next / previous, combat start), the rows area scrolls so the active combatant sits in the **second** visible position (the previous combatant stays visible above it), at every width; when the active combatant is the first row, the list is scrolled to the top. The scroll is smooth unless the user prefers reduced motion.
 
 **Row Context Menu (GM)**:
 
@@ -1605,7 +1747,20 @@ When adding a rule:
 - Add-combatants hidden when no campaign group/member remains to add
 - Pre-combat: missing-initiative rows highlighted, counter accurate, start with missing initiatives requires confirmation
 - Context menu: only leave-initiative for the clicked row, no selection side effect, keyboard opening
+- Table layout — nominal: footer shows `previous | Round N | next` and End combat once started, Cancel / Start before; header has no round indicator
+- Table layout — edge: name and group longer than 20 characters are cut with `…` and keep the full value as tooltip / accessible name; exactly 20 characters is not cut
+- Table layout — guard: colored rows (active, dead, unconscious) carry no ring; locked initiative has no field frame
+- Table layout — nominal: armor class column before hit points; hit points value centered in its button; condition help opens on click without help icon
+- Table layout — guard: leave initiative uses the destructive button in toolbar and configuration dialogs; display dialogs have no bordered box in their body; mobile expand toggle is ghost
+- Table layout — nominal: header and footer fixed while only the rows area scrolls, except on very short screens where the page scrolls
+- Table layout — edge: mobile footer has navigation left and a short End combat label right
+- Table layout — guard: on mobile, the expanded details of a row carry no separator line
+- Table layout — guard: from `md`, a row with several conditions shows no expand chevron nor tablet details line and every badge keeps its text; conditions column minimum ≥ one pill, group column narrower first
+- Table layout — edge: a character without image (or with a hidden identity for players) shows the profile placeholder bubble, never an empty slot
 - Initiative edit: order frozen while the field is focused, re-sorted on blur, and on combat start
+- Active turn scroll — nominal: on next turn the rows area scrolls so the active row is second; edge: first row active scrolls to top; guard: no scroll without an active row
+- Mobile rows — nominal: collapsed line shows checkbox, name, HP without label and chevron only (no initiative, AC, group, display or conditions buttons, no active-turn pill); edge: expanded block shows initiative / AC / group with labels, then display and condition buttons without labels; guard: player view has no display button; edge: mobile group cell shows the group name without the group icon; guard: player view where initiative, AC, group and conditions are all hidden shows no chevron and no expanded block; nominal: player view with at least one of them visible keeps the chevron; guard: a row without chevron keeps an empty slot of the chevron's size; edge: player view HP value and hidden HP icon are right-aligned in the column; nominal: mobile initiative / AC / group cells use the sheet label / value cell spacing and read-only values have no field height
+- HP dialog — nominal: player row shows the death saves section and a toggle saves `deathSaves` and refreshes `deathSavesFailures`; edge: NPC row has no death saves section; failure: save error shows the error toast and keeps the previous values; guard: no bordered section box; edge: a player row above 0 HP shows no death saves section, at 0 HP it does; guard: a death save change does not refetch the character nor show the loader (dialog stays open); edge: on opening, the dialog shows the row values with disabled controls until the character is loaded
 
 **References**:
 
@@ -1637,7 +1792,7 @@ When adding a rule:
 - Locked / started combat display shows the **total** (`initiative`), not the raw roll alone.
 - **Hidden once combat has started**: after combat start, the initiative cell shows the total only — no dice icon, no bonus, no tooltip, and the accessible name of the cell does not mention the bonus (GM and player alike). Before start, a locked field (e.g. player not yet allowed to enter their initiative) still shows the bonus.
 - Placement: adjacent to the initiative input (including locked total display before combat start), visually secondary to the score, without breaking the compact tracker grid on mobile.
-- Mobile card layout: single-line header (selection, character, visibility, expand), three equal stat cells (short visible labels `Init.` / `PV` / `CA`, full names kept for assistive tech) with plain read-only values and no nested card backgrounds; interactive controls (initiative input, GM hit points button) keep their field frame so they read as clickable.
+- Mobile row layout (stacked block inside the single tracker card, see Tracker Table Layout): single-line header (selection, character, visibility, expand), three equal stat cells (short visible labels `Init.` / `PV` / `CA`, full names kept for assistive tech) with plain read-only values and no nested card backgrounds; interactive controls (initiative input, GM hit points button) keep their field frame so they read as clickable.
 - The modifier MUST be paired with the same initiative dice icon used on the character sheet, and MUST expose a tooltip (hover/focus) using the accessible modifier label (e.g. “bonus d'initiative +2”).
 - Accessibility: the modifier MUST be exposed to assistive tech (input `aria-label` and a keyboard-focusable tooltip trigger). The signed numeric modifier remains visible; the icon MUST NOT replace the number.
 - GM sees the modifier for every editable row. A player sees the modifier only on their own editable row (other combatants’ modifiers MUST NOT be shown to players).
@@ -1700,6 +1855,33 @@ When adding a rule:
 - The design document should be updated when major UI conventions change
 - Password visibility toggles (web client and Keycloak theme) must stay reachable by keyboard (no `tabindex="-1"`), show a visible focus indicator (`:focus-visible`), and expose their state via `aria-pressed` with a stable accessible name (RGAA 7.1, 7.3, 10.7)
 
+### Color theme (dark / light)
+
+- The web client offers two themes: **Dark** (default, current palette) and **Light** (pure white background, same cool-tinted neutral scale, same domain hues and Chariot violet)
+- The user picks **Dark / Light / System** in the Profile preferences; System follows `prefers-color-scheme` and updates live when the OS setting changes
+- The choice is stored on the device (`localStorage`), not on the account; a missing or invalid value means Dark
+- The theme is applied before the first paint: no flash of the other theme on load
+- The light theme is a token override in `globals.css` (`:root[data-theme="light"]`): views keep their classes; only `components/ui/*` primitives and documented exceptions may change for it
+- Each domain color (and the Chariot violet) has a single value per theme, used for titles, icons and fills alike; in the light theme each hue stays recognizable as its dark color
+- Domain colors are for titles (large text) and fills: they MUST reach 3:1 on page and card surfaces; they MUST NOT be used for small body text, which stays neutral
+- Text on a solid colored fill uses one color for every fill: black in Dark, white in Light; buttons and tabs are tolerated below 4.5:1 (bold, short labels on a large colored target), the violet buttons keep white text
+- Structural borders (layout, modals, menus) are black in Light, as they are white in Dark
+- Contrast MUST meet WCAG AA in both themes: 4.5:1 for neutral text on every surface level, 3:1 for domain-colored titles on page and card surfaces, focus ring and meaningful UI boundaries
+- The dark theme MUST stay visually unchanged
+- The light theme of the PDF export (FR-character-sheet-pdf-export) uses the same palette as the app light theme
+- The Keycloak pages (login, registration, password reset and update) follow the same preference:
+  - Keycloak runs on another origin and cannot read the app's storage: every redirect from the app to Keycloak carries the device preference as a `chariot_theme` query parameter (`dark` / `light` / `system`), the same way the locale travels as `ui_locales`
+  - Keycloak remembers the last received value on its own origin, so later Keycloak pages (and a direct visit to Keycloak) keep it; a missing or invalid value means Dark
+  - The theme is applied before the first paint, with the same palette as the app (Keycloak CSS mirrors the `globals.css` tokens, as the PDF themes do)
+
+### Touch devices (mobile, tablet)
+
+- Focusing a text field (input, textarea, number field, search field of a list) MUST NOT zoom the page, in the app and on the Keycloak pages: on touch devices, text fields use at least a 16px font, whatever the component or its local classes
+- Pinch-to-zoom MUST stay available (no `maximum-scale` / `user-scalable=no` in the viewport)
+- Pull to refresh: on a touch device, pulling down the main content while it is scrolled to the top reloads the page, with a visual cue that follows the finger and a threshold before release; below the threshold, releasing does nothing
+  - It is disabled while a character form is in edit mode, while a dialog, sheet or menu is open, and inside the sidebar
+- A select opened by a tap MUST NOT pick the option under the finger at the end of that same tap: the list opens below its field (`popper`) on touch devices
+
 **Prohibitions**:
 
 - Implementing new frontend features without checking documented design conventions first
@@ -1710,6 +1892,12 @@ When adding a rule:
 
 - Manual verification that the design rules document exists and covers spacing, colors, and responsive behavior
 - Manual verification that `AGENTS.md` includes an explicit pre-implementation consultation gate for frontend features
+- Unit: theme preference defaults to Dark, persists, falls back to Dark on an invalid stored value, System resolves from `prefers-color-scheme`
+- Unit: the Keycloak login and registration URLs carry the current preference as `chariot_theme`; an invalid stored value sends `dark`
+- Manual: Keycloak login, registration and password pages readable in Light; switching the theme in the app then reaching Keycloak shows the new theme
+- Manual: every page readable in Light (text, focus, hover, selection), Dark unchanged
+- Unit (touch): the pull-to-refresh decision reloads only past the threshold, from the top of the content, outside edit mode and dialogs (nominal, below threshold, edit mode guard)
+- Manual (iPhone Safari): focusing a field in the app, the class select and the login page does not zoom; pinch-to-zoom still works; pulling down from the top of a page reloads it; tapping the class select opens the list without picking a class
 
 **References**:
 
@@ -1751,13 +1939,13 @@ When adding a rule:
 **Visual Treatment (FR-frontend-design compliance)**:
 
 - Dead row:
-  - Background: explicit red surface using the project palette (`--red`, e.g. `bg-red/35` with `ring-2 ring-red/60` on the row container) preserving WCAG AA contrast against white text.
+  - Background: explicit red surface using the project palette (`--red`, e.g. `bg-red/35`, background only: no ring on the row, FR-combat-initiative-tracker table layout) preserving WCAG AA contrast against white text.
   - A `Skull` icon (lucide-react) is rendered immediately after the HP value inside the HP cell of the tracker row, with `aria-hidden="true"`. Status text is exposed at the row level for screen readers.
 - Unconscious row:
-  - Background: explicit yellow/amber surface using the project palette (`--yellow`, e.g. `bg-yellow/30` with `ring-2 ring-yellow/60`) preserving WCAG AA contrast against white text.
+  - Background: explicit yellow/amber surface using the project palette (`--yellow`, e.g. `bg-yellow/30`, background only) preserving WCAG AA contrast against white text.
   - A `HeartCrack` icon (lucide-react) is rendered immediately after the HP value inside the HP cell of the tracker row, with `aria-hidden="true"`. Status text is exposed at the row level.
 - Alive row keeps the current visual baseline (no extra icon).
-- Active turn highlight (current FR-combat-initiative-tracker styling) MUST remain visible on top of dead/unconscious states (combined ring/background, never replaced).
+- Active turn highlight (blue background, FR-combat-initiative-tracker styling) takes precedence over the dead/unconscious background; the vital status then stays perceivable through the HP cell icon and the row's accessible status text.
 - Status MUST never be conveyed by color alone: an icon (skull/heart-crack) and an accessible label are mandatory companion channels.
 
 **Turn Order Behavior**:
@@ -1904,8 +2092,12 @@ When adding a rule:
 
 - When a character sheet displays both character edit actions and active combat controls, the bottom area MUST avoid stacking two full-height footers.
 - The character edit actions and the combat controls MUST be composed into one compact bottom bar or into a single shared footer region.
-- The merged footer MUST keep all existing accessible names and keyboard interactions for edit/save/cancel, previous turn, next turn, combatant stat expansion, and visible stat links.
-- The merged footer MUST preserve GM-only turn controls and player read-only constraints from FR-combat-initiative-tracker and FR-session-combat-navigation.
+- The merged footer MUST keep all existing accessible names and keyboard interactions for edit/save/cancel and the combatant chips.
+- The merged footer MUST preserve player read-only constraints from FR-combat-initiative-tracker and FR-session-combat-navigation.
+- The sheet combat footer does **not** drive the combat: it shows no previous / next turn control and no round number (turns are handled on the initiative tracker only). It shows the combatant strip in initiative order (active combatant kept in view, sky-blue ring around its bubble; the character whose sheet is on screen is the selected chip, with the box), a "your turn" indicator for the player on their turn only (no "turn of X" text: the highlight is enough) and the edit actions. Chip names show at most 10 characters, then `…` (full name as tooltip). A combatant chip does not expand any stats: it is a link that opens that combatant's session character sheet (any combatant for the GM; for a player only their own character, other chips are not interactive).
+- The footer follows the Chariot design baseline (docs/design.md): same frame and horizontal padding as the sheet edit footer (structural line on top), the app's spacing scale (no cramped `px` paddings), design tokens for text and states (muted text instead of opacity, `primary-light` for "your turn"); it stays on one compact line from `sm` (mobile: the edit actions sit under the strip; below `480px` each footer button (e.g. Export and Edit) takes an equal share of the width, from `480px` they are right-aligned at their natural width).
+- While another sheet loads (e.g. after clicking a chip), the combat footer MUST stay on screen in place of the skeleton footer, so it does not disappear and come back.
+- The strip MUST NOT scroll when a sheet is selected: it keeps its position across sheet navigations and only scrolls (to center the active combatant) when the active turn changes.
 - The merged footer MUST preserve mobile content visibility by keeping the vertical footprint compact and preventing horizontal overflow with long translated labels or combatant names.
 
 **Last Consulted Sheet Tracking**:
@@ -1916,7 +2108,7 @@ When adding a rule:
 - When the session is active, the stored path MUST include the `sessionCode` query parameter so that sheets not owned by the GM (player roster / guest characters) remain readable after navigation back from the initiative tracker (including after cancel/end combat).
 - Cleared when the session ends (`clearCurrentSession`).
 - Navigation consumers (sidebar **Return to Character Sheet**, post-combat redirect) MUST ensure `sessionCode` is present on the target URL while the session is still active.
-- Combat name links (initiative tracker rows, combat footer “view sheet”) MUST navigate with `sessionCode` while the session is active and MUST use locale-aware navigation (`@/i18n/navigation`).
+- Combat name links (initiative tracker rows, combat footer chips) MUST navigate with `sessionCode` while the session is active and MUST use locale-aware navigation (`@/i18n/navigation`).
 - Character sheet pages MUST resolve session read context as URL `sessionCode` **or** the active Redux session code (same precedence as `useActiveSessionCode`) so a soft-navigation race without query hydration does not 403 roster sheets.
 - Sheet routes MUST redirect away (welcome / fallback) only on definitive access denial (HTTP 403/404). Transient fetch failures MUST NOT permanently lock or kick the user off the sheet; a 403/404 that occurred without session context MUST be retried when `sessionCode` becomes available.
 
@@ -1965,7 +2157,7 @@ Each initiative tracker row carries:
 - Once combat has started, the player tracker remains read-only: no HP edit dialog, no condition edit, no initiative edit, no turn controls, no visibility column.
 - Before combat start, rows are limited to the player’s own row; after combat start, rows are filtered to `visible === true`, plus any row in the session participants group (always shown to connected players).
 - Field values masked when the corresponding `playerFieldVisibility` flag is `false` (display placeholder `—`; hidden name displays a generic hidden label).
-- Active turn highlight and round indicator reflect GM broadcast state.
+- Active turn highlight and round indicator (table footer, read-only) reflect GM broadcast state.
 - Player-visible row ordering MUST match the GM initiative order even when initiative values are hidden from players.
 - Vital status visuals (FR-tracker-vital-status) apply on visible HP when HP is shown.
 - The player’s own row MUST have a dedicated visual indicator and accessible label so the player can immediately identify their character within the initiative order.
@@ -2008,10 +2200,12 @@ Each initiative tracker row carries:
   - own player row renders a dedicated indicator and accessible label
 - `applyRemoteBattleState` replaces battle fields without touching `turnsWithActions`.
 - Rehydration adds default `playerFieldVisibility` to legacy rows.
+- Sheet combat footer — nominal: combatant strip and edit actions shown, no previous / next turn control nor round number (GM and player); GM chips link to each sheet (with `sessionCode`), no stats panel; edge: player sees "your turn" on their turn and only their own chip is a link; names cut after 10 characters; no "turn of X" text; guard: no combat strip before combat start (edit actions only); loading another sheet in session keeps the combat footer (no skeleton footer); selecting another sheet does not scroll the strip; below 480px the footer buttons share the width equally.
 
 **References**:
 
 - `services/web/client/src/components/layout/Sidebar/ActionButton.tsx`
+- `services/web/client/src/components/character/CombatBanner.tsx`
 - `services/web/client/src/components/initiativeTracker/InitiativeTrackerVisibilityDialog.tsx`
 - `services/web/client/src/lib/sessionBattleSyncBridge.ts`
 - `services/web/client/src/store/slices/sessionSlice.ts`
@@ -2133,6 +2327,7 @@ Each initiative tracker row carries:
 - The GM can select multiple tracker rows and apply shared player-facing display parameters in one action.
 - Bulk display configuration must support the same player-facing visibility fields as the per-row display configuration defined in FR-session-combat-navigation.
 - Bulk display configuration must support assigning a shared player-facing name/alias to all selected rows.
+- The grouped display configuration dialog is validated with an **Accept** button (text only, no icon).
 - The shared name/alias input is empty by default and must be clearly identified as applying the same name to all selected characters.
 - If the shared name/alias input is left empty, existing row aliases must not be overwritten.
 - Bulk actions that remove rows from initiative must follow the "leave initiative" behavior from FR-combat-initiative-tracker and must not end the battle.
@@ -2176,7 +2371,10 @@ Each initiative tracker row carries:
 **Requirements**:
 
 - Every tracker row MUST display a permanently visible selection checkbox; a "select all" control MUST be available. There is no separate per-action selection mode.
-- As soon as at least one row is selected, a selection action bar MUST appear showing the selected count, a clear-selection control, and the actions applicable to the selection: grouped initiative edit (before combat start only), grouped display configuration, leave initiative.
+- As soon as at least one row is selected, the selection tools MUST appear showing the selected count, a clear-selection control, and the actions applicable to the selection: grouped initiative edit (before combat start only), grouped display configuration, leave initiative.
+- While at least one row is selected, a click (or tap) anywhere on a row toggles its selection, except on the row's own interactive controls (buttons, fields, links, which keep their action). With no row selected, a click on the row does nothing (the checkbox is the only way to start a selection).
+- On mobile the selected count is shortened to the number alone (full label kept for assistive tech) so the header toolbar stays on one line.
+- The selection tools are placed in the top bar of the tracker card header, left-aligned (roster actions stay on the right); showing or hiding them MUST NOT shift the rows. The grouped display configuration action uses the same icon as the per-row show button.
 - Actions unavailable in the current state (e.g. initiative after start) are hidden or disabled with an explanation.
 - The pattern MUST be identical on desktop and mobile layouts.
 - When the GM reopens grouped display configuration for a current multi-selection:
@@ -2201,6 +2399,8 @@ Each initiative tracker row carries:
 - Reopening grouped display configuration for rows sharing the same display settings preloads those settings.
 - Reopening grouped display configuration for rows with different settings shows a mixed state and preserves untouched values on save.
 - Checkboxes always visible; selecting rows shows the action bar with count, clear, and state-aware actions on desktop and mobile.
+- Selecting a row shows the tools in the header top bar without moving the rows; configure uses the show icon.
+- Row click — nominal: with a selection, clicking a row toggles it; edge: clicking a button / field inside the row does not toggle; guard: with no selection, a row click does not select.
 - Keyboard and screen-reader coverage includes active mode, selected count, and mixed-state announcements.
 
 **References**:
@@ -2589,9 +2789,23 @@ Each initiative tracker row carries:
 - Loading/busy state on export (`aria-busy`); success/error toasts via existing toast hook
 - Follow FR-frontend-design design baseline: Card, `rounded-[15px]`, responsive row layout, destructive variant for delete trigger
 
+### Newsletter consent
+
+- **Registration**: the Keycloak registration form shows an optional newsletter switch (decision 2026-12-10, #1537: a native checkbox exposed and drawn as a switch, `role="switch"`), **off by default**, never required, with a short translated label (fr/en/es) and a link to the privacy policy when the SSO variable `CHARIOT_PRIVACY_POLICY_URL` is set (the Keycloak theme cannot read the web client's `NEXT_PUBLIC_PRIVACY_POLICY_URL`). The choice travels as the Keycloak user attribute `newsletterOptIn` (absent when unchecked). The hint under the label MUST NOT carry an « Optional » mention (the switch off already says so); it keeps « you can unsubscribe at any time from your profile ». The switch block is aligned with the form fields at every width (the switch lines up with the text inside the inputs), placed right under the last field, not centered above the submit button.
+- **Storage**: consent is stored on the Mongo `User` as `newsletterOptIn` (boolean, default `false`) and `newsletterConsentAt` (date of the last change, `null` if never opted in). It is recorded server-side from the registration choice (the API copies the Keycloak attribute when it creates the Mongo user on first connection), not by the client alone. Existing users read as `false` with no date (schema default, no migration script); they are never opted in implicitly.
+- **Subscribe / unsubscribe from the profile**: the profile **Preferences** card shows a « Receive the newsletter » switch reflecting `newsletterOptIn`, in its own sub-section (« E-mails », divided like the release-notes sub-section) right under the language / units row; it is usable **without entering « Edit profile »**. The profile edit form no longer contains a newsletter checkbox and `PUT /user/me` no longer changes the consent. The switch calls a dedicated endpoint `PUT /user/me/newsletter` (`{ optIn, reasons?, comment? }`). Any change of value updates `newsletterConsentAt` (an unchanged value keeps the date).
+  - **Opt in** (off → on): applied immediately, no dialog, success toast.
+  - **Opt out** (on → off): opens a confirmation dialog first; the switch only changes after confirmation. The dialog asks why (decision 2026-12-10, #1537: **at least one reason is required**): multiple checkboxes « Too many e-mails » (`too-many-emails`), « Content not relevant » (`not-relevant`), « I never signed up » (`never-subscribed`), « I no longer use Chariot » (`no-longer-using`), « Other (please specify) » (`other`). Ticking « Other » reveals a text field that then becomes required (trimmed, 1–500 characters) and cannot be resized by the user; other reasons need no text. Confirm stays disabled while no reason is ticked, and a hint under the legend says to pick at least one reason (linked to the group); the API also refuses an opt-out without a reason (400). Cancel / Escape closes the dialog, sends nothing and keeps the subscription.
+  - **Feedback history**: each confirmed opt-out stores one entry in a dedicated Mongo collection (user reference, date, reason codes, optional comment), never overwritten. The API validates reason codes against the list above and rejects `other` without a comment, or a comment without `other` (400). Entries are returned by `GET /user/me/newsletter/feedback`, included in the profile data export, and are personal data deleted with the account.
+  - **Failure**: if the call fails, the switch keeps its previous value and an error toast is shown; the dialog stays open on an opt-out failure so the user can retry.
+- **Keycloak kept in sync**: every change also writes the Keycloak attribute `newsletterOptIn` (`true` / `false`, other attributes kept) before Mongo; if Keycloak fails, nothing is saved and an error is shown. Mongo stays the source of truth. It is exposed in `GET /user/me` and MUST appear in the profile data export (it is personal data).
+- **Out of scope**: sending newsletters and synchronizing with an emailing tool; a future tool MUST read this consent as the source of truth.
+
 **Accessibility**:
 
 - Each action control has an accessible name (`aria-label` or visible label)
+- The newsletter switch/checkbox has a visible label, is keyboard-operable and announces its state
+- The opt-out dialog uses the Dialog primitive (focus trap, Escape closes, focus returns to the switch); reasons are a labelled checkbox group (`fieldset`/`legend`); the « Other » field is labelled and its required error is announced
 - Delete confirmation dialog is keyboard-operable and traps focus per existing Dialog primitive
 - Export loading state communicated with `aria-busy`
 
@@ -2608,10 +2822,22 @@ Each initiative tracker row carries:
 - Unit: mailto builders encode subject/body correctly
 - Component: GDPR card renders three actions with expected accessible labels
 - Component: delete dialog renders warning text
+- Newsletter — nominal: registering with the box ticked stores `newsletterOptIn=true` and a consent date; the profile switch turns it off and updates the date.
+- Newsletter — edge: registering without touching the box stores `false`; migrated existing users are `false` with no date.
+- Newsletter — failure: the opt-in/out API call fails → switch reverts and an error toast is shown; export JSON contains the newsletter fields.
+- Newsletter profile switch — nominal: off → on subscribes immediately with a toast; on → off opens the dialog, confirming with reasons stores one feedback entry and turns the switch off.
+- Newsletter profile switch — edge: cancelling the dialog sends nothing and keeps the switch on; ticking « Other » with an empty text blocks confirmation; with no reason ticked, Confirm is disabled and sends nothing.
+- Newsletter API — failure/guard: opt-out without any reason, unknown reason code, `other` without comment, or comment over 500 characters → 400 and nothing saved.
+- Registration page: the hint has no « Optional » wording; the newsletter block is aligned with the inputs.
+- E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): export downloads `chariot-profile-YYYY-MM-DD.json` from a fresh `GET /user/me` (account profile fields, no internal auth identifiers at any depth) with a success toast; a failing `GET /user/me` shows `aria-busy` then the error toast, downloads nothing and re-enables the button; "Request all my data" opens a `mailto:` to the privacy contact with the account email and no internal auth identifiers
+- E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): the delete dialog shows its warning; Cancel closes it without any request; Confirm opens a `mailto:` to the privacy contact without internal auth identifiers, and the account stays usable
 
 **References**:
 
 - `services/web/client/src/components/profile/ProfileGdprActions.tsx`
+- `services/web/client/src/components/profile/ProfilePreferencesSection.tsx`, `ProfileNewsletterSwitch.tsx`, `NewsletterUnsubscribeDialog.tsx`, `services/web/client/src/lib/newsletter.ts` (newsletter switch and opt-out dialog)
+- `services/adventure/api/src/resources/user/newsletter-consent.ts`, `newsletter.service.ts`, `schemas/newsletter-feedback.schema.ts`
+- `services/sso/keycloak/themes/chariot/login/register.ftl` (registration checkbox)
 - `services/web/client/src/lib/gdpr.ts`
 - `services/web/client/src/app/[locale]/profile/page.tsx`
 - `services/web/client/messages/{en,fr,es}.json`
@@ -2731,7 +2957,7 @@ Each initiative tracker row carries:
   1. Send `preferredLocale` via `PUT /user/me`
   2. Persist preference via `saveStoredLocale` (`user-preferred-locale` in localStorage and cookie)
   3. Navigate to the equivalent path with the new locale prefix (e.g. `/fr/profile` → `/en/profile`)
-- After authentication, when `user.preferredLocale` is set and differs from the URL locale prefix, the client MUST call `saveStoredLocale` and redirect to the equivalent path under the account locale (via `AccountLocaleSync`)
+- After authentication, when `user.preferredLocale` is set and differs from the URL locale prefix, the client MUST call `saveStoredLocale` and redirect to the equivalent path under the account locale (via `AccountLocaleSync`). On post-auth transit paths the post-login navigation applies the account locale itself (FR-post-auth-navigation)
 - `LocaleDetector` MUST NOT overwrite an existing stored locale with the URL prefix
 
 **Locale resolution priority (authenticated)**:
@@ -2774,6 +3000,7 @@ Each initiative tracker row carries:
 - API: `preferredLocale` validation and persistence on `PUT /user/me`
 - Component: locale select renders with label and accessible name
 - Component: all supported locales appear as options
+- E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): choosing English sends `PUT /user/me` `{ preferredLocale: "en" }`, moves to `/en/profile` in English, stores `user-preferred-locale` and survives a reload; a fresh SSO login applies the account locale and lands on the post-auth page under `/en`; the select opens with the keyboard, lists the three locales and closes on Escape; a failing `PUT` shows the error toast and keeps `/fr/profile`
 
 **References**:
 
@@ -2782,6 +3009,7 @@ Each initiative tracker row carries:
 - `services/web/client/src/components/AccountLocaleSync.tsx`
 - `services/web/client/src/hooks/useLocalePreference.ts`
 - `services/web/client/src/components/profile/ProfileLocaleSelect.tsx`
+- `services/web/client/src/components/LocaleSelect.tsx` (shared with the public header, FR-public-site)
 - `services/web/client/src/components/profile/ProfileLocaleSelectImmediate.tsx`
 - `services/web/client/src/components/profile/ProfilePreferencesSection.tsx`
 - `services/web/client/src/components/profile/ReadProfile.tsx`
@@ -2866,7 +3094,7 @@ Each initiative tracker row carries:
 - Le halo utilise exclusivement le token `--green` du projet (FR-frontend-design). Aucune couleur hardcodée n'est autorisée.
 - La révélation ne doit pas être signalée par la couleur seule : une région `aria-live="polite"` doit annoncer le nom du combattant nouvellement révélé aux lecteurs d'écran.
 - La détection de transition est réalisée côté client par comparaison des IDs de lignes visibles entre les rendus successifs (hook dédié `useNewlyRevealedRows`).
-- Le halo s'applique au conteneur de la ligne dans le tracker, et au chip du carrousel dans la CombatBanner.
+- Le halo s'applique au conteneur de la ligne dans le tracker, et au chip du carrousel dans la CombatBanner. C'est la seule exception à la règle « fond seulement, sans anneau » des lignes du tracker (FR-combat-initiative-tracker, Tracker Table Layout).
 - Un combattant révélé plusieurs fois (masqué puis révélé à nouveau) doit déclencher le halo à chaque nouvelle révélation.
 
 **Prohibitions**:
@@ -3114,6 +3342,7 @@ Each initiative tracker row carries:
 - **Single entry, empty queue**: **« Utiliser ce personnage »** MUST keep the current flow (draft in store → create form).
 - **Non-empty queue**: **« Ajouter la sélection »** MUST create every queued character **directly via the character create API** with the same default mapping as the Codex-prefilled create form (`groups` for the current campaign group when applicable, `[]` in Player space, `linkedPlayerId` when in the Companions create-linked flow), then close the dialog **without** opening intermediate create forms.
 - Mixed NPC and Player entries in one batch MUST be allowed when the entity-type filter allows both.
+- **Quantity** (decision 2026-12-10, #1537): each queued **monster** entry MUST expose a quantity (integer, 1 to 20, default 1) in the queue list. Batch creation creates that many NPCs from the entry, in queue order. When the quantity is above 1, the copies are numbered after the Codex name (« Gobelin 1 », « Gobelin 2 », …); with 1 the name is unchanged. Premade player entries have no quantity (always 1). The footer count and **« Ajouter la sélection ({count}) »** count characters to create (sum of quantities), not queue entries. Out-of-range input is clamped to 1–20.
 - `browseOnly` (in-session GM library, FR-session-gm-codex-library) MUST NOT expose the queue or batch create.
 
 **Accessibility (FR-frontend-design)**:
@@ -3127,6 +3356,9 @@ Each initiative tracker row carries:
 - Edge: campaign group batch assigns `groups` to the active group id.
 - Edge: queueing A then B lists B above A in the queue panel, while batch creation still creates A then B.
 - Guard: `browseOnly` shows validate disabled / no queue controls.
+- Quantity — nominal: a goblin queued with quantity 3 creates « Gobelin 1 », « Gobelin 2 », « Gobelin 3 » and the button reads 3.
+- Quantity — edge: quantity 1 keeps the plain Codex name; a premade player shows no quantity control; typing 50 is clamped to 20.
+- Quantity — failure: one creation failing among N does not stop the others (settled batch).
 
 **References**:
 
@@ -3148,6 +3380,7 @@ Each initiative tracker row carries:
 - Release notes are stored as static versioned files in `services/web/client/src/data/release-notes/`.
 - Each version file exports a `ReleaseNote` object with: `version` (semver string), `date` (ISO date), and `translations` (record keyed by `SupportedLocale`).
 - Each translation contains a `title` and an array of `highlights` (icon + user-friendly text).
+- Release notes are public text: they are also shown in the public home page « What's new » viewer and date the sitemap `lastmod` of the pages that describe the app (**FR-public-site**), so they MUST stay user-facing and free of internal details.
 - Highlights MUST be written in plain user-facing language, NOT as raw changelog entries.
 - All three supported locales (`fr`, `en`, `es`) MUST be present in every `ReleaseNote`.
 - `CURRENT_APP_VERSION` is exported from `src/data/release-notes/index.ts` and must be bumped alongside `package.json` on each release.
@@ -3174,6 +3407,7 @@ Each initiative tracker row carries:
 
 - The profile page exposes a "Voir les nouveautés" button (localized) that opens the same `ReleaseNotesModal`.
 - When opened from the profile page, closing does NOT dispatch `markVersionSeen` (`readOnly={true}`).
+- A checkbox « Ne plus afficher les nouveautés automatiquement à la connexion » (own `aria-label`) mutes the auto-detection modal for the signed-in account: checked, `ReleaseNotesProvider` never opens the modal automatically, even for an unseen version; unchecked, the auto-detection applies again. The choice is stored per account in client storage (`chariot_release_notes_muted_<userId>`), not on the user record; the profile button keeps opening the notes either way.
 
 **Accessibility Requirements (FR-frontend-design)**:
 
@@ -3203,6 +3437,7 @@ Each initiative tracker row carries:
 - `ReleaseNotesModal`: switching Select updates displayed content without closing.
 - `ReleaseNotesModal`: mobile `Select` defaults to `CURRENT_APP_VERSION`; side navigation marks only the selected version with `aria-current`; an unknown selected version falls back to the latest note.
 - `getReleaseNoteByVersion`: returns correct note for known version; returns `undefined` for unknown.
+- E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): the profile button opens the notes and closing does not write the seen version; on a first login the modal opens automatically; once « Ne plus afficher » is checked an unseen version does not reopen it, and unchecking it brings the automatic opening back; `Chariot vX.Y.Z` shows in the Preferences section when the version is exposed
 
 **References**:
 
@@ -3262,6 +3497,7 @@ Each initiative tracker row carries:
 - Change is saved immediately (same pattern as `preferredLocale`)
 - Exposed in all user DTOs (`UpdateUserProfileDto`, `UserInfoDto`) and the frontend `User` / `UpdateUserDto` types
 - The stored preference is available globally for any future display formatting of size/weight values
+- **Show both units** (`showBothUnits`, boolean, default `false`): a checkbox « Afficher les deux unités » in the same Preferences section, with an info tooltip, saved immediately via `PUT /user/me` (same pattern); when enabled, distances also show the secondary unit next to the preferred one (`useDistanceUnit`). The checkbox is disabled while saving; an API error shows the `editProfile.errorMessage` toast and leaves the stored value unchanged
 
 **Prohibitions**:
 
@@ -3272,6 +3508,7 @@ Each initiative tracker row carries:
 - Nominal: selecting `imperial` calls `updateCurrentUser` with `preferredMeasurementUnit: 'imperial'` and dispatches `updateUser`
 - Edge: selecting the already-active unit does nothing (no API call)
 - Failure: API error shows an error toast and does not change the stored preference
+- E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): choosing `imperial` (keyboard-opened select) sends `{ preferredMeasurementUnit: "imperial" }` and survives a reload; choosing the active unit sends nothing; a failing `PUT` shows the error toast and keeps « Mètres »; checking then unchecking « Afficher les deux unités » sends `showBothUnits` `true` / `false`, each surviving a reload; a failing `PUT` shows the error toast and leaves the box unchecked
 
 **References**:
 
@@ -3348,11 +3585,16 @@ Each initiative tracker row carries:
 | Archives section header | Delete all archived groups (only when at least one archived group exists) |
 | Campaign | Edit (rename), Delete |
 
+- **Delete campaign** (decision 2026-11-20): when the deleted campaign is the one selected or displayed, the app MUST leave its URL and resolve the post-login destination (FR-post-auth-navigation) among the remaining campaigns. When it was the user's **last** campaign, the app MUST switch to the Player space (`contextMode = "player"`, no selected campaign), navigate to the Player space destination (FR-welcome-onboarding-fallbacks) with `router.replace`, and show the « space changed » info toast. Deleting another campaign MUST NOT change the current view.
+
 - **Delete all archived groups** (archives section header) MUST open a confirmation dialog stating the number of groups to delete; on confirm, MUST permanently delete every archived group in the current campaign (full campaign archived list, not only the currently loaded sidebar page); MUST refresh sidebar group data once after completion; MUST redirect navigation when the user is viewing a deleted archived group (same rules as single group delete).
 
 - **Edit character** MUST navigate to the character sheet with `?mode=edit` (existing CharacterDetailView behavior).
 - **Move character** MUST open a dialog listing other groups (active and archived) in the current campaign; archived targets MUST be visually distinguishable in the list; moving MUST persist via the character `groups` API and refresh sidebar group data.
+  - The target group MUST be chosen with a select (closed trigger with a chevron, list of groups, keyboard and screen-reader operable), never a free-text search field: opening it MUST NOT bring up the mobile keyboard (decision 2026-12-10, #1537).
+  - The action MUST be offered for every character in a group, even when the campaign has no other group (decision 2026-12-10, #1537). The select MUST end with a **« Créer un groupe »** entry; choosing it (or having no other group) shows a group name field. Confirming creates an active group in the current campaign with that name, then moves the character into it. Name validation follows group creation (required, trimmed). If the group creation fails, nothing is moved and the dialog stays open with the error; if the move fails after the group was created, the new group is kept and the error is shown.
 - **Delete** actions MUST open a confirmation dialog before irreversible deletion.
+- A successful character deletion MUST show a success toast naming the character, for Players **and NPCs**, from the group list and from **Mes personnages** alike (decision 2026-12-10, #1537). A failed deletion shows no success toast.
 - Destructive menu entries MUST use destructive styling consistent with existing sidebar patterns.
 
 **Touch and mobile alternatives**:
@@ -3362,6 +3604,16 @@ Each initiative tracker row carries:
 - Campaign items inside the environment dropdown MUST use the same overflow control pattern (swipe is prohibited in scrollable containers).
 - Tapping the row still performs primary navigation; the overflow control MUST NOT block navigation.
 - Desktop viewports (`lg` and above) MUST keep right-click context menu as the primary secondary-action entry point.
+
+**GM space menu closing** (environment selector « Espace maître du jeu », decision 2026-12-02):
+
+- Choosing a campaign (click, Enter, Space) MUST close the menu.
+- Creating, editing or deleting a campaign from this menu MUST close the menu once the create / edit dialog or the delete confirmation is closed after success, including when the app then changes page or space (displayed campaign or last campaign deleted).
+- Cancelling a dialog (Escape, Cancel) or a failed deletion MUST leave the menu usable (no stuck state; on failure the confirmation stays open so the GM can retry or cancel).
+- After closing, the trigger MUST expose `aria-expanded="false"`, the rest of the page MUST no longer be hidden to assistive technologies (no leftover modal `aria-hidden`), and focus MUST land on a visible element (the trigger when it is still rendered).
+- Applies on desktop and mobile (sidebar drawer), Chrome, Firefox and Safari.
+- The trigger chevron follows the menu's own state only: down while closed, turned up while open, on every width (the open mobile drawer around it MUST NOT turn it).
+- Tests: nominal (selection closes the menu), edge (deleting the displayed / last campaign closes it), failure (deletion error keeps the menu usable); chevron turned only by the trigger's own open state (guard against an open ancestor such as the mobile drawer).
 
 **Truncated group names** (functional decision 2026-11-13):
 
@@ -3376,6 +3628,7 @@ Each initiative tracker row carries:
 - **Enter** MUST confirm the primary/destructive action when focus is inside the dialog and no text input is focused.
 - **Escape** MUST cancel/close the dialog unless a blocking operation is in progress.
 - Applies to all sidebar-triggered delete confirmations and equivalent shared confirm dialog component.
+- **Focus after a menu action** (decision 2026-12-10, #1537): when an action of the context menu or of the overflow menu opens a dialog, closing the menu MUST NOT move focus back to the row: the dialog keeps its initial focus (e.g. the « Nom du personnage » field of Duplicate, so Enter creates the copy). Closing the menu without choosing an action still returns focus to the row (or the overflow trigger).
 
 **Accessibility**:
 
@@ -3400,6 +3653,12 @@ Each initiative tracker row carries:
 - Touch: overflow menu reveals actions and triggers the same handler as context menu.
 - Confirmation: Enter confirms, Escape cancels on delete dialogs.
 - Edge: move character excludes current group; delete redirects when viewing deleted entity.
+- Move — nominal: the target group is picked from a select (no text input rendered when closed or open).
+- Move — edge: with a single group in the campaign, « Déplacer » is still offered; creating « Nouveau groupe » from the dialog creates the group and moves the character into it.
+- Move — failure: group creation error keeps the dialog open and moves nothing.
+- Delete toast — nominal: deleting an NPC shows the success toast with its name; failure: an API error shows no success toast.
+- Focus after a menu action — nominal: right-click › Duplicate leaves focus in the name field and Enter creates the copy; edge: same from the overflow menu; guard: closing the menu with Escape returns focus to the row.
+- Edge: deleting the selected campaign leaves its URL; deleting the last campaign switches to the Player space with the « space changed » toast; deleting another campaign keeps the current view.
 - Failure: confirm dialog ignores Enter while `isDeleting` / async in progress.
 - Truncated group names — nominal: a cut group name is shown in full as the first label of the group menu.
 - Truncated group names — edge: hovering the header never shows the name; a collapsed group holding the displayed sheet shows the active indication in the app tooltip (no native `title`).
@@ -4092,6 +4351,12 @@ Each initiative tracker row carries:
 - Boutons +/− avec `aria-label` explicites.
 - Compteur personnel annoncé via `aria-live="polite"`.
 
+**Disposition des actions (FR-frontend-button-system)** :
+
+- Tous les boutons de la barre (−/+, « Déposer le reste », « Tout retirer », « Quitter la session », « Lancer la session ») ont la même taille `sm`, sans hauteur ni police redéfinie localement.
+- Mobile (sous `sm`) : deux lignes alignées à gauche et à droite sur la même largeur ; ligne 1 = compteur −/+ et actions de dépôt, ligne 2 = « Quitter » / « Lancer », qui se partagent la largeur. Aucun bouton ne flotte entre deux lignes.
+- À partir de `sm` : une seule ligne, dépôt à gauche, sortie / lancement à droite, centrés verticalement.
+
 **Interdictions** :
 
 - Cacher le retrait −1 derrière un menu à plusieurs gestes.
@@ -4104,6 +4369,7 @@ Each initiative tracker row carries:
 - Edge : quota plein → max addable = 0.
 - Edge : solde épuisé pour l'utilisateur → max addable = 0.
 - Failure : clamp d'un montant bulk > max → toast partiel.
+- Disposition : aucun bouton de la barre ne redéfinit sa hauteur ou sa police (nominal) ; sous `sm`, les actions de sortie / lancement forment leur propre ligne (edge).
 
 **Références** :
 
@@ -4223,6 +4489,18 @@ Each initiative tracker row carries:
 - Update DTOs MUST NOT accept `gameSystem` (immutable after creation)
 - Swagger documents the enum and default on create/read endpoints
 
+### Ruleset reference (`rulesetId`)
+
+Complements **FR-ruleset-character-builder** (which owns rulesets and the builder).
+
+- Campaign and Player persist an optional `rulesetId` (ObjectId of a `rulesets` document), next to `gameSystem`. NPC does not carry it.
+- On create, when `rulesetId` is omitted, it defaults to the `published` ruleset of the entity's `gameSystem` (today `dnd5e-2014` for `DND_5E`); when no ruleset of that `gameSystem` is published, it stays `null` and the creation still succeeds.
+- An explicit `rulesetId` on create MUST reference an existing ruleset of the same `gameSystem`; otherwise the request is rejected (400).
+- `rulesetId` is immutable: update DTOs MUST NOT accept it (like `gameSystem`).
+- Backward compatibility: documents created before the attribute have no `rulesetId`; no migration is run. Any reader that needs the ruleset of such a document uses the `published` ruleset of its `gameSystem`.
+- A `rulesetId` pointing to an `archived` version resolves to the `published` version with the same ruleset `key` (e.g. `dnd5e-2014` v4 → v5); the stored value is not rewritten.
+- No web UI sets it for now (back-end attribute only).
+
 **Prohibitions**:
 
 - Storing free-text or unknown values outside the enum
@@ -4235,12 +4513,19 @@ Each initiative tracker row carries:
 - Edge: explicit `DND_5E` on create is accepted
 - Failure: invalid enum value is rejected by DTO validation
 - Failure: update DTOs reject or strip `gameSystem`
+- Nominal: create a campaign or a player without `rulesetId` → persisted with the published ruleset of its `gameSystem`
+- Edge: no published ruleset for the `gameSystem` → created with `rulesetId: null`
+- Edge: explicit `rulesetId` of the same `gameSystem` is kept
+- Failure: unknown `rulesetId`, or one of another `gameSystem` → 400
+- Failure: update DTOs of Campaign and Player strip `rulesetId`
 
 **References**:
 
 - `services/adventure/api/src/common/constants/game-system.constant.ts`
 - `services/adventure/api/src/resources/campaign/schemas/campaign.schema.ts`
 - `services/adventure/api/src/resources/character/core/schemas/character.schema.ts`
+- `services/adventure/api/src/resources/character/player/schemas/player.schema.ts`, `src/resources/ruleset/reference/ruleset-reference.service.ts`, `src/resources/ruleset/dto/resolve-ruleset-query.dto.ts` (`GET /rulesets/resolve`)
+- `services/web/client/src/lib/characterBuilder/builderRulesets.ts`, `src/services/RulesetService.ts` (`resolveRuleset`)
 
 ---
 
@@ -4391,28 +4676,45 @@ Each initiative tracker row carries:
 **PDF layout (D&D 5e structure + Chariot styling)**:
 
 - **Page 1 — Core sheet** (always):
-  - Header identity block: avatar thumbnail (when resolvable via presigned read, variant `main`), QR code encoding the absolute character sheet URL (`{origin}/{locale}/characters/{characterId}`), character name, race/type, class & level (PJ) or CR & XP (PNJ), background or creature type, alignment, XP (PJ), player name when resolvable (PJ, optional). Header cards MUST size to content (no uniform min-height); header padding MUST stay compact so content starts near the top margin.
+  - Header identity block: avatar thumbnail (when resolvable via presigned read, variant `main`), QR code encoding the absolute character sheet URL (`{origin}/{locale}/characters/{characterId}`, or `{origin}/{locale}/characters/guest/{token}` for a guest sheet, **FR-character-builder-guest**), character name, race/type, class & level (PJ) or CR & XP (PNJ), background or creature type, alignment, XP (PJ), player name when resolvable (PJ, optional). Header cards MUST size to content (no uniform min-height); header padding MUST stay compact so content starts near the top margin.
+    - Header layout (PJ): three text columns between the avatar and the QR code, separated by the same space: (1) character name with class & level under it (no label), vertically centered; (2) XP and race; (3) background and alignment. The QR code sits slightly further from the right edge than its inset above and below it, so it stays clear of the card's rounded corners. Clicking the QR code in the PDF opens the same character page as scanning it. The header is separated from the body by a section gap larger than the gap between cards.
   - Features & traits (`abilities`) MUST render as a structured list: each entry on its own block with the ability name emphasized and description on following line(s), not a single bullet-separated run-on paragraph.
   - Six ability scores with modifiers, inspiration (PJ), proficiency bonus, saving throws, skills (with computed bonuses), passive perception
+    - Passive perception closes the ability scores column (last tile, label in the General accent color); that column matches the height of the skills column next to it
+    - Inspiration, proficiency bonus and the cards below them use the same gap as every other card; the two skill columns are visibly separated
+    - The body is split in two equal halves: ability scores and skills columns on the left half, combat and narrative columns (same width) on the right half
   - Combat block: AC, initiative, speed, current/max/temp HP, hit dice (PJ) or HP roll notation (PNJ)
   - Death saves (PJ only), attacks & spell attacks, equipment & treasure currencies, proficiencies/languages, features & traits (`abilities`)
+  - Hit dice (PJ): a « remaining hit dice » line left blank, then one pill per class (class + total dice notation), a single class included
+  - Column heights: in the combat column, attacks & spellcasting and equipment share the height left under hit points equally (50/50) down to the bottom of the page; in the narrative column, features & traits always takes the height left under the narrative cards
+  - Attacks table: the rows fill the attacks card, empty rows included, each row two text lines high with a bottom separator and its text vertically centered; the damage type sits under the damage dice. An attack name takes up to two lines then ends with `…`; a single word too long for its column is cut so it never runs over the next columns
 - **Page 2 — Biography** (always):
   - Appearance (age, height, weight, eyes, skin, hair, description)
   - Personality traits, ideals, bonds, flaws, allies & organizations, backstory (PJ) or equivalent narrative fields
-  - Continuation of features & traits when page 1 overflow occurs (same structured list format)
+  - Treasure card (last card of the biography page): its text, then blank space down to the bottom of the page (never less than a few lines) for items added by hand; the card is never split across pages
+  - Continuation of features & traits when page 1 overflow occurs (same structured list format). Features MUST stay on page 1 as long as they fit in the space left at the bottom of the narrative column (measured from the actual page 1 layout: header height, narrative cards above); only the features that do not fit move to the continuation
 - **Page 3 — Spellcasting** (conditional):
   - Included only when `spellcasting` has at least one entry with spells or slots
   - Per class block: spellcasting ability, save DC, attack bonus, cantrips, prepared/known spells by level, slot usage grid (PJ) or innate/uses-per-day grid (PNJ innate)
+  - Spell overview sheet: header facts (class, ability, prepared count, save DC, attack bonus) share one neutral style (no accent color on the class), each label on a single line, the facts spread with the same horizontal space between them. Levels sit in three equal-width columns — cantrips, 1, 2 | 3, 4, 5 | 6, 7, 8, 9 — whose level cards fill the column height (no empty space at the bottom). Lines fill each card, every line including the last has a bottom separator, and every line of levels 1–9 has a prepared checkbox (PJ), never filled (ticked by hand)
+  - Spell detail cards (after the overview): two per row, a card MUST NOT exceed half of the page content height. A description longer than the card allows MUST be cut with an ellipsis (`…`); the rest MUST NOT be rendered anywhere (no continuation page, no card split across pages)
 
 **Visual treatment** (FR-frontend-design):
 
 - The user MUST choose between two export themes before download:
-  - **Dark** (Chariot app): background `--card` (`#19191c`) / `--background` (`#0c0c0c`), body text `--foreground` / `--gray-light`, borders `white/10` or `--gray`
-  - **Light** (print-friendly): background white (`#ffffff`), body text dark (`#1a1a1a`), borders `#d6d6d6`
-- Both themes share the same section accent colors: General `blue`, Combat `red`, Magic `pink`, Inventory `yellow`, History `green`
-- Rounded corners on field boxes (`rounded-[15px]` equivalent in PDF units)
-- Chariot wordmark or app name in PDF footer on each page
-- Contrast MUST meet WCAG AA (4.5:1) for normal text in both themes
+  - **Dark** (Chariot app): page `--background`, cards `--card`, pills / raised rows `--gray-middle-light`, text `--card-foreground`, secondary text `--muted-foreground`, minor separators `--border` (values: dark tokens in `globals.css`, mirrored in `lib/characterSheetPdf/themes.ts`)
+  - **Light** (print-friendly): same palette as the app light theme (FR-frontend-design): page white, cards and raised rows in the same cool-tinted neutral scale (no pure grays), dark text, secondary text and separators meeting the contrast rule below
+- Both themes share the same section accent colors: General `blue`, Combat `red`, Magic `pink`, Inventory `yellow`, History `green`; the light theme uses the app light theme's values of the same hues so they stay readable as text
+- Cards follow the app's sober card style (`docs/design.md` §5.3): no border, rounded corners and padding equivalent to the app `Card` scaled to PDF units, consistent gaps between cards; pills have no border (raised fill only); lines inside a card are limited to minor separators (table rows, sub-sections)
+- Each card holds its own title (no pill/badge above the card): title text in the section accent color, bold, a size step above the card body text
+- No tinted box nested in a card: label/value cells are fact cells (no background, no vertical rule)
+- Chariot wordmark or app name in PDF footer on each page; the footer shows the site address as `www.chariot.tools`, a clickable link to `https://www.chariot.tools`
+
+**Hand-filled values** (play-time state the player writes on the printout or the PDF):
+
+- The PDF MUST NOT print the value of: current HP, temporary HP, death save successes and failures, inspiration, prepared spells (overview checkboxes and prepared count) and remaining spell slots; their labels, boxes, dots, checkboxes or pips stay, empty
+- A value left blank for the player to write in MUST show a bottom line to write on (current HP, temporary HP, remaining hit dice, prepared count)
+- Contrast MUST meet WCAG AA in both themes: 4.5:1 for body and secondary text, 3:1 for the accent-colored card titles (large text)
 
 **Data mapping**:
 
@@ -4423,7 +4725,7 @@ Each initiative tracker row carries:
 
 **Interaction**:
 
-- Player: click opens a theme picker (dark / light) then triggers client-side PDF generation and browser download
+- Player: click opens a theme picker (dark / light), preselected on the theme currently displayed by the app (System resolved), then triggers client-side PDF generation and browser download
 - Player: button shows loading state (`aria-busy="true"`, disabled) while generating
 - Player success: file downloaded as `chariot-{sanitized-firstname}-{sanitized-lastname}-{YYYY-MM-DD}.pdf`
 - Player failure: toast error; button returns to idle
@@ -4445,8 +4747,20 @@ Each initiative tracker row carries:
 - Nominal: NPC sheet / sidebar row → export control disabled with coming-soon tooltip; no PDF generated
 - Edge: Character without spellcasting → 2 pages only (Player)
 - Edge: Long text fields truncated or wrapped without layout overflow crash
+- Edge: Features that fit in the free space of the page 1 narrative column stay on page 1 (no continuation page); short narrative texts leave more room for features than long ones
+- Edge: Spell with a very long description → its card is capped at half the page height, the description ends with `…`, and no extra page is added for it
+- Nominal: character with current HP, temp HP, death saves, inspiration and prepared spells set → none of these values appear in the PDF; their write-in lines, dots and checkboxes are empty
+- Nominal: single-class character → hit dice shown in a pill, followed by an empty « remaining hit dice » write-in line
+- Edge: no attack → the attacks card still fills its half of the column with empty ruled rows; an attack with a damage type shows the type under the dice
+- Unit: footer link points to `https://www.chariot.tools` and reads `www.chariot.tools`
+- Unit: the QR code is a link to the character page URL it encodes; no QR code, no link
+- Edge: an attack name of one long word is cut to fit its column, on two lines at most
+- Nominal: the treasure card ends with blank space and moves whole to the next page when the biography page is full
+- Unit: cards have no border and render their title inside the card in the accent color; body and muted text reach 4.5:1 and accent titles 3:1 on the card background, in both themes
+- Unit: spell overview columns hold levels 0–2, 3–5 and 6–9; every card gets at least as many lines as listed spells, and a level with more spells than fit is capped so the sheet stays on one LETTER page
 - Failure: Avatar fetch failure → PDF still generated without image
 - Unit: export filename builder strips unsafe characters
+- Unit: the theme picker opens on Light when the app displays the light theme, on Dark otherwise
 - Unit: skill bonus mapping matches `calculateSkillBonus` for sample stats
 - Unit / component: group/sidebar character discriminant correctly marks NPC export as disabled
 - Accessibility: export button has accessible name; loading state exposes `aria-busy`; disabled NPC control still exposes coming-soon reason to assistive tech
@@ -4524,7 +4838,7 @@ Each initiative tracker row carries:
 
 - Laisser `selectedCampaignId` sur la campagne B après un retour navigateur vers une URL de campagne A.
 - Afficher la fiche d’un personnage X (campagne A) sous le chrome / sidebar / groupes de la campagne B.
-- Déduire le mode Player vs GM depuis l’URL (interdit par FR-sidebar-navigation) — hors périmètre de cette règle.
+- Déduire le mode Player vs GM depuis l’URL hors des routes propres à un espace définies par FR-sidebar-navigation (« Space-owned routes ») — ce mode reste géré par FR-sidebar-navigation.
 
 **Tests**:
 
@@ -4586,7 +4900,7 @@ Each initiative tracker row carries:
 **Requirements**:
 
 **Navigation**:
-- Sidebar folder **Business** with routes `/business` (AARRR dashboard), `/business/adventure`, `/business/session`, `/business/payment`
+- Sidebar folder **Business** with routes `/business` (AARRR dashboard), `/business/adventure`, `/business/session`, `/business/payment`, `/business/accounts` (« Comptes créés », see Acquired Accounts Drill-Down) and `/business/sessions` (« Sessions », see Launched Sessions Drill-Down)
 - Existing Payment folder and `/` payment P&L dashboard remain unchanged
 - No Media, Gateway, or Keycloak KPI pages
 
@@ -4636,6 +4950,97 @@ Each initiative tracker row carries:
 - `services/payment/api/src/resources/analytics/analytics.service.ts`
 - `docs/functional-rules.md` — FR-frontend-design, FR-tooltip-accessibility, FR-user-balance-history, FR-session-lobby-wheel-deposit
 - `docs/design.md`
+
+### Acquired Accounts Drill-Down
+
+**Rule**: The Acquisition count ("Comptes créés") MUST be clickable and open the list of the accounts it counts, so the admin can inspect who signed up over the selected period.
+
+**Requirements**:
+
+- On `/business`, the Acquisition funnel step and the acquisition KPI are links to `/business/accounts`, which uses the same persisted period (see Admin KPI Period Filter Persistence) and exposes the same period controls
+- The list is drawn from the users counted as Acquisition (Adventure `User.createdAt` within the period)
+- Accounts deleted in Keycloak are **hidden by default**; a checkbox "Inclure les comptes supprimés" (unchecked by default, resets to page 1) shows them. When hidden, the page states how many were hidden, so that listed + hidden equals the funnel Acquisition count. The funnel Acquisition count itself is unchanged
+- Deletion is determined against the whole period, not per page, so pagination and total stay consistent
+- Columns: creation date, pseudo (Keycloak `username`), first name, last name, email, wheels balance (`User.balance`), last connection, games played (header « Parties jouées » with an Info tooltip: number of launched tables the account took part in, as GM or player, all time — 0 means not activated per the funnel Activation definition), purchases (total amount of `COMPLETED` payments, all time, only the amount), Keycloak ID (deep link per FR-admin-table-deep-links)
+- Last connection is the most recent of Adventure `User.lastSeenAt` (last authenticated API call, written at most once per hour per user; one field shared with FR-admin-user-directory, which owns how it is recorded) and the `lastAccess` of the user's active Keycloak sessions (all clients, read at request time). Users with neither show "—"; a Keycloak session read failure falls back to `lastSeenAt` only
+- The purchases amount is a link to `/payments?userId={keycloakId}`, which opens the admin payments list filtered on that user (accessible name states the user and that it opens their payments)
+- Activation comes from Session and purchases from Payment; the admin UI composes them client-side for every listed account of the period, in batches (≤ 1000 user IDs per call). If any batch of Session or Payment fails, that domain's columns show "—" with a text notice; the rest of the table renders
+- Default sort: most recent creation first. Columns « Créé le » (default, descending; a click toggles to ascending), « Solde (wheels) », « Dernière connexion », « Parties jouées » and « Achats » are sortable: first click sorts descending, second ascending; empty values ("—") always come last; ties keep the most recent creation first. Sorting applies to the whole listed period, not only the visible page, and returns to page 1
+- Sorting and pagination (page size 25) are done client-side over the full period list returned by Adventure
+- Sortable headers are buttons with an accessible name, visible focus and `cursor-pointer`; the active column exposes `aria-sort`
+- Identity fields (pseudo, names, email) are read from Keycloak at request time and MUST NOT be copied into the Adventure database
+- When shown, a deleted account displays "Compte supprimé" in the identity columns. If Keycloak cannot be read, the list falls back to all period accounts with "Identité indisponible" and a text notice that deleted accounts could not be filtered; it never fails the whole list
+- Data contract: Adventure `GET /analytics/business/accounts?from&to&includeDeleted` returns every listed account of the period (response includes `total` and `deletedCount`, `null` when unknown); Session and Payment `POST /analytics/business/users-activity` with body `{ userIds }` (max 1000 UUIDs); all guarded by `@IsAdmin()`
+- Loading, empty ("Aucun compte créé sur la période") and error states are announced in text; the table has headers and a caption; pagination controls have accessible names and visible focus; a back link returns to `/business`
+
+**Prohibitions**:
+
+- Listing users outside the selected period; listed + hidden deleted accounts differing from the funnel Acquisition count
+- Showing deleted accounts when the checkbox is unchecked
+- Persisting Keycloak identity data (pseudo, names, email) in Adventure
+- Writing `lastSeenAt` more than once per hour per user
+- Exposing the accounts or users-activity endpoints without the admin role guard
+
+**Tests**:
+
+- Nominal: the endpoint returns users created in the period, newest first, with balance, last connection (max of `lastSeenAt` and Keycloak session `lastAccess`) and Keycloak identity fields, deleted accounts are excluded by default with `deletedCount` reported, and `total` equals the acquisition count with `includeDeleted=true`; users-activity returns launched-table counts (Session) and completed purchase count/total (Payment) per requested user
+- Edge: empty period returns `total: 0` and an empty list; with `includeDeleted=true` a user deleted in Keycloak returns "deleted" identity; sorting by purchases puts accounts whose Payment data failed last and keeps creation order on ties; users-activity returns zeros for unknown users; `lastSeenAt` is not rewritten within the hour (see FR-admin-user-directory)
+- Failure: non-admin JWT receives 403; a Keycloak failure returns all period accounts as "unavailable" with `deletedCount: null`; users-activity rejects more than 1000 or non-UUID IDs (400)
+
+**References**:
+
+- `services/adventure/api/src/resources/analytics/analytics.controller.ts`
+- `services/adventure/api/src/resources/analytics/analytics.service.ts`
+- `services/adventure/api/src/resources/user/keycloak.service.ts`
+- `services/adventure/api/src/resources/user/user.service.ts`
+- `services/session/api/src/resources/analytics/analytics.service.ts`
+- `services/payment/api/src/resources/analytics/analytics.service.ts`
+- `services/admin/client/src/app/business/accounts/page.tsx`
+- `services/admin/client/src/app/business/page.tsx`
+- `services/admin/client/src/lib/acquiredAccounts.ts`
+
+### Launched Sessions Drill-Down
+
+**Rule**: The admin MUST be able to list the launched sessions of the selected period, open the detail of each one (members, role, character played, wheels deposited by whom, duration), and find every session a given account took part in from the acquired accounts list.
+
+**Requirements**:
+
+- **List** `/business/sessions`: sessions with `launchedAt` within the persisted period (see Admin KPI Period Filter Persistence), status `launched` or `closed`; lobby-only sessions (`activated`, never launched) are excluded. Same period controls as the other Business pages
+- List columns: launch date, campaign name, GM (pseudo), participant count at launch, duration, end state, total wheels deposited. Default sort: most recent launch first; « Lancée le », « Durée » and « Participants » are sortable (same sort behavior as the accounts list); client-side pagination (page size 25)
+- **Account filter**: `/business/sessions?userId={keycloakId}` lists the sessions that account took part in (as GM or player), **all time** (period ignored while the filter is set), and shows a removable chip naming the account. In the acquired accounts list, the « Parties jouées » count is a link to this filtered view (accessible name states the account and that it opens their sessions); a count of 0 stays plain text
+- **Detail** `/business/sessions/{id}`: header with code, campaign, GM, created / launched / ended dates, duration and end state; a members table with pseudo, role (« MJ » / « Joueur »), character played, wheels deposited, joined at, and presence (« Jusqu'à la fin » / « Parti en cours de session »). Each pseudo links to `/business/sessions?userId=…` and the Keycloak ID column follows FR-admin-table-deep-links. Back link returns to the list, keeping the filter
+- **Duration** = end − `launchedAt`, where end is `deletedAt` for `closed` sessions and now for `launched` ones (shown « en cours »). **End state**: « En cours », « Fermée par le MJ », or « Expirée (8 h) » (closed with `deletedAt` ≥ `expiresAt`)
+- **Launch roster snapshot**: at launch, Session persists, in the same write that sets `launchedAt`, an immutable snapshot of each participant: `userId`, role (GM = `creatorUserId`), `characterId`, wheels deposited (from the Redis deposit map read by the launch gate), `joinedAt`. Members and wheels in the admin views come from this snapshot, so members who leave after launch remain listed (marked as left). The character played is the participant's current `characterId` when still present, otherwise the snapshot one; when it differs from the launch character, both are shown
+- Sessions launched before the snapshot existed: members come from the current participant rows, wheels show « Non enregistré » (never inferred), and a text notice explains it
+- Pseudos (Keycloak `username`), character names and campaign names are resolved at request time by Adventure from IDs and MUST NOT be copied into Session. Deleted account → « Compte supprimé »; deleted character → « Personnage supprimé »; no character → « — »; resolution failure → raw ID with a text notice, the table still renders
+- Data contract: Session `GET /analytics/business/sessions?from&to` and `?userId`, `GET /analytics/business/sessions/{id}`; Adventure `POST /analytics/business/lookup` with body `{ userIds, characterIds, campaignIds }` (≤ 1000 IDs per list, UUIDs / ObjectIds validated); all guarded by `@IsAdmin()`
+- The snapshot write MUST NOT change launch behavior, the wheel quota gate, WebSocket events or payloads (FR-session-lobby-wheel-deposit, FR-session-websocket-lifecycle)
+- Accessibility: tables have headers and a caption; sortable headers expose `aria-sort`; links and chips have accessible names, visible focus and `cursor-pointer`; loading, empty (« Aucune session lancée sur la période ») and error states are announced in text
+
+**Prohibitions**:
+
+- Listing sessions that were never launched
+- Inferring past wheel deposits from balance history or quota when no snapshot exists
+- Persisting Keycloak identity, character or campaign names in the Session database
+- Exposing these endpoints without the admin role guard
+
+**Tests**:
+
+- Nominal: launch stores the snapshot with roles, characters and the deposit map; the list returns period sessions newest first with duration and end state; the `userId` filter returns sessions where the user is GM or snapshot/current participant
+- Edge: a member who left after launch still appears as left; a pre-snapshot session shows « Non enregistré »; an expired session reports « Expirée (8 h) » and a ~8 h duration; a character changed mid-session shows both; empty period returns an empty list
+- Failure: non-admin JWT receives 403; unknown session id returns 404; launch rejected by the quota gate writes no snapshot; lookup rejects more than 1000 IDs (400); a lookup failure keeps the table with raw IDs and a notice
+
+**References**:
+
+- `services/session/api/prisma/schema.prisma`
+- `services/session/api/src/resources/session/session.service.ts`
+- `services/session/api/src/resources/analytics/analytics.service.ts`
+- `services/adventure/api/src/resources/analytics/analytics.service.ts`
+- `services/admin/client/src/app/business/sessions/page.tsx`
+- `services/admin/client/src/app/business/sessions/[id]/page.tsx`
+- `services/admin/client/src/app/business/accounts/page.tsx`
+- `services/admin/client/src/config/navigation.ts`
+- `docs/functional-rules.md` — FR-session-lobby-wheel-deposit, FR-session-websocket-lifecycle, FR-admin-table-deep-links
 
 ### Admin KPI Period Filter Persistence (formerly FR-admin-kpi-period-persistence)
 
@@ -4712,7 +5117,7 @@ Each initiative tracker row carries:
 
 - Complements FR-character-detail-view: in **Player space only**, Player sheets gain a sixth tab; NPC sheets and all GM-space sheets keep the existing five tabs.
 - Tab id: `companions`. Labels (i18n `characterDetail.tabs.companions`): FR « Compagnons », EN « Companions », ES « Compañeros ».
-- Tab accent color: existing design token `purple` (`--purple` / `bg-purple`) with **white** text when active (the only tab with light text: black is unreadable on the violet `#4e00de`, `docs/design.md` violet usage rule). Do not invent a new color.
+- Tab accent color: existing design token `purple` (`--purple` / `bg-purple`) with **white** text when active (the only tab with light text: black is unreadable on the violet `primary`, `docs/design.md` violet usage rule). Do not invent a new color.
 - Tab is visible in read and edit modes on Player sheets in Player space only (typically standalone `/characters/[id]` while `contextMode === "player"`). Campaign character routes while `contextMode === "gm"` MUST NOT show it.
 - Read mode: list linked NPCs as **Cards** (existing `Card` primitive, `bg-card` / `bg-gray-middle-light`) in the Companions tab bento grid (full width below `xl`, two per row from `xl`; see layout section below). Each card MUST reuse the read-mode « Personnage » card presentation (FR-character-identity-card): the NPC name is the card heading (bold, tab violet `text-primary-light`) with the nickname in muted italic « » below, in the column beside the avatar (4:5, User placeholder when missing); the same NPC fact cells as the « Personnage » card (Type + subtype, Alignement, Facteur de puissance + XP) MUST render **in that column under the name block**, using the vertical space next to the avatar (they MUST NOT sit on a separate full-width band below the header row). **Type** and **Alignement** MUST appear **side by side** (two columns) on typical viewports; an odd third cell (FP / XP) spans the row below. When the NPC belongs to a group, the first group label MAY appear as a muted line under the name block. The fact cells MUST come from the same source as the « Personnage » card so both surfaces stay identical. Cards in the same bento row MUST stretch to equal height (`h-full` on the card, grid default align-stretch). A **reserved min-height band** for the nickname line MUST keep cards without a nickname the same header height as cards with one (bento row alignment). Cards MUST NOT show a PNJ kind badge (the tab is NPC-only) and MUST NOT show « Lié à {Player} » (already on the Player sheet). The **full card surface** MUST navigate to the NPC sheet (not only the avatar or the name). Empty state is explicit. Names truncate (`truncate` / `min-w-0`).
 - Read and edit mode (Player space, liaison actions enabled): the same list plus actions to **link** an owned **Player-space** unlinked NPC (no group — the same set as root NPC rows in Mes personnages), **unlink**, and **create** a new NPC already linked to this Player. Managing liaisons MUST NOT require entering full-sheet edit mode for the other tabs. **Create** MUST open the existing create-character dialog limited to **manual NPC** and **community library (Codex)** (no Player choice). Manual NPC and Codex MUST preserve `linkedPlayerId` through to the NPC create form. Codex in this flow MUST search monsters only (kind-preserving: a premade Codex player is not an NPC). The link picker MUST NOT list NPCs that belong to a campaign group. Reassignment of an NPC already linked to another owned Player MUST ask for confirmation.
@@ -4725,7 +5130,7 @@ Each initiative tracker row carries:
 - **With companions** (decision 2026-11-13 amended twice): liaison actions (when enabled) form a full-width toolbar row (link `secondary`, create-linked `primary`); each companion card is a direct grid child: **full width below `lg`** (`col-span-2` / `sm:col-span-4`, mobile and tablet unchanged), **half width from `lg`** (`lg:col-span-2`, two cards per row — laptop), **a third from `xl`** (`xl:col-span-4`, three cards per row) so cards stop growing past tablet width on larger screens. `CharacterIdentityCard`'s fact-cell columns are driven by the card's own `@container` width, not the viewport, so they keep reflowing correctly at three per row.
 - **Empty state**: no free-floating bordered box. Two `GeneralSectionCard` on one band: **« Aucun compagnon pour l'instant »** (description; when liaison actions are enabled the link / create-linked buttons sit inside this card, at its bottom right, the separate toolbar is not rendered and the « boutons ci-dessus » hint is removed) and **« Quelques exemples »** (the examples separated by a thin line, FR-character-statistics-card, decision 2026-11-13: no background, with a decorative icon; three from 2026-11-13 — familiar, druid Wild Shape, secondary NPC). Full width each below `lg` (decision 2026-11-13 amended: raised from `sm` — two side-by-side cards were too cramped on tablet and narrow laptop widths), 2 + 2 at `lg`, 8 + 4 at `xl`. Session GM (no liaison actions): same two cards, no buttons.
 - **Empty-state CTA row** (decision 2026-11-13, amended twice same day): the link / create-linked buttons in the « Aucun compagnon pour l'instant » card MUST stay on a single row at every screen width (no wrap, no horizontal scroll). Below a **375px** viewport width (custom breakpoint, `min-[375px]:`, not the `sm` token), each button is **icon-only** (label `sr-only`, `aria-label` set to the button's full text, same pattern as `InitiativeTrackerTurnControls`); from 375px, the label becomes visible again (`sr-only min-[375px]:not-sr-only`) alongside the icon, matching the design.md §6.1 "icon-only responsive buttons" convention. The breakpoint is a deliberate accepted trade-off (decision 2026-11-13, product call): with the real `Inter Tight` font and page/card padding, 375px fits the FR and EN labels (measured minimum ~350px / ~380px) but **not** the longest ES translation (measured minimum 420px) — on an ES phone narrower than ~420px, the ES label can be clipped at the right edge of the card between 375px and 420px. If this is reported as a real-world issue, lower the breakpoint is not the fix (it would only move the same trade-off); shorten the ES strings or switch to per-locale breakpoints instead.
-- Card headings use the tab violet as text (`text-primary-light`, `docs/design.md` violet usage rule: `purple` / `#4e00de` is unreadable as text on `bg-card`).
+- Card headings use the tab violet as text (`text-primary-light`, `docs/design.md` violet usage rule: `purple` is unreadable as text on `bg-card`).
 - Create-linked is a `primary` button (white fill, dark text, like the sheet Edit button); link stays `secondary`.
 - The Companions skeleton (FR-character-sheet-skeleton) MUST use the same grid and slots (toolbar row + companion card placeholders).
 - Tests: nominal — with companions, one grid whose direct children are the toolbar and the cards with their slot classes, companion slot carries `lg:col-span-2 xl:col-span-4`; edge — empty state cards carry `lg:col-span-2` / `xl:col-span-8` and `xl:col-span-4` (no `sm`-level split) and render with unique headings resolving `aria-labelledby`, buttons inside the first card when actions are enabled; guard — session GM empty state renders no link / create button; edge — empty-state CTA buttons have `aria-label`, an `sr-only sm:not-sr-only` label span, and their row wrapper has no `flex-wrap`.
@@ -4839,6 +5244,7 @@ Each initiative tracker row carries:
 **Sidebar entry**:
 
 - The **Créer un personnage** control in `CharactersWithoutGroupList` MUST open the existing create-character dialog (same copy, layout, and Codex availability state as campaigns), not navigate directly to `/characters/new/players`.
+- Choice order and labels (builder first, « PJ – fiche vierge », « PNJ – fiche vierge ») follow FR-ruleset-character-builder (Entry point, decision 2026-12-10).
 - Manual **Player** MUST navigate to `/characters/new/players`.
 - Manual **NPC** MUST navigate to `/characters/new/npcs`.
 - **Community library** MUST open the same Codex search dialog as campaigns when Codex is available; the control MUST stay disabled with the existing `codexUnavailable` message when Codex is down (`useCodexHealth`).
@@ -5262,6 +5668,7 @@ Each initiative tracker row carries:
 - Normalized name: trimmed, uniqueness case-insensitive. A create with a matching name MUST reuse the existing catalog entry (MUST NOT duplicate).
 - Empty name MUST be rejected and MUST NOT create a catalog entry or row instance.
 - Name max length: 40 characters. Description max length: 280 characters.
+- The description field has a fixed height and is not resizable by the user.
 - The catalog MUST persist for the current session (Redux persist) across combat end, tracker reset, and round changes.
 - The catalog MUST be cleared when the session ends (`clearCurrentSession`) or when the session code changes.
 
@@ -5323,6 +5730,7 @@ Each initiative tracker row carries:
   - Otherwise, navigate to the campaign space destination (first character of an active group, then of an archived group)
 - **Player** (or GM without known campaign):
   - If the current route is the user's own character without group (`/{locale}/characters/{id}`), the user MUST stay on it
+- A GM with a known campaign MUST NOT stay on a `/{locale}/characters/{id}` session view of a player's sheet: access ends with the session, so they are sent to the campaign space destination (decision 2026-12-10, #1537)
   - Otherwise, navigate to the post-authentication destination (FR-post-auth-navigation)
 - Destination resolution (FR-post-auth-navigation clarification): when looking for a character in campaigns, ALL active groups of each campaign MUST be inspected, not only the first group; a campaign whose `groups.archived` list is missing MUST be treated as having no archived groups (not as "no characters")
 - `/{locale}/welcome` is used only when the resolved destination is `no-characters` or when resolution fails
@@ -5343,6 +5751,7 @@ Each initiative tracker row carries:
 - Edge: campaign whose first active group is empty but second has characters → resolves to the second group's character, not `/welcome`
 - Edge: both layout and lobby subscribers observe `session:closed` → single navigation, single toast
 - Failure: destination resolution throws → fallback to `/welcome`
+- Edge: GM closes the session while on a player's sheet (`/characters/{id}?sessionCode=…`) → sent to the campaign space destination, not left on the sheet
 
 **References**:
 
@@ -5364,10 +5773,10 @@ Each initiative tracker row carries:
 
 **Main types**:
 
-- **Primary white** (`variant="primary"`): white fill (`--white`), dark text; hover makes it slightly **darker** (`gray-300`), a light but visible change. Default type for the main action of a screen or dialog.
-- **Primary colored** (`variant="accent"` + `tone`): colored fill, hover makes it **lighter**.
-  - Domain tones `blue`, `red`, `pink`, `yellow`, `green` (section 2.3 of `docs/design.md`): dark text on **every** tone (red included). Used when the action belongs to a color-coded context (character sheet tab, session actions in the sidebar, combat turn controls).
-  - Brand tone `violet` (`--primary`, default tone): light text (`--primary-foreground`), the only colored tone with light text because dark text is unreadable on `#4e00de`. Keeps its current role (dialog validations, welcome and shop calls to action).
+- **Primary white** (`variant="primary"`): max-contrast fill (`bg-white`: white in dark, ink in light) with `text-on-white`; hover is a light but visible change (`--primary-button-hover`). Default type for the main action of a screen or dialog.
+- **Primary colored** (`variant="accent"` + `tone`): colored fill, hover makes it **lighter** in dark and **darker** in light (`--{tone}-hover`).
+  - Domain tones `blue`, `red`, `pink`, `yellow`, `green` (section 2.3 of `docs/design.md`): one shared text color on **every** tone (red included): `text-on-accent` (dark in the dark theme, white in the light theme, FR-frontend-design "Color theme"). Used when the action belongs to a color-coded context (character sheet tab, session actions in the sidebar, combat turn controls).
+  - Brand tone `violet` (`--primary`, default tone): light text (`--primary-foreground`), light in both themes because dark text is unreadable on `primary`. Keeps its current role (dialog validations, welcome and shop calls to action).
   - `accent` + `violet` is the default of the primitive, so a `<Button>` without variant keeps the violet look.
 - **Secondary** (`variant="secondary"`): dark fill (`--gray-middle-light`) with the minor border (`--input`), light text; hover makes it **lighter** (`--gray`). Used for alternative actions next to a primary (cancel, export, back).
 
@@ -5376,16 +5785,23 @@ Each initiative tracker row carries:
   - Filter toggle (independent on/off chip, e.g. Action / Bonus action / Reaction priority): `secondary`, pressed state = documented selection gray (`docs/design.md` section 5.1).
 - **Copy confirmation** (copy code / copy link buttons, e.g. session lobby invite, profile referral link): after a successful copy the button keeps its **secondary** look (dark fill, minor border, light text); only the content changes — the icon becomes a check mark in the button's own text color (white) and the label becomes the "copied" text. The button width MUST NOT change between states: the label slot reserves the width of the longest of the two labels. While the confirmation is shown the button is disabled but stays at full opacity with no hover change. A green fill or green icon MUST NOT be used. Shared class: `copySuccessButtonClassName`.
 
+**Two-state controls** (decision 2026-12-10, #1537):
+
+- A setting applied at once (Profile preferences: field help, newsletter, release notes) MUST use the `Switch` primitive; the preferences of one section never mix switches and checkboxes.
+- The account preferences of the registration form (newsletter, field help) are switches too, like their profile counterparts (Keycloak theme: native checkbox with `role="switch"`, drawn as the `Switch` primitive).
+- Any other option saved with a form or confirmed in a dialog, and the selection of items in a list, MUST use the `Checkbox` primitive.
+- Toggle buttons (`aria-pressed`) are reserved to toolbar filters / modes and segmented choices; their pressed state MUST always be visible (on/off: `secondary` + `toggleButtonPressedClassName`; segmented or one-answer suggestion: `primary` when chosen, `secondary` otherwise).
+
 **Sizes**:
 
-- `lg` — large call to action (e.g. sidebar « Lancer une session », « Rejoindre la session »): slightly larger label (`text-lg`) and icon (`size-6`)
+- `lg` — large call to action (e.g. sidebar « Lancer une session », « Rejoindre la session »): slightly larger label and icon
 - `default` — normal (e.g. « Créer un personnage », dialog footers, character sheet footer)
 - `sm` — small (dense toolbars, rows, tracker controls)
 - Icon-only sizes (`icon`, `icon-sm`, `icon-lg`) follow the same heights as their text counterparts
 
 **Shape and content**:
 
-- Corner radius: `rounded-[13px]` for `default`, `sm` and their icon sizes (same as the Player / GM selector and the character sheet tabs); `rounded-[15px]` for `lg` / `icon-lg` (the app's card radius, slightly rounder for taller buttons) (`docs/design.md` section 2.4). No button may be pill-shaped or use another radius, except the documented joined group of the character sheet tabs.
+- Corner radius: one radius for `default`, `sm` and their icon sizes (same as the Player / GM selector and the character sheet tabs) and a slightly rounder one for `lg` / `icon-lg` (the app's card radius); values owned by `buttonVariants` (`docs/design.md` section 2.4). No button may be pill-shaped or use another radius, except the documented joined groups: the character sheet tabs and the initiative tracker `previous | round | next` control (square inner segments, `docs/design.md` section 5.7).
 - Content is centered by default; `align="start"` left-aligns it when the layout requires it (sidebar lists, full-width rows).
 - An icon is optional and MUST be placed on the **left** of the label. The only trailing glyphs allowed are the disclosure chevron of a menu trigger and the forward arrow of a "next" action (e.g. tracker « Suivant »).
 
@@ -5393,7 +5809,7 @@ Each initiative tracker row carries:
 
 - Sidebar session action (« Lancer une session », « Rejoindre la session », « Retour à la session », « Lancer le combat », « Retour à la fiche »): primary colored, `lg`, standard radius.
 - Player / GM space selector (« Joueur » / « MJ »): segmented toggle following the toggle rule above (active = primary white, inactive = secondary), `default` size, standard radius, built on `buttonVariants` even though it stays a distinct component.
-- Character sheet footer: « Modifier le personnage » and « Sauvegarder » = primary white, `default`, independent of the active tab; « Exporter en PDF » and « Annuler » = secondary, `default`.
+- Character sheet footer: « Modifier le personnage » and « Sauvegarder » = primary white, `default`, independent of the active tab; « Exporter en PDF » and « Annuler » = secondary, `default`. All footer buttons share the same label typography (no local font size or weight). « Exporter en PDF » and « Modifier le personnage » (plain or split) left-align their icon and label (`align="start"`). Below `sm`, the edit button (plain or split with the level-up arrow) shows the short label « Modifier » and the export button « Exporter »; their accessible names stay « Modifier le personnage » and the full export label.
 - Sidebar « Créer un personnage » / « Créer un groupe »: primary white, `default`, `align="start"`.
 
 **Accessibility**:
@@ -5406,13 +5822,15 @@ Each initiative tracker row carries:
 
 - Local overrides of button fill, hover color (hardcoded hex such as `hover:bg-[#e6b000]`), height or radius (`rounded-2xl`, `rounded-md`, `rounded-full`) in consumers
 - Trailing icons other than a menu disclosure chevron
-- Light text on a domain-colored (non-violet) button
+- A text color other than `text-on-accent` on a domain-colored (non-violet) button
 
 **Tests**:
 
 - Nominal: `buttonVariants` returns the documented classes for each type (`primary`, `accent` per tone, `secondary`) and each size; the default is `accent` + `violet`
-- Edge: `accent` with `tone="red"` renders dark text; `align="start"` left-aligns content; `lg` uses the 15px radius, the other sizes 13px
+- Edge: `accent` with `tone="red"` uses `text-on-accent` like the other tones; `align="start"` left-aligns content; `lg` is rounder than the other sizes
 - Failure/guard: disabled buttons expose no hover style change; an inactive segmented option renders the secondary style
+- Sheet footer: « Exporter en PDF » has no local font size or weight (nominal); below `sm` the edit button shows « Modifier » with « Modifier le personnage » as accessible name, plain and split (edge)
+- Two-state controls: the Profile preferences use only switches (nominal); every `aria-pressed` button of the tracker toolbar, the damage « AUTO » bonus and the builder suggestions has a visible pressed style (edge); no toggle button uses a violet fill when pressed (guard)
 - Copy confirmation: keeps the secondary fill and text color (nominal); both labels are rendered in the same slot so the width is constant, and the button stays at full opacity while disabled and hovered (edge); never renders a green fill or icon (guard)
 
 **References**:
@@ -5918,7 +6336,7 @@ Each initiative tracker row carries:
 - **Expanded row, read mode**: description (pre-wrap), then for actions a compact definition list (`Attaque/DD : +5 · Dégâts : 1d8 tranchant · Portée : 1,5 m`) — no nested cards. Abilities keep the **Use** button (FR-character-ability-counter-display) under the description.
 - **Expanded row, edit mode**: the open row is tinted to anchor its form, and the form is split into titled sections separated by a divider, so it reads top-down:
   - Action: **General** (name — wide — and usage type), **Attack** (attack bonus / DC with its ability suggestions labelled "Suggestions", range — FR-character-action-dual-range — with a labelled text button under the field to add or remove the long range, never an icon-only control), **Damage** (one line per entry: dice, AUTO bonus, type, delete; every column label is visible on **every** entry, decision 2026-11-07; the AUTO button, when selected, uses the same filled `primary` style as the other selected toggle buttons; the ability suggestions use the same `rounded-[15px]` as the form fields). Spell damage lines follow the same labelling (« Dés », « Dé », « Bonus », « Type » above their field, full names as tooltip / accessible name; FR-character-spell-multi-damage)
-  - **Dice help** (decision 2026-11-07): a small « ? » button next to the damage label (actions: dice column label of the first entry; spells: the « Dégâts » label) opens on click, tap or keyboard a short explanation of the dice notation (« 3d8 = 3 dés à 8 faces · +2 = bonus fixe »). It works the same on desktop and touch devices, has an explicit accessible name and closes with Escape or an outside click.
+  - **Dice help** (decision 2026-11-07): a small « ? » button next to the damage label (actions: dice column label of the first entry; spells: the « Dégâts » label) opens on click, tap or keyboard a short explanation of the dice notation (« 3d8 = 3 dés à 8 faces · +2 = bonus fixe »). It works the same on desktop and touch devices, has an explicit accessible name and closes with Escape or an outside click. Since 2026-12-08 this help is the field help of the damage field (FR-character-field-help): its « Règles » block gives the same dice notation explanation; no separate dice « ? » button is shown next to it.
   - **Dice suggestions** (actions, free-text dice field): while the field is a dice prefix — an optional count then `d`, optionally followed by digits (`d`, `2d`, `2d1`) — a non-blocking list proposes `d4`, `d6`, `d8`, `d10`, `d12` prefixed by the typed count and filtered by the typed faces. Choosing one (click, tap, arrows + Enter) fills the field and keeps the focus so a bonus can follow; Escape closes the list; any other text stays accepted as typed. Spell damage and healing lines use the same field and suggestions (FR-character-magic-list-card)., **Description** (full width).
   - Ability: **General** (name, description), **Uses** (counter toggle, max uses, current uses — session rules unchanged — and rest resets).
   - Rest-reset options (short / long): icon, checkbox and label are vertically centered in their tile, and the checkbox shows the pointer cursor like its label (all enabled `Checkbox` controls do).
@@ -6132,6 +6550,7 @@ Each initiative tracker row carries:
   - **Preparation mode** (PC prepared classes): each level ≥ 1 row shows a labelled prepare toggle; the max prepared limit is enforced as today (blocked toggle with its explanation).
 - **Focus and stable rows (fixes the broken autofocus)**:
   - Expanding a row never moves focus by itself; focus stays on the row trigger.
+  - **Spell order** (decision 2026-12-10, #1537): read and edit modes MUST list the spells of each group in the same order: for by-level blocks, prepared spells first (level ≥ 1, prepared classes), then by name; innate blocks by name. In edit mode, a row MUST NOT move while its name field is being typed in or right after its prepared toggle is changed: the order is refreshed when focus leaves the name field, when the prepared toggle loses focus, and when a spell is added or deleted. A new spell is sorted the same way (an empty name sorts first).
   - « Add a spell » appends the spell in its level group, expands it, scrolls it into view inside the bounded list and moves focus to its **name** field — every time, on every breakpoint.
   - « Add from Codex »: when the dialog closes after an import, the imported row is expanded, scrolled into view and focused (row trigger).
   - Changing a spell's level in edit mode moves the row to its new group **without remounting it**: the row stays expanded and focus stays in the level field (rows are siblings of one list with a stable key).
@@ -6156,6 +6575,9 @@ Each initiative tracker row carries:
 
 **Tests**:
 
+- Spell order — nominal: read and edit modes list the same spells in the same order (prepared first, then by name).
+- Spell order — edge: typing a new name keeps the row in place until the name field loses focus, then the row moves to its sorted place; deleting a spell keeps the others in order.
+- Spell order — guard: a spell with an empty name keeps its place while being edited and sorts first once focus leaves.
 - Nominal: from `xl` the Magic grid takes the panel height with a last `minmax(0, 1fr)` row for the Spells card, whose rows area fills the card (read and edit).
 - Nominal: read and edit render one grid with the Spellcasting and Spells cards; when shown, the block selector is the grid child before the Spellcasting card; spells are rows grouped by level with only non-empty groups; collapsed row shows school · casting time · range · damage; expanded read row shows, in session, the cast controls first (right-aligned), then the definition list; the wide read panel shows the cast controls on its heading line, next to the spell name.
 - Edge: the grid rows match the presence of the block selector; below `xl` the Spells rows keep the shared read / edit caps.
@@ -6247,12 +6669,13 @@ Each initiative tracker row carries:
   - Character sheet routes (`/{locale}/characters/{id}`, `/{locale}/campaigns/{id}/groups/{id}/characters/{id}`): the sheet skeleton, with the variant rules of FR-character-sheet-skeleton (`?tab=`, route → PC / NPC).
   - Any other route: a neutral content placeholder (heading bar + a few cards).
 - **Escape hatch**: the "log out" button of the current loading screen stays reachable (visible, focusable, same action), so a user stuck in initialization can still leave.
+  - It is shown only to a user who is, or is presumed, signed in: once authenticated, or while Keycloak initializes when the hint cookie of **FR-public-site** (`chariot_signed_in`) is present. It is hidden when the user is known to have no session: redirect to the SSO login page, guest frame loading (**FR-character-builder-guest**), initialization without the hint (decision 2026-12-11). The hint is read from `document.cookie` only (no Redux, no API).
 - **Motion**: pulse disabled under `prefers-reduced-motion`.
 
 **Accessibility (FR-frontend-design)**:
 
 - One `role="status"` region with `aria-busy="true"` and the translated loading label (`auth.loading`) in `sr-only`; placeholder shapes are `aria-hidden`.
-- The escape-hatch button is the only focusable element and keeps its accessible name and visible focus.
+- When shown, the escape-hatch button is the only focusable element and keeps its accessible name and visible focus; without it the skeleton has no focusable element.
 
 **Prohibitions**:
 
@@ -6266,6 +6689,7 @@ Each initiative tracker row carries:
 - Nominal: the content resolver returns the sheet variant on both sheet routes (with `tab`) and the generic content elsewhere.
 - Edge: locale-only path, trailing slash, sheet sub-path without id → generic content; `tab=companions` on the campaign route → PC sheet variant.
 - Failure / guard: the auth skeleton exposes `role="status"` + `aria-busy`, contains exactly one focusable element (the log out button) and no spinner (`animate-spin`).
+- Escape hatch visibility: shown with the hint during initialization and when authenticated; hidden without the hint, during the redirect to the SSO login page and on the guest frame loading.
 
 **References**:
 
@@ -6568,6 +6992,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - **NPC sheet**: a « Repos long » button is shown to the GM (sheet editor) **in and out of session**.
 - **PC sheet, GM space**: the « Repos long » button is shown to the GM **in and out of session** for the GM's own PCs.
 - **PC sheet, player space**: unchanged — a PC owned by a player space MUST NEVER get any rest (short or long) out of session, from any surface; the existing « session only » note stays.
+- **NPC sheet, player space** (decision 2026-11-20): an NPC viewed in player space (`contextMode = "player"`, own NPCs and companions) MUST NEVER get any rest, in or out of session; the sheet shows no rest control. The session GM rests a player's companion from GM space (FR-session-player-companion-combatants).
 - Being in the lobby only (not launched) counts as out of session (FR-session-lobby-navigation); the GM-space long rest is allowed there as an out-of-session action.
 
 ### Group (sidebar)
@@ -6592,6 +7017,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - Edge (race): a rested character updated in session is broadcast once; a reconnecting client gets the rested values.
 - Failure: one character update rejected (403 / network) → others are rested, toast reports « 1 ignoré »; dialog cannot be closed by Escape while running.
 - Failure: player space out of session → no long rest button; group rest out of session skips a player-space PC (counted as ignored).
+- Failure: NPC sheet in player space → no rest control (long or short), in or out of session.
 - Nominal: checking the short rest flag checks the long rest flag; Edge: checking the long rest flag leaves the short rest flag unchanged.
 
 **References**:
@@ -6601,3 +7027,1122 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - `services/web/client/src/components/character/tabContents/shared/Statistics.tsx`, `NpcStatistics.tsx`
 - `services/web/client/src/components/layout/Sidebar/GroupList.tsx`, `shared/SidebarItemWithActions.tsx`, `shared/sidebarActionIcons.ts`
 - `services/web/client/src/services/CharacterService.ts`
+
+---
+
+## FR-user-email-verification: E-mail Address Verification and Account Access Gate
+
+**Rule**: A user MUST have a verified e-mail address to use the application; verification status is stored by Keycloak, and no address is considered verified merely because it exists in the database.
+
+**Scope**: complements FR-user-profile-keycloak (name rules and the shared blocking gate) and FR-post-auth-navigation (destination after the gate). Does not cover newsletter consent (FR-profile-gdpr) or password reset.
+
+**Requirements**:
+
+- **Source of truth**: Keycloak `emailVerified` (`verified` / `unverified`). The Keycloak `VERIFY_EMAIL` required action is enabled and applied to new registrations; verification is by link sent by e-mail (themed fr/en/es, reusing the realm SMTP configuration).
+- **New accounts (two-step registration in the SSO)**: registration is a two-step form in the Keycloak theme. Step 1 is the registration form; step 2 is the Keycloak verification screen: under its title, a single text level states to which address the link was sent and that opening it gives access to Chariot, then one muted hint (spam folder), a centered « Resend e-mail » button, and « Wrong address? Back to sign in ». « Back to sign in » always lands on the sign-in screen: it first ends any session opened meanwhile (for example by validating the link in another tab), so it never signs the user in directly. Each screen shows its position (« Step 1 of 2 », « Step 2 of 2 »). The verification e-mail is sent on submitting step 1. Keycloak issues no token before the link is used, so a new account never reaches the application unverified. Technically, the `VERIFY_EMAIL` required action is enabled and set as a default action for new accounts, while the realm-wide « verify e-mail » login check stays off so existing accounts are not caught by the SSO screen. The password stays on step 1 (Keycloak 26.8 would otherwise move it after the verification: the registration Password Validation execution keeps `always_set_password_on_register_form=true`). Resending from step 2 follows Keycloak's own cooldown. When the link is opened in another browser or after the registration session expired, the validation goes through without an intermediate page (see « Link landing »).
+- **Existing accounts (migration)**: a one-off migration sets every existing account to `unverified` (no address is trusted because it was already stored). No e-mail is sent by the migration itself.
+- **Existing users on next login**: they get the blocking account gate (shared with the name step, see FR-user-profile-keycloak) with a validation step that explains why validation is required (security and communication) without presenting it as a change, shows the address, offers « Send me the validation e-mail » (as long as no mail was sent) then « Resend the e-mail », and offers to correct the address if wrong. Logout stays available.
+- **Resend**: possible at any time from the waiting screen or gate step; rate-limited server-side (at least 60 seconds between sends per account) with a visible cooldown shown in the disabled send button's label (« Resend the e-mail (31 s) ») until it re-enables, no separate countdown text, and a neutral confirmation message.
+- **Gate release**: once the link is confirmed, the gate closes without manual reload (the client re-checks the verification status from the API, not from a possibly stale token; refresh of the token as needed) and the post-authentication navigation resumes.
+- **Address change**: changing the e-mail through `PUT /users/me` resets the status to `unverified`, sends a new verification e-mail and re-enables the gate. Duplicate e-mails remain rejected.
+- **API**: `GET /users/me` exposes the account status (`emailVerified`). The Adventure API MUST refuse protected resources for an authenticated user whose e-mail is unverified (403 with an explicit code), except the endpoints needed by the gate (read/update own profile, resend verification, logout); the client gate is never the only protection. Internal/service accounts are excluded.
+- **Accessibility**: waiting screen and gate step have a clear heading, a live region for send/resend/cooldown feedback, keyboard-operable actions, and are translated fr/en/es.
+- **In-app e-mail step (existing accounts)**: the « E-mail » step of the account gate serves accounts that reach the application unverified (migrated accounts, address changed through `PUT /users/me`). Its text states that validation is required for every account (never « now » or « from now on ») and that access stays locked until it is done. When a mail has already been sent, the step says so and the resend cooldown is computed from the API (`accountStatus.verificationEmailSentAt`).
+- **Address shown once, editable in place**: the address is shown once, in a disabled field with no surrounding box, visibly dimmed while disabled (the app's standard disabled look), with an « Edit e-mail address » icon button next to it, outside the field. Activating it enables the field and focuses it; the icon is then replaced by « Save and send » (✓) and « Cancel » (✕) icon buttons, also outside the field, with accessible names; Enter saves, Escape or Cancel restores the address and returns focus to the edit button. While editing, the send button and logout are disabled. There is no second address field and no manual « I already validated » action: the step re-checks the status on its own (polling and window focus).
+- **Gate footer**: logout on the left and, on the e-mail step, the send button on the right, on one line; the footer divider spans the full modal width with the structural modal divider color (`border-frame`).
+- **Link landing**: opening the link validates the address and lands on Chariot with no intermediate Keycloak page: the « confirm this address is yours » page proceeds on its own (its button stays as a no-script fallback) and the « account updated » / « address validated » page redirects to the application. Chariot then shows a toast « E-mail address validated », or « E-mail address changed and validated » when the address was just changed in this browser. When the link is opened in the browser that registered, Keycloak completes the registration and returns to the application directly (no theme page, so no marker): the first `GET /user/me` of an account already validated (the one that creates its Chariot profile) reports it (`accountStatus.justValidated`), and the application shows the same toast. The tab where the gate was waiting shows the same toast when the gate releases. One toast per validation (a shared toast id absorbs the marker and the flag arriving together); the landing marker is removed from the URL.
+- **Wording**: French texts say « valider » (« Validez votre adresse e-mail », « Valider mon adresse e-mail »), never « confirmer », for the e-mail address.
+- **Verification e-mail layout**: the verification and password-reset e-mails follow the design baseline (`docs/design.md`): the Chariot logo as a PNG (mail clients block SVG) hosted at a public URL set per environment, dark background and card, a solid primary button, links in primary-light, secondary text muted, no gradient and no warning box. The layout uses tables and inline styles so that common mail clients render it.
+- **Link host**: every link Keycloak puts in a mail points to the public SSO URL, including mails sent from the API through the admin API (Keycloak's hostname is configured as a full URL, never inferred from the internal request).
+- **Irregular accounts**: Keycloak refuses any update of an account whose names break the person name rules (FR-user-profile-keycloak), so the migration cannot reset them. Such an account predates the rules, so the API resets its status to `unverified` in the same update that fixes the names through the gate.
+- **Prompt release after validation**: the gate is decided on a fresh account status. When the cached user (persisted in the browser) has a gate step, the client re-reads `GET /user/me` before opening the modal, so a tab opened by the link never shows a validation already done. Once a tab sees the address validated, it tells the other tabs of the same browser at once (they re-check immediately instead of waiting for their next poll, which browsers slow down in background tabs).
+- **E-mail language**: every e-mail sent to a user (verification, password reset, any other Keycloak action e-mail) is written in one language, resolved as follows.
+  - **Known account**: the account language (`preferredLocale`, FR-profile-language-preference); else the language the account was registered in (Keycloak `locale` attribute); else the site language at the time of sending. The realm default language (English) is only the last resort when none is known.
+  - **No account yet** (registration step 1, password reset requested for an unknown address): the site language at the time of sending (the SSO page locale passed by the web client, FR-profile-language-preference « Keycloak SSO sync »).
+  - **Site language** = the locale prefix of the page the user is on; the web client sends it with every API call (`Accept-Language`), so mails sent by the API on behalf of the user (resend from the gate, first connection, address change) use it as fallback.
+  - **Keycloak kept in sync**: Keycloak picks a mail's language from the account's `locale` attribute. Before the API sends a Keycloak e-mail, it writes the resolved language there (other attributes kept) when it differs; changing the language in the profile also writes it, so mails sent by Keycloak itself (« forgot password » from the sign-in page) follow the account language. A failure to write the attribute never blocks the send nor the profile change: it is logged and corrected at the next send.
+- **Flows held behind the gate**: the post-authentication navigation (FR-post-auth-navigation) and the release notes wait until the user is loaded and the gate is closed; a failed user fetch does not hold them.
+
+**Prohibitions**:
+
+- Marking an existing account as verified without a confirmed link.
+- Granting application access to an unverified account, whether through the UI or by calling the API directly.
+- Revealing, on resend, whether an address belongs to another account.
+- Unlimited resends.
+
+**Tests**:
+
+- Nominal: registering (step 1) sends the verification e-mail and shows the SSO verification screen (step 2); no token is issued before confirming; after confirming, the application opens at the usual post-login destination without the in-app e-mail step.
+- Edge: an existing unverified account logs in without the SSO verification screen and gets the in-app e-mail step.
+- Nominal: migration marks all existing accounts `unverified`; an existing user sees the explanatory gate step and, after verifying, enters the app.
+- Edge: resend inside the cooldown is refused (client disabled, API 429); changing the e-mail resets to `unverified` and re-locks; user who is both irregular on names and unverified sees the two steps in one modal.
+- Edge (race): verifying in another tab/window releases the gate here without reload.
+- Nominal: editing the address in place saves it and sends a new mail; edge: Cancel or Escape restores the address and returns focus to the edit button, and send and logout are disabled while editing; failure: an address already in use shows the error under the field.
+- Nominal: opening the link lands on Chariot with the « validated » toast and no Keycloak page; edge: after an address change in this browser the toast says « changed and validated », and a single toast shows per validation; failure: a missing or unknown landing marker shows no toast.
+- Nominal: a mail sent from the in-app step links to the public SSO URL, not to the internal port.
+- Failure: e-mail sending fails → error message with retry, no state change; a direct API call with an unverified account returns 403 except on gate endpoints; an expired/invalid link shows a message with a resend action.
+- E-mail language — nominal: an account whose language is French gets the resend from the in-app gate in French, even when the browser or the realm default is English; changing the profile language to Spanish makes the next « forgot password » mail Spanish.
+- E-mail language — edge: an account without a language preference gets mails in its registration language, else in the site language of the page it is on.
+- E-mail language — failure: writing the Keycloak `locale` attribute fails → the e-mail is still sent and the profile change still saved, and the error is logged.
+- Release — nominal: a tab opened by the link with a cached unverified user does not show the e-mail step once the account is validated.
+- Release — race: two tabs on the gate; the address is validated and one tab detects it → the other re-checks and releases without waiting for its poll.
+- Release — failure: the fresh read fails → the gate falls back to the cached user (fails open as before, the API still enforces the verification).
+
+**References**:
+
+- `services/sso/keycloak-config.sh`, `services/sso/keycloak/realm-export*.json`
+- `services/adventure/api/src/resources/user/email-locale.ts` (e-mail language)
+- `services/sso/keycloak/themes/chariot/email/`, `services/sso/keycloak/themes/chariot/login/` (`register.ftl` step 1, `login-verify-email.ftl` step 2, `info.ftl` link confirmation, `logout-confirm.ftl` « Back to sign in »)
+- `services/adventure/api/src/resources/user/` (controller, service, `keycloak.service.ts`)
+- `services/web/client/src/providers/KeycloakProvider.tsx`
+- `services/web/client/messages/{en,fr,es}.json`
+- `services/adventure/api/src/common/guards/keycloak-auth.guard.ts` (403 `EMAIL_NOT_VERIFIED`), `@AllowUnverifiedEmail()` on gate endpoints
+- `services/adventure/api/src/scripts/email-verification-reset/` and `docs/development/EMAIL_VERIFICATION_RESET.md` (migration)
+- `services/web/client/src/components/account-gate/EmailVerificationStep.tsx`, `EmailAddressField.tsx`, `services/web/client/src/components/dialogs/AccountGateModal.tsx` (footer), `services/web/client/src/lib/accountGate.ts`
+- Link landing: `services/sso/keycloak/themes/chariot/login/info.ftl` (auto-continue, `emailValidated` marker), `services/web/client/src/components/EmailValidatedParamListener.tsx`, `services/web/client/src/lib/emailValidationToast.ts`
+- Mail layout: `services/sso/keycloak/themes/chariot/email/html/template.ftl` (shared frame), logo `services/web/client/public/assets/email/logo.png` via theme property `logoUrl` (`CHARIOT_EMAIL_LOGO_URL`); public SSO URL: `KC_HOSTNAME` in `services/sso/compose.*.yml`
+- Dev mail catcher: Mailpit in `services/sso/compose.dev.yml` (inbox `http://localhost:8025`)
+
+---
+
+## FR-admin-user-directory: Admin User Directory and Newsletter Export
+
+**Rule**: The admin client MUST expose a read-only user directory that merges Keycloak identity and Chariot account data in a searchable, sortable table, with a detail panel per user and a CSV export of newsletter subscribers. It complements the Keycloak console, it does not replace it: every change to an account stays in Keycloak.
+
+**Scope**: new admin route and its admin API. Reuses FR-admin-table-deep-links (Keycloak link), FR-admin-sidebar-links (navigation), FR-profile-gdpr (newsletter consent and opt-out feedback, read only here), FR-user-email-verification (verified status). Does not cover editing, deleting, impersonating or e-mailing users, nor the AARRR Acquisition metric of FR-admin-business-kpis.
+
+**Requirements**:
+
+**Navigation**:
+- Sidebar folder **Utilisateurs** with route `/users`; existing Business and Paiement folders unchanged.
+
+**Table (one row per Keycloak realm user)**:
+- Columns: display name (first + last name, or username), e-mail, e-mail verified (badge Vérifié / Non vérifié, from Keycloak `emailVerified`), newsletter (Inscrit / —), language, registration date, last login, last activity.
+- Registration date is the Keycloak account creation date. A Keycloak user with no Chariot account yet (never called the API) still appears, with Chariot fields empty.
+- Search is one text field matching, case-insensitive and partial, e-mail, username, first name, last name and Keycloak ID. Filters: e-mail verified (all / yes / no), newsletter (all / subscribed / not subscribed).
+- Sortable by registration date, last login and last activity, ascending or descending; default sort registration date descending. Empty dates sort last in both directions.
+- Server-side pagination (25 per page) with the total count; search, filters and sort apply to the whole directory, not only the current page.
+
+**Activity dates (stored on the Chariot account)**:
+- **Last login** (`lastLoginAt`): the Keycloak authentication time (`auth_time` claim of the access token) seen on an authenticated API call; updated only when the token carries a more recent `auth_time`. No Keycloak event store is required; the realm MUST put `auth_time` in access tokens (mapper on the `openid` client scope, applied by `keycloak-config.sh`).
+- **Last activity** (`lastSeenAt`): time of the last authenticated API call, written at most once per hour per user so it never adds a write to every request.
+- Both start empty for existing accounts (no backfill); the UI shows « — » and a tooltip « Pas encore mesuré ». Failing to write them MUST NOT fail the user's request.
+
+**Detail panel (click on a row or Enter on a focused row)**:
+- Side panel showing identity (name, username, e-mail, verified status, Keycloak ID as deep link per FR-admin-table-deep-links), registration / last login / last activity dates, language and units, newsletter status with consent date and the user's opt-out feedback entries (date, reasons, comment), wheel balance and transaction history.
+- Read only: no action other than the external Keycloak link.
+
+**Newsletter export**:
+- Button « Exporter les inscrits newsletter » downloads `chariot-newsletter-YYYY-MM-DD.csv` (UTF-8 with BOM, `;` separator, header row) with columns e-mail, first name, last name, language, consent date, e-mail verified.
+- Contains every account with `newsletterOptIn=true`, independent of the table's current search, filters and page. Source of truth is the Chariot account (FR-profile-gdpr); the e-mail comes from Keycloak.
+- Values starting with `=`, `+`, `-` or `@` are escaped to prevent CSV formula injection.
+
+**Data contract**:
+- Adventure API exposes `GET /admin/users` (search, filters, sort, page, limit), `GET /admin/users/:keycloakId` and `GET /admin/users/newsletter-export`, all guarded by the realm role `admin` (`@IsAdmin()`), called by the admin client through the gateway.
+- Keycloak is read with the existing service account; Keycloak user listings MAY be cached server-side for at most 60 seconds.
+
+**Accessibility**:
+- Table has column headers; sortable headers are buttons announcing the current sort (`aria-sort`); rows open the panel with mouse and keyboard, with visible focus and `cursor-pointer`.
+- Search and filters have visible labels; loading, empty (« Aucun utilisateur ») and error states are announced in text.
+- The detail panel uses the Dialog/Sheet primitive (focus trap, Escape closes, focus returns to the row). Verified/newsletter status is never conveyed by color alone.
+- Export button shows `aria-busy` while generating and a success or error toast.
+
+**Prohibitions**:
+- Any write to Keycloak or to the Chariot account from this view.
+- Exposing these endpoints without the admin role guard, or returning passwords, credentials, tokens or Keycloak internal attributes beyond those listed.
+- Exporting users who are not opted in.
+
+**Tests**:
+- Nominal: merged list returns Keycloak + Chariot fields; search on e-mail, first name and Keycloak ID finds the user; sort by registration / last login / last activity orders the whole set; export contains exactly the opted-in accounts with the listed columns.
+- Edge: Keycloak user without Chariot account appears with empty fields; empty dates sort last; `lastSeenAt` is not rewritten within the hour; `lastLoginAt` only moves forward; CSV escapes formula-like values and `;`.
+- Failure/guard: non-admin JWT receives 403 on the three endpoints; Keycloak unavailable → 502 and the page shows an error state; activity-date write failure does not fail the API call.
+
+**References**:
+- `services/admin/client/src/config/navigation.ts`
+- `services/admin/client/src/app/users/page.tsx`
+- `services/adventure/api/src/resources/admin-users/`
+- `services/adventure/api/src/resources/user/schemas/user.schema.ts` (`lastLoginAt`, `lastSeenAt`)
+- `services/adventure/api/src/resources/user/keycloak.service.ts`
+- `services/adventure/api/src/resources/user/user-activity.ts`, `user-activity.service.ts`, `user-activity.interceptor.ts`
+- `services/sso/keycloak-config.sh` (`auth_time` mapper)
+
+---
+
+## FR-ruleset-character-builder: Data-Driven Ruleset for the Character Builder
+
+**Rule**: Game logic used by the step-by-step character builder (catalog of races, classes, levels, features, the builder pages and their business rules) MUST be stored as data in the adventure service, in two collections `rulesets` and `ruleset_entries`, and MUST NOT be hardcoded. Adding or changing a ruleset MUST NOT require a code change.
+
+**Scope**:
+- Complements **FR-game-system**: a ruleset belongs to one `gameSystem` (enum unchanged, `DND_5E`); the edition is carried by the ruleset `key` (e.g. `dnd5e-2014`, later `dnd5e-2024`).
+- Delivered stages: the data model, its validation, the admin write API and the read API; the full D&D 5e 2014 content seed and its import; the four stages of the builder evaluation engine (generic core, declarative primitives, `dnd5e-2014` migration, spellcasting) (see « Builder engine » and « Engine delivery stages »). Delivered: the web builder UI, lots A and B (see « Web builder UI »). Out of scope (later stages): the admin panel UI. Storing builder choices on `Player` and the level-up mode in the UI are owned by **FR-character-level-up-draft**.
+
+### Collection `rulesets` (one document per ruleset version)
+- **Meta**: `key` (kebab-case, e.g. `dnd5e-2014`), `gameSystem` (FR-game-system enum), `version` (integer ≥ 1), `status` (`draft` | `published` | `archived`), `name` and `description` as translated labels.
+- **Flow** (`flow.steps[]`), ordered pages of the builder. Each step has: `id` (unique within the ruleset), `order`, `title`, `breadcrumb`, optional `description`, `modes` (`creation` and/or `levelUp`), optional `visibleWhen`, optional `repeat` (generates one page per item, e.g. per level gained), `fields[]` and optional `cards[]` (`{ id, title, description?, fields[] }`, translated texts): fields listed in a card are shown together in that titled card (e.g. « Classe et niveau », « Identité », « Apparence »); every field id of a card belongs to the step and to one card at most.
+- **Field**: `id` (unique within the ruleset), `type`, `label`, optional `help`, optional `placeholder` (`number` and `text` fields only), optional `sheetHelp` (decision 2026-12-09: the id of the character sheet field help shown by a « ? » button next to the field title, FR-character-field-help; a plain identifier, letters only, ignored by the client when it names no sheet help), and optional logic: `visibleWhen`, `requiredWhen`, `default`, `optionsFilter`, `validation`. Allowed types: `entitySelect`, `multiSelect`, `grantedChoices`, `abilityAllocation`, `number`, `text`, `computed`, `summary`, `entryOverview`, `levelGains`, `avatar`, `checkbox`. Type-specific config: `source` (entry type and filter) for selects, `count` for multi-choice, `method` for ability allocation (point buy, standard array, roll), `formula` for computed.
+- **Formulas** (`formulas[]`): named derived values (`id`, `expression`), e.g. ability modifier, proficiency bonus, hit points. Formulas may reference field values, entry effects and other formulas.
+- **Projection** (`projection[]`): mapping from builder values or formulas to a target path of the `Player` sheet (e.g. `stats.abilityScores.dex`). Stored here, applied in a later stage.
+
+### Collection `ruleset_entries` (one document per catalog item)
+- `rulesetId`, `type` (free kebab-case string: `race`, `subrace`, `class`, `subclass`, `background`, `feat`, `feature`, `spell`, `item`, …), `key` (unique per ruleset + type), optional `parentKey` (e.g. subrace → race, subclass → class), `label`, optional `description`, optional `level` (for leveled features), `tags[]`, free `data` object for system-specific attributes.
+- `effects[]`: applied when the entry is selected. Each effect has `op` (`add` | `set` | `grant` | `remove`), `target` (path in the builder state), `value`, optional `when`.
+- `grants[]`: choices the entry gives to the player (e.g. a race grants a subrace choice, a class grants N skills at level 1). Each grant has `id`, `kind` (`choose`), `from` (entry type + filter or explicit list), `count`, an optional translated `label` naming the choice for the player (e.g. « Sous-race », « Compétences de classe »), optional `default`, optional `level` and optional `when`. A grant may also carry a translated `description` explaining what the choice is and what it implies (e.g. « Tu ajoutes ton bonus de maîtrise aux tests de ces compétences »). A grant may carry `effects` applied once per chosen option, where `{key}` stands for the chosen option key (e.g. `+1` to the chosen ability, proficiency in the chosen skill). These choices are shown by `grantedChoices` fields, which is how the builder evolves based on previous choices without hardcoded steps. A grant of kind `give` (decision 2026-12-01) gives every option of its explicit `from.keys` with no choice: each option is applied with the grant `effects` like a chosen one and its own grants are offered, but the grant is never shown as a choice card and has no count issue (`count` stays required by the schema and is ignored); a `give` grant without `from.keys` is rejected on write.
+
+### Logic and expressions
+- Every condition, filter, validation and formula (`visibleWhen`, `requiredWhen`, `optionsFilter`, `validation`, `formula`, `expression`, `when`) MUST be a **JSON Logic** expression.
+- An expression may read any builder value, whichever page it comes from, so a field can influence any other field or step.
+- A `var` path MUST start with a field id, a formula id or a reserved root: `state` (builder state produced by entry effects, e.g. `state.abilities.dex`), `repeat` (current repetition, `repeat.index`) `context` (builder context, e.g. `context.mode`) or `option` (the candidate entry while an `optionsFilter` is evaluated). Reserved roots cannot be used as field or formula ids. Vars evaluated per item inside `map`, `filter`, `reduce`, `all`, `some`, `none` are not checked.
+- Executable code (JavaScript strings, `eval`, functions) MUST NOT be stored or accepted.
+
+### Translations
+- Every user-facing text (`name`, `description`, `title`, `breadcrumb`, `label`, `help`, `placeholder`) is a translated object stored in the document, with one key per locale supported by Chariot (`fr`, `en`, `es`, aligned with `services/web/client/src/i18n/request.ts`). `en` (the application default locale) is mandatory; `fr` and `es` are optional and clients fall back to `en` when the user's locale is missing. Unknown locale keys are rejected.
+
+### Integrity (validated on write)
+- `rulesets`: (`key`, `version`) is unique; at most one `published` version per `key`.
+- Step ids and field ids are unique within a ruleset; every `id` referenced by `repeat`, a `grantedChoices` field or an expression variable resolves to an existing field, formula or entry type.
+- Every expression is valid JSON Logic; unknown operators (and `log`) are rejected.
+- Formulas MUST NOT reference each other in a cycle.
+- Type-specific config is required: `source` for `entitySelect`/`multiSelect`, `count` for `multiSelect`, `from` (an existing select field) for `grantedChoices`, `methods` for `abilityAllocation`, `formula` for `computed`.
+- An entry referenced as `parentKey` by other entries cannot be deleted.
+- `ruleset_entries`: (`rulesetId`, `type`, `key`) is unique; `parentKey` resolves to an existing entry of the same ruleset.
+- A `published` ruleset and its entries are immutable: any change goes through a new `draft` version (copy then edit). This keeps the characters created with a given version consistent.
+
+### Access
+- Write endpoints (create, update, delete draft, publish, archive, create new version, CRUD on entries) are restricted to the Keycloak `admin` role (`@IsAdmin()`), used by the admin panel.
+- Read endpoints are available to any user, signed in or not (**FR-character-builder-guest**), and return only `published` rulesets (admins also see `draft` and `archived`):
+  - list rulesets (filter by `gameSystem`), without the catalog;
+  - get a ruleset by `key` (latest published) or by id, with its flow, formulas and projection;
+  - list entries of a ruleset, filterable by `type`, `parentKey`, `level` and `tags`, paginated;
+  - get the whole catalog of a ruleset version in one response (`GET /rulesets/:id/catalog`): every entry, unpaginated, in the same shape as the entries list. A `published` version never changes, so its catalog is built once and cached by the service, and the response carries a strong `ETag` and `Cache-Control: private, max-age=31536000, immutable`; a matching `If-None-Match` gets `304`. A `draft` catalog (admins only) is never cached.
+- Swagger documents every endpoint and schema.
+
+### Suggested values, never imposed
+- Every value the ruleset derives (field `default`, `computed` fields, effects, projection) is a **suggestion** pre-filled in the builder: the player can always change it. Only the structural constraints stay enforced (required choices, the number of options to choose, at most two classes, level 1–20).
+- `computed` fields show the suggested value and stay editable unless the field declares `locked: true`.
+- Counts given by grants or fields (skills to pick, tools, languages, spells known, …) are imposed (decision 2026-11-30, replacing « guide but never block »): fewer or more choices is an error on the field that disables « Next »; once a multiple choice reaches its count, the options not chosen are disabled (unchecking one frees them). Options already acquired elsewhere cannot be picked, so the count never requires more than the options left.
+
+### Spells
+- Field type `spellSelect`: the player picks spells from the **Codex** (named « Librairie communautaire » in the builder UI, decision 2026-12-10) (search filtered by class and spell level computed by the ruleset) or enters a spell **manually** with the same fields as the sheet Magic tab. Both sources are equivalent in the builder.
+- Suggested counts and maximum spell level come from the ruleset (cantrips known, spells known or prepared, slots by level).
+
+### Builder engine
+- The engine runs **in the web client only** (`services/web/client/src/lib/rulesetEngine/`), as pure, synchronous functions without UI, network or store access: the UI recomputes it on every input. The server does not re-evaluate a creation at this stage.
+- The engine is **generic**: it MUST NOT contain any game-system knowledge (no ability, class, race, feature, entry type or sheet path written in code). Everything specific to D&D 5e is in the ruleset data, through the declarative primitives below. A field or state path the engine does not produce and no data declares is a seed error, not an engine feature.
+- **Input**: a ruleset (flow, formulas, declarations, projection), its entries, the raw answers (`answers[fieldId]`, and `answers[fieldId][index]` for a field of a repeated step), the context (`mode` `creation` | `levelUp`, `currentLevel`, `locale`) and, in `levelUp` mode, the answers previously saved for the character.
+- **Output** (one evaluation = one immutable snapshot):
+  - the visible pages in flow order, repeated steps expanded (one page per `repeat.index` from `repeat.from` to `repeat.to`, `{repeat.index}` replaced in texts), each with its visible fields; in `levelUp` mode only the `levelUp` pages after `currentLevel` are shown, the saved answers still feed the state;
+  - per field: label and help in the user's locale (fallback `en`), required flag, filtered options (entries matching `source` and `optionsFilter`), suggested value (`default` or `formula`), value in effect (answer if the player gave one, suggestion otherwise), `locked`, expected count and current count for multi-choices, and the pending granted choices for `grantedChoices` fields;
+  - `state`, the formula values and the projected `Player` sheet;
+  - a list of issues `{ fieldId, index?, code, severity }`: `error` only for structural constraints (missing required choice, failed `validation`, unknown entry key, unevaluable expression), `warning` for counts not reached or exceeded. A page with no error is complete.
+- **Expressions**: evaluated with the standard JSON Logic operators accepted by the validation, no custom operator. A field id reads the value in effect; outside its repeated page, a repeated field id reads the array of its values. Entries read in an expression (`state.entries`, `state.selected`, `option`, `self`) expose `label` and `description` already resolved in the user's locale. An expression that fails gives `null` and an `error` issue on its field, never an exception.
+- **Progressive state**: the state is built page by page in flow order (repeated pages by increasing index). The expressions of a page see the state produced by the previous pages **and** by the page itself; the projection and the summary see the final state. Within a page the state is recomputed until stable (fixed maximum of passes, then an `error` issue), because `when`, `optionsFilter` and grants may read the state.
+- **Effects**: for each visible select field, apply the effects of the chosen entry, then those of its attached children, then those of the options chosen through its grants (`{key}` replaced by the option key). An entry chosen several times (same class on several level pages) applies its own effects once, at its first selection; its children and grants follow its level. An effect whose `when` is false is skipped. Ops: `add` sums a number or appends to a list; `set` replaces; `grant` appends the keys not already present; `remove` removes the given keys or deletes the target; `max` keeps the highest number (e.g. skill masteries 1/2/3).
+- **Obvious choices are suggested**: a grant without answer whose options are not more than its expected count, or that declares a `default` (keys or JSON Logic giving keys), pre-selects them as a suggestion (effects applied, editable); an `entitySelect` with a single option suggests it. An explicit empty answer (all unchecked) is kept, the suggestion does not come back.
+- **Grants**: a grant is identified by the chain of choices that offers it (owner, then each grant and option leading to it), so a repeatable option (e.g. the same ability score improvement at levels 4 and 8) offers its nested grants again. A grant is offered on the first page where its owner is selected, its `level` is reached (owner level, see `levels`) and its `when` holds. The chosen options are stored in the `grantedChoices` field answer, keyed by grant `id`; a `grantedChoices` field shows the grants of its `from` entry, of its attached children and, recursively, of the entries chosen through those grants. A choice removed upstream (e.g. another race) drops the dependent answers and their effects.
+- **Grant `optionsFilter`** (decision 2026-12-01): a grant may declare `optionsFilter` (JSON Logic with `option`, like a field `optionsFilter`); only the options passing it are offered. It is evaluated on the state **as it was when the grant is offered**: previous pages, then the fields and grants processed before it on the page, never the effects of its own choices (so a choice cannot make itself valid). An answer whose option no longer passes (e.g. the skill proficiency it relied on was unchecked) is dropped with the usual « answer-dropped » warning and no longer applied. Validated on write like the other grant expressions.
+- **Generic state** produced by the engine, whatever the game system:
+  - `state.entries.<fieldId>`: entry chosen in a select field (array outside its repeated page);
+  - `state.choices.<grantId>`: entries chosen through a grant;
+  - `state.selected.<type>`: every entry of that type currently selected, chosen or attached;
+  - `state.labels.<path>`: for any state list of keys (or of objects with a `key`), the same list resolved to labels in the user's locale;
+  - `state.spells.<group>`: the spells chosen in `spellSelect` fields, grouped by the field `spellGroup` (JSON Logic evaluated on the field page; default: its `spellFilter.className`, else the field id);
+  - `ruleset.data` (root `ruleset`, with `key` and `version`): static data stored on the ruleset (tables such as XP by level or multiclass spell slots), never computed;
+  - `state.page`: what the effects applied on the current page produced (e.g. a feat granting spells on this level page only);
+  - `self`: the entry concerned while evaluating its effects `when`, its `values`, a `levels` expression or an attachment `when`; for a grant (`when`, `count`, effects) it is the entry that owns the grant. It carries `self.field` (field of its first selection; for an option chosen through a grant, the `grantedChoices` field, plus `self.grant`), `self.level` (declared level, else the catalog `level`), `self.values`, `self.parent` (the entry named by its `parentKey`) and `self.children` (selected entries whose `parentKey` is its key). Every exposed entry (`option`, `item`, `state.entries`, `state.choices`, `state.selected`) carries the same lazy `level`, `values`, `parent` and `children`.
+
+### Declarative primitives
+New ruleset and entry properties, validated on write like the rest of the ruleset (JSON Logic, references, reserved roots `self` and `item` added to `state`, `repeat`, `context`, `option`):
+- **Entry `values`**: `{ <identifier>: JSON Logic }` stored on an entry (e.g. `multiclassAllowed`, `uses`), evaluated lazily with `self` = the entry in the scope of the reader. Read as `option.values.*`, `self.values.*`, `item.values.*` and on the entries of `state.entries`, `state.choices`, `state.selected`; the options of a field output carry their evaluated `values`. Expressions MUST NOT be stored in `data`, which stays static.
+- **`levels[]`** (ruleset): `{ type, expression }`, at most one per entry type, evaluated with `self` = the entry (e.g. `class`: its count in a `classes` counter; `subclass`: the count of its `parentKey`). A grant with a `level` is offered once its owner's declared level reaches it; an owner type without declaration ignores the grant `level`.
+- **`attachments[]`** (ruleset): `{ childType, parentType, when? }` (types differ). Entries of `childType` whose `parentKey` is a selected `parentType` entry are attached (selected, effects applied once, grants offered with the parent's), by increasing `level` then `key`, when the child has no `level`, the parent type declares no level, or the parent level reaches it; `when` is evaluated with `self` = the child. On each page, already selected parents attach the children their new level reaches.
+- **`counters[]`** (ruleset): `{ id, fields[] }` over `entitySelect`/`multiSelect` fields counts the values in effect up to the current page; `state.<id>` = `{ keys[] (order of first choice), distinct, total, of: { <key>: n } }` (e.g. classes taken and class levels).
+- **`collections[]`** (ruleset): `{ id, from: { types[] } | { path }, where?, sort?, item }` builds `state.<id>` (computed on read) as an array of objects. `from.types` takes the selected entries of these types, `from.path` a state list, where an element that is an entry key becomes that entry and an object with a `key` gets its `entry`; `where` filters; `sort` gives an ascending sort key (missing keys last); `item` maps dotted target paths (e.g. `uses.max`, `damage.0.dice`, a new container being an array when the next segment is `0`, an object otherwise, so `spellSlotsByLevel.3.total` stays an object keyed by spell level) to JSON Logic evaluated per element with `item` = the element and full access to fields, formulas and state; a `null` result writes nothing. It produces the sheet-shaped arrays (classes, abilities with counter and reset, attack actions, spellcasting) that the projection writes to the `Player` sheet.
+- **`entryFacts[]`** (ruleset, decision 2026-11-30): technical summary of what choosing an entry implies, shown in the option details. Each fact is `{ id, types[], label, source, format, labelsFrom?, valueLabels? }`: `types` the entry types it applies to; `label` translated (« Vitesse », « Langues »); `source` either `{ path }`, a dotted path in the **entry preview** (the state produced by applying that entry alone, its own effects then its attached children reached at the current level, at least level 1 for an option not chosen yet, with `self` as in a real selection), `{ data }`, a path in the entry `data`, or `{ children: types[] }`, the attached children of these types; `format` one of `bonuses` (key → number map, « Dextérité +2 »), `keys` (list of keys, or map whose truthy keys are kept), `value` (scalar), `distance` (feet), `keyDistances` (list of `{ key, value }`, « Vision dans le noir (18 m) »), `die` (« d10 »), `labels` (children labels), `keyParams` (list of `key` or `key:param` strings, decision 2026-12-05: the key label, then a `a/b` param shown as a range in the distance unit, « Lancer (6 m/18 m) », any other param in parentheses, « Polyvalente (1d10) »). Keys are shown with the label of the catalog entry of type `labelsFrom` (fallback: the key), scalars with `valueLabels` (translated map, e.g. `Medium` → « M »). A fact whose source is empty is not shown. Validated on write like the other declarations (known formats, `labelsFrom` and children types among the entry types). A fact may set `shownIn` (`details`, `overview`, default both): the option details only keep what the player does not see elsewhere in the form, suggested data (primary abilities, saving throws) being left to the overview page (decision 2026-11-30).
+- **Ids**: counter and collection ids are unique together and cannot be a generic state key (`entries`, `choices`, `selected`, `labels`, `page`, `spells`).
+- **Ruleset `data`** and field **`spellGroup`** (`spellSelect` only) are validated on write; `ruleset` is a reserved root.
+- **Projection**: each `projection[]` item writes its evaluated `source` to its `target` path of a partial `Player`; an `undefined` source writes nothing. The result is a suggestion the UI shows and the player can still change before saving.
+- **Dice**: the engine never generates a random value; `roll` allocation only takes the six results entered by the player.
+
+### Web builder UI
+The step-by-step builder of the web client runs the engine on the published ruleset and turns its result into a `Player` draft. Delivered in two lots: **A** (everything but spells) then **B** (`spellSelect`: Codex search or manual entry). Level-up mode (stored builder choices, draft, apply) is specified by **FR-character-level-up-draft**.
+
+**Entry point and routes** (complements **FR-player-space-codex-character-creation**):
+- The create-character dialog (Player space and campaign group) offers, next to the manual Player form, a **builder** choice (Player only, hidden when the dialog is limited to NPCs). It opens `/characters/new/builder` in Player space or `/campaigns/{id}/groups/{idGroup}/characters/new/builder` in a group. Its icon is neutral like the other choices of the dialog (no accent color, decision 2026-12-01).
+- Default choice (decision 2026-12-10, ticket #1537): the builder is the **first** choice of the dialog and receives the initial focus, labelled « PJ avec l'assistant » with a « Recommandé » text badge and the line « Pas à pas, pour les personnages joueurs » (it is for Player characters only); the manual forms follow, renamed « PJ – fiche vierge » and « PNJ – fiche vierge ». The recommendation is carried by text, never by color only. When the dialog is limited to NPCs, the builder is absent and the first manual choice takes the initial focus.
+- The builder loads the published rulesets (no game system written in the client); with one ruleset it starts directly, with several the player picks one (name and description in their locale). Then it loads the ruleset and its catalog (`/catalog`) once.
+- In a campaign group, the builder starts directly on the campaign ruleset (**FR-game-system**, Ruleset reference): the campaign `rulesetId`, or the published version of its `key` when that version is archived, or, when the campaign has no `rulesetId`, the published ruleset of the campaign `gameSystem`. Only when none of them resolves does it fall back to the choice above. A saved progress on another ruleset is not restored in that campaign.
+- « Continue » sends the `rulesetId` of the ruleset used with the `Player` draft, so the created character keeps it.
+- Loading, error (with retry) and empty states (no published ruleset) are shown in place of the pages; the loading state is announced (`aria-busy`, status region).
+
+**Pages and breadcrumb**:
+- The builder shows one page at a time, in the order and with the titles returned by the engine (repeated pages included, e.g. « Niveau 3 »); the breadcrumb lists every page with its `breadcrumb` label and its state: current, complete, with errors, not visited.
+- **Previous / Next** move one page. **Next** is disabled while the current page has an error (missing required choice or value, failed `validation`, unknown entry), the errors being shown on the fields themselves (decision 2026-11-27, no summary message above the buttons). A count not reached or exceeded (« Encore 1 à choisir ») is an error and blocks it too (decision 2026-11-30). A visited page can be reopened from the breadcrumb; a page not yet reached cannot be skipped to; a visited page that became incomplete after an upstream change is marked « à corriger » and the final « Continue » stays disabled until it is fixed.
+- Changing an answer re-evaluates the builder immediately: pages, options, suggestions and counters follow (e.g. choosing a target level adds or removes level pages); answers dropped by an upstream change are signalled once (warning) and no longer applied.
+- Progress (selected ruleset, answers, current page) is kept in the browser session storage per route, so a reload resumes the builder; leaving with « Cancel » or finishing clears it.
+- « Cancel » drops the whole progress, so it is a critical action: `destructive` button (red, docs/design.md §2.3). Once the player has given at least one answer, it opens a confirmation (`ConfirmDialog`: « Abandonner la création ? », the choices made will be lost) whose `destructive` « Abandonner » clears the progress and leaves, while « Continuer la création » (or Escape) closes it and keeps the builder as it was, focus back on « Cancel ». Without any answer yet, « Cancel » leaves at once (nothing to lose).
+- Footer on a phone (below `sm`, decision 2026-12-11): on the pages before the summary the footer stays on one line, « Annuler », « Précédent » and « Suivant » with their labels. The creation summary uses **two lines**, every button keeping its icon (docs/design.md §5.1): line 1 « Annuler » (critical action, label kept) on the left, then on the right « Précédent » and, for a guest (**FR-character-builder-guest**), « PDF » (short label, accessible name « Télécharger en PDF »); line 2 the final action alone over the full width with its full label (« Continuer vers la fiche », « Enregistrer mon personnage »). No button is icon-only and no label overflows another button. From `sm`, the footer is one line with the full labels. The level-up summary keeps its own layout (**FR-character-level-up-draft**).
+
+**Fields**:
+- `entitySelect`: list of options (label, description on demand) as a radio group or a searchable select when the list is long; `multiSelect` and each grant of `grantedChoices`: checkbox group with the counter « n / expected » (owner label shown for grants).
+- `abilityAllocation`: one row per ability (base score control, bonus, total, modifier) in a single table: `config.totals` maps each ability to a `computed` field of the page, shown in its row (bonus = total − base) instead of a separate field. Modifier column (decision 2026-12-05, to help beginners): `config.modifiers` maps each ability to a ruleset formula (D&D 5e: `strengthModifier`…, the sheet computation, +0 at 10–11 then +1 per 2 points, −1 at 8–9) computed on the total, shown signed (« +2 », « +0 », « −1 ») and updated with every score change; « — » while the base score is not set. The column header reads « Modificateur » (« Mod. » on a phone, full name for screen readers); without `config.modifiers` the column is not shown. On a phone (below `sm`, decision 2026-12-05, the base score control had no room left), each ability is shown by its sheet abbreviation (« FOR », « DEX »…, full name for screen readers; an ability without abbreviation keeps its name) so the base score column keeps about half the table width; the ability column header then reads « Carac. » (decision 2026-12-11, the full header overflowed onto « Base »; full name for screen readers); from `sm` the full names and header are shown. Each method is explained from its config (point buy: budget and value range with the remaining points; standard array: the values to place once each; dice roll: the dice to roll with the player's own dice).
+  - Method choice (decision 2026-11-30, tabs tried then reverted to radios): above the table, the method block is headed « Méthode de répartition » with a one-line intro (« Trois façons d'attribuer tes valeurs de base : choisis-en une. »); the methods are radio cards (Chariot radio, `components/ui/radio.ts`) whose choice shows the method explanation and the table. Each method keeps its own scores in the answer: switching method never loses what was entered in another method, and the scores in effect are those of the chosen method.
+  - Point buy is interactive: a budget gauge above the table (« 19 / 27 points dépensés · 8 restants », bar filled accordingly, red when over budget); each row has a − / + stepper on the base score instead of a select, with the cost of the next point shown next to it (« +1 : 2 pts »); + is disabled at the maximum value or when the remaining points do not cover the next step, − at the minimum; the row shows what the current score costs.
+  - Standard array: the values to place are chips above the table (« 15 14 13 12 10 8 »), a placed value being shown as used (dimmed, struck through, with its ability); each row keeps its select of the values left.
+  - Dice roll: the explanation states the roll to make with the player's own dice (« Lance 4d6, garde les 3 meilleurs, 6 fois ») and each row is a number input within the configured range; no value is ever rolled by Chariot. The score inputs accept digits only (decision 2026-12-01): a typed or pasted letter, sign, decimal separator or exponent (`e`) is ignored and the field keeps its previous value; arrows, the stepper, deletion and keyboard shortcuts (copy, paste, select all, Tab) work unchanged. An impossible value is blocked too (decision 2026-12-01): a typed, pasted or dropped value that no further digit can bring into the configured range (`config.roll.min`–`max`, D&D 5e 3–18) is ignored: above the maximum (« 19 », « 25 »), a leading zero, or too small with no valid continuation (« 2 » with 3–18). A prefix of a valid value stays typable (« 1 » on the way to « 15 »); if the field is left with an incomplete value below the minimum, the usual field error applies.
+- `number` / `text` (with the background suggestions as pickable chips when `config.suggestionsFrom` is set) / `computed` (suggested value shown, editable unless `locked`, with a « reset to suggestion » action).
+- The « Suggestion : … · Revenir à la suggestion » line shows only when the answer differs from the suggestion, and never for a field whose config sets `hideSuggestion` (decision 2026-11-30: the target level starts at 1 but is not a suggestion; the player may create a level 4 character directly).
+- Typing a number (decision 2026-12-05): a `number` field with a starting value (e.g. the class levels, starting at 1) can be emptied while typing, so the player types « 5 » directly instead of stepping up; each valid digit is applied at once. Left empty (focus leaves the field), it shows its starting value again; it never stays empty.
+- Placeholder: an empty `number` or `text` field shows its `placeholder` (user's locale, fallback `en`) as a short muted example of the expected value (e.g. « Ex. : Brannok », « Ex. : 1,35 m »). It is never a value (not saved, not projected, does not satisfy a required field) and never replaces the label or the help. Without a `placeholder`, an empty `number` field with `config.min` and `config.max` shows the range (« 1 – 20 »); other fields show none. The D&D 5e ruleset gives a placeholder to each of its `text` fields.
+- `summary`: one card per builder page (accent title = page title) recalling its answers (chosen options and grant choices with their labels, values), each with a « Modify » button that opens that page, plus a « Statistiques du personnage » card (the abilities listed by the ruleset `abilityAllocation` config with their catalog labels, hit points, armor class, proficiency bonus) computed from the projected sheet; no ability list is written in the client.
+- `entryOverview` (transition page, decision 2026-11-30): read-only page explaining everything the entries chosen in select fields imply (`from`: one field, or `fromFields`: several, e.g. race, class and background). For each chosen entry (one block per class taken), it shows its title, its description, every `entryFacts` shown in `overview`, then « Capacités et traits »: each attached child reached at the level given by `config.level` (JSON Logic, e.g. the target level, since the level pages come later; default level 1), its chosen descendants included (a subclass chosen through a grant, then its features), as a plain row (docs/design.md §5.3: rows inside a card, never nested cards) with its label, the level it is gained at and the intermediate parent when there is one (« via Champion »), in level order. Decision 2026-12-05 (a dense page discourages beginners): the rows are **collapsed** by default, like the sheet list rows (FR-character-list-card): name and a muted summary line (level · via …); a row opens on click or keyboard (Enter / Space, `aria-expanded`) to show its full description, several rows may be open at once. The entry description and its facts stay visible. Nothing to fill: the page never blocks « Next » and the `summary` has no card for it. The D&D 5e seed places it right after the Choices page (« Aperçu de ton personnage », creation mode, `config.level` = the target level).
+- `avatar` (decision 2026-12-01): optional character photo, so the player learns a photo is available and does not have to open the sheet edit form after creation to add one. It reuses the sheet upload control (`MediaAvatarUpload`, size `sheet`, 4:5 frame, deferred upload) with its requirements hint (extensions, 5 Mo, 400×500 px, FR-media-avatars), a « Choisir une photo » action, then « Changer » / « Retirer » once a photo is picked. Nothing is uploaded by the builder (the character does not exist yet): the picked file stays in the browser with a local preview. A file of an unaccepted format or over 5 Mo is refused on the field (field error naming the accepted extensions and the maximum size) and the previous photo is kept. Never required, never blocks « Next »; not projected into the sheet. The `summary` shows the photo (thumbnail) in the card of its page, or « Aucune photo » with its « Modify » button. The file is kept in memory only: after a full reload of the builder the field is empty again (the other answers are restored) and the player may pick it again.
+- `levelGains` (decision 2026-12-01): read-only card « Ce que tu gagnes au niveau {n} » shown **last** on a level page, after every choice (decision 2026-12-08, replacing « first, before its choices »: a choice at the bottom must never change a summary above it), so the player reads what the level brings, choices included, even when there is nothing to choose. It never blocks « Next », the `summary` has no card for it, and it does not keep a `hideWhenEmpty` page shown. It lists:
+  - **Capacités et traits**: every entry of the attachment child types (`config.featureTypes`, default every `attachments[].childType`) attached for the first time on this page: class features of the class level reached, the level-1 features of a class taken for the first time, the features of a subclass chosen on this very page (shown as soon as it is chosen), racial traits of that level. Same plain rows as `entryOverview` (label, level, parent « via … », full description), in level order.
+  - **Nouvelle classe** (`from`: the select field of the page, e.g. the class gaining the level): when its chosen entry is selected for the first time on this page (multiclass), a block with its label, description and its `entryFacts` shown in `overview`, read as selected from that field (multiclass proficiencies only, no saving throws).
+  - **Progression** (`config.facts[]`: `{ id, label, format, value, previous? }`, `format` among `value`, `die`, `bonus`; `value` and `previous` are JSON Logic on the page): fact cells, « previous → value » when `previous` is set; a fact is omitted when `value` is null, or when `previous` equals `value`.
+  - With nothing of the above, a short muted line (« Rien de nouveau à ce niveau, hormis tes points de vie. ») instead of an empty card.
+- Option order and fixed columns (decision 2026-12-05): options follow the ruleset order of their family: entries with a numeric `data.order` first, in that order, then the others in catalog order. A choice field may set `config.columns` (2 or 3): its options are a single list on a phone and exactly that many columns from `md`, filled row by row, and the field takes the full card width (never beside the photo). The D&D 5e alignments use it as the conventional 3 × 3 table: Loyal Bon, Neutre Bon, Chaotique Bon / Loyal Neutre, Neutre, Chaotique Neutre / Loyal Mauvais, Neutre Mauvais, Chaotique Mauvais (same order in the list).
+- Every suggestion pre-fills the field and stays editable; warnings (counts, point budget) are shown as hints, errors as field errors. « Reset to suggestion » is a link under the field, so the field never changes width.
+- Layout (docs/design.md §5.3): the step `cards` group their fields in one titled card (each field keeps its own label inside); any other field (or each grant of a `grantedChoices` field) is its own card with an accent-colored heading; every card has a title. The grant heading is its `label`, with the owner and the number to choose as secondary text (« via Nain · choisis 2 ») and its `description` as help. Option cards are clickable and hoverable on their whole surface (only the « Details » button stays separate). An option description opens from a help button (« ? », the same `CircleHelp` icon and size as the sheet field help, decision 2026-12-09 replacing the ⓘ icon; named « Détails : {option} ») in a popover anchored to the card (decision 2026-11-30): titled by the option label, scrollable when long, closed by Escape or a click outside, focus back on the button. Opening it never changes the size of any card nor the grid. Under the description, the popover lists the entry `entryFacts` as sheet fact cells (docs/design.md §5.3: small muted uppercase label above its value, like « CARACTÉRISTIQUES / Dextérité +2 »), on two columns in fact order: short values pair up, a long value or a short one that cannot pair with the next takes the full row, so no row keeps a hole (decision 2026-11-30); the popover is about 24rem wide, distances in the user's distance unit (FR-distance-unit-conversion, same conversion and secondary unit as the sheet). An option with facts but no description gets its « ? » too. The D&D 5e seed declares facts for races and subraces (traits first, renamed « Capacités et traits », then ability bonuses, size, speed, senses, languages, proficiencies, resistances), classes (« Capacités et traits » first, then hit die, armor, weapon and tool proficiencies in the details; primary abilities and saving throws on the overview page only) and backgrounds (skills, tool proficiencies, languages, equipment, gold). Every single or multiple choice is shown the same way, as a list of option cards (no drop-down), on up to three columns. No option list scrolls inside the page (decision 2026-12-05, a scroll area inside the scrolling form traps the finger on mobile and hides the remaining options): every list is shown in full and only the builder page scrolls; the details popover (« ? »), a layer above the page, keeps its own bounded scroll.
+- Field widths (decision 2026-11-30, same wrap as the Combat tab action items, docs/design.md §5.3.2): inside a step card, fields wrap as many per row as the card width allows and the fields of a row grow to fill it, so no row keeps a hole. Short `text` fields take about 14rem (Prénom, Nom and Surnom on one row on a wide card; the six appearance fields on two or three rows), long texts (`multiline`) about 28rem (two per row on a wide card: Traits / Idéaux, Liens / Défauts, Histoire / Alliés); choice lists, ability allocation, spells and summaries keep the full width. Consecutive fields of the same width form a run that starts a new row, so a long text never shares a row with short inputs (Apparence below Peau / Cheveux). A `number` or editable `computed` input is never wider than its value needs (about 10rem), standalone or in a card (« Niveau du personnage », « Points de vie gagnés »), its label, help and messages keeping the card width. On a phone every field takes the full width.
+- Skill choices: a grant whose `from.type` is `skill` is shown like the skills of the character sheet (General tab, FR-character-universal-fields): each option card shows the skill icon of the sheet (matched by the entry `data.sheetKey`), its label and the sheet mastery pastille in the General tab color (blue) instead of a checkbox or a radio: an empty circle while the skill is not chosen (not mastered yet), then the level the grant gives (value of its `set` effect on `{key}`: blue full circle for proficiency `2`, expertise icon for `3`) with the name in italics, like a mastered sheet skill (decision 2026-11-30, replacing the pastille shown on every offered skill). Skill cards have a light hover (border unchanged) and no tinted selected state. The card keeps its whole-surface click and « Details » button; an option without a known icon keeps the pastille alone. The control stays a native checkbox (or radio when the grant count is 1), visually hidden, so keyboard use, focus ring and names are unchanged; the pastille is decorative (`aria-hidden`). Other choices (race, class, languages, tools…) keep their checkbox or radio.
+- Option sections (decision 2026-12-01): in a single or multiple choice, options whose `parentKey` names a catalog entry are grouped under that entry's label as a sub-heading (e.g. tools: « Outils d'artisan », « Instruments de musique », « Jeux », « Kits et outils spécialisés », « Véhicules »), sections in the order of their first option; options without such a parent come last without sub-heading. Sub-headings are shown only when at least two sections exist (a subrace or subclass list keeps no heading). Each section is a named group (`role="group"`, `aria-labelledby` its sub-heading) inside the choice group; the counter, the imposed count, the « Déjà acquis » locks and the radio arrow navigation work across sections unchanged.
+- Reset a choice (decision 2026-12-01): every choice card (single or multiple choice, grant, class slots, spells) has a « Réinitialiser » button in its header next to the counter, named « Réinitialiser : {card title} ». It unchecks every option the player chose in that field or grant (an explicit empty answer: the obvious or suggested choice of a grant or multiple choice does not come back); « Déjà acquis » options stay locked and checked. A single choice goes back to no answer, so only a choice imposed by the ruleset (single option or declared suggestion) applies again. No confirmation (one field, easy to redo). With nothing to reset, the button stays in place but is inert (`aria-disabled`, dimmed) so the header never moves and focus is kept after a reset.
+- Skill icons in facts (decision 2026-12-01): wherever `entryFacts` list skills (details popover « ? », `entryOverview` page), each skill is preceded by its sheet icon (matched by the entry `data.sheetKey`, same icons as the Skills page), decorative (`aria-hidden`), so players learn the Chariot icons; a value without a known icon stays text only.
+- Already acquired options (decision 2026-11-30): in any choice card, an option whose effect is already written by another source (a language already known, a skill already mastered at the level the grant gives or above, from the `breakdowns` writers) is shown chosen and locked (disabled control, dimmed card) with « Déjà acquis : {sources} », so it cannot be picked twice; a skill mastered by proficiency stays choosable for an expertise grant. In a single choice (radios), a locked option is out of the choice group, so the real choice and the locked options all show checked.
+- Count errors give the numbers: « Encore 1 à choisir (2 au total) », « 1 de trop (2 au maximum) ». Required fields are not marked with an asterisk (same as the other forms): the requirement is announced to assistive technologies and a missing value is a field error.
+
+**Spells (lot B)**:
+- A `spellSelect` field lists the chosen spells (name, level, source « Librairie communautaire » or « manual ») with a counter « n / expected », the class list and level range of its `spellFilter` as a hint, and per spell a remove action (and edit for a manual spell).
+- The word « Codex » is never shown in the builder (decision 2026-12-10, ticket #1537): the community library is named « Librairie communautaire », like the create-character dialog (search button « Librairie communautaire », spell source « Librairie communautaire », Spells page description).
+- The add buttons come first (« Search the Codex » then « Add manually », always in this order), then the chosen spells. The manual dialog has an accent title and no description.
+- « Search the Codex » opens the Codex spell search of the Magic tab (FR-codex-search-filters), pre-filtered on the field class (when it is a Codex class) and on the level when `minLevel` = `maxLevel` (cantrips); every selected spell (queue included) is added. The control is disabled when the Codex is down, the existing « Codex unavailable » message being its tooltip and accessible description (`aria-describedby`), not a text below.
+- « Add manually » opens a dialog with the same spell fields as the Magic tab edit form; saving adds the spell, cancelling adds nothing. Manual entry stays fully available when the Codex is down.
+- The same spell (name and level) is added once. A spell outside the level range of the field is kept but flagged with a warning (suggestion, never blocking); the counter follows the expected count.
+- Chosen spells keep the Codex data and are written to the matching `spellcasting[]` block of the draft (engine stage 4).
+
+**End of the builder**:
+- « Continue » on the summary stores the projected sheet as a `Player` draft (with `groups` set to the current group in a campaign, empty in Player space) and opens the existing Player creation form pre-filled, like a Codex premade player (`?fromBuilder=1`), replacing the builder in the browser history. « Cancel » in the form, like « Cancel » in the builder, goes back to the page shown when the builder was opened (an existing character, a group), saved in the session when the builder is chosen in the create dialog, whatever the browser history (a full load of the builder or an SSO round trip adds history entries); without saved page it goes to the Player space (`/characters`) or the campaign. Never back to the builder. A successful creation forgets the saved page. The player reviews and saves there; nothing is saved by the builder itself.
+- Photo (decision 2026-12-01): the photo picked in the builder is handed to the Player creation form opened by « Continue », which shows it in its avatar block (preview, « Changer » / « Retirer »). Once the `Player` is created, the photo is uploaded to the new character (`scope character`, FR-media-avatars), then the sheet opens. If the upload fails, the character stays created (no rollback), an error toast says the photo was not saved and can be added from the sheet. A photo removed in the form is not uploaded.
+- Leaving the form without saving drops the draft, like the Codex flow (photo included).
+- Without an account (Player space route only), the summary offers « Enregistrer mon personnage » and « Télécharger en PDF » in place of « Continue », and the photo is disabled: see **FR-character-builder-guest**.
+
+**Accessibility (mandatory, docs/design.md §9)**:
+- Breadcrumb as a `nav` with an ordered list; the current page has `aria-current="step"`; state is not conveyed by color only (icon and text).
+- Each page title is the `h1`/`h2` of the region and receives focus when the page changes; the evaluation result changes are announced through a polite status region (e.g. « 2 pages added »).
+- Radio and checkbox groups use `fieldset`/`legend`; counters and errors are linked with `aria-describedby`; invalid fields carry `aria-invalid`.
+- Full keyboard operation (Tab, arrows in groups, Enter/Space), visible focus on dark surfaces, no keyboard trap; layout responsive from mobile (breadcrumb collapses into a toggle with a menu) to desktop. Mobile toggle (decision 2026-12-05, replacing « Step n of N » alone, which did not match the step names of the menu it opens): the current step state icon and `breadcrumb` label, like its row in the menu (one line, cut with « … » when long), and under it, smaller and muted, « Étape n sur N » to keep the bearings; its accessible name is « {label}, étape n sur N, afficher / masquer les étapes ».
+- An option card shows the focus ring only when its radio or checkbox has the focus (the « Details » button has its own ring). Every region has a unique name: the page container is not a region, and grant cards sharing a label are numbered (« Arme (1) », « Arme (2) »); the seed gives distinct labels to grants offered together (checked by the seed spec).
+- Verification (2026-11-27): axe-core 4.11 (WCAG 2.0/2.1/2.2 A and AA + best practices) reports no violation on every page of the builder, color contrast included (all text nodes pass, none undetermined); keyboard pass done (tab order, arrows in radio groups, Space on checkboxes, focus moved to the page title on page change).
+
+**Tests (UI)**:
+- Nominal (create dialog, 2026-12-10): the builder is the first choice « PJ avec l'assistant », focused on open, with its « Recommandé » badge; the manual choices read « PJ – fiche vierge » and « PNJ – fiche vierge ». Edge: limited to NPCs, the builder is absent and « PNJ – fiche vierge » is focused. Failure: Codex down still disables only the library browse.
+- Nominal (lot A): from the create dialog, the builder choice opens the builder; a level-1 Hill Dwarf Fighter goes through every page and « Continue » opens the Player form pre-filled with the projected sheet (race, class, ability scores, hit points, features).
+- Edge (lot A): « Next » is disabled on a page whose required choice is missing or whose count is not reached (error shown on the field); it becomes available once the choices are made.
+- Nominal (ability methods): the three methods are radio cards; in point buy, + on Force from 8 to 9 shows « 1 / 27 points dépensés », and + is disabled once the remaining points cannot pay the next step; switching to Tableau standard then back to Achat de points restores the point-buy scores.
+- Edge (ability methods): in Tableau standard, placing 15 on Force shows the chip 15 as used by Force and removes 15 from the other selects.
+- Nominal (multiclass): on Choices, checking Guerrier then Roublard shows « Guerrier », « Roublard » and « Niveau total » on one row; 3 and 2 levels give « Niveau total : 5 »; the level pages 2–3 are pre-filled Guerrier and 4–5 Roublard; the Overview shows a Roublard block.
+- Edge (multiclass): with 8 in Wisdom, Druide is shown on a level page with « Caractéristique conseillée : Sagesse » and no warning on its card (still selectable), every class showing its recommended abilities; with Guerrier and Roublard checked the other classes are disabled; unchecking Roublard brings the level back to the starting class levels; unchecking Guerrier makes Roublard (with its levels) the starting class.
+- Failure (multiclass): Roublard planned with 10 in Dexterity: the Ability scores page shows no multiclass warning and « Next » stays enabled; on a level page Roublard shows no prerequisite (no « conseillé pour multiclasser ») and stays selectable.
+- Edge (multiclass, level pages): Guerrier + Roublard planned: the level pages list only Guerrier and Roublard; Guerrier alone: every class is listed.
+- Edge (total level): Guerrier 15 + Roublard 8 shows « Le niveau total ne peut pas dépasser 20. » on Choices and the breadcrumb stops at level 20 (no level 21–23 pages).
+- Edge (level spells): a level where a Ranger learns no new spell shows no « Nouveaux sorts » field.
+- Edge (counts): with « choisis 1 » for a tool, once one is chosen the other tools are disabled; unchecking it frees them.
+- Edge (lot A): changing the target level from 1 to 3 adds two level pages to the breadcrumb; changing the race drops the subrace choice with a warning; a reload resumes on the same page with the same answers.
+- Edge (lot A): the breadcrumb, field groups and errors pass the keyboard and naming checks (current step, legends, `aria-invalid`).
+- Nominal (placeholder): an empty « Prénom » field shows its ruleset placeholder in the user's locale; typing hides it; the empty required « Niveau » field shows « 1 – 20 » and still raises its error.
+- Failure (placeholder): a ruleset `placeholder` on a non-`number`/`text` field, or with an unknown locale key, is rejected on write.
+- Nominal (UX): choosing a race whose grant offers exactly its count of options pre-selects them; unchecking them keeps them unchecked; a grant heading shows its label and owner.
+- Edge (UX): the ability table shows base, bonus and total per ability on one row; the reset link does not move the field.
+- Nominal (lot B): a level-1 wizard adds three cantrips from the Codex (pre-filtered on wizard, level 0) and one spell manually; the counters show 3 / 3 and 1 / 6 and the draft wizard block holds the four spells.
+- Edge (lot B): a spell already chosen is not added twice; a level-2 spell in a level-1 field is kept with a warning; removing a spell updates the counter.
+- Failure (lot B): Codex down disables the search with its message; cancelling the manual dialog adds nothing.
+- Edge (lot A): opened from a character, « Continue » then « Cancel » in the form returns to that character, also after a reload of the builder; without saved page it goes to `/characters`.
+- Nominal (skill pastilles): the class skill grant shows each skill with its sheet icon and the blue proficiency pastille; choosing Athlétisme puts its name in italics and rings its pastille in blue, the card keeping its neutral border; an expertise grant shows the expertise icon on each offered skill.
+- Nominal (photo): on Details, picking a PNG shows its preview in the « Identité » card; the summary shows it; « Continue » then saving the form creates the character with that avatar (uploaded once, after creation).
+- Edge (photo): no photo → « Next » and « Continue » work, the summary shows « Aucune photo », nothing is uploaded; « Retirer » in the creation form → nothing uploaded; reload of the builder → the photo field is empty, other answers restored.
+- Failure (photo): a `.gif` or a 6 Mo file → field error naming the accepted extensions and 5 Mo, previous photo kept; upload failing after creation → character created, error toast, sheet opened without avatar.
+- Nominal (alignment table): on Details, the alignments read Loyal Bon, Neutre Bon, Chaotique Bon, Loyal Neutre, Neutre, Chaotique Neutre, Loyal Mauvais, Neutre Mauvais, Chaotique Mauvais, on three columns from `md` and the full width of the « Identité » card, below the photo and the name fields.
+- Edge (alignment table): below `md` the same nine alignments are one list in the same order; a family without `data.order` keeps the catalog order.
+- Failure (alignment table): an unsupported `config.columns` value falls back to the default wrap (up to three columns).
+- Nominal (widths): on a wide screen, the « Identité » card shows Prénom, Nom and Surnom on one row then Alignement full width; the « Personnalité » card shows its four texts two by two; « Points de vie gagnés » is a narrow input.
+- Edge (widths): a lone short field on the last row of a card fills the row (no hole); on a phone each field takes the full width.
+- Nominal (facts): the « ? » of « Elfe » shows its description then Capacités et traits …, Caractéristiques Dextérité +2, Taille Moyenne, Vitesse 9 m, Vision dans le noir (18 m), Langues Commun, Elfique; « Drow » shows Charisme +1 and Vision dans le noir (36 m); « Guerrier » shows Capacités et traits first and Dé de vie d10, without Caractéristiques principales nor Jets de sauvegarde.
+- Nominal (flow): on the Choices page the player picks Elfe (subrace Drow), Guerrier level 1 and Acolyte; « Aperçu de ton personnage » shows the blocks (Elfe / Drow, Guerrier, Acolyte); Ability scores shows the « Bonus de race » column (Dextérité +2, Charisme +1); Skills shows Perception (Elfe), Perspicacité and Religion (Acolyte) acquired and the fighter skill choice (2); Tools and languages shows the Acolyte language choice (2) with Commun and Elfique shown « Déjà acquis : Elfe » and locked; Class options shows the fighter fighting style.
+- Edge (flow): at target level 4 the level pages come after Spells (or Equipment for a non-caster) and the level 4 improvement is in the ability bonuses; a class without option choices has no Class options page; the subrace choice stays on Choices.
+- Failure (flow): a grant is never offered twice nor lost: each race, class and background grant appears on exactly one page.
+- Nominal (overview): after choosing Guerrier level 3, the recap page shows the fighter description, Dé de vie, Jets de sauvegarde Force, Constitution, the proficiencies, then each feature up to level 3 (Style de combat, Second souffle, Fougue; the subclass, chosen on the level 3 page, is not known yet) with its level and description; « Next » is enabled.
+- Edge (overview): a feature above the chosen level is not shown; changing the level from 1 to 3 adds the level 2 and 3 features; a multiSelect `from` shows one block per chosen entry.
+- Failure (overview): an `entryOverview` or `grantedChoices` without `from` nor `fromFields`, or reading a field that is not a select field, is rejected on write.
+- Edge (dice roll): typing « 1a » or « e » in a dice roll score keeps « 1 » / an empty field; pasting « 15 » fills it; pasting « -3 », « 1.5 » or « 1e2 » is ignored; Backspace, arrows and Tab still work.
+- Nominal (expertise): a level-1 Rogue with Acrobaties and Discrétion (class) and Tromperie and Escamotage (Charlatan) is offered exactly those four skills for Expertise; checking Perception in the class skills adds it to the Expertise options.
+- Edge (expertise, creation): a Bard 3 finds « Expertise » on the Niveau 3 page (not on the Skills page, which comes before), offering its three class skills and its background skills, like in levelUp mode from 2 to 3.
+- Edge (multiclass grants, creation): a Fighter taking Roublard on the Niveau 2 page finds the Roublard multiclass skill choice on that page, not on the Skills page.
+- Edge (expertise): unchecking a class skill already chosen for Expertise drops that Expertise answer with a warning and the sheet keeps proficiency only; a Bard 3 is offered the skills mastered at levels 1–2 only.
+- Failure (expertise): an answer naming a skill not mastered (saved progress, crafted answer) is dropped, never applied (no level 3 on an unmastered skill); a grant `optionsFilter` with an unknown variable is rejected on write.
+- Failure (dice roll, range 3–18): typing « 9 » then « 9 » keeps « 9 »; typing « 2 », « 0 » or pasting « 25 » is ignored; typing « 1 » then « 5 » gives « 15 »; leaving « 1 » shows the field error.
+- Nominal (level gains): on the level 2 page of a Fighter, the « Ce que tu gagnes » card lists Fougue with its description and « Dé de vie d10 », after the choices (last card of the page); on the level 5 page, Attaque supplémentaire and « Bonus de maîtrise +2 → +3 ».
+- Edge (level gains): a Fighter 3 / Rogue 1 taking Roublard on the level 4 page shows a « Roublard » block (multiclass proficiencies, no saving throws) and its level-1 features (Attaque sournoise, Expertise, Jargon des voleurs); choosing the subclass on the level 3 page adds its level-3 features; a feature gained on an earlier page is never repeated.
+- Failure (level gains): a level with no feature and no changing fact shows the « Rien de nouveau » line, never an empty card; a `levelGains` field with an unknown fact `format` or an invalid fact expression is rejected on write.
+- Edge (facts): a fact with an empty source is omitted; with feet as distance unit, Vitesse shows 30 ft; an entry with facts and no description still has its « ? ».
+- Failure (facts): a ruleset `entryFacts` with an unknown `format` or `labelsFrom` type is rejected on write.
+- Nominal (details): the « ? » of an option opens its description in a popover; the cards of the row keep their height; Escape closes it, focus back on « ? », the option not toggled.
+- Edge (details): an option without description has no « ? »; clicking « ? » does not select the option.
+- Edge (skill pastilles): a language grant keeps its checkboxes; the skill cards stay checkable with the keyboard (Space) and keep the focus ring.
+- Nominal (option sections): a « choisis 1 outil d'artisan ou instrument de musique » grant shows the sub-headings « Outils d'artisan » then « Instruments de musique », each tool under its category; choosing one disables the others in both sections.
+- Edge (option sections): a subrace choice (all options under one race) shows no sub-heading; an option whose `parentKey` names no catalog entry is listed last without sub-heading.
+- Nominal (skill icons in facts): the Acolyte details list « Compétences » with the Perspicacité and Religion icons before their names.
+- Edge (skill icons in facts): a fact without skills (languages, gold) shows no icon; a skill entry without known `sheetKey` icon stays text only.
+- Nominal (reset): with two languages chosen, « Réinitialiser » empties the language grant (counter « 0 / 2 », « Next » disabled by the count error) and the languages are choosable again; on Choices it clears the chosen race.
+- Edge (reset): a « Déjà acquis » language stays checked and locked after a reset; a grant whose obvious choice was pre-selected stays empty after a reset; the button keeps the focus.
+- Failure (reset): with nothing chosen, the button is inert (`aria-disabled`) and changes no answer.
+- Nominal (equipment packs): a Fighter sees « Pack A » (suggested), « Pack B » and « Choix manuel », each pack listing its contents; with « Pack A » the summary equipment holds chain mail, a light crossbow with 20 bolts and the dungeoneer's pack, and a card asks which martial weapon; with « Choix manuel » the four line choices are shown.
+- Edge (equipment packs): a class line with a single option is in both packs; a Rogue third adventuring pack option (explorer's pack) is offered only in « Choix manuel ».
+- Failure (equipment packs): a `give` grant without `from.keys` is rejected on write; a `give` grant never raises a count issue nor appears as a choice card.
+- Nominal (weapon choices): with STR 16 and proficiency +2, a longsword option reads « 1d8 + 3 · 1d10 + 3 à deux mains · Tranchant · +5 au toucher » and a greataxe « 1d12 + 3 · Tranchant · +5 au toucher »; a rapier uses DEX when DEX is higher; a longbow always uses DEX; its details list « Finesse, Légère » or « Munitions (45 m/180 m) » ranges converted.
+- Edge (weapon choices): without ability scores, a dagger reads « 1d4 · Perforant · +2 au toucher » (no damage bonus shown); a negative modifier reads « 1d6 − 1 ».
+- Failure (weapon choices): a weapon without damage (net) shows no summary line; an `optionSummaries` expression with an unknown variable is rejected on write.
+- Nominal (ability choices): a Fighter with STR 14 choosing « +2 à une caractéristique » at level 4 sees « 14 (+2) » under each ability, and « 14 (+2) → 16 (+3) » under Force once chosen.
+- Edge (ability choices): with « +1 à deux caractéristiques », DEX 15 chosen reads « 15 (+2) → 16 (+3) »; at level 6 the improvement of level 4 is part of the starting score.
+- Failure (ability choices): the race ability choices (half-elf, Ability scores page) show no summary; `before` is rejected outside `optionSummaries`.
+- Nominal (multiclass checkbox): a level-1 Fighter going to level 3 sees « Multiclasser à ce niveau » unchecked on page 2, Guerrier selectable and every other class disabled with its reason; checked, Roublard can take the level (no prerequisite warning, even with DEX < 13).
+- Edge (multiclass checkbox): with Roublard planned on Choices, or once Roublard was taken on page 2, page 3 shows no checkbox and only Guerrier and Roublard.
+- Failure (multiclass checkbox): unchecking after choosing Roublard gives the level back to Guerrier with an « answer-dropped » warning; a `checkbox` field with a non-boolean answer raises « invalid-value »; a `config.selectableWhen` with an unknown variable is rejected on write.
+- Nominal (skills recap): a Soldier Fighter with Athlétisme and Perception sees them in white with their blue pastille and sources, under « Récapitulatif de tes compétences » and its read-only sentence.
+- Edge (skills recap): an expertise shows the level-2 pastille; a skill not mastered shows the empty sheet pastille and is read « non maîtrisée ».
+- Failure (skills recap): no row of the recap lacks a pastille, and none has a hover style, a pointer cursor or a focusable element.
+- Nominal (builder icon): the builder choice of the create dialog shows its icon in the same neutral color as the Player and NPC choices.
+- Nominal (cancel): with answers given, « Cancel » (red) opens the confirmation; « Abandonner » clears the progress and leaves to the saved page.
+- Edge (cancel): without any answer, « Cancel » leaves at once with no confirmation.
+- Nominal (phone footer): below `sm`, the creation summary shows « Annuler » and « Précédent » on a first line and « Continuer vers la fiche » over the full width of a second line, each with its icon; edge: on a page before the summary the footer is one line with the three labels; guard: no button of the creation summary is icon-only or hides its icon.
+- Failure (cancel): « Continuer la création » or Escape closes the confirmation, answers and current page unchanged, nothing cleared.
+- Failure (lot A): catalog loading error shows a retry; no published ruleset shows the empty state; « Continue » is disabled while a page has errors, which are listed with links to their pages.
+- Nominal (API): `GET /rulesets/:id/catalog` returns every entry of a published version; a second call with `If-None-Match` gets `304`.
+- Failure (API): a non-admin asking the catalog of a draft gets `404`.
+- Nominal (pre-selection): `/fr/characters/new/builder?class=paladin` without progress opens the « Choix » page with Paladin selected; `?race=dwarf&class=fighter` selects both.
+- Edge (pre-selection): with a builder progress already in the tab, the URL parameters are ignored and the progress is resumed; the parameters are removed from the address once applied.
+- Failure (pre-selection): an unknown or non-selectable id (`?class=unknown`) is ignored without error; the builder opens with no answer for that field.
+
+#### Pre-selection by URL (public pages, FR-public-site)
+- The Player space builder (`/{locale}/characters/new/builder`) MAY receive `race`, `class` and `background` query parameters holding catalog entry ids of the default published ruleset.
+- When no builder progress exists for the tab, each valid parameter is applied as the answer of its field, exactly as if the user had chosen it (same evaluation, same suggestions); the builder opens on its first page.
+- An unknown id, an id of the wrong kind or an id not selectable by the ruleset is ignored silently. An existing progress always wins over the parameters.
+- Once applied (or ignored), the parameters are removed from the address (history replaced) so a reload resumes the progress.
+- Works with and without an account (**FR-character-builder-guest**).
+
+### Engine delivery stages
+1. **Generic core** (web client): expressions, flow and repeated pages, fields, suggestions and values in effect, options, formulas, progressive state, effects (`add`, `set`, `grant`, `remove`), grants with `{key}`, generic state, projection of simple paths, issues. Tested on a small synthetic ruleset.
+2. **Declarative primitives** (adventure schema, DTO and validation, then engine): `max` op, entry `values`, `levels`, `attachments`, `counters`, `collections`, roots `self` and `item`. Tested on synthetic data.
+3. **`dnd5e-2014` migration**: the seed only reads paths produced by effects, generic state or declarations (`state.multiclassing`, `classKeys`, `classLevels`, `multiclassEligible`, `sheetClasses`, `sheetAbilities`, `sheetActions`, `repeat.*` replaced); a seed check rejects any `state.*` root nobody produces; README updated. Tested with the real seed (non-spellcasting characters).
+4. **Spellcasting** (`dnd5e-2014`): spellcasting state per class (`state.spellcasting.<classKey>`, Eldritch Knight and Arcane Trickster included with their third-caster slots); spells grouped by class; one `spellcasting[]` block per spellcasting class (class, ability, save DC, attack bonus, chosen spells, slots), plus an innate block for racial spells and one block per spell feat (Magic Initiate, Ritual Caster). Slots are written only for spell levels that hold at least one chosen spell (**FR-magic-spell-level-categories**). With two non-warlock spellcasting classes, slots come from the multiclass table of `ruleset.data` at the combined caster level (full + half rounded down, artificer half rounded up, third rounded down) and are written on the **first** spellcasting block only; warlock pact slots always stay on the warlock block.
+
+**Tests (engine)**:
+- Nominal (stage 1): on a synthetic ruleset, a race with a subrace grant and a `+2` effect, a class with a skill grant (`{key}`), a computed field and a projection produce complete pages, the expected state and the projected sheet with labels in `fr`.
+- Edge (stage 1): a repeated step from 2 to target level 5 expands 4 pages; a repeated field read outside its page is the array of its 4 values; a page sees the state of previous pages but not of the next ones.
+- Edge (stage 1): a suggested value overridden by the player stays in effect after another answer changes; changing the race drops the subrace answer and its effects; a count not reached gives a `warning`, not an `error`.
+- Edge (stage 1): in `levelUp` mode from level 4, only the level-5 `levelUp` pages are produced and the saved answers feed the state.
+- Failure (stage 1): an unknown entry key, an unevaluable expression or an unstable state gives an `error` issue without throwing; `roll` allocation without the six entered results stays incomplete and no value is generated.
+- Nominal (stage 2): a counter over two fields gives `keys`, `distinct` and `of`; a child with `level` 2 is attached only from parent level 2 and a grant with `level` 3 is offered on the page where the parent reaches level 3; a collection builds sheet-shaped objects from attached entries and from a state list.
+- Edge (stage 2): `max` keeps 3 over a later 2; `self.field` tells a first class from a class taken as multiclass; option `values` are evaluated even when they read a field of a later page.
+- Failure (stage 2): a second class whose entry `values` prerequisites are not met, or a third class, fails the `validation` written with a counter and entry values.
+- Failure (stage 2): an entry `values` name that is not an identifier or an expression with an unknown operator, a duplicated `levels` type, an attachment with the same child and parent type, a counter on an unknown or non-select field, a collection with both or neither `types` and `path`, an invalid `item` path or unknown variable, or a counter/collection id that is duplicated or a generic state key is rejected on write; a seed declaring an entry type it does not contain fails its check.
+- Nominal (stage 3): a level-1 Hill Dwarf Fighter (standard array, Soldier) projects race and subrace labels in `fr`, CON +2 / WIS +1, saving throws STR/CON, the two chosen skills at 2, proficiency bonus 2, hit points 10 + CON modifier + 1, `class[]` = Fighter level 1 hit die 10, its level-1 features in `abilities[]` (Second Wind with 1 use reset on a short rest, no level-2 feature), the longbow of its pack as a DEX attack, its equipment as text and 0 XP.
+- Edge (stage 3): a level-5 Fighter offers the subclass grant (with the Battle Master level-3 grants) on page 3 and the ASI grant on page 4, and projects its subclass and 6,500 XP; the same ASI taken at levels 4 and 6 offers its ability choice twice; a Fighter 4 / Rogue 1 gets only the multiclass proficiencies and skill of the rogue; in `levelUp` mode the saved creation is replayed and only the new level page is shown.
+- Nominal (stage 4): a level-3 High Elf Wizard gets one wizard block (INT, save DC 8 + proficiency + INT modifier, its chosen cantrips and spells, slots 4/2 only on levels 1 and 2 that hold a spell) and an innate block with the racial cantrip; prepared casters (cleric) get `max(1, modifier + level)` spells to choose as a suggestion.
+- Edge (stage 4): a Paladin 2 / Sorcerer 3 (caster level 4) gets the multiclass slots on the first block only; a Warlock 2 / Sorcerer 1 keeps its pact slots on the warlock block and the sorcerer its own table; a Fighter 3 Eldritch Knight gets a fighter block with INT and 2 level-1 slots.
+- Failure (stage 4): a spell level without chosen spell gets no slot entry; `spellGroup` on another field type, or a ruleset `data` that is not an object, is rejected on write.
+- Failure (stage 3): a third class is refused (not offered on the level pages); a second class without 13 in its primary ability raises no issue (decision 2026-12-10); the seed check fails on a `state.*` root nobody produces, on a `state.page.*` / `state.labels.*` path no effect produces, or on a `repeat.*` value other than `repeat.index`.
+
+### Seed `dnd5e-2014`
+- One ruleset `dnd5e-2014` (`gameSystem: DND_5E`, version 20 since the equipment packs of 2026-12-01; earlier versions 1 to 4 (before the engine migration, without grant labels, without grant descriptions and step cards, with identical equipment grant labels) may exist in development databases) with its entries, stored as JSON files in `services/adventure/api/src/seeder/rulesets/dnd5e-2014/` (`ruleset.json` plus one file per entry type) and imported with status `published`. Every text is written in `en`, `fr` and `es`, with full descriptions.
+- **Catalog**: the D&D 5e 2014 races and subraces; the 13 classes offered by Chariot (`Artificer` included) with their subclasses and class features from level 1 to 20; backgrounds; feats; the equipment packs of each class; reference entries for skills, languages, tools, weapons and armors.
+- **Creation flow** (in order, decision 2026-11-30 replacing Race → Class → Ability scores → Background…): **Choices** (race, class and target level, background, with the identity choices they offer: subrace, level-1 subclass, draconic ancestry) → **Overview** (« Aperçu de ton personnage », breadcrumb « Aperçu », decision 2026-11-30 renaming « Récap » to avoid the confusion with the final Summary: read-only overview of race, class and background: features and traits, bonuses, proficiencies) → **Ability scores** → **Skills** → **Tools and languages** → **Class options** (fighting style, favored enemy, favored terrain, maneuvers…, only when there is one) → Equipment → Spells (level-1 spells only, shown only when there is at least one spell to choose, with the racial and feat spells) → level pages (levels 2 to the target level, `repeat`, also the `levelUp` mode pages) → Details (photo, name, alignment, personality, appearance; the `avatar` field opens the « Identité » card, beside the name fields like the sheet edit card) → Summary. The player picks a target level (1–20, default 1). Decision 2026-12-10 (ticket #1537, replacing the level pages right after Ability scores): every level-1 choice comes before the level pages, so a beginner builds the level-1 character first, then levels it up; the level pages then work as in `levelUp` mode.
+- **Grouped choices** (decision 2026-11-30): a grant is no longer shown on the page of its owner but on the page of its kind. A `grantedChoices` field may read several select fields (`fromFields`) and keep only the grants whose options are of given entry types (`config.optionTypes`); a field without `optionTypes` takes the grants not offered by an earlier page. `config.minGrantLevel` (JSON Logic) skips the grants of a lower explicit level: the level pages use 2 in creation (the level-1 grants of a class taken on a level page go to the thematic pages) and 0 in `levelUp` mode. A step with `hideWhenEmpty` is not shown when there is nothing to choose on it: its `grantedChoices` fields offer nothing and its other fields only display (skills list, overview, summary) (decision 2026-11-30: a page without choice is not shown; D&D 5e: Skills, Tools and languages, Class options). `config.excludeOptionTypes` (JSON Logic giving a list of entry types) skips the grants whose options are of these types, so a later thematic page offers them (decision 2026-12-01). A grant is offered on one page only. In the D&D 5e seed: subrace, subclass, draconic ancestry on Choices; ability choices (half-elf, variant human) on Ability scores; skill choices (class, race, feat, expertise) on Skills; tool and language choices on Tools and languages; every other race, class and background choice on Class options. Level pages keep every choice of their level, in creation as in `levelUp` mode (decision 2026-12-10, replacing the skill exclusion of 2026-12-01, now pointless since the Skills page comes first): the skill choices gained at level 2 or above (Bard and Rogue Expertise at 3, 6, 10, a feat such as Skilled) are on their level page, the class skills being already known; a class taken for the first time on a level page (multiclass) offers its level-1 grants (multiclass skill, tools) on that level page, since the thematic pages only read the race, the starting class and the background.
+- **Ability scores page**: the allocation table keeps its base / bonus / total columns, the bonus column being titled « Bonus de race » (decision 2026-11-30: no source list under the ability names). The bonus is always shown, even before a base score is entered: it is read from the state path named by the allocation field `config.bonusPath` (D&D 5e: `abilityBonuses`), else total − base. The ability choice cards (half-elf, variant human: « Caractéristiques (+1 chacune) ») come first, above the allocation table (decision 2026-11-30).
+- **Breakdowns**: ruleset `breakdowns[]` (`{ id, path }`) make the engine record which selected entry or grant choice wrote under `path` (skills, proficiencies, languages): they feed the sources of the Skills page and the « Déjà acquis » locks. A grant choice is labelled by its owner and the grant label, or by its owner and the level page (« +2 à une caractéristique · Niveau 4 »).
+- **Skills page**: every skill of the catalog (entry type from the field config, never a list in the client) as a sheet row (icon, label, mastery pastille) with its sources on the same line as the label (muted, truncated, full text as title) so every row keeps the same height; above them the skill choice grants (counters, pastilles); a skill already acquired from another source is locked in the choice cards. Read-only recap (decision 2026-12-06, the list looked editable): titled « Récapitulatif de tes compétences » with « Lecture seule : tes choix se font dans les cartes ci-dessus. » under the title (field `help`); a skill not mastered shows its icon and name muted and the **empty sheet pastille**, like every unmastered skill of the app (decision 2026-12-07, replacing the hidden pastille of 2026-12-06: consistency with the sheet wins; the read-only sentence and the absence of hover, pointer and focus keep it from reading as a radio button), read « non maîtrisée » by screen readers; a mastered skill shows its name, its sources and its blue pastille (mastery level read); no row has a hover, a pointer cursor or a focus stop other than its skill help button (FR-character-field-help, decision 2026-12-09).
+- **Expertise** (decision 2026-12-01): the Bard (levels 3 and 10) and Rogue (levels 1 and 6) Expertise grants only offer skills the character already masters (proficiency, from any source: class, race, background, feat, a choice made earlier on the page); a skill not mastered is not offered. Thieves' tools, listed by the Rogue grants, are a tool and not a skill entry, so they are not offered (expertise on tools is not handled by the builder). Grants that give proficiency and expertise together (Knowledge Domain, « Bénédictions du savoir ») are unchanged.
+- **Equipment page** (decision 2026-12-01): the « Pack d'équipement de classe » field offers, for the starting class, « Pack A » (the first option of every equipment line), « Pack B » (the second option) and « Choix manuel » (every line as a choice card, the third options included), in that order, « Pack A » being the default suggestion. Packs A and B are `equipment-pack` entries whose lines are `give` grants; their contents are listed under the option label (`config.optionHint` on a translated `data.contents`, « Cotte de mailles · Une arme de guerre et un bouclier · … »), a line with one option being in both packs. The sub-choices of a given item stay choice cards (e.g. which martial weapon). Changing pack drops the line choices of the previous one (« answer-dropped »). **Weapon choices** (decision 2026-12-05, a beginner cannot compare weapons from their names): each weapon option card shows, under its name, its damage and attack computed for the character as the sheet attack does (same ability: DEX for a ranged weapon, the better of STR and DEX for a finesse weapon, STR otherwise; damage bonus = that modifier, shown only when non-zero; attack bonus = proficiency bonus + that modifier), e.g. « 1d8 + 3 · Tranchant · +5 au toucher »; a versatile weapon adds its two-handed damage (« 1d8 + 3 · 1d10 + 3 à deux mains · … »); a weapon without damage (net) shows no line; without ability scores yet, modifiers are those of a score of 10. Its details popover (« ? ») lists its damage, damage type, kind (melee / ranged) and properties, translated (« Finesse, Légère, Lancer (6 m/18 m) »), ranges in the user's distance unit (FR-distance-unit-conversion); weight is not shown (no weight unit conversion). Engine primitive: a select or `grantedChoices` field may declare `config.optionSummaries[]` `{ types?, values?, texts[] }`: for an option of these types, the `values` (JSON Logic, evaluated in order with `option` and the previous values as `values`) feed the first `texts[]` item whose `when` passes (translated text with `{var:path}` and `{label:path}` tokens, the latter giving the catalog label of the key found at that path); the result is the option summary line. Validated on write (expressions with the `values` root, translated texts).
+- **Tools and languages page** (« Outils et langues », decision 2026-11-30: no « Déjà acquis » card): the tool and language choice grants grouped, the known ones locked (« Déjà acquis : … »); the page is hidden when there is nothing to choose.
+- **Overview** page (« Aperçu »): the `entryOverview` field reads the race, class and background fields (`fromFields`), one block per chosen entry (subrace with its race), each with its facts shown in `overview` and its « Capacités et traits » up to the target level (`config.level`).
+- **Ability scores**: methods point buy (27 points, scores 8–15 before racial bonuses), standard array (15, 14, 13, 12, 10, 8) and dice roll; the result stays editable.
+- **No virtual dice**: Chariot never rolls dice. Whenever a rule asks for a roll (4d6-drop-lowest ability scores, hit points at level-up, starting gold), the player rolls physical dice and **enters the result**; the builder only explains the roll to make and, when relevant, suggests the fixed alternative (e.g. average hit points).
+- **Level-up**: hit points (level 1: max hit die + CON modifier; next levels: the player chooses, the average `die / 2 + 1 + CON` is suggested), new class features, subclass at the level defined by the class, Ability Score Improvement at the class levels (+2 to one score, +1 to two scores, or a feat), new spells. **Ability choices of a level page** (decision 2026-12-05, to choose an improvement knowing the current scores): each ability option card of the level choices (ASI +2 / +1 +1, a feat raising an ability of your choice) shows under its name the score before this level page and its modifier, « 14 (+2) » (score from the base scores and every bonus of the previous pages, never from later level pages; modifier as on the sheet and the Ability scores page); a chosen card also shows the score and modifier with this page's choices, « 14 (+2) → 16 (+3) », the arrow read « passe à » by screen readers. The race ability choices (half-elf, on the Ability scores page) show nothing: the scores table beside them already shows totals and modifiers. Engine primitives for `config.optionSummaries`: `option.chosen` (the option is chosen in this field or grant) and the `before` root (formulas as they were before the page).
+- **Level gains** (decision 2026-12-01): every level page starts with the class taking the level (`levelClass`), then its choices (subclass, ASI, spells… and the sub-choices they unlock), and ends with a `levelGains` field reading them (decision 2026-12-08: every choice first, the summary last; the class is pre-filled, so the gains of the offered class show at once and follow any change), with the progression facts « Bonus de maîtrise » (`bonus`, shown only when it rises: levels 5, 9, 13, 17), « Dé de vie » (`die`, the hit die of the class gaining the level) and « Niveau de sort maximal » (`value`, only when the class reaches a new spell level). Values that scale without a new feature (sneak attack dice, rages, ki points…) are not in the catalog and are not shown (later stage: class progression tables).
+- **Choices page order** (decision 2026-12-05): Race, then right under it the race choices (subrace, draconic ancestry: `raceChoices`, a `grantedChoices` field on `race`), then « Classes et niveaux », Background and the other choices they give (subclass, dragon ancestor: `identityChoices`). A race without such a choice shows no empty card; changing the race drops its subrace choice (warning, see Edge lot A).
+- **Multiclass in creation** (decision 2026-11-30, replacing the single class of the Choices page):
+  - Choices page, one « Classes et niveaux » card (decision 2026-12-01, replacing the « Classe et niveau » card and the optional « Deuxième classe » card): every class as a **checkbox** option card, each showing its **recommended abilities** under its label (« Caractéristique conseillée : Dextérité », « Caractéristiques conseillées : Force ou Dextérité », translated `data.recommendedAbilities`, from its primary abilities), shown whether the class is checked or not (decision 2026-12-05, replacing the multiclass prerequisite on the card: a class never requires a score, the PHB prerequisite only matters for a second class and is a warning on the Ability scores and level pages), at most two checked (once two are checked the others are disabled, unchecking stays possible). The **first class checked is the starting class** (said by the card description, no badge, decision 2026-12-01); under the list, **on one row**: the number of levels of each checked class, labelled with the class name, starting class first (1–20 for the starting class, starts at 1, 1–19 for the second, no suggestion line), then the computed total level. Unchecking the starting class makes the second class (with its levels) the starting class. The character level is computed (« Niveau total : 5 », at most 20, error beyond) and drives the level pages, which never go beyond level 20 even while the total is in error (decision 2026-12-01).
+  - The second class chosen on Choices is a plan: its effects only apply through the levels taken in it on the level pages (no double application); the Overview shows a block for it, with its features up to its own number of levels (`entryOverview` `config.levelByField`: a level expression per source field, the starting class using its own levels).
+  - Level pages: the class of each level is pre-filled in order (the starting class levels, then the second class levels) and stays editable. Offered classes (decision 2026-12-01): with two classes already taken or planned, **only those two**; with a single class, that class (to raise it) and every other class (to add it). **« Multiclasser à ce niveau »** (decision 2026-12-06, replacing every other class selectable by default: a beginner must not add a class by mistake): with a single class and no second class planned on Choices, the level page shows above the class list a checkbox « Multiclasser à ce niveau », unchecked by default; unchecked, every other class stays listed but **disabled**, its card saying why (« Coche « Multiclasser à ce niveau » pour prendre une autre classe », read by screen readers), only the current class can take the level; checked, the other classes become selectable (with their multiclass advice warning below). Unchecking after choosing another class gives the level back to the current class (the other class answer and its page choices are dropped with the usual « answer-dropped » warnings). The checkbox is not shown when two classes are taken or planned; it is a page answer (one per level page), never in the summary. Every offered class shows its recommended abilities, like the Choices page (« Caractéristique conseillée : Sagesse »). A new class whose **own** multiclass prerequisite is not met stays selectable and its card keeps the same recommended abilities hint as every other class. No multiclass prerequisite is ever shown, on the card or on the field (decision 2026-12-10, ticket #1537, replacing the field warning « Druide : 13 en Sagesse conseillé pour multiclasser » of 2026-12-08): the recommended abilities are the only guidance.
+  - Ability scores page: no multiclass prerequisite warning (decision 2026-12-10, ticket #1537, replacing the warning of 2026-12-01 naming each class): the PHB prerequisites are neither enforced nor reminded by the builder.
+  - Data: each class entry carries its prerequisite advice (translated `data.multiclassPrerequisite`, « 13 en Dextérité conseillé pour multiclasser », never « Nécessite ») and its recommended abilities text (translated `data.recommendedAbilities`, the `optionHint` of the class field); engine and API primitives: a step card `selectSlots` (ordered slots `{ select, fields }`: the slot selects, which share the options of the first one, are shown as one checkbox list filled in slot order; the fields of each filled slot, labelled with the chosen option, share one row with the other card fields; unchecking shifts the next slots' answers up), a select whose choice applies no effect (`config.noEffects`), options shown disabled instead of hidden (`optionsEnabled`, with `config.disabledReason`, a data path of the option giving the text; with `config.optionsEnabledSeverity: "warning"` they stay selectable, the reason shown as a warning, and choosing one raises a warning), a field `validationMessage` (translated) and `config.validationSeverity: "warning"` (a failed `validation` warns instead of blocking). Decision 2026-12-06: a `checkbox` field type (boolean answer, `default` false unless declared, a real labelled checkbox, never in the summary) and select options locked by `config.selectableWhen` (JSON Logic with `option`; a failing option is disabled whatever `optionsEnabledSeverity`, its reason the translated `config.unselectableReason`).
+  - Level-up of an existing character from its sheet stays out of the UI for now.
+- **Multiclass**: at most two classes (FR-character-general-bento-layout); the PHB asks 13 in the primary abilities of both classes for a second class: the builder neither warns nor blocks (decision 2026-12-10, replacing the warning of 2026-12-01). The starting class has no prerequisite.
+- **Level-page spells** (decision 2026-12-01): a spell choice (new spells, new cantrips, feat spells) is shown on a level page only when it has at least one spell to choose (never « 0 / 0 »); same on the Spells page, which is not shown at all when none of its spell choices has a spell to choose (decision 2026-12-10, ticket #1537: a Paladin or Ranger 1 has spellcasting but nothing to pick at level 1, so no empty Spells page).
+  - Tests: Nominal: a Wizard 1 sees the Spells page with cantrips and spells. Edge: a Paladin 1 and a Ranger 1 have no Spells page; a Paladin 2 gets its spells on the Niveau 2 page, all of them new (a level without spell slot prepares no spell: Charisme 14 gives 3 spells, not 3 − 1). Failure: a Fighter 1 (no spellcasting) has no Spells page.
+- **Projection to the Player sheet** (FR-character-universal-fields, FR-character-general-bento-layout):
+  - race, subrace, background (`profile.history`), subclass, languages and proficiencies (`armors`, `weapons`, `tools`) are written as **labels in the user's locale** at creation time, like the rest of the sheet;
+  - class name, level, hit die and remaining hit dice go to `class[]`; global level and minimum XP to `progression`;
+  - ability scores, saving throw proficiencies (`masteriesAbility`), skill masteries (`masteries`: 1 half, 2 proficient, 3 expertise), proficiency bonus, passive perception, speeds, size and senses go to `stats`;
+  - racial traits, class and subclass features and feats go to `abilities[]` with their description and, when limited, their counter and short/long rest reset;
+  - the chosen equipment pack is written to `treasure.equipment`, its weapons are suggested as attack `actions[]`;
+  - spellcasting classes get a `spellcasting[]` entry (class, ability, save DC, attack bonus, slots by level) holding the chosen spells (engine stage 4);
+  - player alignments only (no « Unaligned » nor « Any … »).
+
+### Seed import
+- The command `npm run ruleset:import` (adventure service) loads every seed folder of `src/seeder/rulesets/` into `rulesets` and `ruleset_entries`. Options: `--key=<key>` to import one ruleset, `--dry-run` to validate without writing.
+- The seed JSON files are build assets (`nest-cli.json`), so the command also runs in the integration and production images, which hold only `dist/` (no npm, no ts-node): the image puts the `ruleset-import` command on its `PATH` (`docker exec <adventure-container> ruleset-import [--dry-run] [--key=<key>]`, no repository checkout needed); from a repository checkout, `make ruleset-import ENV=<dev|integ|prod> [ARGS="--dry-run"]`. It is run after each deployment that changes a seed.
+- Before writing, the seed is checked with the same DTO and integrity rules as the admin API (plus parents and grant targets); an invalid seed writes nothing and the command exits with an error.
+- Each imported ruleset stores a content hash. For a seed (`key`, `version`):
+  - not in the database: it is created, its entries inserted, then it is published and the previously published version of the key is archived;
+  - already in the database with the same content: nothing is written (idempotent);
+  - already in the database with a different content: the import fails, asking to raise `version` in the seed (a published version is never modified);
+  - a higher version of the key already exists: the import fails (no downgrade).
+- If a write fails midway, the draft and its entries are removed so no partial ruleset remains.
+- Integration and production imports are run manually; no deployment hook runs it automatically.
+
+**Prohibitions**:
+- Hardcoding races, classes, features or builder steps in the services or clients.
+- Storing executable code in a ruleset or an entry.
+- Modifying a `published` ruleset or its entries in place.
+- Exposing `draft` or `archived` rulesets to non-admin users.
+- Allowing non-admin users to write rulesets or entries.
+
+**Tests**:
+- Nominal: an admin creates a draft ruleset with one step and one field, adds a `race` entry with an effect and a grant, publishes it; an authenticated user reads it by `key` and lists its `race` entries.
+- Nominal: a new version is created from a published ruleset as a draft; the published version stays unchanged and still served.
+- Edge: two drafts of the same `key`; publishing the second archives the first published version so only one stays `published`.
+- Edge: entries list filtered by `type` + `parentKey` returns only the matching subraces; pagination respects the limit.
+- Edge: translated labels with only `en` are accepted; with `fr`, `en` and `es` are accepted.
+- Failure: translated labels without `en`, or with an unknown locale key (e.g. `de`), are rejected.
+- Failure: a non-admin user calling a write endpoint gets 403.
+- Failure: a non-admin user reading a draft ruleset gets 404.
+- Failure: updating a published ruleset or one of its entries is rejected.
+- Failure: invalid JSON Logic, unknown operator, duplicate step/field id, unresolved field reference or unresolved `parentKey` is rejected by validation.
+- Failure: duplicate (`key`, `version`) or duplicate (`rulesetId`, `type`, `key`) is rejected.
+- Failure: a formula cycle, a reserved id used as field id, or a missing type-specific config is rejected.
+- Nominal (seed): the `dnd5e-2014` files import as one published ruleset; every expression and reference passes the integrity checks; the 13 Chariot classes are present.
+- Edge (seed): a level-5 Fighter creation goes through the level-up pages 2–5 (subclass at 3, ASI at 4); a second class without 13 in its primary ability is refused.
+- Edge: a suggested value (hit points, passive perception) changed by the player is kept; a non-`locked` computed field is editable.
+- Edge: a spell can be added from the Codex or manually in the same `spellSelect` field.
+- Edge: the dice-roll method only asks for the six results rolled by the player; no value is generated by the application.
+- Nominal (import): an empty database gets the current `dnd5e-2014` version published with all its entries; a database holding an older version gets the current one published and the older one archived.
+- Edge (import): a second run with the same seed writes nothing; `--dry-run` validates without writing; a seed with a higher version publishes it and archives the previous one.
+- Failure (import): same version with a different content, a higher version already in the database, or an invalid seed fails without writing; a failed entry insertion removes the draft.
+
+**References**:
+- `services/adventure/api/src/common/constants/game-system.constant.ts`
+- `services/adventure/api/src/common/decorators/is-admin.decorator.ts`
+- `services/web/client/src/i18n/request.ts` (supported locales)
+- `services/adventure/api/src/resources/ruleset/` (module, schemas, DTOs, services, controller)
+- `services/adventure/api/src/resources/ruleset/validation/` (JSON Logic analysis, integrity checks)
+- `services/adventure/api/src/seeder/rulesets/dnd5e-2014/` (seed files and engine conventions README)
+- `services/adventure/api/src/seeder/rulesets/dnd5e-2014.seed.spec.ts` (seed integrity tests)
+- `services/adventure/api/src/seeder/rulesets/import-rulesets.ts`, `ruleset-import.service.ts`, `ruleset-seed.loader.ts` (import command)
+- `services/web/client/src/lib/rulesetEngine/` (generic builder evaluation engine)
+- `services/web/client/src/components/characterBuilder/fields/LevelGainsField.tsx` (level gains card)
+- `services/web/client/src/components/characterBuilder/`, `src/hooks/useCharacterBuilder.ts`, `src/lib/characterBuilder/`, `src/services/RulesetService.ts` (web builder UI)
+- `services/web/client/src/app/[locale]/characters/new/builder/page.tsx`, `src/app/[locale]/campaigns/[idCampaign]/groups/[idGroup]/characters/new/builder/page.tsx` (builder routes)
+- `services/web/client/src/components/character/tabContents/magic/CodexSpellSearchDialog.tsx` (`initialClasses` / `initialLevel` pre-filters), `.../magic/form/SpellEditForm.tsx` (manual spell fields)
+- `services/web/client/src/lib/__tests__/rulesetEngine.test.ts`, `rulesetEngineEffects.test.ts`, `rulesetEngineDeclarations.test.ts`, `rulesetEngineFixture.ts` (engine tests on a synthetic ruleset), `rulesetEngineDnd5eSeed.test.ts` (engine on the real seed)
+
+---
+
+## FR-security-internal-routes: Internal Service-to-Service Routes Restricted to the Internal Network
+
+**Rule**: Routes reserved for service-to-service calls (any path containing an `internal` segment, protected by `InternalGuard` and the `x-internal-service-secret` header) MUST only be reachable from the internal network. The public gateway is a second line of defence on top of the inter-service secret: it never exposes these routes and never relays the secret header.
+
+**Context**: internal routes exist on **adventure only**, which has no public Traefik router. Every backend (payment, media, session) reaches it directly through their internal URLs (`ADVENTURE_SERVICE_URL`, `ADVENTURE_INTERNAL_URL`, …), never through the gateway. The gateway proxied `/api/*`, `/payment/*`, `/session/*`, `/api/media/*` verbatim, so `/api/user/internal/tokens` was reachable from the Internet and protected by the secret alone.
+
+**Requirements**:
+
+### Gateway
+- The gateway MUST answer `404 Not Found` (without contacting any backend) to any request whose path contains a segment equal to `internal`, whatever the HTTP method and the proxied prefix.
+- The segment check MUST be performed on the path only (query string ignored), after percent-decoding each segment, case-insensitively (`/api/user/INTERNAL/tokens`, `/api/user/%69nternal/tokens` are blocked). A segment that merely contains the word (`/api/internals`, `/api/international`) is not blocked.
+- The gateway MUST strip the `x-internal-service-secret` request header before forwarding any request to a backend.
+
+### Services exposed directly by Traefik
+- payment and session are published on their own public hosts (`PAYMENT_HOST`, `SESSION_HOST`), bypassing the gateway. They MUST NOT expose any `internal` route (decision 2026-12-02: the unused `POST /payments/internal/complete` was removed; payments are recorded by the Stripe webhook flow only).
+- A new service-to-service route MUST live on a service without a public router, or the exposure MUST be closed at the Traefik level first.
+
+### InternalGuard (adventure)
+- The guard MUST compare the received secret with `INTERNAL_SERVICE_SECRET` in constant time (`crypto.timingSafeEqual` on equal-length digests), never with `===` / `!==`.
+- The guard MUST reject with `403` when the expected secret is not configured (empty), when the header is missing, is not a single string (repeated header), or does not match.
+
+### Internal token credit (`POST /user/internal/tokens`, adventure)
+- The body MUST be validated by a DTO: `userId` required non-empty string; `amount` required integer, strictly positive. No upper bound is enforced (decision 2026-12-02): the amount is computed by the payment service from Stripe data.
+- Unknown body properties MUST be stripped; an invalid body MUST be rejected with `400` before any balance change.
+- The ledger behaviour (balance + history entry) stays owned by FR-user-balance-history.
+
+**Prohibitions**:
+- Proxying any `internal` path through the gateway.
+- Forwarding a client-supplied `x-internal-service-secret` header to a backend.
+- Comparing the inter-service secret with a non-constant-time comparison.
+- Crediting tokens with a missing user or a zero / negative / decimal / non-numeric amount.
+
+**Tests**:
+- Gateway nominal: `GET /api/user/me` is still forwarded; `x-internal-service-secret` is absent from the forwarded headers while other headers (authorization, user-agent) are kept.
+- Payment: `POST /payments/internal/complete` no longer exists (404); no controller of payment or session declares an `internal` route.
+- Gateway edge: `/api/user/internal/tokens`, `/payment/payments/internal/complete`, `/api/characters/internal/x/owner`, `/session/internal/x`, uppercase and percent-encoded variants → 404 and the backend is never called; `/api/internals` and `?q=internal` are not blocked.
+- Guard nominal: matching secret → allowed.
+- Guard failure: missing header, wrong secret, secret of a different length, array header, unconfigured secret → 403.
+- Token credit nominal: valid `{ userId, amount: 10 }` → tokens credited.
+- Token credit failure: missing `userId`, `amount` 0, negative, decimal, string → 400, `addTokens` not called.
+
+**References**:
+- `services/gateway/api/src/proxy/proxy.controller.ts`
+- `services/gateway/api/src/proxy/proxy.service.ts`
+- `services/adventure/api/src/common/guards/internal.guard.ts`
+- `services/payment/api/src/resources/payment/payment.controller.ts`
+- `services/adventure/api/src/resources/user/user.controller.ts`
+- `docs/functional-rules.md` — FR-user-balance-history, FR-stripe-checkout, FR-media-service, FR-user-public-profile-read-access
+
+---
+
+## FR-character-level-up-draft: Level-Up Draft Prepared With the Builder
+
+**Rule**: The owner of a player character MUST be able to prepare the next level with the builder in `levelUp` mode as a **draft** that changes nothing on the sheet, and MUST apply it only when they choose; applying adds the gains of that level to the current sheet without overwriting what was edited by hand.
+
+**Scope**:
+- Delivers the level-up mode of the web builder and the storing of builder choices on `Player`, both left out by **FR-ruleset-character-builder** (engine `levelUp` mode, « Builder engine »).
+- Manual editing of the sheet (**FR-character-detail-view**) is unchanged and stays immediate; there is no manual draft (decision 2026-12-08).
+- Re-running the whole creation builder on an existing character is out of scope (decision 2026-12-08).
+- Out of scope (later): undoing an applied level, XP tracking and thresholds, GM milestone leveling, GM approval, rebuilding the choices of previous levels (subclass, feats, ASI) for a character without stored answers.
+- Player characters only; NPCs have no level-up entry.
+
+### Stored builder choices
+- Creating a character with the builder (« Continue », **FR-ruleset-character-builder** « End of the builder ») MUST store on the `Player`, next to `rulesetId`, the builder answers and the level they cover.
+- Applying a level-up MUST replace them with the answers of the new level, so the next level-up replays the full history.
+- These answers are only builder input: editing the sheet by hand never changes them, and the sheet stays the source of truth for displayed values.
+- The answers are not returned with the character (sheet reads, session payloads, PDF export): only the owner reads them, with the draft. The sheet exposes only the level they cover (`builderLevel`).
+- Duplicating a character (**FR-character-duplicate**) copies the stored answers, never the draft; when the answers cannot be read (not the owner), the copy has none.
+
+### Entry point (split button)
+- In read mode, the sheet footer « Modifier » button becomes a split button (`components/ui/button-group.tsx`, docs/design.md §5.4): the main part keeps the current behavior; an arrow part opens a menu.
+- The arrow part is shown only to the character owner, for a Player; a GM editing a foreign sheet (`canEditAsGm`) keeps the single « Modifier » button.
+- Menu items:
+  - without draft: « Préparer le niveau {n+1} » (opens the builder in `levelUp` mode);
+  - with draft: « Modifier le niveau {n+1} » (reopens the draft in the builder; renamed from « Reprendre », decision 2026-12-08), « Valider le niveau {n+1} » (opens the preview), « Supprimer le brouillon » (destructive, `ConfirmDialog`).
+- Each menu item has a leading icon: prepare = rising arrow, resume = pen, validate = check, delete = bin. The arrow points up while the menu is closed (the menu opens above the footer bar) and down while it is shown (decision 2026-12-08).
+- When a draft exists, the arrow part shows no visual indicator (decision 2026-12-08); only its accessible name says so (« Plus d'options de modification, brouillon du niveau {n+1} prêt »), the menu items showing the draft once opened.
+- The menu offers the global level of the sheet + 1. The level-up items are disabled, with a visible reason in the menu, while the status loads or fails.
+- At the maximum level of the ruleset (20), no level-up is offered: no level-up item at all, not even disabled; only a leftover draft can still be deleted, and without one the arrow part is not shown (decision 2026-12-08).
+- A character without stored answers, or whose level was edited by hand since, can level up too (decision 2026-12-08, replacing « Personnage créé sans l'assistant » / « Niveau modifié à la main »): see « Character without stored answers ».
+
+### Character without stored answers
+- When the character has no stored answers, or its level differs from the level they cover, the builder rebuilds base answers **from the sheet** through the `data.sheetImport` declaration of the ruleset (data, no game rule in code):
+  - `fields[]`: `{ field, from, types?, dataKey?, required? }`: the sheet value at `from` (e.g. `profile.race`, `class.0.name`, `class.0.level`) becomes the answer of `field`; with `types` it is matched against the catalog entries of these types by key, label in any locale or `data[dataKey]` (case and spaces ignored); without `types` it is taken as a number;
+  - `abilities`: `{ field, from, method }`: the sheet scores at `from` become the base scores of the `abilityAllocation` field, minus the bonuses the ruleset adds (racial…), so the projected scores equal the sheet.
+- Choices of previous levels (subclass, feats, ASI, skills) are not rebuilt: the sheet already holds them and the gains are computed against it.
+- Only the fields declared `required` block (in `dnd5e-2014`: the classes and their levels, decision 2026-12-08): a required sheet value that matches no entry (homebrew class) makes the level-up unavailable in the builder with « {value} n'existe pas dans les règles de création » and a link back to the sheet.
+- Any other unmatched value (homebrew race, sub-race, background, subclass) is **ignored**: its field is left unanswered and the level-up goes on with the gains of the class; gains that depend on an ignored value (racial or subclass features of the new level) are not offered.
+- Whenever the base comes from the sheet, the builder (and the menu preview) shows an information notice: the character was created without the builder or edited with data Chariot does not handle, so some values of the new level may be uncertain and should be checked on the sheet; ignored values are listed when there are any, each with what it is, named after the catalog type of its field (« Non reconnus par les règles, ignorés : Race : Forgelier ; Historique : Idiot du village »).
+- The draft stores the base answers it was built on, so preview and validation use the same base even after hand edits. Once validated, the merged answers and the new level are stored: the character then levels up like a builder character.
+
+### Builder in level-up mode
+- Routes: `/characters/{id}/level-up` in Player space, `/campaigns/{id}/groups/{idGroup}/characters/{characterId}/level-up` in a group.
+- It runs the engine on the character `rulesetId` with `mode: levelUp`, `currentLevel` = the level covered by the stored answers and the stored answers, so only the pages of the next level are shown (class gaining the level, its choices, hit points entered by the player, no virtual dice). Target level is limited to `currentLevel + 1`.
+- The summary offers « Enregistrer le brouillon » (stores the draft, back to the sheet) and « Valider le niveau {n+1} ». On a phone the footer stays on one line: « Annuler », « Précédent » and « Enregistrer le brouillon » are icon-only (cross, arrow, draft = the pen-on-file icon of « Modifier le niveau », for consistency; their labels kept as accessible names) and « Valider le niveau {n+1} » keeps its label (decision 2026-12-08). In the builder the summary is the recap, so validating opens a **simple confirmation without recap** (« Valider le niveau {n+1} ? La fiche sera mise à jour. »), then stores the draft and applies it at once, and goes back to the sheet with a success message; on failure the builder stays open with the error, the draft being saved (decision 2026-12-08). « Cancel » keeps the previous draft if any.
+- Pages, breadcrumb, fields, validation and accessibility are those of **FR-ruleset-character-builder** « Web builder UI ».
+
+### Draft
+- At most one draft per character, for the next level only, stored server-side (available on every device of the owner): answers of the new level, its base level, the ruleset version it was built on.
+- The draft MUST NOT change the sheet, and MUST NOT be returned to anyone but the owner: not to the GM, not in session payloads or sheet sync (**FR-session-combat-sync**), not in the PDF export (**FR-character-sheet-pdf-export**), not used by a long rest (**FR-character-long-rest**).
+- Editing the sheet by hand keeps the draft valid while the level is unchanged.
+- The draft is **stale** when the character level changed since it was built; a stale draft can be neither resumed nor applied, only deleted (decision 2026-12-08).
+- « Valider le niveau » from the menu (an existing draft) opens the detailed preview below.
+- When the published ruleset changed and the draft no longer fills the level pages, the preview does not apply it and offers « Modifier le niveau » instead; the builder replays its answers on the current ruleset, dropped answers being signalled like in creation.
+
+### Applying
+- « Valider le niveau {n+1} » opens a preview dialog listing what will change on the sheet (level and class level, hit points max and current, proficiency bonus, hit dice, ability scores, new features, proficiencies and spells), each as « before → after » or « + added ».
+- Applying computes the gains as the difference between the projection of the stored answers and the projection with the draft, and adds them to the current sheet:
+  - numeric values are incremented (hit points max and current hit points by the hit points gained, class level and `progression.level` by 1, hit dice);
+  - values replaced by the level (proficiency bonus, an ability score raised by an ASI) are written only when the sheet still holds the value the projection expected before the level; otherwise the preview flags the field and keeps the hand-edited value;
+  - added entries (features, proficiencies, spells) are appended, never duplicated (same name already on the sheet is skipped and flagged);
+  - nothing that is not part of the gains is changed.
+- Sheet update, stored answers update and draft removal MUST happen in one save: on failure the sheet, the answers and the draft are unchanged and an error is shown with retry.
+- During a session, the applied sheet is synchronized like any sheet save (**FR-session-combat-sync**); the draft itself never is.
+
+**Prohibitions**:
+- MUST NOT write the projected sheet as absolute values over the current sheet.
+- MUST NOT roll dice for the player.
+- MUST NOT apply a stale draft or a draft of a level other than `currentLevel + 1`.
+
+**Tests**:
+- Nominal: a level-4 Fighter created with the builder prepares level 5 from the arrow menu, saves the draft; the sheet still shows level 4; « Valider le niveau 5 » previews and applies: level 5, class level 5, hit points max and current increased by the entered value, Extra Attack added; the draft is gone and the menu offers « Préparer le niveau 6 ».
+- Nominal (draft on another device): the draft saved on one browser is offered as « Modifier le niveau 5 » on another.
+- Edge (hand edits): the player renamed a feature and set a homebrew hit point maximum after creation; applying adds the gained hit points to the homebrew value and keeps the renamed feature.
+- Edge (ASI conflict): the sheet DEX was edited by hand to a value the projection did not expect; the preview flags DEX and applying keeps the hand-edited value.
+- Edge (stale): the player changes the level by hand while a draft exists; « Modifier le niveau » and « Valider le niveau » are disabled with « Brouillon périmé », « Supprimer le brouillon » stays available; applying is refused by the API (conflict) and changes nothing.
+- Nominal (without stored answers): a level-3 Hill Dwarf Fighter created by hand prepares level 4: the builder rebuilds race, class, level and scores from the sheet and shows only the level-4 page; validating stores the answers and level 4.
+- Edge (scores): a sheet CON of 16 for a Hill Dwarf (+2 racial) is rebuilt as a base of 14, so the projected CON stays 16 and no score is flagged.
+- Edge (homebrew data): a level-4 Warforged Bard (race « Forgelier », background « Idiot du village ») prepares level 5: the race and background are ignored and listed in the uncertainty notice, the class gains are offered.
+- Failure (homebrew class): a sheet whose class matches no entry shows « … n'existe pas dans les règles de création » in the builder; nothing is saved.
+- Nominal (builder validation): « Valider le niveau 5 » on the summary asks a simple confirmation, then the sheet opens at level 5 without the detailed preview; from the menu, « Valider le niveau 5 » opens the detailed preview.
+- Race: the level changes between the preview and the save; the guarded update matches nothing, the sheet, answers and draft are unchanged.
+- Edge (duplicate): duplicating a builder character copies its answers, not its draft; a duplicate made by someone else than the owner has no answers.
+- Edge (multiclass): the level-up page offers a second class; applying adds a class entry at level 1 with its multiclass proficiencies only.
+- Edge (visibility): a GM opening the sheet sees a single « Modifier » button and no draft in the API response, session payload or PDF export.
+- Guard: an NPC shows no arrow; a level-20 character without draft shows a single « Modifier » button, with a leftover draft only « Supprimer le brouillon »; while the status loads, the items are disabled with « Vérification du niveau suivant… » and never show a wrong level.
+- Failure: the apply save fails; the sheet, the stored answers and the draft are unchanged and the error offers retry.
+- Accessibility: the arrow part has an accessible name, `aria-haspopup="menu"`, `aria-expanded`; the menu works with the keyboard; disabled items expose their reason; the preview dialog traps focus and returns it to the split button.
+
+**References**:
+- `services/web/client/src/components/character/CharacterDetailView.tsx`
+- `services/web/client/src/components/ui/button-group.tsx`
+- `services/web/client/src/hooks/useCharacterBuilder.ts`
+- `services/web/client/src/lib/characterBuilder/builderDraft.ts`
+- `services/web/client/src/components/character/levelUp/LevelUpEditButton.tsx`
+- `services/web/client/src/components/character/levelUp/LevelUpPreviewDialog.tsx`
+- `services/web/client/src/lib/characterBuilder/levelUpGains.ts`
+- `services/web/client/src/lib/characterBuilder/levelUpPreview.ts`
+- `services/web/client/src/services/LevelUpService.ts`
+- `services/adventure/api/src/resources/character/player/schemas/player.schema.ts`
+- `services/adventure/api/src/resources/character/player/level-up/level-up.service.ts`
+- `docs/functional-rules.md` — FR-ruleset-character-builder, FR-character-detail-view, FR-character-duplicate, FR-character-sheet-pdf-export, FR-character-long-rest, FR-session-combat-sync
+
+---
+
+## FR-character-builder-guest: Character Builder Without an Account (Guest Sheet)
+
+**Rule**: A visitor without an account MUST be able to create a player character with the builder, download it as a PDF and come back to it through the PDF QR code; the sheet is kept on the server as a **guest sheet** reachable by an unguessable link, until a signed-in user saves it to their account.
+
+**Scope**:
+- Complements **FR-ruleset-character-builder** (builder, its routes and its end) and **FR-character-sheet-pdf-export** (layout, theme picker, QR code). The builder engine, its pages and the Player PDF layout are unchanged.
+- Only the Player space builder route `/{locale}/characters/new/builder` is open without an account; it is reached by URL only, no new link on the welcome page or elsewhere (decision 2026-12-09). The campaign group builder route, the rest of the app and every other API stay restricted to signed-in users.
+- A signed-in user keeps the current end of the builder (« Continue » to the pre-filled Player form), with no PDF download on the summary (decision 2026-12-09).
+- Out of scope: level-up of a guest sheet (**FR-character-level-up-draft** applies once saved), editing the full sheet as a guest, guest NPCs, bot protection (Cloudflare captcha, later stage, decision 2026-12-09).
+- Closest rules considered: **FR-ruleset-character-builder** owns the builder but not a stored character outside an account; **FR-character-sheet-pdf-export** owns the PDF but not who can read the page its QR code opens; **FR-characters-without-group** and **FR-character-detail-view** own characters of an account. None owns a character without an owner, with its own lifecycle (create, update, claim), public access by link and API contract, hence a new rule.
+
+### Access without an account
+- On the guest routes (`/{locale}/characters/new/builder` and `/{locale}/characters/guest/{token}`), a visitor without a session MUST NOT be sent to the login page; signed-in users are recognized as usual (silent SSO check) and keep their account context.
+- The guest pages show a minimal shell: Chariot logo and a « Se connecter » action, no sidebar, no account data. Nothing from a previous user is shown (**FR-user-cache-isolation**). The logo is centered in the header, at the size of the app header logo, « Se connecter » on the right (decision 2026-12-11).
+- One icon per action on the guest pages (decision 2026-12-11): the login icon is kept for « Se connecter » only; « Modifier avec l'assistant » always shows the builder icon (the one of « PJ avec l'assistant »), with or without an account; « Enregistrer mon personnage » and « Enregistrer dans mes personnages » show the save icon, on the guest sheet page and on the builder summary.
+- The published rulesets and their catalog are readable without an account (read endpoints of **FR-ruleset-character-builder**, « Access »); drafts and archived versions stay admin-only.
+- The Codex read endpoints (spell search of lot B) stay available without an account.
+- The builder « Details » page disables the photo for a visitor without an account: the avatar block is replaced by a short note that a photo can be added once signed in. No media request is made.
+- Leaving the builder with « Cancel » without an account goes to the public home page `/{locale}` of the same site (**FR-public-site**; the welcome page needs an account).
+
+### End of the builder without an account
+- On the summary, a visitor without an account sees two actions in place of « Continue »:
+  - « Enregistrer mon personnage » (primary): opens the SSO (login, with access to account creation), then comes back to the builder summary with the progress restored; the signed-in user then follows the current flow (« Continue » → pre-filled Player form).
+  - « Télécharger en PDF » (secondary): opens the theme picker (**FR-character-sheet-pdf-export**), stores or updates the guest sheet, then generates and downloads the PDF of the projected sheet.
+- The visitor is told that the download stores the sheet online (decision 2026-12-09):
+  - before: the theme picker says that the sheet will be saved online and that the QR code of the PDF opens it;
+  - after a successful download: the summary shows a status message « Fiche enregistrée en ligne » with a « Voir ma fiche en ligne » link to the guest sheet page; it stays while the summary is shown and follows the same guest sheet on a new download.
+- The first download creates the guest sheet and keeps its link with the builder progress; a later download from the same progress (answers changed or not) **updates** the same guest sheet, so every PDF of that character has the same QR code.
+- A visitor who downloaded the PDF then signs in from the summary and saves the pre-filled form saves **that guest sheet** to the account, so the QR code of the PDF already downloaded leads to the character.
+- The PDF of a guest sheet follows the Player layout of **FR-character-sheet-pdf-export** (no avatar, no player name); its QR code and its link encode the guest sheet URL `{origin}/{locale}/characters/guest/{token}`. The file name follows the same pattern.
+- If storing the guest sheet fails, no PDF is generated (a PDF whose QR code leads nowhere is never produced); an error message offers to retry and the builder progress is kept.
+
+### Guest sheet
+- A guest sheet holds: the projected `Player` sheet, the `rulesetId` and the builder answers with the level they cover (like the stored choices of **FR-character-level-up-draft**), creation and update dates, and, once saved to an account, the `characterId` of the saved character.
+- Its `token` is random, at least 128 bits, URL-safe, the only way to reach it; it is never derived from data, never listed, never written in logs or analytics in clear. Only its hash is stored; the API receives it in a request header (`X-Guest-Token`), never in an API URL.
+- Unsaved guest sheets are kept for life: no expiry, no automatic deletion (decision 2026-12-09).
+- Anyone holding the link (the PDF) can read the guest sheet and download it again while it is not saved to an account. Changing it needs an account: the change ends by saving it to that account (decision 2026-12-09, replaces the editing without account of option a). Without an account, only the builder progress that created the guest sheet updates it (new download, same QR code).
+- The server validates a guest sheet like a `Player` creation (same schema and limits, payload size cap); an invalid or oversized sheet is refused and nothing is stored.
+
+### Anti-abuse (decision 2026-12-09, before public traffic)
+- Creating a guest sheet without an account requires a valid Cloudflare Turnstile token, verified by the API with the secret key before anything is stored; a missing, invalid or already used token is refused (`403`) and nothing is stored.
+- The widget runs in the PDF theme picker of the summary (« managed » mode, usually invisible); it is loaded only when the picker opens. Its failure shows the existing error with retry (no PDF, progress kept).
+- Updating an existing guest sheet (`PUT`) needs no new Turnstile token (it already holds a token).
+- Guest sheet creation and update are rate-limited per client IP (target: 10 creations and 60 updates per hour); beyond, the API answers `429` and the error with retry is shown.
+- Without a configured secret key (local development, tests), the Turnstile check is skipped; production MUST have it configured.
+
+### Guest sheet page (`/{locale}/characters/guest/{token}`)
+- Not saved yet: shows the sheet in read mode (as **FR-character-detail-view**, without edit controls, session or level-up actions), with:
+  - « Modifier avec l'assistant », shown with or without an account:
+    - without an account: opens the SSO (login, with access to account creation), then back on the guest sheet page continues as signed-in;
+    - signed-in: opens the Player space builder with the stored answers and ruleset, on the summary; « Continue » opens the pre-filled Player form, and saving it saves **this guest sheet** to the account (see below), so its QR code leads to the character; « Cancel » goes back to the guest sheet page, unchanged;
+  - « Télécharger en PDF »: theme picker then download, same QR code;
+  - « Enregistrer mon personnage » (visitor without an account) or « Enregistrer dans mes personnages » (signed-in user): saves it to the account (see below).
+  - On a phone (below `sm`, decision 2026-12-11) these actions stay on one line: « Modifier avec l'assistant » and « Télécharger en PDF » are icon-only (labels kept as accessible names), the save action keeps its label, cut with « … » if it does not fit. From `sm`, every button shows its label.
+- Saved to an account: the link redirects to `/{locale}/characters/{characterId}`; that page then follows the usual access rules (the owner sees the sheet, anybody else gets the usual not found or forbidden page). A guest link of a deleted character shows a « Cette fiche n'existe plus » page with a link to the welcome page.
+- Unknown or malformed token: a « Fiche introuvable » page; the API answers the same not found for both (no hint whether a token exists).
+
+### Saving a guest sheet to an account
+- « Enregistrer dans mes personnages » (signed-in, or right after the SSO round trip from the guest page) opens the existing Player creation form pre-filled with the guest sheet, like the builder « Continue » (Player space, no group).
+- Saving the form creates the `Player` with its `rulesetId` and stored builder answers (**FR-character-level-up-draft**), then marks the guest sheet as saved with the new `characterId`, in one guarded operation: a guest sheet is saved to an account at most once.
+- From then on, the guest sheet can no longer be changed through its link and its link redirects to the character (above).
+- Leaving the form without saving keeps the guest sheet unchanged and unsaved.
+
+**Prohibitions**:
+- Opening without an account any route or API other than the ones listed above (campaign builder, character pages, sidebar data, media upload, rulesets drafts).
+- Generating a guest PDF whose QR code does not point to a stored guest sheet.
+- Changing a guest sheet through its link once it is saved to an account, or saving it to two accounts.
+- Exposing the token outside the guest URL (logs, analytics, error reports in clear).
+
+**Tests**:
+- Nominal (download): without an account, the builder opens on `/fr/characters/new/builder` without login; « Télécharger en PDF » on the summary stores a guest sheet and downloads a PDF whose QR code and link encode `/fr/characters/guest/{token}`.
+- Edge (cancel): « Cancel » in the builder without an account goes to the public site; signed-in, « Cancel » in a builder reopened from a guest sheet goes back to that guest sheet, unchanged.
+- Nominal (informed): the theme picker of the summary says the sheet will be saved online; after the download the summary announces « Fiche enregistrée en ligne » with a link to `/fr/characters/guest/{token}`.
+- Nominal (comeback): opening the guest link without an account shows the sheet read-only; « Modifier avec l'assistant » opens the SSO; once signed in, it reopens the builder on the summary, then « Continue » and the form save this guest sheet to the account (the link now redirects to the character).
+- Guard (edit): without an account, « Modifier avec l'assistant » never opens the builder.
+- Nominal (save): a signed-in user opens a guest link, « Enregistrer dans mes personnages », saves the form; the `Player` is created with ruleset and answers, and the guest link now redirects to `/fr/characters/{characterId}`.
+- Nominal (login from summary): « Enregistrer mon personnage » on the summary returns after SSO to the summary with the progress, then « Continue » opens the pre-filled form.
+- Edge (signed-in builder): a signed-in user sees « Continue » only, no PDF action on the summary.
+- Nominal (phone footers): below `sm`, the guest summary shows « Annuler », « Précédent » and « PDF » (named « Télécharger en PDF ») on a first line, then « Enregistrer mon personnage » alone over the full width, each with its icon; the guest sheet page shows « Modifier avec l'assistant » and « Télécharger en PDF » as icons and the save action with its label, on one line.
+- Edge (photo): without an account the Details page shows the note in place of the avatar block; no media request is sent.
+- Nominal (icons and header): without an account, the guest sheet page shows the builder icon on « Modifier avec l'assistant » and the save icon on « Enregistrer mon personnage », the login icon only on « Se connecter »; the guest header centers the logo; edge: signed in, the same icons are used.
+- Edge (redirect): a saved guest link opened by another account or without an account ends on the usual not found / forbidden page of the character.
+- Race: two saves of the same guest sheet at once create a single character; the second gets an error and the guest link redirects to the first.
+- Guard: `PUT` on a saved guest sheet is refused; the campaign builder route and `/characters` still send a visitor to the login page; ruleset drafts are not readable without an account.
+- Failure: storing the guest sheet fails → no PDF is downloaded, an error with retry is shown and the progress is kept; an unknown token shows the not found page.
+- Failure (validation): an oversized or invalid sheet is refused by the server; nothing is stored.
+- Guard (anti-abuse): creating a guest sheet without a Turnstile token, or with an invalid one, is refused and nothing is stored; the 11th creation within an hour from the same IP gets `429`; an update with the guest token needs no Turnstile token.
+- Accessibility: the two summary actions and the guest page actions are reachable with the keyboard, have explicit accessible names; the photo note is read in place of the avatar block; errors are announced (status region).
+
+**References**:
+- `services/web/client/src/providers/KeycloakProvider.tsx`
+- `services/web/client/src/app/[locale]/characters/new/builder/page.tsx`
+- `services/web/client/src/app/[locale]/characters/guest/[token]/page.tsx`
+- `services/web/client/src/components/characterBuilder/`
+- `services/web/client/src/lib/characterSheetPdf/buildCharacterSheetPageUrl.ts`
+- `services/adventure/api/src/resources/ruleset/`
+- `services/web/client/src/components/guest/GuestCharacterView.tsx`, `src/components/layout/GuestShell.tsx`
+- `services/web/client/src/lib/guest/`, `src/services/GuestCharacterService.ts`
+- `services/adventure/api/src/resources/character/player/guest/` (guest sheet resource)
+- `services/adventure/api/src/common/decorators/optional-auth.decorator.ts` (ruleset reads without an account)
+- `docs/functional-rules.md` — FR-ruleset-character-builder, FR-character-sheet-pdf-export, FR-character-level-up-draft, FR-character-detail-view, FR-user-cache-isolation, FR-welcome-onboarding-fallbacks
+
+---
+
+## FR-public-site: Public Site, Single Domain and SEO of the Character Builder
+
+**Rule**: The public site (home, legal pages, character builder landing pages) is part of the web client and served on the single domain `https://chariot.tools`, rendered on the server, indexable, translated in `fr`, `en` and `es`, and leads first to the character builder without an account (**FR-character-builder-guest**).
+
+**Scope**: replaces the separate Landing Page repository (its rules FR-lp-* are carried over below and the repository is archived) and the `app.chariot.tools` domain. Complements **FR-character-builder-guest** (builder without an account), **FR-ruleset-character-builder** (pre-selection by URL), **FR-web-first-load-performance** (app routes), **FR-stripe-checkout** (packs). Closest rules considered: FR-welcome-onboarding-fallbacks (signed-in welcome page, not public), FR-character-builder-guest (builder and guest sheet only, no marketing or SEO pages), FR-i18n-navigation (internal links only); none owns public pages, domain or indexing. Out of scope: D&D 2024 rules, other languages, comparison pages naming a competitor (decision 2026-12-09: no offensive competition), a blog or guides maintained by hand (decision 2026-12-10: the site is refreshed by the app releases, not by editorial publishing).
+
+### Domain and routes
+- Every page is served on `https://chariot.tools`; `www.chariot.tools` and `app.chariot.tools` redirect with `301` to the same path on `chariot.tools` (query kept), so existing links and printed QR codes keep working.
+- The legacy domain redirect is done at the DNS provider edge (decision 2026-12-14): a Cloudflare dynamic Redirect Rule on the proxied `app` and `www` records (target `concat("https://chariot.tools", http.request.uri.path)`, query string preserved, status `301`). No application or Traefik router handles these hosts; their DNS records MUST stay proxied as long as the redirect is needed. Integration follows the same pattern: the former integration app host redirects to `https://integ.chariot.tools`.
+- Public routes (no account, no Keycloak at load): `/{locale}` (home), `/{locale}/TOU`, `/{locale}/TOS`, `/{locale}/privacyPolicy`, `/{locale}/legalNotice`, the builder landing pages (below), plus the guest routes of **FR-character-builder-guest**.
+- `/{locale}` is the public home page; signed-in users reach the app through `/{locale}/welcome` (Keycloak return, **FR-post-auth-navigation** unchanged) and through the home page action « Ouvrir Chariot ».
+- Every other route keeps its current access rules (login required).
+
+### Authentication on public pages
+- Public pages MUST NOT initialize Keycloak at load (neither `login-required` nor `check-sso`, **FR-web-first-load-performance**). Keycloak code is loaded only when the visitor uses « Se connecter » / « Créer mon compte ».
+- A non-sensitive hint cookie (`chariot_signed_in=1`, no token nor personal data, same lifetime as the SSO session, removed on logout) is set by the app after login; with it, the public header shows « Ouvrir Chariot » (link to `/{locale}/welcome`) in place of « Se connecter ». The hint never grants access: the app still authenticates normally.
+- Login started from a public page returns to `/{locale}/welcome`, except a pack purchase which returns to the checkout (below).
+- No flow of the app sends a signed-in user to `/{locale}` by accident: the app's error page « Accueil », the Keycloak return and the e-mail verification link (**FR-user-email-verification**, Link landing) land on `/{locale}/welcome`; a cancelled Stripe Checkout returns to the public home page. Only logout lands on `/{locale}` on purpose.
+
+### Home page (`/{locale}`)
+- Section order (carries FR-lp-conversion-flow over, builder first):
+  1. Hero: value proposition covering **all of Chariot**, not the builder alone: the `h1` speaks of the whole game (« Tout pour tes parties de D&D 5e »), the line under it names character sheets, initiative and combat, live sessions, for players and the GM, so a visitor who came for the GM tools (initiative, sessions) sees them at once (decision 2026-12-10, replaces « centred on the character sheet, main query in the `h1` »: the query « fiche de personnage D&D 5e » stays in the home `<title>` and is owned by the builder landing pages); **primary action « Créer ma fiche »** (opens the builder); secondary action « Créer mon compte gratuit »; no line of text under the actions (decision 2026-12-10, removes « Essaie l'assistant sans compte · Compte gratuit, ton premier Wheel est offert »). « Sans compte » is not the headline argument: the account is the goal (decision 2026-12-10, refines 2026-12-09, replaces FR-lp-primary-cta).
+  2. Credibility strip.
+  3. Key features, one section (decision 2026-12-10: merges the former « Encore plus avec un compte gratuit » cards and the showcase carousel, which repeated each other): a list of the key features, in this order: character builder, character sheets and statblocks, live sessions, combat and initiative, community library (decision 2026-12-10: the builder joins the list and its former « Une fiche D&D 5e complète en quelques minutes » section is removed; campaigns / groups / NPCs leave the list). They show as the same joined tab panel as the character sheet tabs in the app (one rounded frame, thin dividers, the selected tab filled with the feature's color, its label readable on it at 4.5:1 in dark: white on the violet tab, `on-accent` on the others, decision 2026-12-11; no number since the features are not steps, no icon) above the panel (decision 2026-12-10). Choosing one shows its screenshot in the decorative browser frame (address `https://chariot.tools`), with three key point cards (short title + one sentence, no icon): from `lg` the image is on the **left** and the cards stack on its **right**, below `lg` they come under it (decision 2026-12-11, replaces « cards left of the image »). The browser frame uses the Chariot colors (app surface tokens, never the stock Chrome palette) and keeps a few pixels of the Chariot background around the screenshot, which never touches the frame edges (decision 2026-12-11). Below `md` the screenshot shows the mobile app in a decorative phone frame instead of the browser frame (decision 2026-12-13: a desktop window around a phone screen does not look real): rounded body, camera island and a status bar (time, network, battery), all hidden from assistive technology, the screenshot keeping its alternative text; the phone is narrower than the section (at most about 18rem) and centred; the mobile screenshots are full phone screens, captured at a phone viewport (393×852), never cropped to another ratio. No icon tile on the public home page (decision 2026-12-10: colored icon tiles read as generated). The public site says « librairie communautaire » (« community library », « biblioteca comunitaria »), the name the app shows, never « Codex », which visitors do not understand (decision 2026-12-10). Public copy is written in plain sentences, without semicolons (decision 2026-12-10). Every key feature has a current French app screenshot, desktop and mobile, taken on demo data: the builder, a character sheet (General tab), the live session lobby (code, QR code, connected players), the initiative tracker during a combat, the community library monster search; no typographic stand-in remains (decision 2026-12-10). Keyboard: arrow keys, Home and End move between features (tabs pattern). Autoplay (decision 2026-12-10, replaces « No autoplay »): the selected feature moves to the next one every 5 seconds, looping, only while the section is on screen; it pauses while the pointer is over the section or focus is inside it, stops for good once the visitor chooses a feature, never runs with `prefers-reduced-motion: reduce`, and a visible pause / play button (accessible name per state), on the tab bar line at its right end, controls it (WCAG 2.2.2). Autoplay never moves focus. The account condition is said once in the section text; the section has no account action (decision 2026-12-11: the hero, the header and the final call to action carry it) and nothing opens the app.
+  4. Persona split (GM / Player).
+  5. Wheels explanation, then packs pricing. The « Payez uniquement lorsque vous jouez » cards carry no step number (they are not steps, decision 2026-12-11).
+- **Language selector (decision 2026-12-11)**: the header language selector is the app language select (`LocaleSelect`, the one of the profile preferences): flag and language name of the current language on the trigger, the three languages with their flag in the menu; its accessible name stays « Changer de langue ». The public layout forwards the profile language names (`ProfilePage.languages`) for it.
+- **Mobile menu (decision 2026-12-11)**: below `xl`, the burger opens a left drawer laid out like the app mobile sidebar: Chariot logo on top, the section links as menu rows (icon + label, the hover and keyboard highlight of the Chariot menus, no underline animation), then a footer pinned at the bottom with the language select and the account actions full width (main action `primary` white). Choosing a section closes the drawer then scrolls to it.
+  6. What's new: a release notes viewer laid out as the app « What's new » popup (**FR-release-notes**, shared component): a side panel lists every release note of the locale, newest first (version, date, the latest one marked), and the selected note shows its title, date and all its highlights; below `sm` a version select replaces the side panel. The latest note is selected by default and rendered on the server, so the visible home content changes with every release; choosing another version swaps the note in place, without reload. No link to the « What's new » page under it: the viewer is self-sufficient (decision 2026-12-10, replaces « latest note, first 3 highlights »). It keeps the popup's behavior but takes the public page styles: version list as rounded items without the popup's side bar or frame, the note in a Chariot card (no border), highlights marked with a small colored dot (decision 2026-12-10).
+  7. FAQ. The open question carries the section color (decision 2026-12-11): its chevron and a short bar on its left take the section tone; the « Nous contacter » icon takes it too. Questions and answers stay `text-white` / muted.
+  8. Final call to action (builder first, account second), directly on its section, without card nor violet fill (decision 2026-12-11, replaces the violet banner then the card, judged too loud): a `background` section, unlike the `card` footer, content centered; the title highlights a few words in violet (`text-primary-light`, « prochain personnage », « next character », « próximo personaje »), like « D&D 5e » in the hero; muted text; the two buttons of FR-frontend-button-system. No gradient.
+- Monetization sections MUST NOT appear before the key features section.
+- Pack purchase: the pack action opens the app checkout `/{locale}/checkout` with the pack preselected; the checkout requires login and resumes after it (replaces FR-lp-checkout-auth-gate and FR-lp-auth-redirect: no auth modal on the home page).
+
+### SEO pages
+- **Builder landing pages**, one per locale with a translated slug: `/fr/creer-fiche-personnage-dnd-5e`, `/en/dnd-5e-character-builder`, `/es/crear-hoja-de-personaje-dnd-5e`. Content: heading and introduction targeting the main queries of the locale, call to action to the builder, strengths, the creation steps, an example sheet visual, FAQ.
+- **No catalog, PDF or « What's new » page** (decision 2026-12-10: the site is the home page plus the builder landing pages): the class and race pages and their index, the PDF sheet page and the « What's new » page are removed; the release notes are read in the home page viewer (section 7). These pages were never served in production, so their URLs get no redirect: they fall into the app's not-found handling like any unknown path (`noindex`).
+- Editorial text is written in the 3 locales and reviewed before publication; ruleset-derived text follows the ruleset translations. Only SRD 5.1 content is published; the CC-BY-4.0 attribution of the SRD is shown in the footer of every public page.
+- Content MUST NOT name or compare a competitor.
+- **Translated slugs across locales**: a builder landing page reached with another locale's slug (e.g. `/en/creer-fiche-personnage-dnd-5e`) is permanently redirected (`308`) to the same page in the URL's locale (`/en/dnd-5e-character-builder`); the language switcher goes straight to the translated page. An unknown slug still answers `404`.
+- **One target query per page**: the home page targets the brand and the tool as a whole (sheets, campaigns, combat, sessions); the builder landing page owns the « create a free D&D 5e character sheet without an account » query. Their titles and descriptions stay distinct.
+
+### Indexing
+- Every public page has a locale-specific title and description, a self-referencing canonical on `https://chariot.tools`, `hreflang` alternates for `fr`, `en`, `es` and `x-default` (`en`, the locale `/` serves when the visitor states no language), Open Graph / Twitter images titled with the page's own title (SEO pages; the home and legal pages keep the locale card). Social images always use the URL the framework generates for the image route (hashed in production builds), never a hand-written `/{locale}/opengraph-image` path, which serves the app's HTML instead of the image. The home `SoftwareApplication` data declares a free offer (0 EUR: account and preparation are free) and points to the static app screenshots, never to the generated social card (decision 2026-12-10). The not found page has a localized title (« Page introuvable | Chariot ») and is `noindex`.
+- `sitemap.xml` lists every public page of every locale with its alternates and a real `lastmod`, never the build date: the pages that describe the app (home, builder landing pages) take the date of the latest release note (**FR-release-notes**), so each release moves them; legal pages keep the date of their last editorial change; `robots.txt` allows the public pages and points to the sitemap on `https://chariot.tools`.
+- Titles stay within 60 characters and descriptions within 160 (brand at the end of the title); legal pages have their own short description.
+- `hreflang` is declared only in the page (`<link rel="alternate">`) and the sitemap: no `Link` hreflang header. Public responses set no cookie, so the CDN can cache them.
+- Structured data (JSON-LD): `Organization`, `WebSite`, `SoftwareApplication` on the home page; `WebApplication`, `HowTo` and `FAQPage` on the builder landing pages; FAQ structured data matches the visible FAQ (carries FR-lp-seo-faq-sync over).
+- App pages and guest sheet pages send `noindex` (meta robots) and are not in the sitemap; the builder route itself is `noindex` (its landing pages are the indexed entry).
+- `llms.txt` at the root summarizes the public pages for AI assistants.
+- Public pages are cacheable by the CDN (`s-maxage`): public pages are rebuilt on deploy; app pages keep `no-store`. The integration environment's `robots.txt` disallows everything.
+
+### Performance and accessibility
+- Public pages are rendered on the server; their initial JS MUST NOT contain Keycloak, the Redux store, the authenticated shell or the builder; images are optimized (AVIF/WebP, sized).
+- Target: good Core Web Vitals on mobile (LCP < 2.5 s, CLS < 0.1, INP < 200 ms) for the home page and landing pages.
+- Accessibility (WCAG 2.1 AA): one `h1` per page, landmarks, skip link, visible focus, keyboard-operable carousel and FAQ, `prefers-reduced-motion` respected.
+- **One design system with the app**: public pages load the app stylesheet (tokens of `docs/design.md`) and use the app's shared components (`components/ui`: Button, Card, Accordion, Select, Sheet); buttons follow **FR-frontend-button-system** (main calls to action `primary` white, alternatives `secondary`, GM / Player selector as a segmented toggle). Only the public motion (reveal, hero, carousel) is specific to the public pages.
+- **Chariot surfaces (decision 2026-12-11)**: sections and the footer have no border: they are told apart by their alternating surface only (decision 2026-12-11, replaces « section separators in `border-frame` »). Cards are the app `Card` (`rounded-[24px]`, no border, opaque surface), never a home-made bordered or translucent box. Sections alternate two opaque surfaces: `background` and `card`, alternating down to the footer (decision 2026-12-11): hero `background`; credibility strip and key features `card` (one block); personas `background`; how it works and pricing `card` (one pricing block); what's new `background`; FAQ `card`; final call to action `background`; footer `card`, so the last section never shares the footer surface (shared by every public page). A card follows the surface ladder one step above its section: `card` on a `background` section, `gray-middle-light` on a `card` section, so it always stands out.
+- **Alignment (decision 2026-12-11)**: the home sections and the footer share one content width and side padding, so their left edges line up; they are left-aligned at every width, except the hero, the « Payez uniquement lorsque vous jouez » section and the final call to action, which stay centered.
+
+### Analytics (carries FR-lp-analytics and FR-lp-analytics-consent-lifecycle over)
+- PostHog (EU) only after explicit consent; same banner, expiry (refusal 6 months, acceptance 13 months), « Préférences cookies » link in the footer, masking of inputs, nothing loaded before consent (the PostHog library itself is fetched on demand, never in the initial bundle of the public pages).
+- The consent covers the public pages and the app (one domain, one choice): the app sends the builder funnel events only when the visitor accepted on a public page, loads PostHog on demand, and shows no banner of its own.
+- Funnel events: `public_page_viewed` (page type, locale), `builder_cta_clicked` (location), `builder_started`, `builder_summary_reached`, `guest_pdf_downloaded`, `guest_sign_in_clicked`, `guest_sheet_saved`, `register_cta_clicked`, `pack_cta_clicked`; plus the former LP events (`section_viewed`, `faq_item_expanded`, `showcase_slide_viewed`, `persona_selected`). No guest token, sheet content or personal data in event properties.
+
+**Prohibitions**:
+- Serving public pages from a second domain, or redirecting `app.chariot.tools` without keeping the path.
+- Loading Keycloak, the store or the authenticated shell at load on a public page.
+- Indexing app pages, guest sheets or the builder route.
+- Publishing non-SRD content, or content naming a competitor.
+- Tracking before consent.
+
+**Tests**:
+- Nominal (home): `/fr` without a session renders the home page server-side (title, `h1`, hero action « Créer ma fiche » linking to the builder), no Keycloak request is made at load.
+- Nominal (hint): with `chariot_signed_in=1`, the header shows « Ouvrir Chariot » linking to `/fr/welcome`; without it, « Se connecter ».
+- Nominal (SEO): each public page has its canonical on `https://chariot.tools`, the 3 `hreflang` plus `x-default` (English page), and appears in `sitemap.xml` with its alternates and `lastmod`; `robots.txt` points to `https://chariot.tools/sitemap.xml`; a public response carries no `Link` header and no `Set-Cookie`.
+- Nominal (landing): `/es/crear-hoja-de-personaje-dnd-5e` renders in Spanish with `HowTo` and `FAQPage` JSON-LD matching the visible FAQ.
+- Edge (redirect, manual check after the Cloudflare rule is created, e.g. `curl -I`): `https://app.chariot.tools/fr/characters/guest/{token}?x=1` answers `301` to `https://chariot.tools/fr/characters/guest/{token}?x=1`; same for `www.chariot.tools`.
+- Edge (noindex): `/fr/welcome`, `/fr/characters/new/builder` and `/fr/characters/guest/{token}` carry `noindex` and are absent from the sitemap.
+- Edge (pack): a pack action on the home page opens `/fr/checkout` with the pack preselected; without a session it goes through login and comes back to the checkout.
+- Failure (unknown page): an unknown path, including a former class, race, PDF or « What's new » URL (`/fr/classes-dnd-5e/paladin`, `/fr/nouveautes`), is not a public page: no public redirect applies and the response carries `noindex`.
+- Nominal (translated slug): `/en/creer-fiche-personnage-dnd-5e` answers `308` to `/en/dnd-5e-character-builder`; switching to Spanish on `/fr/creer-fiche-personnage-dnd-5e` opens `/es/crear-hoja-de-personaje-dnd-5e`; edge: a former guide URL (`/en/dnd-5e-guides/…`) answers `404`.
+- Failure (consent): refusing the banner loads no PostHog script, request, cookie or storage entry; withdrawing removes them.
+- Nominal (home features): `/fr` shows one key features section listing, in order, character builder, sheets, sessions, combat and the community library (no campaigns tab, no « Codex » wording, no separate builder section); choosing « Combats et initiative » shows the combat screenshot and its three key point cards (title + sentence), marked `aria-selected`; edge: a feature without screenshot shows its key point cards and a typographic stand-in (title + colored bar), never an empty frame, and ArrowDown on the last feature moves to the first; guard: no icon tile in the tabs, the cards or the stand-in; the selected violet tab label is `primary-foreground`, never `on-accent` (black on violet); the hero `h1` names the whole game, not the builder alone.
+- Autoplay (home features): on screen, the selection moves to the next feature after 5 s and loops from the last to the first; edge: pointer over or focus inside the section pauses it, choosing a feature stops it for good, the pause button toggles it; guard: with `prefers-reduced-motion: reduce` nothing moves.
+- Mobile frame (home features): below `md` the screenshot sits in the phone frame (island and status bar hidden from assistive technology, image alt kept, phone at most ~18rem and centred) and the browser frame is not shown; from `md` the browser frame shows and the phone frame does not; edge: every mobile screenshot keeps the 393×852 phone ratio
+- Nominal (home what's new): `/fr` server-renders the latest release note selected (title, date, every highlight) beside a version panel listing every note, newest first, before the FAQ, without a link to `/fr/nouveautes`; choosing another version in the panel shows its title, date and highlights without reload and marks it `aria-current`; edge: below `sm` the panel is replaced by a labelled version select; failure guard: no release note → no section.
+- Guard (surfaces): no public section, card or layout bar uses a border (`border-white/*`, `border-frame`, `border-y`) or a translucent card surface (`bg-card/*`); cards inside a `card` section use `gray-middle-light`; home surfaces follow the order above (how it works and pricing `card` with `gray-middle-light` cards, what's new `background`, FAQ `card`, final call to action `background`, footer `card`); the final call to action has no card, no violet fill, only violet accent words in its title, and the FAQ open question chevron and bar use the section tone.
+- Guard (alignment): every home section but the hero, how it works and the final call to action uses the shared container and no centering class on its content (`text-center`, `justify-center`).
+- Edge (social card): the Paladin page's `og:image` is its own card, titled with the page title; the home page keeps the locale card.
+- Guard (social card): on a production build, every `og:image` / `twitter:image` of the sitemap pages answers an image (`image/png`), never HTML.
+- Nominal (redirects): the verification e-mail link and the Keycloak return land on `/{locale}/welcome`, not on the public home page.
+- Performance: a production build report shows no Keycloak, Redux or shell module in the initial chunks of the public routes.
+- Accessibility: keyboard path through the home page (skip link, hero actions, carousel controls, FAQ), one `h1` per public page, axe check without serious violation.
+
+**References**:
+- `services/web/client/src/app/(public)/[locale]/` (home, legal pages, SEO pages; one folder per translated slug), `services/web/client/src/app/(app)/[locale]/` (app, `noindex`)
+- `services/web/client/src/app/sitemap.ts`, `services/web/client/src/app/robots.ts`, `services/web/client/public/llms.txt`
+- `services/web/client/src/lib/public/` (`seo.ts`, `publicRoutes.ts`, `authLinks.ts`, `rulesetContent.ts`), `services/web/client/src/content/public/` (editorial text)
+- `services/web/client/src/components/public/`, `services/web/client/src/lib/analytics/funnel.ts`
+- `services/web/client/src/proxy.ts`, `services/web/client/src/providers/KeycloakProvider.tsx` (hint cookie, `?auth=register`)
+- `services/web/compose.prod.yml` (legacy domain redirects), `services/sso/keycloak/realm-export.prod.json`
+- `services/payment/api/src/resources/stripe/stripe.service.ts`
+- `services/web/client/src/data/release-notes/` (« What's new » content and `lastmod`), `services/web/client/src/content/public/contentDates.ts`
+- `docs/functional-rules.md` — FR-release-notes, FR-character-builder-guest, FR-ruleset-character-builder, FR-web-first-load-performance, FR-post-auth-navigation, FR-stripe-checkout, FR-i18n-navigation
+
+---
+
+## FR-group-npc-encounter-builder: Encounter Builder
+
+**Rule**: In a campaign, the Game Master MUST be able to open the **Encounter builder**, next to the group creation button, that guides them step by step: party, levels, difficulty, opponents by tier, choice of a community library monster for every slot, then the group name. Confirming MUST create the group with those NPCs.
+
+**Naming**: « Encounter builder » is the official name of the feature. Translations: fr **Créateur de rencontres**, es **Creador de encuentros**. User-facing text MUST say « librairie communautaire » / « community library » / « biblioteca comunitaria », never « Codex » (« Codex » stays a technical name in code and API).
+
+**Scope**:
+
+- Applies to GM space, wherever the « Créer un groupe » button is shown (sidebar and campaign page). Does not apply to existing groups, Player space or in-session Codex browse (FR-session-gm-codex-library).
+- `CreateGroupDialog` (classic group creation) stays unchanged: name only, no encounter option.
+- Monsters stay NPCs (kind preserved, FR-player-space-codex-character-creation). NPC creation reuses the Codex-prefilled create mapping (FR-codex-search-filters, « Codex Character Search — Multi-Selection Queue »).
+- Only the D&D 5e (2024) encounter budget is supported.
+- Needs a Codex API change (Codex-API repository, `FR-api-monster-cr-filter`): `GET /monsters` MUST accept `minCr` and `maxCr` (inclusive, numeric, fractions as decimals `0.125`, `0.25`, `0.5`), combinable with `name`, `lang` and `gameSystem`.
+
+**Entry**:
+
+- An icon-only button MUST sit immediately to the right of each « Créer un groupe » button, with an icon consistent with the app and the feature (balancing an encounter against the party): `Scale`, next to the groups `LayersPlus` and the library `Book`; it never suggests starting a fight nor magic, an accessible name and a tooltip with the feature name (i18n).
+- It MUST rank below « Créer un groupe »: `secondary` variant (the group creation button stays `primary`).
+- When the community library is unavailable (`useCodexHealth`), the button MUST be disabled (grayed, not focus-trapped), and its tooltip MUST state that the community library is unavailable (reuse the existing `codexUnavailable` copy); the tooltip stays reachable on hover and keyboard focus.
+- It opens a wide modal (Encounter builder).
+
+**Closing**:
+
+- The footer **Annuler** button is `destructive` (red), on the left.
+- Every way of closing before creation (Annuler, ×, Escape, click outside) MUST ask for confirmation in a confirm dialog (« Quitter le créateur de rencontres ? Ce que vous avez saisi sera perdu. »), with a `destructive` confirm action and a `secondary` « Continuer » action that returns to the current step unchanged.
+- Confirming discards every input and creates nothing. No confirmation is asked after a successful creation.
+
+**Steps** (each step has a short explanatory text):
+
+- A breadcrumb shows every step with its state (done, current, to come) and the total, reusing the character builder breadcrumb (`BuilderBreadcrumb`, FR-ruleset-character-builder). A step already reached MUST be selectable to go back (and forward again up to the furthest valid step); **Précédent** goes back one step.
+- Going back MUST keep everything already entered, in every step. Monster choices (step 4) are kept as long as the opponents and the budget are unchanged; when they change, the options of the changed tiers are reloaded and their slots proposed again.
+
+1. **Joueurs**: one page for the party: the number of PCs in the fight (1–10), then their levels. A **« Même niveau pour tous »** toggle, checked by default, shows a single level field (1–20) applied to every PC. Unchecking it shows one level field per PC, initialized with the shared level, labelled by letter in order: **Joueur A**, **Joueur B**, **Joueur C** … (up to **Joueur J**), never by number.
+2. **Difficulté**: **Faible**, **Modérée** or **Élevée** (default: Modérée), each with a short description of two sentences (what the fight feels like, what it costs the party). Under the choices, a neutral information line (info icon, muted) states that the difficulty is indicative: the party's tactics, the dice and the terrain can make an easy encounter hard, or a hard one easy.
+3. **Adversaires**: one to three tiers. By default a single tier **Adversaires**. Adding a tier turns the tiers into **Sbires** + **Boss**; a third tier gives **Sbires** + **Lieutenants** + **Boss**. Removing a tier goes back the same way. Each tier has a count: 1–20 for Adversaires and Sbires, 1–10 for Lieutenants, 1–5 for Boss. The live **encounter summary** (see Design) is shown on this step.
+4. **Monstres**: one slot per monster, grouped by tier, each with a searchable select of community library monsters within the tier's CR range. The open list MUST float above the content (portalled popover): opening it MUST NOT change the height or the scroll of the modal or the page. Slots start **empty** (placeholder « Choisir un monstre »): the GM picks every monster among the options fitting the tier's range. Each slot looks like a select (same trigger as the app `Select`: height, fill, chevron), and the search field only appears once the list is open.
+5. **Groupe**: group name (same validation as group creation, FR-form-field-validation « Group and campaign names ») and the **encounter summary** (see Design) with the chosen monsters. **Créer un groupe** creates the group then its NPCs.
+
+- **Suivant** MUST stay disabled while the current step is invalid, and each invalid field MUST show its own message (FR-form-field-validation).
+- Step 4 (Monstres) is valid only when every slot has a monster.
+
+**Budget**:
+
+- Total budget = sum, over each PC, of the XP per character for its level and the chosen difficulty (table below).
+- Split by tier: one tier 100 %; two tiers Boss 60 % / Sbires 40 %; three tiers Boss 50 % / Lieutenants 30 % / Sbires 20 %.
+- Per-monster budget = tier budget ÷ tier count (rounded down).
+- Target CR range per tier: `maxCr` = highest CR whose XP value is ≤ the per-monster budget; `minCr` = the CR one step below `maxCr` on the CR scale (0, 1/8, 1/4, 1/2, 1, 2 … 30). When no CR fits, the range is CR 0 to CR 0.
+
+XP per character (D&D 5e 2024):
+
+| Level | Faible | Modérée | Élevée |
+| --- | --- | --- | --- |
+| 1 | 50 | 75 | 100 |
+| 2 | 100 | 150 | 200 |
+| 3 | 150 | 225 | 400 |
+| 4 | 250 | 375 | 500 |
+| 5 | 500 | 750 | 1100 |
+| 6 | 600 | 1000 | 1400 |
+| 7 | 750 | 1300 | 1700 |
+| 8 | 1000 | 1700 | 2100 |
+| 9 | 1300 | 2000 | 2600 |
+| 10 | 1600 | 2300 | 3100 |
+| 11 | 1900 | 2900 | 4100 |
+| 12 | 2200 | 3700 | 4700 |
+| 13 | 2600 | 4200 | 5400 |
+| 14 | 2900 | 4900 | 6200 |
+| 15 | 3300 | 5400 | 7800 |
+| 16 | 3800 | 6100 | 9800 |
+| 17 | 4500 | 7200 | 11700 |
+| 18 | 5000 | 8700 | 14200 |
+| 19 | 5500 | 10700 | 17200 |
+| 20 | 6400 | 13200 | 22000 |
+
+**Codex options**:
+
+- Options of a tier MUST come from `GET /monsters` with the tier's `minCr` / `maxCr`, the current `gameSystem` and language.
+- When a tier's range returns no result, the range MUST be widened one CR step down, once. If still empty, the step MUST show a blocking **information** for that tier (neutral style with an info icon and `role="status"`, not the error style), and **Suivant** stays disabled; the GM can go back and change the composition.
+- If the community library cannot be reached, the step MUST show an error with a retry action.
+- Each option shows the monster name and its challenge rating.
+- The challenge rating is written in full in the UI: « facteur de puissance » (fr), « challenge rating » (en), « valor de desafío » (es), never the abbreviations FP / CR / VD.
+
+**Confirmation**:
+
+- Nothing is created before **Créer un groupe**.
+- Confirming MUST create the group, then every NPC in it (`groups` = the new group id, full Codex monster data as in the Codex-prefilled create form), then open the group on its first NPC and close the modal.
+- If the group creation fails on its name (HTTP 400), the error MUST be shown on the name field and nothing else is created.
+- If the group is created but some NPCs fail, the group and the NPCs already created MUST be kept, and an error toast MUST state how many NPCs could not be created. The group MUST NOT be deleted silently.
+
+**Design (docs/design.md)**:
+
+- Sectioned dialog (`dialog-sections.ts`): header with the title only, `border-frame` dividers, footer `border-t border-frame`.
+- **Fixed size**: the modal keeps the same width and height on every step (height `min(40rem, 90dvh)`); the header, the breadcrumb and the footer never move when changing step; only the step content scrolls.
+- **Beta**: a discreet « Bêta » / « Beta » badge sits next to the title (muted pill, `text-xs`), telling the GM the feature is experimental.
+- **Hierarchy**, top to bottom: title (header) → breadcrumb in its own fixed band under the header (no divider under it) → step title (`text-lg font-semibold`) with its muted help line → step content. The feature description is shown once, as the help of the first step, not repeated on every step.
+- **Spacing** (one scale): step title to help `gap-1`; help to content `gap-6`; label to field `gap-2`; fields of one group `gap-4`; field groups (`fieldset`) `gap-6`, legend to its fields `mb-3`.
+- Field groups are plain fields or `fieldset` + muted uppercase `legend`; **no bordered box in the body** (tracker / library dialog rule): the encounter summary is one shared component on steps 3 and 5: a white `font-semibold` title « Rencontre · {XP} XP » (same weight as the group name label), then one line per tier (tier ×count · XP per monster · challenge rating range) and, on step 5, the chosen monsters under each tier, each with its count even when single (« Gobelin ×2, Loup ×1 »), the blocking information and the unreachable library error are plain lines (icon + text, + retry). Option cards (difficulty) follow the builder option card pattern (`optionCardStateClass`).
+- Monster slot labels use the singular tier name and a number (« Sbire 1 », « Boss 1 »); the tier legend carries the count and the CR range.
+- Buttons through `Button` variants only; dialog validation violet; spacing, radius and colors from the design tokens; every interactive element has `cursor-pointer`, a hover state and `transition-colors`.
+
+**Accessibility (FR-frontend-design)**:
+
+- The icon button has an `aria-label` equal to its tooltip and a visible focus ring; disabled, the reason stays perceivable.
+- The breadcrumb exposes the current step (`aria-current="step"`); moving to another step moves focus to its heading.
+- Every input has a visible label; the « Même niveau pour tous » toggle is a labelled switch; tier counts expose their bounds.
+- The budget summary MUST be announced with `aria-live="polite"` when it changes; loading Codex options exposes `aria-busy`.
+- Tiers are named in text, never by color alone. Everything is keyboard-operable inside the Dialog focus trap.
+
+**Prohibitions**:
+
+- An encounter option inside `CreateGroupDialog`.
+- The word « Codex » in user-facing text.
+- Closing the modal with inputs without confirmation.
+- Filtering monsters by CR on the client only (pagination would be wrong).
+- Creating the group or NPCs before **Créer un groupe**.
+- Turning a monster into a Player, or proposing premade players.
+- Hardcoded labels bypassing i18n.
+
+**Tests**:
+
+- Nominal: 4 PCs level 3, Modérée → budget 900 XP; Sbires ×4 + Boss ×1 → boss 540 XP (CR 1 to 2), sbires 90 XP each (CR 1/8 to 1/4).
+- Nominal: three tiers split 50 / 30 / 20; one tier takes 100 %.
+- Nominal: adding then removing tiers gives Adversaires → Sbires + Boss → Sbires + Lieutenants + Boss and back.
+- Nominal: confirming creates the group then one NPC per slot with `groups` = the new group id.
+- Nominal: `CodexService.searchMonsters` forwards `minCr` / `maxCr`, and omits them when unset.
+- Edge: unchecking « Même niveau pour tous » keeps the shared level on every PC, labelled Joueur A, Joueur B, Joueur C ….
+- Nominal: entering the Monstres step leaves every slot empty and **Suivant** disabled until each slot has a monster.
+- Edge: budget below CR 1/8 XP → range CR 0 to CR 0.
+- Edge: empty range → widened once, then a blocking information (not an error) and **Suivant** disabled.
+- Edge: going back from step 5 (Groupe) to step 1 (Joueurs) and forward again keeps every input and monster choice.
+- Edge: community library unavailable → the button is disabled with the unavailability tooltip.
+- Guard: Annuler / Escape ask for confirmation; « Continuer » keeps the current step and inputs.
+- Failure: a PC level outside 1–20 or a tier count outside its bounds disables **Suivant**.
+- Failure: one NPC creation fails → group kept, error toast with the failed count.
+- Failure: a 400 on the group name shows the error on the field and creates no NPC.
+
+**References**:
+
+- `services/web/client/src/components/dialogs/EncounterBuilderDialog.tsx`
+- `services/web/client/src/components/dialogs/EncounterBuilderButton.tsx`
+- `services/web/client/src/components/characterBuilder/BuilderBreadcrumb.tsx`
+- `services/web/client/src/components/layout/Sidebar/SidebarContext.tsx`
+- `services/web/client/src/app/[locale]/campaigns/[idCampaign]/page.tsx`
+- `services/web/client/src/lib/encounterBuilder.ts`
+- `services/web/client/src/lib/encounterProposals.ts`
+- `services/web/client/src/lib/codexBatchCharacterCreate.ts`
+- `services/web/client/src/services/CodexService.ts`
+- `services/web/client/src/utils/challengeRating.utils.ts`
+- Codex-API: `services/codex/api/src/resources/monsters/dtos/find-all.dto.ts`
+- `docs/functional-rules.md` — FR-codex-search-filters, FR-player-space-codex-character-creation, FR-form-field-validation, FR-frontend-design
+- `docs/design.md`
+
+---
+
+## FR-character-field-help: Character Sheet Field Help
+
+**Rule**: In edit mode and in read mode, every field of the character sheet (PC and NPC) MUST offer a help icon that explains, in the user's language, what the field means in the game and which technical rules apply to it, so a beginner can learn the game from Chariot.
+
+**Scope**:
+
+- Applies to the character sheet in **edit mode and read mode** (outside and in session), PC and NPC, every tab (General, Combat, Magic, Inventory, History, Companions when it has fields), including the nested spell and action edit forms and the expanded details of action, ability and spell rows in read mode.
+- Applies to the character builder **through the ruleset** (decision 2026-12-09, option B): a builder field whose ruleset definition names a sheet help (`sheetHelp`, FR-ruleset-character-builder) shows the same help button and popover, and the ability and skill rows of the builder show the per-ability / per-skill help. The builder's own field `help` text stays owned by FR-ruleset-character-builder. Does **not** apply to the other forms of the application (separate ticket).
+- The help display mechanism complies with FR-tooltip-accessibility; error messages stay owned by FR-form-field-validation.
+- Decision 2026-12-08 (ticket #861): recommended options adopted — sheet only, edit mode only, one help per field with grouped help for repeated items, real constraints only, texts written by Claude in fr/en/es and validated in French by the product owner.
+- Decision 2026-12-09 (ticket #861, option B, replacing « edit mode only » and « one help per group » for skills and abilities): the help is also shown in read mode, next to every labelled value that has an edit field; each skill and each ability has its own help, in both modes. docs/design.md §5.3.4 is amended accordingly.
+- Decision 2026-12-09 (character builder, option B, replacing « does not apply to the character builder »): the builder shows the sheet help on the fields the ruleset maps to a sheet field, never through a list of builder field ids in the client.
+- Decision 2026-12-09 (display preference): each user can turn the help off from the profile preferences and at registration; it is on by default, existing accounts included, so everyone discovers it (the release notes tell them they can turn it off).
+
+**Requirements**:
+
+### Help trigger
+- Each field label MUST be followed by a help button (`CircleHelp` icon, « ? »), visible on every device (desktop, tablet, phone), never hidden behind hover. In read mode, the button follows the visible label of the value (fact cell label, row label, section title); the read popover has the same content as the edit one.
+- The button MUST open a popover on click, tap or keyboard (Enter / Space), the same behavior on every device; Escape or a click outside closes it and the focus goes back to the button.
+- The button accessible name MUST be « Aide : {field label} » (translated), so several help buttons of the same card are distinguishable by screen readers.
+- The button MUST NOT be inside the `<label>` element (clicking the label still focuses the field) and MUST NOT shift the field width; it keeps a touch target usable on a phone.
+- One shared primitive MUST be used for every help button of the sheet (generalising the existing dice help popover); no per-field ad hoc tooltip.
+
+### Help content
+- The popover MUST show, in this order:
+  1. the field label as its title;
+  2. a short business explanation (one to three sentences) of what the field represents in the game and how it is used, in plain words for a beginner;
+  3. a « Règles » block listing the field technical rules: required or optional, accepted value range or minimum / maximum, maximum number of characters when one exists, expected format (e.g. dice notation « 3d8+2 »), computed or automatic value when applicable.
+- Technical rules MUST state only the constraints actually enforced by the client or the API. A text field without a length limit shows « Facultatif · aucune limite de caractères ». Adding new limits is out of scope.
+- The constraints shown MUST come from the same source as the validation (shared constants), so the help cannot drift from the real behavior.
+- Repeated items of the same kind (the saving throws, the coins, the spell slots) MUST have one help on the group title, not one per item (same principle as the legend rule of FR-tooltip-accessibility). A field with a distinct meaning inside a repeated row (e.g. an action damage, range, attack bonus) keeps its own help once per field kind.
+- **Skills and abilities** (decision 2026-12-09): each of the six abilities and each skill MUST have its own help, in edit and read mode, in addition to the group help on the section title (which explains the notion). An ability help says what it measures and what it affects; a skill help says what it covers in play and names its associated ability (e.g. « Athlétisme (Force) »).
+- Texts MUST be written for Chariot (original wording, no copy of rulebook text) and MUST exist in every supported locale (`fr`, `en`, `es`).
+- Units in help texts MUST follow the user's measurement preference (FR-measurement-units) when a distance, height or weight is mentioned.
+
+### Display preference
+- The help is a **per-user preference** « Afficher l'aide des champs », stored on the Mongo `User` as `showFieldHelp` (boolean, schema default `true`). Existing accounts read as `true` with no migration script; the value is returned by `GET /user/me`, changed through `PUT /user/me` (like the other display preferences of FR-measurement-units) and included in the profile data export.
+- **Off**: no help button is rendered anywhere on the character sheet (edit and read mode, PC and NPC, in and outside session) nor in the character builder (the ruleset `help` texts of the builder stay shown); labels, layout and input constraints are unchanged (the bounds stay enforced, only their display disappears). **On**: the behavior of the sections above.
+- The change applies at once on every open sheet of the current user (no reload); before the user is loaded, the help is shown (default `true`).
+- **Profile**: the **Preferences** card (FR-profile-gdpr) shows a switch « Afficher l'aide des champs » with a one-line hint, in its own sub-section « Fiche de personnage » placed beside the « E-mails » sub-section (side by side from `sm`, stacked on a phone). It saves immediately, without « Edit profile »; on API failure the switch reverts and an error toast is shown.
+- **Registration**: the Keycloak registration form shows a switch « Afficher l'aide sur les champs de la fiche de personnage » (native checkbox with `role="switch"`, decision 2026-12-10), **on by default**, never required, translated (fr/en/es), aligned like the newsletter switch and placed right under it. The choice travels as the Keycloak user attribute `showFieldHelp` (`true` / `false`, a switch turned off MUST send `false`); the API copies it when it creates the Mongo user on first connection. A missing or unreadable attribute (social login, account created in the console) means `true`.
+
+**Prohibitions**:
+
+- Using a hover-only tooltip as the field help, or hiding the help button on desktop.
+- Announcing a constraint (length, range, required) that is not enforced, or omitting one that is.
+- Hardcoding help strings in components or leaving a locale without the text.
+
+**Tests**:
+
+- Nominal: in edit mode, a field (e.g. « Classe d'armure ») shows its help button; clicking it opens a popover with the title, the business explanation and the « Règles » block; Escape closes it and focus returns to the button.
+- Nominal: the help button accessible name contains the field label; keyboard Enter / Space opens it.
+- Nominal: in read mode, a value (e.g. « Classe d'armure ») shows its help button next to its label, with the same popover.
+- Edge: each skill and each ability shows its own help in edit and read mode (skill help names its ability); a repeated group without per-item help (saving throws, coins) shows one help on its title only.
+- Edge: the « Règles » block matches the shared constraint constants (required flag, min / max, max length); a field without limit shows « aucune limite de caractères ».
+- Builder — nominal: a builder field with `sheetHelp: "alignment"` shows « Aide : Alignement » next to its title with the sheet popover; each ability row of the ability allocation and each row of the skills recap shows its own help.
+- Builder — edge: a field without `sheetHelp` (granted choices, spells, summary) shows no help button; an unknown `sheetHelp` id shows none and breaks nothing.
+- Preference — nominal: turning the profile switch off hides every help button of the open sheet at once and stores `showFieldHelp=false`; turning it on shows them again.
+- Preference — edge: an existing account without the field reads `true`; registering with the switch off stores `false`, with the attribute missing stores `true`.
+- Preference — failure: the update API call fails → the switch reverts, an error toast is shown, the help display is unchanged.
+- Failure / guard: a parity test fails when a help key exists in one locale and is missing in another, or when an edit-mode field declared in the help catalog has no text.
+
+**References**:
+
+- `services/web/client/src/components/ui/field-help.tsx`
+- `services/web/client/src/components/character/fieldHelp/CharacterFieldHelp.tsx`
+- `services/web/client/src/lib/characterFieldHelp.ts` (constraints catalog, `fieldBounds`)
+- `services/web/client/src/components/ui/info-tooltip.tsx`
+- `services/web/client/src/components/ui/popover.tsx`
+- `services/web/client/src/components/character/tabContents/**/form/`
+- `services/web/client/src/components/character/tabContents/**/view/`, `general/shared/` (read mode: identity card, skills, abilities, saving throws, senses), `shared/StatsSummary.tsx`, `shared/listCard/`
+- `services/web/client/src/components/character/tabContents/shared/StatisticsUpdate.tsx`, `NpcStatisticsUpdate.tsx`, `AbilitiesUpdateSection.tsx`
+- `services/web/client/messages/fr.json`, `en.json`, `es.json`
+- `services/web/client/src/components/profile/ProfilePreferencesSection.tsx` (preference switch)
+- `services/web/client/src/components/characterBuilder/` (builder help, `BuilderFieldHelp`), `services/adventure/api/src/seeder/rulesets/dnd5e-2014/ruleset.json` (`sheetHelp` of the D&D 5e fields)
+- `services/adventure/api/src/resources/user/schemas/user.schema.ts`, `user.service.ts`, `dto/update-user-profile.dto.ts` (`showFieldHelp`)
+- `services/sso/keycloak/themes/chariot/login/register.ftl`, `services/sso/keycloak-config.sh` (registration checkbox and attribute)
+- `docs/functional-rules.md` — FR-tooltip-accessibility, FR-form-field-validation, FR-ruleset-character-builder, FR-measurement-units, FR-profile-gdpr

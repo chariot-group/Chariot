@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { Suspense, useEffect, useState, useCallback } from "react";
+import { useSearchParams } from "next/navigation";
 import { RefreshCw, Search } from "lucide-react";
 import { toast } from "react-toastify";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { KeycloakUserId } from "@/components/KeycloakUserId";
 import { StripeOrderId } from "@/components/StripeOrderId";
 import { formatCents, formatDate } from "@/lib/utils";
+import { paymentsUserFilterFromQuery } from "@/lib/acquiredAccounts";
 import {
   buildPaymentsParams,
   getApiClient,
@@ -21,9 +23,19 @@ import {
 } from "@/services";
 
 export default function PaymentsPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted-foreground">Chargement…</p>}>
+      <PaymentsList />
+    </Suspense>
+  );
+}
+
+function PaymentsList() {
+  const searchParams = useSearchParams();
   const [payments, setPayments] = useState<Payment[]>([]);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
+  // @see FR-admin-table-deep-links (Pre-filtered user view)
+  const [search, setSearch] = useState(() => paymentsUserFilterFromQuery(searchParams.get("userId")));
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
@@ -61,6 +73,7 @@ export default function PaymentsPage() {
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
           <Input
             placeholder="Filtrer par Keycloak ID utilisateur…"
+            aria-label="Filtrer par Keycloak ID utilisateur"
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
@@ -200,9 +213,7 @@ export default function PaymentsPage() {
                         <span className="text-xs text-muted-foreground">—</span>
                       )}
                     </TableCell>
-                    <TableCell>
-                      {p.stripeOrderId ? <StripeOrderId orderId={p.stripeOrderId} /> : "—"}
-                    </TableCell>
+                    <TableCell>{p.stripeOrderId ? <StripeOrderId orderId={p.stripeOrderId} /> : "—"}</TableCell>
                     <TableCell>
                       <Badge variant={PAYMENT_STATUS_VARIANT[p.status]}>{PAYMENT_STATUS_LABELS[p.status]}</Badge>
                     </TableCell>

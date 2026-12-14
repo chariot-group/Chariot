@@ -5,7 +5,6 @@ ${msg("passwordResetBody",link, linkExpiration, realmName, linkExpirationFormatt
 ${msg("passwordResetButton")}:
 ${link}
 
-${msg("passwordResetWarning")}
 ${msg("passwordResetWarningText")}
 
 ${msg("passwordResetInfo")}

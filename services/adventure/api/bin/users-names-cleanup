@@ -1,0 +1,4 @@
+#!/bin/sh
+# Keycloak names cleanup (dry run by default). Options: --apply, --out /tmp/report.csv
+# Usage: docker exec <adventure-container> users-names-cleanup [options]
+exec node "$(dirname "$0")/../dist/scripts/user-names-cleanup/run-user-names-cleanup.js" "$@"

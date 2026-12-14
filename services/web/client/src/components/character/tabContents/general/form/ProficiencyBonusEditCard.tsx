@@ -6,6 +6,8 @@ import { getProficiencyBonusFromLevel, isLevelProficiencyBonusSynced } from "@/u
 import { ArrowRightLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Controller, UseFormReturn, FieldValues } from "react-hook-form";
+import { LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { fieldBounds } from "@/lib/characterFieldHelp";
 
 interface ProficiencyBonusEditCardProps {
   form: UseFormReturn<FieldValues>;
@@ -34,11 +36,12 @@ export default function ProficiencyBonusEditCard({ form, accentColor, className 
             <Field
               data-invalid={fieldState.invalid}
               orientation="vertical">
-              <label
+              <LabelWithHelp
+                field="proficiencyBonus"
                 htmlFor="proficiency-bonus"
                 className="text-sm font-medium">
                 {t("proficiencyBonusLabel")}
-              </label>
+              </LabelWithHelp>
               <Input
                 {...field}
                 value={field.value || ""}
@@ -47,8 +50,8 @@ export default function ProficiencyBonusEditCard({ form, accentColor, className 
                 aria-describedby={fieldState.error ? "proficiency-bonus-error" : undefined}
                 placeholder={tEdit("proficiencyBonusPlaceholder")}
                 type="number"
-                min="2"
-                max="6"
+                min={fieldBounds("proficiencyBonus").min}
+                max={fieldBounds("proficiencyBonus").max}
               />
               {fieldState.error && (
                 <FieldError

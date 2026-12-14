@@ -2,7 +2,8 @@
 
 import { SidebarLoadMoreButton } from "@/components/layout/Sidebar/SidebarLoadMoreButton";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { setContextMode, selectIsGmMode } from "@/store/slices/environmentSlice";
+import { setContextMode, selectContextMode, selectIsGmMode } from "@/store/slices/environmentSlice";
+import { isSpaceChange } from "@/lib/spaceMode";
 import {
   selectSelectedCampaignId,
   setSelectedCampaign,
@@ -36,6 +37,7 @@ import { ConfirmDialog } from "@/components/layout/Sidebar/shared/ConfirmDialog"
 import type { SidebarActionItem } from "@/components/layout/Sidebar/shared/sidebarActions.types";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { truncatedTextTooltipClassName, useIsTextTruncated } from "@/components/ui/truncated-text";
+import { deleteCampaignFromSpaceMenu, restoreSpaceMenuFocus } from "@/components/layout/Sidebar/spaceMenu";
 
 interface CampaignMenuButtonProps {
   label: string;
@@ -101,21 +103,51 @@ export default function SidebarEnvironment() {
   const [campaignToEdit, setCampaignToEdit] = React.useState<Campaign | null>(null);
   const [campaignPendingDelete, setCampaignPendingDelete] = React.useState<Campaign | null>(null);
   const [isDeletingCampaign, setIsDeletingCampaign] = React.useState(false);
+  const [isCreateCampaignOpen, setIsCreateCampaignOpen] = React.useState(false);
 
-  const switchToPlayer = async () => {
-    dispatch(setContextMode("player"));
-    dispatch(setSelectedCampaign(null));
+  // FR-sidebar-context-actions « GM space menu closing »: the menu is controlled so that every completed
+  // action closes it (a modal menu left open hides the rest of the page from assistive technologies).
+  const [isSpaceMenuOpen, setIsSpaceMenuOpen] = React.useState(false);
+  const [restoreFocusRequest, setRestoreFocusRequest] = React.useState(0);
+  const spaceMenuTriggerRef = React.useRef<HTMLButtonElement>(null);
 
-    const destination = await NavigationService.determinePlayerSpaceDestination(
-      locale,
-      dispatch,
-      store.getState.bind(store),
-    );
-    router.push(destination.path);
-    toast.info(t("environmentChanged", { space: t("playerSpace").toLocaleLowerCase() }));
-  };
+  const closeSpaceMenu = React.useCallback(() => {
+    setIsSpaceMenuOpen(false);
+    setRestoreFocusRequest((request) => request + 1);
+  }, []);
+
+  // Runs after the menu and dialog focus scopes have restored focus (their timers are set during the commit):
+  // if focus was lost (element removed by the close or the navigation), give it back to the visible trigger.
+  React.useEffect(() => {
+    if (restoreFocusRequest === 0) return;
+    const timer = window.setTimeout(() => {
+      restoreSpaceMenuFocus(spaceMenuTriggerRef.current, document.activeElement, document.body);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [restoreFocusRequest]);
+
+  /** Player space with no selected campaign; `replace` when leaving a page that no longer exists. */
+  const goToPlayerSpace = React.useCallback(
+    async (navigate: "push" | "replace") => {
+      const announce = isSpaceChange(selectContextMode(store.getState()), "player");
+      dispatch(setContextMode("player"));
+      dispatch(clearSelectedCampaign());
+      const destination = await NavigationService.determinePlayerSpaceDestination(
+        locale,
+        dispatch,
+        store.getState.bind(store),
+      );
+      router[navigate](destination.path);
+      if (announce) toast.info(t("environmentChanged", { space: t("playerSpace").toLocaleLowerCase() }));
+    },
+    [dispatch, locale, router, store, t],
+  );
+
+  const switchToPlayer = () => goToPlayerSpace("push");
 
   const handleCampaignSelect = async (campaignId: string) => {
+    closeSpaceMenu();
+    const announce = isSpaceChange(selectContextMode(store.getState()), "gm");
     dispatch(setSelectedCampaign(campaignId));
     dispatch(setContextMode("gm"));
 
@@ -124,6 +156,8 @@ export default function SidebarEnvironment() {
       dispatch(setGroupToOpen(destination.groupId));
     }
     router.push(destination.path);
+    // FR-sidebar-navigation (Space change announcement): same toast as the switch to the Player space.
+    if (announce) toast.info(t("environmentChanged", { space: t("gmSpace").toLocaleLowerCase() }));
   };
 
   const buildCampaignActions = React.useCallback(
@@ -147,48 +181,37 @@ export default function SidebarEnvironment() {
     if (!campaignPendingDelete || isDeletingCampaign) return;
 
     const deletedId = campaignPendingDelete._id;
-    const wasSelected = selectedCampaignId === deletedId;
-    const viewingDeletedCampaign = pathname?.includes(`/campaigns/${deletedId}`);
 
+    setIsDeletingCampaign(true);
     try {
-      setIsDeletingCampaign(true);
-      await deleteCampaign(deletedId);
-      const remainingCampaigns = await refreshCampaigns();
-      setCampaignPendingDelete(null);
-
-      const noCampaignsLeft = (remainingCampaigns?.length ?? 0) === 0;
-
-      if (noCampaignsLeft) {
-        dispatch(setContextMode("player"));
-        dispatch(clearSelectedCampaign());
-        const destination = await NavigationService.determinePlayerSpaceDestination(
-          locale,
-          dispatch,
-          store.getState.bind(store),
-        );
-        router.replace(destination.path);
-        toast.info(t("environmentChanged", { space: t("playerSpace").toLocaleLowerCase() }));
-        return;
-      }
-
-      if (wasSelected || viewingDeletedCampaign) {
-        dispatch(clearSelectedCampaign());
-        const destination = await NavigationService.determinePostLoginDestination(
-          locale,
-          dispatch,
-          store.getState.bind(store),
-        );
-        router.replace(destination.path);
-      }
-    } catch (error) {
-      console.error("Error deleting campaign:", error);
+      await deleteCampaignFromSpaceMenu({
+        isDisplayed: selectedCampaignId === deletedId || !!pathname?.includes(`/campaigns/${deletedId}`),
+        deleteCampaign: () => deleteCampaign(deletedId),
+        refreshCampaigns,
+        onDeleted: () => {
+          setCampaignPendingDelete(null);
+          closeSpaceMenu();
+        },
+        switchToPlayerSpace: () => goToPlayerSpace("replace"),
+        leaveDeletedCampaign: async () => {
+          dispatch(clearSelectedCampaign());
+          const destination = await NavigationService.determinePostLoginDestination(
+            locale,
+            dispatch,
+            store.getState.bind(store),
+          );
+          router.replace(destination.path);
+        },
+      });
     } finally {
       setIsDeletingCampaign(false);
     }
   }, [
     campaignPendingDelete,
+    closeSpaceMenu,
     deleteCampaign,
     dispatch,
+    goToPlayerSpace,
     isDeletingCampaign,
     locale,
     pathname,
@@ -196,7 +219,6 @@ export default function SidebarEnvironment() {
     router,
     selectedCampaignId,
     store,
-    t,
   ]);
 
   const joueurActive = !isGmMode;
@@ -216,17 +238,21 @@ export default function SidebarEnvironment() {
         <span className="truncate">{t("playerSpaceShort")}</span>
       </button>
 
-      <DropdownMenu>
+      <DropdownMenu
+        open={isSpaceMenuOpen}
+        onOpenChange={setIsSpaceMenuOpen}>
         <DropdownMenuTrigger asChild>
           <button
+            ref={spaceMenuTriggerRef}
             type="button"
             aria-pressed={isGmMode}
             aria-label={t("gmSpace")}
-            className={cn(buttonVariants({ variant: isGmMode ? "primary" : "secondary" }), "min-w-0 flex-1")}>
+            className={cn(buttonVariants({ variant: isGmMode ? "primary" : "secondary" }), "group min-w-0 flex-1")}>
             <BookOpen aria-hidden="true" />
             <span className="truncate">{t("gmSpaceAbbr")}</span>
             <ChevronDown
-              className="ml-auto size-3 transition-transform duration-150 [[data-state=open]_&]:rotate-180"
+              // Turned by the trigger's own state only: the open mobile drawer also carries data-state="open".
+              className="ml-auto size-3 transition-transform duration-150 group-data-[state=open]:rotate-180"
               aria-hidden="true"
             />
           </button>
@@ -282,21 +308,26 @@ export default function SidebarEnvironment() {
 
           <DropdownMenuSeparator />
 
-          <CreateCampaignDialog>
-            <DropdownMenuItem
-              asChild
-              onSelect={(event) => event.preventDefault()}>
-              <button type="button">
-                <PlusCircleIcon
-                  className="h-4 w-4 shrink-0"
-                  aria-hidden="true"
-                />
-                {t("createCampaign")}
-              </button>
-            </DropdownMenuItem>
-          </CreateCampaignDialog>
+          {/* Keeps the menu open behind the dialog; it closes once the campaign is created. */}
+          <DropdownMenuItem
+            onSelect={(event) => {
+              event.preventDefault();
+              setIsCreateCampaignOpen(true);
+            }}>
+            <PlusCircleIcon
+              className="h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
+            {t("createCampaign")}
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+
+      <CreateCampaignDialog
+        open={isCreateCampaignOpen}
+        onOpenChange={setIsCreateCampaignOpen}
+        onCreated={closeSpaceMenu}
+      />
 
       <EditCampaignDialog
         campaign={campaignToEdit}
@@ -306,6 +337,7 @@ export default function SidebarEnvironment() {
         }}
         onUpdated={async () => {
           await refreshCampaigns();
+          closeSpaceMenu();
         }}
       />
 

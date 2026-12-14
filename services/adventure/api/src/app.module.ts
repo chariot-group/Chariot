@@ -14,6 +14,8 @@ import { SeederModule } from '@/seeder/seeder.module';
 import { UserModule } from '@/resources/user/user.module';
 import { QuickLinkModule } from '@/resources/quick-link/quick-link.module';
 import { AnalyticsModule } from '@/resources/analytics/analytics.module';
+import { AdminUsersModule } from '@/resources/admin-users/admin-users.module';
+import { RulesetModule } from '@/resources/ruleset/ruleset.module';
 import { KeycloakAuthGuard } from '@/common/guards/keycloak-auth.guard';
 import { MongoConnectionLogger } from '@/observability/mongo-connection.logger';
 
@@ -33,6 +35,8 @@ import { MongoConnectionLogger } from '@/observability/mongo-connection.logger';
     UserModule,
     QuickLinkModule,
     AnalyticsModule,
+    AdminUsersModule,
+    RulesetModule,
   ],
   controllers: [AppController],
   providers: [
