@@ -28,3 +28,5 @@ security/reports/*
 # Local AI workflow and Cursor rules
 .cursorrules
 .cursor/rules/
+# Rapports des scripts de données (données personnelles)
+user-names-report-*.csv

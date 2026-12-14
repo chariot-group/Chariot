@@ -1,0 +1,4 @@
+#!/bin/sh
+# E-mail verification reset (dry run by default). Option: --apply
+# Usage: docker exec <adventure-container> users-email-verification-reset [options]
+exec node "$(dirname "$0")/../dist/scripts/email-verification-reset/run-email-verification-reset.js" "$@"

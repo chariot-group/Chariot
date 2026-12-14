@@ -33,6 +33,8 @@ docker exec chariot-adventure npm run users:email-verification-reset -- --apply
 
 ## Run in production
 
+On the server, the image provides the command directly: `docker exec chariot-adventure-integ users-email-verification-reset` (add `--apply` to reset). Shortcut from a repository checkout: `make users-email-verification-reset ENV=integ` (dry run), then `make users-email-verification-reset ENV=integ ARGS=--apply`.
+
 The production image has no `npm` nor `ts-node`: run the compiled script with `node`.
 
 ```bash
