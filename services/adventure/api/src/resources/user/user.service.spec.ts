@@ -839,3 +839,101 @@ describe('UserService - first connection after validation (FR-user-email-verific
     expect(response.data.accountStatus.justValidated).toBeUndefined();
   });
 });
+
+describe('UserService - findOne concurrent first connection (FR-user-email-verification)', () => {
+  let service: UserService;
+  let userModel: { findOne: jest.Mock; create: jest.Mock };
+  let keycloakService: { updateUser: jest.Mock; getUserById: jest.Mock };
+  let sendVerification: jest.SpyInstance;
+  const keycloakId = '22222222-2222-4222-8222-222222222222';
+  const stored = { keycloakId, balance: 1, history: [] };
+
+  beforeEach(async () => {
+    userModel = { findOne: jest.fn(), create: jest.fn() };
+    keycloakService = {
+      updateUser: jest.fn().mockResolvedValue(undefined),
+      getUserById: jest.fn().mockResolvedValue({
+        id: keycloakId,
+        email: 'user@example.com',
+        username: 'player',
+        firstName: 'JEAN',
+        lastName: 'Dupont',
+        emailVerified: false,
+        attributes: {},
+      }),
+    };
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        UserService,
+        { provide: getModelToken(User.name), useValue: userModel },
+        { provide: KeycloakService, useValue: keycloakService },
+      ],
+    }).compile();
+    service = module.get<UserService>(UserService);
+    sendVerification = jest
+      .spyOn(service, 'sendVerificationEmail')
+      .mockResolvedValue({
+        message: 'sent',
+        data: { alreadyVerified: false, retryAfterSeconds: 60 },
+      });
+  });
+
+  const findOneResults = (...results: unknown[]) => {
+    for (const result of results) {
+      userModel.findOne.mockReturnValueOnce({
+        exec: jest.fn().mockResolvedValue(result),
+      });
+    }
+  };
+
+  it('nominal: the request that creates the account runs the first-connection effects', async () => {
+    findOneResults(null, stored);
+    userModel.create.mockResolvedValue(stored);
+
+    const response = await service.findOne(keycloakId);
+
+    expect(userModel.create).toHaveBeenCalledTimes(1);
+    expect(keycloakService.updateUser).toHaveBeenCalledWith(keycloakId, {
+      firstName: 'Jean',
+    });
+    expect(sendVerification).toHaveBeenCalledTimes(1);
+    expect(response.data.balance).toBe(1);
+  });
+
+  it('race: a duplicate key reuses the account created by the concurrent request, without a second e-mail', async () => {
+    findOneResults(null, stored);
+    userModel.create.mockRejectedValue({
+      code: 11000,
+      message: 'E11000 duplicate key',
+    });
+
+    const response = await service.findOne(keycloakId);
+
+    expect(response.data.keycloakId).toBe(keycloakId);
+    expect(response.data.balance).toBe(1);
+    expect(sendVerification).not.toHaveBeenCalled();
+    expect(keycloakService.updateUser).not.toHaveBeenCalled();
+  });
+
+  it('failure: any other creation error still answers 500', async () => {
+    findOneResults(null);
+    userModel.create.mockRejectedValue(new Error('Mongo down'));
+
+    await expect(service.findOne(keycloakId)).rejects.toBeInstanceOf(
+      InternalServerErrorException,
+    );
+    expect(userModel.findOne).toHaveBeenCalledTimes(1);
+  });
+
+  it('failure: a duplicate key with no account to reuse answers 500', async () => {
+    findOneResults(null, null);
+    userModel.create.mockRejectedValue({
+      code: 11000,
+      message: 'E11000 duplicate key',
+    });
+
+    await expect(service.findOne(keycloakId)).rejects.toBeInstanceOf(
+      InternalServerErrorException,
+    );
+  });
+});

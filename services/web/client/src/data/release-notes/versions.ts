@@ -2,7 +2,7 @@ import type { ReleaseNote } from '@/data/release-notes/types';
 
 export const ALL_RELEASE_NOTES: ReleaseNote[] = [
   {
-    version: '2.12.1',
+    version: '2.12.2',
     date: '2026-12-15',
     translations: {
       fr: {

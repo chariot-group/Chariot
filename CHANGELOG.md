@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.12.2] - 15-12-2026
+
+### Fixed
+- Fixed the referral link losing its code: the profile link `/{locale}?ref=CODE` lands on the public home, which now keeps the code on the device for the first login, like the app shell (FR-public-site)
+- Fixed quick links of another space showing after a space switch: a late answer of the previous list request no longer replaces the list of the new space (FR-sidebar-quick-links)
+- Fixed `GET /user/me` answering 500 (`E11000 duplicate key`) when two requests reach the first connection of an account at once: the second one now reuses the account created by the first, and the first-connection effects (name normalization, verification e-mail) still run once (FR-user-email-verification)
+- E2E suite aligned with the ruleset-driven builder flow (choices, overview, class options, spell counts that block « Suivant »), Stripe billing country and app toasts covering « Payer »; the referee now arrives through the public home; mobile breadcrumb toggle and the profile page wait no longer stuck on a `/user/me` cut by the SSO redirect
+
+### Changed
+- E2E: scenarios that send a real e-mail (Keycloak registration, « E-mail » step of the verification gate) need Mailpit or the new `E2E_EMAIL` mailbox (`+` aliases, one per account) and are skipped otherwise; every other test account keeps a fictitious, already verified address
+
+### Versions
+- Web client 2.12.2; session 1.8.0; adventure 2.12.1; gateway 2.7.0; media 1.2.3; payment 1.3.1; admin 1.4.0
+
 ## [2.12.1] - 15-12-2026
 
 ### Fixed

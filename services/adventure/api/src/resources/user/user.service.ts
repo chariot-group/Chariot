@@ -41,6 +41,9 @@ export const TOKEN_PURCHASE_CAMPAIGN_NAME = 'Shop';
 /** Minimum delay between two verification e-mails for one account (FR-user-email-verification). */
 export const VERIFICATION_EMAIL_COOLDOWN_SECONDS = 60;
 
+/** MongoDB error code of a unique index violation. */
+const MONGO_DUPLICATE_KEY = 11000;
+
 export interface VerificationEmailResult {
   /** The address was already verified: nothing was sent. */
   alreadyVerified: boolean;
@@ -248,6 +251,45 @@ export class UserService {
     }
   }
 
+  /**
+   * Creates the Chariot account of a first connection. The client sends several `GET /user/me` at once after
+   * sign-in: when another request created the account in between, the unique `keycloakId` index refuses this
+   * one (duplicate key) and the account it created is returned instead (`created: false`), so the first-connection
+   * side effects (name normalization, verification e-mail) run only once. @see FR-user-email-verification
+   */
+  private async createOnFirstConnection(
+    id: string,
+    keycloakUser: UserRepresentation,
+  ): Promise<{
+    user: Awaited<ReturnType<typeof this.userModel.create>>;
+    created: boolean;
+  }> {
+    try {
+      const user = await this.userModel.create({
+        keycloakId: id,
+        balance: 1,
+        history: [],
+        // Registration choice carried by the Keycloak attribute (FR-profile-gdpr)
+        ...initialNewsletterConsent(
+          readRegistrationNewsletterChoice(keycloakUser),
+        ),
+        // Registration choice, on unless explicitly unchecked (FR-character-field-help)
+        showFieldHelp: readRegistrationFieldHelpChoice(keycloakUser),
+      });
+      return { user, created: true };
+    } catch (error) {
+      if ((error as { code?: number })?.code !== MONGO_DUPLICATE_KEY)
+        throw error;
+      const existing = await this.userModel.findOne({ keycloakId: id }).exec();
+      if (!existing) throw error;
+      this.logger.debug(
+        `User #${id} created by a concurrent request, reusing it`,
+        this.SERVICE_NAME,
+      );
+      return { user: existing, created: false };
+    }
+  }
+
   async findOne(
     id: string,
     siteLocale?: string | string[],
@@ -266,23 +308,18 @@ export class UserService {
       // First connection of an account already validated: Keycloak finished the registration in
       // this browser without the landing marker, so the client needs this to show the toast.
       let justValidated = false;
+      let created = false;
       if (!user) {
         justValidated = keycloakUser.emailVerified === true;
         this.logger.debug(
           `User #${id} not found in database, creating new user`,
           this.SERVICE_NAME,
         );
-        user = await this.userModel.create({
-          keycloakId: id,
-          balance: 1,
-          history: [],
-          // Registration choice carried by the Keycloak attribute (FR-profile-gdpr)
-          ...initialNewsletterConsent(
-            readRegistrationNewsletterChoice(keycloakUser),
-          ),
-          // Registration choice, on unless explicitly unchecked (FR-character-field-help)
-          showFieldHelp: readRegistrationFieldHelpChoice(keycloakUser),
-        });
+        const outcome = await this.createOnFirstConnection(id, keycloakUser);
+        user = outcome.user;
+        created = outcome.created;
+      }
+      if (created) {
         // First connection: names typed at registration are only normalized client-side
         await this.syncNameCaseOnFirstConnection(id, keycloakUser);
         // New account: the verification e-mail leaves right away (FR-user-email-verification)

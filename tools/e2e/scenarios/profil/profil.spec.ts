@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { expect, test as base, type Locator, type Page, type Request } from "@playwright/test";
+import { expect, test as base, type Frame, type Locator, type Page, type Request } from "@playwright/test";
 import { loginWithCredentials, muteReleaseNotes } from "@/auth";
 import { env, testUser } from "@/env";
 import { gotoSettled } from "@/flows";
@@ -76,9 +76,15 @@ async function openProfile(page: Page): Promise<void> {
     refreshedAfterSso = true;
     lastActivity = Date.now();
   };
+  // Une requête du document précédent, coupée par une redirection (retour SSO, /welcome), ne reçoit parfois ni
+  // `requestfinished` ni `requestfailed` : elle resterait « en vol » pour toujours.
+  const onNavigated = (frame: Frame) => {
+    if (frame === page.mainFrame()) inFlight.clear();
+  };
   page.on("request", onRequest);
   page.on("requestfinished", onRequestDone);
   page.on("requestfailed", onRequestDone);
+  page.on("framenavigated", onNavigated);
   try {
     // Juste après la connexion, FR-post-auth-navigation peut rediriger vers /welcome et couper la navigation.
     await gotoSettled(page, `/${env.locale}/profile`, /\/profile/);
@@ -93,6 +99,7 @@ async function openProfile(page: Page): Promise<void> {
     page.off("request", onRequest);
     page.off("requestfinished", onRequestDone);
     page.off("requestfailed", onRequestDone);
+    page.off("framenavigated", onNavigated);
   }
 }
 
