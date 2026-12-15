@@ -41,10 +41,10 @@ async function chooseManualNpc(page: Page, trigger: Locator, formUrl: RegExp): P
   const dialog = page.getByRole("dialog", { name: "Créer un personnage" });
   await expect(async () => {
     if (!(await dialog.isVisible())) await trigger.click();
-    await expect(dialog.getByRole("button", { name: "Créer un personnage joueur manuellement" })).toBeVisible({
+    await expect(dialog.getByRole("button", { name: "Créer un personnage joueur sur une fiche vierge" })).toBeVisible({
       timeout: 5_000,
     });
-    await dialog.getByRole("button", { name: "Créer un PNJ manuellement" }).click();
+    await dialog.getByRole("button", { name: "Créer un PNJ sur une fiche vierge" }).click();
     await expect(page).toHaveURL(formUrl, { timeout: 5_000 });
   }).toPass({ timeout: 30_000 });
   await expect(dialog).toBeHidden();
@@ -52,7 +52,7 @@ async function chooseManualNpc(page: Page, trigger: Locator, formUrl: RegExp): P
 
 /** Remplit le prénom (seul champ requis d'un PNJ) et valide le formulaire. Renvoie l'identifiant du PNJ créé. */
 async function submitNewNpcForm(page: Page, firstname: string): Promise<string> {
-  await page.getByLabel("Prénom").fill(firstname);
+  await page.getByLabel("Prénom", { exact: true }).fill(firstname);
   await page.getByRole("button", { name: "Créer", exact: true }).click();
   await expect(page.getByText("Personnage créé avec succès")).toBeVisible();
   return characterIdFromUrl(page);
@@ -120,7 +120,7 @@ test.describe("PNJ — espace joueur", () => {
     const name = uniqueLabel("PNJ incomplet");
     try {
       await player.page.goto(`/${env.locale}/characters/new/npcs`);
-      const firstname = player.page.getByLabel("Prénom");
+      const firstname = player.page.getByLabel("Prénom", { exact: true });
       await expect(firstname).toBeVisible();
 
       await player.page.getByRole("button", { name: "Créer", exact: true }).click();
@@ -143,11 +143,11 @@ test.describe("PNJ — espace joueur", () => {
         const menu = await openCharacterActions(player.page, nav, name);
         await menu.getByRole("menuitem", { name: "Modifier" }).click();
         await expect(player.page).toHaveURL(new RegExp(`/characters/${npc._id}`));
-        await expect(player.page.getByLabel("Prénom")).toHaveValue(name);
+        await expect(player.page.getByLabel("Prénom", { exact: true })).toHaveValue(name);
       });
 
       await test.step("Sauvegarder enregistre le nouveau prénom", async () => {
-        await player.page.getByLabel("Prénom").fill(renamed);
+        await player.page.getByLabel("Prénom", { exact: true }).fill(renamed);
         await player.page.getByRole("button", { name: "Sauvegarder", exact: true }).click();
         await expect(player.page.getByText("Personnage mis à jour avec succès")).toBeVisible();
         await expect.poll(async () => (await player.api.getCharacter(npc._id)).firstname).toBe(renamed);

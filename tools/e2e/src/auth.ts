@@ -3,9 +3,8 @@ import { env, testUser, type Role } from "@/env";
 
 /**
  * Connexion via le vrai formulaire Keycloak (thème Chariot).
- * L'app est en `login-required` : toute page protégée redirige vers le SSO.
- * On part de la racine locale (`/fr`) : c'est le seul point d'entrée où
- * FR-post-auth-navigation choisit la page d'atterrissage (cf. shouldRedirectAfterLogin).
+ * `/{locale}` est la page d'accueil publique (FR-public-site), qui ne charge pas Keycloak : on part de
+ * `/{locale}/welcome`, la cible du lien « Se connecter » du site public, qui redirige vers le SSO.
  */
 export async function loginThroughKeycloak(page: Page, role: Role, slot: number): Promise<void> {
   await loginWithCredentials(page, testUser(role, slot).username, env.password);
@@ -21,7 +20,7 @@ export async function loginWithCredentials(
   page: Page,
   username: string,
   password: string,
-  landingPath = `/${env.locale}`,
+  landingPath = `/${env.locale}/welcome`,
   { waitForLanding = true }: { waitForLanding?: boolean } = {},
 ): Promise<void> {
   await page.goto(landingPath);

@@ -2,8 +2,8 @@ import type { ReleaseNote } from '@/data/release-notes/types';
 
 export const ALL_RELEASE_NOTES: ReleaseNote[] = [
   {
-    version: '2.12.0',
-    date: '2026-12-14',
+    version: '2.12.1',
+    date: '2026-12-15',
     translations: {
       fr: {
         title: 'Assistant de création, montée de niveau, thème clair & créateur de rencontres',
