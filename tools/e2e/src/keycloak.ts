@@ -1,4 +1,4 @@
-import { accountSlots, env, hasKeycloakAdmin, keycloakBase, testUser, type Role, type TestUser } from "@/env";
+import { accountSlots, env, hasKeycloakAdmin, keycloakBase, testEmail, testUser, type Role, type TestUser } from "@/env";
 
 export { hasKeycloakAdmin };
 
@@ -172,13 +172,16 @@ export type TemporaryAccount = NewUser & { password: string };
 /** Préfixe des comptes jetables, pour les repérer (et les purger) dans Keycloak. */
 export const TEMPORARY_ACCOUNT_PREFIX = "e2e-tmp-";
 
-/** Données uniques d'un compte jetable (rien n'est créé). Identifiant ≤ 30 caractères, minuscules. */
-export function temporaryAccountData(tag: string): TemporaryAccount {
+/**
+ * Données uniques d'un compte jetable (rien n'est créé). Identifiant ≤ 30 caractères, minuscules.
+ * `realMail` : adresse de la vraie boîte `E2E_EMAIL` (scénarios qui envoient un mail), fictive sinon.
+ */
+export function temporaryAccountData(tag: string, options: { realMail?: boolean } = {}): TemporaryAccount {
   const suffix = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
   const username = `${TEMPORARY_ACCOUNT_PREFIX}${tag}-${suffix}`.toLowerCase();
   return {
     username,
-    email: `${username}@e2e.chariot.test`,
+    email: testEmail(username, options),
     firstName: "Temporaire",
     lastName: "Etedeuxe",
     password: env.password,
@@ -253,10 +256,14 @@ function randomPassword(): string {
  * Compte jetable, comme un compte existant d'avant les règles : aucune action Keycloak en attente.
  * `emailVerified: false` reproduit un compte migré (FR-user-email-verification).
  */
-export async function createDisposableUser(options: { emailVerified: boolean }): Promise<DisposableUser> {
+export async function createDisposableUser(options: {
+  emailVerified: boolean;
+  /** Adresse de la vraie boîte `E2E_EMAIL` : l'app y envoie le mail de validation. */
+  realMail?: boolean;
+}): Promise<DisposableUser> {
   const suffix = Date.now().toString(36);
   const username = `e2e-tmp-${suffix}`;
-  const email = `${username}@e2e.chariot.test`;
+  const email = testEmail(username, options);
   const password = randomPassword();
   const created = await adminFetch("/users", {
     method: "POST",

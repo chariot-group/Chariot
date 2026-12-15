@@ -10,6 +10,7 @@ import { getSharedMetadata } from "@/lib/public/seo";
 import { PostHogProvider } from "@/components/public/analytics/PostHogProvider";
 import { PostHogPageView } from "@/components/public/analytics/PostHogPageView";
 import { ConsentBanner } from "@/components/public/analytics/ConsentBanner";
+import ReferralCodeCapture from "@/components/ReferralCodeCapture";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
@@ -55,6 +56,8 @@ export default async function PublicLayout({
           }}>
           <PostHogProvider>
             <PostHogPageView />
+            {/* The profile referral link lands here: keep its code for the first login (FR-public-site). */}
+            <ReferralCodeCapture />
             <div className="bg-background w-full overflow-hidden">
               <Header />
               {children}

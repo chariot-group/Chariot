@@ -17,6 +17,14 @@ function stripTrailingSlash(value: string): string {
   return value.replace(/\/+$/, "");
 }
 
+function readRealMailbox(): string {
+  const value = process.env.E2E_EMAIL?.trim().toLowerCase() ?? "";
+  if (value && !/^[^@\s+]+@[^@\s]+\.[^@\s]+$/.test(value)) {
+    throw new Error(`E2E_EMAIL invalide : « ${value} » (adresse sans alias attendue, ex. contact@chariot.tools)`);
+  }
+  return value;
+}
+
 export type Role = "gm" | "player";
 
 export const env = {
@@ -32,6 +40,12 @@ export const env = {
   locale: read("LOCALE", "fr"),
   /** Mailpit (dev mail catcher). Empty: scenarios that read mails are skipped (integ, prod). */
   mailpitUrl: stripTrailingSlash(process.env.MAILPIT_URL?.trim() ?? ""),
+  /**
+   * Vraie boîte qui reçoit les mails des scénarios qui en envoient (inscription, validation de l'e-mail), hors Mailpit.
+   * Elle doit accepter les alias `+` : chaque compte reçoit `boite+identifiant@domaine` (Keycloak exige une adresse
+   * unique). Vide : ces scénarios sont ignorés, aucun mail ne part (integ, prod).
+   */
+  realMailbox: readRealMailbox(),
   users: {
     // Names follow the person name rules (FR-user-profile-keycloak: letters only), or the account is « irrégulier ».
     gm: { username: read("E2E_GM_USERNAME", "e2e-gm"), firstName: "Test", lastName: "Meneur" },
@@ -101,7 +115,24 @@ export type TestUser = { username: string; email: string; firstName: string; las
 export function testUser(role: Role, slot: number): TestUser {
   const base = env.users[role];
   const username = workerCount === 1 ? base.username : `${base.username}-${slot}`;
-  return { username, email: `${username}@e2e.chariot.test`, firstName: base.firstName, lastName: base.lastName };
+  return { username, email: testEmail(username), firstName: base.firstName, lastName: base.lastName };
+}
+
+/** Les mails envoyés arrivent quelque part : Mailpit (dev) ou la vraie boîte `E2E_EMAIL`. */
+export function canReceiveMail(): boolean {
+  return !!env.mailpitUrl || !!env.realMailbox;
+}
+
+/**
+ * Adresse d'un compte de test. Fictive (`@e2e.chariot.test`, aucun mail ne part) sauf `realMail` avec `E2E_EMAIL` :
+ * alias `boite+identifiant@domaine` de la vraie boîte.
+ */
+export function testEmail(username: string, options: { realMail?: boolean } = {}): string {
+  if (options.realMail && env.realMailbox) {
+    const [local, domain] = env.realMailbox.split("@");
+    return `${local}+${username}@${domain}`.toLowerCase();
+  }
+  return `${username}@e2e.chariot.test`;
 }
 
 /** Base Keycloak (avec préfixe `/auth` en dev Docker local). */

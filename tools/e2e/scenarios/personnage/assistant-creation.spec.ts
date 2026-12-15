@@ -5,11 +5,13 @@ import {
   breadcrumbLabels,
   breadcrumbStep,
   builderCard,
+  builderOption,
   builderPageTitle,
   buildHillDwarfFighter,
   chooseClass,
   chooseOption,
   chooseRace,
+  classLevelInput,
   continueToPlayerForm,
   FIGHTER_BREADCRUMB,
   goNext,
@@ -49,8 +51,8 @@ import { SMOKE } from "@/tags";
 
 const BUILDER_URL = new RegExp(`/${env.locale}/characters/new/builder`);
 const PLAYER_FORM_FROM_BUILDER = /\/characters\/new\/players\?fromBuilder=1/;
-/** Niveau visé, dans la carte « Classe et niveau » (« Niveau du personnage (obligatoire) »). */
-const levelInput = (page: Page) => page.getByLabel(/^Niveau du personnage/);
+/** Niveaux du Guerrier, dans la carte « Classes et niveaux » de « Tes choix ». */
+const levelInput = (page: Page) => classLevelInput(page, "Guerrier");
 
 type BuilderFixtures = {
   /** Ruleset `dnd5e-2014` publié ; le scénario est sauté s'il manque. */
@@ -91,7 +93,7 @@ test.describe("Assistant de création — espace joueur", () => {
         await test.step("les pages se suivent dans l'ordre du ruleset jusqu'au récapitulatif", async () => {
           await buildHillDwarfFighter(player.page, firstname);
           expect(await breadcrumbLabels(player.page)).toEqual(FIGHTER_BREADCRUMB);
-          await expect(builderCard(player.page, PAGE.race)).toContainText("Nain des collines");
+          await expect(builderCard(player.page, PAGE.choices)).toContainText("Nain des collines");
           await expect(builderCard(player.page, "Statistiques du personnage")).toBeVisible();
         });
 
@@ -128,12 +130,20 @@ test.describe("Assistant de création — espace joueur", () => {
       await expect(raceCard.getByText("Ce choix est obligatoire.")).toBeVisible();
     });
 
-    await test.step("une race choisie suffit : un compte non atteint ne bloque pas", async () => {
+    // Décision 2026-11-30 (FR-ruleset-character-builder) : un compte non atteint est une erreur qui bloque « Suivant ».
+    await test.step("race, classe et historique choisis : la sous-race manquante bloque encore", async () => {
       await chooseRace(player.page, "Nain");
+      await chooseClass(player.page, "Guerrier");
+      await chooseOption(builderCard(player.page, "Historique"), "Soldat");
+      await expect(raceCard.getByRole("radiogroup")).not.toHaveAttribute("aria-invalid", "true");
       const subrace = builderCard(player.page, "Sous-race");
       await expect(subrace.getByText(/^Encore 1 à choisir/)).toBeVisible();
+      await expect(nextButton(player.page)).toBeDisabled();
+    });
+
+    await test.step("la sous-race choisie débloque « Suivant »", async () => {
+      await chooseOption(builderCard(player.page, "Sous-race"), "Nain des collines");
       await expect(nextButton(player.page)).toBeEnabled();
-      await expect(raceCard.getByRole("radiogroup")).not.toHaveAttribute("aria-invalid", "true");
     });
   });
 
@@ -143,24 +153,26 @@ test.describe("Assistant de création — espace joueur", () => {
 
     await test.step("étape courante marquée, étapes non atteintes inaccessibles", async () => {
       const nav = await showBreadcrumbSteps(player.page);
-      await expect(breadcrumbStep(nav, "Race")).toHaveAttribute("aria-current", "step");
-      await expect(breadcrumbStep(nav, "Race")).toHaveAccessibleName(/\(en cours\)$/);
-      await expect(breadcrumbStep(nav, "Classe")).toBeDisabled();
-      await expect(breadcrumbStep(nav, "Classe")).toHaveAccessibleName(/\(à venir\)$/);
+      await expect(breadcrumbStep(nav, "Choix")).toHaveAttribute("aria-current", "step");
+      await expect(breadcrumbStep(nav, "Choix")).toHaveAccessibleName(/\(en cours\)$/);
+      await expect(breadcrumbStep(nav, "Aperçu")).toBeDisabled();
+      await expect(breadcrumbStep(nav, "Aperçu")).toHaveAccessibleName(/\(à venir\)$/);
       await expect(builderCard(player.page, "Race").getByRole("radiogroup", { name: "Race (obligatoire)" })).toBeVisible();
     });
 
     await test.step("changer de page met le focus sur le titre de la nouvelle page", async () => {
       await chooseRace(player.page, "Nain", "Nain des collines");
-      await goNext(player.page, PAGE.class);
-      await expect(builderPageTitle(player.page, PAGE.class)).toBeFocused();
+      await chooseClass(player.page, "Guerrier");
+      await chooseOption(builderCard(player.page, "Historique"), "Soldat");
+      await goNext(player.page, PAGE.overview);
+      await expect(builderPageTitle(player.page, PAGE.overview)).toBeFocused();
     });
 
     await test.step("une page visitée se rouvre depuis le fil d'Ariane, réponses conservées", async () => {
       const nav = await showBreadcrumbSteps(player.page);
-      await expect(breadcrumbStep(nav, "Race")).toHaveAccessibleName(/\(terminée\)$/);
-      await breadcrumbStep(nav, "Race").click();
-      await expect(builderPageTitle(player.page, PAGE.race)).toBeFocused();
+      await expect(breadcrumbStep(nav, "Choix")).toHaveAccessibleName(/\(terminée\)$/);
+      await breadcrumbStep(nav, "Choix").click();
+      await expect(builderPageTitle(player.page, PAGE.choices)).toBeFocused();
       await expect(builderCard(player.page, "Race").getByRole("radio", { name: "Nain", exact: true })).toBeChecked();
     });
   });
@@ -181,7 +193,6 @@ test.describe("Assistant de création — espace joueur", () => {
     });
 
     await test.step("passer du niveau 1 au niveau 3 ajoute deux pages de niveau", async () => {
-      await goNext(player.page, PAGE.class);
       await chooseClass(player.page, "Guerrier");
       await levelInput(player.page).fill("3");
       await expect(status.filter({ hasText: "2 pages ajoutées" })).toHaveCount(1);
@@ -192,8 +203,8 @@ test.describe("Assistant de création — espace joueur", () => {
 
     await test.step("un rechargement reprend sur la même page avec les mêmes réponses", async () => {
       await player.page.reload();
-      await expect(builderPageTitle(player.page, PAGE.class)).toBeVisible({ timeout: 30_000 });
-      await expect(builderCard(player.page, "Classe").getByRole("radio", { name: "Guerrier", exact: true })).toBeChecked();
+      await expect(builderPageTitle(player.page, PAGE.choices)).toBeVisible({ timeout: 30_000 });
+      await expect(builderOption(builderCard(player.page, "Classes et niveaux"), "Guerrier")).toBeChecked();
       await expect(levelInput(player.page)).toHaveValue("3");
       expect(await breadcrumbLabels(player.page)).toEqual(expect.arrayContaining(["Niveau 2", "Niveau 3"]));
     });
@@ -296,7 +307,7 @@ test.describe("Assistant de création — groupe de campagne (MJ)", () => {
         nav.getByRole("button", { name: "Créer un personnage" }),
         new RegExp(`/campaigns/${campaign._id}/groups/${group._id}/characters/new/builder`),
       );
-      await expect(builderPageTitle(gm.page, PAGE.race)).toBeVisible({ timeout: 30_000 });
+      await expect(builderPageTitle(gm.page, PAGE.choices)).toBeVisible({ timeout: 30_000 });
       await expect(gm.page.getByRole("heading", { name: "Choisis les règles de création" })).toHaveCount(0);
     });
 

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { loginWithCredentials, muteReleaseNotes } from "@/auth";
-import { env, testUser } from "@/env";
+import { canReceiveMail, env, testUser } from "@/env";
 import {
   deleteKeycloakAccount,
   findKeycloakUserId,
@@ -38,7 +38,9 @@ async function fillRegistrationForm(page: Page, account: TemporaryAccount): Prom
 test.describe("Inscription", () => {
   test("un visiteur crée son compte et arrive sur l'accueil", async ({ page, context }) => {
     test.skip(!hasKeycloakAdmin(), "KEYCLOAK_ADMIN_* requis pour supprimer le compte créé");
-    const account = temporaryAccountData("inscription");
+    // Keycloak envoie le mail de validation dès l'inscription : il faut une boîte qui le reçoive.
+    test.skip(!canReceiveMail(), "envoi du mail de validation : MAILPIT_URL (dev) ou E2E_EMAIL requis");
+    const account = temporaryAccountData("inscription", { realMail: true });
     await muteReleaseNotes(context);
 
     try {

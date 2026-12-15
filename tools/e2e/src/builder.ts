@@ -31,18 +31,30 @@ export async function requireBuilderRuleset(api: ChariotApi): Promise<RulesetSum
 
 /** Titres des pages (h2) du seed, dans l'ordre du flow. */
 export const PAGE = {
-  race: "Choisis ta race",
-  class: "Choisis ta classe",
+  choices: "Tes choix",
+  overview: "Aperçu de ton personnage",
   abilities: "Caractéristiques",
-  background: "Choisis ton historique",
+  skills: "Compétences",
+  proficiencies: "Outils et langues",
+  options: "Options de classe",
   equipment: "Équipement de départ",
   spells: "Sorts",
   details: "Détails du personnage",
   summary: "Récapitulatif",
 } as const;
 
-/** Libellés du fil d'Ariane d'un Guerrier niveau 1 (pas de page de sorts ni de montée de niveau). */
-export const FIGHTER_BREADCRUMB = ["Race", "Classe", "Caractéristiques", "Historique", "Équipement", "Détails", "Récapitulatif"];
+/** Libellés du fil d'Ariane d'un Nain des collines Guerrier niveau 1 (pas de page de sorts ni de montée de niveau). */
+export const FIGHTER_BREADCRUMB = [
+  "Choix",
+  "Aperçu",
+  "Caractéristiques",
+  "Compétences",
+  "Outils et langues",
+  "Options",
+  "Équipement",
+  "Détails",
+  "Récapitulatif",
+];
 
 /** Tableau standard du Nain des collines Guerrier du seed (même réponse que le test unitaire du seed). */
 const FIGHTER_SCORES: Record<string, number> = {
@@ -93,7 +105,7 @@ export function builderPageTitle(page: Page, title: string): Locator {
  * (« Choisis les règles de création »).
  */
 export async function waitForBuilderStart(page: Page): Promise<void> {
-  const first = builderPageTitle(page, PAGE.race);
+  const first = builderPageTitle(page, PAGE.choices);
   const choose = page.getByRole("heading", { name: "Choisis les règles de création" });
   await expect(first.or(choose).first()).toBeVisible({ timeout: 30_000 });
   if (await choose.isVisible()) {
@@ -155,46 +167,105 @@ export async function goNext(page: Page, title: string): Promise<void> {
 }
 
 /**
- * Coche une option (carte radio ou case à cocher) d'un groupe. La carte entière est cliquable (label étiré) : on clique
- * le libellé, puis on vérifie l'état du contrôle. Sans effet si l'option est déjà cochée.
+ * Nom accessible d'une option : son libellé, suivi parfois d'une indication (« Guerrier Caractéristiques conseillées :
+ * Force ou Dextérité »). L'indication commence par une majuscule : « Nain » ne prend pas « Nain des collines ».
+ */
+function optionName(label: string): RegExp {
+  return new RegExp(`^${escapeRegExp(label)}(?: [A-ZÀ-Ý].*)?$`);
+}
+
+/** Option (radio ou case à cocher) d'un groupe, par son libellé. */
+export function builderOption(scope: Locator, label: string): Locator {
+  return scope
+    .getByRole("radio", { name: optionName(label) })
+    .or(scope.getByRole("checkbox", { name: optionName(label) }));
+}
+
+/**
+ * Coche une option (carte radio ou case à cocher) d'un groupe. Le libellé étiré couvre toute la carte et intercepte
+ * le clic du contrôle : on clique ce libellé, puis on vérifie l'état du contrôle. Sans effet si l'option est cochée.
  */
 export async function chooseOption(scope: Locator, label: string): Promise<void> {
-  const control = scope
-    .getByRole("radio", { name: label, exact: true })
-    .or(scope.getByRole("checkbox", { name: label, exact: true }));
+  const control = builderOption(scope, label);
   if (await control.isChecked()) return;
-  await scope.getByText(label, { exact: true }).click();
+  await clickOptionLabel(scope, control);
   await expect(control).toBeChecked();
 }
 
-/** Remplit les valeurs de base au tableau standard (une liste par caractéristique : « Base de Force »…). */
+async function clickOptionLabel(scope: Locator, control: Locator): Promise<void> {
+  const id = await control.getAttribute("id");
+  await scope.locator(`label[for="${id}"]`).click();
+}
+
+/**
+ * Complète les choix accordés encore ouverts de la page (cartes « Encore n à choisir ») avec leurs premières options
+ * libres : compétences, outils et langues, options de classe, arme du pack. Les pages de l'assistant les exigent.
+ */
+export async function completeOpenChoices(page: Page): Promise<void> {
+  const pending = page
+    .getByRole("region")
+    .filter({ hasText: /Encore \d+ à choisir/ })
+    .filter({ has: page.getByRole("radio").or(page.getByRole("checkbox")) });
+  for (let picks = 0; picks < 12 && (await pending.count()) > 0; picks++) {
+    const card = pending.first();
+    const free = card
+      .locator('input[type="radio"]:not(:checked):not(:disabled), input[type="checkbox"]:not(:checked):not(:disabled)')
+      .or(card.locator('button[role="checkbox"][aria-checked="false"]:not([disabled])'))
+      .first();
+    await clickOptionLabel(card, free);
+  }
+  await expect(pending).toHaveCount(0);
+}
+
+/** Remplit les valeurs de base au tableau standard (une liste déroulante par caractéristique : « Base de Force »…). */
 export async function allocateStandardArray(page: Page, scores: Record<string, number>): Promise<void> {
   const card = builderCard(page, "Valeurs de base");
-  await chooseOption(card.getByRole("radiogroup", { name: "Méthode" }), "Tableau standard");
+  await chooseOption(card, "Tableau standard");
   for (const [ability, score] of Object.entries(scores)) {
-    await card.getByLabel(`Base de ${ability}`, { exact: true }).selectOption(String(score));
+    await card.getByRole("combobox", { name: `Base de ${ability}`, exact: true }).click();
+    await page.getByRole("option", { name: String(score), exact: true }).click();
   }
 }
 
-/** Page « Race » : race puis, s'il y a lieu, sous-race (choix accordé « Sous-race »). */
+/** Page « Tes choix » : race puis, s'il y a lieu, sous-race (choix accordé « Sous-race »). */
 export async function chooseRace(page: Page, race: string, subrace?: string): Promise<void> {
   await chooseOption(builderCard(page, "Race"), race);
   if (subrace) await chooseOption(builderCard(page, "Sous-race"), subrace);
 }
 
-/** Page « Classe » : classe dans la carte « Classe et niveau » (niveau 1 par défaut). */
+/** Page « Tes choix » : classe de départ dans la carte « Classes et niveaux » (niveau 1 par défaut). */
 export async function chooseClass(page: Page, className: string): Promise<void> {
-  await chooseOption(builderCard(page, "Classe"), className);
+  await chooseOption(builderCard(page, "Classes et niveaux"), className);
 }
 
-/** Pages « Historique » à « Détails » : historique, équipement suggéré, prénom ; alignement laissé par défaut. */
-async function finishCommonPages(page: Page, options: { background: string; firstname: string; spells?: boolean }) {
+/** Niveaux d'une classe cochée, dans la carte « Classes et niveaux » (« Guerrier (obligatoire) »). */
+export function classLevelInput(page: Page, className: string): Locator {
+  return builderCard(page, "Classes et niveaux").getByRole("spinbutton", { name: new RegExp(`^${escapeRegExp(className)}`) });
+}
+
+/**
+ * Nain des collines de la classe `className`, de « Tes choix » jusqu'à la page `until` : caractéristiques au tableau
+ * standard, premières options libres pour les compétences, outils, options et équipement, alignement par défaut.
+ */
+async function buildHillDwarf(
+  page: Page,
+  options: { className: string; background: string; scores: Record<string, number>; until: string; firstname?: string },
+): Promise<void> {
+  await chooseRace(page, "Nain", "Nain des collines");
+  await chooseClass(page, options.className);
   await chooseOption(builderCard(page, "Historique"), options.background);
-  await goNext(page, PAGE.equipment);
-  await goNext(page, options.spells ? PAGE.spells : PAGE.details);
-  if (options.spells) return;
-  await fillBuilderFirstname(page, options.firstname);
-  await goNext(page, PAGE.summary);
+  await goNext(page, PAGE.overview);
+  await goNext(page, PAGE.abilities);
+  await allocateStandardArray(page, options.scores);
+  for (let pages = 0; pages < 10; pages++) {
+    await completeOpenChoices(page);
+    const title = await page.getByRole("heading", { level: 2, name: new RegExp(`^(?:${Object.values(PAGE).map(escapeRegExp).join("|")})$`) }).last().textContent();
+    if (title === options.until) return;
+    if (title === PAGE.details && options.firstname !== undefined) await fillBuilderFirstname(page, options.firstname);
+    await nextButton(page).click();
+    await expect(page.getByRole("heading", { level: 2, name: title ?? "", exact: true })).toHaveCount(0);
+  }
+  throw new Error(`Page « ${options.until} » jamais atteinte`);
 }
 
 /** Prénom de la page « Détails » (champ requis : « Prénom (obligatoire) » pour les technologies d'assistance). */
@@ -203,28 +274,24 @@ export async function fillBuilderFirstname(page: Page, firstname: string): Promi
 }
 
 /**
- * Nain des collines Guerrier niveau 1, de la page « Race » jusqu'au récapitulatif (aucune erreur bloquante).
+ * Nain des collines Guerrier niveau 1, de « Tes choix » jusqu'au récapitulatif (aucune erreur bloquante).
  * Attendu à la fin : race Nain / Nain des collines, Constitution 16, 14 PV (10 + 3 + 1, ténacité naine).
  */
 export async function buildHillDwarfFighter(page: Page, firstname: string): Promise<void> {
-  await chooseRace(page, "Nain", "Nain des collines");
-  await goNext(page, PAGE.class);
-  await chooseClass(page, "Guerrier");
-  await goNext(page, PAGE.abilities);
-  await allocateStandardArray(page, FIGHTER_SCORES);
-  await goNext(page, PAGE.background);
-  await finishCommonPages(page, { background: "Soldat", firstname });
+  await buildHillDwarf(page, {
+    className: "Guerrier",
+    background: "Soldat",
+    scores: FIGHTER_SCORES,
+    until: PAGE.summary,
+    firstname,
+  });
+  await expect(builderPageTitle(page, PAGE.summary)).toBeVisible();
 }
 
-/** Nain des collines Magicien niveau 1, de la page « Race » jusqu'à la page « Sorts ». */
+/** Nain des collines Magicien niveau 1, de « Tes choix » jusqu'à la page « Sorts ». */
 export async function buildHillDwarfWizardUntilSpells(page: Page): Promise<void> {
-  await chooseRace(page, "Nain", "Nain des collines");
-  await goNext(page, PAGE.class);
-  await chooseClass(page, "Magicien");
-  await goNext(page, PAGE.abilities);
-  await allocateStandardArray(page, WIZARD_SCORES);
-  await goNext(page, PAGE.background);
-  await finishCommonPages(page, { background: "Sage", firstname: "", spells: true });
+  await buildHillDwarf(page, { className: "Magicien", background: "Sage", scores: WIZARD_SCORES, until: PAGE.spells });
+  await expect(builderPageTitle(page, PAGE.spells)).toBeVisible();
 }
 
 /** « Continuer vers la fiche » sur le récapitulatif : ouvre le formulaire PJ prérempli (`?fromBuilder=1`). */

@@ -44,7 +44,9 @@ type ShopWorkerFixtures = {
 
 /**
  * Connecte un compte jetable dans un contexte neuf.
- * `landingPath` : page ouverte avant le SSO (ex. `/?ref=CODE` pour arriver par un lien de parrainage).
+ * `landingPath` : page publique visitée avant de se connecter (ex. `/fr?ref=CODE`, le lien de parrainage du profil arrive
+ * sur l'accueil public, qui garde le code sans charger Keycloak — FR-public-site). La connexion part ensuite de
+ * `/{locale}/welcome`, comme « Se connecter ».
  */
 async function signIn(
   context: BrowserContext,
@@ -53,7 +55,8 @@ async function signIn(
   landingPath?: string,
 ): Promise<Buyer> {
   await muteReleaseNotes(context);
-  await loginWithCredentials(page, account.username, account.password, landingPath);
+  if (landingPath) await page.goto(landingPath, { waitUntil: "networkidle" });
+  await loginWithCredentials(page, account.username, account.password);
   const api = await GatewayClient.login(account.username, account.password);
   return { page, context, account, api, initialBalance: await api.balance() };
 }

@@ -12,7 +12,7 @@ export async function loginThroughKeycloak(page: Page, role: Role, slot: number)
 
 /**
  * Même parcours que `loginThroughKeycloak`, pour un compte quelconque (ex. compte jetable).
- * `landingPath` : page ouverte avant le SSO (ex. `/fr?ref=CODE`, lien de parrainage).
+ * `landingPath` : page de l'app ouverte pour déclencher le SSO (par défaut `/{locale}/welcome`).
  * `waitForLanding: false` : attend seulement le retour sur l'app (compte bloqué par la porte
  * de validation d'e-mail, qui n'atteint pas de page d'atterrissage).
  */
