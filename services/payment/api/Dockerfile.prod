@@ -48,6 +48,8 @@ COPY --from=prod-deps --chown=nestjs:nodejs /app/node_modules ./node_modules
 COPY --from=builder --chown=nestjs:nodejs /app/dist ./dist
 COPY --from=builder --chown=nestjs:nodejs /app/prisma ./prisma
 COPY --from=builder --chown=nestjs:nodejs /app/prisma.config.ts ./prisma.config.ts
+# Client généré par `prisma generate` (builder) : `npm ci` de prod-deps ne le produit pas.
+COPY --from=builder --chown=nestjs:nodejs /app/node_modules/.prisma ./node_modules/.prisma
 
 RUN mkdir -p /app/logger/logs \
  && chown -R nestjs:nodejs /app/logger

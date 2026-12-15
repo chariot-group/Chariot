@@ -1,10 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
-import { muteReleaseNotes, waitForPostLoginLanding } from "@/auth";
+import { loginWithCredentials, muteReleaseNotes } from "@/auth";
 import { env, testUser } from "@/env";
 import {
   deleteKeycloakAccount,
   findKeycloakUserId,
   hasKeycloakAdmin,
+  setEmailVerified,
   temporaryAccountData,
   type TemporaryAccount,
 } from "@/keycloak";
@@ -18,7 +19,7 @@ import {
  */
 
 async function openRegistrationPage(page: Page): Promise<void> {
-  await page.goto(`/${env.locale}`);
+  await page.goto(`/${env.locale}/welcome`); // `/{locale}` est la page d'accueil publique (FR-public-site)
   await page.waitForURL((url) => url.href.startsWith(env.keycloakUrl), { timeout: 30_000 });
   await page.locator("#kc-registration a").click();
   await expect(page.locator("#password-confirm")).toBeVisible();
@@ -49,8 +50,17 @@ test.describe("Inscription", () => {
         await fillRegistrationForm(page, account);
       });
 
-      await test.step("arriver sur l'accueil (aucun personnage)", async () => {
-        await waitForPostLoginLanding(page);
+      // FR-user-email-verification : VERIFY_EMAIL est une action par défaut, Keycloak affiche d'abord son écran
+      // de validation (le lien du mail est couvert par compte/inscription.spec.ts, avec Mailpit).
+      await test.step("écran de validation de l'e-mail, sans accès à l'app", async () => {
+        await expect(page.locator("#kc-verify-email-form")).toBeVisible({ timeout: 30_000 });
+        expect(page.url().startsWith(env.keycloakUrl)).toBeTruthy();
+      });
+
+      await test.step("arriver sur l'accueil (aucun personnage) une fois l'e-mail validé", async () => {
+        await setEmailVerified((await findKeycloakUserId(account.username))!, true);
+        await page.context().clearCookies();
+        await loginWithCredentials(page, account.username, account.password);
         await expect(page).toHaveURL(new RegExp(`/${env.locale}/welcome`));
       });
 
@@ -91,7 +101,7 @@ test.describe("Inscription", () => {
     const typed = account.username.toUpperCase();
 
     // URL d'autorisation obtenue avec JS, rejouée en page d'inscription dans un contexte sans JS.
-    await page.goto(`/${env.locale}`);
+    await page.goto(`/${env.locale}/welcome`); // `/{locale}` est la page d'accueil publique (FR-public-site)
     await page.waitForURL((url) => url.href.startsWith(env.keycloakUrl), { timeout: 30_000 });
     const registrationUrl = page
       .url()

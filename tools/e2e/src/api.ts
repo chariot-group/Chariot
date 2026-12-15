@@ -365,6 +365,11 @@ export class ChariotApi {
     await this.request("PUT", "/user/me", body);
   }
 
+  /** FR-profile-gdpr : seul `PUT /user/me/newsletter` change le consentement (un motif est requis pour se désinscrire). */
+  async setNewsletter(optIn: boolean): Promise<void> {
+    await this.request("PUT", "/user/me/newsletter", optIn ? { optIn } : { optIn, reasons: ["too-many-emails"] });
+  }
+
   async createCampaign(label: string): Promise<CreatedCampaign> {
     const res = await this.request<Envelope<CreatedCampaign>>("POST", "/campaigns", {
       label,

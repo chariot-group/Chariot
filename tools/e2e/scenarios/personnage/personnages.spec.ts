@@ -38,8 +38,8 @@ async function characterIdFromUrl(page: Page): Promise<string> {
  * Renvoie l'identifiant du PJ créé.
  */
 async function submitNewPlayerForm(page: Page, firstname: string): Promise<string> {
-  await page.getByLabel("Prénom").fill(firstname);
-  await page.getByLabel("Nom de la classe").click();
+  await page.getByLabel("Prénom", { exact: true }).fill(firstname);
+  await page.getByLabel("Nom de la classe", { exact: true }).click();
   await page.getByRole("option", { name: "Guerrier" }).click();
   await page.getByRole("button", { name: "Créer", exact: true }).click();
   await expect(page.getByText("Personnage créé avec succès")).toBeVisible();
@@ -55,8 +55,8 @@ async function chooseManualPlayer(page: Page, trigger: Locator, formUrl: RegExp)
   const dialog = page.getByRole("dialog", { name: "Créer un personnage" });
   await expect(async () => {
     if (!(await dialog.isVisible())) await trigger.click();
-    await expect(dialog.getByRole("button", { name: "Créer un PNJ manuellement" })).toBeVisible({ timeout: 5_000 });
-    await dialog.getByRole("button", { name: "Créer un personnage joueur manuellement" }).click();
+    await expect(dialog.getByRole("button", { name: "Créer un PNJ sur une fiche vierge" })).toBeVisible({ timeout: 5_000 });
+    await dialog.getByRole("button", { name: "Créer un personnage joueur sur une fiche vierge" }).click();
     await expect(page).toHaveURL(formUrl, { timeout: 5_000 });
   }).toPass({ timeout: 30_000 });
   await expect(dialog).toBeHidden();
@@ -102,7 +102,7 @@ test.describe("Personnages joueurs — espace joueur", () => {
     const name = uniqueLabel("PJ incomplet");
     try {
       await player.page.goto(`/${env.locale}/characters/new/players`);
-      const firstname = player.page.getByLabel("Prénom");
+      const firstname = player.page.getByLabel("Prénom", { exact: true });
       await expect(firstname).toBeVisible();
 
       await test.step("formulaire vide : rien n'est créé, le prénom est signalé invalide", async () => {
@@ -134,11 +134,11 @@ test.describe("Personnages joueurs — espace joueur", () => {
         const menu = await openCharacterActions(player.page, nav, name);
         await menu.getByRole("menuitem", { name: "Modifier" }).click();
         await expect(player.page).toHaveURL(new RegExp(`/characters/${character._id}`));
-        await expect(player.page.getByLabel("Prénom")).toHaveValue(name);
+        await expect(player.page.getByLabel("Prénom", { exact: true })).toHaveValue(name);
       });
 
       await test.step("Sauvegarder enregistre le nouveau prénom", async () => {
-        await player.page.getByLabel("Prénom").fill(renamed);
+        await player.page.getByLabel("Prénom", { exact: true }).fill(renamed);
         await player.page.getByRole("button", { name: "Sauvegarder", exact: true }).click();
         await expect(player.page.getByText("Personnage mis à jour avec succès")).toBeVisible();
         await expect(player.page.getByRole("button", { name: "Modifier le personnage" })).toBeVisible();
@@ -229,7 +229,8 @@ test.describe("Personnages joueurs — groupe de campagne (MJ)", () => {
 
     await test.step("Supprimer puis Entrée", async () => {
       const menu = await openCharacterActions(gm.page, members, name);
-      await expect(menu.getByRole("menuitem", { name: "Déplacer" }), "seul groupe : rien vers où déplacer").toHaveCount(0);
+      // FR-sidebar-context-actions (#1537) : « Déplacer » reste proposé avec un seul groupe (création de groupe à la volée).
+      await expect(menu.getByRole("menuitem", { name: "Déplacer" }), "seul groupe : Déplacer reste proposé").toBeVisible();
       await menu.getByRole("menuitem", { name: "Supprimer" }).click();
       const confirm = gm.page.getByRole("dialog", { name: "Supprimer le personnage" });
       await expect(confirm).toBeVisible();

@@ -18,7 +18,7 @@ function newRegistration(): Registration {
 }
 
 async function openRegistration(page: Page): Promise<void> {
-  await page.goto(`/${env.locale}`);
+  await page.goto(`/${env.locale}/welcome`); // `/{locale}` est la page d'accueil publique (FR-public-site)
   await page.waitForURL((url) => url.href.startsWith(env.keycloakUrl), { timeout: 30_000 });
   await page.locator('a[href*="login-actions/registration"]').click();
   await expect(page.locator("#kc-form-card")).toBeVisible();

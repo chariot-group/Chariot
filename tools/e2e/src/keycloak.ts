@@ -108,6 +108,14 @@ async function createUser(adminToken: string, user: NewUser): Promise<string> {
   }
   const userId = created.headers.get("location")?.split("/").pop();
   if (!userId) throw new Error(`Identifiant Keycloak introuvable pour ${user.username}`);
+  // VERIFY_EMAIL is a default action: Keycloak adds it at creation despite `requiredActions: []`, and the
+  // password grant then answers 400 (account not fully set up). Drop it, like `createDisposableUser`.
+  const cleared = await fetch(`${adminBase()}/users/${userId}`, {
+    method: "PUT",
+    headers: adminHeaders(adminToken),
+    body: JSON.stringify({ requiredActions: [] }),
+  });
+  if (!cleared.ok) throw new Error(`Actions requises de ${user.username} non retirées (HTTP ${cleared.status})`);
   return userId;
 }
 
