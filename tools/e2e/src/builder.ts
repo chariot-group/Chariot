@@ -124,7 +124,8 @@ export function breadcrumb(page: Page): Locator {
  */
 export async function showBreadcrumbSteps(page: Page): Promise<Locator> {
   const nav = breadcrumb(page);
-  const toggle = nav.getByRole("button", { name: /^Étape \d+ sur \d+/ });
+  // Mobile : « Choix, Étape 1 sur 6, Afficher les étapes » (libellé de l'étape courante en tête).
+  const toggle = nav.getByRole("button", { name: /Étape \d+ sur \d+/ });
   if ((await toggle.isVisible()) && (await toggle.getAttribute("aria-expanded")) !== "true") {
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");

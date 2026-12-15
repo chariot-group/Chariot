@@ -94,6 +94,17 @@ when the GM or player account has no wheel left.
 On a hosted environment, leave `KEYCLOAK_ADMIN_*` empty and provide existing dedicated test accounts.
 Never use real user accounts.
 
+## E-mails
+
+Test accounts get a fictitious, already verified address (`<username>@e2e.chariot.test`): they never trigger an e-mail.
+Only two scenarios send a real one, because the sending is what they check: the Keycloak registration
+(`profil/inscription.spec.ts`) and the « E-mail » step of the verification gate (`compte/validation-email.spec.ts`).
+They run only when the mail can be received, otherwise they are skipped:
+- locally, with `MAILPIT_URL` (the dev mail catcher, which the mail-reading scenarios of `compte/` also need);
+- on a hosted environment (integ), with `E2E_EMAIL`: a real mailbox that accepts `+` aliases, each account getting
+  `mailbox+username@domain` (Keycloak requires a unique address). Expect 2 to 4 e-mails per run and per browser;
+  a mailbox filter on `+e2e` keeps them out of the way.
+
 ## Measuring loading times on a slow network
 
 `next dev` ships 10–20× more JavaScript than a production build (unminified, compiled on demand):
