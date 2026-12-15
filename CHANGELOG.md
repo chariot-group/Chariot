@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.12.1] - 15-12-2026
+
+### Fixed
+- Fixed the payment service crashing at startup (`Cannot find module '.prisma/client/default'`): the production image now ships the Prisma client generated at build time, which the production-only `npm ci` does not produce
+- E2E suite aligned with v2.12.0: sign-in starts from `/{locale}/welcome` (the locale root is now the public home), test accounts created without the `VERIFY_EMAIL` default action, registration goes through the e-mail verification screen, and selectors follow the new UI (blank-sheet creation choices, field help buttons, profile switches, newsletter opt-out confirmation, « Déplacer » offered with a single group)
+
+### Versions
+- Web client 2.12.1; session 1.8.0; adventure 2.12.0; gateway 2.7.0; media 1.2.3; payment 1.3.1; admin 1.4.0
+
 ## [2.12.0] - 14-12-2026
 
 ### Added
