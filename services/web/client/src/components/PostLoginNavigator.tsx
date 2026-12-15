@@ -19,8 +19,8 @@ import {
 import { reportClientIssue } from "@/logger/reportClientIssue";
 import { useUser } from "@/hooks/useUser";
 import { saveStoredLocale } from "@/hooks/useLocalePreference";
+import { captureReferralCode, REFERRAL_CODE_STORAGE_KEY } from "@/lib/referralCapture";
 
-const REFERRAL_CODE_STORAGE_KEY = "chariot_referral_code";
 const REFERRAL_INIT_STORAGE_KEY = "chariot_referral_initialized";
 
 /**
@@ -50,12 +50,7 @@ export default function PostLoginNavigator() {
 
   // Capture ?ref=CODE from URL into localStorage (runs once on mount, client-side only)
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const refCode = params.get("ref");
-    if (refCode) {
-      localStorage.setItem(REFERRAL_CODE_STORAGE_KEY, refCode.toUpperCase().trim());
-    }
+    captureReferralCode(window.location.search, window.localStorage);
   }, []);
 
   // Initialize referral on first login (once per device)
