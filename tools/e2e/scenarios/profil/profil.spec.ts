@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { expect, test as base, type Locator, type Page, type Request, type Response } from "@playwright/test";
+import { expect, test as base, type Locator, type Page, type Request } from "@playwright/test";
 import { loginWithCredentials, muteReleaseNotes } from "@/auth";
 import { env, testUser } from "@/env";
 import { gotoSettled } from "@/flows";
@@ -60,10 +60,13 @@ async function openProfile(page: Page): Promise<void> {
   let refreshedAfterSso = false;
   let lastActivity = 0;
   const inFlight = new Set<Request>();
-  const onResponse = (response: Response) => {
-    if (isTokenExchange(response.request())) codeExchanged = true;
+  // Marqué dès l'envoi de l'échange : l'événement `response` peut arriver après le `GET /user/me` qu'il
+  // déclenche (même origine, réseau rapide), qui serait alors ignoré et l'attente expirerait.
+  const onExchangeSent = (request: Request) => {
+    if (isTokenExchange(request)) codeExchanged = true;
   };
   const onRequest = (request: Request) => {
+    onExchangeSent(request);
     if (!codeExchanged || !isCurrentUserFetch(request)) return;
     inFlight.add(request);
     lastActivity = Date.now();
@@ -73,7 +76,6 @@ async function openProfile(page: Page): Promise<void> {
     refreshedAfterSso = true;
     lastActivity = Date.now();
   };
-  page.on("response", onResponse);
   page.on("request", onRequest);
   page.on("requestfinished", onRequestDone);
   page.on("requestfailed", onRequestDone);
@@ -88,7 +90,6 @@ async function openProfile(page: Page): Promise<void> {
       .toBe(true);
     await expect(page.getByLabel("Username")).toBeVisible();
   } finally {
-    page.off("response", onResponse);
     page.off("request", onRequest);
     page.off("requestfinished", onRequestDone);
     page.off("requestfailed", onRequestDone);
@@ -179,7 +180,8 @@ test.describe("Profil", () => {
     const form = await startEditing(page);
     const firstName = form.getByLabel("Prénom", { exact: true });
     const email = form.getByLabel("Email", { exact: true });
-    await firstName.fill("A");
+    // FR-user-profile-keycloak : un prénom d'une lettre est valide ; un chiffre ne l'est pas.
+    await firstName.fill("Jean2");
     // Accepté par la validation native `type=email`, refusé par le schéma Zod (pas de domaine).
     await email.fill("e2e@invalide");
     await form.getByRole("button", { name: "Mettre à jour le profil" }).click();
@@ -651,7 +653,7 @@ test.describe("Préférences", () => {
   const preferences = (page: Page) => page.locator('section[aria-labelledby="profile-section-preferences"]');
   const languageSelect = (page: Page, name = "Langue du site") => page.getByRole("combobox", { name });
   const unitSelect = (page: Page, name = "Unités de mesure préférées") => page.getByRole("combobox", { name });
-  const bothUnits = (page: Page) => page.getByRole("checkbox", { name: "Afficher les deux unités" });
+  const bothUnits = (page: Page) => page.getByRole("switch", { name: "Afficher les deux unités" });
 
   test.describe("Langue", () => {
     test("changer la langue l'enregistre sur le compte et bascule le site", async ({ page, account, browser }) => {
@@ -811,7 +813,7 @@ test.describe("Préférences", () => {
   test.describe("Nouveautés", () => {
     const releaseNotesDialog = (page: Page) => page.getByRole("dialog", { name: "Nouveautés" });
     const muteCheckbox = (page: Page) =>
-      page.getByRole("checkbox", { name: "Ne plus afficher automatiquement les nouveautés au démarrage" });
+      page.getByRole("switch", { name: "Ne plus afficher automatiquement les nouveautés au démarrage" });
 
     /** Clé « version vue » du compte connecté (cf. `releaseNotesSeen.ts`). */
     async function seenVersion(page: Page): Promise<string | null> {

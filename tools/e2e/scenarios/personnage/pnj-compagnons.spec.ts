@@ -380,9 +380,9 @@ test.describe("Compagnons — CRUD", () => {
         const dialog = player.page.getByRole("dialog", { name: "Créer un personnage" });
         await expect(async () => {
           if (!(await dialog.isVisible())) await panel.getByRole("button", { name: "Créer un PNJ lié" }).click();
-          await expect(dialog.getByRole("button", { name: "Créer un PNJ manuellement" })).toBeVisible({ timeout: 5_000 });
-          await expect(dialog.getByRole("button", { name: "Créer un personnage joueur manuellement" })).toHaveCount(0);
-          await dialog.getByRole("button", { name: "Créer un PNJ manuellement" }).click();
+          await expect(dialog.getByRole("button", { name: "Créer un PNJ sur une fiche vierge" })).toBeVisible({ timeout: 5_000 });
+          await expect(dialog.getByRole("button", { name: "Créer un personnage joueur sur une fiche vierge" })).toHaveCount(0);
+          await dialog.getByRole("button", { name: "Créer un PNJ sur une fiche vierge" }).click();
           await expect(player.page).toHaveURL(new RegExp(`/${env.locale}/characters/new/npcs.*linkedPlayerId=${pc._id}`), {
             timeout: 5_000,
           });
@@ -390,7 +390,7 @@ test.describe("Compagnons — CRUD", () => {
       });
 
       await test.step("valider le formulaire : le PNJ est créé lié au PJ, imbriqué sous lui", async () => {
-        await player.page.getByLabel("Prénom").fill(npcName);
+        await player.page.getByLabel("Prénom", { exact: true }).fill(npcName);
         await player.page.getByRole("button", { name: "Créer", exact: true }).click();
         await expect(player.page.getByText("Personnage créé avec succès")).toBeVisible();
         await expect
@@ -466,11 +466,11 @@ test.describe("Compagnons — CRUD", () => {
         const menu = await openCharacterActions(player.page, companionsOf(nav, pcName), name);
         await menu.getByRole("menuitem", { name: "Modifier" }).click();
         await expect(player.page).toHaveURL(new RegExp(`/characters/${npc._id}`));
-        await expect(player.page.getByLabel("Prénom")).toHaveValue(name);
+        await expect(player.page.getByLabel("Prénom", { exact: true })).toHaveValue(name);
       });
 
       await test.step("Sauvegarder : nouveau nom, toujours lié et imbriqué sous le PJ", async () => {
-        await player.page.getByLabel("Prénom").fill(renamed);
+        await player.page.getByLabel("Prénom", { exact: true }).fill(renamed);
         await player.page.getByRole("button", { name: "Sauvegarder", exact: true }).click();
         await expect(player.page.getByText("Personnage mis à jour avec succès")).toBeVisible();
         await expect.poll(async () => (await player.api.getCharacter(npc._id)).firstname).toBe(renamed);
