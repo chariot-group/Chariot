@@ -67,8 +67,8 @@ test("un Magicien niveau 1 choisit ses sorts mineurs dans le Codex et un sort à
       await expect(counter(spellsCard(player.page), 0, 6)).toBeVisible();
     });
 
-    await test.step("« Chercher dans le Codex » ouvre la recherche préfiltrée sur le magicien et les sorts mineurs", async () => {
-      await cantripsCard(player.page).getByRole("button", { name: "Chercher dans le Codex" }).click();
+    await test.step("« Librairie communautaire » ouvre la recherche préfiltrée sur le magicien et les sorts mineurs", async () => {
+      await cantripsCard(player.page).getByRole("button", { name: "Librairie communautaire" }).click();
       const dialog = player.page.getByRole("dialog", { name: "Rechercher un sort dans la librairie communautaire" });
       await expect(dialog).toBeVisible();
       // Résultats : bouton de sélection de chaque ligne, nommé par le sort et décrit par son niveau et ses classes.
@@ -100,7 +100,15 @@ test("un Magicien niveau 1 choisit ses sorts mineurs dans le Codex et un sort à
       await expect(card.getByText("Manuel", { exact: true })).toBeVisible();
     });
 
-    await test.step("le PJ créé porte les quatre sorts dans son bloc de magicien", async () => {
+    // Décision 2026-11-30 (FR-ruleset-character-builder) : les compteurs sont imposés, « Suivant » attend 6 / 6.
+    await test.step("cinq sorts de plus à la main : 6 / 6, « Suivant » disponible", async () => {
+      const card = spellsCard(player.page);
+      for (let index = 2; index <= 6; index++) await addManualSpell(player.page, card, `${manual} ${index}`);
+      await expect(counter(card, 6, 6)).toBeVisible();
+      await expect(nextButton(player.page)).toBeEnabled();
+    });
+
+    await test.step("le PJ créé porte les neuf sorts dans son bloc de magicien", async () => {
       await goNext(player.page, PAGE.details);
       await fillBuilderFirstname(player.page, firstname);
       await goNext(player.page, PAGE.summary);
@@ -108,7 +116,7 @@ test("un Magicien niveau 1 choisit ses sorts mineurs dans le Codex et un sort à
       const id = await submitPlayerForm(player.page);
       const { spellcasting = [] } = await player.api.getCharacter(id);
       const spells = spellcasting.flatMap((block) => block.spells ?? []);
-      expect(spells).toHaveLength(4);
+      expect(spells).toHaveLength(9);
       expect(spells.filter((spell) => spell.level === 0)).toHaveLength(3);
       expect(spells).toContainEqual(expect.objectContaining({ name: manual, level: 1 }));
     });
@@ -137,8 +145,8 @@ test("un sort n'est ajouté qu'une fois, un sort hors niveau est signalé, le re
   await test.step("un sort de niveau 2 est gardé, avec un avertissement non bloquant", async () => {
     await addManualSpell(player.page, card, tooHigh, 2);
     await expect(counter(card, 2, 6)).toBeVisible();
+    // Avertissement seulement : « Suivant » reste bloqué par les compteurs non atteints, pas par le niveau du sort.
     await expect(card.getByText("Ce sort sort des niveaux proposés pour ce choix.")).toBeVisible();
-    await expect(nextButton(player.page)).toBeEnabled();
   });
 
   await test.step("retirer le sort met à jour le compteur et l'avertissement disparaît", async () => {
@@ -157,8 +165,8 @@ test("Codex indisponible : la recherche est désactivée, la saisie manuelle res
   await buildHillDwarfWizardUntilSpells(player.page);
   const card = cantripsCard(player.page);
 
-  await test.step("« Chercher dans le Codex » est désactivé, avec le message en description", async () => {
-    const search = card.getByRole("button", { name: "Chercher dans le Codex" });
+  await test.step("« Librairie communautaire » est désactivé, avec le message en description", async () => {
+    const search = card.getByRole("button", { name: "Librairie communautaire" });
     await expect(search).toHaveAttribute("aria-disabled", "true");
     await expect(search).toHaveAccessibleDescription(/La librairie communautaire est actuellement indisponible/);
     // `aria-disabled` (et non `disabled`) : le bouton reste focalisable pour lire son message ; Entrée n'ouvre rien.

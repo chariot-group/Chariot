@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { loginWithCredentials } from "@/auth";
-import { env } from "@/env";
+import { canReceiveMail, env } from "@/env";
 import {
   createDisposableUser,
   deleteKeycloakUser,
@@ -21,16 +21,14 @@ test.describe("Validation de l'e-mail d'un compte existant", () => {
 
   let user: DisposableUser | undefined;
 
-  test.beforeEach(async () => {
-    user = await createDisposableUser({ emailVerified: false });
-  });
-
   test.afterEach(async () => {
     await deleteKeycloakUser(user?.id);
     if (user) await deleteMailsTo(user.email);
+    user = undefined; // un test ignoré ne doit pas resupprimer le compte du test précédent
   });
 
   test("l'API refuse les routes protégées mais laisse celles de la modale", async () => {
+    user = await createDisposableUser({ emailVerified: false });
     const token = await getAccessTokenFor(user!.username, user!.password);
     const call = (path: string) =>
       fetch(`${env.gatewayUrl}/api${path}`, { headers: { Authorization: `Bearer ${token}` } });
@@ -46,7 +44,10 @@ test.describe("Validation de l'e-mail d'un compte existant", () => {
   });
 
   test("étape « E-mail » : adresse modifiable sur place, envoi dans le pied, libération automatique", async ({ page }) => {
-    await loginWithCredentials(page, user!.username, user!.password, undefined, { waitForLanding: false });
+    // La première connexion envoie le mail de validation : il faut une boîte qui le reçoive.
+    test.skip(!canReceiveMail(), "envoi du mail de validation : MAILPIT_URL (dev) ou E2E_EMAIL requis");
+    user = await createDisposableUser({ emailVerified: false, realMail: true });
+    await loginWithCredentials(page, user.username, user.password, undefined, { waitForLanding: false });
 
     const gate = page.getByRole("dialog", { name: "Validez votre adresse e-mail" });
     const address = gate.locator("#account-gate-email");

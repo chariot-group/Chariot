@@ -133,11 +133,30 @@ async function fillCard(page: Page, number: string): Promise<void> {
   await form.getByLabel("Numéro de carte").fill(number);
   await form.getByLabel("Date d'expiration").fill("12 / 34");
   await form.getByLabel("Code de sécurité").fill("123");
+  // Pays de facturation : Stripe le déduit de l'IP, on le fixe pour ne pas dépendre de la machine (la France n'exige
+  // pas de code postal).
+  const country = form.locator('select[name="country"]');
+  if (await country.isVisible()) await country.selectOption({ label: "France" });
+}
+
+/**
+ * Attend la fermeture des toasts affichés (ex. « Adresse e-mail validée » à la première connexion d'un acheteur), qui
+ * recouvrent en bas à droite le bouton « Payer ». React-Toastify suspend leur fermeture automatique quand la fenêtre
+ * perd le focus, ce qui arrive à une page de test en arrière-plan, et un clic ne les ferme pas (`closeOnClick` désactivé
+ * par défaut) : on signale le focus à la page pour relancer leur minuteur.
+ */
+async function waitForToastsToClose(page: Page): Promise<void> {
+  const toasts = page.locator(".Toastify__toast");
+  if ((await toasts.count()) === 0) return;
+  await page.bringToFront();
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(toasts).toHaveCount(0, { timeout: 15_000 });
 }
 
 /** Saisit la carte et clique « Payer … ». */
 export async function payWithCard(page: Page, number: string): Promise<void> {
   await fillCard(page, number);
+  await waitForToastsToClose(page);
   await payButton(page).click();
 }
 
@@ -250,5 +269,6 @@ export function codeError(page: Page, message: string | RegExp): Locator {
 export async function confirmFreeOrder(page: Page): Promise<void> {
   await expect(page.getByText("Aucun paiement requis pour cette commande.")).toBeVisible();
   await expect(payButton(page)).toHaveCount(0);
+  await waitForToastsToClose(page);
   await page.getByRole("button", { name: "Obtenir gratuitement" }).click();
 }

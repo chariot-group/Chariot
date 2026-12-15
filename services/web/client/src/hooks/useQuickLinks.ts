@@ -1,27 +1,34 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import QuickLinkService from "@/services/QuickLinkService";
 import { QuickLink, CreateQuickLinkDto, UpdateQuickLinkDto } from "@/types/quickLink";
 import { isQuickLinkVisibleIn } from "@/lib/quickLinkVisibility";
+import { createLatestRequestGuard } from "@/lib/latestRequest";
 
 export function useQuickLinks(campaignId?: string | null) {
   const [links, setLinks] = useState<QuickLink[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /**
+   * Switching space while a list request is in flight must not let the older answer replace the list of the new
+   * space (FR-sidebar-quick-links — Visibility): only the latest request applies.
+   */
+  const requests = useRef(createLatestRequestGuard()).current;
 
   const fetchLinks = useCallback(async () => {
+    const request = requests.start();
     setLoading(true);
     setError(null);
     try {
       const data = await QuickLinkService.getQuickLinks(campaignId);
-      setLinks(data);
+      if (requests.isLatest(request)) setLinks(data);
     } catch {
-      setError("Failed to load quick links");
+      if (requests.isLatest(request)) setError("Failed to load quick links");
     } finally {
-      setLoading(false);
+      if (requests.isLatest(request)) setLoading(false);
     }
-  }, [campaignId]);
+  }, [campaignId, requests]);
 
   useEffect(() => {
     void fetchLinks();
