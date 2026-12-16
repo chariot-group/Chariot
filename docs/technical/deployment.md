@@ -86,9 +86,11 @@ Secrets du dépôt utilisés :
 | Secret | Contenu |
 |---|---|
 | `DEPLOY_SSH_KEY` | clé privée `chariot-cd` |
-| `DEPLOY_KNOWN_HOSTS` | empreintes des deux VPS (`ssh-keyscan -t ed25519 <ip>`) |
-| `INTEG_DEPLOY_HOST` | IP ou nom du VPS d'integ |
-| `PROD_DEPLOY_HOST` | IP ou nom du VPS de prod |
+| `DEPLOY_KNOWN_HOSTS` | empreinte du VPS (`ssh-keyscan -t ed25519 <ip>`) |
+| `INTEG_DEPLOY_HOST` | IP du VPS qui héberge l'integ |
+| `PROD_DEPLOY_HOST` | IP du VPS qui héberge la prod (aujourd'hui le même que l'integ) |
+
+L'integ et la prod tournent sur le même VPS, chacune dans son dossier (`/opt/chariot/integ`, `/opt/chariot/prod`) avec son propre verrou et ses propres manifestes.
 
 ## Clé CI
 
