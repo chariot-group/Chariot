@@ -1,0 +1,120 @@
+name: Deploy - Rollback
+
+# Manual rollback of an environment deployed by tools/deploy (#1661, A6).
+# - history: shows the manifests kept on the server (read-only, the default)
+# - rollback: goes back to a manifest, the one before current when `manifest` is empty
+# - rollback-service: moves a single service to a kept release (combination never tested together)
+# The server is the source of truth: the GitHub environment history is not rewritten by a rollback.
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment'
+        required: true
+        default: 'integration'
+        type: choice
+        options:
+          - integration
+          - production
+      action:
+        description: 'What to do'
+        required: true
+        default: 'history'
+        type: choice
+        options:
+          - history
+          - rollback
+          - rollback-service
+      manifest:
+        description: 'rollback: manifest number (empty = the one before current)'
+        required: false
+        default: ''
+        type: string
+      service:
+        description: 'rollback-service: service name'
+        required: false
+        default: ''
+        type: string
+      sha:
+        description: 'rollback-service: sha of a release kept on the server'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    # Same group as the deploy job of ci.yml: a rollback never runs during a deployment.
+    concurrency:
+      group: deploy-${{ inputs.environment == 'production' && 'prod' || 'integ' }}
+      cancel-in-progress: false
+
+    steps:
+      - name: Validate inputs
+        id: cmd
+        env:
+          ENV_INPUT: ${{ inputs.environment }}
+          ACTION: ${{ inputs.action }}
+          MANIFEST: ${{ inputs.manifest }}
+          SERVICE: ${{ inputs.service }}
+          SHA: ${{ inputs.sha }}
+        run: |
+          [[ "$ENV_INPUT" == "production" ]] && ENV=prod || ENV=integ
+          MANIFEST="$(tr -d ' ' <<<"$MANIFEST")" SERVICE="$(tr -d ' ' <<<"$SERVICE")" SHA="$(tr -d ' ' <<<"$SHA")"
+          case "$ACTION" in
+            history) cmd="history $ENV" ;;
+            rollback)
+              [[ -z "$MANIFEST" || "$MANIFEST" =~ ^[0-9]{1,9}$ ]] || { echo "::error::manifest must be a number"; exit 1; }
+              cmd="rollback $ENV${MANIFEST:+ $MANIFEST}" ;;
+            rollback-service)
+              [[ "$SERVICE" =~ ^[a-z][a-z0-9-]{0,31}$ ]] || { echo "::error::service is required for rollback-service"; exit 1; }
+              [[ "$SHA" =~ ^[0-9a-f]{7,40}$ ]] || { echo "::error::sha is required for rollback-service (7 to 40 hex characters)"; exit 1; }
+              cmd="rollback-service $ENV $SERVICE $SHA --force" ;;
+            *) echo "::error::unknown action $ACTION"; exit 1 ;;
+          esac
+          {
+            echo "env=$ENV"
+            echo "cmd=$cmd"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Run on the server
+        env:
+          ENV: ${{ steps.cmd.outputs.env }}
+          CMD: ${{ steps.cmd.outputs.cmd }}
+          ACTION: ${{ inputs.action }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ inputs.environment == 'production' && secrets.PROD_DEPLOY_HOST || secrets.INTEG_DEPLOY_HOST }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          remote() { ssh -i ~/.ssh/deploy_key -o BatchMode=yes "deploy@${HOST}" "$@"; }
+          rc=0
+          # CMD only holds validated words: deploy-gate re-checks it on the server.
+          # shellcheck disable=SC2086
+          remote $CMD || rc=$?
+          {
+            echo "### ${ACTION} on ${ENV}"
+            echo
+            echo "\`${CMD}\`"
+            echo
+            if [[ "$ACTION" != "history" ]]; then
+              case "$rc" in
+                0) echo "✅ Done." ;;
+                1) echo "❌ Failed: the environment stayed on its current manifest." ;;
+                2) echo "🚨 Failed and the current manifest could not be restored: manual action required on the server." ;;
+                3) echo "⏳ A deployment held the ${ENV} lock." ;;
+                *) echo "❌ Refused or failed (exit ${rc}), see the log." ;;
+              esac
+              echo
+            fi
+            echo '```'
+            remote history "$ENV" || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"

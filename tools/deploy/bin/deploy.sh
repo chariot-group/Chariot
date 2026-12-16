@@ -170,7 +170,7 @@ compose_up() {
     return 1
   }
   log "starting $1@$2"
-  compose "$1" "$2" up -d --pull missing --remove-orphans --wait --wait-timeout "$WAIT_TIMEOUT"
+  compose "$1" "$2" up -d --pull missing --quiet-pull --remove-orphans --wait --wait-timeout "$WAIT_TIMEOUT"
 }
 
 compose_down() {

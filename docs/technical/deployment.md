@@ -92,6 +92,20 @@ Secrets du dépôt utilisés :
 
 L'integ et la prod tournent sur le même VPS, chacune dans son dossier (`/opt/chariot/integ`, `/opt/chariot/prod`) avec son propre verrou et ses propres manifestes.
 
+## Rollback depuis GitHub Actions
+
+Workflow **Deploy - Rollback** (`.github/workflows/deploy-rollback.yml`), lancé à la main depuis l'onglet Actions :
+
+| `action` | Effet |
+|---|---|
+| `history` (par défaut) | affiche les manifestes conservés, sans rien changer |
+| `rollback` | revient au manifeste `manifest`, ou à celui d'avant le courant si le champ est vide |
+| `rollback-service` | ramène `service` sur la release `sha` (doit être conservée sur le serveur), avec l'avertissement « jamais testé ensemble » |
+
+Il partage le verrou de concurrence du job `deploy` : un rollback n'interrompt jamais un déploiement. Le résumé du run affiche le résultat et l'historique après l'opération. L'historique des environnements GitHub n'est pas réécrit : le serveur fait foi.
+
+Le workflow doit être présent sur la branche par défaut pour apparaître dans l'onglet Actions.
+
 ## Clé CI
 
 La clé CI s'appelle `chariot-cd` (fichier `~/.ssh/chariot-cd` côté poste, commentaire `chariot-cd`) ; le compte serveur qui l'accepte est `deploy`.
