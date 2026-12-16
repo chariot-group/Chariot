@@ -12,6 +12,8 @@
 #   ssh deploy@host deploy <env> < out.tar
 
 set -Eeuo pipefail
+# macOS tar would add AppleDouble "._*" entries for extended attributes.
+export COPYFILE_DISABLE=1
 
 readonly RE_SERVICE='^[a-z][a-z0-9-]{0,31}$'
 readonly RE_SHA='^[0-9a-f]{7,40}$'
