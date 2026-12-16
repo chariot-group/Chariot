@@ -103,6 +103,18 @@ ssh chariot-cd@<host> status sandbox               # toujours sandbox=1111111
 
 Le `curl` passe par un compte humain : la clé CI n'accepte que `deploy-gate`.
 
-## Contrainte sur les composes de service
+## Migrer un service vers ce déploiement
 
-Pour être déployé par ce script, le compose d'un service doit tirer son image au tag `${CHARIOT_IMAGE_TAG}` au lieu de `:latest`. Cette migration est faite service par service à partir de l'étape A3.
+Le compose du service (dans l'environnement visé) :
+- tire l'image au tag `${CHARIOT_IMAGE_TAG:?…}` : le script le fixe au sha, et un lancement manuel sans ce tag échoue au lieu de prendre `:latest` ;
+- porte `com.centurylinklabs.watchtower.enable=false` ;
+- a un `healthcheck`, sans quoi `--wait` ne vérifie que le démarrage du conteneur.
+
+Côté serveur, une seule fois par service : copier son `.env` actuel vers `/opt/chariot/<env>/shared/<service>.env` (`chariot-cd`, mode `600`), puis le déployer avec un bundle. Le nom de projet compose (`name:`) et le `container_name` ne changent pas : le conteneur existant est remplacé.
+
+Attention au premier déploiement d'un service : il n'y a pas de release précédente, donc un échec arrête le service au lieu de le remettre en place.
+
+| Service | integ | prod |
+|---|---|---|
+| admin | ✅ (A3) | Watchtower |
+| autres | Watchtower | Watchtower |
