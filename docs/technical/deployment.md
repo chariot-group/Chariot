@@ -6,7 +6,7 @@ Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environne
 
 | Sujet | Décision |
 |---|---|
-| Accès SSH | Port public, connexion par clé ed25519 uniquement, mots de passe et root désactivés, `AllowUsers hugo elvis chariot-cd`, fail2ban. Pas de filtre par IP (accès depuis des lieux variables). |
+| Accès SSH | Port public, connexion par clé ed25519 uniquement, mots de passe et root désactivés, `AllowUsers hugo elvis deploy`, fail2ban. Pas de filtre par IP (accès depuis des lieux variables). |
 | Sha déployé | Le serveur fait foi (`deploy.sh status`). GitHub Deployments sert de miroir pour l'historique et l'interface. |
 | Validation en prod | Pas d'approbation manuelle dans la CI : le merge de la PR vaut validation. |
 | Unité de rollback | Le manifeste d'environnement (la combinaison de tous les services qui a tourné ensemble), pas le service seul. |
@@ -56,12 +56,14 @@ Le bundle est construit par `tools/deploy/bin/build-bundle.sh` :
 tools/deploy/bin/build-bundle.sh bundle.tar \
   gateway=0a1b2c3:services/gateway/compose.integ.yml \
   sso=0a1b2c3:services/sso/compose.integ.yml,keycloak,keycloak-config.sh
-ssh chariot-cd@<host> deploy integ < bundle.tar
+ssh deploy@<host> deploy integ < bundle.tar
 ```
 
 ## Clé CI
 
-L'utilisateur `chariot-cd` (membre du groupe `docker`, shell `/bin/bash` requis pour la commande forcée) n'accepte la clé CI que pour le script de déploiement :
+La clé CI s'appelle `chariot-cd` (fichier `~/.ssh/chariot-cd` côté poste, commentaire `chariot-cd`) ; le compte serveur qui l'accepte est `deploy`.
+
+L'utilisateur `deploy` (membre du groupe `docker`, shell `/bin/bash` requis pour la commande forcée) n'accepte la clé CI que pour le script de déploiement :
 
 ```
 restrict,command="/opt/chariot/bin/deploy-gate" ssh-ed25519 AAAA... chariot-cd
@@ -72,16 +74,16 @@ restrict,command="/opt/chariot/bin/deploy-gate" ssh-ed25519 AAAA... chariot-cd
 ## Installation sur un serveur
 
 ```bash
-sudo useradd --system --create-home --shell /bin/bash --groups docker chariot-cd
-# Scripts owned by root: chariot-cd can run them, not change them.
+sudo useradd --system --create-home --shell /bin/bash --groups docker deploy
+# Scripts owned by root: the deploy user can run them, not change them.
 sudo install -d -m 755 /opt/chariot/bin
 sudo install -m 755 tools/deploy/bin/deploy.sh /opt/chariot/bin/deploy
 sudo install -m 755 tools/deploy/bin/deploy-gate.sh /opt/chariot/bin/deploy-gate
-# One directory per environment, owned by chariot-cd.
-sudo /opt/chariot/bin/deploy init sandbox && sudo chown -R chariot-cd:chariot-cd /opt/chariot/sandbox
+# One directory per environment, owned by deploy.
+sudo /opt/chariot/bin/deploy init sandbox && sudo chown -R deploy:deploy /opt/chariot/sandbox
 ```
 
-Puis ajouter la clé CI dans `~chariot-cd/.ssh/authorized_keys` avec la ligne ci-dessus.
+Puis ajouter la clé CI dans `~deploy/.ssh/authorized_keys` avec la ligne ci-dessus.
 
 ## Tester sans toucher integ ni prod
 
@@ -91,14 +93,14 @@ Puis ajouter la clé CI dans `~chariot-cd/.ssh/authorized_keys` avec la ligne ci
 ```bash
 # déploiement sain
 tools/deploy/bin/build-bundle.sh ok.tar sandbox=1111111:tools/deploy/sandbox/compose.yml
-ssh chariot-cd@<host> deploy sandbox < ok.tar
+ssh deploy@<host> deploy sandbox < ok.tar
 ssh hugo@<host> curl -s 127.0.0.1:18080        # release=1111111
 
 # déploiement cassé : rollback automatique attendu, code de sortie 1
 mkdir -p /tmp/broken && cp tools/deploy/sandbox/compose.broken.yml /tmp/broken/compose.yml
 tools/deploy/bin/build-bundle.sh ko.tar sandbox=2222222:/tmp/broken/compose.yml
-ssh chariot-cd@<host> deploy sandbox < ko.tar
-ssh chariot-cd@<host> status sandbox               # toujours sandbox=1111111
+ssh deploy@<host> deploy sandbox < ko.tar
+ssh deploy@<host> status sandbox               # toujours sandbox=1111111
 ```
 
 Le `curl` passe par un compte humain : la clé CI n'accepte que `deploy-gate`.
@@ -110,7 +112,7 @@ Le compose du service (dans l'environnement visé) :
 - porte `com.centurylinklabs.watchtower.enable=false` ;
 - a un `healthcheck`, sans quoi `--wait` ne vérifie que le démarrage du conteneur.
 
-Côté serveur, une seule fois par service : copier son `.env` actuel vers `/opt/chariot/<env>/shared/<service>.env` (`chariot-cd`, mode `600`), puis le déployer avec un bundle. Le nom de projet compose (`name:`) et le `container_name` ne changent pas : le conteneur existant est remplacé.
+Côté serveur, une seule fois par service : copier son `.env` actuel vers `/opt/chariot/<env>/shared/<service>.env` (propriétaire `deploy`, mode `600`), puis le déployer avec un bundle. Le nom de projet compose (`name:`) et le `container_name` ne changent pas : le conteneur existant est remplacé.
 
 Attention au premier déploiement d'un service : il n'y a pas de release précédente, donc un échec arrête le service au lieu de le remettre en place.
 

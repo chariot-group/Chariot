@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Forced command for the CI deployment key (issue #1661, step A1).
 #
-# authorized_keys of the chariot-cd user:
+# authorized_keys of the deploy user:
 #   restrict,command="/opt/chariot/bin/deploy-gate" ssh-ed25519 AAAA... chariot-cd
 #
 # The client's command line arrives in SSH_ORIGINAL_COMMAND. It is split on spaces
