@@ -69,6 +69,18 @@ Le job `changes` de `ci.yml` (push sur `integ` ou `main`, `workflow_dispatch`) l
 
 Sans référence connue (premier déploiement, sha absent de l'historique), le service est déployé. La sortie `matrix` du job liste les services retenus et le résumé du run affiche la décision pour chacun.
 
+Ensuite, dans le même workflow :
+- `build` : une matrice qui construit et pousse l'image de chaque service retenu, aux tags `<sha>` et `latest` (ce dernier sert encore aux services sous Watchtower). Les arguments de build propres à chaque service (URL publiques de web et admin, etc.) sont dans l'étape « Build arguments ».
+- `deploy` : si au moins un service retenu est géré par `tools/deploy`, un seul bundle regroupe ces services et part en une fois (`ssh deploy@<host> deploy <env>`). Un seul manifeste donc : si l'un échoue, tous les services du run reviennent en arrière. Le job tourne dans l'environnement GitHub `integration` ou `production`, qui garde l'historique des déploiements. Un verrou de concurrence par environnement met les runs en file d'attente. Si un build échoue, rien n'est déployé par SSH.
+
+Lancement manuel (`workflow_dispatch`) :
+
+| Champ | Effet |
+|---|---|
+| `environment` | `integration` (depuis n'importe quelle branche) ou `production` (refusé hors de `main`) |
+| `services` | services à considérer, séparés par des virgules ; vide = tous |
+| `force` | déploie les services considérés même s'ils n'ont pas changé |
+
 Secrets du dépôt utilisés :
 
 | Secret | Contenu |

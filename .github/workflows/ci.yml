@@ -18,6 +18,16 @@ on:
         options:
           - integration
           - production
+      services:
+        description: 'Services to consider, comma-separated (empty: every service)'
+        required: false
+        default: ''
+        type: string
+      force:
+        description: 'Deploy the selected services even if unchanged'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -224,6 +234,7 @@ jobs:
       env: ${{ steps.env.outputs.env }}
       matrix: ${{ steps.detect.outputs.matrix }}
       any: ${{ steps.detect.outputs.any }}
+      managed: ${{ steps.detect.outputs.managed }}
 
     steps:
       - name: Checkout repository (full history)
@@ -238,6 +249,11 @@ jobs:
         run: |
           if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
             [[ "${INPUT_ENV}" == "production" ]] && ENV=prod || ENV=integ
+            # Production only ships what is merged on main; integration accepts any branch (tests).
+            if [[ "${ENV}" == "prod" && "${GITHUB_REF}" != "refs/heads/main" ]]; then
+              echo "::error::production can only be deployed from main (got ${GITHUB_REF})"
+              exit 1
+            fi
           elif [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
             ENV=prod
           else
@@ -280,74 +296,115 @@ jobs:
         env:
           ENV: ${{ steps.env.outputs.env }}
           BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}
+          ONLY: ${{ github.event.inputs.services }}
+          FORCE: ${{ github.event.inputs.force }}
         run: |
           args=()
           [[ -f "$RUNNER_TEMP/manifest" ]] && args+=(--manifest "$RUNNER_TEMP/manifest")
           [[ -n "$BEFORE" ]] && args+=(--baseline "$BEFORE")
+          ONLY="$(tr -d ' ' <<<"$ONLY")"
+          [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
+          [[ "$FORCE" == "true" ]] && args+=(--force "${ONLY:-all}")
           echo "### Services to deploy on ${ENV} (${GITHUB_SHA:0:7})" >> "$GITHUB_STEP_SUMMARY"
           matrix="$(tools/deploy/bin/changed-services.sh "$RUNNER_TEMP/services.json" "$ENV" "$GITHUB_SHA" \
             "${args[@]}" --summary "$GITHUB_STEP_SUMMARY")"
-          echo "matrix=${matrix}" >> "$GITHUB_OUTPUT"
-          echo "any=$([[ "$matrix" == "[]" ]] && echo false || echo true)" >> "$GITHUB_OUTPUT"
+          {
+            echo "matrix=${matrix}"
+            echo "any=$([[ "$matrix" == "[]" ]] && echo false || echo true)"
+            echo "managed=$(jq 'any(.[]; .managed)' <<<"$matrix")"
+          } >> "$GITHUB_OUTPUT"
           jq . <<<"$matrix"
 
-  # Job CD pour déployer le frontend (sur push main/integ ou workflow_dispatch)
-  deploy-web:
+  # Build et push des images des services retenus par `changes` (#1661, A5).
+  # Le tag `latest` reste poussé pour les services encore mis à jour par Watchtower.
+  build:
+    needs: changes
+    if: needs.changes.outputs.any == 'true'
+    name: build (${{ matrix.service }})
     runs-on: ubuntu-latest
-    if: (github.event_name == 'push' && (github.ref == 'refs/heads/integ' || github.ref == 'refs/heads/main')) || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.changes.outputs.matrix) }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Determine environment and set variables
-        id: env
+      - name: Build arguments
+        id: args
+        env:
+          SERVICE: ${{ matrix.service }}
+          ENV: ${{ needs.changes.outputs.env }}
+          INTEG_API_URL: ${{ secrets.INTEG_API_URL }}
+          INTEG_KEYCLOAK_URL: ${{ secrets.INTEG_KEYCLOAK_URL }}
+          INTEG_KEYCLOAK_ADMIN_URL: ${{ secrets.INTEG_KEYCLOAK_ADMIN_URL }}
+          INTEG_SESSION_WS_URL: ${{ secrets.INTEG_SESSION_WS_URL }}
+          INTEG_CODEX_URL: ${{ secrets.INTEG_CODEX_URL }}
+          INTEG_STRIPE_PUBLISHABLE_KEY: ${{ secrets.INTEG_STRIPE_PUBLISHABLE_KEY }}
+          INTEG_STRIPE_DASHBOARD_URL: ${{ secrets.INTEG_STRIPE_DASHBOARD_URL }}
+          INTEG_GRAPHANA_DASHBOARD_URL: ${{ secrets.INTEG_GRAPHANA_DASHBOARD_URL }}
+          INTEG_SITE_URL: ${{ secrets.INTEG_SITE_URL }}
+          INTEG_POSTHOG_KEY: ${{ secrets.INTEG_POSTHOG_KEY }}
+          INTEG_TURNSTILE_SITE_KEY: ${{ secrets.INTEG_TURNSTILE_SITE_KEY }}
+          PROD_API_URL: ${{ secrets.PROD_API_URL }}
+          PROD_KEYCLOAK_URL: ${{ secrets.PROD_KEYCLOAK_URL }}
+          PROD_KEYCLOAK_ADMIN_URL: ${{ secrets.PROD_KEYCLOAK_ADMIN_URL }}
+          PROD_SESSION_WS_URL: ${{ secrets.PROD_SESSION_WS_URL }}
+          PROD_CODEX_URL: ${{ secrets.PROD_CODEX_URL }}
+          PROD_STRIPE_PUBLISHABLE_KEY: ${{ secrets.PROD_STRIPE_PUBLISHABLE_KEY }}
+          PROD_STRIPE_DASHBOARD_URL: ${{ secrets.PROD_STRIPE_DASHBOARD_URL }}
+          PROD_GRAPHANA_DASHBOARD_URL: ${{ secrets.PROD_GRAPHANA_DASHBOARD_URL }}
+          PROD_POSTHOG_KEY: ${{ secrets.PROD_POSTHOG_KEY }}
+          PROD_TURNSTILE_SITE_KEY: ${{ secrets.PROD_TURNSTILE_SITE_KEY }}
         run: |
-          # Détermine l'environnement basé sur la branche (push) ou l'input (workflow_dispatch)
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            ENV_NAME="${{ github.event.inputs.environment }}"
-          elif [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
-            ENV_NAME="production"
-          else
-            ENV_NAME="integration"
-          fi
-
-          echo "env_name=${ENV_NAME}" >> $GITHUB_OUTPUT
-          echo "NEXT_PUBLIC_ENV_NAME=${ENV_NAME}" >> $GITHUB_ENV
-          echo "NEXT_PUBLIC_KEYCLOAK_REALM=chariot" >> $GITHUB_ENV
-          echo "NEXT_PUBLIC_KEYCLOAK_CLIENT_ID=chariot-app" >> $GITHUB_ENV
-
-          if [[ "${ENV_NAME}" == "production" ]]; then
-            echo "NEXT_PUBLIC_API_URL=${{ secrets.PROD_API_URL }}" >> $GITHUB_ENV
-            echo "NEXT_PUBLIC_KEYCLOAK_URL=${{ secrets.PROD_KEYCLOAK_URL }}" >> $GITHUB_ENV
-            echo "NEXT_PUBLIC_SESSION_WS_URL=${{ secrets.PROD_SESSION_WS_URL }}" >> $GITHUB_ENV
-            echo "NEXT_PUBLIC_CODEX_URL=${{ secrets.PROD_CODEX_URL }}" >> $GITHUB_ENV
-            echo "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${{ secrets.PROD_STRIPE_PUBLISHABLE_KEY }}" >> $GITHUB_ENV
-            # Public site (FR-public-site): canonical domain, analytics after consent, Turnstile (FR-character-builder-guest).
-            echo "NEXT_PUBLIC_SITE_URL=https://chariot.tools" >> $GITHUB_ENV
-            echo "NEXT_PUBLIC_POSTHOG_KEY=${{ secrets.PROD_POSTHOG_KEY }}" >> $GITHUB_ENV
-            echo "NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ secrets.PROD_TURNSTILE_SITE_KEY }}" >> $GITHUB_ENV
-          else
-            echo "NEXT_PUBLIC_API_URL=${{ secrets.INTEG_API_URL }}" >> $GITHUB_ENV
-            echo "NEXT_PUBLIC_KEYCLOAK_URL=${{ secrets.INTEG_KEYCLOAK_URL }}" >> $GITHUB_ENV
-            echo "NEXT_PUBLIC_SESSION_WS_URL=${{ secrets.INTEG_SESSION_WS_URL }}" >> $GITHUB_ENV
-            echo "NEXT_PUBLIC_CODEX_URL=${{ secrets.INTEG_CODEX_URL }}" >> $GITHUB_ENV
-            echo "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${{ secrets.INTEG_STRIPE_PUBLISHABLE_KEY }}" >> $GITHUB_ENV
-            echo "NEXT_PUBLIC_SITE_URL=${{ secrets.INTEG_SITE_URL }}" >> $GITHUB_ENV
-            echo "NEXT_PUBLIC_POSTHOG_KEY=${{ secrets.INTEG_POSTHOG_KEY }}" >> $GITHUB_ENV
-            echo "NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ secrets.INTEG_TURNSTILE_SITE_KEY }}" >> $GITHUB_ENV
-          fi
-          echo "NEXT_PUBLIC_RECEIVER_EMAIL=contact@chariot.tools" >> $GITHUB_ENV
-
-      - name: Verify frontend build secrets
-        run: |
-          missing=0
-          [ -n "$NEXT_PUBLIC_API_URL" ] || { echo "Missing API URL secret for ${{ steps.env.outputs.env_name }}"; missing=1; }
-          [ -n "$NEXT_PUBLIC_KEYCLOAK_URL" ] || { echo "Missing Keycloak URL secret for ${{ steps.env.outputs.env_name }}"; missing=1; }
-          exit "$missing"
-
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
+          if [[ "$ENV" == "prod" ]]; then P=PROD; ENV_NAME=production; else P=INTEG; ENV_NAME=integration; fi
+          v() { local n="${P}_$1"; printf '%s' "${!n}"; }
+          args=("NODE_ENV=production")
+          case "$SERVICE" in
+            web)
+              [[ -n "$(v API_URL)" && -n "$(v KEYCLOAK_URL)" ]] || { echo "::error::missing API or Keycloak URL secret for ${ENV_NAME}"; exit 1; }
+              if [[ "$ENV" == "prod" ]]; then site_url="https://chariot.tools"; else site_url="$(v SITE_URL)"; fi
+              args+=(
+                "NEXT_PUBLIC_API_URL=$(v API_URL)"
+                "NEXT_PUBLIC_KEYCLOAK_URL=$(v KEYCLOAK_URL)"
+                "NEXT_PUBLIC_CODEX_URL=$(v CODEX_URL)"
+                "NEXT_PUBLIC_KEYCLOAK_REALM=chariot"
+                "NEXT_PUBLIC_KEYCLOAK_CLIENT_ID=chariot-app"
+                "NEXT_PUBLIC_ENV_NAME=${ENV_NAME}"
+                "NEXT_PUBLIC_SESSION_WS_URL=$(v SESSION_WS_URL)"
+                "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=$(v STRIPE_PUBLISHABLE_KEY)"
+                # Public site (FR-public-site): canonical domain, analytics after consent, Turnstile (FR-character-builder-guest).
+                "NEXT_PUBLIC_SITE_URL=${site_url}"
+                "NEXT_PUBLIC_POSTHOG_KEY=$(v POSTHOG_KEY)"
+                "NEXT_PUBLIC_TURNSTILE_SITE_KEY=$(v TURNSTILE_SITE_KEY)"
+                "NEXT_PUBLIC_RECEIVER_EMAIL=contact@chariot.tools"
+              ) ;;
+            admin)
+              args+=(
+                "NEXT_PUBLIC_PAYMENT_API_URL=$(v API_URL)/payment"
+                "NEXT_PUBLIC_SESSION_API_URL=$(v API_URL)/session"
+                "NEXT_PUBLIC_ADVENTURE_API_URL=$(v API_URL)/api"
+                "NEXT_PUBLIC_KEYCLOAK_URL=$(v KEYCLOAK_URL)"
+                "NEXT_PUBLIC_KEYCLOAK_REALM=chariot"
+                "NEXT_PUBLIC_KEYCLOAK_CLIENT_ID=chariot-app"
+                "NEXT_PUBLIC_KEYCLOAK_ADMIN_URL=$(v KEYCLOAK_ADMIN_URL)"
+                "NEXT_PUBLIC_STRIPE_DASHBOARD_URL=$(v STRIPE_DASHBOARD_URL)"
+                "NEXT_PUBLIC_GRAPHANA_DASHBOARD_URL=$(v GRAPHANA_DASHBOARD_URL)"
+                "NEXT_PUBLIC_ENV_NAME=${ENV_NAME}"
+              ) ;;
+            adventure | gateway) args+=("NEXT_PUBLIC_ENV_NAME=${ENV_NAME}") ;;
+            session) args+=("NEXT_PUBLIC_ENV_NAME=${ENV_NAME}" "DATABASE_URL=postgresql://fake:fake@localhost:5432/fake") ;;
+            payment) args+=("DATABASE_URL=postgresql://fake:fake@localhost:5432/fake") ;;
+            media) ;;
+            *) echo "::error::no build arguments defined for ${SERVICE}"; exit 1 ;;
+          esac
+          echo "env_name=${ENV_NAME}" >> "$GITHUB_OUTPUT"
+          {
+            echo "build_args<<BUILD_ARGS_EOF"
+            printf '%s\n' "${args[@]}"
+            echo "BUILD_ARGS_EOF"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -359,89 +416,70 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push Chariot Frontend
+      - name: Build and push ${{ matrix.service }}
         uses: docker/build-push-action@v7
         with:
-          context: ./services/web/client
-          file: ./services/web/client/Dockerfile.prod
+          context: ./${{ matrix.context }}
+          file: ./${{ matrix.context }}/Dockerfile.prod
           push: true
           tags: |
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-frontend-${{ steps.env.outputs.env_name }}:latest
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-frontend-${{ steps.env.outputs.env_name }}:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/${{ matrix.image }}-${{ steps.args.outputs.env_name }}:latest
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/${{ matrix.image }}-${{ steps.args.outputs.env_name }}:${{ github.sha }}
           platforms: linux/amd64
-          build-args: |
-            NODE_ENV=production
-            NEXT_PUBLIC_API_URL
-            NEXT_PUBLIC_KEYCLOAK_URL
-            NEXT_PUBLIC_CODEX_URL
-            NEXT_PUBLIC_KEYCLOAK_REALM
-            NEXT_PUBLIC_KEYCLOAK_CLIENT_ID
-            NEXT_PUBLIC_ENV_NAME
-            NEXT_PUBLIC_SESSION_WS_URL
-            NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
-            NEXT_PUBLIC_SITE_URL
-            NEXT_PUBLIC_POSTHOG_KEY
-            NEXT_PUBLIC_TURNSTILE_SITE_KEY
-            NEXT_PUBLIC_RECEIVER_EMAIL
+          build-args: ${{ steps.args.outputs.build_args }}
 
-      - name: Output image tags
-        run: |
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-frontend-${{ steps.env.outputs.env_name }}:latest"
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-frontend-${{ steps.env.outputs.env_name }}:${{ github.sha }}"
-
-  # Job CD pour déployer le service adventure (sur push main/integ ou workflow_dispatch)
-  deploy-adventure:
+  # Déploiement par SSH des services gérés par tools/deploy (#1661, A5) : un seul bundle,
+  # donc un seul manifeste, et un rollback de tous les services du run si l'un échoue.
+  # L'environnement GitHub enregistre chaque déploiement (miroir de l'état du serveur).
+  deploy:
+    needs: [changes, build]
+    if: needs.changes.outputs.managed == 'true'
     runs-on: ubuntu-latest
-    if: (github.event_name == 'push' && (github.ref == 'refs/heads/integ' || github.ref == 'refs/heads/main')) || github.event_name == 'workflow_dispatch'
+    environment: ${{ needs.changes.outputs.env == 'prod' && 'production' || 'integration' }}
+    concurrency:
+      group: deploy-${{ needs.changes.outputs.env }}
+      cancel-in-progress: false
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Determine environment and set variables
-        id: env
+      - name: Build bundle
+        env:
+          MATRIX: ${{ needs.changes.outputs.matrix }}
         run: |
-          # Détermine l'environnement basé sur la branche (push) ou l'input (workflow_dispatch)
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            ENV_NAME="${{ github.event.inputs.environment }}"
-          elif [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
-            ENV_NAME="production"
-          else
-            ENV_NAME="integration"
-          fi
-          
-          echo "env_name=${ENV_NAME}" >> $GITHUB_OUTPUT
+          mapfile -t specs < <(jq -r --arg sha "$GITHUB_SHA" \
+            '.[] | select(.managed) | "\(.service)=\($sha):" + ([.compose] + .extra | join(","))' <<<"$MATRIX")
+          tools/deploy/bin/build-bundle.sh "$RUNNER_TEMP/bundle.tar" "${specs[@]}"
 
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v4
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and push Chariot Adventure
-        uses: docker/build-push-action@v7
-        with:
-          context: ./services/adventure/api
-          file: ./services/adventure/api/Dockerfile.prod
-          push: true
-          tags: |
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-adventure-${{ steps.env.outputs.env_name }}:latest
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-adventure-${{ steps.env.outputs.env_name }}:${{ github.sha }}
-          platforms: linux/amd64
-          build-args: |
-            NODE_ENV=production
-            NEXT_PUBLIC_ENV_NAME=${{ steps.env.outputs.env_name }}
-      - name: Output image tags
+      - name: Deploy
+        env:
+          ENV: ${{ needs.changes.outputs.env }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ needs.changes.outputs.env == 'prod' && secrets.PROD_DEPLOY_HOST || secrets.INTEG_DEPLOY_HOST }}
         run: |
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-adventure-${{ steps.env.outputs.env_name }}:latest"
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-adventure-${{ steps.env.outputs.env_name }}:${{ github.sha }}"
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          remote() { ssh -i ~/.ssh/deploy_key -o BatchMode=yes "deploy@${HOST}" "$@"; }
+          rc=0
+          remote deploy "$ENV" < "$RUNNER_TEMP/bundle.tar" || rc=$?
+          {
+            echo "### Deployment on ${ENV} (${GITHUB_SHA:0:7})"
+            case "$rc" in
+              0) echo "✅ Deployed." ;;
+              1) echo "❌ Failed: every service of this run was rolled back to the previous manifest." ;;
+              2) echo "🚨 Failed and the rollback failed too: manual action required on the server." ;;
+              3) echo "⏳ Another deployment held the ${ENV} lock." ;;
+              *) echo "❌ Failed (exit ${rc})." ;;
+            esac
+            echo
+            echo '```'
+            remote status "$ENV" || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
 
   # Job CI pour le backend session
   ci-session:
@@ -474,167 +512,6 @@ jobs:
       - name: Build session
         working-directory: ./services/session/api
         run: npm run build
-
-  # Job CD pour déployer le service session (sur push main/integ ou workflow_dispatch)
-  deploy-session:
-    runs-on: ubuntu-latest
-    if: (github.event_name == 'push' && (github.ref == 'refs/heads/integ' || github.ref == 'refs/heads/main')) || github.event_name == 'workflow_dispatch'
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Determine environment and set variables
-        id: env
-        run: |
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            ENV_NAME="${{ github.event.inputs.environment }}"
-          elif [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
-            ENV_NAME="production"
-          else
-            ENV_NAME="integration"
-          fi
-          
-          echo "env_name=${ENV_NAME}" >> $GITHUB_OUTPUT
-
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v4
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and push Chariot Session
-        uses: docker/build-push-action@v7
-        with:
-          context: ./services/session/api
-          file: ./services/session/api/Dockerfile.prod
-          push: true
-          tags: |
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-session-${{ steps.env.outputs.env_name }}:latest
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-session-${{ steps.env.outputs.env_name }}:${{ github.sha }}
-          platforms: linux/amd64
-          build-args: |
-            NODE_ENV=production
-            NEXT_PUBLIC_ENV_NAME=${{ steps.env.outputs.env_name }}
-            DATABASE_URL=postgresql://fake:fake@localhost:5432/fake
-      - name: Output image tags
-        run: |
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-session-${{ steps.env.outputs.env_name }}:latest"
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-session-${{ steps.env.outputs.env_name }}:${{ github.sha }}"
-
-  # Job CD pour déployer la gateway (sur push main/integ ou workflow_dispatch)
-  deploy-gateway:
-    runs-on: ubuntu-latest
-    if: (github.event_name == 'push' && (github.ref == 'refs/heads/integ' || github.ref == 'refs/heads/main')) || github.event_name == 'workflow_dispatch'
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Determine environment and set variables
-        id: env
-        run: |
-          # Détermine l'environnement basé sur la branche (push) ou l'input (workflow_dispatch)
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            ENV_NAME="${{ github.event.inputs.environment }}"
-          elif [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
-            ENV_NAME="production"
-          else
-            ENV_NAME="integration"
-          fi
-          
-          echo "env_name=${ENV_NAME}" >> $GITHUB_OUTPUT
-
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v4
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and push Chariot Gateway
-        uses: docker/build-push-action@v7
-        with:
-          context: ./services/gateway/api
-          file: ./services/gateway/api/Dockerfile.prod
-          push: true
-          tags: |
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-gateway-${{ steps.env.outputs.env_name }}:latest
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-gateway-${{ steps.env.outputs.env_name }}:${{ github.sha }}
-          platforms: linux/amd64
-          build-args: |
-            NODE_ENV=production
-            NEXT_PUBLIC_ENV_NAME=${{ steps.env.outputs.env_name }}
-      - name: Output image tags
-        run: |
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-gateway-${{ steps.env.outputs.env_name }}:latest"
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-gateway-${{ steps.env.outputs.env_name }}:${{ github.sha }}"
-
-  # Job CD pour déployer le service payment (sur push main/integ ou workflow_dispatch)
-  deploy-payment:
-    runs-on: ubuntu-latest
-    if: (github.event_name == 'push' && (github.ref == 'refs/heads/integ' || github.ref == 'refs/heads/main')) || github.event_name == 'workflow_dispatch'
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Determine environment and set variables
-        id: env
-        run: |
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            ENV_NAME="${{ github.event.inputs.environment }}"
-          elif [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
-            ENV_NAME="production"
-          else
-            ENV_NAME="integration"
-          fi
-
-          echo "env_name=${ENV_NAME}" >> $GITHUB_OUTPUT
-
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v4
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and push Chariot Payment
-        uses: docker/build-push-action@v7
-        with:
-          context: ./services/payment/api
-          file: ./services/payment/api/Dockerfile.prod
-          push: true
-          tags: |
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-payment-${{ steps.env.outputs.env_name }}:latest
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-payment-${{ steps.env.outputs.env_name }}:${{ github.sha }}
-          platforms: linux/amd64
-          build-args: |
-            NODE_ENV=production
-            DATABASE_URL=postgresql://fake:fake@localhost:5432/fake
-      - name: Output image tags
-        run: |
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-payment-${{ steps.env.outputs.env_name }}:latest"
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-payment-${{ steps.env.outputs.env_name }}:${{ github.sha }}"
 
   # Job CI pour le service media
   ci-media:
@@ -671,135 +548,3 @@ jobs:
       - name: Build media
         working-directory: ./services/media/api
         run: npm run build
-
-  # Job CD pour déployer le service media (sur push main/integ ou workflow_dispatch)
-  deploy-media:
-    runs-on: ubuntu-latest
-    if: (github.event_name == 'push' && (github.ref == 'refs/heads/integ' || github.ref == 'refs/heads/main')) || github.event_name == 'workflow_dispatch'
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Determine environment and set variables
-        id: env
-        run: |
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            ENV_NAME="${{ github.event.inputs.environment }}"
-          elif [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
-            ENV_NAME="production"
-          else
-            ENV_NAME="integration"
-          fi
-
-          echo "env_name=${ENV_NAME}" >> $GITHUB_OUTPUT
-
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v4
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and push Chariot Media
-        uses: docker/build-push-action@v7
-        with:
-          context: ./services/media/api
-          file: ./services/media/api/Dockerfile.prod
-          push: true
-          tags: |
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-media-${{ steps.env.outputs.env_name }}:latest
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-media-${{ steps.env.outputs.env_name }}:${{ github.sha }}
-          platforms: linux/amd64
-          build-args: |
-            NODE_ENV=production
-      - name: Output image tags
-        run: |
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-media-${{ steps.env.outputs.env_name }}:latest"
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-media-${{ steps.env.outputs.env_name }}:${{ github.sha }}"
-
-  # Job CD pour déployer le service admin (sur push main/integ ou workflow_dispatch)
-  deploy-admin:
-    runs-on: ubuntu-latest
-    if: (github.event_name == 'push' && (github.ref == 'refs/heads/integ' || github.ref == 'refs/heads/main')) || github.event_name == 'workflow_dispatch'
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Determine environment and set variables
-        id: env
-        run: |
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            ENV_NAME="${{ github.event.inputs.environment }}"
-          elif [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
-            ENV_NAME="production"
-          else
-            ENV_NAME="integration"
-          fi
-
-          echo "env_name=${ENV_NAME}" >> $GITHUB_OUTPUT
-
-          if [[ "${ENV_NAME}" == "production" ]]; then
-            echo "payment_api_url=${{ secrets.PROD_API_URL }}/payment" >> $GITHUB_OUTPUT
-            echo "session_api_url=${{ secrets.PROD_API_URL }}/session" >> $GITHUB_OUTPUT
-            echo "adventure_api_url=${{ secrets.PROD_API_URL }}/api" >> $GITHUB_OUTPUT
-            echo "keycloak_url=${{ secrets.PROD_KEYCLOAK_URL }}" >> $GITHUB_OUTPUT
-            echo "keycloak_admin_url=${{ secrets.PROD_KEYCLOAK_ADMIN_URL }}" >> $GITHUB_OUTPUT
-            echo "stripe_dashboard_url=${{ secrets.PROD_STRIPE_DASHBOARD_URL }}" >> $GITHUB_OUTPUT
-            echo "graphana_dashboard_url=${{ secrets.PROD_GRAPHANA_DASHBOARD_URL }}" >> $GITHUB_OUTPUT
-          else
-            echo "payment_api_url=${{ secrets.INTEG_API_URL }}/payment" >> $GITHUB_OUTPUT
-            echo "session_api_url=${{ secrets.INTEG_API_URL }}/session" >> $GITHUB_OUTPUT
-            echo "adventure_api_url=${{ secrets.INTEG_API_URL }}/api" >> $GITHUB_OUTPUT
-            echo "keycloak_url=${{ secrets.INTEG_KEYCLOAK_URL }}" >> $GITHUB_OUTPUT
-            echo "keycloak_admin_url=${{ secrets.INTEG_KEYCLOAK_ADMIN_URL }}" >> $GITHUB_OUTPUT
-            echo "stripe_dashboard_url=${{ secrets.INTEG_STRIPE_DASHBOARD_URL }}" >> $GITHUB_OUTPUT
-            echo "graphana_dashboard_url=${{ secrets.INTEG_GRAPHANA_DASHBOARD_URL }}" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v4
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and push Chariot Admin
-        uses: docker/build-push-action@v7
-        with:
-          context: ./services/admin/client
-          file: ./services/admin/client/Dockerfile.prod
-          push: true
-          tags: |
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-admin-${{ steps.env.outputs.env_name }}:latest
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-admin-${{ steps.env.outputs.env_name }}:${{ github.sha }}
-          platforms: linux/amd64
-          build-args: |
-            NODE_ENV=production
-            NEXT_PUBLIC_PAYMENT_API_URL=${{ steps.env.outputs.payment_api_url }}
-            NEXT_PUBLIC_SESSION_API_URL=${{ steps.env.outputs.session_api_url }}
-            NEXT_PUBLIC_ADVENTURE_API_URL=${{ steps.env.outputs.adventure_api_url }}
-            NEXT_PUBLIC_KEYCLOAK_URL=${{ steps.env.outputs.keycloak_url }}
-            NEXT_PUBLIC_KEYCLOAK_REALM=chariot
-            NEXT_PUBLIC_KEYCLOAK_CLIENT_ID=chariot-app
-            NEXT_PUBLIC_KEYCLOAK_ADMIN_URL=${{ steps.env.outputs.keycloak_admin_url }}
-            NEXT_PUBLIC_STRIPE_DASHBOARD_URL=${{ steps.env.outputs.stripe_dashboard_url }}
-            NEXT_PUBLIC_GRAPHANA_DASHBOARD_URL=${{ steps.env.outputs.graphana_dashboard_url }}
-            NEXT_PUBLIC_ENV_NAME=${{ steps.env.outputs.env_name }}
-      - name: Output image tags
-        run: |
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-admin-${{ steps.env.outputs.env_name }}:latest"
-          echo "Pushed: ${{ env.REGISTRY }}/${{ env.OWNER }}/chariot-admin-${{ steps.env.outputs.env_name }}:${{ github.sha }}"

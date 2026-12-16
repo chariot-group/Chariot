@@ -1382,7 +1382,7 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - `services/admin/.env.example`
 - `services/admin/compose.dev.yml`
 - `services/admin/client/Dockerfile.prod`
-- `.github/workflows/ci.yml` (job `deploy-admin`)
+- `.github/workflows/ci.yml` (job `build`, step « Build arguments », service `admin`)
 
 ---
 

@@ -97,6 +97,17 @@ services_of() { jq -r '[.[].service] | join(",")' <<<"$1"; }
   [ "$(services_of "$output")" = "admin,gateway" ]
 }
 
+@test "--only restricts the services considered, and combines with --force" {
+  head="$(commit_change services/admin/a)"
+  run "$BIN" services.json integ "$head" --manifest manifest --baseline "$BASE" --only gateway
+  [ "$output" = "[]" ]
+  run "$BIN" services.json integ "$head" --manifest manifest --baseline "$BASE" --only gateway --force all --summary summary.md
+  [ "$(services_of "$output")" = "gateway" ]
+  grep -q '| admin | no | - | - | not selected |' summary.md
+  run "$BIN" services.json integ "$head" --only unknown
+  [ "$status" -eq 64 ]
+}
+
 # --- errors ---------------------------------------------------------------
 
 @test "invalid arguments are refused" {

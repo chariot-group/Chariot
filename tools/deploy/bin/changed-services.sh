@@ -8,6 +8,7 @@
 # options:
 #   --manifest <file>  output of `deploy.sh status <env>`: baseline of the services managed by tools/deploy
 #   --baseline <sha>   baseline of the other services (e.g. the previous push); none = everything changed
+#   --only <list>      comma-separated services to consider, the others are skipped
 #   --force <list>     "all" or comma-separated services to deploy whatever changed
 #   --summary <file>   append a Markdown table of every service and the reason of the decision
 #
@@ -28,11 +29,12 @@ die() {
 [[ $# -ge 3 ]] || die "usage: changed-services.sh <services.json> <env> <head-sha> [--manifest f] [--baseline sha] [--force list] [--summary f]"
 services_json="$1" env_name="$2" head="$3"
 shift 3
-manifest="" baseline="" force="" summary=""
+manifest="" baseline="" only="" force="" summary=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
   --manifest) manifest="${2:-}" ;;
   --baseline) baseline="${2:-}" ;;
+  --only) only="${2:-}" ;;
   --force) force="${2:-}" ;;
   --summary) summary="${2:-}" ;;
   *) die "unknown option: $1" ;;
@@ -56,12 +58,17 @@ forced() {
   [[ "$force" == all ]] && return 0
   [[ ",$force," == *",$1,"* ]]
 }
-if [[ -n "$force" && "$force" != all ]]; then
-  IFS=',' read -r -a wanted <<<"$force"
+selected() { [[ -z "$only" || ",$only," == *",$1,"* ]]; }
+check_list() {
+  local option="$1" list="$2" w
+  local -a wanted
+  IFS=',' read -r -a wanted <<<"$list"
   for w in "${wanted[@]}"; do
-    jq -e --arg s "$w" '.services | has($s)' "$services_json" >/dev/null || die "unknown service in --force: $w"
+    jq -e --arg s "$w" '.services | has($s)' "$services_json" >/dev/null || die "unknown service in $option: $w"
   done
-fi
+}
+[[ -z "$force" || "$force" == all ]] || check_list --force "$force"
+[[ -z "$only" ]] || check_list --only "$only"
 
 deployed_sha() {
   [[ -n "$manifest" ]] || return 0
@@ -86,6 +93,10 @@ reason_for() {
 result="[]"
 for service in "${names[@]}"; do
   [[ "$service" =~ $RE_SERVICE ]] || die "invalid service name: $service"
+  if ! selected "$service"; then
+    [[ -n "$summary" ]] && printf '| %s | no | - | - | not selected |\n' "$service" >>"$summary"
+    continue
+  fi
   managed="$(jq -r --arg s "$service" --arg e "$env_name" '(.services[$s].managed // []) | index($e) != null' "$services_json")"
   if [[ "$managed" == true ]]; then
     base="$(deployed_sha "$service")"
