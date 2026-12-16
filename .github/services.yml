@@ -1,0 +1,70 @@
+# Deployable services (#1661).
+# Read by the `changes` job (A4) and the deployment matrix (A5) of .github/workflows/ci.yml.
+#
+#   image       ghcr.io/<owner>/<image>-<integration|production>:<commit sha>
+#   context     Docker build context; dockerfile: <context>/Dockerfile.prod
+#   compose     compose file shipped as the release, {env} = integ | prod
+#   extra       paths next to the compose file shipped with it (e.g. bind-mounted init scripts)
+#   paths       a change under one of these globs redeploys the service
+#   managed     environments deployed by tools/deploy over SSH; the others still rely on Watchtower
+#               until the service is migrated (docs/technical/deployment.md)
+#
+# sso and monitoring are not built by the CI yet: sso joins with A11.
+
+services:
+  web:
+    image: chariot-frontend
+    context: services/web/client
+    compose: services/web/compose.{env}.yml
+    extra: []
+    paths:
+      - services/web/**
+    managed: []
+  adventure:
+    image: chariot-adventure
+    context: services/adventure/api
+    compose: services/adventure/compose.{env}.yml
+    extra: []
+    paths:
+      - services/adventure/**
+    managed: []
+  session:
+    image: chariot-session
+    context: services/session/api
+    compose: services/session/compose.{env}.yml
+    extra: [postgres]
+    paths:
+      - services/session/**
+    managed: []
+  gateway:
+    image: chariot-gateway
+    context: services/gateway/api
+    compose: services/gateway/compose.{env}.yml
+    extra: []
+    paths:
+      - services/gateway/**
+    managed: []
+  payment:
+    image: chariot-payment
+    context: services/payment/api
+    compose: services/payment/compose.{env}.yml
+    extra: [postgres]
+    paths:
+      - services/payment/**
+    managed: []
+  media:
+    image: chariot-media
+    context: services/media/api
+    compose: services/media/compose.{env}.yml
+    extra: []
+    paths:
+      - services/media/**
+    managed: []
+  admin:
+    image: chariot-admin
+    context: services/admin/client
+    compose: services/admin/compose.{env}.yml
+    extra: []
+    paths:
+      - services/admin/**
+    managed: [integ]

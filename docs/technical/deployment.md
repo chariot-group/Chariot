@@ -59,6 +59,25 @@ tools/deploy/bin/build-bundle.sh bundle.tar \
 ssh deploy@<host> deploy integ < bundle.tar
 ```
 
+## Détection des services à déployer (CI)
+
+`.github/services.yml` décrit chaque service : image, contexte de build, compose, fichiers livrés avec lui, chemins qui le déclenchent et environnements gérés par ce déploiement (`managed`).
+
+Le job `changes` de `ci.yml` (push sur `integ` ou `main`, `workflow_dispatch`) lance `tools/deploy/bin/changed-services.sh`. Un service est déployé quand un fichier sous ses `paths` a changé depuis sa référence :
+- service géré par `tools/deploy` : le sha du manifeste déployé, lu sur le serveur avec `status` (le serveur fait foi) ;
+- service encore sous Watchtower : le push précédent (`github.event.before`).
+
+Sans référence connue (premier déploiement, sha absent de l'historique), le service est déployé. La sortie `matrix` du job liste les services retenus et le résumé du run affiche la décision pour chacun.
+
+Secrets du dépôt utilisés :
+
+| Secret | Contenu |
+|---|---|
+| `DEPLOY_SSH_KEY` | clé privée `chariot-cd` |
+| `DEPLOY_KNOWN_HOSTS` | empreintes des deux VPS (`ssh-keyscan -t ed25519 <ip>`) |
+| `INTEG_DEPLOY_HOST` | IP ou nom du VPS d'integ |
+| `PROD_DEPLOY_HOST` | IP ou nom du VPS de prod |
+
 ## Clé CI
 
 La clé CI s'appelle `chariot-cd` (fichier `~/.ssh/chariot-cd` côté poste, commentaire `chariot-cd`) ; le compte serveur qui l'accepte est `deploy`.

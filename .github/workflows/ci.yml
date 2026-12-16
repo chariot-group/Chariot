@@ -214,6 +214,83 @@ jobs:
       - name: Test deploy scripts
         run: bats tools/deploy/tests
 
+  # Services à déployer (#1661, A4) : compare chaque service de .github/services.yml
+  # au sha déployé (tools/deploy, lu sur le serveur) ou au push précédent (Watchtower).
+  # La sortie `matrix` alimente la matrice de déploiement (A5).
+  changes:
+    runs-on: ubuntu-latest
+    if: (github.event_name == 'push' && (github.ref == 'refs/heads/integ' || github.ref == 'refs/heads/main')) || github.event_name == 'workflow_dispatch'
+    outputs:
+      env: ${{ steps.env.outputs.env }}
+      matrix: ${{ steps.detect.outputs.matrix }}
+      any: ${{ steps.detect.outputs.any }}
+
+    steps:
+      - name: Checkout repository (full history)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Determine environment
+        id: env
+        env:
+          INPUT_ENV: ${{ github.event.inputs.environment }}
+        run: |
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            [[ "${INPUT_ENV}" == "production" ]] && ENV=prod || ENV=integ
+          elif [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
+            ENV=prod
+          else
+            ENV=integ
+          fi
+          echo "env=${ENV}" >> "$GITHUB_OUTPUT"
+
+      - name: Read services
+        id: services
+        env:
+          ENV: ${{ steps.env.outputs.env }}
+        run: |
+          yq -o=json .github/services.yml > "$RUNNER_TEMP/services.json"
+          managed="$(jq --arg e "$ENV" '[.services[] | select((.managed // []) | index($e))] | length' "$RUNNER_TEMP/services.json")"
+          echo "managed=${managed}" >> "$GITHUB_OUTPUT"
+
+      # Only when the environment has services deployed by tools/deploy: their baseline is on the server.
+      - name: Read deployed manifest
+        if: steps.services.outputs.managed != '0'
+        env:
+          ENV: ${{ steps.env.outputs.env }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ steps.env.outputs.env == 'prod' && secrets.PROD_DEPLOY_HOST || secrets.INTEG_DEPLOY_HOST }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rc=0
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes "deploy@${HOST}" status "$ENV" > "$RUNNER_TEMP/manifest" || rc=$?
+          # 1 = nothing deployed yet: every managed service has no baseline. Anything else is an error.
+          if [[ "$rc" -ne 0 && "$rc" -ne 1 ]]; then
+            echo "::error::cannot read the deployed manifest of ${ENV} (ssh exit ${rc})"
+            exit "$rc"
+          fi
+          cat "$RUNNER_TEMP/manifest"
+
+      - name: Detect services to deploy
+        id: detect
+        env:
+          ENV: ${{ steps.env.outputs.env }}
+          BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}
+        run: |
+          args=()
+          [[ -f "$RUNNER_TEMP/manifest" ]] && args+=(--manifest "$RUNNER_TEMP/manifest")
+          [[ -n "$BEFORE" ]] && args+=(--baseline "$BEFORE")
+          echo "### Services to deploy on ${ENV} (${GITHUB_SHA:0:7})" >> "$GITHUB_STEP_SUMMARY"
+          matrix="$(tools/deploy/bin/changed-services.sh "$RUNNER_TEMP/services.json" "$ENV" "$GITHUB_SHA" \
+            "${args[@]}" --summary "$GITHUB_STEP_SUMMARY")"
+          echo "matrix=${matrix}" >> "$GITHUB_OUTPUT"
+          echo "any=$([[ "$matrix" == "[]" ]] && echo false || echo true)" >> "$GITHUB_OUTPUT"
+          jq . <<<"$matrix"
+
   # Job CD pour déployer le frontend (sur push main/integ ou workflow_dispatch)
   deploy-web:
     runs-on: ubuntu-latest
