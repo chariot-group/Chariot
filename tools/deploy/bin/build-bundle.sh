@@ -9,7 +9,7 @@
 # next to it, e.g. the sso realm or config script:
 #   sso=0a1b2c3:services/sso/compose.integ.yml,keycloak,keycloak-config.sh
 # The bundle is sent on the deploy command's stdin:
-#   ssh deploy@host deploy <env> < out.tar
+#   ssh chariot-cd@host deploy <env> < out.tar
 
 set -Eeuo pipefail
 # macOS tar would add AppleDouble "._*" entries for extended attributes.

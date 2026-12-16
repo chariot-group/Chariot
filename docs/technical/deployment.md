@@ -6,7 +6,7 @@ Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environne
 
 | Sujet | Décision |
 |---|---|
-| Accès SSH | Port public, connexion par clé ed25519 uniquement, mots de passe et root désactivés, `AllowUsers hugo elvis deploy`, fail2ban. Pas de filtre par IP (accès depuis des lieux variables). |
+| Accès SSH | Port public, connexion par clé ed25519 uniquement, mots de passe et root désactivés, `AllowUsers hugo elvis chariot-cd`, fail2ban. Pas de filtre par IP (accès depuis des lieux variables). |
 | Sha déployé | Le serveur fait foi (`deploy.sh status`). GitHub Deployments sert de miroir pour l'historique et l'interface. |
 | Validation en prod | Pas d'approbation manuelle dans la CI : le merge de la PR vaut validation. |
 | Unité de rollback | Le manifeste d'environnement (la combinaison de tous les services qui a tourné ensemble), pas le service seul. |
@@ -56,15 +56,15 @@ Le bundle est construit par `tools/deploy/bin/build-bundle.sh` :
 tools/deploy/bin/build-bundle.sh bundle.tar \
   gateway=0a1b2c3:services/gateway/compose.integ.yml \
   sso=0a1b2c3:services/sso/compose.integ.yml,keycloak,keycloak-config.sh
-ssh deploy@<host> deploy integ < bundle.tar
+ssh chariot-cd@<host> deploy integ < bundle.tar
 ```
 
 ## Clé CI
 
-L'utilisateur `deploy` (membre du groupe `docker`) n'accepte la clé CI que pour le script de déploiement :
+L'utilisateur `chariot-cd` (membre du groupe `docker`, shell `/bin/bash` requis pour la commande forcée) n'accepte la clé CI que pour le script de déploiement :
 
 ```
-restrict,command="/opt/chariot/bin/deploy-gate" ssh-ed25519 AAAA... chariot-ci
+restrict,command="/opt/chariot/bin/deploy-gate" ssh-ed25519 AAAA... chariot-cd
 ```
 
 `deploy-gate` n'exécute que les commandes listées ci-dessus, sans shell : tout autre caractère que `a-z 0-9 - espace` est refusé.
@@ -72,16 +72,16 @@ restrict,command="/opt/chariot/bin/deploy-gate" ssh-ed25519 AAAA... chariot-ci
 ## Installation sur un serveur
 
 ```bash
-sudo useradd --system --create-home --groups docker deploy
-# Scripts owned by root: the deploy user can run them, not change them.
+sudo useradd --system --create-home --shell /bin/bash --groups docker chariot-cd
+# Scripts owned by root: chariot-cd can run them, not change them.
 sudo install -d -m 755 /opt/chariot/bin
 sudo install -m 755 tools/deploy/bin/deploy.sh /opt/chariot/bin/deploy
 sudo install -m 755 tools/deploy/bin/deploy-gate.sh /opt/chariot/bin/deploy-gate
-# One directory per environment, owned by deploy.
-sudo /opt/chariot/bin/deploy init sandbox && sudo chown -R deploy:deploy /opt/chariot/sandbox
+# One directory per environment, owned by chariot-cd.
+sudo /opt/chariot/bin/deploy init sandbox && sudo chown -R chariot-cd:chariot-cd /opt/chariot/sandbox
 ```
 
-Puis ajouter la clé CI dans `~deploy/.ssh/authorized_keys` avec la ligne ci-dessus.
+Puis ajouter la clé CI dans `~chariot-cd/.ssh/authorized_keys` avec la ligne ci-dessus.
 
 ## Tester sans toucher integ ni prod
 
@@ -91,14 +91,14 @@ Puis ajouter la clé CI dans `~deploy/.ssh/authorized_keys` avec la ligne ci-des
 ```bash
 # déploiement sain
 tools/deploy/bin/build-bundle.sh ok.tar sandbox=1111111:tools/deploy/sandbox/compose.yml
-ssh deploy@<host> deploy sandbox < ok.tar
+ssh chariot-cd@<host> deploy sandbox < ok.tar
 ssh hugo@<host> curl -s 127.0.0.1:18080        # release=1111111
 
 # déploiement cassé : rollback automatique attendu, code de sortie 1
 mkdir -p /tmp/broken && cp tools/deploy/sandbox/compose.broken.yml /tmp/broken/compose.yml
 tools/deploy/bin/build-bundle.sh ko.tar sandbox=2222222:/tmp/broken/compose.yml
-ssh deploy@<host> deploy sandbox < ko.tar
-ssh deploy@<host> status sandbox               # toujours sandbox=1111111
+ssh chariot-cd@<host> deploy sandbox < ko.tar
+ssh chariot-cd@<host> status sandbox               # toujours sandbox=1111111
 ```
 
 Le `curl` passe par un compte humain : la clé CI n'accepte que `deploy-gate`.
