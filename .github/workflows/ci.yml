@@ -196,6 +196,24 @@ jobs:
         working-directory: ./services/admin/client
         run: npm run build
 
+  # Job CI pour les scripts de déploiement serveur (tools/deploy, #1661)
+  ci-deploy-tools:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install bats
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq bats
+
+      - name: Shellcheck deploy scripts
+        run: shellcheck tools/deploy/bin/*.sh
+
+      - name: Test deploy scripts
+        run: bats tools/deploy/tests
+
   # Job CD pour déployer le frontend (sur push main/integ ou workflow_dispatch)
   deploy-web:
     runs-on: ubuntu-latest

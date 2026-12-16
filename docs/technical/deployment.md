@@ -1,0 +1,108 @@
+# Déploiement serveur
+
+Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environnement et rollback automatique. Ticket : #1661. Watchtower reste en place tant que l'étape A8 n'est pas faite.
+
+## Décisions
+
+| Sujet | Décision |
+|---|---|
+| Accès SSH | Port public, connexion par clé ed25519 uniquement, mots de passe et root désactivés, `AllowUsers hugo elvis deploy`, fail2ban. Pas de filtre par IP (accès depuis des lieux variables). |
+| Sha déployé | Le serveur fait foi (`deploy.sh status`). GitHub Deployments sert de miroir pour l'historique et l'interface. |
+| Validation en prod | Pas d'approbation manuelle dans la CI : le merge de la PR vaut validation. |
+| Unité de rollback | Le manifeste d'environnement (la combinaison de tous les services qui a tourné ensemble), pas le service seul. |
+| Données | Un rollback ramène le code, pas les données. La compatibilité des données entre versions est traitée dans un ticket séparé. |
+
+## Principe
+
+- **Release** : le compose d'un service (plus les fichiers livrés avec lui) pour un sha donné. L'image est tirée au tag `${CHARIOT_IMAGE_TAG}`, égal au sha.
+- **Manifeste** : la liste `service=sha` de tous les services d'un environnement. Chaque déploiement réussi en crée un nouveau, numéroté.
+- **Déploiement segmenté** : seuls les services dont le sha change sont redémarrés.
+- **Rollback automatique** : si un service échoue au healthcheck (`docker compose up --wait`), tous les services touchés par le déploiement reviennent au manifeste précédent. Le manifeste courant ne change pas.
+- **Rollback manuel** : `rollback <env> [n]` revient au manifeste précédent (ou au numéro `n`). Revenir sur un seul service (`rollback-service … --force`) reste possible, avec un avertissement : la combinaison obtenue n'a jamais été testée.
+- **Verrou** : un seul déploiement à la fois par environnement (`flock`).
+- **Rétention** : les 10 derniers manifestes et les releases qu'ils référencent (`DEPLOY_KEEP_MANIFESTS`).
+
+## Arborescence serveur
+
+```
+/opt/chariot/
+  bin/deploy          -> tools/deploy/bin/deploy.sh
+  bin/deploy-gate     -> tools/deploy/bin/deploy-gate.sh
+  <env>/              sandbox | integ | prod
+    .lock
+    shared/<service>.env                  secrets, hors release, jamais dans le dépôt
+    services/<service>/releases/<sha>/compose.yml
+    manifests/<n>
+    current -> manifests/<n>
+    history.log                           journal d'audit
+```
+
+## Commandes
+
+| Commande | Effet |
+|---|---|
+| `deploy <env>` | Lit un bundle (tar) sur l'entrée standard et déploie les services qu'il contient. |
+| `status <env>` | Affiche le manifeste courant. |
+| `history <env>` | Liste les manifestes conservés, le courant marqué `*`. |
+| `rollback <env> [n]` | Revient au manifeste précédent ou au manifeste `n`. |
+| `rollback-service <env> <service> <sha> --force` | Ramène un seul service sur une release conservée. |
+| `init <env>` | Crée l'arborescence d'un environnement. Réservé à un administrateur, refusé par la clé CI. |
+
+Codes de sortie : `0` succès, `1` échec avec rollback réussi, `2` échec du rollback (intervention manuelle), `3` verrou non obtenu, `64` usage invalide.
+
+Le bundle est construit par `tools/deploy/bin/build-bundle.sh` :
+
+```bash
+tools/deploy/bin/build-bundle.sh bundle.tar \
+  gateway=0a1b2c3:services/gateway/compose.integ.yml \
+  sso=0a1b2c3:services/sso/compose.integ.yml,keycloak,keycloak-config.sh
+ssh deploy@<host> deploy integ < bundle.tar
+```
+
+## Clé CI
+
+L'utilisateur `deploy` (membre du groupe `docker`) n'accepte la clé CI que pour le script de déploiement :
+
+```
+restrict,command="/opt/chariot/bin/deploy-gate" ssh-ed25519 AAAA... chariot-ci
+```
+
+`deploy-gate` n'exécute que les commandes listées ci-dessus, sans shell : tout autre caractère que `a-z 0-9 - espace` est refusé.
+
+## Installation sur un serveur
+
+```bash
+sudo useradd --system --create-home --groups docker deploy
+# Scripts owned by root: the deploy user can run them, not change them.
+sudo install -d -m 755 /opt/chariot/bin
+sudo install -m 755 tools/deploy/bin/deploy.sh /opt/chariot/bin/deploy
+sudo install -m 755 tools/deploy/bin/deploy-gate.sh /opt/chariot/bin/deploy-gate
+# One directory per environment, owned by deploy.
+sudo /opt/chariot/bin/deploy init sandbox && sudo chown -R deploy:deploy /opt/chariot/sandbox
+```
+
+Puis ajouter la clé CI dans `~deploy/.ssh/authorized_keys` avec la ligne ci-dessus.
+
+## Tester sans toucher integ ni prod
+
+1. **Tests unitaires** (Docker simulé) : `tools/deploy/tests/run.sh` lance shellcheck et bats dans un conteneur Linux. La CI les lance sur chaque PR (job `ci-deploy-tools`).
+2. **Environnement `sandbox`** sur le serveur d'integ : dossier, projet compose et conteneur propres (`chariot-sandbox-web`), sans Traefik, port local `127.0.0.1:18080`, `watchtower.enable=false`. Le service factice affiche le sha déployé.
+
+```bash
+# déploiement sain
+tools/deploy/bin/build-bundle.sh ok.tar sandbox=1111111:tools/deploy/sandbox/compose.yml
+ssh deploy@<host> deploy sandbox < ok.tar
+ssh hugo@<host> curl -s 127.0.0.1:18080        # release=1111111
+
+# déploiement cassé : rollback automatique attendu, code de sortie 1
+mkdir -p /tmp/broken && cp tools/deploy/sandbox/compose.broken.yml /tmp/broken/compose.yml
+tools/deploy/bin/build-bundle.sh ko.tar sandbox=2222222:/tmp/broken/compose.yml
+ssh deploy@<host> deploy sandbox < ko.tar
+ssh deploy@<host> status sandbox               # toujours sandbox=1111111
+```
+
+Le `curl` passe par un compte humain : la clé CI n'accepte que `deploy-gate`.
+
+## Contrainte sur les composes de service
+
+Pour être déployé par ce script, le compose d'un service doit tirer son image au tag `${CHARIOT_IMAGE_TAG}` au lieu de `:latest`. Cette migration est faite service par service à partir de l'étape A3.
