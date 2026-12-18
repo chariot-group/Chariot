@@ -7,7 +7,6 @@
 #   extra       paths next to the compose file shipped with it (e.g. bind-mounted files; their path changes with
 #               every release, so the container that mounts them is recreated at each deployment)
 #   paths       a change under one of these globs redeploys the service
-#   managed     environments deployed by tools/deploy over SSH (docs/technical/deployment.md)
 #
 # sso and monitoring are not built by the CI yet: sso joins with A11.
 
@@ -19,7 +18,6 @@ services:
     extra: []
     paths:
       - services/web/**
-    managed: [integ, prod]
   adventure:
     image: chariot-adventure
     context: services/adventure/api
@@ -27,7 +25,6 @@ services:
     extra: []
     paths:
       - services/adventure/**
-    managed: [integ, prod]
   session:
     image: chariot-session
     context: services/session/api
@@ -35,7 +32,6 @@ services:
     extra: []
     paths:
       - services/session/**
-    managed: [integ, prod]
   gateway:
     image: chariot-gateway
     context: services/gateway/api
@@ -43,7 +39,6 @@ services:
     extra: []
     paths:
       - services/gateway/**
-    managed: [integ, prod]
   payment:
     image: chariot-payment
     context: services/payment/api
@@ -51,7 +46,6 @@ services:
     extra: []
     paths:
       - services/payment/**
-    managed: [integ, prod]
   media:
     image: chariot-media
     context: services/media/api
@@ -59,7 +53,6 @@ services:
     extra: []
     paths:
       - services/media/**
-    managed: [integ, prod]
   admin:
     image: chariot-admin
     context: services/admin/client
@@ -67,4 +60,3 @@ services:
     extra: []
     paths:
       - services/admin/**
-    managed: [integ, prod]

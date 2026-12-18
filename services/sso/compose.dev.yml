@@ -22,9 +22,11 @@ services:
       start_period: 10s
 
   keycloak:
+    image: chariot-sso-dev
     build:
       context: .
-      dockerfile: Dockerfile
+      args:
+        HTTP_RELATIVE_PATH: /auth
     restart: unless-stopped
     container_name: keycloak
     command:
@@ -72,14 +74,17 @@ services:
       - sso-network
       - chariot-group-network
     healthcheck:
-      test: ["CMD-SHELL", "/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080/auth --realm master --user $${KEYCLOAK_ADMIN} --password $${KEYCLOAK_ADMIN_PASSWORD} 2>&1 | grep -q 'Logging into'"]
+      # Ready once the server runs and reaches its database (no curl in the image).
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /auth/health/ready HTTP/1.0\r\n\r\n' >&3 && grep -q '200 OK' <&3"]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 120s
 
   keycloak-config:
-    image: quay.io/keycloak/keycloak:26.4
+    # Image built by the keycloak service: same kcadm version as the server.
+    image: chariot-sso-dev
+    pull_policy: never
     container_name: keycloak-config
     restart: "no"
     environment:

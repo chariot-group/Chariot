@@ -75,8 +75,6 @@ services:
       - "traefik.http.services.chariot-payment-integ.loadbalancer.server.port=9003"
       - "traefik.http.routers.chariot-payment-integ.service=chariot-payment-integ"
       - "traefik.docker.network=traefik-public"
-      # Deployed by tools/deploy, never by Watchtower.
-      - "com.centurylinklabs.watchtower.enable=false"
     # Ready once the migrations ran and Postgres answers.
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9003/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]

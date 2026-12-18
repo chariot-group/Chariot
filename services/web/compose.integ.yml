@@ -28,8 +28,6 @@ services:
       - "traefik.http.services.chariot-frontend-integ.loadbalancer.server.port=3000"
       - "traefik.http.routers.chariot-frontend-integ.service=chariot-frontend-integ"
       - "traefik.docker.network=traefik-public"
-      # Deployed by tools/deploy, never by Watchtower.
-      - "com.centurylinklabs.watchtower.enable=false"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s

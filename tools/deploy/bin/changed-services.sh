@@ -6,15 +6,15 @@
 #   env                integ | prod
 #   head-sha           commit being deployed
 # options:
-#   --manifest <file>  output of `deploy.sh status <env>`: baseline of the services managed by tools/deploy
-#   --baseline <sha>   baseline of the other services (e.g. the previous push); none = everything changed
+#   --manifest <file>  output of `deploy.sh status <env>`: the deployed sha of each service is its
+#                      baseline; without it, every service is deployed
 #   --only <list>      comma-separated services to consider, the others are skipped
 #   --force <list>     "all" or comma-separated services to deploy whatever changed
 #   --summary <file>   append a Markdown table of every service and the reason of the decision
 #
 # Prints on stdout a JSON array with one object per service to deploy:
-#   {service, image, context, compose, extra, managed, reason, baseline}
-# Must run inside a git checkout holding both shas (fetch-depth: 0).
+#   {service, image, context, compose, extra, reason, baseline}
+# Must run inside a git checkout with the full history (fetch-depth: 0).
 
 set -Eeuo pipefail
 
@@ -26,14 +26,13 @@ die() {
   exit 64
 }
 
-[[ $# -ge 3 ]] || die "usage: changed-services.sh <services.json> <env> <head-sha> [--manifest f] [--baseline sha] [--force list] [--summary f]"
+[[ $# -ge 3 ]] || die "usage: changed-services.sh <services.json> <env> <head-sha> [--manifest f] [--only list] [--force list] [--summary f]"
 services_json="$1" env_name="$2" head="$3"
 shift 3
-manifest="" baseline="" only="" force="" summary=""
+manifest="" only="" force="" summary=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
   --manifest) manifest="${2:-}" ;;
-  --baseline) baseline="${2:-}" ;;
   --only) only="${2:-}" ;;
   --force) force="${2:-}" ;;
   --summary) summary="${2:-}" ;;
@@ -47,9 +46,6 @@ done
 [[ "$head" =~ $RE_SHA ]] || die "invalid head sha: $head"
 git cat-file -e "$head^{commit}" 2>/dev/null || die "head commit not in this checkout: $head"
 [[ -z "$manifest" || -f "$manifest" ]] || die "manifest not found: $manifest"
-# An all-zero sha (first push of a branch) means no baseline.
-[[ "$baseline" =~ ^0+$ ]] && baseline=""
-[[ -z "$baseline" || "$baseline" =~ $RE_SHA ]] || die "invalid baseline sha: $baseline"
 
 mapfile -t names < <(jq -r '.services | keys_unsorted[]' "$services_json")
 [[ ${#names[@]} -gt 0 ]] || die "no service in $services_json"
@@ -88,36 +84,28 @@ reason_for() {
   if [[ -n "$(git diff --name-only "$base" "$head" -- "${specs[@]}")" ]]; then echo "changed"; fi
 }
 
-[[ -n "$summary" ]] && printf '| Service | Deploy | Managed by | Baseline | Reason |\n|---|---|---|---|---|\n' >>"$summary"
+[[ -n "$summary" ]] && printf '| Service | Deploy | Baseline | Reason |\n|---|---|---|---|\n' >>"$summary"
 
 result="[]"
 for service in "${names[@]}"; do
   [[ "$service" =~ $RE_SERVICE ]] || die "invalid service name: $service"
   if ! selected "$service"; then
-    [[ -n "$summary" ]] && printf '| %s | no | - | - | not selected |\n' "$service" >>"$summary"
+    [[ -n "$summary" ]] && printf '| %s | no | - | not selected |\n' "$service" >>"$summary"
     continue
   fi
-  managed="$(jq -r --arg s "$service" --arg e "$env_name" '(.services[$s].managed // []) | index($e) != null' "$services_json")"
-  if [[ "$managed" == true ]]; then
-    base="$(deployed_sha "$service")"
-    by="tools/deploy"
-  else
-    base="$baseline"
-    by="Watchtower"
-  fi
+  base="$(deployed_sha "$service")"
   reason="$(reason_for "$service" "$base")"
-  [[ -n "$summary" ]] && printf '| %s | %s | %s | %s | %s |\n' \
-    "$service" "$([[ -n "$reason" ]] && echo yes || echo no)" "$by" "${base:0:7}" "${reason:-unchanged}" >>"$summary"
+  [[ -n "$summary" ]] && printf '| %s | %s | %s | %s |\n' \
+    "$service" "$([[ -n "$reason" ]] && echo yes || echo no)" "${base:0:7}" "${reason:-unchanged}" >>"$summary"
   [[ -n "$reason" ]] || continue
   result="$(jq -c --arg s "$service" --arg e "$env_name" --arg r "$reason" --arg b "$base" \
-    --argjson m "$managed" --slurpfile cfg "$services_json" \
+    --slurpfile cfg "$services_json" \
     '. + [($cfg[0].services[$s]) as $c | {
       service: $s,
       image: $c.image,
       context: $c.context,
       compose: ($c.compose | gsub("\\{env\\}"; $e)),
       extra: ($c.extra // []),
-      managed: $m,
       reason: $r,
       baseline: $b
     }]' <<<"$result")"

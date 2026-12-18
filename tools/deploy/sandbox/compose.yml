@@ -16,8 +16,6 @@ services:
       > /usr/share/nginx/html/index.html && exec nginx -g "daemon off;"'
     ports:
       - "127.0.0.1:${SANDBOX_PORT:-18080}:80"
-    labels:
-      - "com.centurylinklabs.watchtower.enable=false"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
       interval: 5s

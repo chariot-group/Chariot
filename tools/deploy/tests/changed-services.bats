@@ -16,14 +16,15 @@ setup() {
 {"services": {
   "admin":   {"image": "chariot-admin", "context": "services/admin/client",
               "compose": "services/admin/compose.{env}.yml", "extra": [],
-              "paths": ["services/admin/**"], "managed": ["integ"]},
+              "paths": ["services/admin/**"]},
   "gateway": {"image": "chariot-gateway", "context": "services/gateway/api",
               "compose": "services/gateway/compose.{env}.yml", "extra": ["postgres"],
-              "paths": ["services/gateway/**"], "managed": []}
+              "paths": ["services/gateway/**"]}
 }}
 JSON
   echo "manifest=1" >manifest
   echo "admin=$BASE" >>manifest
+  echo "gateway=$BASE" >>manifest
 }
 
 commit_change() {
@@ -38,72 +39,68 @@ services_of() { jq -r '[.[].service] | join(",")' <<<"$1"; }
 
 @test "only the service whose paths changed since its baseline is listed" {
   head="$(commit_change services/admin/a)"
-  run "$BIN" services.json integ "$head" --manifest manifest --baseline "$BASE"
+  run "$BIN" services.json integ "$head" --manifest manifest
   [ "$status" -eq 0 ]
   [ "$(services_of "$output")" = "admin" ]
   [ "$(jq -r '.[0].compose' <<<"$output")" = "services/admin/compose.integ.yml" ]
-  [ "$(jq -r '.[0].managed' <<<"$output")" = "true" ]
   [ "$(jq -r '.[0].reason' <<<"$output")" = "changed" ]
 }
 
-@test "a managed service compares with the deployed sha, not with the previous push" {
+@test "each service compares with its own deployed sha" {
   mid="$(commit_change services/admin/a)"
-  head="$(commit_change docs/d)"
-  # Previous push = mid (admin unchanged since), deployed admin = BASE (admin changed since).
-  run "$BIN" services.json integ "$head" --manifest manifest --baseline "$mid"
-  [ "$(services_of "$output")" = "admin" ]
+  head="$(commit_change services/gateway/g)"
+  # admin already runs mid, gateway still runs BASE.
+  printf 'manifest=2\nadmin=%s\ngateway=%s\n' "$mid" "$BASE" >manifest
+  run "$BIN" services.json integ "$head" --manifest manifest
+  [ "$(services_of "$output")" = "gateway" ]
 }
 
 @test "a change outside every service path deploys nothing" {
   head="$(commit_change docs/d)"
-  run "$BIN" services.json integ "$head" --manifest manifest --baseline "$BASE"
+  run "$BIN" services.json integ "$head" --manifest manifest
   [ "$status" -eq 0 ]
   [ "$output" = "[]" ]
 }
 
 @test "the summary lists every service with its decision" {
   head="$(commit_change services/gateway/g)"
-  run "$BIN" services.json prod "$head" --baseline "$BASE" --summary summary.md
+  run "$BIN" services.json prod "$head" --manifest manifest --summary summary.md
   [ "$(services_of "$output")" = "gateway" ]
-  grep -q '| admin | no | Watchtower |' summary.md
-  grep -q '| gateway | yes | Watchtower |' summary.md
+  grep -q "| admin | no | ${BASE:0:7} | unchanged |" summary.md
+  grep -q "| gateway | yes | ${BASE:0:7} | changed |" summary.md
   [ "$(jq -r '.[0].extra[0]' <<<"$output")" = "postgres" ]
 }
 
 # --- edges ----------------------------------------------------------------
 
-@test "a managed service never deployed, or deployed from an unknown sha, is listed" {
+@test "a service never deployed, or deployed from an unknown sha, is listed" {
   head="$(commit_change docs/d)"
   : >empty
-  run "$BIN" services.json integ "$head" --manifest empty --baseline "$BASE"
+  run "$BIN" services.json integ "$head" --manifest empty
+  [ "$(services_of "$output")" = "admin,gateway" ]
   [ "$(jq -r '.[0].reason' <<<"$output")" = "no baseline" ]
-  printf 'admin=%s\n' 1234567890abcdef1234567890abcdef12345678 >manifest
-  run "$BIN" services.json integ "$head" --manifest manifest --baseline "$BASE"
+  printf 'admin=%s\ngateway=%s\n' 1234567890abcdef1234567890abcdef12345678 "$BASE" >manifest
+  run "$BIN" services.json integ "$head" --manifest manifest
+  [ "$(services_of "$output")" = "admin" ]
   [[ "$(jq -r '.[0].reason' <<<"$output")" == "baseline 1234567890abcdef1234567890abcdef12345678 not in history" ]]
-}
-
-@test "an all-zero baseline (first push of a branch) deploys every Watchtower service" {
-  head="$(commit_change docs/d)"
-  run "$BIN" services.json integ "$head" --manifest manifest --baseline 0000000000000000000000000000000000000000
-  [ "$(services_of "$output")" = "gateway" ]
 }
 
 @test "--force deploys unchanged services, by name or all" {
   head="$(commit_change docs/d)"
-  run "$BIN" services.json integ "$head" --manifest manifest --baseline "$BASE" --force gateway
+  run "$BIN" services.json integ "$head" --manifest manifest --force gateway
   [ "$(services_of "$output")" = "gateway" ]
   [ "$(jq -r '.[0].reason' <<<"$output")" = "forced" ]
-  run "$BIN" services.json integ "$head" --manifest manifest --baseline "$BASE" --force all
+  run "$BIN" services.json integ "$head" --manifest manifest --force all
   [ "$(services_of "$output")" = "admin,gateway" ]
 }
 
 @test "--only restricts the services considered, and combines with --force" {
   head="$(commit_change services/admin/a)"
-  run "$BIN" services.json integ "$head" --manifest manifest --baseline "$BASE" --only gateway
+  run "$BIN" services.json integ "$head" --manifest manifest --only gateway
   [ "$output" = "[]" ]
-  run "$BIN" services.json integ "$head" --manifest manifest --baseline "$BASE" --only gateway --force all --summary summary.md
+  run "$BIN" services.json integ "$head" --manifest manifest --only gateway --force all --summary summary.md
   [ "$(services_of "$output")" = "gateway" ]
-  grep -q '| admin | no | - | - | not selected |' summary.md
+  grep -q '| admin | no | - | not selected |' summary.md
   run "$BIN" services.json integ "$head" --only unknown
   [ "$status" -eq 64 ]
 }

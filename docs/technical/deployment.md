@@ -1,6 +1,6 @@
 # Déploiement serveur
 
-Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environnement et rollback automatique. Ticket : #1661. Watchtower reste en place tant que l'étape A8 n'est pas faite.
+Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environnement et rollback automatique. Ticket : #1661.
 
 ## Décisions
 
@@ -63,17 +63,15 @@ ssh deploy@<host> deploy integ < bundle.tar
 
 ## Détection des services à déployer (CI)
 
-`.github/services.yml` décrit chaque service : image, contexte de build, compose, fichiers livrés avec lui, chemins qui le déclenchent et environnements gérés par ce déploiement (`managed`).
+`.github/services.yml` décrit chaque service : image, contexte de build, compose, fichiers livrés avec lui et chemins qui le déclenchent.
 
-Le job `changes` de `ci.yml` (push sur `integ` ou `main`, `workflow_dispatch`) lance `tools/deploy/bin/changed-services.sh`. Un service est déployé quand un fichier sous ses `paths` a changé depuis sa référence :
-- service géré par `tools/deploy` : le sha du manifeste déployé, lu sur le serveur avec `status` (le serveur fait foi) ;
-- service encore sous Watchtower : le push précédent (`github.event.before`).
+Le job `changes` de `ci.yml` (push sur `integ` ou `main`, `workflow_dispatch`) lance `tools/deploy/bin/changed-services.sh`. Un service est déployé quand un fichier sous ses `paths` a changé depuis le sha déployé, lu sur le serveur avec `status` (le serveur fait foi).
 
 Sans référence connue (premier déploiement, sha absent de l'historique), le service est déployé. La sortie `matrix` du job liste les services retenus et le résumé du run affiche la décision pour chacun.
 
 Ensuite, dans le même workflow :
-- `build` : une matrice qui construit et pousse l'image de chaque service retenu, aux tags `<sha>` et `latest` (ce dernier sert encore aux services sous Watchtower). Les arguments de build propres à chaque service (URL publiques de web et admin, etc.) sont dans l'étape « Build arguments ».
-- `deploy` : si au moins un service retenu est géré par `tools/deploy`, un seul bundle regroupe ces services et part en une fois (`ssh deploy@<host> deploy <env>`). Un seul manifeste donc : si l'un échoue, tous les services du run reviennent en arrière. Le job tourne dans l'environnement GitHub `integration` ou `production`, qui garde l'historique des déploiements. Un verrou de concurrence par environnement met les runs en file d'attente. Si un build échoue, rien n'est déployé par SSH.
+- `build` : une matrice qui construit et pousse l'image de chaque service retenu, au tag `<sha>`. Les arguments de build propres à chaque service (URL publiques de web et admin, etc.) sont dans l'étape « Build arguments ».
+- `deploy` : un seul bundle regroupe ces services et part en une fois (`ssh deploy@<host> deploy <env>`). Un seul manifeste donc : si l'un échoue, tous les services du run reviennent en arrière. Le job tourne dans l'environnement GitHub `integration` ou `production`, qui garde l'historique des déploiements. Un verrou de concurrence par environnement met les runs en file d'attente. Si un build échoue, rien n'est déployé par SSH.
 
 ### Passer de l'integ à la prod
 
@@ -154,7 +152,7 @@ Puis ajouter la clé CI dans `~deploy/.ssh/authorized_keys` avec la ligne ci-des
 ## Tester sans toucher integ ni prod
 
 1. **Tests unitaires** (Docker simulé) : `tools/deploy/tests/run.sh` lance shellcheck et bats dans un conteneur Linux. La CI les lance sur chaque PR (job `ci-deploy-tools`).
-2. **Environnement `sandbox`** sur le serveur d'integ : dossier, projet compose et conteneur propres (`chariot-sandbox-web`), sans Traefik, port local `127.0.0.1:18080`, `watchtower.enable=false`. Le service factice affiche le sha déployé.
+2. **Environnement `sandbox`** sur le serveur d'integ : dossier, projet compose et conteneur propres (`chariot-sandbox-web`), sans Traefik, port local `127.0.0.1:18080`. Le service factice affiche le sha déployé.
 
 ```bash
 # déploiement sain
@@ -175,14 +173,13 @@ Le `curl` passe par un compte humain : la clé CI n'accepte que `deploy-gate`.
 
 Chaque `compose.integ.yml` et `compose.prod.yml` d'un service de `.github/services.yml` :
 - tire son image au tag `${CHARIOT_IMAGE_TAG:?…}` : le script le fixe au sha, et un lancement manuel sans ce tag échoue au lieu de prendre `:latest` ;
-- porte `com.centurylinklabs.watchtower.enable=false` ;
 - a un `healthcheck`, sans quoi `--wait` ne vérifie que le démarrage du conteneur ;
 - ne monte pas de fichier de la release dans une base de données : le chemin change à chaque sha, donc la base serait recréée à chaque déploiement. Utiliser `configs` avec `content` (exemple : session, payment) ;
 - garde son `name:`, dont dépend le nom des volumes.
 
 Une nouvelle variable sans valeur par défaut doit être ajoutée à `shared/<service>.env` **avant** le déploiement, sinon il est refusé.
 
-## Bascule d'un environnement depuis Watchtower
+## Bascule d'un environnement vers ce déploiement
 
 À faire une fois par environnement, **avant** de merger cette version dans sa branche (`integ`, puis `main`). On redéploie la version qui tourne déjà : la bascule ne change pas le code, et la mise à jour suivante a une version vers laquelle revenir. Chaque service est recréé, donc coupé quelques secondes. Exemple pour la prod ; pour l'integ, remplacer `prod` par `integ` et `origin/main` par `origin/integ`.
 
@@ -232,16 +229,40 @@ done
 **6. Sur le VPS, neutraliser les anciens composes**, pour que personne ne relance `:latest` par erreur.
 
 ```bash
-for s in admin media gateway adventure session payment web; do sudo mv /opt/chariot-prod/$s/compose.yml /opt/chariot-prod/$s/compose.yml.old-watchtower; done
+for s in admin media gateway adventure session payment web; do sudo mv /opt/chariot-prod/$s/compose.yml /opt/chariot-prod/$s/compose.yml.old; done
 ```
 
-Entre la bascule et le merge, un push sur la branche avec l'ancienne CI ne met plus rien à jour : Watchtower ignore ces conteneurs. Une fois les deux environnements basculés, Watchtower peut être arrêté sur le serveur (A8).
+Entre la bascule et le merge, un push sur la branche avec l'ancienne CI ne met plus rien à jour. Sans la bascule, la nouvelle CI s'arrête en erreur sans rien déployer. Une fois les deux environnements basculés, l'ancien service de mise à jour automatique peut être arrêté sur le serveur (A8).
 
 `sso` et `monitoring` ne sont pas couverts : ils restent déployés à la main (`sso` : A9 à A11).
 
+## Mettre à jour Keycloak
+
+La version est fixée à un seul endroit, `services/sso/Dockerfile` : le dev, l'integ, la prod et le conteneur de configuration utilisent l'image construite depuis ce fichier. `sso` est encore déployé à la main (A11).
+
+Keycloak migre sa base au premier démarrage d'une nouvelle version, et l'ancienne version ne sait plus la lire. Revenir en arrière demande donc de restaurer la sauvegarde, ce qui perd les comptes créés entre-temps. Exemple pour l'integ, sur le VPS, dans `/opt/chariot-integ/sso` :
+
+```bash
+# 1. Sauvegarde (contient les comptes : lisible seulement par son propriétaire)
+(umask 077 && docker exec keycloak-db-integ sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB"' > ~/keycloak-integ-$(date +%F).dump) && ls -l ~/keycloak-integ-*.dump
+
+# 2. Copier compose.integ.yml (en compose.yml), Dockerfile, keycloak-config.sh et keycloak/ du dépôt, puis :
+docker compose up -d --build --wait keycloak && docker compose up -d keycloak-config
+docker logs -f keycloak-config-integ     # doit finir par « Configuration completed successfully »
+```
+
+Retour en arrière : remettre les anciens fichiers, puis restaurer la base.
+
+```bash
+docker stop keycloak-integ
+docker exec keycloak-db-integ sh -c 'psql -U "$POSTGRES_USER" -d postgres -c "DROP DATABASE $POSTGRES_DB WITH (FORCE)" -c "CREATE DATABASE $POSTGRES_DB"'
+docker exec -i keycloak-db-integ sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < ~/keycloak-integ-<date>.dump
+docker compose up -d --build
+```
+
 ## État
 
-| Services | integ | prod |
+| Environnement | Services | État |
 |---|---|---|
-| admin | ✅ basculé (A3) | dépôt prêt, serveur à basculer |
-| web, adventure, session, gateway, payment, media | dépôt prêt, serveur à basculer | dépôt prêt, serveur à basculer |
+| integ | les 7 | ✅ basculés, déploiement, panne et rollback testés |
+| prod | les 7 | dépôt prêt, serveur à basculer **avant** le prochain merge dans `main` (hors ticket #1661) |

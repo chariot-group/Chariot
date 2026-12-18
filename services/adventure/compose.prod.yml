@@ -71,9 +71,6 @@ services:
     networks:
       - chariot-network
       - chariot-group-network-prod
-    labels:
-      # Deployed by tools/deploy, never by Watchtower.
-      - "com.centurylinklabs.watchtower.enable=false"
     # Ready once MongoDB answers.
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9000/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]

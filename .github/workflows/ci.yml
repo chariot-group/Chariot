@@ -225,7 +225,7 @@ jobs:
         run: bats tools/deploy/tests
 
   # Services à déployer (#1661, A4) : compare chaque service de .github/services.yml
-  # au sha déployé (tools/deploy, lu sur le serveur) ou au push précédent (Watchtower).
+  # au sha déployé, lu sur le serveur.
   # La sortie `matrix` alimente la matrice de déploiement (A5).
   changes:
     runs-on: ubuntu-latest
@@ -234,7 +234,6 @@ jobs:
       env: ${{ steps.env.outputs.env }}
       matrix: ${{ steps.detect.outputs.matrix }}
       any: ${{ steps.detect.outputs.any }}
-      managed: ${{ steps.detect.outputs.managed }}
 
     steps:
       - name: Checkout repository (full history)
@@ -262,17 +261,9 @@ jobs:
           echo "env=${ENV}" >> "$GITHUB_OUTPUT"
 
       - name: Read services
-        id: services
-        env:
-          ENV: ${{ steps.env.outputs.env }}
-        run: |
-          yq -o=json .github/services.yml > "$RUNNER_TEMP/services.json"
-          managed="$(jq --arg e "$ENV" '[.services[] | select((.managed // []) | index($e))] | length' "$RUNNER_TEMP/services.json")"
-          echo "managed=${managed}" >> "$GITHUB_OUTPUT"
+        run: yq -o=json .github/services.yml > "$RUNNER_TEMP/services.json"
 
-      # Only when the environment has services deployed by tools/deploy: their baseline is on the server.
       - name: Read deployed manifest
-        if: steps.services.outputs.managed != '0'
         env:
           ENV: ${{ steps.env.outputs.env }}
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
@@ -284,7 +275,7 @@ jobs:
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           rc=0
           ssh -i ~/.ssh/deploy_key -o BatchMode=yes "deploy@${HOST}" status "$ENV" > "$RUNNER_TEMP/manifest" || rc=$?
-          # 1 = nothing deployed yet: every managed service has no baseline. Anything else is an error.
+          # 1 = nothing deployed yet: no service has a baseline. Anything else is an error.
           if [[ "$rc" -ne 0 && "$rc" -ne 1 ]]; then
             echo "::error::cannot read the deployed manifest of ${ENV} (ssh exit ${rc})"
             exit "$rc"
@@ -295,13 +286,10 @@ jobs:
         id: detect
         env:
           ENV: ${{ steps.env.outputs.env }}
-          BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}
           ONLY: ${{ github.event.inputs.services }}
           FORCE: ${{ github.event.inputs.force }}
         run: |
-          args=()
-          [[ -f "$RUNNER_TEMP/manifest" ]] && args+=(--manifest "$RUNNER_TEMP/manifest")
-          [[ -n "$BEFORE" ]] && args+=(--baseline "$BEFORE")
+          args=(--manifest "$RUNNER_TEMP/manifest")
           ONLY="$(tr -d ' ' <<<"$ONLY")"
           [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
           [[ "$FORCE" == "true" ]] && args+=(--force "${ONLY:-all}")
@@ -311,12 +299,10 @@ jobs:
           {
             echo "matrix=${matrix}"
             echo "any=$([[ "$matrix" == "[]" ]] && echo false || echo true)"
-            echo "managed=$(jq 'any(.[]; .managed)' <<<"$matrix")"
           } >> "$GITHUB_OUTPUT"
           jq . <<<"$matrix"
 
   # Build et push des images des services retenus par `changes` (#1661, A5).
-  # Le tag `latest` reste poussé pour les services encore mis à jour par Watchtower.
   build:
     needs: changes
     if: needs.changes.outputs.any == 'true'
@@ -423,17 +409,16 @@ jobs:
           file: ./${{ matrix.context }}/Dockerfile.prod
           push: true
           tags: |
-            ${{ env.REGISTRY }}/${{ env.OWNER }}/${{ matrix.image }}-${{ steps.args.outputs.env_name }}:latest
             ${{ env.REGISTRY }}/${{ env.OWNER }}/${{ matrix.image }}-${{ steps.args.outputs.env_name }}:${{ github.sha }}
           platforms: linux/amd64
           build-args: ${{ steps.args.outputs.build_args }}
 
-  # Déploiement par SSH des services gérés par tools/deploy (#1661, A5) : un seul bundle,
+  # Déploiement par SSH des services retenus (#1661, A5) : un seul bundle,
   # donc un seul manifeste, et un rollback de tous les services du run si l'un échoue.
   # L'environnement GitHub enregistre chaque déploiement (miroir de l'état du serveur).
   deploy:
     needs: [changes, build]
-    if: needs.changes.outputs.managed == 'true'
+    if: needs.changes.outputs.any == 'true'
     runs-on: ubuntu-latest
     environment: ${{ needs.changes.outputs.env == 'prod' && 'production' || 'integration' }}
     concurrency:
@@ -449,7 +434,7 @@ jobs:
           MATRIX: ${{ needs.changes.outputs.matrix }}
         run: |
           mapfile -t specs < <(jq -r --arg sha "$GITHUB_SHA" \
-            '.[] | select(.managed) | "\(.service)=\($sha):" + ([.compose] + .extra | join(","))' <<<"$MATRIX")
+            '.[] | "\(.service)=\($sha):" + ([.compose] + .extra | join(","))' <<<"$MATRIX")
           tools/deploy/bin/build-bundle.sh "$RUNNER_TEMP/bundle.tar" "${specs[@]}"
 
       - name: Deploy

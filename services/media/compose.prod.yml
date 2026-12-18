@@ -75,9 +75,6 @@ services:
     networks:
       - media-network
       - chariot-group-network-prod
-    labels:
-      # Deployed by tools/deploy, never by Watchtower.
-      - "com.centurylinklabs.watchtower.enable=false"
 
 volumes:
   chariot_minio_data_prod:

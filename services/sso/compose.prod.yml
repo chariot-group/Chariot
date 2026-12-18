@@ -21,11 +21,8 @@ services:
       start_period: 20s
 
   keycloak:
-    build:
-      context: .
-      dockerfile_inline: |
-        FROM quay.io/keycloak/keycloak:26.4
-        RUN /opt/keycloak/bin/kc.sh build --db=postgres --health-enabled=true --metrics-enabled=true
+    image: chariot-sso-prod
+    build: .
     restart: unless-stopped
     container_name: keycloak-prod
     command:
@@ -78,14 +75,17 @@ services:
       - "traefik.http.middlewares.keycloak-headers.headers.customrequestheaders.X-Forwarded-Port=443"
       - "traefik.http.routers.keycloak-prod.middlewares=keycloak-headers"
     healthcheck:
-      test: ["CMD-SHELL", "/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080/auth --realm master --user $${KEYCLOAK_ADMIN} --password $${KEYCLOAK_ADMIN_PASSWORD} 2>&1 | grep -q 'Logging into'"]
+      # Ready once the server runs and reaches its database (no curl in the image).
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.0\r\n\r\n' >&3 && grep -q '200 OK' <&3"]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 60s
 
   keycloak-config:
-    image: quay.io/keycloak/keycloak:26.4
+    # Image built by the keycloak service: same kcadm version as the server.
+    image: chariot-sso-prod
+    pull_policy: never
     container_name: keycloak-config-prod
     restart: "no"
     environment:

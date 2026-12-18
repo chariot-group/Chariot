@@ -21,8 +21,6 @@ services:
       - "traefik.http.services.chariot-admin-integ.loadbalancer.server.port=3001"
       - "traefik.http.routers.chariot-admin-integ.service=chariot-admin-integ"
       - "traefik.docker.network=traefik-public"
-      # Deployed by tools/deploy, never by Watchtower.
-      - "com.centurylinklabs.watchtower.enable=false"
     # Any answer below 500 (including the redirect to the SSO login) means the server is up.
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/',{redirect:'manual'}).then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
