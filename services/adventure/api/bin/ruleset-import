@@ -1,0 +1,4 @@
+#!/bin/sh
+# Import the rulesets (seeds embedded in the image). Options: --dry-run, --key=<key>
+# Usage: docker exec <adventure-container> ruleset-import [options]
+exec node "$(dirname "$0")/../dist/seeder/rulesets/import-rulesets.js" "$@"

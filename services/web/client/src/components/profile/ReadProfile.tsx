@@ -61,11 +61,13 @@ export default function ReadProfile({ user, onEdit, isLoading = false }: Props) 
         </div>
       </div>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 min-w-0">
-        <p
-          className="text-sm text-muted-foreground break-all min-w-0"
-          aria-label="Email address">
-          {user?.email}
-        </p>
+        <div className="flex flex-col gap-1 min-w-0">
+          <p
+            className="text-sm text-muted-foreground break-all min-w-0"
+            aria-label="Email address">
+            {user?.email}
+          </p>
+        </div>
         <Button
           type="button"
           onClick={onEdit}

@@ -136,10 +136,7 @@ export function QuickLinksList({ campaignId, disabled = false }: QuickLinksListP
           />
           <span className="min-w-0 truncate">{t("title")}</span>
           <ChevronDown
-            className={cn(
-              "h-3 w-3 shrink-0 transition-transform duration-200",
-              collapsed && "-rotate-90",
-            )}
+            className={cn("h-3 w-3 shrink-0 transition-transform duration-200", collapsed && "-rotate-90")}
             aria-hidden="true"
           />
         </button>

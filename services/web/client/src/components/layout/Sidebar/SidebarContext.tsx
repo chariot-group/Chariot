@@ -16,6 +16,7 @@ import { selectGroupToOpen, setGroupToOpen } from "@/store/slices/campaignContex
 import { selectArchivedGroupsTotal, setOpenGroup } from "@/store/slices/groupSlice";
 import CharactersWithoutGroupList from "@/components/layout/Sidebar/CharactersWithoutGroupList";
 import { CreateGroupDialog } from "@/components/dialogs/CreateGroupDialog";
+import { EncounterBuilderButton } from "@/components/dialogs/EncounterBuilderButton";
 import GmSessionPlayersSidebarSection from "@/components/layout/Sidebar/GmSessionPlayersSidebarSection";
 import { SidebarItemWithActions } from "@/components/layout/Sidebar/shared/SidebarItemWithActions";
 import { ConfirmDialog } from "@/components/layout/Sidebar/shared/ConfirmDialog";
@@ -111,17 +112,24 @@ export default function SidebarContext() {
       )}
 
       {/* ── Active groups — shown directly, no collapsible wrapper ── */}
-      <CreateGroupDialog
-        onCreateGroup={createGroup}
-        onRefreshGroups={refreshGroups}>
-        <button
-          type="button"
-          aria-label={t("createGroup")}
-          className={cn(buttonVariants({ variant: "primary", align: "start" }), "w-full")}>
-          <LayersPlus aria-hidden="true" />
-          {t("createGroup")}
-        </button>
-      </CreateGroupDialog>
+      <div className="flex shrink-0 gap-2">
+        <CreateGroupDialog
+          onCreateGroup={createGroup}
+          onRefreshGroups={refreshGroups}>
+          <button
+            type="button"
+            aria-label={t("createGroup")}
+            className={cn(buttonVariants({ variant: "primary", align: "start" }), "min-w-0 flex-1")}>
+            <LayersPlus aria-hidden="true" />
+            {t("createGroup")}
+          </button>
+        </CreateGroupDialog>
+        <EncounterBuilderButton
+          onCreateGroup={createGroup}
+          onRefreshGroups={refreshGroups}
+          className="shrink-0"
+        />
+      </div>
 
       {loading ? (
         <div className="flex items-center justify-center py-4">
@@ -143,8 +151,6 @@ export default function SidebarContext() {
               onArchiveGroup={archiveGroup}
               onUnarchiveGroup={unarchiveGroup}
               onDeleteGroup={deleteGroup}
-              loadedActiveGroupIds={activeGroups.map((group) => group._id)}
-              loadedArchivedGroupIds={archivedGroups.map((group) => group._id)}
               onRefreshGroups={refreshGroups}
             />
 
@@ -205,8 +211,6 @@ export default function SidebarContext() {
                     onArchiveGroup={archiveGroup}
                     onUnarchiveGroup={unarchiveGroup}
                     onDeleteGroup={deleteGroup}
-                    loadedActiveGroupIds={activeGroups.map((group) => group._id)}
-                    loadedArchivedGroupIds={archivedGroups.map((group) => group._id)}
                     onRefreshGroups={refreshGroups}
                   />
 

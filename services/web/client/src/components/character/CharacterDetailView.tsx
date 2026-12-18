@@ -4,6 +4,7 @@ import { replaceCharacterTabInUrl } from "@/lib/characterTabUrl";
 import { SquarePen, X, Save, FileDown } from "lucide-react";
 import { Player, NPC } from "@/types/character";
 import { useTranslations } from "next-intl";
+import EditCharacterLabel from "@/components/character/EditCharacterLabel";
 import { Tabs } from "@/components/ui/tabs";
 import React, { useEffect, useMemo, useState } from "react";
 import CharacterTabs, { CharacterTab, tabsForCharacterSheet } from "@/components/character/CharacterTabs";
@@ -17,7 +18,7 @@ import UserService from "@/services/UserService";
 import { formatSessionParticipantUserLabel } from "@/lib/formatSessionParticipantUserLabel";
 import { Button } from "@/components/ui/button";
 import { useCharacterForm, CharacterType } from "@/hooks/useCharacterForm";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { InfoTooltip } from "@/components/ui/info-tooltip";
 import {
   isEnterWithModifiers,
@@ -43,6 +44,11 @@ import { NpcLinkedPlayerFooterLink } from "@/components/character/NpcLinkedPlaye
 import { linkedPlayerIdOf } from "@/lib/npcPlayerLink";
 import { isPlayerOnSessionRoster } from "@/lib/sessionPlayerCompanions";
 import { buildSessionCharacterHref } from "@/lib/sessionInAppNavigation";
+import { useLevelUpStatus } from "@/hooks/useLevelUpStatus";
+import levelUpService from "@/services/LevelUpService";
+import { hasLevelUpMenu, LevelUpEditButton, nextLevelOf } from "@/components/character/levelUp/LevelUpEditButton";
+import { LevelUpPreviewDialog } from "@/components/character/levelUp/LevelUpPreviewDialog";
+import { levelUpBuilderPath } from "@/lib/characterBuilder/builderRoutes";
 interface CharacterDetailViewProps {
   character: Player | NPC;
   /** GET personnage (même source que la page) pour resync après sauvegarde si besoin. */
@@ -50,6 +56,15 @@ interface CharacterDetailViewProps {
   /** Sans argument : rechargement complet (ex. après sauvegarde). Avec personnage : mise à jour locale sans recharger toute la page. */
   onCharacterUpdate?: (updated?: Player | NPC) => void;
 }
+
+
+/**
+ * FR-session-combat-navigation — sheet footer buttons on very small screens (below 480px): each one takes
+ * an equal share of the width (e.g. Export | Edit 50/50); from 480px they keep their natural width.
+ */
+const FOOTER_ACTION_FILL_CLASS = "flex-1 basis-0 min-[480px]:flex-none min-[480px]:basis-auto";
+/** Inner element of a wrapped footer button (export inside its wrapper / tooltip): fills its share. */
+const FOOTER_ACTION_FILL_INNER_CLASS = "w-full min-[480px]:w-auto";
 
 export default function CharacterDetailView({
   character,
@@ -60,6 +75,7 @@ export default function CharacterDetailView({
   const tForm = useTranslations("characterForm");
   const toast = useToast();
   const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const isSessionLaunched = useAppSelector(selectIsSessionLaunched);
   const contextMode = useAppSelector(selectContextMode);
@@ -111,6 +127,32 @@ export default function CharacterDetailView({
     isSessionGmEditContext && (isForeignOwnedSheet || isAssignedSessionPlayer || isSessionCompanionNpc);
 
   const showEditControls = !isForeignOwnedSheet || canEditAsGm;
+
+  // FR-character-level-up-draft — Entry point: only the owner of a Player gets the level-up menu (never a GM).
+  const isOwnPlayerSheet = isPlayer(character) && currentUserKeycloakId != null && !isForeignOwnedSheet;
+  const levelUp = useLevelUpStatus(character._id, isOwnPlayerSheet);
+  const tLevelUp = useTranslations("characterDetail.levelUp");
+  const [levelUpPreviewOpen, setLevelUpPreviewOpen] = useState(false);
+  const levelUpArrowRef = React.useRef<HTMLButtonElement>(null);
+  const characterLevel = isPlayer(character) ? character.progression?.level : undefined;
+  const reloadLevelUp = levelUp.reload;
+  // A level edited by hand changes what the menu offers (FR-character-level-up-draft — Draft, stale).
+  useEffect(() => {
+    if (isOwnPlayerSheet) reloadLevelUp();
+  }, [characterLevel, isOwnPlayerSheet, reloadLevelUp]);
+  const levelUpReady = Boolean(levelUp.status?.draft && !levelUp.status.draft.stale && !levelUp.status.unavailableReason);
+  const openLevelUpBuilder = React.useCallback(() => {
+    router.push(levelUpBuilderPath(pathname));
+  }, [router, pathname]);
+  const deleteLevelUpDraft = React.useCallback(async () => {
+    try {
+      await levelUpService.deleteDraft(character._id);
+      toast.success(tLevelUp("deleted"));
+      reloadLevelUp();
+    } catch {
+      toast.error(tLevelUp("deleteError"));
+    }
+  }, [character._id, toast, tLevelUp, reloadLevelUp]);
 
   const showSessionGmCompanionsTab = Boolean(isPlayer(character) && isSessionGmEditContext && isAssignedSessionPlayer);
 
@@ -390,6 +432,7 @@ export default function CharacterDetailView({
     <Button
       type="button"
       variant="secondary"
+      align="start"
       onClick={() => {
         if (isNpcPdfExportDisabled) return;
         setIsExportPdfDialogOpen(true);
@@ -397,13 +440,15 @@ export default function CharacterDetailView({
       disabled={isNpcPdfExportDisabled}
       tabIndex={0}
       className={cn(
-        "max-w-full min-w-0 lg:text-sm text-xs font-semibold",
+        "max-w-full min-w-0",
+        FOOTER_ACTION_FILL_INNER_CLASS,
         isNpcPdfExportDisabled && "pointer-events-none",
       )}
       aria-label={isNpcPdfExportDisabled ? t("pdfExport.npcComingSoonAria") : t("pdfExport.exportAria")}
       aria-disabled={isNpcPdfExportDisabled || undefined}>
       <FileDown aria-hidden="true" />
-      <span className="truncate">{t("exportPdf")}</span>
+      <span className="truncate sm:hidden">{t("exportPdfShort")}</span>
+      <span className="hidden truncate sm:inline">{t("exportPdf")}</span>
     </Button>
   );
 
@@ -412,9 +457,11 @@ export default function CharacterDetailView({
       content={t("pdfExport.npcComingSoon")}
       side="top"
       helpPlacement="corner"
-      className="max-w-full min-w-0"
+      className={cn("max-w-full min-w-0", FOOTER_ACTION_FILL_INNER_CLASS)}
       moreInfoLabel={t("pdfExport.npcComingSoon")}>
-      <span className="inline-flex max-w-full min-w-0 cursor-not-allowed">{exportPdfButton}</span>
+      <span className={cn("inline-flex max-w-full min-w-0 cursor-not-allowed", FOOTER_ACTION_FILL_INNER_CLASS)}>
+        {exportPdfButton}
+      </span>
     </InfoTooltip>
   ) : (
     exportPdfButton
@@ -429,7 +476,7 @@ export default function CharacterDetailView({
     ) : null;
 
   const exportPdfWithLinkedPlayer = (
-    <div className="inline-flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2">
+    <div className={cn("inline-flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2", FOOTER_ACTION_FILL_CLASS)}>
       {linkedPlayerFooterLink}
       {linkedPlayerFooterLink ? (
         <span
@@ -454,7 +501,7 @@ export default function CharacterDetailView({
             disabled={isSaving || isAvatarCommitting || !hasPendingChanges}
             tabIndex={0}
             variant="primary"
-            className="max-w-full min-w-0"
+            className={cn("max-w-full min-w-0", FOOTER_ACTION_FILL_CLASS)}
             aria-label={t("saveChanges")}
             aria-busy={isSaving || isAvatarCommitting}>
             <Save aria-hidden="true" />
@@ -472,7 +519,7 @@ export default function CharacterDetailView({
                 handleCancelEditor();
               }
             }}
-            className="max-w-full min-w-0"
+            className={cn("max-w-full min-w-0", FOOTER_ACTION_FILL_CLASS)}
             aria-label={t("cancel")}>
             <X aria-hidden="true" />
             <span className="truncate">{t("cancel")}</span>
@@ -480,6 +527,19 @@ export default function CharacterDetailView({
         </React.Fragment>
       ) : (
         <React.Fragment key="view-actions">
+          {isOwnPlayerSheet && hasLevelUpMenu(levelUp.status, characterLevel) ? (
+            <LevelUpEditButton
+              onEdit={() => setIsEditing(true)}
+              status={levelUp.status}
+              statusError={levelUp.error}
+              characterLevel={characterLevel ?? 1}
+              onPrepare={openLevelUpBuilder}
+              onPreview={() => setLevelUpPreviewOpen(true)}
+              onDeleteDraft={deleteLevelUpDraft}
+              arrowRef={levelUpArrowRef}
+              className={cn("max-w-full min-w-0", FOOTER_ACTION_FILL_CLASS)}
+            />
+          ) : (
           <Button
             type="button"
             onClick={() => setIsEditing(true)}
@@ -491,11 +551,13 @@ export default function CharacterDetailView({
               }
             }}
             variant="primary"
-            className="max-w-full min-w-0"
+            align="start"
+            className={cn("max-w-full min-w-0", FOOTER_ACTION_FILL_CLASS)}
             aria-label={t("editCharacter")}>
             <SquarePen aria-hidden="true" />
-            <span className="truncate">{t("editCharacter")}</span>
+            <EditCharacterLabel />
           </Button>
+          )}
           {exportPdfWithLinkedPlayer}
         </React.Fragment>
       )}
@@ -538,6 +600,7 @@ export default function CharacterDetailView({
       <form
         id="character-update-form"
         className="flex flex-col flex-1 min-h-0"
+        data-pull-to-refresh={isEditing ? "off" : undefined}
         onSubmit={(event) => {
           if (!isEditing) {
             event.preventDefault();
@@ -589,7 +652,7 @@ export default function CharacterDetailView({
             footerActions={characterFooterActions}
           />
         ) : characterFooterActions ? (
-          <div className="shrink-0 border-t border-white/10 px-4 sm:px-6 md:px-8 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]">
+          <div className="shrink-0 border-t border-layout-divider px-4 sm:px-6 md:px-8 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]">
             <div className="flex w-full justify-end">{characterFooterActions}</div>
           </div>
         ) : null}
@@ -601,6 +664,27 @@ export default function CharacterDetailView({
           onOpenChange={setIsExportPdfDialogOpen}
           sessionCode={sessionCodeForMedia}
           playerName={playedByLabel ?? undefined}
+        />
+      ) : null}
+      {isOwnPlayerSheet && isPlayer(character) && levelUp.status && levelUpReady ? (
+        <LevelUpPreviewDialog
+          open={levelUpPreviewOpen}
+          onOpenChange={setLevelUpPreviewOpen}
+          character={character}
+          status={levelUp.status}
+          returnFocusRef={levelUpArrowRef}
+          onResume={openLevelUpBuilder}
+          onApplied={(updated) => {
+            toast.success(
+              tLevelUp("applied", {
+                name: formatCharacterName(updated),
+                level: updated.progression?.level ?? nextLevelOf(characterLevel),
+              }),
+            );
+            reloadLevelUp();
+            if (onCharacterUpdate) onCharacterUpdate();
+            else void refetchCharacter?.();
+          }}
         />
       ) : null}
     </main>

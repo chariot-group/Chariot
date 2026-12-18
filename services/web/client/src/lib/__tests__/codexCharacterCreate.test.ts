@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  codexBatchCreateDestination,
   shouldRedirectOnCodexClose,
   buildCodexDraftFormPath,
   buildCreateCharacterPath,
@@ -209,5 +210,27 @@ describe("FR-codex-share-link-preselection — close without confirming", () => 
     const context = { campaignId: "c", groupId: "g" };
     expect(shouldRedirectOnCodexClose({ context, fromShareLink: true })).toBe(false);
     expect(shouldRedirectOnCodexClose({ linkedPlayerId: "p1", fromShareLink: true })).toBe(false);
+  });
+});
+
+describe("FR-codex-search-filters — codexBatchCreateDestination", () => {
+  it("nominal: a campaign group batch opens the first created character (no group page)", () => {
+    expect(
+      codexBatchCreateDestination({
+        locale: "fr",
+        context: { campaignId: "c1", groupId: "g1" },
+        firstCreatedId: "n1",
+      }),
+    ).toBe("/fr/campaigns/c1/groups/g1/characters/n1");
+  });
+
+  it("edge: the create-linked flow goes back to the Player companions tab", () => {
+    expect(
+      codexBatchCreateDestination({ locale: "fr", context: null, linkedPlayerId: " p1 ", firstCreatedId: "n1" }),
+    ).toBe("/fr/characters/p1?tab=companions");
+  });
+
+  it("guard: without group nor linked Player, the Player space", () => {
+    expect(codexBatchCreateDestination({ locale: "en", firstCreatedId: "n1" })).toBe("/en/characters");
   });
 });

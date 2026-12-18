@@ -12,6 +12,45 @@ export interface NumberInputProps extends Omit<React.ComponentProps<"input">, "t
   endAdornment?: React.ReactNode;
   /** Classes of the native `<input>`. `className` styles the whole field (size, background, radius). */
   inputClassName?: string;
+  /**
+   * Accept digits only: a typed, pasted or dropped letter, sign, decimal separator or exponent (`e`) is ignored and
+   * the value is kept. Arrows, deletion, Tab and shortcuts (Ctrl/Cmd+C, V, A…) work unchanged. With `min` and `max`,
+   * a value that no further digit can bring into the range is ignored too (`canReachRange`).
+   */
+  digitsOnly?: boolean;
+}
+
+/** Whether a key press would type a character other than a digit (named keys and shortcuts are let through). */
+export function isNonDigitKey(event: Pick<KeyboardEvent, "key" | "ctrlKey" | "metaKey" | "altKey">): boolean {
+  if (event.ctrlKey || event.metaKey || event.altKey) return false;
+  return event.key.length === 1 && !/^[0-9]$/.test(event.key);
+}
+
+/**
+ * Whether a text of digits is, or can still become by typing more digits, an integer within `[min, max]`: « 1 » can
+ * become « 15 » in 3–18, « 2 » (20+), « 19 » or « 05 » cannot. An empty text is allowed (the field is being cleared).
+ * @see FR-ruleset-character-builder — Web builder UI (abilityAllocation, Dice roll: impossible values)
+ */
+export function canReachRange(text: string, min?: number | null, max?: number | null): boolean {
+  if (text === "") return true;
+  if (!/^[0-9]+$/.test(text) || (text.length > 1 && text.startsWith("0"))) return false;
+  const value = Number(text);
+  const low = min ?? Number.NEGATIVE_INFINITY;
+  const high = max ?? Number.POSITIVE_INFINITY;
+  if (!Number.isFinite(high)) return value >= low || value > 0;
+  // Every number starting with `text` and `extra` more digits lies in [value·10^extra, (value+1)·10^extra − 1].
+  const maxExtra = value === 0 ? 0 : Math.max(0, String(Math.trunc(high)).length - text.length);
+  for (let extra = 0; extra <= maxExtra; extra += 1) {
+    const from = value * 10 ** extra;
+    const to = (value + 1) * 10 ** extra - 1;
+    if (from <= high && to >= low) return true;
+  }
+  return false;
+}
+
+/** Whether a pasted or dropped text is made of digits only. */
+export function isDigitsText(text: string): boolean {
+  return /^[0-9]+$/.test(text.trim());
 }
 
 function parseNumberAttribute(value: string): number | null {
@@ -70,9 +109,16 @@ function NumberInput({
   endAdornment,
   ref: externalRef,
   disabled,
+  digitsOnly,
+  onChange,
+  onKeyDown,
+  onPaste,
+  onDrop,
   ...props
 }: NumberInputProps) {
   const innerRef = React.useRef<HTMLInputElement>(null);
+  // Last value let through by `digitsOnly`, restored when an impossible one is typed (uncontrolled use).
+  const acceptedRef = React.useRef(String(props.value ?? props.defaultValue ?? ""));
 
   const mergedRef = (node: HTMLInputElement | null) => {
     innerRef.current = node;
@@ -113,6 +159,36 @@ function NumberInput({
         ref={mergedRef}
         data-slot="input"
         disabled={disabled}
+        onChange={(event) => {
+          if (digitsOnly) {
+            const text = event.target.value;
+            if (
+              !canReachRange(
+                text,
+                parseNumberAttribute(String(props.min ?? "")),
+                parseNumberAttribute(String(props.max ?? "")),
+              )
+            ) {
+              // Controlled inputs are reset by React; an uncontrolled one gets its last accepted value back.
+              if (props.value === undefined) event.target.value = acceptedRef.current;
+              return;
+            }
+            acceptedRef.current = text;
+          }
+          onChange?.(event);
+        }}
+        onKeyDown={(event) => {
+          if (digitsOnly && isNonDigitKey(event)) event.preventDefault();
+          onKeyDown?.(event);
+        }}
+        onPaste={(event) => {
+          if (digitsOnly && !isDigitsText(event.clipboardData.getData("text"))) event.preventDefault();
+          onPaste?.(event);
+        }}
+        onDrop={(event) => {
+          if (digitsOnly && !isDigitsText(event.dataTransfer.getData("text"))) event.preventDefault();
+          onDrop?.(event);
+        }}
         className={cn(
           framedInputClassName,
           "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",

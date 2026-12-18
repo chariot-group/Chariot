@@ -23,7 +23,7 @@ import {
 } from '@/common/constants/game-system.constant';
 
 export class CreateCharacterDto {
-  @ApiProperty({ example: 'Aragorn' })
+  @ApiProperty({ example: 'Brannok' })
   @IsString()
   firstname: string;
 

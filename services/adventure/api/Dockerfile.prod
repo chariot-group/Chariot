@@ -53,6 +53,9 @@ RUN addgroup --system --gid 1001 nodejs && \
 COPY --from=prod-deps --chown=nestjs:nodejs /app/node_modules ./node_modules
 COPY --from=builder --chown=nestjs:nodejs /app/dist ./dist
 COPY --from=builder --chown=nestjs:nodejs /app/package.json ./package.json
+# One-off data commands (ruleset import, user scripts): docker exec <container> ruleset-import --dry-run
+COPY --from=builder --chown=nestjs:nodejs --chmod=755 /app/bin ./bin
+ENV PATH="/app/bin:${PATH}"
 
 RUN mkdir -p /app/logger/logs \
  && chown -R nestjs:nodejs /app/logger

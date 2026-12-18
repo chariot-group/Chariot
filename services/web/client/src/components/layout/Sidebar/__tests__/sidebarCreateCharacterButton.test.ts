@@ -2,7 +2,10 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const source = readFileSync(resolve(process.cwd(), "src/components/layout/Sidebar/CharactersWithoutGroupList.tsx"), "utf8");
+const source = readFileSync(
+  resolve(process.cwd(), "src/components/layout/Sidebar/CharactersWithoutGroupList.tsx"),
+  "utf8",
+);
 const button = source.match(/<CreateCharacterDialog>\s*(<button[\s\S]*?<\/button>)/)?.[1] ?? "";
 
 /** @see docs/design.md — create buttons: icon on the left of the label */

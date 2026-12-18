@@ -37,3 +37,21 @@ export {
 } from "@/services/AffiliationService";
 
 export { buildReferralsParams } from "@/services/ReferralService";
+
+export {
+    buildUserDirectoryParams,
+    DEFAULT_USER_DIRECTORY_FILTERS,
+    downloadNewsletterExport,
+    fetchUserDetail,
+    fetchUserDirectory,
+    LOCALE_LABELS,
+    NEWSLETTER_REASON_LABELS,
+    newsletterExportFilename,
+    toggleUserSort,
+    USER_DIRECTORY_PAGE_SIZE,
+    type DirectoryUser,
+    type DirectoryUserDetail,
+    type TriState,
+    type UserDirectoryFilters,
+    type UserSortField,
+} from "@/services/UserDirectoryService";

@@ -3,6 +3,7 @@
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 import AppShellSkeleton from "@/components/layout/AppShellSkeleton";
 import { authenticatedShellLoader } from "@/components/layout/authenticatedShellLoader";
+import { guestShellLoader } from "@/components/layout/guestShellLoader";
 import type { AuthenticatedShellProps } from "@/components/layout/AuthenticatedShell";
 import { useKeycloak } from "@/providers/KeycloakProvider";
 import { reportClientIssue } from "@/logger/reportClientIssue";
@@ -15,17 +16,21 @@ import { reportClientIssue } from "@/logger/reportClientIssue";
  * @see FR-web-first-load-performance (Slow-network authentication round trip, requirement 11)
  */
 export default function AuthenticatedShellGate({ children }: { children: ReactNode }) {
-  const { logout } = useKeycloak();
-  const [Shell, setShell] = useState<ComponentType<AuthenticatedShellProps> | null>(() =>
-    authenticatedShellLoader.getLoaded(),
-  );
+  const { logout, authenticated } = useKeycloak();
+  // Without a session (only reachable on guest routes): the minimal guest frame (FR-character-builder-guest).
+  const loader = authenticated ? authenticatedShellLoader : guestShellLoader;
+  const [Shell, setShell] = useState<ComponentType<AuthenticatedShellProps> | null>(() => loader.getLoaded());
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setShell(() => loader.getLoaded());
+  }, [loader]);
 
   useEffect(() => {
     if (Shell || failed) return;
 
     let cancelled = false;
-    authenticatedShellLoader
+    loader
       .load()
       .then((loaded) => {
         if (!cancelled) setShell(() => loaded);
@@ -39,13 +44,14 @@ export default function AuthenticatedShellGate({ children }: { children: ReactNo
     return () => {
       cancelled = true;
     };
-  }, [Shell, failed]);
+  }, [Shell, failed, loader]);
 
   if (Shell) return <Shell>{children}</Shell>;
 
   return (
     <AppShellSkeleton
-      onLogout={() => void logout()}
+      // Guest frame without a session: nothing to log out of (FR-auth-loading-skeleton, Escape hatch).
+      onLogout={authenticated ? () => void logout() : undefined}
       onRetry={failed ? () => setFailed(false) : undefined}
     />
   );

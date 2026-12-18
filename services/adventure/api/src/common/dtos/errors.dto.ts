@@ -25,4 +25,18 @@ export class ProblemDetailsDto {
   detail?: string;
 
   'invalid-params'?: InvalidParamDto[];
+
+  @ApiProperty({
+    example: 'EMAIL_NOT_VERIFIED',
+    required: false,
+    description: 'Machine-readable error code (RFC 9457 extension member)',
+  })
+  code?: string;
+
+  @ApiProperty({
+    example: 42,
+    required: false,
+    description: 'Seconds to wait before retrying (also sent as Retry-After)',
+  })
+  retryAfterSeconds?: number;
 }

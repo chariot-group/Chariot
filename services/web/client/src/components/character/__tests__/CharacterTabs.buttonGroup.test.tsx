@@ -12,13 +12,18 @@ const messages = {
       magic: "Magic",
       inventory: "Inventory",
       history: "History",
+      companions: "Companions",
       listLabel: "Character sheet tabs",
       containsErrors: "This tab contains invalid fields",
     },
   },
 };
 
-const renderTabs = (activeTab: CharacterTab, tabsWithErrors?: Partial<Record<CharacterTab, boolean>>) =>
+const renderTabs = (
+  activeTab: CharacterTab,
+  tabsWithErrors?: Partial<Record<CharacterTab, boolean>>,
+  tabs?: readonly CharacterTab[],
+) =>
   renderToStaticMarkup(
     <NextIntlClientProvider
       locale="en"
@@ -28,6 +33,7 @@ const renderTabs = (activeTab: CharacterTab, tabsWithErrors?: Partial<Record<Cha
         <CharacterTabs
           activeTab={activeTab}
           tabsWithErrors={tabsWithErrors}
+          tabs={tabs}
         />
       </Tabs>
     </NextIntlClientProvider>,
@@ -45,12 +51,19 @@ describe("CharacterTabs — joined button group", () => {
     expect(list).toContain("rounded-[13px]");
     expect(list).toContain("overflow-hidden");
     expect(list).toContain("border-[0.5px] border-frame");
-    expect(triggerOf(html, "Battle")).toContain("bg-red text-black");
+    expect(triggerOf(html, "Battle")).toContain("bg-red text-on-accent");
     expect(triggerOf(html, "Battle")).not.toContain("text-white");
     expect(triggerOf(html, "Battle")).toContain('aria-selected="true"');
     expect(triggerOf(html, "Magic")).toContain("rounded-none");
     expect(triggerOf(html, "Magic")).toContain("border-l-[0.5px] border-frame");
     expect(triggerOf(html, "Magic")).toContain("bg-transparent");
+  });
+
+  it("edge: the violet Companions tab uses the same text color as every other tab fill", () => {
+    const html = renderTabs("companions", undefined, ["general", "companions"]);
+
+    expect(triggerOf(html, "Companions")).toContain("bg-purple text-on-accent");
+    expect(triggerOf(html, "Companions")).not.toContain("text-primary-foreground");
   });
 
   it("edge: no white outline on click, keyboard focus ring drawn inside the button", () => {
@@ -59,6 +72,21 @@ describe("CharacterTabs — joined button group", () => {
     expect(html).not.toContain("focus:ring-white");
     expect(html).not.toContain("focus:ring ");
     expect(triggerOf(html, "General")).toContain("focus-visible:ring-inset");
+  });
+
+  it("edge: the focus ring is hidden after a pointer interaction, the divider keeps its color", () => {
+    const html = renderTabs("general");
+
+    expect(triggerOf(html, "General")).toContain("[[data-input-modality=pointer]_&amp;]:focus-visible:ring-0");
+    expect(triggerOf(html, "General")).toContain("focus-visible:border-frame");
+    expect(triggerOf(html, "General")).not.toContain("focus-visible:border-ring");
+  });
+
+  it("failure guard: an invalid tab keeps its error ring after a click", () => {
+    const html = renderTabs("general", { magic: true });
+
+    expect(triggerOf(html, "Magic")).toContain("ring-red/80");
+    expect(triggerOf(html, "Magic")).not.toContain("focus-visible:ring-0");
   });
 
   it("edge: on narrow screens the rounded frame scrolls with the tabs, without a visible scrollbar", () => {

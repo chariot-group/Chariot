@@ -1,5 +1,5 @@
 # Makefile principal pour gérer tous les microservices
-.PHONY: help up down restart logs ps clean build test test-watch test-cov test-e2e e2e e2e-install e2e-perf web-prod-local web-dev-local e2e-ui e2e-report deploy pull deploy-prod deploy-integ stripe-login stripe-listen stripe-trigger-checkout lint lint-status lint-adventure lint-gateway lint-session lint-payment lint-media lint-web lint-admin lint-fix lint-fix-adventure lint-fix-gateway lint-fix-session lint-fix-payment lint-fix-media lint-fix-web lint-fix-admin
+.PHONY: help up down restart logs ps clean build test test-watch test-cov test-e2e e2e e2e-install e2e-perf web-prod-local web-dev-local e2e-ui e2e-report deploy pull deploy-prod deploy-integ stripe-login stripe-listen stripe-trigger-checkout lint lint-status lint-adventure lint-gateway lint-session lint-payment lint-media lint-web lint-admin lint-fix lint-fix-adventure lint-fix-gateway lint-fix-session lint-fix-payment lint-fix-media lint-fix-web lint-fix-admin ruleset-import users-names-cleanup users-email-verification-reset
 
 # Configuration
 SERVICES_DIR := services
@@ -433,14 +433,30 @@ seed-clean: ## Lance le seeder avec nettoyage pour adventure
 	@echo "$(YELLOW)Nettoyage et exécution du seeder pour adventure...$(NC)"
 	@cd $(SERVICES_DIR)/adventure && docker compose -f compose.$(ENV).yml exec chariot-adventure npm run seed:clean
 	@echo "$(GREEN)✓ Base de données nettoyée et seeder exécuté$(NC)"
+# --- Scripts de données adventure ---
+# En dev, le conteneur exécute les sources (ts-node) ; en integ/prod, l'image ne contient que dist/ (ni npm ni ts-node).
+adventure_script = $(if $(filter dev,$(ENV)),npm run $(1) --,node dist/$(2).js)
+ADVENTURE_EXEC = cd $(SERVICES_DIR)/adventure && docker compose -f compose.$(ENV).yml exec chariot-adventure
+
+ruleset-import: ## Importe les rulesets (ENV=dev|integ|prod, ARGS="--dry-run" ou "--key=dnd5e-2014")
+	@$(ADVENTURE_EXEC) $(call adventure_script,ruleset:import,seeder/rulesets/import-rulesets) $(ARGS)
+
+users-names-cleanup: ## Régularise les noms Keycloak (dry run ; ARGS=--apply) et copie le rapport CSV (données personnelles) ici
+	@$(ADVENTURE_EXEC) $(call adventure_script,users:names-cleanup,scripts/user-names-cleanup/run-user-names-cleanup) --out /tmp/user-names-report.csv $(ARGS)
+	@cd $(SERVICES_DIR)/adventure && docker compose -f compose.$(ENV).yml cp chariot-adventure:/tmp/user-names-report.csv $(CURDIR)/user-names-report-$(ENV).csv
+	@echo "$(YELLOW)Rapport : user-names-report-$(ENV).csv (données personnelles, à supprimer après usage)$(NC)"
+
+users-email-verification-reset: ## Réinitialise la vérification d'e-mail (dry run ; ARGS=--apply)
+	@$(ADVENTURE_EXEC) $(call adventure_script,users:email-verification-reset,scripts/email-verification-reset/run-email-verification-reset) $(ARGS)
+
 # --- Scénarios E2E navigateur (Playwright, tools/e2e) ---
 E2E_DIR := tools/e2e
 
-e2e-install: ## Installe Playwright + Chromium pour les scénarios E2E
-	@cd $(E2E_DIR) && npm ci && npx playwright install chromium
+e2e-install: ## Installe Playwright + Chromium, Firefox et WebKit pour les scénarios E2E
+	@cd $(E2E_DIR) && npm ci && npx playwright install chromium firefox webkit
 
-e2e: ## Lance les scénarios E2E (FILTER=texte pour filtrer, ex. FILTER=session)
-	@cd $(E2E_DIR) && npx playwright test $(if $(FILTER),--grep "$(FILTER)",)
+e2e: ## Lance les scénarios E2E sur ordinateur/mobile × Chrome/Firefox/Safari (FILTER=texte, DEVICE=desktop|mobile, BROWSER=chrome|firefox|safari, WORKERS=4, ARTIFACTS=all, STRIPE_WEBHOOK=1)
+	@cd $(E2E_DIR) && $(if $(WORKERS),E2E_WORKERS=$(WORKERS) ,)$(if $(ARTIFACTS),E2E_ARTIFACTS=$(ARTIFACTS) ,)$(if $(STRIPE_WEBHOOK),E2E_STRIPE_WEBHOOK=$(STRIPE_WEBHOOK) ,)npx playwright test $(if $(DEVICE)$(BROWSER),--project="$(or $(DEVICE),*)-$(or $(BROWSER),*)",) $(if $(FILTER),--grep "$(FILTER)",)
 
 e2e-perf: ## Mesure l'aller-retour SSO en 3G simulée (PERF_RUNS, PERF_LABEL, PERF_LATENCY_MS, PERF_DOWN_KBPS)
 	@cd $(E2E_DIR) && E2E_PERF=1 npx playwright test --project=perf

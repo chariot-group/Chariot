@@ -11,6 +11,7 @@ import {
 } from "@/components/character/tabContents/battle/shared/battleBentoLayout";
 import AbilitiesSection from "@/components/character/tabContents/shared/AbilitiesSection";
 import NpcStatistics from "@/components/character/tabContents/shared/NpcStatistics";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface Props {
   npc: NPC;
@@ -38,6 +39,12 @@ const NPCBattleTabContent = ({ npc, accentColor, onCharacterUpdate }: Props) => 
       <GeneralSectionCard
         headingId={savingThrowsHeadingId}
         title={t("savingThrows")}
+        titleHelp={
+          <CharacterFieldHelp
+            field="savingThrows"
+            label={t("savingThrows")}
+          />
+        }
         accentColor={accentColor}
         className={SLOTS.savingThrows}>
         <div
@@ -64,6 +71,12 @@ const NPCBattleTabContent = ({ npc, accentColor, onCharacterUpdate }: Props) => 
 
       <ActionSection
         title={t("actions")}
+        titleHelp={
+          <CharacterFieldHelp
+            field="actionsList"
+            label={t("actions")}
+          />
+        }
         actions={npc.actions.standard}
         accentColor={accentColor}
         className={SLOTS.actions}
@@ -71,6 +84,12 @@ const NPCBattleTabContent = ({ npc, accentColor, onCharacterUpdate }: Props) => 
       />
       <ActionSection
         title={t("legendaryActions")}
+        titleHelp={
+          <CharacterFieldHelp
+            field="legendaryActions"
+            label={t("legendaryActions")}
+          />
+        }
         actions={npc.actions.legendary}
         accentColor={accentColor}
         className={SLOTS.actions}
@@ -78,6 +97,12 @@ const NPCBattleTabContent = ({ npc, accentColor, onCharacterUpdate }: Props) => 
       />
       <ActionSection
         title={t("lairActions")}
+        titleHelp={
+          <CharacterFieldHelp
+            field="lairActions"
+            label={t("lairActions")}
+          />
+        }
         actions={npc.actions.lair}
         accentColor={accentColor}
         className={SLOTS.actions}
@@ -88,6 +113,12 @@ const NPCBattleTabContent = ({ npc, accentColor, onCharacterUpdate }: Props) => 
         abilities={npc.abilities}
         accentColor={accentColor}
         title={t("abilitiesAndTraits")}
+        titleHelp={
+          <CharacterFieldHelp
+            field="abilitiesAndTraits"
+            label={t("abilitiesAndTraits")}
+          />
+        }
         headingId={abilitiesHeadingId}
         className={`gap-3 ${SLOTS.abilities}`}
         boundedList

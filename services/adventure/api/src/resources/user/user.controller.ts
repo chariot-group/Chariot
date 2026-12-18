@@ -15,6 +15,7 @@ import {
 } from '@nestjs/common';
 import { InternalGuard } from '@/common/guards/internal.guard';
 import { Public } from '@/common/decorators/public.decorator';
+import { AllowUnverifiedEmail } from '@/common/decorators/allow-unverified-email.decorator';
 import {
   ApiExtraModels,
   ApiOperation,
@@ -27,9 +28,12 @@ import { UserService } from '@/resources/user/user.service';
 import { UserInfoDto } from '@/resources/user/dto/sub/user-info.dto';
 import { PublicUserInfoDto } from '@/resources/user/dto/sub/public-user-info.dto';
 import { UpdateUserProfileDto } from '@/resources/user/dto/update-user-profile.dto';
+import { UpdateNewsletterDto } from '@/resources/user/dto/update-newsletter.dto';
+import { NewsletterService } from '@/resources/user/newsletter.service';
 import { IResponse } from '@/common/dtos/reponse.dto';
 import { ChangePasswordDto } from '@/resources/user/dto/change-password.dto';
 import { AddHistoryDto } from '@/resources/user/dto/add-history.dto';
+import { AddTokensInternalDto } from '@/resources/user/dto/add-tokens-internal.dto';
 import { SessionAccessService } from '@/common/session/session-access.service';
 
 @ApiExtraModels(
@@ -38,6 +42,7 @@ import { SessionAccessService } from '@/common/session/session-access.service';
   PublicUserInfoDto,
   ChangePasswordDto,
   UpdateUserProfileDto,
+  UpdateNewsletterDto,
   AddHistoryDto,
 )
 @ApiTags('User')
@@ -45,10 +50,12 @@ import { SessionAccessService } from '@/common/session/session-access.service';
 export class UserController {
   constructor(
     private readonly userService: UserService,
+    private readonly newsletterService: NewsletterService,
     private readonly sessionAccessService: SessionAccessService,
   ) {}
 
   @Get('me')
+  @AllowUnverifiedEmail()
   @ApiOperation({ summary: 'Get current authenticated user information' })
   @ApiResponse({
     description: 'User information retrieved successfully',
@@ -70,7 +77,11 @@ export class UserController {
     description: 'User not authenticated',
   })
   async findOne(@Req() request) {
-    return this.userService.findOne(request.user.keycloakId);
+    // Site language of the page, for a verification mail sent on first connection
+    return this.userService.findOne(
+      request.user.keycloakId,
+      request.headers?.['accept-language'],
+    );
   }
 
   @Get(':id')
@@ -211,7 +222,37 @@ export class UserController {
     return this.userService.addHistory(request.user.keycloakId, addHistoryDto);
   }
 
+  @Post('me/verification-email')
+  @AllowUnverifiedEmail()
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary:
+      'Send the e-mail address verification link to the current user (FR-user-email-verification)',
+  })
+  @ApiResponse({
+    status: 200,
+    description:
+      'E-mail sent, or nothing to do when the address is already verified',
+  })
+  @ApiResponse({
+    status: 429,
+    description:
+      'Cooldown: a verification e-mail was sent less than 60 seconds ago (code VERIFICATION_EMAIL_COOLDOWN, retryAfterSeconds)',
+  })
+  @ApiResponse({
+    status: 503,
+    description:
+      'The e-mail could not be sent (code VERIFICATION_EMAIL_FAILED)',
+  })
+  async sendVerificationEmail(@Req() request) {
+    return this.userService.sendVerificationEmail(
+      request.user.keycloakId,
+      request.headers?.['accept-language'],
+    );
+  }
+
   @Put('me')
+  @AllowUnverifiedEmail()
   @ApiOperation({ summary: 'Update current authenticated user profile' })
   @ApiResponse({
     status: 200,
@@ -252,7 +293,47 @@ export class UserController {
     return this.userService.updateUser(
       request.user.keycloakId,
       updateUserProfileDto,
+      request.headers?.['accept-language'],
     );
+  }
+
+  @Put('me/newsletter')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary:
+      'Subscribe to or unsubscribe from the newsletter, with optional opt-out reasons (FR-profile-gdpr)',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Subscription updated; returns the user information',
+    schema: {
+      allOf: [
+        { $ref: getSchemaPath(IResponse) },
+        { properties: { data: { $ref: getSchemaPath(UserInfoDto) } } },
+      ],
+    },
+  })
+  @ApiResponse({
+    status: 400,
+    description:
+      'Unknown reason, « other » without comment, comment without « other », or reasons on opt-in',
+  })
+  @ApiResponse({ status: 500, description: 'Keycloak or database failure' })
+  async updateNewsletter(@Req() request, @Body() body: UpdateNewsletterDto) {
+    return this.newsletterService.updateSubscription(
+      request.user.keycloakId,
+      body,
+    );
+  }
+
+  @Get('me/newsletter/feedback')
+  @ApiOperation({
+    summary:
+      'Newsletter opt-out reasons given by the current user, newest first (profile export)',
+  })
+  @ApiResponse({ status: 200, description: 'Feedback entries' })
+  async findNewsletterFeedback(@Req() request) {
+    return this.newsletterService.findFeedback(request.user.keycloakId);
   }
 
   @Get('internal/:userId/balance')
@@ -282,10 +363,15 @@ export class UserController {
   })
   @ApiResponse({ status: 200, description: 'Tokens added successfully' })
   @ApiResponse({
+    status: 400,
+    description:
+      'Invalid body – userId required, amount strictly positive integer',
+  })
+  @ApiResponse({
     status: 403,
     description: 'Forbidden – invalid internal secret',
   })
-  async addTokensInternal(@Body() body: { userId: string; amount: number }) {
+  async addTokensInternal(@Body() body: AddTokensInternalDto) {
     await this.userService.addTokens(body.userId, body.amount);
     return { message: `Added ${body.amount} tokens to user ${body.userId}` };
   }

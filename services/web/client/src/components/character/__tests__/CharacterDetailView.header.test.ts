@@ -80,11 +80,12 @@ describe("Character avatar in General tab", () => {
     expect(source).toMatch(/generalTabAvatar =[\s\S]*<MediaAvatarUpload[\s\S]*deferUpload[\s\S]*<MediaAvatar\b/);
   });
 
-  it("failure: creation form shows no avatar (character does not exist yet)", () => {
+  it("failure: creation form shows no avatar (character does not exist yet), except a photo handed by the builder", () => {
     const source = readSource(formViewPath);
 
-    expect(source).not.toContain("generalAvatar");
-    expect(source).not.toContain("MediaAvatar");
+    // Only the builder photo block (FR-ruleset-character-builder — End of the builder, Photo), deferred upload.
+    expect(source).toMatch(/generalAvatar=\{\s*hasBuilderPhotoBlock \? \(\s*<MediaAvatarUpload[\s\S]*deferUpload[\s\S]*\) : undefined/);
+    expect(source).not.toMatch(/<MediaAvatar\b(?!Upload)/);
   });
 
   it("failure: hides sheet avatar requirements on mobile so the column stays avatar-sized", () => {

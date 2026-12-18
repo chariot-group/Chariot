@@ -15,9 +15,13 @@ import {
   formatActionDamage,
   normalizeUsageType,
 } from "@/components/character/tabContents/battle/shared/actionSummary";
+import type { ReactNode } from "react";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface ActionSectionProps {
   title: string;
+  /** Help button after the list title (FR-character-field-help). */
+  titleHelp?: ReactNode;
   actions: Action[];
   accentColor: string;
   /** Layout classes of the section (bento slot). @see FR-character-battle-bento-layout */
@@ -31,7 +35,14 @@ interface ActionSectionProps {
  * @see FR-character-list-card
  * @see FR-character-detail-view: heading stays visible when the list is empty
  */
-const ActionSection = ({ title, actions, accentColor, className, boundedList = false }: ActionSectionProps) => {
+const ActionSection = ({
+  title,
+  titleHelp,
+  actions,
+  accentColor,
+  className,
+  boundedList = false,
+}: ActionSectionProps) => {
   const t = useTranslations("characterDetail.battle");
   const { convertRange } = useDistanceUnit();
   const sectionId = useId();
@@ -125,6 +136,7 @@ const ActionSection = ({ title, actions, accentColor, className, boundedList = f
     <ListCard
       headingId={headingId}
       title={title}
+      titleHelp={titleHelp}
       count={displayedActions.length}
       accentColor={accentColor}
       className={className}
@@ -152,9 +164,9 @@ const ActionSection = ({ title, actions, accentColor, className, boundedList = f
           const damage = formatActionDamage(action.damage);
           const range = action.range ? convertRange(action.range) : null;
           const details = [
-            { label: t("attackDC"), value: attack },
-            { label: t("damageType"), value: damage },
-            { label: t("range"), value: range },
+            { label: t("attackDC"), value: attack, help: "actionAttack" as const },
+            { label: t("damageType"), value: damage, help: "actionDamage" as const },
+            { label: t("range"), value: range, help: "actionRange" as const },
           ].filter((detail) => detail.value);
 
           return (
@@ -174,7 +186,13 @@ const ActionSection = ({ title, actions, accentColor, className, boundedList = f
                     <div
                       key={detail.label}
                       className="min-w-0">
-                      <dt className={cn("inline font-semibold", accentColor)}>{detail.label}</dt>{" "}
+                      <dt className={cn("inline font-semibold", accentColor)}>
+                        {detail.label}{" "}
+                        <CharacterFieldHelp
+                          field={detail.help}
+                          label={detail.label}
+                        />
+                      </dt>{" "}
                       <dd className="inline wrap-break-word">{detail.value}</dd>
                     </div>
                   ))}

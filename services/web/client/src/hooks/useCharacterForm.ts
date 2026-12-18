@@ -74,9 +74,15 @@ interface UseCharacterFormProps<TFormValues extends FieldValues = FieldValues> {
     /** Valeurs par défaut pour la création */
     defaultValues?: Partial<TFormValues>;
     /** Callback après succès de sauvegarde */
-    onSuccess?: (data: Player | NPC) => void;
+    /** May return a promise (e.g. the builder photo uploaded after creation): creation waits for it. */
+    onSuccess?: (data: Player | NPC) => void | Promise<void>;
     /** Code session (query) — requis pour la sauvegarde en tant que MJ sur la fiche d’un joueur */
     sessionCode?: string | null;
+    /**
+     * Creation call replacing `CharacterService.createCharacter` (e.g. saving a guest sheet to the account,
+     * FR-character-builder-guest). Its error message is shown as is.
+     */
+    createCharacter?: (type: CharacterType, data: unknown) => Promise<Player | NPC>;
 }
 
 /**
@@ -164,6 +170,7 @@ export function useCharacterForm<TFormValues extends FieldValues = FieldValues>(
     defaultValues = {} as Partial<TFormValues>,
     onSuccess,
     sessionCode,
+    createCharacter,
 }: UseCharacterFormProps<TFormValues>): UseCharacterFormReturn<TFormValues> {
     // États
     const [isSaving, setIsSaving] = useState(false);
@@ -318,14 +325,16 @@ export function useCharacterForm<TFormValues extends FieldValues = FieldValues>(
             // Transformer les données avec le schéma Zod (convertit les strings numériques en numbers)
             const parsedData = await resolvedSchema.parseAsync(sanitizedData);
 
-            const createdCharacter = await CharacterService.createCharacter(type, parsedData);
+            const createdCharacter = createCharacter
+                ? await createCharacter(type, parsedData)
+                : await CharacterService.createCharacter(type, parsedData);
 
             toast.success(t('createSuccess'));
             setSuccess(true);
             setIsEditing(false);
 
             if (onSuccess) {
-                onSuccess(createdCharacter);
+                await onSuccess(createdCharacter);
             }
 
             // Réinitialiser le formulaire avec les données créées

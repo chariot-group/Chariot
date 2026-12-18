@@ -67,7 +67,7 @@
     "deleteGroupDialogDescription": "Are you sure you want to delete this group? This action cannot be undone.",
     "deleteCharacterDialogTitle": "Delete character",
     "deleteCharacterDialogDescription": "Are you sure you want to delete this character? This action cannot be undone.",
-    "deletePlayerSuccess": "{name} deleted successfully.",
+    "deleteCharacterSuccess": "{name} deleted successfully.",
     "deletePlayerWithCompanionsTitle": "Delete this character",
     "deletePlayerWithCompanionsDescription": "This character has linked companions. They remain in your library unless you delete them with the character.",
     "deletePlayerWithCompanionsListLabel": "Linked companions",
@@ -96,11 +96,13 @@
     "moveCharacterDialogTitle": "Move character",
     "moveCharacterDialogDescription": "Choose the destination group for {name}.",
     "moveCharacterSelectGroup": "Destination group",
-    "moveCharacterSearchGroupPlaceholder": "Search groups by name",
-    "moveCharacterNoSearchResult": "No group found.",
+    "moveCharacterSelectGroupPlaceholder": "Choose a group",
     "moveCharacterArchivedGroupBadge": "Archived",
     "moveCharacterConfirm": "Move",
-    "moveCharacterNoTargetGroups": "No other group available.",
+    "moveCharacterCreateGroupOption": "Create a group",
+    "moveCharacterNewGroupName": "New group name",
+    "moveCharacterFailed": "Moving the character failed.",
+    "moveCharacterNoTargetGroups": "No other group in this campaign: create one to move the character into it.",
     "launchSession": "Launch Session",
     "initBattle": "Initialize Battle",
     "startBattle": "Start Battle",
@@ -177,15 +179,19 @@
     "createCharacter": "Create a character",
     "createCharacterDialogTitle": "Create a character",
     "createCharacterDialogDescription": "Add a character to this group.",
-    "createCharacterPlayerAriaLabel": "Create a player character manually",
-    "createCharacterNpcAriaLabel": "Create an NPC manually",
+    "createCharacterPlayerAriaLabel": "Create a player character on a blank sheet",
+    "createCharacterNpcAriaLabel": "Create an NPC on a blank sheet",
+    "createCharacterBuilder": "PC with the assistant",
+    "createCharacterBuilderAriaLabel": "Create a player character step by step with the assistant (recommended)",
+    "createCharacterBuilderDescription": "Step by step, for player characters",
+    "createCharacterBuilderRecommended": "Recommended",
     "createCharacterDialogOrSeparator": "or",
     "createCharacterLibrarySectionTitle": "Community library",
     "createCharacterLibrarySectionDescription": "Import a monster or NPC from the community library. The sheet is pre-filled.",
     "createCharacterLibraryBrowse": "Browse the library",
     "createCharacterLibraryBrowseAriaLabel": "Import an NPC from the community library",
-    "playerCharacter": "Player character",
-    "npcCharacter": "NPC",
+    "playerCharacter": "PC – blank sheet",
+    "npcCharacter": "NPC – blank sheet",
     "npcCodexCharacter": "Community library",
     "gmSpaceAbbr": "GM",
     "playerSpaceShort": "Player",
@@ -235,7 +241,98 @@
     "longRestGroupDialogDescription": "{players, plural, =0 {No PCs} one {1 PC} other {# PCs}} and {npcs, plural, =0 {no NPCs} one {1 NPC} other {# NPCs}} recover their HP, abilities and spell slots. Characters you cannot edit are skipped.",
     "longRestGroupConfirm": "Take the long rest",
     "longRestGroupSuccess": "{count, plural, =0 {No character rested} one {1 character rested} other {# characters rested}}",
-    "longRestGroupSkipped": "{count, plural, one {1 skipped} other {# skipped}}"
+    "longRestGroupSkipped": "{count, plural, one {1 skipped} other {# skipped}}",
+    "encounterBuilder": {
+      "openLabel": "Encounter builder",
+      "title": "Encounter builder",
+      "description": "Describe the fight: Chariot computes an XP budget, suggests fitting monsters from the community library, then creates the group with these NPCs.",
+      "steps": {
+        "players": {
+          "label": "Players"
+        },
+        "difficulty": {
+          "label": "Difficulty",
+          "help": "The higher the difficulty, the larger the XP budget."
+        },
+        "opponents": {
+          "label": "Opponents",
+          "help": "How many opponents, and how important? Add a tier to get minions and a boss, then lieutenants."
+        },
+        "monsters": {
+          "label": "Monsters",
+          "help": "For each slot, pick a community library monster in the right challenge rating range."
+        },
+        "group": {
+          "label": "Group",
+          "help": "Name the group, check the encounter, then create the group."
+        }
+      },
+      "playerCountLabel": "Number of PCs",
+      "sameLevelLabel": "Same level for all",
+      "sharedLevelLabel": "PC level",
+      "playerLevelLabel": "Player {letter}",
+      "difficulty": {
+        "low": {
+          "label": "Low",
+          "description": "A warm-up that tests the party without putting it at risk. The PCs take little damage and keep almost all their resources."
+        },
+        "moderate": {
+          "label": "Moderate",
+          "description": "A real fight that calls for tactics. The party will spend resources (spells, hit points) and a PC may be in trouble."
+        },
+        "high": {
+          "label": "High",
+          "description": "A dangerous clash that can go wrong. Resources melt away, one or more PCs may fall and retreat stays an option."
+        }
+      },
+      "tier": {
+        "adversary": "Opponents",
+        "minion": "Minions",
+        "lieutenant": "Lieutenants",
+        "boss": "Bosses"
+      },
+      "addTier": "Add a tier",
+      "removeTier": "Remove a tier",
+      "budgetTotal": "Budget: {xp} XP",
+      "budgetTier": "{tier} ×{count} · {xp} XP each · challenge rating {minCr} to {maxCr}",
+      "budgetUnavailable": "Fill in the fields to compute the budget.",
+      "loadingOptions": "Searching the community library for monsters…",
+      "optionsError": "Could not reach the community library.",
+      "retry": "Retry",
+      "noOptions": "No community library monster in this challenge rating range. Go back to the Opponents step to change the composition.",
+      "tierSlotsHeading": "{tier} ×{count} · challenge rating {minCr} to {maxCr}",
+      "slotLabel": "{tier} {index}",
+      "slotPlaceholder": "Pick a monster",
+      "slotSearchPlaceholder": "Search a monster",
+      "slotEmpty": "No monster found",
+      "unknownMonster": "Unnamed monster",
+      "crOption": "Challenge rating {cr}",
+      "previous": "Previous",
+      "next": "Next",
+      "create": "Create a group",
+      "createError": "The encounter could not be created. Try again.",
+      "partialFailure": "The group was created, but {count, plural, one {# NPC could not be created} other {# NPCs could not be created}}.",
+      "errors": {
+        "playerCount": "Enter between {min} and {max} PCs.",
+        "playerLevel": "Each level must be between {min} and {max}.",
+        "tierCount": "Enter between {min} and {max} opponents."
+      },
+      "levelsLegend": "Level of each PC",
+      "tiersLegend": "Number of opponents",
+      "closeConfirmTitle": "Leave the encounter builder?",
+      "closeConfirmDescription": "What you entered will be lost.",
+      "closeConfirmAction": "Leave",
+      "closeConfirmCancel": "Continue",
+      "tierSingular": {
+        "adversary": "Opponent",
+        "minion": "Minion",
+        "lieutenant": "Lieutenant",
+        "boss": "Boss"
+      },
+      "summaryHeading": "Encounter · {xp} XP",
+      "beta": "Beta",
+      "difficultyNote": "Difficulty is only a guide: the party's tactics, the dice and the terrain can make an easy encounter grueling, or settle a hard one faster than expected."
+    }
   },
   "initTracker": {
     "noCharacters": "No characters",
@@ -244,13 +341,13 @@
     "initBattleLoadingGroups": "Loading groups...",
     "initBattleNoGroupSelected": "No group selected.",
     "initBattleSearchAndSelectGroups": "Search and select groups",
-    "initBattleSearchGroupPlaceholder": "Search groups by name",
+    "initBattleSelectGroupsPlaceholder": "Choose groups",
     "initBattleSelectAllGroups": "Select all",
     "initBattleDeselectAllGroups": "Deselect all",
     "initBattleShowAllOpponents": "Show all opponents",
     "initBattleAllowPlayerInitiativeInput": "Let players enter their initiative",
     "initBattleSettings": "Settings",
-    "initBattleNoSearchResult": "No groups found.",
+    "initBattleNoGroupOptions": "No group available.",
     "initBattleGroupStats": "Members: {members}",
     "initBattleNpcCrLabel": "CR",
     "initBattleNpcAvgCr": "Avg NPC CR: {cr}",
@@ -272,7 +369,7 @@
       "addCombatantsConfirm": "Add selection",
       "addCombatantsNoEligible": "All characters from active groups are already in the initiative order.",
       "addCombatantsNoGroupSelected": "Select at least one group.",
-      "addCombatantsSearchGroupPlaceholder": "Search for a group…",
+      "addCombatantsSelectGroupsPlaceholder": "Choose groups",
       "addCombatantsSelectAllGroups": "Select all",
       "addCombatantsAllInCombat": "Everyone in this group is already in combat.",
       "addCombatantsInitiative": "Init.",
@@ -413,13 +510,10 @@
         "emptySelection": "Select at least one character before configuring grouped display.",
         "configure": "Configure",
         "configureShort": "Set",
+        "accept": "Accept",
         "leaveInitiative": "Leave initiative for selection"
       },
       "yourTurn": "It's your turn!",
-      "notYourTurn": "{name}'s turn",
-      "expandStats": "Show stats for {name}",
-      "collapseStats": "Hide stats for {name}",
-      "noVisibleStats": "No visible stats",
       "roundIndicator": "Round {round}",
       "startCombat": "Start combat",
       "cancelCombat": "Cancel combat",
@@ -428,6 +522,7 @@
       "cancelCombatConfirmAction": "Cancel combat",
       "cancelCombatCancelAction": "Keep preparing",
       "endCombat": "End combat",
+      "endCombatShort": "End",
       "endCombatConfirmTitle": "Leave combat?",
       "endCombatConfirmDescription": "If you confirm, everyone will return to their character sheet and combat progress will no longer be available.",
       "endCombatConfirmAction": "Leave combat",
@@ -436,6 +531,8 @@
       "newlyCombatantRevealed": "is now visible in combat",
       "previousTurn": "Previous",
       "nextTurn": "Next",
+      "turnNavigation": "Turn navigation",
+      "rowsRegion": "Combatants",
       "previousTurnHintAvailable": "No action recorded this turn — you can undo the turn advance.",
       "previousTurnHintLocked": "An action was performed.",
       "previousTurnHintNoPrevious": "No previous turn.",
@@ -525,9 +622,8 @@
     }
   },
   "multiSelect": {
-    "searchPlaceholder": "Search",
+    "placeholder": "Choose",
     "emptyText": "No matching results.",
-    "removeOption": "Remove {label}",
     "selectedCount": "{count, plural, one {# group selected.} other {# groups selected.}}"
   },
   "common": {
@@ -711,6 +807,13 @@
       "en": "🇬🇧 English",
       "es": "🇪🇸 Spanish"
     },
+    "themePreference": "Theme",
+    "themePreferenceAria": "Application theme",
+    "themes": {
+      "dark": "Dark",
+      "light": "Light",
+      "system": "System"
+    },
     "measurementUnitPreference": "Measurement units",
     "measurementUnitPreferenceAria": "Preferred measurement units",
     "measurementUnits": {
@@ -743,6 +846,38 @@
       "updateProfile": "Update profile",
       "cancelUpdate": "Cancel",
       "formLabel": "Profile update form"
+    },
+    "newsletter": {
+      "sectionLabel": "E-mails",
+      "switchLabel": "Receive the newsletter",
+      "subscribedToast": "You are subscribed to the newsletter.",
+      "unsubscribedToast": "You are unsubscribed from the newsletter.",
+      "errorToast": "Your newsletter subscription could not be updated. Please try again.",
+      "unsubscribeTitle": "Unsubscribe from the newsletter?",
+      "unsubscribeDescription": "You will no longer receive the Chariot newsletter. You can subscribe again at any time from your profile.",
+      "reasonsLegend": "Why?",
+      "reasonsHint": "Choose at least one reason.",
+      "reasons": {
+        "too-many-emails": "I get too many e-mails",
+        "not-relevant": "The content is not relevant to me",
+        "never-subscribed": "I never signed up",
+        "no-longer-using": "I no longer use Chariot",
+        "other": "Other (please specify)"
+      },
+      "otherLabel": "Tell us why",
+      "errors": {
+        "reasonRequired": "Choose at least one reason.",
+        "otherRequired": "Tell us why or untick « Other ».",
+        "otherTooLong": "{max} characters maximum."
+      },
+      "cancel": "Cancel",
+      "confirmUnsubscribe": "Unsubscribe"
+    },
+    "fieldHelp": {
+      "sectionLabel": "Character sheet",
+      "switchLabel": "Show field help",
+      "hint": "A \"?\" button next to each sheet field explains what it is for and its rules.",
+      "errorToast": "Could not save the preference. Please try again."
     },
     "referral": {
       "yourCode": "Referral link",
@@ -839,7 +974,9 @@
   "characterCreate": {
     "cancel": "Cancel",
     "create": "Create",
-    "saving": "Creating..."
+    "saving": "Creating...",
+    "photoAlt": "Character photo",
+    "photoUploadError": "Character created, but its photo could not be saved. You can add it from the sheet."
   },
   "characterForm": {
     "createSuccess": "Character created successfully",
@@ -880,6 +1017,7 @@
       "url": "Invalid url",
       "uuid": "Invalid uuid"
     },
+    "personName": "Letters, spaces, apostrophes and hyphens only (1 to 50 characters)",
     "notMultipleOf": "Number must be a multiple of {multipleOf}",
     "abilityCounterOrder": "Current uses cannot exceed the maximum.",
     "classLevelTotalsVsGlobalHitDice": "Total class levels ({total}) exceed the character’s global level ({global}). Fix class levels or the global level — the error appears on remaining hit dice.",
@@ -890,13 +1028,14 @@
   "characterDetail": {
     "loadingSheet": "Loading character sheet…",
     "editCharacter": "Edit character",
+    "editCharacterShort": "Edit",
     "exportPdf": "Export as PDF",
+    "exportPdfShort": "Export",
     "pdfExport": {
       "appName": "Chariot",
       "pageOf": "Page {page} / {total}",
       "playerName": "Player name",
-      "classAndLevel": "Class & level",
-      "speed": "Speed",
+      "speedShort": "Speed",
       "armorClass": "AC",
       "initiativeShort": "Init.",
       "languages": "Languages",
@@ -922,7 +1061,7 @@
       "cantripSingular": "Cantrip",
       "preparedSpells": "Spells prepared each day",
       "spellSlots": "Spell slots",
-      "spellDescriptionContinuation": "Description (continued)",
+      "hitDiceRemaining": "Dice remaining",
       "age": "Age",
       "height": "Height",
       "weight": "Weight",
@@ -946,7 +1085,9 @@
       "npcComingSoonAria": "Export character sheet as PDF — coming soon for NPCs",
       "cancel": "Cancel",
       "success": "Sheet exported as PDF.",
-      "error": "Could not export sheet as PDF."
+      "error": "Could not export sheet as PDF.",
+      "guestStoreError": "The sheet could not be saved, no PDF was created. Try again.",
+      "retry": "Try again"
     },
     "classLevelShort": "{className} Lvl {level}",
     "saveChanges": "Save changes",
@@ -1035,8 +1176,6 @@
       "spellDamage": "Damage",
       "spellHealing": "Healing",
       "bonus": "Bonus",
-      "diceHelpLabel": "Dice notation help",
-      "diceHelp": "3d8 = 3 eight-sided dice · +2 = flat bonus added to the roll",
       "diceSuggestionsLabel": "Dice suggestions",
       "diceFormula": "Dice",
       "invalidDiceFormula": "Invalid dice formula (e.g. 8d6+2, dice d4 to d20 or d100).",
@@ -1356,7 +1495,6 @@
         "abilityDetails": "Ability details",
         "abilityDescription": "Description of",
         "characteristics": "Characteristics",
-        "masteryLevelIcon": "Mastery level {level}",
         "enableHalfProficiency": "Half proficiency",
         "enableExpertise": "Expertise",
         "noLanguages": "No languages set",
@@ -1453,12 +1591,7 @@
             "Net",
             "Blowgun"
           ],
-          "armors": [
-            "Light Armor",
-            "Medium Armor",
-            "Heavy Armor",
-            "Shields"
-          ],
+          "armors": ["Light Armor", "Medium Armor", "Heavy Armor", "Shields"],
           "backgrounds": [
             "Acolyte",
             "Charlatan",
@@ -1787,12 +1920,14 @@
         "removeFromSelection": "Remove from selection",
         "queuedInSelection": "In selection",
         "addSelection": "Add selection ({count})",
+        "queueQuantity": "Quantity of {name}",
         "selectionCount": "{count, plural, one {# character selected} other {# characters selected}}",
         "selectionDetailsList": "Selected characters",
         "removeEntryFromSelection": "Remove {name} from selection",
         "unknownEntry": "Unnamed character",
         "batchCreateSuccess": "{count, plural, one {# character created} other {# characters created}}",
         "batchCreateError": "Could not create all selected characters",
+        "batchCreatePartialError": "{count, plural, one {# character could not be created} other {# characters could not be created}}",
         "cancel": "Cancel",
         "loadMore": "Load more",
         "error": "Error while searching",
@@ -1848,6 +1983,256 @@
         "casting": "Casting",
         "effects": "Effects",
         "description": "Description"
+      }
+    },
+    "levelUp": {
+      "moreOptions": "More edit options",
+      "moreOptionsDraft": "More edit options, level {level} draft ready",
+      "prepare": "Prepare level {level}",
+      "resume": "Edit level {level}",
+      "apply": "Confirm level {level}",
+      "deleteDraft": "Delete the draft",
+      "staleDraft": "Stale draft: the level changed since it was prepared",
+      "deleteConfirm": {
+        "title": "Delete the level {level} draft?",
+        "description": "The choices prepared for this level will be lost. The sheet does not change.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      },
+      "deleted": "Draft deleted",
+      "deleteError": "The draft could not be deleted.",
+      "applied": "{name} reaches level {level}",
+      "preview": {
+        "title": "Confirm level {level}",
+        "description": "Here is what changes on the sheet. Nothing changes before you confirm.",
+        "confirm": "Confirm level {level}",
+        "cancel": "Cancel",
+        "retry": "Try again",
+        "loading": "Computing the level gains…",
+        "loadError": "The level gains could not be computed.",
+        "applyError": "The level-up could not be applied. The sheet did not change.",
+        "incomplete": "The rules changed since the draft was prepared: edit the level in the assistant to complete it.",
+        "fromTo": "{from} → {to}",
+        "kept": "edited by hand: {current} kept (suggested {suggested})",
+        "added": "Added",
+        "duplicate": "Already on the sheet",
+        "duplicateHint": "Already on the sheet: not added",
+        "updated": "updated",
+        "yes": "yes",
+        "no": "no",
+        "sections": {
+          "level": "Level and classes",
+          "hitPoints": "Hit points",
+          "features": "Features and actions",
+          "spells": "Magic",
+          "statistics": "Statistics",
+          "proficiencies": "Proficiencies and senses"
+        },
+        "fields": {
+          "level": "Level",
+          "classLevel": "{name} level",
+          "subclass": "{name} subclass",
+          "maxHitPoints": "Max hit points",
+          "currentHitPoints": "Current hit points",
+          "proficiencyBonus": "Proficiency bonus",
+          "passivePerception": "Passive perception",
+          "armorClass": "Armor class",
+          "initiative": "Initiative",
+          "size": "Size",
+          "savingThrow": "{ability} saving throw",
+          "speed": {
+            "walk": "Walking speed",
+            "climb": "Climbing speed",
+            "swim": "Swimming speed",
+            "fly": "Flying speed",
+            "burrow": "Burrowing speed"
+          },
+          "slots": "Level {level} slots ({className})",
+          "ability": "Spellcasting ability ({className})",
+          "saveDC": "Spell save DC ({className})",
+          "attackBonus": "Spell attack ({className})",
+          "totalSlots": "Total slots ({className})"
+        }
+      },
+      "statusLoading": "Checking the next level…",
+      "statusError": "The next level could not be checked"
+    },
+    "fieldHelp": {
+      "buttonLabel": "Help: {field}",
+      "rulesTitle": "Rules",
+      "rules": {
+        "required": "Required",
+        "optional": "Optional",
+        "noLengthLimit": "No character limit",
+        "maxLength": "{max} characters maximum",
+        "tags": "List of values: confirm each value with Enter",
+        "select": "Pick from a list",
+        "toggle": "Checkbox",
+        "dice": "Dice notation: 3d8 = 3 eight-sided dice, +2 = flat bonus added to the result",
+        "number": "Number",
+        "range": "Number between {min} and {max}",
+        "min": "Number, {min} minimum",
+        "max": "Number, {max} maximum"
+      },
+      "notes": {
+        "levelSyncsExperience": "Level and experience points update each other",
+        "classLevelMax": "The sum of class levels cannot exceed the character level",
+        "classRequired": "Every added class must be chosen",
+        "computedOverride": "Leave empty to use the automatically computed value",
+        "sessionOnly": "Mostly changed during a game",
+        "distanceUnit": "In the distance unit chosen in your profile",
+        "heightUnit": "In the height unit chosen in your profile",
+        "weightUnit": "In the weight unit chosen in your profile",
+        "currentHpMax": "Cannot exceed maximum hit points",
+        "hitDiceRemainingMax": "Cannot exceed the class level",
+        "counterCurrentMax": "Cannot exceed the ability maximum",
+        "atWillWhenEmpty": "Leave empty for a spell cast at will",
+        "computedFromCaster": "A suggested value is offered from the ability scores",
+        "suggestionsAvailable": "Suggestions appear as you type",
+        "damageTypesList": "Pick from the offered damage types",
+        "perItem": "Applies to each item of the section",
+        "signedNumber": "Can be positive or negative",
+        "decimalAllowed": "Decimals are accepted",
+        "fractionAllowed": "Fractions are accepted (1/8, 1/4, 1/2)",
+        "levelSuggested": "A suggested value is offered from the level",
+        "maxHpAtLeastCurrent": "Cannot be lower than current hit points, unless they follow the maximum",
+        "abilityModifier": "The modifier is (score − 10) ÷ 2, rounded down: 10 gives +0, 14 gives +2, 8 gives −1",
+        "skillBonus": "Bonus = ability modifier, + proficiency bonus when the skill is proficient (doubled with expertise)"
+      },
+      "fields": {
+        "firstname": "Your character's first name, as other characters call them.",
+        "lastname": "The character's family or clan name.",
+        "surname": "A nickname or title that sets them apart, such as \"the Bold\".",
+        "race": "The people the character comes from (human, elf, dwarf…). It grants traits, a speed and sometimes ability score bonuses.",
+        "subrace": "The variant of the people (for example wood elf or high elf), which adds its own traits.",
+        "level": "The character's overall level, from 1 to 20. It sets their power: hit points, proficiency bonus and class features.",
+        "experience": "Experience points earned while adventuring. Reaching a threshold moves the character to the next level.",
+        "alignment": "The character's moral compass: their stance on law and chaos, good and evil. It guides how they act.",
+        "background": "What the character did before adventuring (soldier, sage, criminal…). It brings proficient skills and tools.",
+        "className": "The class is the character's adventuring calling (fighter, wizard…). It sets hit dice, proficiencies and features.",
+        "classLevel": "The number of levels taken in this class. A multiclass character splits their level between classes.",
+        "subclass": "The specialisation chosen within the class (archetype, college, domain…), granting extra features.",
+        "npcType": "The creature's category (humanoid, beast, undead…). Some spells or features only target a given type.",
+        "npcSubtype": "A detail on the type, for example \"goblinoid\" for a humanoid.",
+        "challengeRating": "The challenge rating (CR) shows how dangerous the creature is for a party of 4 characters of that level.",
+        "npcExperience": "The experience points awarded when the creature is defeated.",
+        "passivePerception": "Passive perception measures what the character notices without actively searching: 10 + their Perception modifier.",
+        "inspiration": "Inspiration is granted by the GM for good roleplay. It lets you make a roll with advantage.",
+        "exhaustion": "Exhaustion goes from 0 to 6 levels. Each level adds a penalty; at level 6 the character dies.",
+        "languages": "The languages the character can speak, read and write.",
+        "tools": "The tools the character knows how to use: they add their proficiency bonus to rolls made with them.",
+        "weapons": "Proficient weapons: the proficiency bonus is added to attack rolls made with them.",
+        "armors": "The armor and shields the character can wear without penalty.",
+        "proficiencyBonus": "The proficiency bonus is added to everything the character is proficient in (attacks, skills, saves). It depends on level: +2 at level 1, +6 at level 17.",
+        "abilityScores": "The six abilities (Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma) describe basic aptitudes. The modifier, computed from the score, is added to rolls.",
+        "savingThrows": "A saving throw resists a danger (poison, spell, trap). Tick the proficient saves: the proficiency bonus is added to them.",
+        "skills": "Skills are the fields the character is trained in. A proficient skill adds the proficiency bonus to the roll; expertise doubles it.",
+        "enableHalfProficiency": "Shows the half-proficiency option on skills: half the proficiency bonus is added (the bard's Jack of All Trades, for example).",
+        "enableExpertise": "Shows the expertise option on skills: the proficiency bonus is doubled (rogue, bard).",
+        "senseName": "A special sense of the character, such as darkvision or tremorsense.",
+        "senseValue": "The range of the sense, measured from the character.",
+        "armorClass": "Armor class (AC) shows how hard the character is to hit. An attack hits when its roll meets or beats the AC.",
+        "initiative": "The bonus added to the initiative roll, which sets the turn order in combat. Usually the Dexterity modifier.",
+        "size": "The size category (Tiny to Gargantuan). It sets the space taken in combat and some grappling rules.",
+        "speedWalk": "The distance the character can move on foot during their turn.",
+        "speedClimb": "Climbing speed. Without one, climbing costs double movement.",
+        "speedSwim": "Swimming speed. Without one, swimming costs double movement.",
+        "speedFly": "Flying speed, for characters or creatures able to fly.",
+        "speedBurrow": "The speed at which the creature digs through the ground to move.",
+        "currentHitPoints": "Remaining hit points. At 0 the character falls unconscious and starts making death saving throws.",
+        "maxHitPoints": "Hit points when the character is at full health. They increase with each level.",
+        "tempHitPoints": "Temporary hit points lost first when the character takes damage. They do not stack.",
+        "hitDice": "The class hit die (d6 to d12). It is rolled during a short rest to recover hit points.",
+        "hitDiceRemaining": "The hit dice still available for a short rest. A long rest restores some of them.",
+        "npcHitDiceCount": "The number of hit dice rolled to compute the creature's hit points.",
+        "npcHitDiceBonus": "The flat bonus added to the hit dice total, usually from Constitution.",
+        "abilityName": "The name of the feature or trait, as it will appear on the sheet.",
+        "abilityDescription": "What the feature does: its effects, conditions and limits.",
+        "abilityHasCounter": "Tick if the feature has limited uses, to track the remaining charges.",
+        "abilityCounterMax": "The number of uses available after a full recovery.",
+        "abilityCounterCurrent": "The number of uses still available right now.",
+        "abilityCounterReset": "The rest that recharges the feature: short rest, long rest or both.",
+        "actionName": "The name of the attack or action (longsword, fire breath…).",
+        "actionAttack": "The attack roll bonus, or the DC the target must reach to resist.",
+        "actionRange": "The reach of the action: touch, or a normal range followed by a long range.",
+        "actionDamage": "The damage dice rolled when the action hits, with their flat bonus.",
+        "damageType": "The kind of damage (slashing, fire, poison…). It matters for the target's resistances and immunities.",
+        "actionDescription": "Details of the action: extra effects, conditions, saving throws required.",
+        "resistances": "Damage types halved against this character.",
+        "vulnerabilities": "Damage types doubled against this character.",
+        "immunities": "Damage types that do not affect this character at all.",
+        "spellcastingClass": "The class granting these spells. Each spellcasting class has its own spell list.",
+        "spellcastingAbility": "The ability used to cast spells (Intelligence, Wisdom or Charisma depending on the class).",
+        "spellSaveDc": "The difficulty class (DC) a target must reach to resist the spells: 8 + proficiency bonus + spellcasting ability modifier.",
+        "spellcastingAttackBonus": "The bonus added to spell attacks: proficiency bonus + spellcasting ability modifier.",
+        "innateByUses": "For a creature whose spells are cast a number of times per day instead of using spell slots.",
+        "spellSlots": "Spell slots are the available magical energy: casting a spell of level 1 or higher spends a slot of that level or higher. A long rest recharges them.",
+        "spellName": "The spell name, as it will appear in the list.",
+        "spellLevel": "The spell level, from 0 (cantrip, cast without limit) to 9.",
+        "spellSchool": "The spell's school of magic (evocation, illusion…). Some features boost a given school.",
+        "spellEffectType": "The spell's main purpose: attack, healing or utility. It sets the effect fields offered.",
+        "spellUsesPerDay": "How many times per day the creature can cast this spell.",
+        "spellUsed": "The uses already spent today.",
+        "spellCastingTime": "The time needed to cast the spell: 1 action, 1 bonus action, 1 reaction, 1 minute…",
+        "spellRange": "The farthest the spell can reach: self, touch or a distance.",
+        "spellDuration": "How long the effect lasts. \"Concentration\" means the spell ends if the caster loses focus.",
+        "spellComponents": "What casting requires: V (verbal), S (somatic), M (material).",
+        "spellAttackBonus": "The attack bonus used when the spell calls for an attack roll.",
+        "spellDamage": "The spell's damage dice and their type.",
+        "spellHealing": "The spell's healing dice, added to the target's hit points.",
+        "spellDescription": "The full spell text: effects, targets, saves and effects at higher levels.",
+        "coins": "The character's money: copper (cp), silver (sp), electrum (ep), gold (gp) and platinum (pp) pieces. 1 gp = 10 sp = 100 cp.",
+        "equipment": "Gear worn or carried: weapons, armor, tools, adventuring gear.",
+        "treasure": "Valuables other than coins: gems, art objects, magic items.",
+        "age": "The character's age, in years.",
+        "height": "The character's height.",
+        "weight": "The character's weight.",
+        "eyes": "The colour or look of the eyes.",
+        "skin": "The colour or look of the skin.",
+        "hair": "The colour, length or style of the hair.",
+        "appearanceDescription": "A free description of the appearance: outfit, distinguishing marks, bearing.",
+        "personalityTraits": "Habits and mannerisms that make the character recognisable at the table.",
+        "ideals": "The principles the character believes in and that guide their choices.",
+        "bonds": "The people, places or objects the character cares about.",
+        "flaws": "The character's weaknesses, which others can exploit.",
+        "alliesAndOrgs": "Allies, guilds and organisations tied to the character.",
+        "backstory": "The character's past: where they come from and why they set out on adventure.",
+        "npcPassivePerception": "Passive perception measures what the creature notices without actively searching: 10 + its Perception modifier.",
+        "abilityStrength": "Strength measures physical power. It is used for melee weapon attacks and damage, Athletics and carrying capacity.",
+        "abilityDexterity": "Dexterity measures agility and reflexes. It counts for armor class, initiative, ranged or finesse weapons, Acrobatics, Stealth and Sleight of Hand.",
+        "abilityConstitution": "Constitution measures stamina and health. Its modifier is added to the hit points gained each level and helps keep concentration on a spell.",
+        "abilityIntelligence": "Intelligence measures memory and reasoning. It is used for Arcana, History, Investigation, Nature and Religion, and for wizard spells.",
+        "abilityWisdom": "Wisdom measures intuition and awareness. It is used for Perception, Insight, Medicine, Survival and Animal Handling, and for cleric and druid spells.",
+        "abilityCharisma": "Charisma measures presence and force of personality. It is used for Persuasion, Deception, Intimidation and Performance, and for bard, sorcerer and warlock spells.",
+        "skillAcrobatics": "Acrobatics (Dexterity): keep your balance, tumble, land on your feet or slip out of a grapple.",
+        "skillArcana": "Arcana (Intelligence): recognise magic, spells, magic items, esoteric symbols and other planes.",
+        "skillAthletics": "Athletics (Strength): climb, jump, swim, shove or grapple an opponent.",
+        "skillStealth": "Stealth (Dexterity): hide, move silently and go unnoticed.",
+        "skillAnimalHandling": "Animal Handling (Wisdom): calm an animal, read its intentions or guide a mount through a tricky move.",
+        "skillSleightHand": "Sleight of Hand (Dexterity): pick pockets, perform tricks, hide a small object on yourself.",
+        "skillHistory": "History (Intelligence): recall past events, kingdoms, wars and famous figures.",
+        "skillIntimidation": "Intimidation (Charisma): impress or threaten someone into giving in.",
+        "skillInsight": "Insight (Wisdom): sense someone's true intentions, spot a lie or a hidden emotion.",
+        "skillInvestigation": "Investigation (Intelligence): look for clues, deduce, find a hidden mechanism or an object's weak point.",
+        "skillMedicine": "Medicine (Wisdom): stabilise a dying companion or recognise an illness.",
+        "skillNature": "Nature (Intelligence): know terrain, plants, animals and weather.",
+        "skillPerception": "Perception (Wisdom): spot, hear or smell something; it also sets passive perception.",
+        "skillPersuasion": "Persuasion (Charisma): convince with tact, negotiate or win a favour in good faith.",
+        "skillReligion": "Religion (Intelligence): know deities, rites, prayers and religious orders.",
+        "skillPerformance": "Performance (Charisma): entertain an audience with music, dance, acting or storytelling.",
+        "skillSurvival": "Survival (Wisdom): follow tracks, hunt, find your way and avoid natural hazards.",
+        "skillDeception": "Deception (Charisma): lie convincingly, wear a disguise or create a distraction.",
+        "speeds": "The distances the character can cover during their turn for each way of moving: walking, climbing, swimming, flying, burrowing.",
+        "hitPoints": "The bar shows current hit points out of the maximum, and temporary hit points if any. At 0 the character falls unconscious.",
+        "npcHitPointsRoll": "The dice formula giving the creature's hit points: number of hit dice, die type and flat bonus.",
+        "senses": "The character's special senses (darkvision, tremorsense…) and their range.",
+        "deathSaves": "At 0 hit points the character rolls a d20 each turn: 10 or more is a success, less is a failure. Three successes stabilise them, three failures kill them.",
+        "actionsList": "The attacks and actions the character can take on their turn. Expand a row to see its bonus, damage and range.",
+        "legendaryActions": "Actions a legendary creature can take at the end of another combatant's turn, with a limited number of uses per round.",
+        "lairActions": "Effects the creature's lair triggers on initiative 20 while the creature is there.",
+        "abilitiesAndTraits": "The character's special features and traits: feats, class or race features, with their remaining uses.",
+        "spells": "Known or prepared spells, grouped by level. Expand a spell to see its effects, range and duration. The \"slots\" pills show the spell slots left at each level.",
+        "preparedSpells": "The number of prepared spells out of the allowed maximum. Some classes choose each day which spells they can cast."
       }
     }
   },
@@ -2034,5 +2419,1138 @@
     "description": "This campaign has no character yet. Create a group, then add your characters to it.",
     "createGroup": "Create a group",
     "createCharacter": "Create a character"
+  },
+  "AccountGate": {
+    "stepIndicator": "Step {current} of {total}",
+    "logout": "Log out",
+    "name": {
+      "title": "Irregular account",
+      "description": "The rules for first and last names have changed: only letters, spaces, apostrophes and hyphens are now accepted. Correct the information below to get back into your account.",
+      "submit": "Save and continue",
+      "saving": "Saving…"
+    },
+    "email": {
+      "title": "Verify your e-mail address",
+      "description": "E-mail verification is required for every Chariot account: it protects your account and lets us reach you. Until your address is verified, access to Chariot stays locked.",
+      "address": "Address to verify",
+      "editAddress": "Edit the e-mail address",
+      "sentTo": "Verification e-mail sent to",
+      "send": "Send me the verification e-mail",
+      "sendIn": "Send me the verification e-mail ({seconds} s)",
+      "resend": "Resend the e-mail",
+      "resendIn": "Resend the e-mail ({seconds} s)",
+      "sending": "Sending…",
+      "saveAddress": "Save and send",
+      "cancelChange": "Cancel",
+      "feedback": {
+        "sent": "E-mail sent to {email}. Open the link it contains, then come back here. Check your spam folder too.",
+        "cooldown": "An e-mail was just sent. Please wait before asking for a new one.",
+        "failed": "The e-mail could not be sent. Please retry in a moment."
+      },
+      "toast": {
+        "validated": "E-mail address verified",
+        "changedAndValidated": "E-mail address changed and verified"
+      }
+    }
+  },
+  "characterBuilder": {
+    "warning": "Warning",
+    "title": "Creation assistant",
+    "rulesetName": "Rules: {name}",
+    "loading": "Loading the creation rules…",
+    "loadError": "The creation rules could not be loaded.",
+    "retry": "Retry",
+    "empty": "No creation rules are published yet.",
+    "emptyHint": "You can create your character with the form.",
+    "openForm": "Open the form",
+    "chooseRuleset": "Choose the creation rules",
+    "chooseRulesetDescription": "Several editions are available.",
+    "breadcrumbLabel": "Creation steps",
+    "stepOf": "Step {current} of {total}",
+    "showSteps": "Show steps",
+    "hideSteps": "Hide steps",
+    "stepState": {
+      "current": "current",
+      "complete": "done",
+      "error": "to fix",
+      "unvisited": "upcoming"
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "continue": "Continue to the sheet",
+    "cancel": "Cancel",
+    "methodTitle": "Allocation method",
+    "methodIntro": "Three ways to set your base scores: pick one.",
+    "pointsGauge": "{spent, number} / {budget, number} points spent · {remaining, number} left",
+    "nextPointCost": "+1: {cost, plural, =0 {free} one {# pt} other {# pts}}",
+    "scoreAtMax": "maximum",
+    "scoreCost": "cost {cost, plural, =0 {0} one {# pt} other {# pts}}",
+    "decreaseScore": "Lower {ability}",
+    "increaseScore": "Raise {ability}",
+    "arrayValues": "Values to place",
+    "arrayValueFree": "free",
+    "alreadyAcquired": "Already acquired: {sources}",
+    "summaryArrow": "becomes",
+    "masteryLevel": "Mastery level {level}",
+    "notMastered": "not mastered",
+    "overview": {
+      "features": "Features and traits",
+      "level": "Level {level}",
+      "via": "via {name}",
+      "empty": "Choose an option on the previous page first."
+    },
+    "levelGains": {
+      "newEntry": "New class: {name}",
+      "empty": "Nothing new at this level, apart from your hit points."
+    },
+    "cancelConfirm": {
+      "title": "Abandon the creation?",
+      "description": "The choices made so far will be lost.",
+      "confirm": "Abandon",
+      "keep": "Keep creating"
+    },
+    "blockingTitle": "Pages to fix before continuing",
+    "pagesAdded": "{count, plural, one {# page added} other {# pages added}}",
+    "pagesRemoved": "{count, plural, one {# page removed} other {# pages removed}}",
+    "answerDropped": "A choice is no longer valid and is not applied anymore.",
+    "issue": {
+      "required": "This choice is required.",
+      "validation-failed": "The rules do not allow this value.",
+      "unknown-entry": "This choice does not exist in the rules.",
+      "answer-dropped": "This choice is no longer available after an earlier change.",
+      "invalid-value": "Invalid value.",
+      "expression-error": "A rule of this page could not be computed.",
+      "unstable-state": "The rules of this page contradict each other.",
+      "invalid-repeat": "The pages of this step could not be computed.",
+      "count-not-reached": "Fewer choices than suggested.",
+      "count-exceeded": "More choices than suggested.",
+      "allocation-incomplete": "Enter a value for every ability.",
+      "allocation-method": "Choose a method.",
+      "point-buy-budget": "You exceed the point budget.",
+      "point-buy-range": "A value is outside the point buy limits.",
+      "standard-array-mismatch": "Use each value of the standard array once.",
+      "roll-range": "A dice result is outside the possible range.",
+      "countMissing": "{missing, number} more to choose ({expected, number} in all).",
+      "countExtra": "{extra, number} too many ({expected, number} at most)."
+    },
+    "counter": "{count, number} / {expected, number}",
+    "counterLabel": "{count, number} of {expected, number} suggested choices",
+    "resetChoice": "Reset",
+    "resetChoiceAriaLabel": "Reset: {title}",
+    "grantFrom": "via {owner}",
+    "noOption": "No option available.",
+    "searchPlaceholder": "Search…",
+    "selectPlaceholder": "Choose…",
+    "emptySearch": "No result.",
+    "details": "Details",
+    "suggested": "Suggestion: {value}",
+    "resetSuggestion": "Reset to suggestion",
+    "suggestions": "Suggestions",
+    "methodLabel": "Method",
+    "method": {
+      "pointBuy": "Point buy",
+      "standardArray": "Standard array",
+      "roll": "Dice roll"
+    },
+    "pointsRemaining": "Points left: {points, number}",
+    "rollHelp": "Roll {dice} with your own dice and enter each total: Chariot never rolls dice.",
+    "rollHelpDrop": "Roll {dice} with your own dice, drop {drop, plural, one {the lowest die} other {the # lowest dice}} and enter each total: Chariot never rolls dice.",
+    "summary": {
+      "hitPoints": "Hit points",
+      "armorClass": "Armor class",
+      "proficiencyBonus": "Proficiency bonus",
+      "modify": "Modify",
+      "modifyPage": "Modify: {page}",
+      "noAnswer": "No choice on this page.",
+      "sheet": "Character statistics"
+    },
+    "spells": {
+      "searchCodex": "Community library",
+      "addManually": "Add manually",
+      "empty": "No spell chosen.",
+      "remove": "Remove {name}",
+      "edit": "Edit {name}",
+      "sourceCodex": "Community library",
+      "sourceManual": "Manual",
+      "cantrip": "Cantrip",
+      "level": "Level {level, number}",
+      "levelRange": "Levels {min, number} to {max, number}",
+      "outOfRange": "This spell is outside the levels offered for this choice.",
+      "manualTitle": "Add a spell",
+      "manualEditTitle": "Edit the spell",
+      "save": "Add",
+      "cancel": "Cancel",
+      "codexUnavailableManual": "You can add your spells manually."
+    },
+    "required": "required",
+    "suggestedChoice": "suggested choice",
+    "baseOf": "{ability} base",
+    "abilityColumn": "Ability",
+    "abilityColumnShort": "Abil.",
+    "baseColumn": "Base",
+    "bonusColumn": "Racial bonus",
+    "totalColumn": "Total",
+    "modifierColumn": "Modifier",
+    "modifierColumnShort": "Mod.",
+    "methodHelp": {
+      "pointBuy": "You have {budget, number} points to spend: each ability goes from {min, number} to {max, number}, higher values cost more.",
+      "standardArray": "Place each of these values once: {values}.",
+      "choose": "Choose how to determine your base ability scores.",
+      "pointBuyCosts": "Cost of each value: {costs}."
+    },
+    "chooseCount": "choose {count, number}",
+    "pointCostOption": "{score, number} ({cost, plural, =0 {free} one {# pt} other {# pts}})",
+    "pointCostPair": "{score, number} = {cost, number}",
+    "photo": {
+      "choose": "Choose a photo",
+      "change": "Change the photo",
+      "remove": "Remove the photo",
+      "preview": "Character photo",
+      "none": "No photo",
+      "guestDisabled": "Sign in to add a photo to your character."
+    },
+    "levelUp": {
+      "title": "Level {level}",
+      "saveDraft": "Save the draft",
+      "apply": "Confirm level {level}",
+      "saveError": "The draft could not be saved. Try again.",
+      "backToSheet": "Back to the sheet",
+      "unavailable": {
+        "max-level": "This character has reached the maximum level.",
+        "no-ruleset": "The rules this character was created with are no longer published.",
+        "no-import": "These rules cannot rebuild a sheet created without the builder.",
+        "unmatched": "\"{value}\" does not exist in the creation rules: the assisted level-up is not possible. Edit the sheet by hand."
+      },
+      "cancelConfirm": {
+        "title": "Discard the changes?",
+        "description": "The choices made since opening will be lost. The draft already saved is kept.",
+        "confirm": "Discard",
+        "keep": "Keep going"
+      },
+      "confirm": {
+        "title": "Confirm level {level}?",
+        "description": "The level {level} gains will be applied to the sheet. This cannot be undone.",
+        "confirm": "Confirm",
+        "cancel": "Cancel"
+      },
+      "applied": "{name} reaches level {level}",
+      "uncertain": {
+        "text": "This character was created without the builder or edited with data Chariot does not handle: some values of the new level may be uncertain. Check the sheet after confirming.",
+        "ignoredTitle": "Not recognized by the rules, ignored:",
+        "ignoredItem": "{kind, select, race {Race} subrace {Subrace} class {Class} subclass {Subclass} background {Background} other {Other}}: {value}"
+      }
+    },
+    "guest": {
+      "download": "Download as PDF",
+      "downloadShort": "PDF",
+      "signIn": "Save my character",
+      "savedOnlineNotice": "Your sheet will be saved online: the PDF QR code leads to it, so you can find it, download it again or save it to an account.",
+      "savedOnline": "Sheet saved online.",
+      "viewOnline": "View my sheet online"
+    }
+  },
+  "guest": {
+    "logoAlt": "Chariot",
+    "signIn": "Sign in"
+  },
+  "guestCharacter": {
+    "loading": "Loading the sheet…",
+    "loadError": "The sheet could not be loaded.",
+    "retry": "Try again",
+    "untitled": "Unnamed character",
+    "notSaved": "This sheet is not saved to any account. Sign in to edit it or save it to your characters.",
+    "notSavedSignedIn": "This sheet is not saved to any account. Editing or saving it adds it to your characters.",
+    "noPhoto": "No photo",
+    "editWithBuilder": "Edit with the builder",
+    "download": "Download as PDF",
+    "saveToAccount": "Save to my characters",
+    "signIn": "Save my character",
+    "backHome": "Back to home",
+    "notFound": {
+      "title": "Sheet not found",
+      "description": "This link matches no sheet."
+    },
+    "deleted": {
+      "title": "This sheet no longer exists",
+      "description": "The character saved from this sheet was deleted."
+    },
+    "save": {
+      "alreadySaved": "This sheet was already saved to an account.",
+      "notFound": "This sheet no longer exists.",
+      "error": "The character could not be saved. Try again."
+    }
+  },
+  "public": {
+    "header": {
+      "registration": "Registration",
+      "connection": "Sign in",
+      "home": "Home",
+      "packs": "Pricing",
+      "howWorks": "Model",
+      "faq": "FAQ",
+      "features": "Chariot features",
+      "showcase": "Presentation",
+      "myAccount": "My account",
+      "logout": "Logout",
+      "languageSwitcher": "Change language",
+      "openApp": "Open Chariot",
+      "builder": "Create a sheet",
+      "openMenu": "Open the menu",
+      "menu": "Menu"
+    },
+    "hero": {
+      "title": "Forget the hassle and focus on the immersion",
+      "subtitle": "Your tabletop RPG experience optimization tool",
+      "packs": "Our packs",
+      "registration": "Create my account",
+      "seeApp": "Learn more",
+      "myAccount": "My account",
+      "previewAlt": "Chariot app preview during a live game session",
+      "builderTitle": "Everything for your <accent>D&D 5e</accent> games",
+      "builderSubtitle": "Character sheets, initiative and combat, live sessions: one tool for players and the GM.",
+      "builderCta": "Create my sheet",
+      "accountCta": "Create my free account"
+    },
+    "credibility": {
+      "ariaLabel": "Chariot key highlights",
+      "item1": "D&D 5e",
+      "item2": "Real-time multiplayer sessions",
+      "item3": "Built-in combat tracker",
+      "item4": "Multilingual spell & monster library"
+    },
+    "personas": {
+      "title": "One account, two spaces",
+      "description": "One Chariot account: switch between the game master space and the player space depending on your role at the table.",
+      "tabsAria": "Choose which profile to compare",
+      "tabGm": "Game master",
+      "tabPlayer": "Player",
+      "withoutTitle": "Without",
+      "withTitle": "With",
+      "gm": {
+        "without": {
+          "item1": "Your NPC stat blocks are scattered across bookmarks in books, Reddit screenshots and homemade stats on scraps of paper",
+          "item2": "You send more or less subtle messages to tell a player about a new item, or break your flow to help a beginner with their sheet",
+          "item3": "Starting combat completely breaks roleplay immersion around the table",
+          "item4": "Initiative, HP and status are hard to track during combat",
+          "item5": "Your players can't keep up with combat"
+        },
+        "with": {
+          "item1Title": "NPCs organized by groups",
+          "item1Description": "create and manage NPCs sorted for your scenario",
+          "item2Title": "Real-time player sheet management",
+          "item2Description": "manage HP, inventory and PC status from your GM space",
+          "item3Title": "Combat in two clicks",
+          "item3Description": "launch combat without breaking narrative flow",
+          "item4Title": "Detailed combat tracker",
+          "item4Description": "initiative, HP and status centralized in a smooth GM interface",
+          "item5Title": "Configurable player visibility",
+          "item5Description": "control everything players see during combat"
+        }
+      },
+      "player": {
+        "without": {
+          "item1": "Paper or PDF sheets updated by hand",
+          "item2": "Spells and abilities tracked mentally or on paper",
+          "item3": "No visual support to understand turn order in combat",
+          "item4": "Difficult interaction between the GM and your sheet"
+        },
+        "with": {
+          "item1Title": "Dedicated digital sheets",
+          "item1Description": "create and manage your characters from a player space",
+          "item2Title": "Spells and abilities",
+          "item2Description": "automated management of your spells and abilities in play",
+          "item3Title": "Real-time combat",
+          "item3Description": "follow initiative and turns based on what your GM allows you to see",
+          "item4Title": "Synced sheet",
+          "item4Description": "the GM can update your sheet for roleplay reasons or to help you"
+        }
+      }
+    },
+    "packsSection": {
+      "title": "Pricing",
+      "description": "Every pack offers the same Wheel, only the quantity differs. Buy what you need, with no subscription.",
+      "freeWheelOffer": "1 free Wheel when you sign up"
+    },
+    "finalCta": {
+      "title": "Try Chariot now",
+      "description": "Focus on immersion — we handle the rest.",
+      "registration": "Create my account",
+      "myAccount": "My account",
+      "packs": "View packs",
+      "builderTitle": "Your <accent>next character</accent> is waiting",
+      "builderDescription": "Create your sheet for free, download it as a PDF and find it again on Chariot whenever you want.",
+      "builderCta": "Create my sheet"
+    },
+    "packs": {
+      "custom": {
+        "name": "Our 3 packs",
+        "title": "Custom amount",
+        "description": "Pick exactly how many Wheels you need — no preset pack required.",
+        "fromPrice": "From {price}€ per player for 8h",
+        "cta": "Custom amount"
+      },
+      "explorator": {
+        "name": "EXPLORER",
+        "description": "New to tabletop RPGs or playing occasionally? Try Chariot at your table, with no long-term commitment."
+      },
+      "legendary": {
+        "name": "LEGEND",
+        "description": "Long campaign or active group? Choose peace of mind with a stock that lets you keep sessions going back-to-back."
+      },
+      "aventurer": {
+        "name": "ADVENTURER",
+        "description": "Play regularly? Like most of our players, choose the Wheel volume designed for the majority of groups."
+      },
+      "cta": "Get this pack",
+      "recommended": "Recommended",
+      "pricingFootnote": "One-time purchase, no subscription.",
+      "priceUnavailable": "Price unavailable",
+      "wheelsIncluded": "{count} Wheels",
+      "perPlayerPrice": "{price}€ / player · 8h",
+      "discountOffer": "{percent}% off",
+      "loading": "Loading packs...",
+      "loadError": "Unable to load packs at the moment."
+    },
+    "howWorks": {
+      "title": "Pay only when you play",
+      "step1": {
+        "title": "Preparation",
+        "description": "Prepare the session as Game Master and your character as a player.",
+        "badge": "Free",
+        "bullet1": "Manage multiple characters for players",
+        "bullet2": "Manage campaigns, NPCs, and group sorting"
+      },
+      "step2": {
+        "title": "Invitation and launch",
+        "description": "The Game Master invites players and starts the session.",
+        "bullet1Before": "Starting a session requires 1",
+        "bullet1After": "per participant",
+        "bullet2Prefix": "",
+        "bullet2Suffix": " can be purchased from your profile or in the",
+        "packsLink": "Pricing"
+      },
+      "step3": {
+        "title": "Play in Session mode",
+        "description": "Access interactivity and session options: spell counter, rests, and more.",
+        "bullet1": "The Game Master can stop the session at any time.",
+        "bullet2": "A session cannot exceed 8 hours."
+      },
+      "wheelWord": "Wheel",
+      "wheelsWord": "Wheels"
+    },
+    "features": {
+      "title": "Everything your table needs",
+      "description": "Character creation, sheets, sessions, combat and the community library in one place, for players and game masters alike. The account is free. Live sessions use Wheels, and your first one is on us.",
+      "listLabel": "Chariot features",
+      "autoplayPause": "Pause the feature rotation",
+      "autoplayPlay": "Resume the feature rotation",
+      "builder": {
+        "title": "Character builder",
+        "points": [
+          {
+            "title": "Step by step",
+            "text": "From race to equipment, each step explains what your choices give you."
+          },
+          {
+            "title": "Rules applied for you",
+            "text": "Modifiers, proficiencies and spell slots computed by the D&D 5e (2014) rules."
+          },
+          {
+            "title": "PDF with a QR code",
+            "text": "A 3-page sheet ready to print, whose QR code opens your sheet online."
+          }
+        ],
+        "alt": "Chariot's D&D 5e character builder, at the choices step"
+      },
+      "characterSheet": {
+        "title": "Character sheets and statblocks",
+        "points": [
+          {
+            "title": "Your whole paper sheet",
+            "text": "Sorted into tabs: general, combat, magic, inventory and story."
+          },
+          {
+            "title": "Actions sorted",
+            "text": "Action, bonus action and reaction, each in its place."
+          },
+          {
+            "title": "Spells a click away",
+            "text": "Slots, preparation and each spell's description."
+          }
+        ],
+        "alt": "Chariot character sheet (General tab) with ability scores and skills"
+      },
+      "sessions": {
+        "title": "Live sessions",
+        "points": [
+          {
+            "title": "One-click invite",
+            "text": "Your players join the session with a link or a QR code."
+          },
+          {
+            "title": "The whole table up to date",
+            "text": "Sheets, hit points and conditions synced in real time."
+          },
+          {
+            "title": "On every screen",
+            "text": "On computer, tablet or phone."
+          }
+        ],
+        "alt": "Live session lobby in Chariot, with the session code, QR code and connected players"
+      },
+      "combat": {
+        "title": "Combat and initiative",
+        "points": [
+          {
+            "title": "Prepared fights",
+            "text": "Start a fight with your players and the enemies you prepared."
+          },
+          {
+            "title": "Initiative tracked",
+            "text": "Turns, hit points and conditions tracked live."
+          },
+          {
+            "title": "Players in the loop",
+            "text": "Your players follow the fight in real time from their session."
+          }
+        ],
+        "alt": "Chariot combat manager with initiative, HP and conditions"
+      },
+      "codex": {
+        "title": "Community library",
+        "points": [
+          {
+            "title": "Shared by the community",
+            "text": "Spells and monsters, in several languages."
+          },
+          {
+            "title": "Fast search",
+            "text": "At hand during the game."
+          },
+          {
+            "title": "One-click import",
+            "text": "A spell or an NPC added, sheet pre-filled."
+          }
+        ],
+        "alt": "Monster search in the Chariot community library, with its detailed sheet"
+      }
+    },
+    "faq": {
+      "title": "FAQ",
+      "q1": "Which game systems do you support?",
+      "a1": "For now, we only support Dungeons & Dragons 5th edition, but we plan to support other game systems in the future. Feel free to share your suggestions!",
+      "q2": "How long does a Wheel last?",
+      "a2": "A Wheel lasts 8 hours once consumed, but as long as it is not spent, you can keep it forever!",
+      "q3": "What does a live session on Chariot include?",
+      "a3": "During a session, the whole group is synchronized in real time: combat and initiative, player sheets, spell casting, rests and in-game actions. The GM controls what players see.",
+      "q4": "Do I need separate accounts for game master and player?",
+      "a4": "No. One Chariot account gives you access to both the game master space and the player space. Switch between them depending on your role at the table.",
+      "q5": "How does a player join a session?",
+      "a5": "The GM launches a session and shares the code. In the player space, use \"Join a session\", pick your character sheet and enter the code.",
+      "q6": "When do I need a Wheel?",
+      "a6": "A Wheel is consumed to launch a live session (1 Wheel = 1 player for 8 hours of play). Creating campaigns, characters and preparing outside a session is free. Your first Wheel is free when you sign up.",
+      "q7": "Can I import my existing preparation in Chariot?",
+      "a7": "For now, you cannot import your preparation, but you can import monsters and spells from the Chariot community library.",
+      "q8": "Is it really worth €2 per player?",
+      "a8": "A Wheel is 8 hours of live play for one player: sheets, combat and spells synced for the whole table. Preparing campaigns and characters stays free. No subscription: you only buy what you play, and your first Wheel is free when you sign up. The price per Wheel decreases thanks to our packs, tailored to different player profiles.",
+      "contactTitle": "Can't find your answer?",
+      "contactDescription": "We'll be happy to help you by email",
+      "contactCta": "Contact us"
+    },
+    "footer": {
+      "mobile": {
+        "tou": "TOU",
+        "tos": "TOS"
+      },
+      "tou": "Terms of use",
+      "tos": "Terms of sale",
+      "privacyPolicy": "Privacy policy",
+      "legalNotice": "Legal notices",
+      "contact": "Contact us",
+      "cookiePreferences": "Cookie preferences"
+    },
+    "notFound": {
+      "message": "Page not found. Redirecting to home..."
+    },
+    "error": {
+      "title": "Oops! Something went wrong",
+      "description": "We encountered an unexpected error while processing your request.",
+      "unknownError": "An unknown error occurred",
+      "suggestion": "Here are some things you can try:",
+      "suggestions": {
+        "refresh": "Refresh the page",
+        "retry": "Try your action again",
+        "contact": "Contact support if the problem persists"
+      },
+      "actions": {
+        "retry": "Try Again",
+        "home": "Back to Home"
+      }
+    },
+    "TOU": {
+      "sections": [
+        {
+          "title": "Article 1 - Purpose",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "These Terms of Use (ToU) aim to define the terms of access and use of the Chariot application provided by CHARIOT, accessible via the website {a}."
+            },
+            {
+              "type": "paragraph",
+              "text": "Chariot is an online service dedicated to supporting Game Masters (GMs) in managing Dungeons & Dragons (D&D) campaigns."
+            }
+          ]
+        },
+        {
+          "title": "Article 2 - Acceptance of the ToU",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The user acknowledges having read these ToU and accepts them without reservation before using the service."
+            }
+          ]
+        },
+        {
+          "title": "Article 3 - Description of the service",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The service offers a freemium version to create, organize, and manage campaigns, as well as one-time Wheel pack purchases (without subscription or automatic renewal) with advanced features."
+            }
+          ]
+        },
+        {
+          "title": "Article 4 - Registration and access",
+          "content": [
+            {
+              "type": "list",
+              "text": "Access to features requires the creation of a user account."
+            },
+            {
+              "type": "list",
+              "text": "The user agrees to provide accurate information."
+            },
+            {
+              "type": "list",
+              "text": "The user is responsible for the confidentiality of their login credentials."
+            }
+          ]
+        },
+        {
+          "title": "Article 5 - Authorized and prohibited use",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The user agrees not to:"
+            },
+            {
+              "type": "list",
+              "text": "use the service for illegal purposes or in violation of the ToU,"
+            },
+            {
+              "type": "list",
+              "text": "infringe on the rights of third parties,"
+            },
+            {
+              "type": "list",
+              "text": "disrupt the functioning of the service,"
+            },
+            {
+              "type": "list",
+              "text": "attempt to access restricted areas of the service."
+            }
+          ]
+        },
+        {
+          "title": "Article 6 - Intellectual property",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Chariot and its content (design, code, logos, etc.) are the exclusive property of CHARIOT."
+            },
+            {
+              "type": "paragraph",
+              "text": "Content generated by the user remains their property, but the user grants CHARIOT a limited license to use it in order to operate the service."
+            }
+          ]
+        },
+        {
+          "title": "Article 7 - Personal data",
+          "content": [
+            {
+              "type": "list",
+              "text": "The handling of personal data is described in the Privacy Policy."
+            },
+            {
+              "type": "list",
+              "text": "The user has rights to access, modify, and delete their data."
+            }
+          ]
+        },
+        {
+          "title": "Article 8 - Liability",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT strives to provide a reliable service but cannot guarantee 100% availability."
+            },
+            {
+              "type": "list",
+              "text": "The user uses the service at their own risk."
+            },
+            {
+              "type": "list",
+              "text": "CHARIOT’s liability is limited to cases of gross negligence or willful misconduct."
+            }
+          ]
+        },
+        {
+          "title": "Article 9 - Modification of the service and ToU",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT may modify the ToU and the service at any time."
+            },
+            {
+              "type": "list",
+              "text": "Users will be informed by email or notification."
+            },
+            {
+              "type": "list",
+              "text": "Continued use constitutes acceptance of the changes."
+            }
+          ]
+        },
+        {
+          "title": "Article 10 - Duration and termination",
+          "content": [
+            {
+              "type": "list",
+              "text": "The user can delete their account at any time."
+            },
+            {
+              "type": "list",
+              "text": "CHARIOT may suspend or delete an account in case of violation of the ToU."
+            }
+          ]
+        },
+        {
+          "title": "Article 11 - Applicable law and disputes",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "These ToU are governed by French law. In the event of a dispute, the competent courts are those of CHARIOT’s registered office."
+            }
+          ]
+        }
+      ]
+    },
+    "TOS": {
+      "sections": [
+        {
+          "title": "Article 1 – Purpose",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "These General Terms and Conditions of Sale govern the sale of Wheel packs and related paid services of the Chariot application by CHARIOT."
+            }
+          ]
+        },
+        {
+          "title": "Article 2 – Offers and Pricing",
+          "content": [
+            {
+              "type": "list",
+              "text": "Paid offers correspond to 4 Wheel packs described on the website."
+            },
+            {
+              "type": "list",
+              "text": "Prices are indicated in euros including VAT, and the quantity of certain packs can be increased at checkout."
+            },
+            {
+              "type": "list",
+              "text": "Prices may change, and users will be informed before being charged."
+            }
+          ]
+        },
+        {
+          "title": "Article 3 – Order",
+          "content": [
+            {
+              "type": "list",
+              "text": "Orders are placed online through Chariot's secure payment service."
+            },
+            {
+              "type": "list",
+              "text": "Order validation constitutes acceptance of the Terms and Conditions of Sale and triggers immediate Wheel crediting."
+            }
+          ]
+        },
+        {
+          "title": "Article 4 – Payment",
+          "content": [
+            {
+              "type": "list",
+              "text": "Payment is made online through Chariot's secure payment service."
+            },
+            {
+              "type": "list",
+              "text": "Accepted payment methods are major credit cards."
+            },
+            {
+              "type": "list",
+              "text": "Payments are secure and charged when the order is validated."
+            }
+          ]
+        },
+        {
+          "title": "Article 5 – Duration and No Renewal",
+          "content": [
+            {
+              "type": "list",
+              "text": "Wheel packs are one-time purchases with no automatic renewal."
+            },
+            {
+              "type": "list",
+              "text": "Credited Wheels remain available on the user account as long as they are not consumed and the account remains active."
+            }
+          ]
+        },
+        {
+          "title": "Article 6 – Right of Withdrawal",
+          "content": [
+            {
+              "type": "list",
+              "text": "A refund request may be submitted within 14 days via the support email."
+            },
+            {
+              "type": "list",
+              "text": "A refund is only possible for purchased and unused packs, provided the user has a sufficient Wheel balance."
+            },
+            {
+              "type": "list",
+              "text": "Refunds are processed per purchased pack (no recomposition into different packs), and the corresponding Wheels are deducted during processing."
+            }
+          ]
+        },
+        {
+          "title": "Article 7 – Termination, Suspension and Access",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT may suspend access in case of non-payment or violation of the Terms of Use."
+            },
+            {
+              "type": "list",
+              "text": "In case of account suspension or deletion, access to unused Wheels may be limited or lost depending on applicable legal and technical constraints."
+            }
+          ]
+        },
+        {
+          "title": "Article 8 – Warranty and Liability",
+          "content": [
+            {
+              "type": "list",
+              "text": "Services are provided “as is.”"
+            },
+            {
+              "type": "list",
+              "text": "CHARIOT’s liability is limited in accordance with the law."
+            }
+          ]
+        },
+        {
+          "title": "Article 9 – Personal Data",
+          "content": [
+            {
+              "type": "list",
+              "text": "See the Privacy Policy."
+            }
+          ]
+        },
+        {
+          "title": "Article 10 – Governing Law and Jurisdiction",
+          "content": [
+            {
+              "type": "list",
+              "text": "French law, courts of CHARIOT’s registered office."
+            }
+          ]
+        }
+      ]
+    },
+    "legalNotice": {
+      "sections": [
+        {
+          "title": "Website Publisher",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The Chariot website {a} is published by:"
+            },
+            {
+              "type": "list",
+              "text": "Publisher name: CHARIOT"
+            },
+            {
+              "type": "list",
+              "text": "Legal status: In progress"
+            },
+            {
+              "type": "list",
+              "text": "Head office address: 82B Allée de Barcelone, 31000 Toulouse, France"
+            },
+            {
+              "type": "list",
+              "text": "SIREN / SIRET number: In progress"
+            },
+            {
+              "type": "list",
+              "text": "Email address: {e}"
+            },
+            {
+              "type": "list",
+              "text": "Publishing directors: Elvis PICHOU & Hugo PIEDANNA, future presidents of CHARIOT SAS"
+            }
+          ]
+        },
+        {
+          "title": "Hosting",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The website is hosted by:"
+            },
+            {
+              "type": "list",
+              "text": "Host: HOSTINGER"
+            },
+            {
+              "type": "list",
+              "text": "Address: 61 Lordou Vironos Street, 6023 Larnaca, Cyprus"
+            },
+            {
+              "type": "list",
+              "text": "Website: https://www.hostinger.com/"
+            },
+            {
+              "type": "list",
+              "text": "Contact email: support@hostinger.com"
+            }
+          ]
+        },
+        {
+          "title": "Intellectual Property",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "All content on the Chariot website—including but not limited to text, images, graphics, logos, icons, interfaces, audio and video elements, as well as source code—is protected by intellectual property laws and is the exclusive property of the publisher, unless otherwise stated."
+            },
+            {
+              "type": "paragraph",
+              "text": "Any reproduction, distribution, modification, adaptation, retransmission, or publication, even partial, is strictly prohibited without prior written consent from the publisher."
+            }
+          ]
+        },
+        {
+          "title": "Liability",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The publisher strives to provide the most accurate information possible on the Chariot website. However, it cannot be held responsible for omissions, inaccuracies, or update failures, whether caused by itself or third parties."
+            },
+            {
+              "type": "paragraph",
+              "text": "The user acknowledges having the skills and resources necessary to access and use this website. They also confirm that their IT setup is virus-free and in proper working condition."
+            },
+            {
+              "type": "paragraph",
+              "text": "Hyperlinks may redirect to websites other than Chariot. The publisher declines any responsibility for the content of those external sites."
+            }
+          ]
+        },
+        {
+          "title": "In-app image credits",
+          "content": [
+            {
+              "type": "list",
+              "text": "Campaign image: designed by liuzishan - Freepik.com"
+            },
+            {
+              "type": "list",
+              "text": "Character image: designed by Freepik"
+            },
+            {
+              "type": "list",
+              "text": "Session image: designed by upklyak - Freepik.com"
+            }
+          ]
+        },
+        {
+          "title": "Personal Data",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "For any information regarding the collection and processing of your personal data, including payment data and Wheel pack purchase history, please refer to our Privacy Policy."
+            }
+          ]
+        }
+      ]
+    },
+    "privacyPolicy": {
+      "sections": [
+        {
+          "title": "Introduction",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "This policy describes the personal data collection and processing principles related to the Chariot service."
+            }
+          ]
+        },
+        {
+          "title": "Collected Data",
+          "content": [
+            {
+              "type": "list",
+              "text": "Identification data,"
+            },
+            {
+              "type": "list",
+              "text": "Connection data,"
+            },
+            {
+              "type": "list",
+              "text": "Data related to service usage,"
+            },
+            {
+              "type": "list",
+              "text": "Transaction data related to Wheel pack purchases and refund requests."
+            }
+          ]
+        },
+        {
+          "title": "Purposes",
+          "content": [
+            {
+              "type": "list",
+              "text": "Account management,"
+            },
+            {
+              "type": "list",
+              "text": "Service delivery,"
+            },
+            {
+              "type": "list",
+              "text": "Management of pack purchases, Wheel crediting, and eligible refunds,"
+            },
+            {
+              "type": "list",
+              "text": "Marketing (with consent),"
+            },
+            {
+              "type": "list",
+              "text": "Service improvement."
+            }
+          ]
+        },
+        {
+          "title": "Data Retention Period",
+          "content": [
+            {
+              "type": "list",
+              "text": "Data is retained for as long as necessary for the intended purpose,"
+            },
+            {
+              "type": "list",
+              "text": "Retention of transaction records according to accounting and tax legal obligations,"
+            },
+            {
+              "type": "list",
+              "text": "Compliance with other legal obligations."
+            }
+          ]
+        },
+        {
+          "title": "User Rights",
+          "content": [
+            {
+              "type": "list",
+              "text": "Access, rectification, deletion,"
+            },
+            {
+              "type": "list",
+              "text": "Objection to processing,"
+            },
+            {
+              "type": "list",
+              "text": "Data portability,"
+            },
+            {
+              "type": "list",
+              "text": "Contact for exercising rights."
+            }
+          ]
+        },
+        {
+          "title": "Security",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Technical and organizational measures to protect data, with the use of Chariot's secure payment service."
+            }
+          ]
+        },
+        {
+          "title": "Cookies",
+          "content": [
+            {
+              "type": "list",
+              "text": "Limited use,"
+            },
+            {
+              "type": "list",
+              "text": "Consent required."
+            },
+            {
+              "type": "paragraph",
+              "text": "With your consent, we use PostHog (hosted in the European Union) to measure site traffic, understand navigation, and track the start of the purchase process. You can withdraw your consent at any time via the banner shown on your first visit."
+            }
+          ]
+        },
+        {
+          "title": "Contact",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Email: {e} for any privacy, GDPR, purchase, or refund-related inquiries."
+            }
+          ]
+        }
+      ]
+    },
+    "auth": {
+      "loading": "Loading...",
+      "pleaseWait": "Please wait while we verify your session",
+      "loginSuccess": "Successfully logged in",
+      "logoutSuccess": "Successfully logged out"
+    },
+    "checkout": {
+      "authRequired": "Access your pack",
+      "authRequiredDescription": "Sign in or create an account to complete your purchase.",
+      "login": "Sign in",
+      "register": "Create an account",
+      "cancel": "Cancel"
+    },
+    "consentBanner": {
+      "title": "Cookie preferences",
+      "description": "We use analytics cookies (PostHog, EU-hosted) to measure traffic and improve the site. You can accept or decline at any time.",
+      "accept": "Accept",
+      "decline": "Decline"
+    },
+    "a11y": {
+      "skipToContent": "Skip to content"
+    }
   }
 }

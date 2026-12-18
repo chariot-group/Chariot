@@ -49,6 +49,7 @@ import {
   useMagicSelection,
   type MagicSelectionState,
 } from "@/components/character/tabContents/magic/shared/useMagicSelection";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface CharacterMagicViewProps {
   character: Character;
@@ -359,6 +360,12 @@ export default function CharacterMagicView({
       <ListCard
         headingId={listHeadingId}
         title={tMagic("spells")}
+        titleHelp={
+          <CharacterFieldHelp
+            field="spells"
+            label={tMagic("spells")}
+          />
+        }
         count={spells.length}
         accentColor={accentColor}
         className={isWide ? wideSlots.spells : MAGIC_SLOTS.spells}

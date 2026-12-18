@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { NumberInput } from "@/components/ui/number-input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { NPC, Player } from "@/types/character";
@@ -47,16 +48,62 @@ import {
 } from "@/lib/codexCharacterCreate";
 import { createStackedDialogGate } from "@/lib/stackedDialogGate";
 import {
+  CODEX_QUEUE_MAX_QUANTITY,
+  CODEX_QUEUE_MIN_QUANTITY,
   characterDisplayName,
+  expandQueueSelections,
   isCharacterQueued as isCharacterQueuedInQueue,
+  queueCharacterCount,
+  queueEntryQuantity,
   queuedCharacterKeys as buildQueuedCharacterKeys,
   queueEntriesNewestFirst,
+  setQueueEntryQuantity,
   toggleCharacterInQueue,
   type QueuedCharacterEntry,
 } from "@/lib/codexCharacterQueue";
 import React from "react";
 
 type CodexEntityTypeFilter = "both" | "monsters" | "players";
+
+/**
+ * Quantity of a queued monster. Keeps the typed text while editing (an emptied field is not forced back to 1 at once);
+ * the queue only receives valid values, and leaving the field shows the stored quantity again.
+ * @see FR-codex-search-filters (Quantity)
+ */
+function CodexQueueQuantityInput({
+  quantity,
+  onQuantityChange,
+  "aria-label": ariaLabel,
+}: {
+  quantity: number;
+  onQuantityChange: (quantity: number) => void;
+  "aria-label": string;
+}) {
+  const [draft, setDraft] = useState(String(quantity));
+
+  useEffect(() => {
+    setDraft(String(quantity));
+  }, [quantity]);
+
+  return (
+    <NumberInput
+      digitsOnly
+      min={CODEX_QUEUE_MIN_QUANTITY}
+      max={CODEX_QUEUE_MAX_QUANTITY}
+      step={1}
+      value={draft}
+      onChange={(event) => {
+        setDraft(event.target.value);
+        const parsed = Number.parseInt(event.target.value, 10);
+        if (Number.isFinite(parsed)) onQuantityChange(parsed);
+      }}
+      onBlur={() => setDraft(String(quantity))}
+      aria-label={ariaLabel}
+      className="h-8 w-20 shrink-0"
+      inputClassName="text-center tabular-nums"
+    />
+  );
+}
 
 interface MonsterCodexDialogProps {
   open: boolean;
@@ -774,6 +821,8 @@ export default function MonsterCodexDialog({
   const queueDisplayEntries = useMemo(() => queueEntriesNewestFirst(characterQueue), [characterQueue]);
   const isCurrentCharacterQueued = selectedItemKey ? isCharacterQueuedInQueue(characterQueue, selectedItemKey) : false;
   const isMultiSelectionMode = characterQueue.length > 0;
+  // Characters to create: sum of the monster quantities (FR-codex-search-filters — Quantity).
+  const queuedCharacterCount = queueCharacterCount(characterQueue);
   const characterActionsDisabled = !selectedMonster || previewLangResolving || batchCreateInProgress;
   const canBatchImport = !browseOnly && Boolean(onCharactersBatchSelected);
 
@@ -805,8 +854,12 @@ export default function MonsterCodexDialog({
 
   const handleAddSelection = () => {
     if (characterQueue.length === 0 || !onCharactersBatchSelected) return;
-    void onCharactersBatchSelected(characterQueue.map((entry) => entry.selection));
+    void onCharactersBatchSelected(expandQueueSelections(characterQueue));
   };
+
+  const handleQueueQuantityChange = useCallback((key: string, quantity: number) => {
+    setCharacterQueue((prev) => setQueueEntryQuantity(prev, key, quantity));
+  }, []);
 
   const handleRemoveFromQueue = useCallback((key: string) => {
     setCharacterQueue((prev) => prev.filter((entry) => entry.key !== key));
@@ -1180,7 +1233,7 @@ export default function MonsterCodexDialog({
                 <span
                   className="min-w-0 truncate"
                   aria-live="polite">
-                  {tDialog("selectionCount", { count: characterQueue.length })}
+                  {tDialog("selectionCount", { count: queuedCharacterCount })}
                 </span>
               </PopoverTrigger>
               <PopoverContent
@@ -1189,7 +1242,8 @@ export default function MonsterCodexDialog({
                 aria-label={tDialog("selectionDetailsList")}
                 className="w-[min(28rem,calc(100vw-2rem))] max-w-none p-1.5">
                 <ul className="flex max-h-60 flex-col divide-y divide-border overflow-y-auto pr-1 scroll-smooth [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-scrollbar-thumb [&::-webkit-scrollbar-thumb]:hover:bg-scrollbar-thumb-hover [&::-webkit-scrollbar-track]:bg-scrollbar-track">
-                  {queueDisplayEntries.map(({ key, selection }) => {
+                  {queueDisplayEntries.map((entry) => {
+                    const { key, selection } = entry;
                     const displayName = characterDisplayName(selection) || tDialog("unknownEntry");
                     const kindLabel =
                       selection.kind === "player"
@@ -1203,6 +1257,13 @@ export default function MonsterCodexDialog({
                           <span className="block truncate text-sm font-medium">{displayName}</span>
                           <span className="block truncate text-xs text-muted-foreground">{kindLabel}</span>
                         </div>
+                        {selection.kind === "npc" ? (
+                          <CodexQueueQuantityInput
+                            quantity={queueEntryQuantity(entry)}
+                            onQuantityChange={(quantity) => handleQueueQuantityChange(key, quantity)}
+                            aria-label={tDialog("queueQuantity", { name: displayName })}
+                          />
+                        ) : null}
                         <DeleteIconButton
                           onClick={() => handleRemoveFromQueue(key)}
                           aria-label={tDialog("removeEntryFromSelection", { name: displayName })}
@@ -1265,15 +1326,15 @@ export default function MonsterCodexDialog({
                         onClick={handleAddSelection}
                         disabled={batchCreateInProgress}
                         aria-busy={batchCreateInProgress}
-                        aria-label={tDialog("addSelection", { count: characterQueue.length })}
+                        aria-label={tDialog("addSelection", { count: queuedCharacterCount })}
                         className="shrink-0 gap-1 px-2 sm:px-3">
                         <Layers
                           className="size-4 shrink-0"
                           aria-hidden="true"
                         />
-                        <span className="text-sm font-semibold tabular-nums sm:hidden">{characterQueue.length}</span>
+                        <span className="text-sm font-semibold tabular-nums sm:hidden">{queuedCharacterCount}</span>
                         <span className="hidden truncate sm:inline">
-                          {tDialog("addSelection", { count: characterQueue.length })}
+                          {tDialog("addSelection", { count: queuedCharacterCount })}
                         </span>
                       </Button>
                     </>

@@ -15,6 +15,9 @@ import {
   HISTORY_TEXT_FIELDS,
   historyHeadingId,
 } from "@/components/character/tabContents/history/shared/historyBentoLayout";
+import { cn } from "@/lib/utils";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { fieldBounds } from "@/lib/characterFieldHelp";
 
 interface CharacterHistoryTabEditProps {
   accentColor: string;
@@ -70,18 +73,24 @@ export default function CharacterHistoryTabEdit({ accentColor, form }: Character
                       className="min-w-0"
                       data-invalid={fieldState.invalid}
                       orientation="vertical">
-                      <FieldLabel
-                        htmlFor={id}
-                        className="min-w-0 items-center gap-1 text-sm font-medium text-muted-foreground">
-                        <Icon
-                          className="size-4 shrink-0"
-                          aria-hidden="true"
+                      <div className="flex min-w-0 items-center gap-1">
+                        <FieldLabel
+                          htmlFor={id}
+                          className="w-auto min-w-0 items-center gap-1 text-sm font-medium text-muted-foreground">
+                          <Icon
+                            className="size-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span className="wrap-break-word">
+                            {t(key)}
+                            {unit && <span className="font-normal"> ({unit.label})</span>}
+                          </span>
+                        </FieldLabel>
+                        <CharacterFieldHelp
+                          field={key}
+                          label={t(key)}
                         />
-                        <span className="wrap-break-word">
-                          {t(key)}
-                          {unit && <span className="font-normal"> ({unit.label})</span>}
-                        </span>
-                      </FieldLabel>
+                      </div>
                       {unit ? (
                         <StoredUnitNumberInput
                           {...field}
@@ -90,7 +99,7 @@ export default function CharacterHistoryTabEdit({ accentColor, form }: Character
                           onStoredChange={field.onChange}
                           toDisplay={unit.toDisplay}
                           toStored={unit.toStored}
-                          min={0}
+                          min={fieldBounds(key).min}
                           step={0.1}
                           placeholder={`${t(key)} (${unit.label})`}
                         />
@@ -100,7 +109,7 @@ export default function CharacterHistoryTabEdit({ accentColor, form }: Character
                           {...shared}
                           value={field.value ?? ""}
                           type={kind}
-                          min={kind === "number" ? 0 : undefined}
+                          min={fieldBounds(key).min}
                           placeholder={t(key)}
                         />
                       )}
@@ -127,11 +136,17 @@ export default function CharacterHistoryTabEdit({ accentColor, form }: Character
                 className="min-w-0 gap-1.5"
                 data-invalid={fieldState.invalid}
                 orientation="vertical">
-                <FieldLabel
-                  htmlFor={inputId}
-                  className={HISTORY_SUBHEADING_CLASS}>
-                  {t(APPEARANCE_DESCRIPTION_FIELD.key)}
-                </FieldLabel>
+                <div className="flex min-w-0 items-center gap-1">
+                  <FieldLabel
+                    htmlFor={inputId}
+                    className={cn("w-auto", HISTORY_SUBHEADING_CLASS)}>
+                    {t(APPEARANCE_DESCRIPTION_FIELD.key)}
+                  </FieldLabel>
+                  <CharacterFieldHelp
+                    field="appearanceDescription"
+                    label={t(APPEARANCE_DESCRIPTION_FIELD.key)}
+                  />
+                </div>
                 <Textarea
                   {...field}
                   value={field.value ?? ""}
@@ -157,6 +172,12 @@ export default function CharacterHistoryTabEdit({ accentColor, form }: Character
           key={key}
           headingId={historyHeadingId(key)}
           title={t(key)}
+          titleHelp={
+            <CharacterFieldHelp
+              field={key}
+              label={t(key)}
+            />
+          }
           accentColor={accentColor}
           className={slot}>
           <Controller

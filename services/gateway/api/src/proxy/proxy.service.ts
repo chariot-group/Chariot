@@ -2,10 +2,17 @@ import { Injectable, Logger, BadRequestException } from "@nestjs/common";
 import { HttpService } from "@nestjs/axios";
 import { AxiosResponse } from "axios";
 import { firstValueFrom } from "rxjs";
-import { ServicesConfig } from "./services.config";
+import { ServicesConfig } from "@/proxy/services.config";
+import { INTERNAL_SECRET_HEADER } from "@/common/utils/internal-path.utils";
 import { GatewayMetricsService } from "@/metrics/gateway-metrics.service";
 import { classifyProxyError } from "@/common/utils/request-log.utils";
 import { instance } from "@/logger/winston.logger";
+
+/**
+ * Request headers never forwarded to a backend (compared lowercase): hop-by-hop headers recomputed by
+ * axios, and the inter-service secret, which a public client must not relay (FR-security-internal-routes).
+ */
+const STRIPPED_HEADERS = new Set(["host", "connection", "content-length", INTERNAL_SECRET_HEADER]);
 
 @Injectable()
 export class ProxyService {
@@ -42,11 +49,9 @@ export class ProxyService {
     const service = this.servicesConfig.getService(serviceName);
     const url = `${service.url}${path}`;
 
-    // Clean headers - remove host and connection headers
-    const cleanHeaders = { ...headers };
-    delete cleanHeaders["host"];
-    delete cleanHeaders["connection"];
-    delete cleanHeaders["content-length"];
+    const cleanHeaders = Object.fromEntries(
+      Object.entries(headers ?? {}).filter(([key]) => !STRIPPED_HEADERS.has(key.toLowerCase())),
+    );
 
     this.logger.debug(`Forwarding ${method} request to ${serviceName}: ${url}`);
 

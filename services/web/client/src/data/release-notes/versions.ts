@@ -2,6 +2,63 @@ import type { ReleaseNote } from '@/data/release-notes/types';
 
 export const ALL_RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '2.12.2',
+    date: '2026-12-15',
+    translations: {
+      fr: {
+        title: 'Assistant de création, montée de niveau, thème clair & créateur de rencontres',
+        highlights: [
+          { text: 'Chariot a désormais une seule adresse : chariot.tools. Vos anciens liens et QR codes continuent de fonctionner.' },
+          { text: 'Créez votre personnage sans compte avec le nouvel assistant : race, classe, historique, équipement et sorts, étape par étape. Téléchargez la fiche en PDF ou retrouvez-la dans votre compte en vous connectant.' },
+          { text: 'Montée de niveau : préparez le niveau suivant depuis la fiche avec l\'assistant, modifiez-le à votre rythme puis validez-le.' },
+          { text: 'Créateur de rencontres (bêta) : choisissez des monstres de la librairie communautaire selon la difficulté voulue et ajoutez-les à un groupe en une fois.' },
+          { text: 'Thème clair : choisissez Sombre, Clair ou Système dans votre profil. Il s\'applique aussi à la page de connexion et à l\'export PDF.' },
+          { text: 'Un « ? » sur chaque champ de la fiche et de l\'assistant explique son rôle et ses règles. Vous pouvez le masquer dans vos préférences.' },
+          { text: 'Le tracker d\'initiative devient un tableau plus lisible : en-tête et pied fixes, jets contre la mort depuis la fenêtre des points de vie, lignes plus fines sur mobile.' },
+          { text: 'Nouvel export PDF, aligné sur les fiches de l\'app, avec de la place pour noter à la main les points de vie, les emplacements de sorts et les jets contre la mort.' },
+          { text: 'Sécurité de votre compte : votre adresse e-mail est désormais vérifiée, et les e-mails arrivent dans votre langue.' },
+          { text: 'Newsletter : abonnez-vous ou désabonnez-vous à tout moment depuis votre profil.' },
+          { text: 'Confort sur mobile : tirer pour recharger, plus de zoom involontaire sur les champs, menus de sélection plus fiables.' },
+          { text: 'Corrections : la liste de vos PNJ se recharge après un échec, le menu Maître du jeu se ferme après une action, et le MJ quitte la fiche d\'un joueur à la fin de la session.' },
+        ],
+      },
+      en: {
+        title: 'Character builder, level-up, light theme & encounter builder',
+        highlights: [
+          { text: 'Chariot now has a single address: chariot.tools. Your old links and QR codes keep working.' },
+          { text: 'Build your character without an account with the new builder: race, class, background, equipment and spells, step by step. Download the sheet as a PDF or find it in your account when you sign in.' },
+          { text: 'Level-up: prepare the next level from the sheet with the builder, edit it at your own pace, then validate it.' },
+          { text: 'Encounter builder (beta): pick monsters from the community library for the difficulty you want and add them to a group in one go.' },
+          { text: 'Light theme: choose Dark, Light or System in your profile. It also applies to the sign-in page and the PDF export.' },
+          { text: 'A "?" on every sheet and builder field explains what it is for and its rules. You can hide it in your preferences.' },
+          { text: 'The initiative tracker becomes an easier-to-read table: fixed header and footer, death saves from the hit points dialog, thinner rows on mobile.' },
+          { text: 'New PDF export, matching the app\'s sheets, with room to write hit points, spell slots and death saves by hand.' },
+          { text: 'Account security: your e-mail address is now verified, and e-mails arrive in your language.' },
+          { text: 'Newsletter: subscribe or unsubscribe at any time from your profile.' },
+          { text: 'Mobile comfort: pull to refresh, no more accidental zoom on fields, more reliable select menus.' },
+          { text: 'Fixes: your NPC list reloads after a failure, the Game Master menu closes after an action, and the GM leaves a player\'s sheet when the session ends.' },
+        ],
+      },
+      es: {
+        title: 'Asistente de creación, subida de nivel, tema claro y creador de encuentros',
+        highlights: [
+          { text: 'Chariot ahora tiene una sola dirección: chariot.tools. Tus enlaces y códigos QR antiguos siguen funcionando.' },
+          { text: 'Crea tu personaje sin cuenta con el nuevo asistente: raza, clase, trasfondo, equipo y conjuros, paso a paso. Descarga la ficha en PDF o encuéntrala en tu cuenta al iniciar sesión.' },
+          { text: 'Subida de nivel: prepara el siguiente nivel desde la ficha con el asistente, modifícalo a tu ritmo y luego valídalo.' },
+          { text: 'Creador de encuentros (beta): elige monstruos de la biblioteca comunitaria según la dificultad que quieras y añádelos a un grupo de una vez.' },
+          { text: 'Tema claro: elige Oscuro, Claro o Sistema en tu perfil. También se aplica a la página de inicio de sesión y a la exportación PDF.' },
+          { text: 'Un «?» en cada campo de la ficha y del asistente explica para qué sirve y sus reglas. Puedes ocultarlo en tus preferencias.' },
+          { text: 'El rastreador de iniciativa se convierte en una tabla más legible: cabecera y pie fijos, tiradas de salvación contra muerte desde la ventana de puntos de golpe, filas más finas en móvil.' },
+          { text: 'Nueva exportación PDF, alineada con las fichas de la app, con espacio para anotar a mano los puntos de golpe, los espacios de conjuro y las tiradas contra muerte.' },
+          { text: 'Seguridad de tu cuenta: tu dirección de correo ahora se verifica, y los correos llegan en tu idioma.' },
+          { text: 'Boletín: suscríbete o date de baja en cualquier momento desde tu perfil.' },
+          { text: 'Comodidad en móvil: desliza para recargar, sin zoom involuntario en los campos, menús de selección más fiables.' },
+          { text: 'Correcciones: tu lista de PNJ se recarga tras un fallo, el menú de Director de juego se cierra tras una acción, y el DJ sale de la ficha de un jugador al terminar la sesión.' },
+        ],
+      },
+    },
+  },
+  {
     version: '2.11.3',
     date: '2026-11-13',
     translations: {

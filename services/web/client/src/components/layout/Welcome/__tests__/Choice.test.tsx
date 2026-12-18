@@ -12,7 +12,9 @@ vi.mock("use-intl", () => ({
   },
 }));
 vi.mock("next/image", () => ({ default: () => <span /> }));
-vi.mock("next/link", () => ({ default: ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a> }));
+vi.mock("next/link", () => ({
+  default: ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a>,
+}));
 
 import Choice from "@/components/layout/Welcome/Choice";
 
@@ -20,14 +22,26 @@ const image = { src: "", width: 1, height: 1 };
 
 describe("Choice (FR-welcome-onboarding-fallbacks)", () => {
   it("nominal: description is linked to the article via aria-describedby", () => {
-    const html = renderToStaticMarkup(<Choice image={image} realm="campaign" onClick={() => {}} />);
+    const html = renderToStaticMarkup(
+      <Choice
+        image={image}
+        realm="campaign"
+        onClick={() => {}}
+      />,
+    );
     expect(html).toContain('aria-describedby="choice-description-campaign"');
     expect(html).toContain('id="choice-description-campaign"');
     expect(html).toContain("campaign.description");
   });
 
   it("edge: link variant renders an anchor to the target", () => {
-    const html = renderToStaticMarkup(<Choice image={image} realm="character" link="/characters/new/players" />);
+    const html = renderToStaticMarkup(
+      <Choice
+        image={image}
+        realm="character"
+        link="/characters/new/players"
+      />,
+    );
     expect(html).toContain('href="/characters/new/players"');
   });
 

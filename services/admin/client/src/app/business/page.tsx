@@ -1,15 +1,8 @@
 "use client";
 
 import { useCallback } from "react";
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import Link from "next/link";
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Coins, Flame, Swords, UserMinus, Users } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { KpiCard } from "@/components/kpi/KpiCard";
@@ -59,10 +52,7 @@ export default function BusinessDashboardPage() {
     referral: payment?.funnel.referralValidated ?? 0,
     revenue: payment?.funnel.firstPurchase ?? 0,
   });
-  const payingShare = conversionRate(
-    payment?.monetization.payingUsers ?? 0,
-    session?.funnel.activation ?? 0,
-  );
+  const payingShare = conversionRate(payment?.monetization.payingUsers ?? 0, session?.funnel.activation ?? 0);
   const chartData = mergeTimeSeries({
     acquisition: adventure?.funnel.acquisitionOverTime ?? [],
     activation: session?.funnel.activationOverTime ?? [],
@@ -87,30 +77,51 @@ export default function BusinessDashboardPage() {
       <div
         className="grid grid-cols-1 gap-3 md:grid-cols-5"
         aria-label="Entonnoir AARRR">
-        {steps.map((step) => (
-          <Card key={step.id}>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                <KpiTitle info={step.info}>{step.label}</KpiTitle>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              <p className="text-2xl font-bold text-card-foreground">{loader.data ? step.count : "—"}</p>
-              <p className="text-xs text-muted-foreground">{step.hint}</p>
-              <div
-                className="h-2 rounded-full bg-muted/40"
-                aria-hidden>
+        {steps.map((step) => {
+          const card = (
+            <Card
+              className={
+                step.id === "acquisition" ? "h-full transition-colors group-hover:border-primary/60" : undefined
+              }>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                  <KpiTitle info={step.info}>{step.label}</KpiTitle>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <p className="text-2xl font-bold text-card-foreground">{loader.data ? step.count : "—"}</p>
+                <p className="text-xs text-muted-foreground">{step.hint}</p>
                 <div
-                  className="h-2 rounded-full bg-primary"
-                  style={{ width: `${Math.round((step.count / maxFunnel) * 100)}%` }}
-                />
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Conversion : {loader.data ? formatRate(step.rateFromPrevious) : "—"}
-              </p>
-            </CardContent>
-          </Card>
-        ))}
+                  className="h-2 rounded-full bg-muted/40"
+                  aria-hidden>
+                  <div
+                    className="h-2 rounded-full bg-primary"
+                    style={{ width: `${Math.round((step.count / maxFunnel) * 100)}%` }}
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Conversion : {loader.data ? formatRate(step.rateFromPrevious) : "—"}
+                </p>
+                {step.id === "acquisition" ? (
+                  <p className="text-xs font-medium text-primary group-hover:underline">Voir les comptes →</p>
+                ) : null}
+              </CardContent>
+            </Card>
+          );
+          if (step.id !== "acquisition") {
+            return <div key={step.id}>{card}</div>;
+          }
+          // @see FR-admin-business-kpis (Acquired Accounts Drill-Down)
+          return (
+            <Link
+              key={step.id}
+              href="/business/accounts"
+              aria-label="Voir la liste des comptes créés sur la période"
+              className="group block cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              {card}
+            </Link>
+          );
+        })}
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -192,8 +203,8 @@ export default function BusinessDashboardPage() {
                 <Swords className="h-4 w-4 text-primary" />
                 <p className="text-sm text-card-foreground">
                   {session.live.launchedOpen} table{session.live.launchedOpen > 1 ? "s" : ""} ouverte
-                  {session.live.launchedOpen > 1 ? "s" : ""} · {session.live.connectedParticipants}{" "}
-                  participant{session.live.connectedParticipants > 1 ? "s" : ""} connecté
+                  {session.live.launchedOpen > 1 ? "s" : ""} · {session.live.connectedParticipants} participant
+                  {session.live.connectedParticipants > 1 ? "s" : ""} connecté
                   {session.live.connectedParticipants > 1 ? "s" : ""}
                 </p>
               </div>
@@ -208,9 +219,9 @@ export default function BusinessDashboardPage() {
 
       <Card>
         <CardHeader>
-            <CardTitle>
-              <KpiTitle info={KPI_INFO.funnelChart}>Évolution des étapes</KpiTitle>
-            </CardTitle>
+          <CardTitle>
+            <KpiTitle info={KPI_INFO.funnelChart}>Évolution des étapes</KpiTitle>
+          </CardTitle>
         </CardHeader>
         <CardContent>
           {chartData.length > 0 ? (

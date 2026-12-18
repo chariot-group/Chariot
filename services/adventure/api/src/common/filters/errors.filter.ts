@@ -11,6 +11,8 @@ import { ProblemDetailsDto } from '@/common/dtos/errors.dto';
 type HttpExceptionResponse = {
   error?: string;
   message?: string | string[];
+  code?: unknown;
+  retryAfterSeconds?: unknown;
 };
 
 @Catch()
@@ -43,6 +45,13 @@ export class ErrorDetailsFilter implements ExceptionFilter {
           : undefined;
 
       body.title = responseObj?.error || body.title;
+
+      // RFC 9457 extension members: machine-readable code and retry delay
+      if (typeof responseObj?.code === 'string') body.code = responseObj.code;
+      if (typeof responseObj?.retryAfterSeconds === 'number') {
+        body.retryAfterSeconds = responseObj.retryAfterSeconds;
+        res.setHeader('Retry-After', String(responseObj.retryAfterSeconds));
+      }
 
       const messages = responseObj?.message;
       if (Array.isArray(messages)) {

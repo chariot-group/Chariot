@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import GeneralSectionCard from "@/components/character/tabContents/general/shared/GeneralSectionCard";
 import type { Affinities } from "@/types/character";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface AffinitiesCardProps {
   affinities: Affinities | undefined;
@@ -31,7 +32,15 @@ export default function AffinitiesCard({ affinities, headingId, accentColor, cla
             <div
               key={key}
               className="text-sm sm:text-base wrap-break-word">
-              <dt className="inline font-semibold">{t(key)} :</dt> <dd className="inline">{values.join(", ")}</dd>
+              <dt className="inline font-semibold">
+                {t(key)}{" "}
+                <CharacterFieldHelp
+                  field={key}
+                  label={t(key)}
+                />{" "}
+                :
+              </dt>{" "}
+              <dd className="inline">{values.join(", ")}</dd>
             </div>
           ))}
         </dl>

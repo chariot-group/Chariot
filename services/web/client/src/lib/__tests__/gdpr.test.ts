@@ -43,7 +43,31 @@ describe("gdpr helpers", () => {
         balance: 42,
         history: [],
       },
+      newsletterFeedback: [],
     });
+  });
+
+  it("adds the newsletter opt-out reasons to the export (FR-profile-gdpr)", () => {
+    const feedback = [{ reasons: ["other" as const], comment: "Trop souvent", createdAt: "2026-12-02T10:00:00.000Z" }];
+    const payload = buildProfileExportPayload(sampleUser, new Date("2026-06-07T12:00:00.000Z"), feedback);
+
+    expect(payload.newsletterFeedback).toEqual(feedback);
+  });
+
+  it("keeps the newsletter consent in the export: it is personal data (FR-profile-gdpr)", () => {
+    const payload = buildProfileExportPayload({
+      keycloakId: "abc-123",
+      email: "user@example.com",
+      username: "adventurer",
+      balance: 0,
+      history: [],
+      newsletterOptIn: true,
+      newsletterConsentAt: "2026-12-01T12:00:00.000Z",
+    });
+
+    expect(payload.profile.newsletterOptIn).toBe(true);
+    expect(payload.profile.newsletterConsentAt).toBe("2026-12-01T12:00:00.000Z");
+    expect(payload.profile).not.toHaveProperty("keycloakId");
   });
 
   it("sanitizes nested sensitive keys recursively", () => {

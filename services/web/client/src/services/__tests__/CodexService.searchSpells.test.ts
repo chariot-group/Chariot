@@ -329,6 +329,40 @@ describe("CodexService.searchMonsters — game system filter", () => {
   });
 });
 
+describe("FR-group-npc-encounter-builder — CodexService.searchMonsters CR range", () => {
+  beforeEach(() => {
+    getMock.mockReset();
+    getMock.mockResolvedValue({
+      data: {
+        message: "ok",
+        data: [],
+        pagination: { page: 1, offset: 20, totalItems: 0 },
+      },
+    });
+    vi.stubEnv("NEXT_PUBLIC_CODEX_URL", "https://codex.test");
+  });
+
+  it("nominal: forwards minCr and maxCr, including CR 0", async () => {
+    const { default: CodexService } = await import("@/services/CodexService");
+
+    await CodexService.searchMonsters("", "fr", 1, 20, "DND_5E", { minCr: 0, maxCr: 0.25 });
+
+    expect(getMock).toHaveBeenCalledWith("/monsters", {
+      params: { page: 1, offset: 20, lang: "fr", gameSystem: "DND_5E", minCr: 0, maxCr: 0.25 },
+    });
+  });
+
+  it("edge: omits CR params when the range is unset", async () => {
+    const { default: CodexService } = await import("@/services/CodexService");
+
+    await CodexService.searchMonsters("", "fr", 1, 20, "DND_5E", {});
+
+    expect(getMock).toHaveBeenCalledWith("/monsters", {
+      params: { page: 1, offset: 20, lang: "fr", gameSystem: "DND_5E" },
+    });
+  });
+});
+
 describe("CodexService.searchPlayers — game system filter", () => {
   beforeEach(() => {
     getMock.mockReset();

@@ -8,6 +8,8 @@ import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Controller, FieldValues, UseFormReturn, useFieldArray } from "react-hook-form";
 import { useDistanceUnit } from "@/hooks/useDistanceUnit";
+import { LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { fieldBounds } from "@/lib/characterFieldHelp";
 
 interface SensesUpdateSectionProps {
   accentColor: string;
@@ -74,11 +76,12 @@ export default function SensesUpdateSection({ accentColor, form, embedded = fals
                     data-invalid={fieldState.invalid}
                     orientation="vertical"
                     className="min-w-0">
-                    <label
+                    <LabelWithHelp
+                      field="senseName"
                       htmlFor={`sense-name-${index}`}
                       className="sr-only">
                       {t("senseName")}
-                    </label>
+                    </LabelWithHelp>
                     <Input
                       {...field}
                       value={field.value || ""}
@@ -106,11 +109,12 @@ export default function SensesUpdateSection({ accentColor, form, embedded = fals
                     data-invalid={fieldState.invalid}
                     orientation="vertical"
                     className="min-w-0">
-                    <label
+                    <LabelWithHelp
+                      field="senseValue"
                       htmlFor={`sense-value-${index}`}
                       className="sr-only">
                       {t("senseValue")}
-                    </label>
+                    </LabelWithHelp>
                     <StoredUnitNumberInput
                       {...field}
                       storedValue={field.value}
@@ -122,7 +126,7 @@ export default function SensesUpdateSection({ accentColor, form, embedded = fals
                       aria-invalid={fieldState.invalid}
                       aria-describedby={fieldState.error ? `sense-value-${index}-error` : undefined}
                       placeholder={`${t("senseValue")} (${unitLabel})`}
-                      min="0"
+                      min={fieldBounds("senseValue").min}
                     />
                     {fieldState.error && (
                       <FieldError

@@ -4,6 +4,8 @@ import {
   IsArray,
   IsBoolean,
   IsInt,
+  IsMongoId,
+  IsObject,
   IsOptional,
   Max,
   Min,
@@ -18,6 +20,26 @@ import { ActionDto } from '@/resources/character/core/dto/actions/action.dto';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreatePlayerDto extends CreateCharacterDto {
+  /** @see FR-game-system — Ruleset reference (defaults to the published ruleset of the game system) */
+  @ApiProperty({ example: '507f1f77bcf86cd799439011', required: false })
+  @IsOptional()
+  @IsMongoId()
+  readonly rulesetId?: string;
+
+  /** Builder answers of the creation (FR-character-level-up-draft — Stored builder choices). Requires `builderLevel`. */
+  @ApiProperty({ type: Object, required: false })
+  @IsOptional()
+  @IsObject()
+  readonly builderAnswers?: Record<string, unknown>;
+
+  /** Level covered by `builderAnswers`. @see FR-character-level-up-draft */
+  @ApiProperty({ example: 1, required: false })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(20)
+  readonly builderLevel?: number;
+
   @ApiProperty({ type: [ActionDto] })
   @ValidateNested({ each: true })
   @IsArray()

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <rect width="1440" height="900" fill="#19191c"/>
+  <rect x="48" y="48" width="1344" height="804" rx="24" fill="#27272e" stroke="#4e00de" stroke-width="2" stroke-dasharray="12 8"/>
+  <text x="720" y="430" text-anchor="middle" fill="#61ebff" font-family="system-ui,sans-serif" font-size="28" font-weight="600">HERO PREVIEW</text>
+  <text x="720" y="470" text-anchor="middle" fill="#b2b2b2" font-family="system-ui,sans-serif" font-size="16">hero-preview.webp · hero-loop.mp4</text>
+  <text x="720" y="500" text-anchor="middle" fill="#565656" font-family="system-ui,sans-serif" font-size="14">Session ’ combat ’ spell cast</text>
+</svg>

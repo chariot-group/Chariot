@@ -228,13 +228,21 @@ jobs:
             echo "NEXT_PUBLIC_SESSION_WS_URL=${{ secrets.PROD_SESSION_WS_URL }}" >> $GITHUB_ENV
             echo "NEXT_PUBLIC_CODEX_URL=${{ secrets.PROD_CODEX_URL }}" >> $GITHUB_ENV
             echo "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${{ secrets.PROD_STRIPE_PUBLISHABLE_KEY }}" >> $GITHUB_ENV
+            # Public site (FR-public-site): canonical domain, analytics after consent, Turnstile (FR-character-builder-guest).
+            echo "NEXT_PUBLIC_SITE_URL=https://chariot.tools" >> $GITHUB_ENV
+            echo "NEXT_PUBLIC_POSTHOG_KEY=${{ secrets.PROD_POSTHOG_KEY }}" >> $GITHUB_ENV
+            echo "NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ secrets.PROD_TURNSTILE_SITE_KEY }}" >> $GITHUB_ENV
           else
             echo "NEXT_PUBLIC_API_URL=${{ secrets.INTEG_API_URL }}" >> $GITHUB_ENV
             echo "NEXT_PUBLIC_KEYCLOAK_URL=${{ secrets.INTEG_KEYCLOAK_URL }}" >> $GITHUB_ENV
             echo "NEXT_PUBLIC_SESSION_WS_URL=${{ secrets.INTEG_SESSION_WS_URL }}" >> $GITHUB_ENV
             echo "NEXT_PUBLIC_CODEX_URL=${{ secrets.INTEG_CODEX_URL }}" >> $GITHUB_ENV
             echo "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${{ secrets.INTEG_STRIPE_PUBLISHABLE_KEY }}" >> $GITHUB_ENV
+            echo "NEXT_PUBLIC_SITE_URL=${{ secrets.INTEG_SITE_URL }}" >> $GITHUB_ENV
+            echo "NEXT_PUBLIC_POSTHOG_KEY=${{ secrets.INTEG_POSTHOG_KEY }}" >> $GITHUB_ENV
+            echo "NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ secrets.INTEG_TURNSTILE_SITE_KEY }}" >> $GITHUB_ENV
           fi
+          echo "NEXT_PUBLIC_RECEIVER_EMAIL=contact@chariot.tools" >> $GITHUB_ENV
 
       - name: Verify frontend build secrets
         run: |
@@ -276,6 +284,10 @@ jobs:
             NEXT_PUBLIC_ENV_NAME
             NEXT_PUBLIC_SESSION_WS_URL
             NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+            NEXT_PUBLIC_SITE_URL
+            NEXT_PUBLIC_POSTHOG_KEY
+            NEXT_PUBLIC_TURNSTILE_SITE_KEY
+            NEXT_PUBLIC_RECEIVER_EMAIL
 
       - name: Output image tags
         run: |

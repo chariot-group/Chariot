@@ -5,7 +5,8 @@ export type CodexCreateSelection =
   | { kind: "npc"; draft: Partial<NPC> }
   | { kind: "player"; draft: Partial<Player> };
 
-export type CreateCharacterChoice = "players" | "npcs" | "codex";
+/** `builder`: step-by-step Player builder (FR-ruleset-character-builder — Web builder UI). */
+export type CreateCharacterChoice = "players" | "npcs" | "codex" | "builder";
 
 export interface CampaignCreateContext {
   campaignId: string;
@@ -166,4 +167,24 @@ export function parseCodexSelectionKey(
   const [kind, id, lang] = key.split(":");
   if ((kind !== "player" && kind !== "monster") || !id) return null;
   return { kind, id, lang: lang || null };
+}
+
+/**
+ * Where « Ajouter la sélection » lands: the Companions tab of the linked Player, the first created character of the
+ * campaign group (there is no group page), else the Player space.
+ * @see FR-codex-search-filters (Codex Character Search — Multi-Selection Queue)
+ */
+export function codexBatchCreateDestination(args: {
+  locale: string;
+  context?: CampaignCreateContext | null;
+  linkedPlayerId?: string | null;
+  firstCreatedId: string;
+}): string {
+  const { locale, context, firstCreatedId } = args;
+  const linked = args.linkedPlayerId?.trim();
+  if (linked) return `/${locale}/characters/${linked}?tab=companions`;
+  if (context) {
+    return `/${locale}/campaigns/${context.campaignId}/groups/${context.groupId}/characters/${firstCreatedId}`;
+  }
+  return `/${locale}/characters`;
 }

@@ -5,6 +5,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import GeneralSectionCard from "@/components/character/tabContents/general/shared/GeneralSectionCard";
 import SkillsEdit, { deriveMasteryToggles } from "@/components/character/tabContents/general/form/SkillsEdit";
+import { CharacterFieldHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
 
 interface SkillsEditCardProps {
   form: UseFormReturn<FieldValues>;
@@ -34,6 +35,12 @@ export default function SkillsEditCard({ form, accentColor, className }: SkillsE
     <GeneralSectionCard
       headingId="skills-heading-edit"
       title={t("skills")}
+      titleHelp={
+        <CharacterFieldHelp
+          field="skills"
+          label={t("skills")}
+        />
+      }
       accentColor={accentColor}
       className={className}>
       {/* Toggles pour demi-maîtrise et expertise */}
@@ -51,6 +58,10 @@ export default function SkillsEditCard({ form, accentColor, className }: SkillsE
             className="cursor-pointer text-sm text-card-foreground">
             {t("enableHalfProficiency")}
           </Label>
+          <CharacterFieldHelp
+            field="enableHalfProficiency"
+            label={t("enableHalfProficiency")}
+          />
         </div>
         <div className="flex items-center gap-2">
           <Checkbox
@@ -65,6 +76,10 @@ export default function SkillsEditCard({ form, accentColor, className }: SkillsE
             className="cursor-pointer text-sm text-card-foreground">
             {t("enableExpertise")}
           </Label>
+          <CharacterFieldHelp
+            field="enableExpertise"
+            label={t("enableExpertise")}
+          />
         </div>
       </div>
 

@@ -24,17 +24,20 @@ export function npcIdentityFacts(npc: NPC, labels: NpcIdentityFactLabels): Ident
   return [
     {
       key: "type",
+      help: "npcType",
       label: labels.type,
       value: npc.profile?.type,
       secondary: npc.profile?.subtype,
     },
     {
       key: "alignment",
+      help: "alignment",
       label: labels.alignment,
       value: npc.profile?.alignment ? labels.alignmentName(npc.profile.alignment) : undefined,
     },
     {
       key: "challengeRating",
+      help: "challengeRating",
       label: labels.challengeRating,
       value: formatChallengeRating(npc.challenge?.challengeRating),
       secondary: `${xp} XP`,

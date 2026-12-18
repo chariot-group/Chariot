@@ -1,5 +1,74 @@
 # Changelog
 
+## [2.12.2] - 15-12-2026
+
+### Fixed
+- Fixed the referral link losing its code: the profile link `/{locale}?ref=CODE` lands on the public home, which now keeps the code on the device for the first login, like the app shell (FR-public-site)
+- Fixed quick links of another space showing after a space switch: a late answer of the previous list request no longer replaces the list of the new space (FR-sidebar-quick-links)
+- Fixed `GET /user/me` answering 500 (`E11000 duplicate key`) when two requests reach the first connection of an account at once: the second one now reuses the account created by the first, and the first-connection effects (name normalization, verification e-mail) still run once (FR-user-email-verification)
+- E2E suite aligned with the ruleset-driven builder flow (choices, overview, class options, spell counts that block « Suivant »), Stripe billing country and app toasts covering « Payer »; the referee now arrives through the public home; mobile breadcrumb toggle and the profile page wait no longer stuck on a `/user/me` cut by the SSO redirect
+
+### Changed
+- E2E: scenarios that send a real e-mail (Keycloak registration, « E-mail » step of the verification gate) need Mailpit or the new `E2E_EMAIL` mailbox (`+` aliases, one per account) and are skipped otherwise; every other test account keeps a fictitious, already verified address
+
+### Versions
+- Web client 2.12.2; session 1.8.0; adventure 2.12.1; gateway 2.7.0; media 1.2.3; payment 1.3.1; admin 1.4.0
+
+## [2.12.1] - 15-12-2026
+
+### Fixed
+- Fixed the payment service crashing at startup (`Cannot find module '.prisma/client/default'`): the production image now ships the Prisma client generated at build time, which the production-only `npm ci` does not produce
+- E2E suite aligned with v2.12.0: sign-in starts from `/{locale}/welcome` (the locale root is now the public home), test accounts created without the `VERIFY_EMAIL` default action, registration goes through the e-mail verification screen, and selectors follow the new UI (blank-sheet creation choices, field help buttons, profile switches, newsletter opt-out confirmation, « Déplacer » offered with a single group)
+
+### Versions
+- Web client 2.12.1; session 1.8.0; adventure 2.12.0; gateway 2.7.0; media 1.2.3; payment 1.3.1; admin 1.4.0
+
+## [2.12.0] - 14-12-2026
+
+### Added
+- Public site in the web client, served on the single domain `chariot.tools`: home, legal pages and character builder landing pages, rendered on the server, indexable (sitemap, hreflang, `robots.txt`, `llms.txt`) and translated in `fr`, `en` and `es`; replaces the separate landing page and the `app.chariot.tools` domain (FR-public-site)
+- Character builder without an account: guest sheet protected by Cloudflare Turnstile, PDF download, and the sheet is saved to the account at sign-in (FR-character-builder-guest); PostHog analytics loaded only after consent
+- Ruleset-driven character builder: generic engine fed by the `dnd5e-2014` ruleset (13 classes, subclasses, races, backgrounds, equipment, spells), imported with `npm run ruleset:import`; the builder is the recommended choice of the creation dialog (FR-ruleset-character-builder)
+- Level-up as a draft: prepare, edit and validate the next level from the sheet with the builder; the builder answers are stored on the character (FR-character-level-up-draft)
+- Encounter builder (beta): pick monsters from the community library within an encounter budget and create the NPCs of a group in one go (FR-group-npc-encounter-builder)
+- "?" help on every character sheet and builder field (business meaning and technical rules), with a profile preference enabled by default (FR-character-field-help)
+- Light theme: Dark / Light / System preference in the profile, also applied to the Keycloak pages and the PDF export
+- E-mail verification: new accounts verify their address at registration, existing accounts go through a blocking account gate (resend with a 60 s cooldown); the API refuses unverified accounts (`403 EMAIL_NOT_VERIFIED`) (FR-user-email-verification)
+- Newsletter consent: opt-in at registration and in the profile, mandatory reason on opt-out, consent included in the profile export (FR-profile-gdpr)
+- Admin user directory (`/users`): Keycloak identity merged with the Chariot account, search, filters, last login and last activity, CSV export of newsletter subscribers (FR-admin-user-directory); session and payment drill-downs in the admin KPIs
+- Session launch roster stored at launch (`session_launch_members`) for the admin KPIs
+- Pull to refresh on touch screens; monster quantity in the community library selection queue
+- Data scripts in the adventure service: `users:names-cleanup` and `users:email-verification-reset` (dry run by default, `--apply`)
+
+### Changed
+- Initiative tracker rendered as a single table card: fixed header and footer, scrolling rows, background-only states, death saves in the HP dialog at 0 HP, thinner mobile rows; the sheet combat footer no longer drives turns (FR-combat-initiative-tracker)
+- Character sheet PDF export restyled like the app cards, with blank lines for play-time values and a `www.chariot.tools` footer link (FR-character-sheet-pdf-export)
+- First and last names validated and normalized (letters, spaces, apostrophes, hyphens, 1 to 50 characters) in the API, the web client and the Keycloak registration form; usernames typed in lower case; invalid names open a blocking "irregular account" gate
+- E-mails sent in the account language; Keycloak e-mails follow the design tokens with a PNG logo
+- UX batch (#1537): move a character with a select and create the group on the fly, group pickers as checkbox lists, switches for every profile preference, visible pressed state of toggle buttons, no zoom on field focus on mobile, selects opening under their field on touch screens, GM space announced on space switch, space kept consistent with the page on back / forward
+- Dependency updates across all services; Alpine packages upgraded in every production image (Trivy)
+
+### Fixed
+- Fixed the player sidebar staying without NPCs after a failed load until the cache was cleared
+- Fixed the game master menu staying open after selecting, creating or deleting a campaign
+- Fixed the game master staying on a player's sheet after the session ended
+- Fixed post-login navigation racing with the account locale sync (empty `/{locale}` page)
+- Fixed attribute updates through the Keycloak admin API erasing first name, last name and e-mail
+
+### Security
+- The gateway answers `404` to any path with an `internal` segment; inter-service secrets are compared in constant time; unused internal payment endpoint removed (FR-security-internal-routes)
+
+### Deployment
+- Session: the `session_launch_members` migration runs at startup
+- Adventure: after deployment run `docker exec chariot-adventure-<env> ruleset-import` (the builder answers `No published ruleset` until then; seeds are embedded in the image), then `users-names-cleanup` and `users-email-verification-reset` (dry run first, then `--apply`)
+- New variables: `TURNSTILE_SECRET_KEY` (adventure), `CHARIOT_EMAIL_LOGO_URL` and `CHARIOT_PRIVACY_POLICY_URL` (sso), build secrets `*_SITE_URL`, `*_POSTHOG_KEY` and `*_TURNSTILE_SITE_KEY` (web); `SHOWCASE_URL` removed (adventure, payment)
+- Keycloak: `KC_HOSTNAME` is now the full public URL; `keycloak-config.sh` enables e-mail verification and the new user profile validators; add the `chariot.tools` redirect URIs and web origins to the `chariot-app` client of existing realms
+- Single domain, redirected at the Cloudflare edge (no Traefik router): with the `app` and `www` records proxied, add a dynamic Redirect Rule `http.host in {"app.chariot.tools" "www.chariot.tools"}` → `concat("https://chariot.tools", http.request.uri.path)`, query string preserved, `301`; point the `chariot.tools` apex to the VPS
+- Integration moves to `integ.chariot.tools`: same Cloudflare rule from the former integration app host; `FRONTEND_HOST` / `FRONTEND_URL` and the `INTEG_API_URL` / `INTEG_SITE_URL` secrets on the new host; `integ.chariot.tools` added to the `chariot-app` client redirect URIs and web origins (realm export and existing realm)
+
+### Versions
+- Web client 2.12.0; session 1.8.0; adventure 2.12.0; gateway 2.7.0; media 1.2.3; payment 1.3.0; admin 1.4.0
+
 ## [2.11.3] - 13-11-2026
 
 ### Fixed

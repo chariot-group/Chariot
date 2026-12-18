@@ -67,7 +67,7 @@
     "deleteGroupDialogDescription": "Êtes-vous sûr de vouloir supprimer ce groupe ? Cette action est irréversible.",
     "deleteCharacterDialogTitle": "Supprimer le personnage",
     "deleteCharacterDialogDescription": "Êtes-vous sûr de vouloir supprimer ce personnage ? Cette action est irréversible.",
-    "deletePlayerSuccess": "{name} supprimé avec succès.",
+    "deleteCharacterSuccess": "{name} supprimé avec succès.",
     "deletePlayerWithCompanionsTitle": "Supprimer ce personnage",
     "deletePlayerWithCompanionsDescription": "Des compagnons sont liés à ce personnage. Les compagnons restent dans votre bibliothèque s’ils ne sont pas supprimés avec lui.",
     "deletePlayerWithCompanionsListLabel": "Compagnons liés",
@@ -96,11 +96,13 @@
     "moveCharacterDialogTitle": "Déplacer le personnage",
     "moveCharacterDialogDescription": "Choisissez le groupe de destination pour {name}.",
     "moveCharacterSelectGroup": "Groupe de destination",
-    "moveCharacterSearchGroupPlaceholder": "Rechercher un groupe par nom",
-    "moveCharacterNoSearchResult": "Aucun groupe trouvé.",
+    "moveCharacterSelectGroupPlaceholder": "Choisir un groupe",
     "moveCharacterArchivedGroupBadge": "Archivé",
     "moveCharacterConfirm": "Déplacer",
-    "moveCharacterNoTargetGroups": "Aucun autre groupe disponible.",
+    "moveCharacterCreateGroupOption": "Créer un groupe",
+    "moveCharacterNewGroupName": "Nom du nouveau groupe",
+    "moveCharacterFailed": "Le déplacement du personnage a échoué.",
+    "moveCharacterNoTargetGroups": "Aucun autre groupe dans cette campagne : créez-en un pour y déplacer le personnage.",
     "launchSession": "Lancer une session",
     "initBattle": "Initier un combat",
     "startBattle": "Lancer le combat",
@@ -177,15 +179,19 @@
     "createCharacter": "Créer un personnage",
     "createCharacterDialogTitle": "Créer un personnage",
     "createCharacterDialogDescription": "Ajoutez un personnage à ce groupe.",
-    "createCharacterPlayerAriaLabel": "Créer un personnage joueur manuellement",
-    "createCharacterNpcAriaLabel": "Créer un PNJ manuellement",
+    "createCharacterPlayerAriaLabel": "Créer un personnage joueur sur une fiche vierge",
+    "createCharacterNpcAriaLabel": "Créer un PNJ sur une fiche vierge",
+    "createCharacterBuilder": "PJ avec l'assistant",
+    "createCharacterBuilderAriaLabel": "Créer un personnage joueur pas à pas avec l'assistant (recommandé)",
+    "createCharacterBuilderDescription": "Pas à pas, pour les personnages joueurs",
+    "createCharacterBuilderRecommended": "Recommandé",
     "createCharacterDialogOrSeparator": "ou",
     "createCharacterLibrarySectionTitle": "Librairie communautaire",
     "createCharacterLibrarySectionDescription": "Importer un monstre ou PNJ depuis la librairie communautaire. La fiche est pré-remplie.",
     "createCharacterLibraryBrowse": "Parcourir la librairie",
     "createCharacterLibraryBrowseAriaLabel": "Importer un PNJ depuis la librairie communautaire",
-    "playerCharacter": "Personnage joueur",
-    "npcCharacter": "PNJ",
+    "playerCharacter": "PJ – fiche vierge",
+    "npcCharacter": "PNJ – fiche vierge",
     "npcCodexCharacter": "Librairie communautaire",
     "gmSpaceAbbr": "MJ",
     "playerSpaceShort": "Joueur",
@@ -235,7 +241,98 @@
     "longRestGroupDialogDescription": "{players, plural, =0 {Aucun PJ} one {1 PJ} other {# PJ}} et {npcs, plural, =0 {aucun PNJ} one {1 PNJ} other {# PNJ}} récupèrent leurs PV, capacités et emplacements de sort. Les personnages que vous ne pouvez pas modifier sont ignorés.",
     "longRestGroupConfirm": "Faire le repos long",
     "longRestGroupSuccess": "{count, plural, =0 {Aucun personnage reposé} one {1 personnage reposé} other {# personnages reposés}}",
-    "longRestGroupSkipped": "{count, plural, one {1 ignoré} other {# ignorés}}"
+    "longRestGroupSkipped": "{count, plural, one {1 ignoré} other {# ignorés}}",
+    "encounterBuilder": {
+      "openLabel": "Créateur de rencontres",
+      "title": "Créateur de rencontres",
+      "description": "Décrivez le combat : Chariot calcule un budget d'XP, vous propose des monstres adaptés de la librairie communautaire, puis crée le groupe avec ces PNJ.",
+      "steps": {
+        "players": {
+          "label": "Joueurs"
+        },
+        "difficulty": {
+          "label": "Difficulté",
+          "help": "Plus la difficulté est élevée, plus le budget d'XP est grand."
+        },
+        "opponents": {
+          "label": "Adversaires",
+          "help": "Combien d'adversaires, et de quelle importance ? Ajoutez une catégorie pour avoir des sbires et un boss, puis des lieutenants."
+        },
+        "monsters": {
+          "label": "Monstres",
+          "help": "Pour chaque emplacement, choisissez un monstre de la librairie communautaire dans la bonne plage de facteur de puissance."
+        },
+        "group": {
+          "label": "Groupe",
+          "help": "Donnez un nom au groupe, vérifiez la rencontre, puis créez le groupe."
+        }
+      },
+      "playerCountLabel": "Nombre de PJ",
+      "sameLevelLabel": "Même niveau pour tous",
+      "sharedLevelLabel": "Niveau des PJ",
+      "playerLevelLabel": "Joueur {letter}",
+      "difficulty": {
+        "low": {
+          "label": "Faible",
+          "description": "Un échauffement qui teste le groupe sans le mettre en danger. Les PJ s'en sortent avec peu de dégâts et gardent presque toutes leurs ressources."
+        },
+        "moderate": {
+          "label": "Modérée",
+          "description": "Un vrai combat qui demande de la tactique. Le groupe devra puiser dans ses ressources (sorts, points de vie) et un PJ peut être en difficulté."
+        },
+        "high": {
+          "label": "Élevée",
+          "description": "Un affrontement dangereux qui peut mal tourner. Les ressources fondent, un ou plusieurs PJ peuvent tomber et la fuite reste une option."
+        }
+      },
+      "tier": {
+        "adversary": "Adversaires",
+        "minion": "Sbires",
+        "lieutenant": "Lieutenants",
+        "boss": "Boss"
+      },
+      "addTier": "Ajouter une catégorie",
+      "removeTier": "Retirer une catégorie",
+      "budgetTotal": "Budget : {xp} XP",
+      "budgetTier": "{tier} ×{count} · {xp} XP chacun · facteur de puissance {minCr} à {maxCr}",
+      "budgetUnavailable": "Complétez les champs pour calculer le budget.",
+      "loadingOptions": "Recherche des monstres dans la librairie communautaire…",
+      "optionsError": "Impossible de joindre la librairie communautaire.",
+      "retry": "Réessayer",
+      "noOptions": "Aucun monstre de la librairie communautaire dans cette plage de facteur de puissance. Revenez à l'étape Adversaires pour changer la composition.",
+      "tierSlotsHeading": "{tier} ×{count} · facteur de puissance {minCr} à {maxCr}",
+      "slotLabel": "{tier} {index}",
+      "slotPlaceholder": "Choisir un monstre",
+      "slotSearchPlaceholder": "Rechercher un monstre",
+      "slotEmpty": "Aucun monstre trouvé",
+      "unknownMonster": "Monstre sans nom",
+      "crOption": "Facteur de puissance {cr}",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "create": "Créer un groupe",
+      "createError": "La rencontre n'a pas pu être créée. Réessayez.",
+      "partialFailure": "Le groupe a été créé, mais {count, plural, one {# PNJ n'a pas pu être créé} other {# PNJ n'ont pas pu être créés}}.",
+      "errors": {
+        "playerCount": "Indiquez entre {min} et {max} PJ.",
+        "playerLevel": "Chaque niveau doit être compris entre {min} et {max}.",
+        "tierCount": "Indiquez entre {min} et {max} adversaires."
+      },
+      "levelsLegend": "Niveau de chaque PJ",
+      "tiersLegend": "Nombre d'adversaires",
+      "closeConfirmTitle": "Quitter le créateur de rencontres ?",
+      "closeConfirmDescription": "Ce que vous avez saisi sera perdu.",
+      "closeConfirmAction": "Quitter",
+      "closeConfirmCancel": "Continuer",
+      "tierSingular": {
+        "adversary": "Adversaire",
+        "minion": "Sbire",
+        "lieutenant": "Lieutenant",
+        "boss": "Boss"
+      },
+      "summaryHeading": "Rencontre · {xp} XP",
+      "beta": "Bêta",
+      "difficultyNote": "La difficulté reste indicative : la tactique du groupe, les dés et le terrain peuvent rendre une rencontre facile éprouvante, ou venir à bout d'une rencontre difficile plus vite que prévu."
+    }
   },
   "initTracker": {
     "noCharacters": "Aucun personnage",
@@ -244,13 +341,13 @@
     "initBattleLoadingGroups": "Chargement des groupes...",
     "initBattleNoGroupSelected": "Aucun groupe sélectionné.",
     "initBattleSearchAndSelectGroups": "Recherche et sélection des groupes",
-    "initBattleSearchGroupPlaceholder": "Rechercher un groupe par nom",
+    "initBattleSelectGroupsPlaceholder": "Choisir les groupes",
     "initBattleSelectAllGroups": "Tout cocher",
     "initBattleDeselectAllGroups": "Tout décocher",
     "initBattleShowAllOpponents": "Montrer tous les adversaires",
     "initBattleAllowPlayerInitiativeInput": "Laisser les joueurs saisir leur initiative",
     "initBattleSettings": "Paramètres",
-    "initBattleNoSearchResult": "Aucun groupe trouvé.",
+    "initBattleNoGroupOptions": "Aucun groupe disponible.",
     "initBattleGroupStats": "Membres : {members}",
     "initBattleNpcCrLabel": "FP",
     "initBattleNpcAvgCr": "FP moy. PNJ : {cr}",
@@ -272,7 +369,7 @@
       "addCombatantsConfirm": "Ajouter la sélection",
       "addCombatantsNoEligible": "Tous les personnages des groupes actifs sont déjà dans l'initiative.",
       "addCombatantsNoGroupSelected": "Sélectionnez au moins un groupe.",
-      "addCombatantsSearchGroupPlaceholder": "Rechercher un groupe…",
+      "addCombatantsSelectGroupsPlaceholder": "Choisir les groupes",
       "addCombatantsSelectAllGroups": "Tout sélectionner",
       "addCombatantsAllInCombat": "Tous les membres de ce groupe sont déjà en combat.",
       "addCombatantsInitiative": "Init.",
@@ -413,13 +510,10 @@
         "emptySelection": "Sélectionnez au moins un personnage avant de paramétrer un affichage groupé.",
         "configure": "Paramétrer",
         "configureShort": "Régler",
+        "accept": "Accepter",
         "leaveInitiative": "Sortir la sélection de l'initiative"
       },
       "yourTurn": "C'est votre tour !",
-      "notYourTurn": "Tour de {name}",
-      "expandStats": "Afficher les stats de {name}",
-      "collapseStats": "Masquer les stats de {name}",
-      "noVisibleStats": "Aucune statistique visible",
       "roundIndicator": "Manche {round}",
       "startCombat": "Lancer le combat",
       "cancelCombat": "Annuler le combat",
@@ -428,6 +522,7 @@
       "cancelCombatConfirmAction": "Annuler le combat",
       "cancelCombatCancelAction": "Continuer la préparation",
       "endCombat": "Clôturer le combat",
+      "endCombatShort": "Clôturer",
       "endCombatConfirmTitle": "Quitter le combat ?",
       "endCombatConfirmDescription": "Si vous confirmez, tout le monde retournera sur sa fiche et l'avancement du combat ne sera plus accessible.",
       "endCombatConfirmAction": "Quitter le combat",
@@ -436,6 +531,8 @@
       "newlyCombatantRevealed": "est maintenant visible dans le combat",
       "previousTurn": "Précédent",
       "nextTurn": "Suivant",
+      "turnNavigation": "Navigation des tours",
+      "rowsRegion": "Combattants",
       "previousTurnHintAvailable": "Aucune action enregistrée sur ce tour — vous pouvez corriger le passage de tour.",
       "previousTurnHintLocked": "Une action a été effectuée.",
       "previousTurnHintNoPrevious": "Aucun tour précédent.",
@@ -525,9 +622,8 @@
     }
   },
   "multiSelect": {
-    "searchPlaceholder": "Rechercher",
+    "placeholder": "Choisir",
     "emptyText": "Aucun résultat correspondant.",
-    "removeOption": "Retirer {label}",
     "selectedCount": "{count, plural, one {# groupe sélectionné.} other {# groupes sélectionnés.}}"
   },
   "common": {
@@ -712,6 +808,13 @@
       "en": "🇬🇧 Anglais",
       "es": "🇪🇸 Espagnol"
     },
+    "themePreference": "Thème",
+    "themePreferenceAria": "Thème de l'application",
+    "themes": {
+      "dark": "Sombre",
+      "light": "Clair",
+      "system": "Système"
+    },
     "measurementUnitPreference": "Unités de mesure",
     "measurementUnitPreferenceAria": "Unités de mesure préférées",
     "measurementUnits": {
@@ -744,6 +847,38 @@
       "updateProfile": "Mettre à jour le profil",
       "cancelUpdate": "Annuler",
       "formLabel": "Formulaire de modification du profil"
+    },
+    "newsletter": {
+      "sectionLabel": "E-mails",
+      "switchLabel": "Recevoir la newsletter",
+      "subscribedToast": "Vous êtes inscrit·e à la newsletter.",
+      "unsubscribedToast": "Vous êtes désinscrit·e de la newsletter.",
+      "errorToast": "Impossible de mettre à jour votre inscription à la newsletter. Réessayez.",
+      "unsubscribeTitle": "Se désinscrire de la newsletter ?",
+      "unsubscribeDescription": "Vous ne recevrez plus la newsletter de Chariot. Vous pourrez vous réinscrire à tout moment depuis votre profil.",
+      "reasonsLegend": "Pourquoi ?",
+      "reasonsHint": "Choisissez au moins un motif.",
+      "reasons": {
+        "too-many-emails": "Je reçois trop d'e-mails",
+        "not-relevant": "Le contenu ne m'intéresse pas",
+        "never-subscribed": "Je ne me suis pas inscrit·e",
+        "no-longer-using": "Je n'utilise plus Chariot",
+        "other": "Autre (précisez)"
+      },
+      "otherLabel": "Précisez la raison",
+      "errors": {
+        "reasonRequired": "Choisissez au moins un motif.",
+        "otherRequired": "Précisez la raison ou décochez « Autre ».",
+        "otherTooLong": "{max} caractères maximum."
+      },
+      "cancel": "Annuler",
+      "confirmUnsubscribe": "Me désinscrire"
+    },
+    "fieldHelp": {
+      "sectionLabel": "Fiche de personnage",
+      "switchLabel": "Afficher l'aide des champs",
+      "hint": "Un bouton « ? » à côté de chaque champ de la fiche explique son rôle et ses règles.",
+      "errorToast": "Impossible d'enregistrer la préférence. Réessayez."
     },
     "referral": {
       "yourCode": "Lien de parrainage",
@@ -840,7 +975,9 @@
   "characterCreate": {
     "cancel": "Annuler",
     "create": "Créer",
-    "saving": "Création..."
+    "saving": "Création...",
+    "photoAlt": "Photo du personnage",
+    "photoUploadError": "Personnage créé, mais sa photo n'a pas pu être enregistrée. Tu peux l'ajouter depuis sa fiche."
   },
   "characterForm": {
     "createSuccess": "Personnage créé avec succès",
@@ -881,6 +1018,7 @@
       "url": "URL invalide",
       "uuid": "UUID invalide"
     },
+    "personName": "Uniquement des lettres, espaces, apostrophes et traits d'union (1 à 50 caractères)",
     "notMultipleOf": "Le nombre doit être un multiple de {multipleOf}",
     "abilityCounterOrder": "L'utilisation actuelle ne peut pas dépasser le plafond.",
     "classLevelTotalsVsGlobalHitDice": "Le total des niveaux de classe ({total}) dépasse le niveau global ({global}). Corrigez les niveaux de classe ou le niveau global — l’erreur est indiquée sur les dés restants.",
@@ -891,13 +1029,14 @@
   "characterDetail": {
     "loadingSheet": "Chargement de la fiche…",
     "editCharacter": "Modifier le personnage",
+    "editCharacterShort": "Modifier",
     "exportPdf": "Exporter en PDF",
+    "exportPdfShort": "Exporter",
     "pdfExport": {
       "appName": "Chariot",
       "pageOf": "Page {page} / {total}",
       "playerName": "Nom du joueur",
-      "classAndLevel": "Classe et niveau",
-      "speed": "Vitesse",
+      "speedShort": "Vitesse",
       "armorClass": "CA",
       "initiativeShort": "Init.",
       "languages": "Langues",
@@ -923,7 +1062,7 @@
       "cantripSingular": "Sort mineur",
       "preparedSpells": "Sorts à préparer chaque jour",
       "spellSlots": "Emplacements",
-      "spellDescriptionContinuation": "Description (suite)",
+      "hitDiceRemaining": "Dés restants",
       "age": "Âge",
       "height": "Taille",
       "weight": "Poids",
@@ -947,7 +1086,9 @@
       "npcComingSoonAria": "Exporter la fiche en PDF — bientôt disponible pour les PNJ",
       "cancel": "Annuler",
       "success": "Fiche exportée en PDF.",
-      "error": "Impossible d'exporter la fiche en PDF."
+      "error": "Impossible d'exporter la fiche en PDF.",
+      "guestStoreError": "La fiche n'a pas pu être enregistrée, aucun PDF n'a été créé. Réessaie.",
+      "retry": "Réessayer"
     },
     "classLevelShort": "{className} Niv. {level}",
     "saveChanges": "Sauvegarder",
@@ -1036,8 +1177,6 @@
       "spellDamage": "Dégâts",
       "spellHealing": "Soins",
       "bonus": "Bonus",
-      "diceHelpLabel": "Aide sur la notation des dés",
-      "diceHelp": "3d8 = 3 dés à 8 faces · +2 = bonus fixe ajouté au résultat",
       "diceSuggestionsLabel": "Suggestions de dés",
       "diceFormula": "Dés",
       "invalidDiceFormula": "Formule de dés invalide (ex. 8d6+2, dés d4 à d20 ou d100).",
@@ -1357,7 +1496,6 @@
         "abilityDetails": "Détails de la ",
         "abilityDescription": "Description de",
         "characteristics": "Caractéristiques",
-        "masteryLevelIcon": "Niveau de maîtrise {level}",
         "enableHalfProficiency": "Demi-maîtrises",
         "enableExpertise": "Expertise",
         "noLanguages": "Aucune langue renseignée",
@@ -1454,12 +1592,7 @@
             "Filet",
             "Sarbacane"
           ],
-          "armors": [
-            "Armures légères",
-            "Armures intermédiaires",
-            "Armures lourdes",
-            "Bouclier"
-          ],
+          "armors": ["Armures légères", "Armures intermédiaires", "Armures lourdes", "Bouclier"],
           "backgrounds": [
             "Acolyte",
             "Charlatan",
@@ -1791,12 +1924,14 @@
         "removeFromSelection": "Retirer de la sélection",
         "queuedInSelection": "Dans la sélection",
         "addSelection": "Ajouter la sélection ({count})",
+        "queueQuantity": "Quantité de {name}",
         "selectionCount": "{count, plural, one {# personnage sélectionné} other {# personnages sélectionnés}}",
         "selectionDetailsList": "Personnages sélectionnés",
         "removeEntryFromSelection": "Retirer {name} de la sélection",
         "unknownEntry": "Personnage sans nom",
         "batchCreateSuccess": "{count, plural, one {# personnage créé} other {# personnages créés}}",
         "batchCreateError": "Impossible de créer tous les personnages sélectionnés",
+        "batchCreatePartialError": "{count, plural, one {# personnage n’a pas pu être créé} other {# personnages n’ont pas pu être créés}}",
         "cancel": "Annuler",
         "loadMore": "Charger plus",
         "error": "Erreur lors de la recherche",
@@ -1852,6 +1987,256 @@
         "casting": "Incantation",
         "effects": "Effets",
         "description": "Description"
+      }
+    },
+    "levelUp": {
+      "moreOptions": "Plus d'options de modification",
+      "moreOptionsDraft": "Plus d'options de modification, brouillon du niveau {level} prêt",
+      "prepare": "Préparer le niveau {level}",
+      "resume": "Modifier le niveau {level}",
+      "apply": "Valider le niveau {level}",
+      "deleteDraft": "Supprimer le brouillon",
+      "staleDraft": "Brouillon périmé : le niveau a changé depuis sa préparation",
+      "deleteConfirm": {
+        "title": "Supprimer le brouillon du niveau {level} ?",
+        "description": "Les choix préparés pour ce niveau seront perdus. La fiche ne change pas.",
+        "confirm": "Supprimer",
+        "cancel": "Annuler"
+      },
+      "deleted": "Brouillon supprimé",
+      "deleteError": "Le brouillon n'a pas pu être supprimé.",
+      "applied": "{name} passe au niveau {level}",
+      "preview": {
+        "title": "Valider le niveau {level}",
+        "description": "Voici ce qui change sur la fiche. Rien n'est modifié avant ta confirmation.",
+        "confirm": "Valider le niveau {level}",
+        "cancel": "Annuler",
+        "retry": "Réessayer",
+        "loading": "Calcul des gains du niveau…",
+        "loadError": "Les gains du niveau n'ont pas pu être calculés.",
+        "applyError": "La montée de niveau n'a pas pu être appliquée. La fiche n'a pas changé.",
+        "incomplete": "Les règles ont changé depuis la préparation : modifie le niveau dans l'assistant pour le compléter.",
+        "fromTo": "{from} → {to}",
+        "kept": "modifié à la main : {current} conservé (suggéré {suggested})",
+        "added": "Ajouté",
+        "duplicate": "Déjà sur la fiche",
+        "duplicateHint": "Déjà sur la fiche : non ajouté",
+        "updated": "mis à jour",
+        "yes": "oui",
+        "no": "non",
+        "sections": {
+          "level": "Niveau et classes",
+          "hitPoints": "Points de vie",
+          "features": "Capacités et actions",
+          "spells": "Magie",
+          "statistics": "Statistiques",
+          "proficiencies": "Maîtrises et sens"
+        },
+        "fields": {
+          "level": "Niveau",
+          "classLevel": "Niveau de {name}",
+          "subclass": "Sous-classe de {name}",
+          "maxHitPoints": "Points de vie max",
+          "currentHitPoints": "Points de vie actuels",
+          "proficiencyBonus": "Bonus de maîtrise",
+          "passivePerception": "Perception passive",
+          "armorClass": "Classe d'armure",
+          "initiative": "Initiative",
+          "size": "Taille",
+          "savingThrow": "Sauvegarde de {ability}",
+          "speed": {
+            "walk": "Vitesse de marche",
+            "climb": "Vitesse d'escalade",
+            "swim": "Vitesse de nage",
+            "fly": "Vitesse de vol",
+            "burrow": "Vitesse de creusement"
+          },
+          "slots": "Emplacements de niveau {level} ({className})",
+          "ability": "Caractéristique d'incantation ({className})",
+          "saveDC": "DD des sorts ({className})",
+          "attackBonus": "Attaque des sorts ({className})",
+          "totalSlots": "Emplacements au total ({className})"
+        }
+      },
+      "statusLoading": "Vérification du niveau suivant…",
+      "statusError": "Impossible de vérifier le niveau suivant"
+    },
+    "fieldHelp": {
+      "buttonLabel": "Aide : {field}",
+      "rulesTitle": "Règles",
+      "rules": {
+        "required": "Obligatoire",
+        "optional": "Facultatif",
+        "noLengthLimit": "Aucune limite de caractères",
+        "maxLength": "{max} caractères maximum",
+        "tags": "Liste de valeurs : valide chaque valeur avec Entrée",
+        "select": "Choix dans une liste",
+        "toggle": "Case à cocher",
+        "dice": "Notation de dés : 3d8 = 3 dés à 8 faces, +2 = bonus fixe ajouté au résultat",
+        "number": "Nombre",
+        "range": "Nombre entre {min} et {max}",
+        "min": "Nombre, {min} minimum",
+        "max": "Nombre, {max} maximum"
+      },
+      "notes": {
+        "levelSyncsExperience": "Le niveau et les points d'expérience se mettent à jour l'un l'autre",
+        "classLevelMax": "La somme des niveaux de classe ne peut pas dépasser le niveau du personnage",
+        "classRequired": "Chaque classe ajoutée doit être choisie",
+        "computedOverride": "Laisse vide pour utiliser la valeur calculée automatiquement",
+        "sessionOnly": "Se modifie surtout pendant une partie",
+        "distanceUnit": "Dans l'unité de distance choisie dans ton profil",
+        "heightUnit": "Dans l'unité de taille choisie dans ton profil",
+        "weightUnit": "Dans l'unité de poids choisie dans ton profil",
+        "currentHpMax": "Ne peut pas dépasser les points de vie maximum",
+        "hitDiceRemainingMax": "Ne peut pas dépasser le niveau de la classe",
+        "counterCurrentMax": "Ne peut pas dépasser le maximum de la capacité",
+        "atWillWhenEmpty": "Laisse vide pour un sort lançable à volonté",
+        "computedFromCaster": "Une valeur conseillée est proposée à partir des caractéristiques",
+        "suggestionsAvailable": "Des suggestions s'affichent pendant la saisie",
+        "damageTypesList": "Choisis parmi les types de dégâts proposés",
+        "perItem": "S'applique à chaque élément de la section",
+        "signedNumber": "Peut être positif ou négatif",
+        "decimalAllowed": "Les décimales sont acceptées",
+        "fractionAllowed": "Les fractions sont acceptées (1/8, 1/4, 1/2)",
+        "levelSuggested": "Une valeur conseillée est proposée selon le niveau",
+        "maxHpAtLeastCurrent": "Ne peut pas être inférieur aux points de vie actuels, sauf s'ils suivent le maximum",
+        "abilityModifier": "Le modificateur vaut (valeur − 10) ÷ 2, arrondi à l'inférieur : 10 donne +0, 14 donne +2, 8 donne −1",
+        "skillBonus": "Bonus = modificateur de la caractéristique, + bonus de maîtrise si la compétence est maîtrisée (doublé avec l'expertise)"
+      },
+      "fields": {
+        "firstname": "Le prénom de ton personnage, tel que les autres personnages l'appellent.",
+        "lastname": "Le nom de famille ou de clan du personnage.",
+        "surname": "Un surnom ou un titre qui le distingue, par exemple « le Téméraire ».",
+        "race": "Le peuple dont le personnage est issu (humain, elfe, nain…). Elle donne des traits, une vitesse et parfois des bonus de caractéristiques.",
+        "subrace": "La variante du peuple (par exemple elfe des bois ou haut-elfe), qui ajoute ses propres traits.",
+        "level": "Le niveau global du personnage, de 1 à 20. Il détermine sa puissance : points de vie, bonus de maîtrise et capacités de classe.",
+        "experience": "Les points d'expérience gagnés en aventure. Atteindre un seuil fait passer au niveau suivant.",
+        "alignment": "La boussole morale du personnage : son rapport à la loi et au chaos, au bien et au mal. Il guide sa façon d'agir.",
+        "background": "Ce que faisait le personnage avant l'aventure (soldat, sage, criminel…). Il apporte des compétences et des outils maîtrisés.",
+        "className": "La classe est le métier d'aventurier du personnage (guerrier, magicien…). Elle définit ses dés de vie, ses maîtrises et ses capacités.",
+        "classLevel": "Le nombre de niveaux pris dans cette classe. Un personnage multiclassé répartit son niveau entre ses classes.",
+        "subclass": "La spécialisation choisie dans la classe (archétype, collège, domaine…), qui donne des capacités supplémentaires.",
+        "npcType": "La catégorie de la créature (humanoïde, bête, mort-vivant…). Certains sorts ou capacités ne visent qu'un type précis.",
+        "npcSubtype": "Une précision sur le type, par exemple « gobelinoïde » pour un humanoïde.",
+        "challengeRating": "Le facteur de puissance (FP) indique la difficulté de la créature face à un groupe de 4 personnages du même niveau.",
+        "npcExperience": "Les points d'expérience que rapporte la créature une fois vaincue.",
+        "passivePerception": "La perception passive mesure ce que le personnage remarque sans chercher activement : 10 + son modificateur de Perception.",
+        "inspiration": "L'inspiration est accordée par le MJ pour un bon jeu de rôle. Elle permet de lancer un jet avec avantage.",
+        "exhaustion": "L'épuisement va de 0 à 6 niveaux. Chaque niveau ajoute un malus ; au niveau 6, le personnage meurt.",
+        "languages": "Les langues que le personnage sait parler, lire et écrire.",
+        "tools": "Les outils que le personnage sait utiliser : il ajoute son bonus de maîtrise aux jets qui les emploient.",
+        "weapons": "Les armes maîtrisées : le bonus de maîtrise s'ajoute aux jets d'attaque faits avec elles.",
+        "armors": "Les armures et boucliers que le personnage peut porter sans pénalité.",
+        "proficiencyBonus": "Le bonus de maîtrise s'ajoute à tout ce que le personnage maîtrise (attaques, compétences, sauvegardes). Il dépend du niveau : +2 au niveau 1, +6 au niveau 17.",
+        "abilityScores": "Les six caractéristiques (Force, Dextérité, Constitution, Intelligence, Sagesse, Charisme) décrivent les aptitudes de base. Le modificateur, calculé depuis la valeur, s'ajoute aux jets.",
+        "savingThrows": "Un jet de sauvegarde sert à résister à un danger (poison, sort, piège). Coche les sauvegardes maîtrisées : le bonus de maîtrise s'y ajoute.",
+        "skills": "Les compétences sont les domaines où le personnage est entraîné. Une compétence maîtrisée ajoute le bonus de maîtrise au jet ; l'expertise le double.",
+        "enableHalfProficiency": "Affiche l'option demi-maîtrise sur les compétences : la moitié du bonus de maîtrise s'ajoute (capacité Touche-à-tout du barde, par exemple).",
+        "enableExpertise": "Affiche l'option expertise sur les compétences : le bonus de maîtrise est doublé (roublard, barde).",
+        "senseName": "Un sens particulier du personnage, comme la vision dans le noir ou la perception des vibrations.",
+        "senseValue": "La portée du sens, à partir du personnage.",
+        "armorClass": "La classe d'armure (CA) indique à quel point le personnage est difficile à toucher. Une attaque réussit si son jet atteint ou dépasse la CA.",
+        "initiative": "Le bonus ajouté au jet d'initiative, qui décide de l'ordre de passage en combat. En général, c'est le modificateur de Dextérité.",
+        "size": "La catégorie de taille (Très petite à Gigantesque). Elle définit l'espace occupé en combat et certaines règles d'empoignade.",
+        "speedWalk": "La distance que le personnage peut parcourir à pied pendant son tour.",
+        "speedClimb": "La vitesse d'escalade. Sans valeur, grimper coûte le double du déplacement.",
+        "speedSwim": "La vitesse de nage. Sans valeur, nager coûte le double du déplacement.",
+        "speedFly": "La vitesse de vol, pour les personnages ou créatures capables de voler.",
+        "speedBurrow": "La vitesse à laquelle la créature creuse le sol pour s'y déplacer.",
+        "currentHitPoints": "Les points de vie restants. À 0, le personnage tombe inconscient et commence ses jets de sauvegarde contre la mort.",
+        "maxHitPoints": "Les points de vie quand le personnage est en pleine forme. Ils augmentent à chaque niveau.",
+        "tempHitPoints": "Des points de vie temporaires perdus en premier quand le personnage subit des dégâts. Ils ne s'additionnent pas entre eux.",
+        "hitDice": "Le dé de vie de la classe (d6 à d12). On le lance pendant un repos court pour récupérer des points de vie.",
+        "hitDiceRemaining": "Les dés de vie encore disponibles pour un repos court. Un repos long en rend une partie.",
+        "npcHitDiceCount": "Le nombre de dés de vie lancés pour calculer les points de vie de la créature.",
+        "npcHitDiceBonus": "Le bonus fixe ajouté au total des dés de vie, en général lié à la Constitution.",
+        "abilityName": "Le nom de la capacité, du trait ou de l'aptitude, tel qu'il apparaîtra sur la fiche.",
+        "abilityDescription": "Ce que fait la capacité : ses effets, ses conditions et ses limites.",
+        "abilityHasCounter": "Coche si la capacité a un nombre d'utilisations limité, pour suivre les charges restantes.",
+        "abilityCounterMax": "Le nombre d'utilisations disponibles après une récupération complète.",
+        "abilityCounterCurrent": "Le nombre d'utilisations encore disponibles maintenant.",
+        "abilityCounterReset": "Le repos qui recharge la capacité : repos court, repos long ou les deux.",
+        "actionName": "Le nom de l'attaque ou de l'action (épée longue, souffle de feu…).",
+        "actionAttack": "Le bonus au jet d'attaque, ou le DD que la cible doit atteindre pour résister.",
+        "actionRange": "La portée de l'action : contact, ou une portée normale suivie d'une portée longue.",
+        "actionDamage": "Les dés de dégâts lancés quand l'action touche, avec leur bonus fixe.",
+        "damageType": "La nature des dégâts (tranchant, feu, poison…). Elle compte pour les résistances et immunités de la cible.",
+        "actionDescription": "Les détails de l'action : effets supplémentaires, conditions, jets de sauvegarde demandés.",
+        "resistances": "Les types de dégâts réduits de moitié contre ce personnage.",
+        "vulnerabilities": "Les types de dégâts doublés contre ce personnage.",
+        "immunities": "Les types de dégâts qui n'affectent pas du tout ce personnage.",
+        "spellcastingClass": "La classe qui donne accès à ces sorts. Chaque classe lanceuse a sa propre liste de sorts.",
+        "spellcastingAbility": "La caractéristique utilisée pour lancer les sorts (Intelligence, Sagesse ou Charisme selon la classe).",
+        "spellSaveDc": "Le degré de difficulté (DD) que la cible doit atteindre pour résister aux sorts : 8 + bonus de maîtrise + modificateur de la caractéristique d'incantation.",
+        "spellcastingAttackBonus": "Le bonus ajouté aux attaques de sort : bonus de maîtrise + modificateur de la caractéristique d'incantation.",
+        "innateByUses": "Pour une créature dont les sorts se lancent un nombre de fois par jour au lieu d'utiliser des emplacements.",
+        "spellSlots": "Les emplacements de sorts sont l'énergie magique disponible : lancer un sort de niveau 1 ou plus en dépense un de ce niveau ou plus. Un repos long les recharge.",
+        "spellName": "Le nom du sort, tel qu'il apparaîtra dans la liste.",
+        "spellLevel": "Le niveau du sort, de 0 (tour de magie, lançable sans limite) à 9.",
+        "spellSchool": "L'école de magie du sort (évocation, illusion…). Certaines capacités renforcent une école précise.",
+        "spellEffectType": "La nature principale du sort : attaque, soin ou utilitaire. Elle détermine les champs d'effet proposés.",
+        "spellUsesPerDay": "Le nombre de fois où la créature peut lancer ce sort par jour.",
+        "spellUsed": "Le nombre d'utilisations déjà dépensées aujourd'hui.",
+        "spellCastingTime": "Le temps nécessaire pour lancer le sort : 1 action, 1 action bonus, 1 réaction, 1 minute…",
+        "spellRange": "La distance maximale à laquelle le sort peut viser : personnel, contact ou une distance.",
+        "spellDuration": "Combien de temps l'effet dure. « Concentration » signifie que le sort s'arrête si le lanceur est déconcentré.",
+        "spellComponents": "Ce qu'il faut pour lancer le sort : V (paroles), S (gestes), M (matériau).",
+        "spellAttackBonus": "Le bonus d'attaque utilisé quand le sort demande un jet d'attaque.",
+        "spellDamage": "Les dés de dégâts du sort et leur type.",
+        "spellHealing": "Les dés de soin du sort, ajoutés aux points de vie de la cible.",
+        "spellDescription": "Le texte complet du sort : effets, cibles, sauvegardes et effets à plus haut niveau.",
+        "coins": "La monnaie du personnage : pièces de cuivre (pc), d'argent (pa), d'électrum (pe), d'or (po) et de platine (pp). 1 po = 10 pa = 100 pc.",
+        "equipment": "L'équipement porté ou transporté : armes, armures, outils, matériel d'aventurier.",
+        "treasure": "Les objets de valeur hors monnaie : gemmes, œuvres d'art, objets magiques.",
+        "age": "L'âge du personnage, en années.",
+        "height": "La taille du personnage.",
+        "weight": "Le poids du personnage.",
+        "eyes": "La couleur ou l'aspect des yeux.",
+        "skin": "La couleur ou l'aspect de la peau.",
+        "hair": "La couleur, la longueur ou la coupe des cheveux.",
+        "appearanceDescription": "Une description libre de l'apparence : tenue, signes distinctifs, attitude.",
+        "personalityTraits": "Les habitudes et manières qui rendent le personnage reconnaissable à la table.",
+        "ideals": "Les principes auxquels le personnage croit et qui guident ses choix.",
+        "bonds": "Les personnes, lieux ou objets auxquels le personnage tient.",
+        "flaws": "Les faiblesses du personnage, que les autres peuvent exploiter.",
+        "alliesAndOrgs": "Les alliés, guildes et organisations liés au personnage.",
+        "backstory": "Le passé du personnage : d'où il vient et pourquoi il part à l'aventure.",
+        "npcPassivePerception": "La perception passive mesure ce que la créature remarque sans chercher activement : 10 + son modificateur de Perception.",
+        "abilityStrength": "La Force mesure la puissance physique. Elle sert aux attaques et dégâts des armes de corps à corps, à l'Athlétisme et à la charge transportable.",
+        "abilityDexterity": "La Dextérité mesure l'agilité et les réflexes. Elle compte pour la classe d'armure, l'initiative, les armes à distance ou de finesse, l'Acrobaties, la Discrétion et l'Escamotage.",
+        "abilityConstitution": "La Constitution mesure l'endurance et la santé. Son modificateur s'ajoute aux points de vie gagnés à chaque niveau et aide à garder sa concentration sur un sort.",
+        "abilityIntelligence": "L'Intelligence mesure la mémoire et le raisonnement. Elle sert aux compétences Arcanes, Histoire, Investigation, Nature et Religion, et aux sorts du magicien.",
+        "abilityWisdom": "La Sagesse mesure l'intuition et la perception du monde. Elle sert à la Perception, la Perspicacité, la Médecine, la Survie et le Dressage, et aux sorts du clerc et du druide.",
+        "abilityCharisma": "Le Charisme mesure la présence et la force de persuasion. Il sert à la Persuasion, la Tromperie, l'Intimidation et la Représentation, et aux sorts du barde, de l'ensorceleur et de l'occultiste.",
+        "skillAcrobatics": "Acrobaties (Dextérité) : garder l'équilibre, faire des cabrioles, retomber sur ses pieds ou se dégager d'une prise.",
+        "skillArcana": "Arcanes (Intelligence) : reconnaître la magie, les sorts, les objets magiques, les symboles ésotériques et les autres plans.",
+        "skillAthletics": "Athlétisme (Force) : grimper, sauter, nager, pousser ou agripper un adversaire.",
+        "skillStealth": "Discrétion (Dextérité) : se cacher, se déplacer sans bruit et passer inaperçu.",
+        "skillAnimalHandling": "Dressage (Sagesse) : calmer un animal, deviner ses intentions ou guider une monture dans une manœuvre délicate.",
+        "skillSleightHand": "Escamotage (Dextérité) : vol à la tire, tours de passe-passe, cacher un petit objet sur soi.",
+        "skillHistory": "Histoire (Intelligence) : se souvenir des événements passés, des royaumes, des guerres et des personnages célèbres.",
+        "skillIntimidation": "Intimidation (Charisme) : impressionner ou menacer quelqu'un pour le faire céder.",
+        "skillInsight": "Perspicacité (Sagesse) : deviner les intentions réelles d'une personne, repérer un mensonge ou une émotion cachée.",
+        "skillInvestigation": "Investigation (Intelligence) : chercher des indices, déduire, trouver un mécanisme caché ou le point faible d'un objet.",
+        "skillMedicine": "Médecine (Sagesse) : stabiliser un compagnon mourant ou reconnaître une maladie.",
+        "skillNature": "Nature (Intelligence) : connaître le terrain, les plantes, les animaux et le climat.",
+        "skillPerception": "Perception (Sagesse) : repérer, entendre ou sentir quelque chose ; elle sert aussi à calculer la perception passive.",
+        "skillPersuasion": "Persuasion (Charisme) : convaincre avec tact, négocier ou obtenir une faveur de bonne foi.",
+        "skillReligion": "Religion (Intelligence) : connaître les divinités, les rites, les prières et les ordres religieux.",
+        "skillPerformance": "Représentation (Charisme) : divertir un public par la musique, la danse, le théâtre ou le récit.",
+        "skillSurvival": "Survie (Sagesse) : suivre une piste, chasser, s'orienter et éviter les dangers naturels.",
+        "skillDeception": "Tromperie (Charisme) : mentir de façon convaincante, se déguiser ou faire diversion.",
+        "speeds": "Les distances que le personnage peut parcourir pendant son tour selon le mode de déplacement : marche, escalade, nage, vol, creusement.",
+        "hitPoints": "La barre montre les points de vie actuels sur le maximum, et les points de vie temporaires s'il y en a. À 0, le personnage tombe inconscient.",
+        "npcHitPointsRoll": "La formule de dés qui donne les points de vie de la créature : nombre de dés de vie, type de dé et bonus fixe.",
+        "senses": "Les sens particuliers du personnage (vision dans le noir, perception des vibrations…) et leur portée.",
+        "deathSaves": "À 0 point de vie, le personnage lance un d20 à chaque tour : 10 ou plus est un succès, moins est un échec. Trois succès le stabilisent, trois échecs le tuent.",
+        "actionsList": "Les attaques et actions que le personnage peut faire pendant son tour. Déplie une ligne pour voir son bonus, ses dégâts et sa portée.",
+        "legendaryActions": "Les actions qu'une créature légendaire peut faire à la fin du tour d'un autre combattant, avec un nombre limité d'utilisations par round.",
+        "lairActions": "Les effets que le repaire d'une créature déclenche à l'initiative 20, tant qu'elle s'y trouve.",
+        "abilitiesAndTraits": "Les capacités spéciales et traits du personnage : dons, capacités de classe ou de race, avec leurs utilisations restantes.",
+        "spells": "Les sorts connus ou préparés, regroupés par niveau. Déplie un sort pour voir ses effets, sa portée et sa durée. Les pastilles « empl. » montrent les emplacements de sorts restants par niveau.",
+        "preparedSpells": "Le nombre de sorts préparés sur le maximum autorisé. Certaines classes choisissent chaque jour les sorts qu'elles peuvent lancer."
       }
     }
   },
@@ -2038,5 +2423,1138 @@
     "description": "Cette campagne ne contient encore aucun personnage. Créez un groupe, puis ajoutez-y vos personnages.",
     "createGroup": "Créer un groupe",
     "createCharacter": "Créer un personnage"
+  },
+  "AccountGate": {
+    "stepIndicator": "Étape {current} sur {total}",
+    "logout": "Se déconnecter",
+    "name": {
+      "title": "Compte irrégulier",
+      "description": "Les règles sur les prénoms et noms ont évolué : seuls les lettres, espaces, apostrophes et traits d'union sont désormais acceptés. Corrigez les informations ci-dessous pour retrouver l'accès à votre compte.",
+      "submit": "Enregistrer et continuer",
+      "saving": "Enregistrement…"
+    },
+    "email": {
+      "title": "Validez votre adresse e-mail",
+      "description": "La validation de l'adresse e-mail est obligatoire pour tous les comptes Chariot : elle protège votre compte et nous permet de vous joindre. Tant qu'elle n'est pas validée, l'accès à Chariot reste bloqué.",
+      "address": "Adresse à valider",
+      "editAddress": "Modifier l'adresse e-mail",
+      "sentTo": "E-mail de validation envoyé à",
+      "send": "M'envoyer l'e-mail de validation",
+      "sendIn": "M'envoyer l'e-mail de validation ({seconds} s)",
+      "resend": "Renvoyer l'e-mail",
+      "resendIn": "Renvoyer l'e-mail ({seconds} s)",
+      "sending": "Envoi…",
+      "saveAddress": "Enregistrer et envoyer",
+      "cancelChange": "Annuler",
+      "feedback": {
+        "sent": "E-mail envoyé à {email}. Ouvrez le lien qu'il contient, puis revenez ici. Pensez à vérifier vos indésirables.",
+        "cooldown": "Un e-mail vient déjà d'être envoyé. Patientez avant d'en demander un nouveau.",
+        "failed": "L'envoi de l'e-mail a échoué. Réessayez dans quelques instants."
+      },
+      "toast": {
+        "validated": "Adresse e-mail validée",
+        "changedAndValidated": "Adresse e-mail modifiée et validée"
+      }
+    }
+  },
+  "characterBuilder": {
+    "warning": "Avertissement",
+    "title": "Assistant de création",
+    "rulesetName": "Règles : {name}",
+    "loading": "Chargement des règles de création…",
+    "loadError": "Impossible de charger les règles de création.",
+    "retry": "Réessayer",
+    "empty": "Aucune règle de création n'est publiée pour l'instant.",
+    "emptyHint": "Tu peux créer ton personnage avec le formulaire.",
+    "openForm": "Ouvrir le formulaire",
+    "chooseRuleset": "Choisis les règles de création",
+    "chooseRulesetDescription": "Plusieurs éditions sont disponibles.",
+    "breadcrumbLabel": "Étapes de création",
+    "stepOf": "Étape {current} sur {total}",
+    "showSteps": "Afficher les étapes",
+    "hideSteps": "Masquer les étapes",
+    "stepState": {
+      "current": "en cours",
+      "complete": "terminée",
+      "error": "à corriger",
+      "unvisited": "à venir"
+    },
+    "previous": "Précédent",
+    "next": "Suivant",
+    "continue": "Continuer vers la fiche",
+    "cancel": "Annuler",
+    "methodTitle": "Méthode de répartition",
+    "methodIntro": "Trois façons d'attribuer tes valeurs de base : choisis-en une.",
+    "pointsGauge": "{spent, number} / {budget, number} points dépensés · {remaining, plural, one {# restant} other {# restants}}",
+    "nextPointCost": "+1 : {cost, plural, =0 {gratuit} one {# pt} other {# pts}}",
+    "scoreAtMax": "maximum",
+    "scoreCost": "coût {cost, plural, =0 {0} one {# pt} other {# pts}}",
+    "decreaseScore": "Baisser {ability}",
+    "increaseScore": "Augmenter {ability}",
+    "arrayValues": "Valeurs à placer",
+    "arrayValueFree": "libre",
+    "alreadyAcquired": "Déjà acquis : {sources}",
+    "summaryArrow": "passe à",
+    "masteryLevel": "Niveau de maîtrise {level}",
+    "notMastered": "non maîtrisée",
+    "overview": {
+      "features": "Capacités et traits",
+      "level": "Niveau {level}",
+      "via": "via {name}",
+      "empty": "Choisis d'abord une option à la page précédente."
+    },
+    "levelGains": {
+      "newEntry": "Nouvelle classe : {name}",
+      "empty": "Rien de nouveau à ce niveau, hormis tes points de vie."
+    },
+    "cancelConfirm": {
+      "title": "Abandonner la création ?",
+      "description": "Les choix faits jusqu'ici seront perdus.",
+      "confirm": "Abandonner",
+      "keep": "Continuer la création"
+    },
+    "blockingTitle": "Pages à corriger avant de continuer",
+    "pagesAdded": "{count, plural, one {# page ajoutée} other {# pages ajoutées}}",
+    "pagesRemoved": "{count, plural, one {# page retirée} other {# pages retirées}}",
+    "answerDropped": "Un choix n'est plus valable et n'est plus appliqué.",
+    "issue": {
+      "required": "Ce choix est obligatoire.",
+      "validation-failed": "Cette valeur n'est pas autorisée par les règles.",
+      "unknown-entry": "Ce choix n'existe pas dans les règles.",
+      "answer-dropped": "Ce choix n'est plus disponible après une modification précédente.",
+      "invalid-value": "Valeur invalide.",
+      "expression-error": "Une règle de cette page n'a pas pu être calculée.",
+      "unstable-state": "Les règles de cette page se contredisent.",
+      "invalid-repeat": "Les pages de cette étape n'ont pas pu être calculées.",
+      "count-not-reached": "Moins de choix que suggéré.",
+      "count-exceeded": "Plus de choix que suggéré.",
+      "allocation-incomplete": "Renseigne une valeur pour chaque caractéristique.",
+      "allocation-method": "Choisis une méthode.",
+      "point-buy-budget": "Tu dépasses le budget de points.",
+      "point-buy-range": "Une valeur sort des limites de l'achat de points.",
+      "standard-array-mismatch": "Utilise chaque valeur du tableau standard une seule fois.",
+      "roll-range": "Un résultat de dés sort des limites possibles.",
+      "countMissing": "{missing, plural, one {Encore # à choisir} other {Encore # à choisir}} ({expected, number} au total).",
+      "countExtra": "{extra, plural, one {# de trop} other {# de trop}} ({expected, number} au maximum)."
+    },
+    "counter": "{count, number} / {expected, number}",
+    "counterLabel": "{count, number} choix sur {expected, number} suggérés",
+    "resetChoice": "Réinitialiser",
+    "resetChoiceAriaLabel": "Réinitialiser : {title}",
+    "grantFrom": "via {owner}",
+    "noOption": "Aucune option disponible.",
+    "searchPlaceholder": "Rechercher…",
+    "selectPlaceholder": "Choisir…",
+    "emptySearch": "Aucun résultat.",
+    "details": "Détails",
+    "suggested": "Suggestion : {value}",
+    "resetSuggestion": "Revenir à la suggestion",
+    "suggestions": "Suggestions",
+    "methodLabel": "Méthode",
+    "method": {
+      "pointBuy": "Achat de points",
+      "standardArray": "Tableau standard",
+      "roll": "Jet de dés"
+    },
+    "pointsRemaining": "Points restants : {points, number}",
+    "rollHelp": "Lance {dice} avec tes propres dés et saisis chaque total : Chariot ne lance jamais les dés.",
+    "rollHelpDrop": "Lance {dice} avec tes propres dés, retire {drop, plural, one {le dé le plus faible} other {les # dés les plus faibles}} et saisis chaque total : Chariot ne lance jamais les dés.",
+    "summary": {
+      "hitPoints": "Points de vie",
+      "armorClass": "Classe d'armure",
+      "proficiencyBonus": "Bonus de maîtrise",
+      "modify": "Modifier",
+      "modifyPage": "Modifier : {page}",
+      "noAnswer": "Aucun choix sur cette page.",
+      "sheet": "Statistiques du personnage"
+    },
+    "spells": {
+      "searchCodex": "Librairie communautaire",
+      "addManually": "Ajouter à la main",
+      "empty": "Aucun sort choisi.",
+      "remove": "Retirer {name}",
+      "edit": "Modifier {name}",
+      "sourceCodex": "Librairie communautaire",
+      "sourceManual": "Manuel",
+      "cantrip": "Sort mineur",
+      "level": "Niveau {level, number}",
+      "levelRange": "Niveaux {min, number} à {max, number}",
+      "outOfRange": "Ce sort sort des niveaux proposés pour ce choix.",
+      "manualTitle": "Ajouter un sort",
+      "manualEditTitle": "Modifier le sort",
+      "save": "Ajouter",
+      "cancel": "Annuler",
+      "codexUnavailableManual": "Tu peux ajouter tes sorts à la main."
+    },
+    "required": "obligatoire",
+    "suggestedChoice": "choix suggéré",
+    "baseOf": "Base de {ability}",
+    "abilityColumn": "Caractéristique",
+    "abilityColumnShort": "Carac.",
+    "baseColumn": "Base",
+    "bonusColumn": "Bonus de race",
+    "totalColumn": "Total",
+    "modifierColumn": "Modificateur",
+    "modifierColumnShort": "Mod.",
+    "methodHelp": {
+      "pointBuy": "Tu as {budget, number} points à répartir : chaque caractéristique va de {min, number} à {max, number}, les valeurs hautes coûtent plus cher.",
+      "standardArray": "Place chacune de ces valeurs une seule fois : {values}.",
+      "choose": "Choisis comment déterminer tes caractéristiques de base.",
+      "pointBuyCosts": "Coût de chaque valeur : {costs}."
+    },
+    "chooseCount": "{count, plural, one {choisis #} other {choisis #}}",
+    "pointCostOption": "{score, number} ({cost, plural, =0 {gratuit} one {# pt} other {# pts}})",
+    "pointCostPair": "{score, number} = {cost, number}",
+    "photo": {
+      "choose": "Choisir une photo",
+      "change": "Changer la photo",
+      "remove": "Retirer la photo",
+      "preview": "Photo du personnage",
+      "none": "Aucune photo",
+      "guestDisabled": "Connecte-toi pour ajouter une photo à ton personnage."
+    },
+    "levelUp": {
+      "title": "Passage au niveau {level}",
+      "saveDraft": "Enregistrer le brouillon",
+      "apply": "Valider le niveau {level}",
+      "saveError": "Le brouillon n'a pas pu être enregistré. Réessaie.",
+      "backToSheet": "Retour à la fiche",
+      "unavailable": {
+        "max-level": "Ce personnage a atteint le niveau maximum.",
+        "no-ruleset": "Les règles avec lesquelles ce personnage a été créé ne sont plus publiées.",
+        "no-import": "Ces règles ne savent pas reconstruire une fiche créée sans l'assistant.",
+        "unmatched": "« {value} » n'existe pas dans les règles de création : la montée de niveau assistée est impossible. Modifiez la fiche à la main."
+      },
+      "cancelConfirm": {
+        "title": "Abandonner les modifications ?",
+        "description": "Les choix faits depuis l'ouverture seront perdus. Le brouillon déjà enregistré est conservé.",
+        "confirm": "Abandonner",
+        "keep": "Continuer"
+      },
+      "confirm": {
+        "title": "Valider le niveau {level} ?",
+        "description": "Les gains du niveau {level} seront appliqués à la fiche. Cette action ne peut pas être annulée.",
+        "confirm": "Valider",
+        "cancel": "Annuler"
+      },
+      "applied": "{name} passe au niveau {level}",
+      "uncertain": {
+        "text": "Ce personnage a été créé sans l'assistant ou modifié avec des données que Chariot ne gère pas : le calcul de certaines valeurs du nouveau niveau peut être incertain. Vérifiez la fiche après la validation.",
+        "ignoredTitle": "Non reconnus par les règles, ignorés :",
+        "ignoredItem": "{kind, select, race {Race} subrace {Sous-race} class {Classe} subclass {Sous-classe} background {Historique} other {Autre}} : {value}"
+      }
+    },
+    "guest": {
+      "download": "Télécharger en PDF",
+      "downloadShort": "PDF",
+      "signIn": "Enregistrer mon personnage",
+      "savedOnlineNotice": "Ta fiche sera enregistrée en ligne : le QR code du PDF y mène, pour la retrouver, la retélécharger ou l'enregistrer dans un compte.",
+      "savedOnline": "Fiche enregistrée en ligne.",
+      "viewOnline": "Voir ma fiche en ligne"
+    }
+  },
+  "guest": {
+    "logoAlt": "Chariot",
+    "signIn": "Se connecter"
+  },
+  "guestCharacter": {
+    "loading": "Chargement de la fiche…",
+    "loadError": "La fiche n'a pas pu être chargée.",
+    "retry": "Réessayer",
+    "untitled": "Personnage sans nom",
+    "notSaved": "Cette fiche n'est enregistrée dans aucun compte. Connecte-toi pour la modifier ou l'enregistrer dans tes personnages.",
+    "notSavedSignedIn": "Cette fiche n'est enregistrée dans aucun compte. La modifier ou l'enregistrer l'ajoute à tes personnages.",
+    "noPhoto": "Aucune photo",
+    "editWithBuilder": "Modifier avec l'assistant",
+    "download": "Télécharger en PDF",
+    "saveToAccount": "Enregistrer dans mes personnages",
+    "signIn": "Enregistrer mon personnage",
+    "backHome": "Retour à l'accueil",
+    "notFound": {
+      "title": "Fiche introuvable",
+      "description": "Ce lien ne correspond à aucune fiche."
+    },
+    "deleted": {
+      "title": "Cette fiche n'existe plus",
+      "description": "Le personnage enregistré à partir de cette fiche a été supprimé."
+    },
+    "save": {
+      "alreadySaved": "Cette fiche a déjà été enregistrée dans un compte.",
+      "notFound": "Cette fiche n'existe plus.",
+      "error": "Le personnage n'a pas pu être enregistré. Réessaie."
+    }
+  },
+  "public": {
+    "header": {
+      "registration": "Inscription",
+      "connection": "Connexion",
+      "home": "Accueil",
+      "packs": "Tarifs",
+      "howWorks": "Modèle",
+      "faq": "FAQ",
+      "features": "Fonctionnalités Chariot",
+      "showcase": "Présentation",
+      "myAccount": "Mon espace",
+      "logout": "Déconnexion",
+      "languageSwitcher": "Changer de langue",
+      "openApp": "Ouvrir Chariot",
+      "builder": "Créer une fiche",
+      "openMenu": "Ouvrir le menu",
+      "menu": "Menu"
+    },
+    "hero": {
+      "title": "Oubliez la gestion et concentrez-vous sur l'immersion",
+      "subtitle": "Votre outil d'optimisation d'expérience de jeu de rôle",
+      "packs": "Nos packs",
+      "registration": "Créer mon compte",
+      "seeApp": "En savoir plus",
+      "myAccount": "Mon espace",
+      "previewAlt": "Aperçu de l'application Chariot pendant une session de jeu",
+      "builderTitle": "Tout pour tes parties de <accent>D&D 5e</accent>",
+      "builderSubtitle": "Fiches de personnage, initiative et combats, sessions en direct : un seul outil pour les joueurs et le MJ.",
+      "builderCta": "Créer ma fiche",
+      "accountCta": "Créer mon compte gratuit"
+    },
+    "credibility": {
+      "ariaLabel": "Points clés de Chariot",
+      "item1": "D&D 5e",
+      "item2": "Sessions multijoueurs en temps réel",
+      "item3": "Suivi de combat intégré",
+      "item4": "Librairie de sorts et monstres multilingue"
+    },
+    "personas": {
+      "title": "Un compte, deux espaces",
+      "description": "Un seul compte Chariot : basculez entre l'espace maître du jeu et l'espace joueur selon votre rôle à table.",
+      "tabsAria": "Choisir le profil à comparer",
+      "tabGm": "Maître du jeu",
+      "tabPlayer": "Joueur",
+      "withoutTitle": "Sans",
+      "withTitle": "Avec",
+      "gm": {
+        "without": {
+          "item1": "Vos statblocks de PNJ sont éparpillés entre des marque-pages dans des livres, des captures d'écran de Reddit et des stats faites maison sur un bout de papier",
+          "item2": "Vous envoyez des messages plus ou moins subtils pour informer un joueur d'un item qu'il vient d'obtenir ou vous cassez votre rythme en prenant la fiche du débutant pour l'aider",
+          "item3": "Lancer un combat casse complètement l'immersion de jeu de rôle autour de la table",
+          "item4": "L'initiative, les PV et les états sont difficiles à suivre pendant le combat",
+          "item5": "Vos joueurs n'arrivent pas à suivre le combat"
+        },
+        "with": {
+          "item1Title": "PNJ organisés par groupes",
+          "item1Description": "créez et gérez vos PNJ triés selon votre scénario",
+          "item2Title": "Gestion des fiches joueurs en temps réel",
+          "item2Description": "gérez les points de vie, l'inventaire et l'état de vos PJ depuis votre espace MJ",
+          "item3Title": "Combats en 2 clics",
+          "item3Description": "lancez un combat sans casser le rythme narratif",
+          "item4Title": "Suivi détaillé du combat",
+          "item4Description": "initiative, PV et états centralisés dans une interface MJ fluide",
+          "item5Title": "Visibilité joueur paramétrable",
+          "item5Description": "contrôlez tout ce que voient les joueurs pendant le combat"
+        }
+      },
+      "player": {
+        "without": {
+          "item1": "Fiches papier ou PDF à mettre à jour à la main",
+          "item2": "Sorts et capacités à gérer mentalement ou sur papier",
+          "item3": "Aucun support visuel pour se rendre compte des tours en combat",
+          "item4": "Interaction difficile entre le MJ et votre fiche"
+        },
+        "with": {
+          "item1Title": "Fiches numériques dédiées",
+          "item1Description": "créez et gérez vos personnages depuis un espace joueur",
+          "item2Title": "Sorts et capacités",
+          "item2Description": "gestion automatisée de vos sorts et de vos capacités en jeu",
+          "item3Title": "Combat en temps réel",
+          "item3Description": "suivez l'initiative et les tours selon ce que votre MJ vous autorise à voir",
+          "item4Title": "Fiche synchronisée",
+          "item4Description": "le MJ peut intervenir sur votre fiche pour des raisons narratives ou pour vous aider"
+        }
+      }
+    },
+    "packsSection": {
+      "title": "Tarifs",
+      "description": "Tous les packs proposent le même Wheel, seule la quantité change. Achetez selon vos besoins, sans abonnement.",
+      "freeWheelOffer": "1 Wheel offert à l'inscription"
+    },
+    "finalCta": {
+      "title": "Essayez Chariot dès maintenant",
+      "description": "Concentrez-vous sur l'immersion, on s'occupe du reste.",
+      "registration": "Créer mon compte",
+      "myAccount": "Mon espace",
+      "packs": "Voir les packs",
+      "builderTitle": "Ton <accent>prochain personnage</accent> t’attend",
+      "builderDescription": "Crée ta fiche gratuitement, télécharge-la en PDF et retrouve-la sur Chariot quand tu veux.",
+      "builderCta": "Créer ma fiche"
+    },
+    "packs": {
+      "custom": {
+        "name": "Nos 3 packs",
+        "title": "Montant personnalisé",
+        "description": "Choisissez le nombre de Wheels dont vous avez besoin, sans pack prédéfini.",
+        "fromPrice": "À partir de {price}€ par joueur pour 8h",
+        "cta": "Montant personnalisé"
+      },
+      "explorator": {
+        "name": "EXPLORATEUR",
+        "description": "Vous découvrez le jeu de rôle ou jouez occasionnellement ? Testez Chariot à votre table, sans vous engager sur le long terme."
+      },
+      "legendary": {
+        "name": "LÉGENDE",
+        "description": "Campagne longue ou groupe actif ? Faites le choix de la tranquillité avec un stock permettant d'enchaîner les parties."
+      },
+      "aventurer": {
+        "name": "AVENTURIER",
+        "description": "Vous jouez régulièrement ? Optez, comme la plupart de nos joueurs, pour le volume de Wheels pensé pour la majorité des groupes."
+      },
+      "cta": "Obtenir ce pack",
+      "recommended": "Recommandé",
+      "pricingFootnote": "Achat unique, sans abonnement.",
+      "priceUnavailable": "Prix indisponible",
+      "wheelsIncluded": "{count} Wheels",
+      "perPlayerPrice": "{price}€ / joueur · 8h",
+      "discountOffer": "{percent}% offert",
+      "loading": "Chargement des packs...",
+      "loadError": "Impossible de charger les packs pour le moment."
+    },
+    "howWorks": {
+      "title": "Payez uniquement lorsque vous jouez",
+      "step1": {
+        "title": "Préparation",
+        "description": "Préparation de la session pour le MJ et du personnage pour les joueurs.",
+        "badge": "Gratuit",
+        "bullet1": "Gestion des multiples personnages pour les joueurs",
+        "bullet2": "Gestion des campagnes, PNJ et tri par groupe de ceux-ci"
+      },
+      "step2": {
+        "title": "Invitation et lancement",
+        "description": "Le MJ invite les joueurs et lance la session.",
+        "bullet1Before": "Le lancement de la session demande 1",
+        "bullet1After": "par participant",
+        "bullet2Prefix": "Les",
+        "bullet2Suffix": "peuvent être achetés depuis votre profil ou dans l'onglet",
+        "packsLink": "Tarifs"
+      },
+      "step3": {
+        "title": "Jeu en mode Session",
+        "description": "Accès à l'interactivité et aux options de session : compteur de sorts, repos, etc.",
+        "bullet1": "Le MJ peut arrêter la session à tout moment.",
+        "bullet2": "Une session ne peut pas dépasser 8 heures."
+      },
+      "wheelWord": "Wheel",
+      "wheelsWord": "Wheels"
+    },
+    "features": {
+      "title": "Tout ce qu'il faut à ta table",
+      "description": "Création de personnage, fiches, sessions, combats et librairie communautaire réunis au même endroit, pour les joueurs comme pour le MJ. Le compte est gratuit. Les sessions en direct utilisent des Wheels, et le premier t'est offert.",
+      "listLabel": "Fonctionnalités de Chariot",
+      "autoplayPause": "Mettre en pause le défilement des fonctionnalités",
+      "autoplayPlay": "Reprendre le défilement des fonctionnalités",
+      "builder": {
+        "title": "Création de personnage",
+        "points": [
+          {
+            "title": "Guidé pas à pas",
+            "text": "De la race à l'équipement, chaque étape explique ce que tes choix t'apportent."
+          },
+          {
+            "title": "Règles appliquées pour toi",
+            "text": "Modificateurs, maîtrises et emplacements de sorts calculés selon D&D 5e (2014)."
+          },
+          {
+            "title": "PDF avec QR code",
+            "text": "Une fiche de 3 pages prête à imprimer, dont le QR code ouvre ta fiche en ligne."
+          }
+        ],
+        "alt": "Assistant de création de personnage D&D 5e de Chariot, à l'étape des choix"
+      },
+      "characterSheet": {
+        "title": "Fiches de personnage et statblocks",
+        "points": [
+          {
+            "title": "Toute ta fiche papier",
+            "text": "Rangée en onglets : général, combat, magie, inventaire et histoire."
+          },
+          {
+            "title": "Actions triées",
+            "text": "Action, action bonus et réaction, chacune à sa place."
+          },
+          {
+            "title": "Sorts à portée de clic",
+            "text": "Emplacements, préparation et description de chaque sort."
+          }
+        ],
+        "alt": "Fiche de personnage Chariot (onglet Général) avec caractéristiques et compétences"
+      },
+      "sessions": {
+        "title": "Sessions en direct",
+        "points": [
+          {
+            "title": "Invitation en un clic",
+            "text": "Tes joueurs rejoignent la session par lien ou par QR code."
+          },
+          {
+            "title": "Toute la table à jour",
+            "text": "Fiches, points de vie et états synchronisés en temps réel."
+          },
+          {
+            "title": "Sur tous les écrans",
+            "text": "Sur ordinateur, tablette ou mobile."
+          }
+        ],
+        "alt": "Salon d'une session en direct sur Chariot, avec le code, le QR code et les joueurs connectés"
+      },
+      "combat": {
+        "title": "Combats et initiative",
+        "points": [
+          {
+            "title": "Combat préparé",
+            "text": "Lance un combat avec tes joueurs et les ennemis préparés à l'avance."
+          },
+          {
+            "title": "Initiative suivie",
+            "text": "Tours, points de vie et états suivis en direct."
+          },
+          {
+            "title": "Joueurs dans la boucle",
+            "text": "Tes joueurs suivent le combat en temps réel depuis leur session."
+          }
+        ],
+        "alt": "Gestionnaire de combat Chariot avec initiative, PV et états"
+      },
+      "codex": {
+        "title": "Librairie communautaire",
+        "points": [
+          {
+            "title": "Partagée par la communauté",
+            "text": "Des sorts et des monstres, en plusieurs langues."
+          },
+          {
+            "title": "Recherche rapide",
+            "text": "Consultable pendant la partie."
+          },
+          {
+            "title": "Import en un clic",
+            "text": "Un sort ou un PNJ ajouté, fiche pré-remplie."
+          }
+        ],
+        "alt": "Recherche de monstre dans la librairie communautaire de Chariot, avec sa fiche détaillée"
+      }
+    },
+    "faq": {
+      "title": "FAQ",
+      "q1": "Quel système de jeu prenez-vous en charge ?",
+      "a1": "Pour le moment, nous prenons uniquement en charge Donjons & Dragons 5e édition, mais nous avons pour ambition de prendre en charge d'autres systèmes de jeu à l'avenir. N'hésitez pas à nous faire part de vos suggestions !",
+      "q2": "Combien de temps dure un Wheel ?",
+      "a2": "Un Wheel dure 8h une fois consommé, mais tant qu'il n'est pas dépensé vous pouvez le garder à vie !",
+      "q3": "Que permet une session live sur Chariot ?",
+      "a3": "Pendant une session, le groupe est synchronisé en temps réel : combat et initiative, fiches joueurs, lancer de sorts, repos et actions de partie. Le MJ contrôle ce que les joueurs voient.",
+      "q4": "Faut-il un compte différent pour maître du jeu et joueur ?",
+      "a4": "Non. Un seul compte Chariot donne accès à l'espace maître du jeu et à l'espace joueur. Basculez entre les deux selon votre rôle à table.",
+      "q5": "Comment un joueur rejoint une session ?",
+      "a5": "Le MJ lance une session et partage le code. Dans l'espace joueur, utilisez « Rejoindre une session », choisissez votre fiche et entrez le code.",
+      "q6": "Quand ai-je besoin d'un Wheel ?",
+      "a6": "Un Wheel est consommé pour lancer une session live (1 Wheel = 1 joueur pour 8h de partie). Créer campagnes, fiches et préparer hors session est gratuit. Votre premier Wheel est offert à l'inscription.",
+      "q7": "Puis-je importer ma préparation existante dans Chariot ?",
+      "a7": "Pour le moment, vous ne pouvez pas importer vos préparation, cependant, vous pouvez importer des monstres et des sorts depuis la bibliothèque communautaire de Chariot. ",
+      "q8": "Est-ce que ça vaut vraiment 2 € par joueur ?",
+      "a8": "Un Wheel, c'est 8 heures de session live pour un joueur : fiches, combats et sorts synchronisés pour toute la table. Préparer campagnes et personnages reste gratuit. Pas d'abonnement : vous n'achetez que ce que vous jouez, et le premier Wheel est offert à l'inscription. Le prix au Wheel est dégressif grâce à nos packs adaptés aux différents profils de joueurs.",
+      "contactTitle": "Vous ne trouvez pas votre réponse ?",
+      "contactDescription": "On se fera un plaisir de vous aider par mail",
+      "contactCta": "Nous contacter"
+    },
+    "footer": {
+      "mobile": {
+        "tou": "CGU",
+        "tos": "CGV"
+      },
+      "tou": "Conditions générales d'utilisation",
+      "tos": "Conditions générales de vente",
+      "privacyPolicy": "Politique de confidentialité",
+      "legalNotice": "Mentions légales",
+      "contact": "Nous contacter",
+      "cookiePreferences": "Préférences de cookies"
+    },
+    "notFound": {
+      "message": "Page introuvable. Redirection vers l'accueil..."
+    },
+    "error": {
+      "title": "Oups ! Une erreur s'est produite",
+      "description": "Nous avons rencontré une erreur inattendue lors du traitement de votre demande.",
+      "unknownError": "Une erreur inconnue s'est produite",
+      "suggestion": "Voici quelques actions que vous pouvez essayer :",
+      "suggestions": {
+        "refresh": "Actualiser la page",
+        "retry": "Réessayer votre action",
+        "contact": "Contacter le support si le problème persiste"
+      },
+      "actions": {
+        "retry": "Réessayer",
+        "home": "Retour à l'Accueil"
+      }
+    },
+    "TOU": {
+      "sections": [
+        {
+          "title": "Article 1 - Objet",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Les présentes Conditions Générales d’Utilisation (CGU) ont pour objet de définir les modalités d’accès et d’utilisation de l’application Chariot proposée par CHARIOT, accessible via le site {a}."
+            },
+            {
+              "type": "paragraph",
+              "text": "Chariot est un service en ligne dédié à l’accompagnement des Maîtres du Jeu (MJ) dans la gestion de campagnes de Donjons & Dragons (D&D)."
+            }
+          ]
+        },
+        {
+          "title": "Article 2 - Acceptation des CGU",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "L’utilisateur reconnaît avoir pris connaissance des présentes CGU et les accepter sans réserve avant toute utilisation du service."
+            }
+          ]
+        },
+        {
+          "title": "Article 3 - Description du service",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Le service propose une version freemium permettant de créer, organiser et gérer des campagnes, ainsi que l’achat ponctuel de packs de Wheels (sans abonnement ni reconduction automatique) offrant des fonctionnalités avancées."
+            }
+          ]
+        },
+        {
+          "title": "Article 4 - Inscription et accès",
+          "content": [
+            {
+              "type": "list",
+              "text": "L’accès aux fonctionnalités nécessite la création d’un compte utilisateur."
+            },
+            {
+              "type": "list",
+              "text": "L’utilisateur s’engage à fournir des informations exactes."
+            },
+            {
+              "type": "list",
+              "text": "L’utilisateur est responsable de la confidentialité de ses identifiants."
+            }
+          ]
+        },
+        {
+          "title": "Article 5 – Utilisation autorisée et interdite",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "L’utilisateur s’engage à ne pas :"
+            },
+            {
+              "type": "list",
+              "text": "utiliser le service à des fins illégales ou non conformes aux CGU,"
+            },
+            {
+              "type": "list",
+              "text": "porter atteinte aux droits de tiers,"
+            },
+            {
+              "type": "list",
+              "text": "perturber le fonctionnement du service,"
+            },
+            {
+              "type": "list",
+              "text": "tenter d’accéder à des zones réservées du service."
+            }
+          ]
+        },
+        {
+          "title": "Article 6 – Propriété intellectuelle",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Chariot et ses contenus (design, code, logos, etc.) sont la propriété exclusive de CHARIOT."
+            },
+            {
+              "type": "paragraph",
+              "text": "Les contenus générés par l’utilisateur lui appartiennent, mais l’utilisateur concède à CHARIOT un droit d’exploitation limité pour assurer le fonctionnement du service."
+            }
+          ]
+        },
+        {
+          "title": "Article 7 – Données personnelles",
+          "content": [
+            {
+              "type": "list",
+              "text": "La gestion des données personnelles est décrite dans la Politique de confidentialité."
+            },
+            {
+              "type": "list",
+              "text": "L’utilisateur dispose de droits d’accès, de modification et de suppression."
+            }
+          ]
+        },
+        {
+          "title": "Article 8 – Responsabilité",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT s’engage à fournir un service fiable mais ne peut garantir une disponibilité 100%."
+            },
+            {
+              "type": "list",
+              "text": "L’utilisateur utilise le service à ses risques et périls."
+            },
+            {
+              "type": "list",
+              "text": "La responsabilité de CHARIOT est limitée aux cas de faute lourde ou intentionnelle."
+            }
+          ]
+        },
+        {
+          "title": "Article 9 – Modification du service et des CGU",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT peut modifier les CGU et le service à tout moment."
+            },
+            {
+              "type": "list",
+              "text": "L’utilisateur sera informé par e-mail ou notification."
+            },
+            {
+              "type": "list",
+              "text": "La poursuite de l’utilisation vaut acceptation des modifications."
+            }
+          ]
+        },
+        {
+          "title": "Article 10 – Durée et résiliation",
+          "content": [
+            {
+              "type": "list",
+              "text": "L’utilisateur peut supprimer son compte à tout moment."
+            },
+            {
+              "type": "list",
+              "text": "CHARIOT peut suspendre ou supprimer un compte en cas de violation des CGU."
+            }
+          ]
+        },
+        {
+          "title": "Article 11 – Loi applicable et litiges",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Les présentes CGU sont soumises au droit français. En cas de litige, les tribunaux compétents sont ceux du siège social de CHARIOT."
+            }
+          ]
+        }
+      ]
+    },
+    "TOS": {
+      "sections": [
+        {
+          "title": "Article 1 – Objet",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Les présentes Conditions Générales de Vente régissent la vente de packs de Wheels et des services payants associés de l’application Chariot par CHARIOT."
+            }
+          ]
+        },
+        {
+          "title": "Article 2 – Offres et tarifs",
+          "content": [
+            {
+              "type": "list",
+              "text": "Les offres payantes correspondent à 4 packs de Wheels décrits sur le site."
+            },
+            {
+              "type": "list",
+              "text": "Les prix sont indiqués en euros TTC et la quantité de certains packs peut être augmentée lors du paiement."
+            },
+            {
+              "type": "list",
+              "text": "Les tarifs peuvent être modifiés, les utilisateurs en seront informés avant facturation."
+            }
+          ]
+        },
+        {
+          "title": "Article 3 – Commande",
+          "content": [
+            {
+              "type": "list",
+              "text": "La commande se fait en ligne via le service de paiement sécurisé de Chariot."
+            },
+            {
+              "type": "list",
+              "text": "La validation de la commande vaut acceptation des CGV et déclenche le crédit immédiat des Wheels."
+            }
+          ]
+        },
+        {
+          "title": "Article 4 – Paiement",
+          "content": [
+            {
+              "type": "list",
+              "text": "Le paiement s’effectue en ligne via le service de paiement sécurisé de Chariot."
+            },
+            {
+              "type": "list",
+              "text": "Les moyens de paiement acceptés sont les cartes bancaires principales."
+            },
+            {
+              "type": "list",
+              "text": "Les paiements sont sécurisés et débités au moment de la validation de la commande."
+            }
+          ]
+        },
+        {
+          "title": "Article 5 – Durée et absence de renouvellement",
+          "content": [
+            {
+              "type": "list",
+              "text": "Les packs de Wheels sont des achats ponctuels sans reconduction automatique."
+            },
+            {
+              "type": "list",
+              "text": "Les Wheels crédités restent disponibles sur le compte utilisateur tant qu’ils ne sont pas consommés et que le compte est actif."
+            }
+          ]
+        },
+        {
+          "title": "Article 6 – Droit de rétractation",
+          "content": [
+            {
+              "type": "list",
+              "text": "La demande de remboursement peut être formulée dans un délai de 14 jours via l’e-mail support."
+            },
+            {
+              "type": "list",
+              "text": "Un remboursement n’est possible que pour des packs achetés et non consommés, sous réserve d’un solde de Wheels suffisant."
+            },
+            {
+              "type": "list",
+              "text": "Le remboursement est effectué par pack acheté (sans recomposition en packs différents) et les Wheels correspondants sont déduits lors du traitement."
+            }
+          ]
+        },
+        {
+          "title": "Article 7 – Résiliation, suspension et accès",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT peut suspendre l’accès en cas de non-paiement ou de violation des CGU."
+            },
+            {
+              "type": "list",
+              "text": "En cas de suspension ou de suppression du compte, l’accès aux Wheels non utilisés peut être limité ou perdu selon les obligations légales et techniques applicables."
+            }
+          ]
+        },
+        {
+          "title": "Article 8 – Garantie et responsabilité",
+          "content": [
+            {
+              "type": "list",
+              "text": "Les services sont fournis “en l’état”."
+            },
+            {
+              "type": "list",
+              "text": "La responsabilité de CHARIOT est limitée conformément à la loi."
+            }
+          ]
+        },
+        {
+          "title": "Article 9 – Données personnelles",
+          "content": [
+            {
+              "type": "list",
+              "text": "Voir la Politique de confidentialité."
+            }
+          ]
+        },
+        {
+          "title": "Article 10 – Loi applicable et juridiction",
+          "content": [
+            {
+              "type": "list",
+              "text": "Droit français, tribunaux du siège social."
+            }
+          ]
+        }
+      ]
+    },
+    "legalNotice": {
+      "sections": [
+        {
+          "title": "Éditeur du site",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Le site Chariot {a} est édité par :"
+            },
+            {
+              "type": "list",
+              "text": "Nom de l’éditeur : CHARIOT"
+            },
+            {
+              "type": "list",
+              "text": "Statut juridique : En cours d'obtention"
+            },
+            {
+              "type": "list",
+              "text": "Adresse du siège : 82B Allée de Barcelone, 31000 Toulouse, France"
+            },
+            {
+              "type": "list",
+              "text": "Numéro SIREN / SIRET : En cours d'obtention"
+            },
+            {
+              "type": "list",
+              "text": "Adresse e-mail : {e}"
+            },
+            {
+              "type": "list",
+              "text": "Directeur de la publication : Elvis PICHOU & Hugo PIEDANNA, présidents de la future SAS CHARIOT"
+            }
+          ]
+        },
+        {
+          "title": "Hébergement",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Le site est hébergé par :"
+            },
+            {
+              "type": "list",
+              "text": "Hébergeur : HOSTINGER"
+            },
+            {
+              "type": "list",
+              "text": "Adresse : 61 Lordou Vironos Street, 6023 Larnaca, Chypre"
+            },
+            {
+              "type": "list",
+              "text": "Site web : https://www.hostinger.com/"
+            },
+            {
+              "type": "list",
+              "text": "E-mail de contact : support@hostinger.com"
+            }
+          ]
+        },
+        {
+          "title": "Propriété intellectuelle",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "L’ensemble des contenus présents sur le site Chariot, incluant de manière non exhaustive les textes, images, graphismes, logo, icônes, interfaces, éléments audio et vidéo, ainsi que le code source, sont protégés par les lois en vigueur sur la propriété intellectuelle et sont la propriété exclusive de l’éditeur, sauf mention contraire."
+            },
+            {
+              "type": "paragraph",
+              "text": "Toute reproduction, distribution, modification, adaptation, retransmission ou publication, même partielle, est strictement interdite sans l’accord écrit préalable de l’éditeur."
+            }
+          ]
+        },
+        {
+          "title": "Responsabilité",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "L’éditeur met tout en œuvre pour fournir sur le site Chariot des informations aussi précises que possible. Toutefois, il ne pourra être tenu responsable des omissions, des inexactitudes ou des carences dans la mise à jour, qu’elles soient de son fait ou du fait de tiers."
+            },
+            {
+              "type": "paragraph",
+              "text": "L’utilisateur du site reconnaît disposer de la compétence et des moyens nécessaires pour accéder et utiliser ce site. Il reconnaît également avoir vérifié que la configuration informatique utilisée ne contient aucun virus et qu’elle est en parfait état de fonctionnement."
+            },
+            {
+              "type": "paragraph",
+              "text": "Des liens hypertextes peuvent renvoyer vers d’autres sites que le site Chariot. L’éditeur dégage toute responsabilité quant au contenu de ces sites."
+            }
+          ]
+        },
+        {
+          "title": "Crédits des images au sein de l'application",
+          "content": [
+            {
+              "type": "list",
+              "text": "Image campagne : designed by liuzishan - Freepik.com"
+            },
+            {
+              "type": "list",
+              "text": "Image personnage : designed by Freepik"
+            },
+            {
+              "type": "list",
+              "text": "Image session : designed by upklyak - Freepik.com"
+            }
+          ]
+        },
+        {
+          "title": "Données personnelles",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Pour toute information concernant la collecte et le traitement de vos données personnelles, y compris les données de paiement et d’historique d’achats de packs de Wheels, veuillez consulter notre Politique de confidentialité."
+            }
+          ]
+        }
+      ]
+    },
+    "privacyPolicy": {
+      "sections": [
+        {
+          "title": "Introduction",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "La présente politique décrit les principes de collecte et de traitement des données personnelles liés au service Chariot."
+            }
+          ]
+        },
+        {
+          "title": "Données collectées",
+          "content": [
+            {
+              "type": "list",
+              "text": "Données d’identification,"
+            },
+            {
+              "type": "list",
+              "text": "Données de connexion,"
+            },
+            {
+              "type": "list",
+              "text": "Données relatives à l’usage du service,"
+            },
+            {
+              "type": "list",
+              "text": "Données de transaction liées à l’achat de packs de Wheels et aux demandes de remboursement."
+            }
+          ]
+        },
+        {
+          "title": "Finalités",
+          "content": [
+            {
+              "type": "list",
+              "text": "Gestion du compte,"
+            },
+            {
+              "type": "list",
+              "text": "Fourniture du service,"
+            },
+            {
+              "type": "list",
+              "text": "Gestion des achats de packs, du crédit de Wheels et des remboursements éligibles,"
+            },
+            {
+              "type": "list",
+              "text": "Marketing (avec consentement),"
+            },
+            {
+              "type": "list",
+              "text": "Amélioration du service."
+            }
+          ]
+        },
+        {
+          "title": "Durée de conservation",
+          "content": [
+            {
+              "type": "list",
+              "text": "Données conservées le temps nécessaire à la finalité,"
+            },
+            {
+              "type": "list",
+              "text": "Conservation des justificatifs de transaction selon les obligations légales comptables et fiscales,"
+            },
+            {
+              "type": "list",
+              "text": "Respect des autres obligations légales."
+            }
+          ]
+        },
+        {
+          "title": "Droits des utilisateurs",
+          "content": [
+            {
+              "type": "list",
+              "text": "Accès, rectification, suppression,"
+            },
+            {
+              "type": "list",
+              "text": "Opposition au traitement,"
+            },
+            {
+              "type": "list",
+              "text": "Portabilité,"
+            },
+            {
+              "type": "list",
+              "text": "Contact pour exercer ses droits."
+            }
+          ]
+        },
+        {
+          "title": "Sécurité",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Mesures techniques et organisationnelles pour protéger les données, avec recours au service de paiement sécurisé de Chariot."
+            }
+          ]
+        },
+        {
+          "title": "Cookies",
+          "content": [
+            {
+              "type": "list",
+              "text": "Utilisation limitée,"
+            },
+            {
+              "type": "list",
+              "text": "Consentement requis."
+            },
+            {
+              "type": "paragraph",
+              "text": "Avec votre consentement, nous utilisons PostHog (hébergé dans l'Union Européenne) pour mesurer la fréquentation du site, comprendre la navigation et suivre le lancement du processus d'achat. Vous pouvez retirer votre consentement à tout moment via le bandeau affiché lors de votre première visite."
+            }
+          ]
+        },
+        {
+          "title": "Contact",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "E-mail : {e} pour toute question relative à la protection des données, au RGPD, aux achats ou aux remboursements."
+            }
+          ]
+        }
+      ]
+    },
+    "auth": {
+      "loading": "Chargement...",
+      "pleaseWait": "Veuillez patienter pendant la vérification de votre session",
+      "loginSuccess": "Connexion réussie",
+      "logoutSuccess": "Déconnexion réussie"
+    },
+    "checkout": {
+      "authRequired": "Accédez à votre pack",
+      "authRequiredDescription": "Connectez-vous ou créez un compte pour finaliser votre achat.",
+      "login": "Se connecter",
+      "register": "Créer un compte",
+      "cancel": "Annuler"
+    },
+    "consentBanner": {
+      "title": "Préférences de cookies",
+      "description": "Nous utilisons des cookies analytiques (PostHog, hébergé en UE) pour mesurer la fréquentation et améliorer le site. Vous pouvez accepter ou refuser à tout moment.",
+      "accept": "Accepter",
+      "decline": "Refuser"
+    },
+    "a11y": {
+      "skipToContent": "Aller au contenu"
+    }
   }
 }

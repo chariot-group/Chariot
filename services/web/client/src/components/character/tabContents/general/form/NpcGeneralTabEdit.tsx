@@ -24,6 +24,8 @@ import NpcStatisticsUpdate from "@/components/character/tabContents/shared/NpcSt
 import { formatChallengeRating, parseChallengeRatingInput } from "@/utils/challengeRating.utils";
 import { useEffect, useState, type ReactNode } from "react";
 import SensesUpdateSection from "@/components/character/tabContents/general/shared/SensesUpdateSection";
+import { CharacterFieldHelp, LabelWithHelp } from "@/components/character/fieldHelp/CharacterFieldHelp";
+import { fieldBounds } from "@/lib/characterFieldHelp";
 
 interface NpcGeneralTabEditProps {
   npc: NPC;
@@ -113,11 +115,12 @@ export default function NpcGeneralTabEdit({ npc, accentColor, avatar, form }: Np
                       data-invalid={fieldState.invalid}
                       orientation="vertical"
                       className="flex-1">
-                      <label
+                      <LabelWithHelp
+                        field="npcType"
                         htmlFor="character-type"
                         className="text-sm font-medium">
                         {tEdit("type")}
-                      </label>
+                      </LabelWithHelp>
                       <Input
                         {...field}
                         value={field.value || ""}
@@ -145,11 +148,12 @@ export default function NpcGeneralTabEdit({ npc, accentColor, avatar, form }: Np
                       data-invalid={fieldState.invalid}
                       orientation="vertical"
                       className="flex-1">
-                      <label
+                      <LabelWithHelp
+                        field="npcSubtype"
                         htmlFor="character-subtype"
                         className="text-sm font-medium">
                         {tNpc("subtypeLabel")}
-                      </label>
+                      </LabelWithHelp>
                       <Input
                         {...field}
                         value={field.value || ""}
@@ -183,11 +187,12 @@ export default function NpcGeneralTabEdit({ npc, accentColor, avatar, form }: Np
                       data-invalid={fieldState.invalid}
                       orientation="vertical"
                       className="flex-1">
-                      <label
+                      <LabelWithHelp
+                        field="challengeRating"
                         htmlFor="challenge-rating"
                         className="text-sm font-medium">
                         {tEdit("challengeRating")}
-                      </label>
+                      </LabelWithHelp>
                       <Input
                         name={field.name}
                         ref={field.ref}
@@ -231,11 +236,12 @@ export default function NpcGeneralTabEdit({ npc, accentColor, avatar, form }: Np
                       data-invalid={fieldState.invalid}
                       orientation="vertical"
                       className="flex-1">
-                      <label
+                      <LabelWithHelp
+                        field="npcExperience"
                         htmlFor="experience-points"
                         className="text-sm font-medium">
                         {tEdit("experiencePoints")}
-                      </label>
+                      </LabelWithHelp>
                       <Input
                         {...field}
                         value={field.value || ""}
@@ -244,7 +250,7 @@ export default function NpcGeneralTabEdit({ npc, accentColor, avatar, form }: Np
                         aria-describedby={fieldState.error ? "experience-points-error" : undefined}
                         placeholder={tEdit("zeroPlaceholder")}
                         type="number"
-                        min="0"
+                        min={fieldBounds("npcExperience").min}
                       />
                       {fieldState.error && (
                         <FieldError
@@ -265,11 +271,12 @@ export default function NpcGeneralTabEdit({ npc, accentColor, avatar, form }: Np
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="alignment"
                     htmlFor="alignment"
                     className="text-sm font-medium">
                     {t("alignment")}
-                  </label>
+                  </LabelWithHelp>
                   <Select
                     value={field.value || ""}
                     onValueChange={field.onChange}>
@@ -308,11 +315,12 @@ export default function NpcGeneralTabEdit({ npc, accentColor, avatar, form }: Np
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="npcPassivePerception"
                     htmlFor="passive-perception"
                     className="text-sm font-medium">
                     {t("passivePerceptionOverride")}
-                  </label>
+                  </LabelWithHelp>
                   <Input
                     {...field}
                     value={field.value || ""}
@@ -353,6 +361,12 @@ export default function NpcGeneralTabEdit({ npc, accentColor, avatar, form }: Np
         <GeneralSectionCard
           headingId="skills-heading-edit"
           title={t("skills")}
+          titleHelp={
+            <CharacterFieldHelp
+              field="skills"
+              label={t("skills")}
+            />
+          }
           accentColor={accentColor}
           className={SLOTS.skills}>
           <NpcSkillsEdit form={form} />
@@ -362,6 +376,12 @@ export default function NpcGeneralTabEdit({ npc, accentColor, avatar, form }: Np
         <GeneralSectionCard
           headingId="character-characteristics-edit"
           title={t("characteristics")}
+          titleHelp={
+            <CharacterFieldHelp
+              field="abilityScores"
+              label={t("characteristics")}
+            />
+          }
           accentColor={accentColor}
           className={SLOTS.abilityScores}>
           <AbilityScoresEdit
@@ -373,6 +393,12 @@ export default function NpcGeneralTabEdit({ npc, accentColor, avatar, form }: Np
         <GeneralSectionCard
           headingId="character-savingthrows-edit"
           title={t("savingThrows")}
+          titleHelp={
+            <CharacterFieldHelp
+              field="savingThrows"
+              label={t("savingThrows")}
+            />
+          }
           accentColor={accentColor}
           className={SLOTS.savingThrows}>
           <SavingThrowsEdit
@@ -410,11 +436,12 @@ export default function NpcGeneralTabEdit({ npc, accentColor, avatar, form }: Np
                 <Field
                   data-invalid={fieldState.invalid}
                   orientation="vertical">
-                  <label
+                  <LabelWithHelp
+                    field="languages"
                     htmlFor="npc-languages"
                     className="text-sm font-medium">
                     {t("languages")}
-                  </label>
+                  </LabelWithHelp>
                   <TagInput
                     id="npc-languages"
                     value={field.value || []}

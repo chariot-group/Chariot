@@ -15,6 +15,15 @@ import { useSearchParams, useRouter, useParams } from "next/navigation";
 import { useMemo, useRef } from "react";
 import { useFormState } from "react-hook-form";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { takeBuilderReturnPath } from "@/lib/characterBuilder/builderReturn";
+import { takeBuilderPhoto } from "@/lib/characterBuilder/builderPhoto";
+import guestCharacterService, { guestErrorStatus } from "@/services/GuestCharacterService";
+import { trackFunnel } from "@/lib/analytics/funnel";
+import { loadPendingGuestSave, savePendingGuestSave } from "@/lib/guest/guestCharacterStorage";
+import { useBuilderPhotoState } from "@/hooks/useBuilderPhotoState";
+import { MediaAvatarUpload } from "@/components/media/MediaAvatarUpload";
+import MediaService from "@/services/MediaService";
+import { invalidateMediaAvatarCache } from "@/lib/mediaAvatarCache";
 import { clearNpcCodexDraft, clearPlayerCodexDraft, selectNpcCodexDraft, selectPlayerCodexDraft } from "@/store/slices/codexDraftSlice";
 import { selectCharactersWithoutGroup, upsertCharacterWithoutGroup, upsertPlayerSpaceNpc } from "@/store/slices/characterSlice";
 import { isPlayer } from "@/utils/global.utils";
@@ -94,6 +103,51 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
   const campaignId = params.idCampaign as string;
   const hasPlayerSpaceCharacter = useAppSelector(selectCharactersWithoutGroup).length > 0;
   const resolvedGroupId = groupId || (params.idGroup as string);
+
+  const fromBuilder = searchParams.get("fromBuilder") === "1";
+
+  // Saving a guest sheet to the account: the form creates the character through the guest sheet, so its link (the
+  // PDF QR code) then leads to it. @see FR-character-builder-guest — Saving a guest sheet to an account
+  const [pendingGuestToken] = React.useState(() =>
+    fromBuilder && characterType === "players" && !campaignId && typeof window !== "undefined"
+      ? loadPendingGuestSave(window.sessionStorage)
+      : null,
+  );
+  const tGuestSave = useTranslations("guestCharacter.save");
+  const createThroughGuestSheet = useMemo(
+    () =>
+      pendingGuestToken
+        ? async (_type: unknown, data: unknown) => {
+            try {
+              const created = await guestCharacterService.saveToAccount(pendingGuestToken, data);
+              savePendingGuestSave(window.sessionStorage, null);
+              trackFunnel("guest_sheet_saved");
+              return created;
+            } catch (error) {
+              const status = guestErrorStatus(error);
+              if (status === 409 || status === 404) {
+                savePendingGuestSave(window.sessionStorage, null);
+                throw new Error(tGuestSave(status === 409 ? "alreadySaved" : "notFound"));
+              }
+              throw new Error(tGuestSave("error"));
+            }
+          }
+        : undefined,
+    [pendingGuestToken, tGuestSave],
+  );
+
+  // Photo picked in the character builder: shown in the « Personnage » card, uploaded once the character exists.
+  // @see FR-ruleset-character-builder — End of the builder (Photo)
+  const [hasBuilderPhotoBlock, setHasBuilderPhotoBlock] = React.useState(false);
+  const { photo: builderPhoto, setPhotoFile: setBuilderPhotoFile } = useBuilderPhotoState();
+  useEffect(() => {
+    if (!fromBuilder || characterType !== "players") return;
+    // Taken once (a second StrictMode run finds nothing and keeps the photo already taken).
+    const file = takeBuilderPhoto();
+    if (!file) return;
+    setHasBuilderPhotoBlock(true);
+    setBuilderPhotoFile(file);
+  }, [fromBuilder, characterType, setBuilderPhotoFile]);
 
   // Lire l'onglet actif depuis l'URL (ou "general" par défaut)
   const activeTab = (searchParams.get("tab") as CharacterTab) || "general";
@@ -235,7 +289,21 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
     characterId: null,
     type: characterType,
     defaultValues,
-    onSuccess: (createdCharacter) => {
+    createCharacter: createThroughGuestSheet,
+    onSuccess: async (created) => {
+      let createdCharacter = created;
+      // The page saved by the character builder is no longer needed once the character exists.
+      takeBuilderReturnPath(window.sessionStorage);
+      if (builderPhoto) {
+        // The character stays created when the photo fails: it can be added from the sheet.
+        try {
+          const { avatar } = await MediaService.uploadCharacterAvatar(createdCharacter._id, builderPhoto.file);
+          invalidateMediaAvatarCache("character", createdCharacter._id);
+          createdCharacter = { ...createdCharacter, avatar };
+        } catch {
+          toast.error(tCreate("photoUploadError"));
+        }
+      }
       // Redirect to the newly created character's page
       if (campaignId && resolvedGroupId) {
         dispatch(
@@ -495,13 +563,22 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
 
   const handleCancel = useCallback(() => {
     onCancel();
+    // The guest sheet stays unchanged and unsaved (FR-character-builder-guest).
+    if (pendingGuestToken) savePendingGuestSave(window.sessionStorage, null);
+    // Opened by the character builder: go back to the page shown before the builder, never to the builder.
+    // @see FR-ruleset-character-builder — Web builder UI (End of the builder)
+    if (fromBuilder) {
+      const fallback = campaignId ? `/campaigns/${campaignId}` : "/characters";
+      router.replace(takeBuilderReturnPath(window.sessionStorage) ?? fallback);
+      return;
+    }
     // FR-welcome-onboarding-fallbacks: no player-space character → land on the player fallback, not back on welcome.
     if (characterType === "players" && !campaignId && !hasPlayerSpaceCharacter) {
       router.replace("/characters");
       return;
     }
     router.back();
-  }, [onCancel, router, characterType, campaignId, hasPlayerSpaceCharacter]);
+  }, [onCancel, router, characterType, campaignId, hasPlayerSpaceCharacter, fromBuilder, pendingGuestToken]);
 
   const handleInvalid = useCallback((errors: Record<string, unknown>) => {
     const firstErrorTab = getFirstCharacterTabWithError(errors);
@@ -580,6 +657,7 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
       <form
         id="character-create-form"
         className="flex flex-col flex-1 min-h-0"
+        data-pull-to-refresh="off"
         onSubmit={form.handleSubmit(onCreate, handleInvalid)}
         onKeyDown={(event) => {
           if (isEnterWithModifiers(event)) {
@@ -609,6 +687,22 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
               character={placeholderCharacter}
               form={form}
               isEditing={true}
+              generalAvatar={
+                hasBuilderPhotoBlock ? (
+                  <MediaAvatarUpload
+                    scope="character"
+                    entityId="new-character"
+                    storedValue=""
+                    size="sheet"
+                    alt={tCreate("photoAlt")}
+                    deferUpload
+                    previewUrl={builderPhoto?.previewUrl ?? null}
+                    onPendingFile={setBuilderPhotoFile}
+                    onPendingRemove={() => setBuilderPhotoFile(null)}
+                    disabled={isSaving}
+                  />
+                ) : undefined
+              }
             />
           </div>
         </Tabs>

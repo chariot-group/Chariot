@@ -1,7 +1,6 @@
 import { Controller, UseFormReturn, FieldValues } from "react-hook-form";
-import Image from "next/image";
+import { MasteryIcon } from "@/components/character/StatIcons";
 import { useTranslations } from "next-intl";
-import { getIconForValue } from "@/utils/global.utils";
 import { cn } from "@/lib/utils";
 
 interface SavingThrowsEditProps {
@@ -11,7 +10,6 @@ interface SavingThrowsEditProps {
 }
 
 export default function SavingThrowsEdit({ form, accentColor, className }: SavingThrowsEditProps) {
-  const t = useTranslations("characterDetail.player.general");
   const tAbilities = useTranslations("characterDetail.player.general.abilities");
 
   const abilityScoreKeys = [
@@ -66,13 +64,10 @@ export default function SavingThrowsEdit({ form, accentColor, className }: Savin
                       <span className="font-bold shrink-0 text-foreground">
                         {displayBonus >= 0 ? `+${displayBonus}` : `${displayBonus}`}
                       </span>
-                      <Image
-                        src={getIconForValue(masteryLevel, accentColor)}
-                        alt={t("masteryLevelIcon", { level: masteryLevel })}
-                        width={20}
-                        height={20}
-                        className="shrink-0"
-                        aria-hidden="true"
+                      <MasteryIcon
+                        level={masteryLevel}
+                        accentColor={accentColor}
+                        size={20}
                       />
                     </div>
                   </div>

@@ -30,6 +30,8 @@ interface CharacterTabPanelsProps {
     liaisonActionsEnabled?: boolean;
     /** Avatar shown in the General tab « Personnage » card. @see FR-character-detail-view */
     generalAvatar?: ReactNode;
+    /** Tabs to show instead of the context ones (guest sheet: no companions, FR-character-builder-guest). */
+    tabs?: readonly CharacterTab[];
 }
 
 export default function CharacterTabPanels({
@@ -40,9 +42,10 @@ export default function CharacterTabPanels({
     showSessionGmCompanionsTab = false,
     liaisonActionsEnabled = true,
     generalAvatar,
+    tabs: tabsOverride,
 }: CharacterTabPanelsProps) {
     const contextMode = useAppSelector(selectContextMode);
-    const tabs: readonly CharacterTab[] = tabsForCharacterSheet(
+    const tabs: readonly CharacterTab[] = tabsOverride ?? tabsForCharacterSheet(
         isPlayer(character),
         contextMode === "player",
         showSessionGmCompanionsTab,

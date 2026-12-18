@@ -1,15 +1,9 @@
 "use client";
 
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { locales, type Locale } from "@/i18n/request";
+import LocaleSelect from "@/components/LocaleSelect";
+import type { Locale } from "@/i18n/request";
 import { useTranslations } from "next-intl";
-
-export const LOCALE_LABEL_KEYS: Record<Locale, "languages.fr" | "languages.en" | "languages.es"> = {
-  fr: "languages.fr",
-  en: "languages.en",
-  es: "languages.es",
-};
 
 interface ProfileLocaleSelectProps {
   value: Locale;
@@ -27,26 +21,14 @@ export default function ProfileLocaleSelect({ value, onValueChange, disabled = f
         className="text-sm font-medium">
         {t("languagePreference")}
       </Label>
-      <Select
+      <LocaleSelect
+        id="profile-locale-select"
         value={value}
-        onValueChange={(newLocale) => onValueChange(newLocale as Locale)}
-        disabled={disabled}>
-        <SelectTrigger
-          id="profile-locale-select"
-          className="w-full shrink-0"
-          aria-label={t("languagePreferenceAria")}>
-          <SelectValue>{t(LOCALE_LABEL_KEYS[value])}</SelectValue>
-        </SelectTrigger>
-        <SelectContent position="popper">
-          {locales.map((locale) => (
-            <SelectItem
-              key={locale}
-              value={locale}>
-              {t(LOCALE_LABEL_KEYS[locale])}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+        onValueChange={onValueChange}
+        disabled={disabled}
+        ariaLabel={t("languagePreferenceAria")}
+        className="w-full"
+      />
     </div>
   );
 }

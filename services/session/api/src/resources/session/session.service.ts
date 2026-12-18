@@ -19,6 +19,7 @@ import { ParticipantStatus, Prisma, SessionStatus } from '@prisma/client';
 import { SessionParticipant, SessionWithParticipants, SessionParticipantsDetails } from '@/resources/session/entities/session.model';
 import { IResponse } from '@/common/dtos/response.dto';
 import { sumTokenMap } from '@/resources/session/session-wheel-quota';
+import { buildLaunchMembers } from '@/resources/session/session-launch-snapshot';
 import { SessionLiveMetrics } from '@/metrics/session-live.metrics';
 
 @Injectable()
@@ -323,6 +324,10 @@ export class SessionService implements OnModuleInit, OnModuleDestroy {
                     status: SessionStatus.launched,
                     expiresAt,
                     launchedAt,
+                    /* FR-admin-business-kpis (Launched Sessions Drill-Down) : photo du groupe au lancement. */
+                    launchMembers: {
+                        create: buildLaunchMembers(session.participants, session.creatorUserId, tokensByUser),
+                    },
                 },
                 include: { participants: true },
             });

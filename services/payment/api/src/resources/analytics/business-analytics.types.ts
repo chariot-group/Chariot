@@ -23,3 +23,10 @@ export interface PaymentBusinessAnalytics {
         firstPurchaseByUser: UserTimestamp[];
     };
 }
+
+/** @see FR-admin-business-kpis (Acquired Accounts Drill-Down) */
+export interface PaymentUserActivity {
+    userId: string;
+    purchases: number;
+    totalSpentCents: number;
+}

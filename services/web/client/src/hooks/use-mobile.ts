@@ -56,3 +56,21 @@ export function useIsXlUp() {
 
   return isXlUp;
 }
+
+/** Touch screen without hover (phone, tablet): the finger is the pointer. */
+const TOUCH_DEVICE_QUERY = "(hover: none) and (pointer: coarse)";
+
+/** True on a touch device without hover. False on the first render (SSR), then follows the media query. */
+export function useIsTouchDevice() {
+  const [isTouch, setIsTouch] = React.useState(false);
+
+  React.useEffect(() => {
+    const mql = window.matchMedia(TOUCH_DEVICE_QUERY);
+    const onChange = () => setIsTouch(mql.matches);
+    mql.addEventListener("change", onChange);
+    onChange();
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
+  return isTouch;
+}
