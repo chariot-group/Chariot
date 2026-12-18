@@ -143,6 +143,12 @@ sudo install -m 755 tools/deploy/bin/deploy-gate.sh /opt/chariot/bin/deploy-gate
 sudo /opt/chariot/bin/deploy init sandbox && sudo chown -R deploy:deploy /opt/chariot/sandbox
 ```
 
+Les administrateurs sont membres du groupe `deploy` : ils lisent tout `/opt/chariot/<env>` et modifient les `.env` de `shared/` (mode `660`) sans sudo. Ils ont déjà sudo et Docker, donc cela ne leur donne pas de nouveau pouvoir.
+
+```bash
+sudo usermod -aG deploy hugo && sudo usermod -aG deploy elvis   # effectif à la prochaine connexion
+```
+
 Puis ajouter la clé CI dans `~deploy/.ssh/authorized_keys` avec la ligne ci-dessus.
 
 ## Tester sans toucher integ ni prod
@@ -189,8 +195,9 @@ docker ps --format '{{.Label "com.docker.compose.project"}}  {{.Names}}' | grep 
 **2. Depuis le poste, comparer les composes du serveur à ceux du dépôt.** Tout écart voulu doit être reporté dans le dépôt, qui fait foi ensuite.
 
 ```bash
+mkdir -p /tmp/chariot-prod && ssh hugo@<host> 'cd /opt/chariot-prod && tar cf - */compose.yml' | tar xf - -C /tmp/chariot-prod
 for s in admin media gateway adventure session payment web; do
-  echo "=== $s"; ssh hugo@<host> cat /opt/chariot-prod/$s/compose.yml | diff - <(git show origin/main:services/$s/compose.prod.yml)
+  echo "=== $s"; git show "origin/main:services/${s}/compose.prod.yml" | diff -bB "/tmp/chariot-prod/$s/compose.yml" - && echo identique
 done
 ```
 
@@ -201,7 +208,8 @@ sudo /opt/chariot/bin/deploy init prod
 for s in admin media gateway adventure session payment web; do
   sudo cp /opt/chariot-prod/$s/.env /opt/chariot/prod/shared/$s.env
 done
-sudo chown -R deploy:deploy /opt/chariot/prod && sudo find /opt/chariot/prod/shared -type f -exec chmod 600 {} +
+sudo chown -R deploy:deploy /opt/chariot/prod && sudo chmod -R g+rwX /opt/chariot/prod
+sudo find /opt/chariot/prod/shared -type f -exec chmod 660 {} +
 ```
 
 En integ, retirer `admin` de la liste : il est déjà migré et son `.env` est à jour.
@@ -211,7 +219,7 @@ En integ, retirer `admin` de la liste : il est déjà migré et son `.env` est �
 ```bash
 sha=$(git rev-parse origin/main)
 for s in admin media gateway adventure session payment web; do
-  tools/deploy/bin/build-bundle.sh /tmp/$s.tar $s=$sha:services/$s/compose.prod.yml &&
+  tools/deploy/bin/build-bundle.sh "/tmp/$s.tar" "${s}=${sha}:services/${s}/compose.prod.yml" &&
     ssh -i ~/.ssh/chariot-cd deploy@<host> deploy prod < /tmp/$s.tar || break
 done
 ```

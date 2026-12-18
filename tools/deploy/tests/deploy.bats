@@ -53,6 +53,11 @@ setup() { setup_env; }
   [[ "${lines[2]}" == "* 2" ]]
 }
 
+@test "init opens the shared env files to the deploy group only" {
+  run stat -c '%a' "$CHARIOT_DEPLOY_ROOT/test/shared"
+  [ "$output" = "2770" ]
+}
+
 # --- checks before any change ---------------------------------------------
 
 @test "a variable missing from the shared env file refuses the whole deployment before any change" {

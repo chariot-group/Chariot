@@ -50,6 +50,9 @@ services:
     container_name: chariot-session-integ
     restart: unless-stopped
     working_dir: /app
+    # Local access on the VPS only (SSH tunnel, debugging).
+    ports:
+      - "127.0.0.1:9002:9002"
     command: sh -c "npx prisma migrate deploy --schema=./prisma/schema.prisma && node dist/src/main"
     environment:
       NODE_ENV: integration

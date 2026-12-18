@@ -318,7 +318,8 @@ cmd_init() {
   [[ -n "${SSH_ORIGINAL_COMMAND:-}" ]] && die 64 "init is not allowed over the deployment key"
   mkdir -p "$ENV_DIR/manifests" "$ENV_DIR/services" "$ENV_DIR/shared"
   touch "$ENV_DIR/history.log"
-  chmod 700 "$ENV_DIR/shared"
+  # Administrators (members of the deploy group) edit the env files; setgid keeps them readable by deploy.
+  chmod 2770 "$ENV_DIR/shared"
   log "environment $ENV_NAME ready in $ENV_DIR"
 }
 
