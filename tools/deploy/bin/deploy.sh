@@ -163,6 +163,21 @@ compose() {
 
 has_release() { [[ -f "$(release_dir "$1" "$2")/compose.yml" ]]; }
 
+# Refuses a release whose compose file is invalid or uses a variable missing from shared/<service>.env:
+# compose would otherwise replace it with an empty string and start a misconfigured service.
+check_release() {
+  local service="$1" sha="$2" out rc=0
+  out="$(compose "$service" "$sha" config --quiet 2>&1)" || rc=$?
+  if [[ "$rc" != 0 ]]; then
+    log "$service@$sha: invalid compose file: $out"
+    return 1
+  fi
+  out="$(grep -oE '[A-Za-z_][A-Za-z0-9_]*[\\]*" variable is not set' <<<"$out" | sed -E 's/[^A-Za-z0-9_].*//' | sort -u | paste -sd ' ' -)" || true
+  [[ -z "$out" ]] && return 0
+  log "$service: missing from shared/$service.env: $out"
+  return 1
+}
+
 # Starts a service at a sha and waits for it to be healthy.
 compose_up() {
   has_release "$1" "$2" || {
@@ -320,7 +335,7 @@ cmd_deploy() {
 
   acquire_lock
 
-  local service sha target
+  local service sha target valid=1
   for service in $(manifest_services "$TMP_DIR/x/manifest"); do
     sha="$(manifest_sha "$TMP_DIR/x/manifest" "$service")"
     [[ -f "$TMP_DIR/x/services/$service/compose.yml" ]] ||
@@ -329,7 +344,12 @@ cmd_deploy() {
     rm -rf "$target"
     mkdir -p "$(dirname "$target")"
     cp -R "$TMP_DIR/x/services/$service" "$target"
+    check_release "$service" "$sha" || valid=0
   done
+  if [[ "$valid" == 0 ]]; then
+    audit "deploy refused before any change"
+    die 1 "deploy refused, no service was touched on $ENV_NAME"
+  fi
 
   write_manifest "$(current_file)" "$TMP_DIR/x/manifest" "$TMP_DIR/candidate"
   commit_transition "$TMP_DIR/candidate" "deploy $(grep -E '^[a-z]' "$TMP_DIR/x/manifest" | sort | paste -sd ' ' -)"

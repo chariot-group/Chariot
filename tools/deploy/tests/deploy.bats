@@ -53,6 +53,26 @@ setup() { setup_env; }
   [[ "${lines[2]}" == "* 2" ]]
 }
 
+# --- checks before any change ---------------------------------------------
+
+@test "a variable missing from the shared env file refuses the whole deployment before any change" {
+  deploy_services gateway=aaaaaaa session=bbbbbbb
+  : >"$DOCKER_LOG"
+  FAKE_DOCKER_UNSET="session:DATABASE_URL session:REDIS_URL" run deploy_services gateway=ccccccc session=ddddddd
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"session: missing from shared/session.env: DATABASE_URL REDIS_URL"* ]]
+  [ ! -s "$DOCKER_LOG" ]
+  run "$BIN_DIR/deploy.sh" status test
+  [ "$output" = "$(printf 'manifest=1\ngateway=aaaaaaa\nsession=bbbbbbb')" ]
+}
+
+@test "an invalid compose file refuses the deployment before any change" {
+  FAKE_DOCKER_INVALID="ccccccc" run deploy_services gateway=ccccccc
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"invalid compose file"* ]]
+  [ ! -s "$DOCKER_LOG" ]
+}
+
 # --- automatic rollback ---------------------------------------------------
 
 @test "a failing service rolls back every service of the deployment to the previous manifest" {

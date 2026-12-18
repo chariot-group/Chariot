@@ -8,22 +8,33 @@ setup_env() {
   export DOCKER="$BATS_TEST_TMPDIR/fake-docker"
   export DOCKER_LOG="$BATS_TEST_TMPDIR/docker.log"
   export FAKE_DOCKER_FAIL=""
+  export FAKE_DOCKER_UNSET=""
+  export FAKE_DOCKER_INVALID=""
   export DEPLOY_LOCK_TIMEOUT=2
   unset SSH_ORIGINAL_COMMAND
   : >"$DOCKER_LOG"
 
   cat >"$DOCKER" <<'FAKE'
 #!/usr/bin/env bash
+# "config" is not logged: it warns about FAKE_DOCKER_UNSET ("<service>:<variable>") and fails for FAKE_DOCKER_INVALID tags.
 # Logs "<up|down> <service-dir-name>@<tag>" and fails when the tag is listed in FAKE_DOCKER_FAIL.
 action=""
 dir=""
 prev=""
 for arg in "$@"; do
   [[ "$prev" == "--project-directory" ]] && dir="$arg"
-  [[ "$arg" == up || "$arg" == down ]] && action="$arg"
+  [[ "$arg" == up || "$arg" == down || "$arg" == config ]] && action="$arg"
   prev="$arg"
 done
 service="$(basename "$(dirname "$(dirname "$dir")")")"
+if [[ "$action" == config ]]; then
+  for pair in $FAKE_DOCKER_UNSET; do
+    [[ "${pair%%:*}" == "$service" ]] &&
+      echo "time=\"now\" level=warning msg=\"The \\\"${pair#*:}\\\" variable is not set. Defaulting to a blank string.\"" >&2
+  done
+  [[ " $FAKE_DOCKER_INVALID " == *" $CHARIOT_IMAGE_TAG "* ]] && { echo "yaml: broken" >&2; exit 15; }
+  exit 0
+fi
 echo "$action $service@$CHARIOT_IMAGE_TAG $*" >>"$DOCKER_LOG"
 for bad in $FAKE_DOCKER_FAIL; do
   [[ "$action" == up && "$CHARIOT_IMAGE_TAG" == "$bad" ]] && exit 1

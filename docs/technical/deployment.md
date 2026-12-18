@@ -9,6 +9,7 @@ Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environne
 | Accès SSH | Port public, connexion par clé ed25519 uniquement, mots de passe et root désactivés, `AllowUsers hugo elvis deploy`, fail2ban. Pas de filtre par IP (accès depuis des lieux variables). |
 | Sha déployé | Le serveur fait foi (`deploy.sh status`). GitHub Deployments sert de miroir pour l'historique et l'interface. |
 | Validation en prod | Pas d'approbation manuelle dans la CI : le merge de la PR vaut validation. |
+| Images integ et prod | Rebuild par environnement, même méthode pour les 7 services. Pas de promotion de l'image d'integ (A7 du ticket abandonnée). |
 | Unité de rollback | Le manifeste d'environnement (la combinaison de tous les services qui a tourné ensemble), pas le service seul. |
 | Données | Un rollback ramène le code, pas les données. La compatibilité des données entre versions est traitée dans un ticket séparé. |
 
@@ -17,6 +18,7 @@ Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environne
 - **Release** : le compose d'un service (plus les fichiers livrés avec lui) pour un sha donné. L'image est tirée au tag `${CHARIOT_IMAGE_TAG}`, égal au sha.
 - **Manifeste** : la liste `service=sha` de tous les services d'un environnement. Chaque déploiement réussi en crée un nouveau, numéroté.
 - **Déploiement segmenté** : seuls les services dont le sha change sont redémarrés.
+- **Contrôle préalable** : un compose invalide, ou une variable absente de `shared/<service>.env`, fait refuser tout le déploiement avant de toucher au moindre service.
 - **Rollback automatique** : si un service échoue au healthcheck (`docker compose up --wait`), tous les services touchés par le déploiement reviennent au manifeste précédent. Le manifeste courant ne change pas.
 - **Rollback manuel** : `rollback <env> [n]` revient au manifeste précédent (ou au numéro `n`). Revenir sur un seul service (`rollback-service … --force`) reste possible, avec un avertissement : la combinaison obtenue n'a jamais été testée.
 - **Verrou** : un seul déploiement à la fois par environnement (`flock`).
@@ -48,7 +50,7 @@ Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environne
 | `rollback-service <env> <service> <sha> --force` | Ramène un seul service sur une release conservée. |
 | `init <env>` | Crée l'arborescence d'un environnement. Réservé à un administrateur, refusé par la clé CI. |
 
-Codes de sortie : `0` succès, `1` échec avec rollback réussi, `2` échec du rollback (intervention manuelle), `3` verrou non obtenu, `64` usage invalide.
+Codes de sortie : `0` succès, `1` échec avec rollback réussi ou déploiement refusé avant tout changement, `2` échec du rollback (intervention manuelle), `3` verrou non obtenu, `64` usage invalide.
 
 Le bundle est construit par `tools/deploy/bin/build-bundle.sh` :
 
@@ -72,6 +74,17 @@ Sans référence connue (premier déploiement, sha absent de l'historique), le s
 Ensuite, dans le même workflow :
 - `build` : une matrice qui construit et pousse l'image de chaque service retenu, aux tags `<sha>` et `latest` (ce dernier sert encore aux services sous Watchtower). Les arguments de build propres à chaque service (URL publiques de web et admin, etc.) sont dans l'étape « Build arguments ».
 - `deploy` : si au moins un service retenu est géré par `tools/deploy`, un seul bundle regroupe ces services et part en une fois (`ssh deploy@<host> deploy <env>`). Un seul manifeste donc : si l'un échoue, tous les services du run reviennent en arrière. Le job tourne dans l'environnement GitHub `integration` ou `production`, qui garde l'historique des déploiements. Un verrou de concurrence par environnement met les runs en file d'attente. Si un build échoue, rien n'est déployé par SSH.
+
+### Passer de l'integ à la prod
+
+Merger `integ` dans `main` par une PR. Le push sur `main` suit le même chemin que l'integ : détection par rapport à ce qui tourne en prod, build des services modifiés avec les valeurs de prod, puis déploiement.
+
+Les images sont reconstruites au lieu de reprendre celles de l'integ :
+- web et admin figent leurs URL publiques (`NEXT_PUBLIC_*`) au build, donc une image d'integ ne peut pas servir en prod. Rebuilder partout garde une seule méthode ;
+- un build prend environ 2 minutes, services en parallèle ;
+- le rollback réutilise les images de prod déjà publiées, sans rebuild.
+
+Limite acceptée : le code et les dépendances npm (`npm ci`) sont identiques, mais l'image de base (`node:26-alpine`) et les paquets Alpine peuvent avoir changé entre les deux builds. Le healthcheck et le rollback automatique couvrent une image qui ne démarre pas.
 
 Lancement manuel (`workflow_dispatch`) :
 
@@ -152,18 +165,75 @@ ssh deploy@<host> status sandbox               # toujours sandbox=1111111
 
 Le `curl` passe par un compte humain : la clé CI n'accepte que `deploy-gate`.
 
-## Migrer un service vers ce déploiement
+## Règles pour les composes déployés
 
-Le compose du service (dans l'environnement visé) :
-- tire l'image au tag `${CHARIOT_IMAGE_TAG:?…}` : le script le fixe au sha, et un lancement manuel sans ce tag échoue au lieu de prendre `:latest` ;
+Chaque `compose.integ.yml` et `compose.prod.yml` d'un service de `.github/services.yml` :
+- tire son image au tag `${CHARIOT_IMAGE_TAG:?…}` : le script le fixe au sha, et un lancement manuel sans ce tag échoue au lieu de prendre `:latest` ;
 - porte `com.centurylinklabs.watchtower.enable=false` ;
-- a un `healthcheck`, sans quoi `--wait` ne vérifie que le démarrage du conteneur.
+- a un `healthcheck`, sans quoi `--wait` ne vérifie que le démarrage du conteneur ;
+- ne monte pas de fichier de la release dans une base de données : le chemin change à chaque sha, donc la base serait recréée à chaque déploiement. Utiliser `configs` avec `content` (exemple : session, payment) ;
+- garde son `name:`, dont dépend le nom des volumes.
 
-Côté serveur, une seule fois par service : copier son `.env` actuel vers `/opt/chariot/<env>/shared/<service>.env` (propriétaire `deploy`, mode `600`), puis le déployer avec un bundle. Le nom de projet compose (`name:`) et le `container_name` ne changent pas : le conteneur existant est remplacé.
+Une nouvelle variable sans valeur par défaut doit être ajoutée à `shared/<service>.env` **avant** le déploiement, sinon il est refusé.
 
-Attention au premier déploiement d'un service : il n'y a pas de release précédente, donc un échec arrête le service au lieu de le remettre en place.
+## Bascule d'un environnement depuis Watchtower
 
-| Service | integ | prod |
+À faire une fois par environnement, **avant** de merger cette version dans sa branche (`integ`, puis `main`). On redéploie la version qui tourne déjà : la bascule ne change pas le code, et la mise à jour suivante a une version vers laquelle revenir. Chaque service est recréé, donc coupé quelques secondes. Exemple pour la prod ; pour l'integ, remplacer `prod` par `integ` et `origin/main` par `origin/integ`.
+
+**1. Sur le VPS, vérifier les projets compose.** Chaque conteneur doit afficher `chariot-<service>-prod`. Un autre nom veut dire que ses volumes portent un autre nom : ne pas basculer ce service.
+
+```bash
+docker ps --format '{{.Label "com.docker.compose.project"}}  {{.Names}}' | grep -- '-prod' | sort
+```
+
+**2. Depuis le poste, comparer les composes du serveur à ceux du dépôt.** Tout écart voulu doit être reporté dans le dépôt, qui fait foi ensuite.
+
+```bash
+for s in admin media gateway adventure session payment web; do
+  echo "=== $s"; ssh hugo@<host> cat /opt/chariot-prod/$s/compose.yml | diff - <(git show origin/main:services/$s/compose.prod.yml)
+done
+```
+
+**3. Sur le VPS, créer l'environnement et copier les `.env`** (`init` est sans effet s'il existe déjà).
+
+```bash
+sudo /opt/chariot/bin/deploy init prod
+for s in admin media gateway adventure session payment web; do
+  sudo cp /opt/chariot-prod/$s/.env /opt/chariot/prod/shared/$s.env
+done
+sudo chown -R deploy:deploy /opt/chariot/prod && sudo find /opt/chariot/prod/shared -type f -exec chmod 600 {} +
+```
+
+En integ, retirer `admin` de la liste : il est déjà migré et son `.env` est à jour.
+
+**4. Depuis le poste, sur la branche qui contient ces composes, basculer service par service**, en s'arrêtant au premier échec.
+
+```bash
+sha=$(git rev-parse origin/main)
+for s in admin media gateway adventure session payment web; do
+  tools/deploy/bin/build-bundle.sh /tmp/$s.tar $s=$sha:services/$s/compose.prod.yml &&
+    ssh -i ~/.ssh/chariot-cd deploy@<host> deploy prod < /tmp/$s.tar || break
+done
+```
+
+- « missing from shared/… » : rien n'a été touché. Ajouter les variables au `.env` et relancer.
+- Autre échec : il n'y a pas encore de release précédente, donc le service est arrêté. Le relancer avec son ancien compose : `cd /opt/chariot-prod/<service> && docker compose up -d`.
+
+**5. Vérifier** le site, puis `ssh -i ~/.ssh/chariot-cd deploy@<host> status prod` (7 services).
+
+**6. Sur le VPS, neutraliser les anciens composes**, pour que personne ne relance `:latest` par erreur.
+
+```bash
+for s in admin media gateway adventure session payment web; do sudo mv /opt/chariot-prod/$s/compose.yml /opt/chariot-prod/$s/compose.yml.old-watchtower; done
+```
+
+Entre la bascule et le merge, un push sur la branche avec l'ancienne CI ne met plus rien à jour : Watchtower ignore ces conteneurs. Une fois les deux environnements basculés, Watchtower peut être arrêté sur le serveur (A8).
+
+`sso` et `monitoring` ne sont pas couverts : ils restent déployés à la main (`sso` : A9 à A11).
+
+## État
+
+| Services | integ | prod |
 |---|---|---|
-| admin | ✅ (A3) | Watchtower |
-| autres | Watchtower | Watchtower |
+| admin | ✅ basculé (A3) | dépôt prêt, serveur à basculer |
+| web, adventure, session, gateway, payment, media | dépôt prêt, serveur à basculer | dépôt prêt, serveur à basculer |

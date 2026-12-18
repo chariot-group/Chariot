@@ -7,7 +7,10 @@ services:
     restart: unless-stopped
     volumes:
       - chariot_session_postgres_data_prod:/var/lib/postgresql/data
-      - ./postgres/init-pg-stat-statements.sql:/docker-entrypoint-initdb.d/init-pg-stat-statements.sql:ro
+    # Inline, not bind-mounted from the release: its path would change with every sha and recreate the database.
+    configs:
+      - source: init-pg-stat-statements
+        target: /docker-entrypoint-initdb.d/init-pg-stat-statements.sql
     command:
       - postgres
       - -c
@@ -42,7 +45,8 @@ services:
       - chariot-group-network-prod
 
   chariot-session:
-    image: ghcr.io/chariot-group/chariot-session-production:latest
+    # Deployed by tools/deploy (#1661): the image is pulled at the deployed commit sha.
+    image: ghcr.io/chariot-group/chariot-session-production:${CHARIOT_IMAGE_TAG:?set by tools/deploy to the commit sha}
     container_name: chariot-session-prod
     restart: unless-stopped
     working_dir: /app
@@ -87,7 +91,20 @@ services:
       - "traefik.http.services.chariot-session-prod.loadbalancer.server.port=9002"
       - "traefik.http.routers.chariot-session-prod.service=chariot-session-prod"
       - "traefik.docker.network=traefik-public"
-      - "com.centurylinklabs.watchtower.enable=true"
+      # Deployed by tools/deploy, never by Watchtower.
+      - "com.centurylinklabs.watchtower.enable=false"
+    # Ready once the migrations ran and Postgres and Redis answer.
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9002/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+
+configs:
+  init-pg-stat-statements:
+    content: |
+      CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
 
 volumes:
   chariot_session_postgres_data_prod:

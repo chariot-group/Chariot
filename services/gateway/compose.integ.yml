@@ -2,7 +2,8 @@ name: chariot-gateway-integ
 
 services:
   chariot-gateway:
-    image: ghcr.io/chariot-group/chariot-gateway-integration:latest
+    # Deployed by tools/deploy (#1661): the image is pulled at the deployed commit sha.
+    image: ghcr.io/chariot-group/chariot-gateway-integration:${CHARIOT_IMAGE_TAG:?set by tools/deploy to the commit sha}
     container_name: chariot-gateway-integ
     restart: unless-stopped
     working_dir: /app
@@ -50,7 +51,8 @@ services:
       - "traefik.http.middlewares.chariot-gateway-integ-app-no-cookies.headers.customrequestheaders.Cookie="
       - "traefik.http.middlewares.chariot-gateway-integ-app-no-cookies.headers.customresponseheaders.Set-Cookie="
       - "traefik.docker.network=traefik-public"
-      - "com.centurylinklabs.watchtower.enable=true"
+      # Deployed by tools/deploy, never by Watchtower.
+      - "com.centurylinklabs.watchtower.enable=false"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8082/health"]
       interval: 30s

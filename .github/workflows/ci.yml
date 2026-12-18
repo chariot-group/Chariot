@@ -469,7 +469,7 @@ jobs:
             echo "### Deployment on ${ENV} (${GITHUB_SHA:0:7})"
             case "$rc" in
               0) echo "✅ Deployed." ;;
-              1) echo "❌ Failed: every service of this run was rolled back to the previous manifest." ;;
+              1) echo "❌ Failed: the environment is still on the previous manifest (services rolled back, or deployment refused before any change: see the job log)." ;;
               2) echo "🚨 Failed and the rollback failed too: manual action required on the server." ;;
               3) echo "⏳ Another deployment held the ${ENV} lock." ;;
               *) echo "❌ Failed (exit ${rc})." ;;
