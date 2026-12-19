@@ -9,7 +9,8 @@
 #   SHA, ACTOR, RUN_URL
 #   COMMIT_MESSAGE          full message of the deployed commit, its title is shown on a success
 #   CHANGES_RESULT, BUILD_RESULT, DEPLOY_RESULT   success | failure | cancelled | skipped
-#   DEPLOY_RC               exit code of deploy.sh, empty if it was never reached
+#   DEPLOY_RC               exit code of deploy.sh, "unreachable" if the server did not answer, empty if the
+#                           run stopped before
 #
 # Always exits 0 once started: Discord being down must not make a deployment look failed.
 
@@ -51,6 +52,7 @@ elif [[ "${DEPLOY_RESULT:-}" == success ]]; then
 else
   case "${DEPLOY_RC:-}" in
     "") nothing_deployed "Le run s'est arrêté avant de contacter le serveur." ;;
+    unreachable) nothing_deployed "Le serveur est injoignable en SSH. Relancer le job." ;;
     1)
       title="Échec en ${where}, version précédente conservée" color=$YELLOW
       detail="La nouvelle version n'est pas en ligne."
@@ -62,7 +64,7 @@ else
     3) nothing_deployed "Un autre déploiement était en cours." ;;
     255)
       title="${where^} à vérifier sur le serveur" color=$RED
-      detail="Connexion impossible ou perdue : on ne sait pas si le déploiement est allé au bout."
+      detail="Connexion perdue pendant le déploiement : on ne sait pas si le déploiement est allé au bout."
       ;;
     *)
       title="Échec en ${where}, à vérifier dans le run" color=$YELLOW

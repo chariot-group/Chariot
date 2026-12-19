@@ -270,9 +270,7 @@ jobs:
           KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
           HOST: ${{ steps.env.outputs.env == 'prod' && secrets.PROD_DEPLOY_HOST || secrets.INTEG_DEPLOY_HOST }}
         run: |
-          install -d -m 700 ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          tools/deploy/bin/connect.sh "$ENV"
           rc=0
           ssh -i ~/.ssh/deploy_key -o BatchMode=yes "deploy@${HOST}" status "$ENV" > "$RUNNER_TEMP/manifest" || rc=$?
           # 1 = nothing deployed yet: no service has a baseline. Anything else is an error.
@@ -447,9 +445,8 @@ jobs:
           KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
           HOST: ${{ needs.changes.outputs.env == 'prod' && secrets.PROD_DEPLOY_HOST || secrets.INTEG_DEPLOY_HOST }}
         run: |
-          install -d -m 700 ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # Nothing is sent before the server answers: "unreachable" means that nothing was deployed.
+          tools/deploy/bin/connect.sh "$ENV" || { echo "rc=unreachable" >> "$GITHUB_OUTPUT"; exit 1; }
           remote() { ssh -i ~/.ssh/deploy_key -o BatchMode=yes "deploy@${HOST}" "$@"; }
           rc=0
           remote deploy "$ENV" < "$RUNNER_TEMP/bundle.tar" || rc=$?

@@ -70,6 +70,13 @@ embed() { jq -r ".embeds[0].$1" body; }
   [ "$(embed color)" -eq 15548997 ]
 }
 
+@test "an unreachable server is not shown as a lost connection" {
+  DEPLOY_RESULT=failure DEPLOY_RC=unreachable run "$BIN"
+  [ "$status" -eq 0 ]
+  [ "$(embed title)" = "Échec en integ, rien n'a été déployé" ]
+  [[ "$(embed description)" == *"injoignable"* ]]
+}
+
 @test "a failed build says that nothing was deployed" {
   BUILD_RESULT=failure DEPLOY_RESULT=skipped DEPLOY_RC='' run "$BIN"
   [ "$status" -eq 0 ]

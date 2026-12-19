@@ -54,6 +54,9 @@ jobs:
       cancel-in-progress: false
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
       - name: Validate inputs
         id: cmd
         env:
@@ -90,9 +93,7 @@ jobs:
           KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
           HOST: ${{ inputs.environment == 'production' && secrets.PROD_DEPLOY_HOST || secrets.INTEG_DEPLOY_HOST }}
         run: |
-          install -d -m 700 ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          tools/deploy/bin/connect.sh "$ENV"
           remote() { ssh -i ~/.ssh/deploy_key -o BatchMode=yes "deploy@${HOST}" "$@"; }
           rc=0
           # CMD only holds validated words: deploy-gate re-checks it on the server.
