@@ -424,6 +424,8 @@ jobs:
     concurrency:
       group: deploy-${{ needs.changes.outputs.env }}
       cancel-in-progress: false
+    outputs:
+      rc: ${{ steps.deploy.outputs.rc }}
 
     steps:
       - name: Checkout repository
@@ -438,6 +440,7 @@ jobs:
           tools/deploy/bin/build-bundle.sh "$RUNNER_TEMP/bundle.tar" "${specs[@]}"
 
       - name: Deploy
+        id: deploy
         env:
           ENV: ${{ needs.changes.outputs.env }}
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
@@ -450,6 +453,7 @@ jobs:
           remote() { ssh -i ~/.ssh/deploy_key -o BatchMode=yes "deploy@${HOST}" "$@"; }
           rc=0
           remote deploy "$ENV" < "$RUNNER_TEMP/bundle.tar" || rc=$?
+          echo "rc=${rc}" >> "$GITHUB_OUTPUT"
           {
             echo "### Deployment on ${ENV} (${GITHUB_SHA:0:7})"
             case "$rc" in
@@ -465,6 +469,35 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$rc"
+
+  # Message Discord pour chaque déploiement, réussi ou non (#1661, A12).
+  # Rien si aucun service n'a changé ou si le run est annulé.
+  notify:
+    needs: [changes, build, deploy]
+    if: >-
+      !cancelled() &&
+      (needs.changes.result == 'failure' || needs.changes.outputs.any == 'true')
+    runs-on: ubuntu-latest
+    continue-on-error: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Notify Discord
+        env:
+          DISCORD_DEPLOY_WEBHOOK: ${{ secrets.DISCORD_DEPLOY_WEBHOOK }}
+          ENV: ${{ needs.changes.outputs.env || (inputs.environment == 'production' && 'prod' || 'integ') }}
+          MATRIX: ${{ needs.changes.outputs.matrix }}
+          SHA: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          DEPLOY_RC: ${{ needs.deploy.outputs.rc }}
+        run: |
+          COMMIT_MESSAGE="$(git log -1 --format=%B)" tools/deploy/bin/notify-discord.sh
 
   # Job CI pour le backend session
   ci-session:
