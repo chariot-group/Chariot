@@ -9,6 +9,7 @@
 #   SHA, ACTOR, RUN_URL
 #   COMMIT_MESSAGE          full message of the deployed commit, its title is shown on a success
 #   CHANGES_RESULT, BUILD_RESULT, DEPLOY_RESULT   success | failure | cancelled | skipped
+#   STATUS_RC               same as DEPLOY_RC, for the first reading of the server
 #   DEPLOY_RC               exit code of deploy.sh, "unreachable" if the server did not answer, empty if the
 #                           run stopped before
 #
@@ -43,6 +44,8 @@ results=" ${CHANGES_RESULT:-} ${BUILD_RESULT:-} ${DEPLOY_RESULT:-} "
 if [[ "$results" == *" cancelled "* ]]; then
   echo "run cancelled, nothing to announce"
   exit 0
+elif [[ "${STATUS_RC:-}" == unreachable || "${DEPLOY_RC:-}" == unreachable ]]; then
+  nothing_deployed "Le serveur est injoignable depuis les machines de GitHub. Relancer le run."
 elif [[ "${CHANGES_RESULT:-}" != success ]]; then
   nothing_deployed "La recherche des services à déployer a échoué."
 elif [[ "${BUILD_RESULT:-}" != success ]]; then
@@ -51,8 +54,10 @@ elif [[ "${DEPLOY_RESULT:-}" == success ]]; then
   title="Déployé en ${where}" color=$success_color commit="$(commit_title)"
 else
   case "${DEPLOY_RC:-}" in
-    "") nothing_deployed "Le run s'est arrêté avant de contacter le serveur." ;;
-    unreachable) nothing_deployed "Le serveur est injoignable en SSH. Relancer le job." ;;
+    "")
+      title="Échec en ${where}, à vérifier dans le run" color=$YELLOW
+      detail="Le run s'est arrêté sans donner le résultat du serveur."
+      ;;
     1)
       title="Échec en ${where}, version précédente conservée" color=$YELLOW
       detail="La nouvelle version n'est pas en ligne."

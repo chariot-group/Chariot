@@ -1,6 +1,8 @@
 #!/usr/bin/env bats
 # tools/deploy/bin/notify-discord.sh (issue #1661, step A12)
 
+bats_require_minimum_version 1.5.0
+
 setup() {
   BIN="$(cd "$BATS_TEST_DIRNAME/../bin" && pwd)/notify-discord.sh"
   cd "$BATS_TEST_TMPDIR"
@@ -75,6 +77,13 @@ embed() { jq -r ".embeds[0].$1" body; }
   [ "$status" -eq 0 ]
   [ "$(embed title)" = "Échec en integ, rien n'a été déployé" ]
   [[ "$(embed description)" == *"injoignable"* ]]
+  STATUS_RC=unreachable CHANGES_RESULT=skipped BUILD_RESULT=skipped DEPLOY_RESULT=skipped DEPLOY_RC='' run "$BIN"
+  [[ "$(embed description)" == *"injoignable"* ]]
+}
+
+@test "without the result of the server, the message does not claim that nothing was deployed" {
+  DEPLOY_RESULT=failure DEPLOY_RC='' run "$BIN"
+  [ "$(embed title)" = "Échec en integ, à vérifier dans le run" ]
 }
 
 @test "a failed build says that nothing was deployed" {

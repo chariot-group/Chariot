@@ -4,13 +4,14 @@
 # usage: connect.sh <env>
 # environment: SSH_KEY, KNOWN_HOSTS, HOST
 #
+# Two attempts are enough: a runner that cannot reach the server stays blocked, another one takes over.
 # Run before anything is sent to the server: trying again is safe here, not in the middle of a deployment.
 # Exit codes: 0 the server answers, 255 unreachable or connection refused by the server, 64 usage error.
 
 set -Eeuo pipefail
 
-readonly ATTEMPTS="${CONNECT_ATTEMPTS:-6}"
-readonly PAUSE="${CONNECT_PAUSE:-10}"
+readonly ATTEMPTS="${CONNECT_ATTEMPTS:-2}"
+readonly PAUSE="${CONNECT_PAUSE:-5}"
 
 [[ $# -eq 1 && -n "${SSH_KEY:-}" && -n "${KNOWN_HOSTS:-}" && -n "${HOST:-}" ]] || {
   echo "usage: SSH_KEY=… KNOWN_HOSTS=… HOST=… connect.sh <env>" >&2

@@ -28,9 +28,9 @@ calls() { wc -l <calls; }
 }
 
 @test "a short cut is tried again until the server answers" {
-  SSH_DOWN=3 run "$BIN" integ
+  SSH_DOWN=1 run "$BIN" integ
   [ "$status" -eq 0 ]
-  [ "$(calls)" -eq 4 ]
+  [ "$(calls)" -eq 2 ]
 }
 
 @test "an environment without any deployment still counts as an answer" {
@@ -41,7 +41,7 @@ calls() { wc -l <calls; }
 @test "a server that never answers fails after the last attempt" {
   SSH_DOWN=99 run "$BIN" integ
   [ "$status" -eq 255 ]
-  [ "$(calls)" -eq 6 ]
+  [ "$(calls)" -eq 2 ]
   [[ "$output" == *"nothing was sent"* ]]
 }
 

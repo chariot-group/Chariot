@@ -46,17 +46,13 @@ permissions:
   contents: read
 
 jobs:
-  rollback:
+  validate:
     runs-on: ubuntu-latest
-    # Same group as the deploy job of ci.yml: a rollback never runs during a deployment.
-    concurrency:
-      group: deploy-${{ inputs.environment == 'production' && 'prod' || 'integ' }}
-      cancel-in-progress: false
+    outputs:
+      env: ${{ steps.cmd.outputs.env }}
+      cmd: ${{ steps.cmd.outputs.cmd }}
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
       - name: Validate inputs
         id: cmd
         env:
@@ -84,38 +80,14 @@ jobs:
             echo "cmd=$cmd"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Run on the server
-        env:
-          ENV: ${{ steps.cmd.outputs.env }}
-          CMD: ${{ steps.cmd.outputs.cmd }}
-          ACTION: ${{ inputs.action }}
-          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
-          HOST: ${{ inputs.environment == 'production' && secrets.PROD_DEPLOY_HOST || secrets.INTEG_DEPLOY_HOST }}
-        run: |
-          tools/deploy/bin/connect.sh "$ENV"
-          remote() { ssh -i ~/.ssh/deploy_key -o BatchMode=yes "deploy@${HOST}" "$@"; }
-          rc=0
-          # CMD only holds validated words: deploy-gate re-checks it on the server.
-          # shellcheck disable=SC2086
-          remote $CMD || rc=$?
-          {
-            echo "### ${ACTION} on ${ENV}"
-            echo
-            echo "\`${CMD}\`"
-            echo
-            if [[ "$ACTION" != "history" ]]; then
-              case "$rc" in
-                0) echo "✅ Done." ;;
-                1) echo "❌ Failed: the environment stayed on its current manifest." ;;
-                2) echo "🚨 Failed and the current manifest could not be restored: manual action required on the server." ;;
-                3) echo "⏳ A deployment held the ${ENV} lock." ;;
-                *) echo "❌ Refused or failed (exit ${rc}), see the log." ;;
-              esac
-              echo
-            fi
-            echo '```'
-            remote history "$ENV" || true
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-          exit "$rc"
+  run:
+    needs: validate
+    # Same group as the deploy job of ci.yml: a rollback never runs during a deployment.
+    concurrency:
+      group: deploy-${{ needs.validate.outputs.env }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/server-command.yml
+    with:
+      env: ${{ needs.validate.outputs.env }}
+      command: ${{ needs.validate.outputs.cmd }}
+    secrets: inherit

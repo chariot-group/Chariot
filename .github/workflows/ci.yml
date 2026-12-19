@@ -224,23 +224,14 @@ jobs:
       - name: Test deploy scripts
         run: bats tools/deploy/tests
 
-  # Services à déployer (#1661, A4) : compare chaque service de .github/services.yml
-  # au sha déployé, lu sur le serveur.
-  # La sortie `matrix` alimente la matrice de déploiement (A5).
-  changes:
+  # Environnement visé par le run.
+  target:
     runs-on: ubuntu-latest
     if: (github.event_name == 'push' && (github.ref == 'refs/heads/integ' || github.ref == 'refs/heads/main')) || github.event_name == 'workflow_dispatch'
     outputs:
       env: ${{ steps.env.outputs.env }}
-      matrix: ${{ steps.detect.outputs.matrix }}
-      any: ${{ steps.detect.outputs.any }}
 
     steps:
-      - name: Checkout repository (full history)
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
       - name: Determine environment
         id: env
         env:
@@ -260,30 +251,52 @@ jobs:
           fi
           echo "env=${ENV}" >> "$GITHUB_OUTPUT"
 
+  # Manifeste déployé, lu sur le serveur.
+  status:
+    needs: target
+    uses: ./.github/workflows/server-command.yml
+    with:
+      env: ${{ needs.target.outputs.env }}
+      command: status ${{ needs.target.outputs.env }}
+    secrets: inherit
+
+  # Services à déployer (#1661, A4) : compare chaque service de .github/services.yml
+  # au sha déployé, lu sur le serveur.
+  # La sortie `matrix` alimente la matrice de déploiement (A5).
+  changes:
+    needs: [target, status]
+    runs-on: ubuntu-latest
+    outputs:
+      env: ${{ needs.target.outputs.env }}
+      matrix: ${{ steps.detect.outputs.matrix }}
+      any: ${{ steps.detect.outputs.any }}
+
+    steps:
+      - name: Checkout repository (full history)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
       - name: Read services
         run: yq -o=json .github/services.yml > "$RUNNER_TEMP/services.json"
 
+      # Empty when nothing is deployed yet: no service has a baseline.
       - name: Read deployed manifest
         env:
-          ENV: ${{ steps.env.outputs.env }}
-          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
-          HOST: ${{ steps.env.outputs.env == 'prod' && secrets.PROD_DEPLOY_HOST || secrets.INTEG_DEPLOY_HOST }}
+          MANIFEST: ${{ needs.status.outputs.output }}
+          RC: ${{ needs.status.outputs.rc }}
         run: |
-          tools/deploy/bin/connect.sh "$ENV"
-          rc=0
-          ssh -i ~/.ssh/deploy_key -o BatchMode=yes "deploy@${HOST}" status "$ENV" > "$RUNNER_TEMP/manifest" || rc=$?
-          # 1 = nothing deployed yet: no service has a baseline. Anything else is an error.
-          if [[ "$rc" -ne 0 && "$rc" -ne 1 ]]; then
-            echo "::error::cannot read the deployed manifest of ${ENV} (ssh exit ${rc})"
-            exit "$rc"
+          # An empty manifest redeploys everything: only accepted when the server said that nothing is deployed (1).
+          if [[ "$RC" != 1 && "$MANIFEST" != manifest=* ]]; then
+            echo "::error::the deployed manifest was not received from the server"
+            exit 1
           fi
-          cat "$RUNNER_TEMP/manifest"
+          printf '%s\n' "$MANIFEST" | tee "$RUNNER_TEMP/manifest"
 
       - name: Detect services to deploy
         id: detect
         env:
-          ENV: ${{ steps.env.outputs.env }}
+          ENV: ${{ needs.target.outputs.env }}
           ONLY: ${{ github.event.inputs.services }}
           FORCE: ${{ github.event.inputs.force }}
         run: |
@@ -417,63 +430,24 @@ jobs:
   deploy:
     needs: [changes, build]
     if: needs.changes.outputs.any == 'true'
-    runs-on: ubuntu-latest
-    environment: ${{ needs.changes.outputs.env == 'prod' && 'production' || 'integration' }}
     concurrency:
       group: deploy-${{ needs.changes.outputs.env }}
       cancel-in-progress: false
-    outputs:
-      rc: ${{ steps.deploy.outputs.rc }}
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Build bundle
-        env:
-          MATRIX: ${{ needs.changes.outputs.matrix }}
-        run: |
-          mapfile -t specs < <(jq -r --arg sha "$GITHUB_SHA" \
-            '.[] | "\(.service)=\($sha):" + ([.compose] + .extra | join(","))' <<<"$MATRIX")
-          tools/deploy/bin/build-bundle.sh "$RUNNER_TEMP/bundle.tar" "${specs[@]}"
-
-      - name: Deploy
-        id: deploy
-        env:
-          ENV: ${{ needs.changes.outputs.env }}
-          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
-          HOST: ${{ needs.changes.outputs.env == 'prod' && secrets.PROD_DEPLOY_HOST || secrets.INTEG_DEPLOY_HOST }}
-        run: |
-          # Nothing is sent before the server answers: "unreachable" means that nothing was deployed.
-          tools/deploy/bin/connect.sh "$ENV" || { echo "rc=unreachable" >> "$GITHUB_OUTPUT"; exit 1; }
-          remote() { ssh -i ~/.ssh/deploy_key -o BatchMode=yes "deploy@${HOST}" "$@"; }
-          rc=0
-          remote deploy "$ENV" < "$RUNNER_TEMP/bundle.tar" || rc=$?
-          echo "rc=${rc}" >> "$GITHUB_OUTPUT"
-          {
-            echo "### Deployment on ${ENV} (${GITHUB_SHA:0:7})"
-            case "$rc" in
-              0) echo "✅ Deployed." ;;
-              1) echo "❌ Failed: the environment is still on the previous manifest (services rolled back, or deployment refused before any change: see the job log)." ;;
-              2) echo "🚨 Failed and the rollback failed too: manual action required on the server." ;;
-              3) echo "⏳ Another deployment held the ${ENV} lock." ;;
-              *) echo "❌ Failed (exit ${rc})." ;;
-            esac
-            echo
-            echo '```'
-            remote status "$ENV" || true
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-          exit "$rc"
+    uses: ./.github/workflows/server-command.yml
+    with:
+      env: ${{ needs.changes.outputs.env }}
+      command: deploy ${{ needs.changes.outputs.env }}
+      matrix: ${{ needs.changes.outputs.matrix }}
+      environment: ${{ needs.changes.outputs.env == 'prod' && 'production' || 'integration' }}
+    secrets: inherit
 
   # Message Discord pour chaque déploiement, réussi ou non (#1661, A12).
   # Rien si aucun service n'a changé ou si le run est annulé.
   notify:
-    needs: [changes, build, deploy]
+    needs: [target, status, changes, build, deploy]
     if: >-
-      !cancelled() &&
-      (needs.changes.result == 'failure' || needs.changes.outputs.any == 'true')
+      !cancelled() && github.event_name != 'pull_request' &&
+      (needs.changes.result != 'success' || needs.changes.outputs.any == 'true')
     runs-on: ubuntu-latest
     continue-on-error: true
 
@@ -484,11 +458,12 @@ jobs:
       - name: Notify Discord
         env:
           DISCORD_DEPLOY_WEBHOOK: ${{ secrets.DISCORD_DEPLOY_WEBHOOK }}
-          ENV: ${{ needs.changes.outputs.env || (inputs.environment == 'production' && 'prod' || 'integ') }}
+          ENV: ${{ needs.target.outputs.env || (inputs.environment == 'production' && 'prod' || 'integ') }}
           MATRIX: ${{ needs.changes.outputs.matrix }}
           SHA: ${{ github.sha }}
           ACTOR: ${{ github.actor }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          STATUS_RC: ${{ needs.status.outputs.rc }}
           CHANGES_RESULT: ${{ needs.changes.result }}
           BUILD_RESULT: ${{ needs.build.result }}
           DEPLOY_RESULT: ${{ needs.deploy.result }}
