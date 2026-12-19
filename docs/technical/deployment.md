@@ -9,9 +9,9 @@ Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environne
 | Accès SSH | Port public, connexion par clé ed25519 uniquement, mots de passe et root désactivés, `AllowUsers hugo elvis deploy`, fail2ban. Pas de filtre par IP (accès depuis des lieux variables). |
 | Sha déployé | Le serveur fait foi (`deploy.sh status`). GitHub Deployments sert de miroir pour l'historique et l'interface. |
 | Validation en prod | Pas d'approbation manuelle dans la CI : le merge de la PR vaut validation. |
-| Images integ et prod | Rebuild par environnement, même méthode pour les 7 services. Pas de promotion de l'image d'integ (A7 du ticket abandonnée). |
+| Images integ et prod | Rebuild par environnement, même méthode pour les 8 services. Pas de promotion de l'image d'integ (A7 du ticket abandonnée). |
 | Unité de rollback | Le manifeste d'environnement (la combinaison de tous les services qui a tourné ensemble), pas le service seul. |
-| Données | Un rollback ramène le code, pas les données. La compatibilité des données entre versions est traitée dans un ticket séparé. |
+| Données | Un rollback ramène le code, pas les données. La compatibilité des données entre versions est traitée dans un ticket séparé. Exception : la base de Keycloak, voir « Mettre à jour Keycloak ». |
 
 ## Principe
 
@@ -37,6 +37,8 @@ Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environne
     manifests/<n>
     current -> manifests/<n>
     history.log                           journal d'audit
+    migration.log                         sortie de docker de la dernière migration de base
+    backups/<service>/<date>_<version>.dump   base sauvegardée avant un changement de version
 ```
 
 ## Commandes
@@ -47,6 +49,7 @@ Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environne
 | `status <env>` | Affiche le manifeste courant. |
 | `history <env>` | Liste les manifestes conservés, le courant marqué `*`. |
 | `rollback <env> [n]` | Revient au manifeste précédent ou au manifeste `n`. |
+| `rollback <env> <n> --restore-database` | Idem en restaurant une base plus ancienne. Perd ce qui a été écrit depuis. Réservé à un administrateur, refusé par la clé CI. |
 | `rollback-service <env> <service> <sha> --force` | Ramène un seul service sur une release conservée. |
 | `init <env>` | Crée l'arborescence d'un environnement. Réservé à un administrateur, refusé par la clé CI. |
 
@@ -57,7 +60,7 @@ Le bundle est construit par `tools/deploy/bin/build-bundle.sh` :
 ```bash
 tools/deploy/bin/build-bundle.sh bundle.tar \
   gateway=0a1b2c3:services/gateway/compose.integ.yml \
-  sso=0a1b2c3:services/sso/compose.integ.yml,keycloak,Dockerfile
+  sso=0a1b2c3:services/sso/compose.integ.yml,compose.maintenance.yml,deploy.conf
 ssh deploy@<host> deploy integ < bundle.tar
 ```
 
@@ -234,56 +237,83 @@ for s in admin media gateway adventure session payment web; do sudo mv /opt/char
 
 Entre la bascule et le merge, un push sur la branche avec l'ancienne CI ne met plus rien à jour. Sans la bascule, la nouvelle CI s'arrête en erreur sans rien déployer. Une fois les deux environnements basculés, l'ancien service de mise à jour automatique peut être arrêté sur le serveur (A8).
 
-`sso` et `monitoring` ne sont pas couverts : ils restent déployés à la main (`sso` : A9 à A11).
+**7. Basculer `sso`, seul et en dernier.** Son ancien compose construisait l'image sur le serveur, donc il n'y a pas de version équivalente dans l'historique : on déploie directement la branche, par la CI (`services: sso`). Avant, sur le VPS, créer son fichier de variables, avec `ADMIN_HOST` en plus (même valeur que dans `admin.env`) :
+
+```bash
+sudo install -o deploy -g deploy -m 660 /opt/chariot-prod/sso/.env /opt/chariot/prod/shared/sso.env
+grep -q '^ADMIN_HOST=' /opt/chariot/prod/shared/sso.env || (echo; grep '^ADMIN_HOST=' /opt/chariot/prod/shared/admin.env) >> /opt/chariot/prod/shared/sso.env
+```
+
+Comparer d'abord le realm réel à `realm.yml` (voir « Configurer Keycloak ») : le fichier écrase les réglages faits à la main. Si la version de Keycloak change, la base est sauvegardée et restaurée en cas d'échec comme pour toute mise à jour, mais Keycloak reste arrêté, faute de release précédente : le relancer avec `cd /opt/chariot-prod/sso && docker compose up -d`.
+
+`monitoring` n'est pas couvert : il reste déployé à la main.
 
 ## Configurer Keycloak
 
 `services/sso/keycloak/realm.yml` est la seule source de la configuration du realm `chariot`, pour le dev, l'integ et la prod. Seules les URLs, le nom affiché et les réglages SMTP changent, dans `compose.<env>.yml` et le `.env`. Aucun secret dans ce fichier.
 
-Le conteneur `keycloak-config` l'applique avec [keycloak-config-cli](https://github.com/adorsys/keycloak-config-cli), puis s'arrête. Il peut être relancé autant de fois que nécessaire :
+Le conteneur `keycloak-config` l'applique avec [keycloak-config-cli](https://github.com/adorsys/keycloak-config-cli), puis s'arrête. Il peut être relancé autant de fois que nécessaire, et un échec fait échouer le déploiement :
 
 - un réglage présent dans le fichier est rétabli s'il a été changé dans la console, y compris les listes (URLs de redirection d'un client, par exemple) ;
 - ce qui n'est pas dans le fichier (clients, rôles, groupes, comptes) est conservé ;
 - une variable manquante ou Keycloak injoignable donne un code de sortie 1.
 
-**Toute modification durable passe par ce fichier, pas par la console.** Pour l'appliquer, dans le dossier `sso` de l'environnement : `docker compose up keycloak-config`.
+**Toute modification durable passe par ce fichier, pas par la console.** Il est livré dans l'image de Keycloak et appliqué à chaque déploiement de `sso`. En dev : `docker compose -f compose.dev.yml up keycloak-config`.
 
 Lire l'état réel du realm sans le modifier, pour le comparer au fichier (les secrets sont masqués par Keycloak) : `kcadm.sh create realms/chariot/partial-export -q exportClients=true -q exportGroupsAndRoles=true -b {} -o`.
 
 ### Nouveau serveur
 
-Le realm est créé par `keycloak-config`. Le premier administrateur est dans `first-admin.yml`, appliqué d'office en dev seulement : le réappliquer remettrait le nom et le mail d'origine du compte. Sur un serveur neuf, une seule fois :
+Le realm est créé par `keycloak-config` au premier déploiement de `sso`. Le premier administrateur est dans `first-admin.yml`, appliqué d'office en dev seulement : le réappliquer remettrait le nom et le mail d'origine du compte. Sur un serveur neuf, une seule fois, sur le serveur :
 
 ```bash
-docker compose run --rm -e IMPORT_FILES_LOCATIONS=file:/config/realm.yml,file:/config/first-admin.yml keycloak-config
+cd /opt/chariot/<env>/services/sso/releases/<sha>
+CHARIOT_IMAGE_TAG=<sha> docker compose --env-file /opt/chariot/<env>/shared/sso.env run --rm \
+  -e IMPORT_FILES_LOCATIONS=file:/config/realm.yml,file:/config/first-admin.yml keycloak-config
 ```
 
 ## Mettre à jour Keycloak
 
-La version est fixée à un seul endroit, `services/sso/Dockerfile` : le dev, l'integ et la prod utilisent l'image construite depuis ce fichier. Il fixe aussi la version de `keycloak-config-cli`, dont le tag se termine par la version de Keycloak visée : changer les deux ensemble. `sso` est encore déployé à la main (A11).
+Changer la version dans `services/sso/Dockerfile`, le seul endroit où elle est écrite, avec celle de `keycloak-config-cli` (son tag se termine par la version de Keycloak visée). Le déploiement passe par la CI, comme pour les autres services.
 
-Keycloak migre sa base au premier démarrage d'une nouvelle version, et l'ancienne version ne sait plus la lire. Revenir en arrière demande donc de restaurer la sauvegarde, ce qui perd les comptes créés entre-temps. Exemple pour l'integ, sur le VPS, dans `/opt/chariot-integ/sso` :
+Keycloak migre sa base au premier démarrage d'une nouvelle version, et l'ancienne version ne sait plus la lire. Quand la version de l'image change (label `org.opencontainers.image.version`), `deploy.sh` ajoute donc ces étapes, décrites dans `services/sso/deploy.conf` :
+
+1. télécharger la nouvelle image, pendant que l'ancien Keycloak tourne ;
+2. arrêter Keycloak et sauvegarder sa base ;
+3. démarrer la nouvelle version **sans la rendre accessible** (`compose.maintenance.yml`), le temps qu'elle migre la base et reçoive `realm.yml` ;
+4. l'ouvrir aux utilisateurs.
+
+Si une étape échoue, la base est restaurée et l'ancienne version relancée, sans intervention. Personne n'a pu utiliser la nouvelle version entre-temps : rien n'est perdu. `sso` passe toujours en dernier, pour que l'échec d'un autre service n'oblige pas à revenir en arrière après l'ouverture.
+
+Coupure de la connexion mesurée en local : environ 25 s pour un changement de version, 6 s pour les autres déploiements. Compter davantage sur le VPS.
+
+### Revenir à une version plus ancienne après coup
+
+Les comptes et mots de passe créés depuis la mise à jour seraient perdus. `rollback`, `rollback-service` et `deploy` le refusent donc avant toute action. Un administrateur peut l'imposer sur le serveur :
 
 ```bash
-# 1. Sauvegarde (contient les comptes : lisible seulement par son propriétaire)
-(umask 077 && docker exec keycloak-db-integ sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB"' > ~/keycloak-integ-$(date +%F).dump) && ls -l ~/keycloak-integ-*.dump
-
-# 2. Copier compose.integ.yml (en compose.yml), Dockerfile et keycloak/ du dépôt, puis :
-docker compose up -d --build --wait keycloak && docker compose up keycloak-config   # doit finir par « exited with code 0 »
+sudo -u deploy /opt/chariot/bin/deploy rollback <env> <n> --restore-database
 ```
 
-Retour en arrière : remettre les anciens fichiers, puis restaurer la base.
+La base actuelle est sauvegardée avant, donc l'opération peut être annulée par un nouveau déploiement suivi d'une restauration. Les 3 dernières sauvegardes sont gardées (`DEPLOY_KEEP_BACKUPS`). Elles restent sur le serveur et ne remplacent pas les sauvegardes quotidiennes (#1662).
+
+### Restaurer à la main
+
+Nécessaire dans deux cas : code de sortie `2`, ou message « a migration was interrupted » (serveur éteint pendant une migration).
 
 ```bash
-docker stop keycloak-integ
-docker exec keycloak-db-integ sh -c 'psql -U "$POSTGRES_USER" -d postgres -c "DROP DATABASE $POSTGRES_DB WITH (FORCE)" -c "CREATE DATABASE $POSTGRES_DB"'
-docker exec -i keycloak-db-integ sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < ~/keycloak-integ-<date>.dump
-docker compose up -d --build
+docker stop keycloak-<env>
+docker exec keycloak-db-<env> sh -c 'psql -U "$POSTGRES_USER" -d postgres -c "DROP DATABASE \"$POSTGRES_DB\" WITH (FORCE)" -c "CREATE DATABASE \"$POSTGRES_DB\""'
+docker exec -i keycloak-db-<env> sh -c 'pg_restore --exit-on-error -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < /opt/chariot/<env>/backups/sso/<fichier>.dump
+docker rm keycloak-<env>
 ```
+
+Puis relancer un déploiement de `sso`, ou l'ancienne release avec `rollback`.
 
 ## État
 
 | Environnement | Services | État |
 |---|---|---|
-| integ | les 7 | ✅ basculés, déploiement, panne et rollback testés |
-| prod | les 7 | dépôt prêt, serveur à basculer **avant** le prochain merge dans `main` (hors ticket #1661) |
+| integ | les 7 hors `sso` | ✅ basculés, déploiement, panne et rollback testés |
+| integ | `sso` | dépôt prêt et testé en local, à basculer |
+| prod | les 8 | dépôt prêt, serveur à basculer **avant** le prochain merge dans `main` (hors ticket #1661) |

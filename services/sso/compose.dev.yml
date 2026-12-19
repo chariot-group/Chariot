@@ -27,6 +27,7 @@ services:
       context: .
       args:
         HTTP_RELATIVE_PATH: /auth
+    pull_policy: build
     restart: unless-stopped
     container_name: keycloak
     command:
@@ -81,12 +82,10 @@ services:
 
   # Applies keycloak/realm.yml, then stops. Can be run again at any time.
   keycloak-config:
-    image: chariot-sso-config-dev
-    build:
-      context: .
-      target: config
-    # Always rebuilt, so that a change in realm.yml is never missed.
-    pull_policy: build
+    # Image built by the keycloak service.
+    image: chariot-sso-dev
+    pull_policy: never
+    entrypoint: ["java", "-jar", "/opt/chariot/keycloak-config-cli.jar"]
     container_name: keycloak-config
     restart: "no"
     environment:
@@ -118,6 +117,9 @@ services:
       KEYCLOAK_ADMIN_EMAIL: ${KEYCLOAK_ADMIN_EMAIL}
       KEYCLOAK_ADMIN_FIRSTNAME: ${KEYCLOAK_ADMIN_FIRSTNAME}
       KEYCLOAK_ADMIN_LASTNAME: ${KEYCLOAK_ADMIN_LASTNAME}
+    volumes:
+      # A change in realm.yml only needs this container to run again.
+      - ./keycloak:/config:ro
     networks:
       - sso-network
     depends_on:

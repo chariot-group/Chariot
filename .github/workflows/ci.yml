@@ -382,7 +382,7 @@ jobs:
             adventure | gateway) args+=("NEXT_PUBLIC_ENV_NAME=${ENV_NAME}") ;;
             session) args+=("NEXT_PUBLIC_ENV_NAME=${ENV_NAME}" "DATABASE_URL=postgresql://fake:fake@localhost:5432/fake") ;;
             payment) args+=("DATABASE_URL=postgresql://fake:fake@localhost:5432/fake") ;;
-            media) ;;
+            media | sso) ;;
             *) echo "::error::no build arguments defined for ${SERVICE}"; exit 1 ;;
           esac
           echo "env_name=${ENV_NAME}" >> "$GITHUB_OUTPUT"
@@ -406,7 +406,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./${{ matrix.context }}
-          file: ./${{ matrix.context }}/Dockerfile.prod
+          file: ./${{ matrix.context }}/${{ matrix.dockerfile }}
           push: true
           tags: |
             ${{ env.REGISTRY }}/${{ env.OWNER }}/${{ matrix.image }}-${{ steps.args.outputs.env_name }}:${{ github.sha }}

@@ -6,8 +6,8 @@
 #
 # The compose file is shipped as services/<service>/compose.yml. Extra paths
 # (files or directories, relative to the compose file's directory) are shipped
-# next to it, e.g. the sso image and realm:
-#   sso=0a1b2c3:services/sso/compose.integ.yml,keycloak,Dockerfile
+# next to it, e.g. for sso:
+#   sso=0a1b2c3:services/sso/compose.integ.yml,compose.maintenance.yml,deploy.conf
 # The bundle is sent on the deploy command's stdin:
 #   ssh deploy@host deploy <env> < out.tar
 

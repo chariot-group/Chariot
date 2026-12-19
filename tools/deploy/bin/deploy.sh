@@ -9,19 +9,30 @@
 #     manifests/<n>                  full set of "service=sha" lines that ran together
 #     current -> manifests/<n>       the manifest that runs now (source of truth)
 #     history.log                    audit trail
+#     migration.log                  docker output of the last database migration
+#     backups/<service>/<date>_<version>.dump
+#                                    database saved before a version change, see deploy.conf below
 #
 # Commands:
 #   init <env>                               create the environment layout (admin only, not allowed by deploy-gate)
 #   deploy <env>                             read a bundle (tar) on stdin and deploy the services it contains
 #   status <env>                             print the current manifest
 #   history <env>                            list the kept manifests, current one marked
-#   rollback <env> [n]                       switch back to manifest n (default: the one before current)
+#   rollback <env> [n] [--restore-database]  switch back to manifest n (default: the one before current).
+#                                            --restore-database (admin only, not allowed by deploy-gate) is needed
+#                                            to go back to an older database version: what was written since is lost
 #   rollback-service <env> <service> <sha> --force
 #                                            move a single service to a kept release (warns: untested combination)
 #
 # Bundle layout (built by tools/deploy/bin/build-bundle.sh):
 #   manifest                 "service=sha" lines, only the services to deploy
 #   services/<service>/compose.yml (+ any file the service needs next to it)
+#
+# A service whose new version migrates its database in a way the previous one cannot read (Keycloak) ships a
+# deploy.conf next to its compose file, with "app", "database" (a Postgres service) and "configure" (one-shot
+# service started once the app is healthy), and a compose.maintenance.yml that cuts the app from its users.
+# When the version of the app image changes: stop the app, save the database, start the new version without
+# users, configure it, then open it. Any failure restores the database and the previous release.
 #
 # Exit codes: 0 ok, 1 deployment failed and was rolled back, 2 rollback failed too,
 #             3 lock not acquired, 64 usage error.
@@ -34,13 +45,18 @@ readonly DOCKER_BIN="${DOCKER:-docker}"
 readonly WAIT_TIMEOUT="${DEPLOY_WAIT_TIMEOUT:-300}"
 readonly LOCK_TIMEOUT="${DEPLOY_LOCK_TIMEOUT:-600}"
 readonly KEEP_MANIFESTS="${DEPLOY_KEEP_MANIFESTS:-10}"
+readonly KEEP_BACKUPS="${DEPLOY_KEEP_BACKUPS:-3}"
+readonly VERSION_LABEL="org.opencontainers.image.version"
 
 readonly RE_ENV='^[a-z][a-z0-9-]{0,31}$'
 readonly RE_SERVICE='^[a-z][a-z0-9-]{0,31}$'
 readonly RE_SHA='^[0-9a-f]{7,40}$'
 readonly RE_NUM='^[0-9]{1,9}$'
+readonly RE_VERSION='^[0-9][0-9A-Za-z.-]{0,31}$'
 
-log() { printf '[deploy] %s\n' "$*" >&2; }
+LOG_FD=2
+# Never fails: a closed connection must not stop a database migration halfway.
+log() { printf '[deploy] %s\n' "$*" >&"$LOG_FD" || true; }
 die() {
   local code="$1"
   shift
@@ -52,6 +68,10 @@ usage() { die 64 "usage: deploy.sh {init|deploy|status|history|rollback|rollback
 ENV_NAME=""
 ENV_DIR=""
 TMP_DIR=""
+MAINTENANCE=0         # 1: compose() adds compose.maintenance.yml
+RESTORE_DATABASE=0    # 1: going back to an older database version is allowed
+DATABASE_BROKEN=0     # 1: the database could not be restored, the previous release must not start on it
+declare -A MIGRATIONS=() # service -> "<old version> <new version>", filled by prepare_transition
 
 cleanup() { if [[ -n "$TMP_DIR" && -d "$TMP_DIR" ]]; then rm -rf "$TMP_DIR"; fi; }
 trap cleanup EXIT
@@ -157,6 +177,7 @@ compose() {
   dir="$(release_dir "$service" "$sha")"
   env_file="$ENV_DIR/shared/$service.env"
   local args=(compose --project-directory "$dir" -f "$dir/compose.yml")
+  [[ "$MAINTENANCE" == 1 ]] && args+=(-f "$dir/compose.maintenance.yml")
   [[ -f "$env_file" ]] && args+=(--env-file "$env_file")
   CHARIOT_IMAGE_TAG="$sha" CHARIOT_RELEASE="$sha" "$DOCKER_BIN" "${args[@]}" "$@"
 }
@@ -178,14 +199,17 @@ check_release() {
   return 1
 }
 
-# Starts a service at a sha and waits for it to be healthy.
+# Starts a service at a sha, waits for it to be healthy, then configures it when it needs to be.
 compose_up() {
   has_release "$1" "$2" || {
     log "release $1@$2 is not on this server"
     return 1
   }
   log "starting $1@$2"
-  compose "$1" "$2" up -d --pull missing --quiet-pull --remove-orphans --wait --wait-timeout "$WAIT_TIMEOUT"
+  stop_app "$1" "$2"
+  compose "$1" "$2" up -d --pull missing --quiet-pull --remove-orphans --wait --wait-timeout "$WAIT_TIMEOUT" || return 1
+  configure "$1" "$2" || return 1
+  record_version "$1" "$2"
 }
 
 compose_down() {
@@ -194,20 +218,239 @@ compose_down() {
   compose "$1" "$2" down --remove-orphans
 }
 
+# --- database migrations (deploy.conf) ------------------------------------
+
+conf_value() {
+  local file
+  file="$(release_dir "$1" "$2")/deploy.conf"
+  [[ -f "$file" ]] || return 0
+  grep -E "^$3=[a-z][a-z0-9-]*$" "$file" | head -n 1 | cut -d= -f2 || true
+}
+
+# Runs the one-shot configuration service of a release, if it has one.
+configure() {
+  local job
+  job="$(conf_value "$1" "$2" configure)"
+  [[ -n "$job" ]] || return 0
+  log "configuring $1@$2"
+  compose "$1" "$2" run --rm --no-deps -T "$job" </dev/null >&2 || {
+    log "$1@$2: $job failed"
+    return 1
+  }
+}
+
+# Stops the app cleanly before it is replaced: compose kills it almost at once when it recreates a container, and
+# a killed Keycloak stays listed as a cluster member that the next one waits for during 20 to 40 seconds.
+stop_app() {
+  local app
+  app="$(conf_value "$1" "$2" app)"
+  [[ -z "$app" ]] || compose "$1" "$2" stop "$app" || log "could not stop $app, replacing it anyway"
+}
+
+version_file() { echo "$ENV_DIR/services/$1/database-version"; }
+
+# Version of the app image of a release (already on this server).
+image_version() {
+  local image
+  image="$(compose "$1" "$2" config --images 2>/dev/null | grep -E ":$2$" | head -n 1)" || true
+  [[ -n "$image" ]] || return 0
+  "$DOCKER_BIN" image inspect -f "{{index .Config.Labels \"$VERSION_LABEL\"}}" "$image" 2>/dev/null || true
+}
+
+# Version of the app container, running or stopped. The compose project is the same for every release.
+container_version() {
+  local id
+  id="$(compose "$1" "$2" ps -aq "$3" 2>/dev/null | head -n 1)" || true
+  [[ -n "$id" ]] || return 0
+  "$DOCKER_BIN" inspect -f "{{index .Config.Labels \"$VERSION_LABEL\"}}" "$id" 2>/dev/null || true
+}
+
+record_version() {
+  [[ -n "$(conf_value "$1" "$2" app)" ]] || return 0
+  image_version "$1" "$2" >"$(version_file "$1")"
+}
+
+older_than() { [[ "$1" != "$2" && "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -n 1)" == "$1" ]]; }
+
+# Newest backup of a service taken at a version, empty when there is none.
+latest_backup() {
+  local file last=""
+  for file in "$ENV_DIR/backups/$1"/*_"$2".dump; do [[ -f "$file" ]] && last="$file"; done
+  echo "$last"
+}
+
+# Fills MIGRATIONS for a service, or explains why it cannot move to this release. Touches nothing but the
+# image, pulled now so that the app is stopped for as short as possible.
+prepare_service() {
+  local service="$1" sha="$2" app new old running
+  app="$(conf_value "$service" "$sha" app)"
+  [[ -n "$app" ]] || return 0
+  compose "$service" "$sha" pull --quiet --policy missing "$app" || {
+    log "$service@$sha: cannot pull the image"
+    return 1
+  }
+  new="$(image_version "$service" "$sha")"
+  [[ "$new" =~ $RE_VERSION ]] || {
+    log "$service@$sha: the image has no $VERSION_LABEL label"
+    return 1
+  }
+  running="$(container_version "$service" "$sha" "$app")"
+  old="$running"
+  if [[ -f "$(version_file "$service")" ]]; then
+    old="$(<"$(version_file "$service")")"
+    if [[ -n "$running" && "$running" != "$old" ]]; then
+      log "$service runs version $running but its database was last known at $old: a migration was interrupted." \
+        "Restore $(latest_backup "$service" "$old") by hand first (docs/technical/deployment.md)"
+      return 1
+    fi
+  fi
+  [[ -z "$old" || "$old" == "$new" ]] && return 0
+  if older_than "$new" "$old"; then
+    if [[ "$RESTORE_DATABASE" != 1 ]]; then
+      log "$service: going from version $old back to $new needs the backup of its database, and everything written since" \
+        "(accounts, passwords) would be lost. An administrator can do it on the server: rollback $ENV_NAME <n> --restore-database"
+      return 1
+    fi
+    [[ -n "$(latest_backup "$service" "$new")" ]] || {
+      log "$service: no backup of its database at version $new"
+      return 1
+    }
+  fi
+  [[ -f "$(release_dir "$service" "$sha")/compose.maintenance.yml" && -n "$(conf_value "$service" "$sha" database)" ]] || {
+    log "$service@$sha: a version change needs compose.maintenance.yml and \"database\" in deploy.conf"
+    return 1
+  }
+  if [[ ${#MIGRATIONS[@]} -gt 0 ]]; then
+    log "${!MIGRATIONS[*]} and $service both change version: deploy them separately"
+    return 1
+  fi
+  MIGRATIONS["$service"]="$old $new"
+  log "$service goes from version $old to $new: its database will be saved first"
+}
+
+# Checks every service that changes between two manifests.
+prepare_transition() {
+  local from="$1" to="$2" service sha ok=1
+  MIGRATIONS=()
+  for service in $(manifest_services "$to"); do
+    sha="$(manifest_sha "$to" "$service")"
+    [[ "$(manifest_sha "$from" "$service")" == "$sha" ]] && continue
+    prepare_service "$service" "$sha" || ok=0
+  done
+  [[ "$ok" == 1 ]]
+}
+
+# Writes the database to a file, through a temporary name: a backup that exists is complete.
+save_database() {
+  local service="$1" sha="$2" file="$3" db
+  db="$(conf_value "$service" "$sha" database)"
+  # shellcheck disable=SC2016 # expanded in the container
+  compose "$service" "$sha" exec -T "$db" sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB"' \
+    </dev/null >"$file.part" || { rm -f "$file.part"; return 1; }
+  compose "$service" "$sha" exec -T "$db" pg_restore -l <"$file.part" | grep -c 'TABLE DATA' >/dev/null ||
+    { rm -f "$file.part"; return 1; }
+  mv "$file.part" "$file"
+}
+
+# Replaces the database with a backup. The app must be stopped.
+restore_database() {
+  local service="$1" sha="$2" file="$3" db
+  db="$(conf_value "$service" "$sha" database)"
+  log "restoring the database of $service from $file"
+  # shellcheck disable=SC2016 # expanded in the container
+  compose "$service" "$sha" exec -T "$db" sh -c 'psql -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d postgres \
+      -c "DROP DATABASE IF EXISTS \"$POSTGRES_DB\" WITH (FORCE)" -c "CREATE DATABASE \"$POSTGRES_DB\"" &&
+    pg_restore --exit-on-error -U "$POSTGRES_USER" -d "$POSTGRES_DB"' <"$file"
+}
+
+# Same as compose_up for a service in MIGRATIONS. On failure the database is back to its previous state and the
+# app is stopped: the caller starts the previous release.
+migrate_up() {
+  local service="$1" sha="$2" app old new dir backup source="" n
+  read -r old new <<<"${MIGRATIONS[$service]}"
+  app="$(conf_value "$service" "$sha" app)"
+  dir="$ENV_DIR/backups/$service"
+  mkdir -p "$dir"
+  backup="$dir/$(date -u +%Y%m%dT%H%M%SZ)_$old.dump"
+  if older_than "$new" "$old"; then source="$(latest_backup "$service" "$new")"; fi
+
+  detach_output
+  log "stopping $service $old and saving its database"
+  if ! compose "$service" "$sha" stop "$app" || ! save_database "$service" "$sha" "$backup"; then
+    show_migration_log
+    log "could not save the database of $service, nothing was changed"
+    return 1
+  fi
+  log "database saved in $backup"
+
+  if { [[ -z "$source" ]] || restore_database "$service" "$sha" "$source"; } &&
+    migrate_hidden "$service" "$sha" "$app" &&
+    log "opening $service $new to its users" && stop_app "$service" "$sha" &&
+    compose "$service" "$sha" up -d --remove-orphans --wait --wait-timeout "$WAIT_TIMEOUT"; then
+    record_version "$service" "$sha"
+    audit "migration $service $old -> $new ok backup=${backup##*/}"
+    # shellcheck disable=SC2012 # names are built above
+    n="$(ls -1 "$dir" | head -n "-$KEEP_BACKUPS")"
+    while IFS= read -r backup; do [[ -n "$backup" ]] && rm -f "$dir/$backup"; done <<<"$n"
+    return 0
+  fi
+
+  log "$service $new failed, nobody could use it: putting its database back"
+  compose "$service" "$sha" logs --no-color --tail 40 "$app" >&2 || true
+  show_migration_log
+  compose "$service" "$sha" stop "$app" || true
+  if restore_database "$service" "$sha" "$backup"; then
+    audit "migration $service $old -> $new failed, database restored from ${backup##*/}"
+    return 1
+  fi
+  DATABASE_BROKEN=1
+  audit "migration $service $old -> $new failed, DATABASE NOT RESTORED backup=${backup##*/}"
+  show_migration_log
+  log "could not restore the database of $service: the backup is $backup"
+  return 1
+}
+
+# From here the operation goes to its end, even if the connection that started it is lost: docker would stop on
+# its first message, so its output goes to a file. log() keeps writing to the connection.
+detach_output() {
+  trap '' HUP INT TERM PIPE
+  exec 3>&2 2>"$ENV_DIR/migration.log"
+  LOG_FD=3
+}
+show_migration_log() { tail -n 60 "$ENV_DIR/migration.log" >&3 || true; }
+
+# Starts the new version out of reach of its users: it migrates the database and gets its configuration.
+migrate_hidden() {
+  local rc=0
+  log "starting $1@$2 without users to migrate its database"
+  MAINTENANCE=1
+  { compose "$1" "$2" up -d --wait --wait-timeout "$WAIT_TIMEOUT" "$3" && configure "$1" "$2"; } || rc=1
+  MAINTENANCE=0
+  return "$rc"
+}
+
+start_service() {
+  if [[ -n "${MIGRATIONS[$1]:-}" ]]; then migrate_up "$1" "$2"; else compose_up "$1" "$2"; fi
+}
+
 # Moves the environment from manifest $from to manifest $to, service by service.
 # Only services whose sha differs are touched. On failure, every touched service
 # is put back to $from; returns 1 when that worked, 2 when it did not.
 apply_transition() {
   local from="$1" to="$2" service old new
-  local -a touched=()
+  local -a touched=() order=()
   local failed=""
 
-  for service in $(manifest_services "$to"); do
+  # A migrated service goes last: once it is open to its users, nothing can send it back.
+  for service in $(manifest_services "$to"); do [[ -n "${MIGRATIONS[$service]:-}" ]] || order+=("$service"); done
+  order+=("${!MIGRATIONS[@]}")
+
+  for service in "${order[@]}"; do
     old="$(manifest_sha "$from" "$service")"
     new="$(manifest_sha "$to" "$service")"
     [[ "$old" == "$new" ]] && continue
     touched+=("$service")
-    if ! compose_up "$service" "$new"; then
+    if ! start_service "$service" "$new"; then
       failed="$service@$new"
       break
     fi
@@ -227,7 +470,9 @@ apply_transition() {
   for service in "${touched[@]}"; do
     old="$(manifest_sha "$from" "$service")"
     new="$(manifest_sha "$to" "$service")"
-    if [[ -n "$old" ]]; then
+    if [[ "$DATABASE_BROKEN" == 1 && -n "${MIGRATIONS[$service]:-}" ]]; then
+      rollback_ok=0
+    elif [[ -n "$old" ]]; then
       compose_up "$service" "$old" || {
         log "could not restore $service@$old"
         rollback_ok=0
@@ -347,12 +592,12 @@ cmd_deploy() {
     cp -R "$TMP_DIR/x/services/$service" "$target"
     check_release "$service" "$sha" || valid=0
   done
-  if [[ "$valid" == 0 ]]; then
+  write_manifest "$(current_file)" "$TMP_DIR/x/manifest" "$TMP_DIR/candidate"
+  if [[ "$valid" == 0 ]] || ! prepare_transition "$(current_file)" "$TMP_DIR/candidate"; then
     audit "deploy refused before any change"
     die 1 "deploy refused, no service was touched on $ENV_NAME"
   fi
 
-  write_manifest "$(current_file)" "$TMP_DIR/x/manifest" "$TMP_DIR/candidate"
   commit_transition "$TMP_DIR/candidate" "deploy $(grep -E '^[a-z]' "$TMP_DIR/x/manifest" | sort | paste -sd ' ' -)"
 }
 
@@ -377,7 +622,12 @@ cmd_history() {
 
 cmd_rollback() {
   require_env
-  local target="${1:-}" cur
+  local target="" cur arg
+  for arg in "$@"; do
+    if [[ "$arg" == --restore-database ]]; then RESTORE_DATABASE=1; else target="$arg"; fi
+  done
+  [[ "$RESTORE_DATABASE" == 1 && -n "${SSH_ORIGINAL_COMMAND:-}" ]] &&
+    die 64 "--restore-database is not allowed over the deployment key"
   acquire_lock
   cur="$(current_number)"
   [[ -n "$cur" ]] || die 64 "nothing deployed yet on $ENV_NAME"
@@ -388,6 +638,9 @@ cmd_rollback() {
   [[ "$target" =~ $RE_NUM ]] || die 64 "invalid manifest number: $target"
   [[ -f "$ENV_DIR/manifests/$target" ]] || die 64 "manifest $target is not kept on this server"
   [[ "$target" != "$cur" ]] || die 64 "manifest $target is already current"
+
+  prepare_transition "$(current_file)" "$ENV_DIR/manifests/$target" ||
+    die 1 "rollback refused, no service was touched on $ENV_NAME"
 
   local rc=0
   apply_transition "$(current_file)" "$ENV_DIR/manifests/$target" || rc=$?
@@ -418,6 +671,8 @@ cmd_rollback_service() {
   TMP_DIR="$(mktemp -d)"
   echo "$service=$sha" >"$TMP_DIR/override"
   write_manifest "$(current_file)" "$TMP_DIR/override" "$TMP_DIR/candidate"
+  prepare_transition "$(current_file)" "$TMP_DIR/candidate" ||
+    die 1 "rollback refused, no service was touched on $ENV_NAME"
   commit_transition "$TMP_DIR/candidate" "rollback-service $service=$sha (forced)"
 }
 
@@ -431,7 +686,7 @@ main() {
   deploy) [[ $# -eq 0 ]] || usage; cmd_deploy ;;
   status) [[ $# -eq 0 ]] || usage; cmd_status ;;
   history) [[ $# -eq 0 ]] || usage; cmd_history ;;
-  rollback) [[ $# -le 1 ]] || usage; cmd_rollback "$@" ;;
+  rollback) [[ $# -le 2 ]] || usage; cmd_rollback "$@" ;;
   rollback-service) [[ $# -eq 3 ]] || usage; cmd_rollback_service "$@" ;;
   *) usage ;;
   esac

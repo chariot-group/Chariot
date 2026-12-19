@@ -18,6 +18,7 @@ setup() {
               "compose": "services/admin/compose.{env}.yml", "extra": [],
               "paths": ["services/admin/**"]},
   "gateway": {"image": "chariot-gateway", "context": "services/gateway/api",
+              "dockerfile": "Dockerfile",
               "compose": "services/gateway/compose.{env}.yml", "extra": ["postgres"],
               "paths": ["services/gateway/**"]}
 }}
@@ -43,6 +44,7 @@ services_of() { jq -r '[.[].service] | join(",")' <<<"$1"; }
   [ "$status" -eq 0 ]
   [ "$(services_of "$output")" = "admin" ]
   [ "$(jq -r '.[0].compose' <<<"$output")" = "services/admin/compose.integ.yml" ]
+  [ "$(jq -r '.[0].dockerfile' <<<"$output")" = "Dockerfile.prod" ]
   [ "$(jq -r '.[0].reason' <<<"$output")" = "changed" ]
 }
 
@@ -119,4 +121,11 @@ services_of() { jq -r '[.[].service] | join(",")' <<<"$1"; }
   [ "$status" -eq 64 ]
   run "$BIN" services.json integ 1234567890abcdef1234567890abcdef12345678
   [ "$status" -eq 64 ]
+}
+
+@test "a service can be built from another Dockerfile" {
+  head="$(commit_change services/gateway/g)"
+  run "$BIN" services.json prod "$head" --manifest manifest
+  [ "$status" -eq 0 ]
+  [ "$(jq -r '.[0].dockerfile' <<<"$output")" = "Dockerfile" ]
 }

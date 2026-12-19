@@ -13,7 +13,7 @@
 #   --summary <file>   append a Markdown table of every service and the reason of the decision
 #
 # Prints on stdout a JSON array with one object per service to deploy:
-#   {service, image, context, compose, extra, reason, baseline}
+#   {service, image, context, dockerfile, compose, extra, reason, baseline}
 # Must run inside a git checkout with the full history (fetch-depth: 0).
 
 set -Eeuo pipefail
@@ -104,6 +104,7 @@ for service in "${names[@]}"; do
       service: $s,
       image: $c.image,
       context: $c.context,
+      dockerfile: ($c.dockerfile // "Dockerfile.prod"),
       compose: ($c.compose | gsub("\\{env\\}"; $e)),
       extra: ($c.extra // []),
       reason: $r,
