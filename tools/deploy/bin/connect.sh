@@ -31,5 +31,14 @@ for ((i = 1; i <= ATTEMPTS; i++)); do
   [[ "$out" == *"Permission denied"* || "$out" == *"Host key verification failed"* ]] && break
   [[ "$i" -eq "$ATTEMPTS" ]] || sleep "$PAUSE"
 done
+# Tells a blocked SSH port from a server that this runner cannot reach at all.
+if [[ "$out" == *"timed out"* ]]; then
+  # shellcheck disable=SC2016 # expanded by the inner shell
+  if timeout 5 bash -c 'exec 3<>"/dev/tcp/$1/443"' _ "$HOST" 2>/dev/null; then
+    echo "port 443 of the server answers: only SSH is blocked from this runner" >&2
+  else
+    echo "port 443 of the server does not answer either: this runner cannot reach the server at all" >&2
+  fi
+fi
 echo "::error::cannot connect to the server over SSH, nothing was sent to it"
 exit 255

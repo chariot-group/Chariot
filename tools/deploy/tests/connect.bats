@@ -45,6 +45,16 @@ calls() { wc -l <calls; }
   [[ "$output" == *"nothing was sent"* ]]
 }
 
+@test "a failure tells whether only SSH is blocked" {
+  SSH_DOWN=99 run "$BIN" integ
+  [[ "$output" == *"cannot reach the server at all"* ]]
+  printf '#!/bin/sh\nexit 0\n' >fake/timeout && chmod +x fake/timeout
+  rm calls
+  SSH_DOWN=99 run "$BIN" integ
+  [ "$status" -eq 255 ]
+  [[ "$output" == *"only SSH is blocked"* ]]
+}
+
 @test "a refused key is not tried again" {
   SSH_DOWN=99 SSH_ERROR="deploy@server: Permission denied (publickey)." run "$BIN" integ
   [ "$status" -eq 255 ]
