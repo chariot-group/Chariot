@@ -1018,7 +1018,7 @@ Applies to registration (Keycloak form), `PUT /users/me`, and every profile form
 - **Case normalization** (applied before saving, never left to the client): first letter of each word upper-case, the rest lower-case, where a word starts after a space, hyphen or apostrophe (`JEAN-pierre o'NEIL` → `Jean-Pierre O'Neil`). No exception list for particles. Exception: a word of exactly 2 letters written entirely in upper case is kept as is, as initials or an acronym (`MJ` stays `MJ`, `Jean MJ` stays `Jean MJ`), unless the value also contains an upper-case word of 3 letters or more, in which case the whole value is treated as typed in capitals and normalized (`DE LA FONTAINE` → `De La Fontaine`, `JO-ANNE` → `Jo-Anne`). A lower-case 2-letter word is normalized (`mj` → `Mj`).
 - **Enforcement**: the same rules MUST be enforced in Keycloak (registration form and user profile validators) and in the Adventure API (`UpdateUserProfileDto`); the API MUST normalize before calling Keycloak and MUST return 400 with the field name on violation. The web client mirrors the rules for instant feedback (FR-form-field-validation) but is never the only check.
 - **Registration case normalization**: Keycloak validators cannot transform values, so a registration that bypasses the form script is normalized by the API on the user's **first connection** (when the application user record is created): valid names are renormalized in Keycloak, invalid names are left untouched, and a Keycloak failure never blocks the connection. The registration form MUST reject invalid names with field-level errors (Keycloak validators, not only client script).
-- **One source**: the rule set is defined once and shared (constant/regex) by API and client; Keycloak validators MUST be configured to the same pattern via `keycloak-config.sh` and the realm exports.
+- **One source**: the rule set is defined once and shared (constant/regex) by API and client; Keycloak validators MUST be configured to the same pattern in `services/sso/keycloak/realm.yml`.
 
 ### Username rules (registration)
 
@@ -7090,7 +7090,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 
 **References**:
 
-- `services/sso/keycloak-config.sh`, `services/sso/keycloak/realm-export*.json`
+- `services/sso/keycloak/realm.yml`
 - `services/adventure/api/src/resources/user/email-locale.ts` (e-mail language)
 - `services/sso/keycloak/themes/chariot/email/`, `services/sso/keycloak/themes/chariot/login/` (`register.ftl` step 1, `login-verify-email.ftl` step 2, `info.ftl` link confirmation, `logout-confirm.ftl` « Back to sign in »)
 - `services/adventure/api/src/resources/user/` (controller, service, `keycloak.service.ts`)
@@ -7124,7 +7124,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - Server-side pagination (25 per page) with the total count; search, filters and sort apply to the whole directory, not only the current page.
 
 **Activity dates (stored on the Chariot account)**:
-- **Last login** (`lastLoginAt`): the Keycloak authentication time (`auth_time` claim of the access token) seen on an authenticated API call; updated only when the token carries a more recent `auth_time`. No Keycloak event store is required; the realm MUST put `auth_time` in access tokens (mapper on the `openid` client scope, applied by `keycloak-config.sh`).
+- **Last login** (`lastLoginAt`): the Keycloak authentication time (`auth_time` claim of the access token) seen on an authenticated API call; updated only when the token carries a more recent `auth_time`. No Keycloak event store is required; the realm MUST put `auth_time` in access tokens (mapper on the `openid` client scope, defined in `services/sso/keycloak/realm.yml`).
 - **Last activity** (`lastSeenAt`): time of the last authenticated API call, written at most once per hour per user so it never adds a write to every request.
 - Both start empty for existing accounts (no backfill); the UI shows « — » and a tooltip « Pas encore mesuré ». Failing to write them MUST NOT fail the user's request.
 
@@ -7164,7 +7164,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - `services/adventure/api/src/resources/user/schemas/user.schema.ts` (`lastLoginAt`, `lastSeenAt`)
 - `services/adventure/api/src/resources/user/keycloak.service.ts`
 - `services/adventure/api/src/resources/user/user-activity.ts`, `user-activity.service.ts`, `user-activity.interceptor.ts`
-- `services/sso/keycloak-config.sh` (`auth_time` mapper)
+- `services/sso/keycloak/realm.yml` (`auth_time` mapper)
 
 ---
 
@@ -7909,7 +7909,7 @@ The step-by-step builder of the web client runs the engine on the published rule
 - `services/web/client/src/lib/public/` (`seo.ts`, `publicRoutes.ts`, `authLinks.ts`, `rulesetContent.ts`), `services/web/client/src/content/public/` (editorial text)
 - `services/web/client/src/components/public/`, `services/web/client/src/lib/analytics/funnel.ts`
 - `services/web/client/src/proxy.ts`, `services/web/client/src/providers/KeycloakProvider.tsx` (hint cookie, `?auth=register`)
-- `services/web/compose.prod.yml` (legacy domain redirects), `services/sso/keycloak/realm-export.prod.json`
+- `services/web/compose.prod.yml` (legacy domain redirects), `services/sso/keycloak/realm.yml`, `services/sso/compose.prod.yml` (redirect URLs)
 - `services/payment/api/src/resources/stripe/stripe.service.ts`
 - `services/web/client/src/data/release-notes/` (« What's new » content and `lastmod`), `services/web/client/src/content/public/contentDates.ts`
 - `docs/functional-rules.md` — FR-release-notes, FR-character-builder-guest, FR-ruleset-character-builder, FR-web-first-load-performance, FR-post-auth-navigation, FR-stripe-checkout, FR-i18n-navigation
@@ -8145,5 +8145,5 @@ XP per character (D&D 5e 2024):
 - `services/web/client/src/components/profile/ProfilePreferencesSection.tsx` (preference switch)
 - `services/web/client/src/components/characterBuilder/` (builder help, `BuilderFieldHelp`), `services/adventure/api/src/seeder/rulesets/dnd5e-2014/ruleset.json` (`sheetHelp` of the D&D 5e fields)
 - `services/adventure/api/src/resources/user/schemas/user.schema.ts`, `user.service.ts`, `dto/update-user-profile.dto.ts` (`showFieldHelp`)
-- `services/sso/keycloak/themes/chariot/login/register.ftl`, `services/sso/keycloak-config.sh` (registration checkbox and attribute)
+- `services/sso/keycloak/themes/chariot/login/register.ftl`, `services/sso/keycloak/realm.yml` (registration checkbox and attribute)
 - `docs/functional-rules.md` — FR-tooltip-accessibility, FR-form-field-validation, FR-ruleset-character-builder, FR-measurement-units, FR-profile-gdpr

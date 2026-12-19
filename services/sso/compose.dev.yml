@@ -32,7 +32,6 @@ services:
     command:
       - start
       - --optimized
-      - --import-realm
       # Theme cache ON by default, like integ/prod (FR-web-first-load-performance, requirement 16).
       # Theme work: set KEYCLOAK_THEME_STATIC_MAX_AGE=-1 and KEYCLOAK_THEME_CACHE=false in .env.
       - --spi-theme-static-max-age=${KEYCLOAK_THEME_STATIC_MAX_AGE:-2592000}
@@ -65,7 +64,6 @@ services:
       # Privacy policy link of the registration newsletter checkbox; hidden when empty (FR-profile-gdpr).
       CHARIOT_PRIVACY_POLICY_URL: ${CHARIOT_PRIVACY_POLICY_URL:-}
     volumes:
-      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
       - ./keycloak/themes:/opt/keycloak/themes:ro
     depends_on:
       keycloak-db:
@@ -81,13 +79,28 @@ services:
       retries: 10
       start_period: 120s
 
+  # Applies keycloak/realm.yml, then stops. Can be run again at any time.
   keycloak-config:
-    # Image built by the keycloak service: same kcadm version as the server.
-    image: chariot-sso-dev
-    pull_policy: never
+    image: chariot-sso-config-dev
+    build:
+      context: .
+      target: config
+    # Always rebuilt, so that a change in realm.yml is never missed.
+    pull_policy: build
     container_name: keycloak-config
     restart: "no"
     environment:
+      KEYCLOAK_URL: http://keycloak:8080/auth
+      KEYCLOAK_USER: ${KEYCLOAK_ADMIN_USER}
+      KEYCLOAK_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      IMPORT_FILES_LOCATIONS: file:/config/master.dev.yml,file:/config/realm.yml,file:/config/first-admin.yml
+      REALM_DISPLAY_NAME: Chariot SSO
+      REALM_DISPLAY_NAME_HTML: <b>Chariot</b> SSO
+      # Sites allowed to sign in with the SSO.
+      CHARIOT_WEB_URL: http://localhost:3000
+      CHARIOT_APP_URL: http://localhost:5173
+      CHARIOT_ADMIN_URL: http://localhost:3001
+      CHARIOT_CODEX_URL: http://localhost:9000
       # Dev mail goes to Mailpit (web inbox on http://localhost:8025): no real mail leaves the
       # machine. Set DEV_SMTP_* in .env to test against a real server.
       KEYCLOAK_SMTP_HOST: ${DEV_SMTP_HOST:-mailpit}
@@ -98,20 +111,18 @@ services:
       KEYCLOAK_SMTP_FROM_DISPLAY_NAME: ${KEYCLOAK_SMTP_FROM_DISPLAY_NAME}
       KEYCLOAK_SMTP_REPLY_TO: ${KEYCLOAK_SMTP_REPLY_TO}
       KEYCLOAK_SMTP_REPLY_TO_DISPLAY_NAME: ${KEYCLOAK_SMTP_REPLY_TO_DISPLAY_NAME}
+      KEYCLOAK_SMTP_STARTTLS: "false"
+      # Only used by first-admin.yml.
       KEYCLOAK_ADMIN_USER: ${KEYCLOAK_ADMIN_USER}
-      KEYCLOAK_ADMIN_EMAIL: ${KEYCLOAK_ADMIN_EMAIL}
       KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KEYCLOAK_ADMIN_EMAIL: ${KEYCLOAK_ADMIN_EMAIL}
       KEYCLOAK_ADMIN_FIRSTNAME: ${KEYCLOAK_ADMIN_FIRSTNAME}
       KEYCLOAK_ADMIN_LASTNAME: ${KEYCLOAK_ADMIN_LASTNAME}
-    volumes:
-      - ./keycloak-config.sh:/keycloak-config.sh:ro
     networks:
       - sso-network
     depends_on:
       keycloak:
         condition: service_healthy
-    entrypoint: ["/bin/sh"]
-    command: ["/keycloak-config.sh", "dev"]
 
   # Local mail catcher for Keycloak e-mails (verification, password reset), dev only.
   mailpit:

@@ -57,7 +57,7 @@ Le bundle est construit par `tools/deploy/bin/build-bundle.sh` :
 ```bash
 tools/deploy/bin/build-bundle.sh bundle.tar \
   gateway=0a1b2c3:services/gateway/compose.integ.yml \
-  sso=0a1b2c3:services/sso/compose.integ.yml,keycloak,keycloak-config.sh
+  sso=0a1b2c3:services/sso/compose.integ.yml,keycloak,Dockerfile
 ssh deploy@<host> deploy integ < bundle.tar
 ```
 
@@ -236,9 +236,31 @@ Entre la bascule et le merge, un push sur la branche avec l'ancienne CI ne met p
 
 `sso` et `monitoring` ne sont pas couverts : ils restent déployés à la main (`sso` : A9 à A11).
 
+## Configurer Keycloak
+
+`services/sso/keycloak/realm.yml` est la seule source de la configuration du realm `chariot`, pour le dev, l'integ et la prod. Seules les URLs, le nom affiché et les réglages SMTP changent, dans `compose.<env>.yml` et le `.env`. Aucun secret dans ce fichier.
+
+Le conteneur `keycloak-config` l'applique avec [keycloak-config-cli](https://github.com/adorsys/keycloak-config-cli), puis s'arrête. Il peut être relancé autant de fois que nécessaire :
+
+- un réglage présent dans le fichier est rétabli s'il a été changé dans la console, y compris les listes (URLs de redirection d'un client, par exemple) ;
+- ce qui n'est pas dans le fichier (clients, rôles, groupes, comptes) est conservé ;
+- une variable manquante ou Keycloak injoignable donne un code de sortie 1.
+
+**Toute modification durable passe par ce fichier, pas par la console.** Pour l'appliquer, dans le dossier `sso` de l'environnement : `docker compose up keycloak-config`.
+
+Lire l'état réel du realm sans le modifier, pour le comparer au fichier (les secrets sont masqués par Keycloak) : `kcadm.sh create realms/chariot/partial-export -q exportClients=true -q exportGroupsAndRoles=true -b {} -o`.
+
+### Nouveau serveur
+
+Le realm est créé par `keycloak-config`. Le premier administrateur est dans `first-admin.yml`, appliqué d'office en dev seulement : le réappliquer remettrait le nom et le mail d'origine du compte. Sur un serveur neuf, une seule fois :
+
+```bash
+docker compose run --rm -e IMPORT_FILES_LOCATIONS=file:/config/realm.yml,file:/config/first-admin.yml keycloak-config
+```
+
 ## Mettre à jour Keycloak
 
-La version est fixée à un seul endroit, `services/sso/Dockerfile` : le dev, l'integ, la prod et le conteneur de configuration utilisent l'image construite depuis ce fichier. `sso` est encore déployé à la main (A11).
+La version est fixée à un seul endroit, `services/sso/Dockerfile` : le dev, l'integ et la prod utilisent l'image construite depuis ce fichier. Il fixe aussi la version de `keycloak-config-cli`, dont le tag se termine par la version de Keycloak visée : changer les deux ensemble. `sso` est encore déployé à la main (A11).
 
 Keycloak migre sa base au premier démarrage d'une nouvelle version, et l'ancienne version ne sait plus la lire. Revenir en arrière demande donc de restaurer la sauvegarde, ce qui perd les comptes créés entre-temps. Exemple pour l'integ, sur le VPS, dans `/opt/chariot-integ/sso` :
 
@@ -246,9 +268,8 @@ Keycloak migre sa base au premier démarrage d'une nouvelle version, et l'ancien
 # 1. Sauvegarde (contient les comptes : lisible seulement par son propriétaire)
 (umask 077 && docker exec keycloak-db-integ sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB"' > ~/keycloak-integ-$(date +%F).dump) && ls -l ~/keycloak-integ-*.dump
 
-# 2. Copier compose.integ.yml (en compose.yml), Dockerfile, keycloak-config.sh et keycloak/ du dépôt, puis :
-docker compose up -d --build --wait keycloak && docker compose up -d keycloak-config
-docker logs -f keycloak-config-integ     # doit finir par « Configuration completed successfully »
+# 2. Copier compose.integ.yml (en compose.yml), Dockerfile et keycloak/ du dépôt, puis :
+docker compose up -d --build --wait keycloak && docker compose up keycloak-config   # doit finir par « exited with code 0 »
 ```
 
 Retour en arrière : remettre les anciens fichiers, puis restaurer la base.

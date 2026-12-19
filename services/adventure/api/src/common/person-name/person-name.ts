@@ -1,7 +1,7 @@
 /**
  * Person name rules (firstName / lastName).
  * Mirrors the web client (`services/web/client/src/lib/personName.ts`) and the
- * Keycloak user-profile validators (`services/sso/keycloak-config.sh`): keep the three in sync.
+ * Keycloak user-profile validators (`services/sso/keycloak/realm.yml`): keep the three in sync.
  * @see FR-user-profile-keycloak: Person name rules
  */
 

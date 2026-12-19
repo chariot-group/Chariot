@@ -28,7 +28,6 @@ services:
     command:
       - start
       - --optimized
-      - --import-realm
     environment:
       KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN_USER}
       KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
@@ -55,7 +54,6 @@ services:
       # Privacy policy link of the registration newsletter checkbox; hidden when empty (FR-profile-gdpr).
       CHARIOT_PRIVACY_POLICY_URL: ${CHARIOT_PRIVACY_POLICY_URL:-}
     volumes:
-      - ./keycloak/realm-export.prod.json:/opt/keycloak/data/import/realm-export.json:ro
       - ./keycloak/themes:/opt/keycloak/themes:ro
     depends_on:
       keycloak-db:
@@ -82,13 +80,27 @@ services:
       retries: 10
       start_period: 60s
 
+  # Applies keycloak/realm.yml, then stops. Can be run again at any time.
   keycloak-config:
-    # Image built by the keycloak service: same kcadm version as the server.
-    image: chariot-sso-prod
-    pull_policy: never
+    image: chariot-sso-config-prod
+    build:
+      context: .
+      target: config
+    # Always rebuilt, so that a change in realm.yml is never missed.
+    pull_policy: build
     container_name: keycloak-config-prod
     restart: "no"
     environment:
+      KEYCLOAK_URL: http://keycloak-prod:8080
+      KEYCLOAK_USER: ${KEYCLOAK_ADMIN_USER}
+      KEYCLOAK_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      REALM_DISPLAY_NAME: Chariot SSO
+      REALM_DISPLAY_NAME_HTML: <b>Chariot</b> SSO
+      # Sites allowed to sign in with the SSO.
+      CHARIOT_WEB_URL: https://chariot.tools
+      CHARIOT_APP_URL: https://app.chariot.tools
+      CHARIOT_ADMIN_URL: https://${ADMIN_HOST:?set ADMIN_HOST in .env, same value as the admin service}
+      CHARIOT_CODEX_URL: https://codex.chariot.tools
       KEYCLOAK_SMTP_HOST: ${SMTP_HOST}
       KEYCLOAK_SMTP_PORT: ${SMTP_PORT}
       KEYCLOAK_SMTP_USER: ${SMTP_USER}
@@ -97,20 +109,18 @@ services:
       KEYCLOAK_SMTP_FROM_DISPLAY_NAME: ${KEYCLOAK_SMTP_FROM_DISPLAY_NAME}
       KEYCLOAK_SMTP_REPLY_TO: ${KEYCLOAK_SMTP_REPLY_TO}
       KEYCLOAK_SMTP_REPLY_TO_DISPLAY_NAME: ${KEYCLOAK_SMTP_REPLY_TO_DISPLAY_NAME}
+      KEYCLOAK_SMTP_STARTTLS: "true"
+      # Only used by first-admin.yml.
       KEYCLOAK_ADMIN_USER: ${KEYCLOAK_ADMIN_USER}
-      KEYCLOAK_ADMIN_EMAIL: ${KEYCLOAK_ADMIN_EMAIL}
       KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KEYCLOAK_ADMIN_EMAIL: ${KEYCLOAK_ADMIN_EMAIL}
       KEYCLOAK_ADMIN_FIRSTNAME: ${KEYCLOAK_ADMIN_FIRSTNAME}
       KEYCLOAK_ADMIN_LASTNAME: ${KEYCLOAK_ADMIN_LASTNAME}
-    volumes:
-      - ./keycloak-config.sh:/keycloak-config.sh:ro
     networks:
       - sso-network-prod
     depends_on:
       keycloak:
         condition: service_healthy
-    entrypoint: ["/bin/sh"]
-    command: ["/keycloak-config.sh", "prod"]
 
 volumes:
   keycloak_db_data_prod:

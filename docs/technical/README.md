@@ -33,7 +33,7 @@ service-specific documentation available in the repository.
 
 ## 🔐 Authentication & SSO
 - Keycloak and SSO configuration: [services/sso](../../services/sso)
-  - Realm exports: `services/sso/keycloak/realm-export*.json`
+  - Realm configuration (dev, integ, prod): `services/sso/keycloak/realm.yml`
   - Custom themes: `services/sso/keycloak/themes/chariot`
 
 ## 📊 Observability
