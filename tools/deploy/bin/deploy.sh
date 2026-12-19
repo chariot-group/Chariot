@@ -15,7 +15,9 @@
 #
 # Commands:
 #   init <env>                               create the environment layout (admin only, not allowed by deploy-gate)
-#   deploy <env>                             read a bundle (tar) on stdin and deploy the services it contains
+#   deploy <env>                             read a bundle (tar) on stdin and deploy the services it contains.
+#                                            A service already at this sha is applied again, so that it takes the
+#                                            changes of its shared/<service>.env
 #   status <env>                             print the current manifest
 #   history <env>                            list the kept manifests, current one marked
 #   rollback <env> [n] [--restore-database]  switch back to manifest n (default: the one before current).
@@ -72,6 +74,7 @@ MAINTENANCE=0         # 1: compose() adds compose.maintenance.yml
 RESTORE_DATABASE=0    # 1: going back to an older database version is allowed
 DATABASE_BROKEN=0     # 1: the database could not be restored, the previous release must not start on it
 declare -A MIGRATIONS=() # service -> "<old version> <new version>", filled by prepare_transition
+declare -A REAPPLY=()    # service -> 1: applied again although its sha does not change, filled by cmd_deploy
 
 cleanup() { if [[ -n "$TMP_DIR" && -d "$TMP_DIR" ]]; then rm -rf "$TMP_DIR"; fi; }
 trap cleanup EXIT
@@ -328,13 +331,16 @@ prepare_service() {
   log "$service goes from version $old to $new: its database will be saved first"
 }
 
-# Checks every service that changes between two manifests.
+# A service to start when going from one sha to another.
+to_start() { [[ "$2" != "$3" || -n "${REAPPLY[$1]:-}" ]]; }
+
+# Checks every service to start between two manifests.
 prepare_transition() {
   local from="$1" to="$2" service sha ok=1
   MIGRATIONS=()
   for service in $(manifest_services "$to"); do
     sha="$(manifest_sha "$to" "$service")"
-    [[ "$(manifest_sha "$from" "$service")" == "$sha" ]] && continue
+    to_start "$service" "$(manifest_sha "$from" "$service")" "$sha" || continue
     prepare_service "$service" "$sha" || ok=0
   done
   [[ "$ok" == 1 ]]
@@ -434,8 +440,9 @@ start_service() {
 }
 
 # Moves the environment from manifest $from to manifest $to, service by service.
-# Only services whose sha differs are touched. On failure, every touched service
+# Only services whose sha differs, or listed in REAPPLY, are touched. On failure, every touched service
 # is put back to $from; returns 1 when that worked, 2 when it did not.
+# A service applied again has no previous state to go back to: its old env file is not kept.
 apply_transition() {
   local from="$1" to="$2" service old new
   local -a touched=() order=()
@@ -448,7 +455,7 @@ apply_transition() {
   for service in "${order[@]}"; do
     old="$(manifest_sha "$from" "$service")"
     new="$(manifest_sha "$to" "$service")"
-    [[ "$old" == "$new" ]] && continue
+    to_start "$service" "$old" "$new" || continue
     touched+=("$service")
     if ! start_service "$service" "$new"; then
       failed="$service@$new"
@@ -471,6 +478,10 @@ apply_transition() {
     old="$(manifest_sha "$from" "$service")"
     new="$(manifest_sha "$to" "$service")"
     if [[ "$DATABASE_BROKEN" == 1 && -n "${MIGRATIONS[$service]:-}" ]]; then
+      rollback_ok=0
+    elif [[ "$old" == "$new" ]]; then
+      [[ "$service@$new" == "$failed" ]] || continue
+      log "$service@$old does not start with the current shared/$service.env: fix this file, then deploy again"
       rollback_ok=0
     elif [[ -n "$old" ]]; then
       compose_up "$service" "$old" || {
@@ -527,6 +538,11 @@ commit_transition() {
   cp "$candidate" "$ENV_DIR/manifests/$n"
   apply_transition "$from" "$ENV_DIR/manifests/$n" || rc=$?
   if [[ "$rc" == 0 ]]; then
+    # Same services at the same shas: a new manifest would make "rollback" go back to the same state.
+    if [[ -n "$from" ]] && diff -q <(grep -v '^#' "$from") <(grep -v '^#' "$ENV_DIR/manifests/$n") >/dev/null; then
+      rm -f "$ENV_DIR/manifests/$n"
+      n="$(current_number)"
+    fi
     point_current_to "$n"
     audit "$label ok manifest=$n"
     log "$label ok, current manifest is $n"
@@ -591,6 +607,7 @@ cmd_deploy() {
     mkdir -p "$(dirname "$target")"
     cp -R "$TMP_DIR/x/services/$service" "$target"
     check_release "$service" "$sha" || valid=0
+    [[ "$(manifest_sha "$(current_file)" "$service")" != "$sha" ]] || REAPPLY["$service"]=1
   done
   write_manifest "$(current_file)" "$TMP_DIR/x/manifest" "$TMP_DIR/candidate"
   if [[ "$valid" == 0 ]] || ! prepare_transition "$(current_file)" "$TMP_DIR/candidate"; then

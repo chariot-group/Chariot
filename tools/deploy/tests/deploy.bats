@@ -28,12 +28,31 @@ setup() { setup_env; }
   [ "$output" = "$(printf 'manifest=2\ngateway=ccccccc\nsession=bbbbbbb')" ]
 }
 
-@test "redeploying the current sha touches nothing but still records a manifest" {
-  deploy_services gateway=aaaaaaa
+@test "redeploying the current sha applies the service again, to take its new env file, without a new manifest" {
+  deploy_services gateway=aaaaaaa session=bbbbbbb
   : >"$DOCKER_LOG"
   run deploy_services gateway=aaaaaaa
   [ "$status" -eq 0 ]
-  [ ! -s "$DOCKER_LOG" ]
+  [ "$(docker_calls)" = "up gateway@aaaaaaa" ]
+  run "$BIN_DIR/deploy.sh" status test
+  [ "$output" = "$(printf 'manifest=1\ngateway=aaaaaaa\nsession=bbbbbbb')" ]
+}
+
+@test "a service that fails when applied again needs a manual action: there is no previous env file" {
+  deploy_services gateway=aaaaaaa
+  : >"$DOCKER_LOG"
+  FAKE_DOCKER_FAIL="aaaaaaa" run deploy_services gateway=aaaaaaa
+  [ "$status" -eq 2 ]
+  [[ "$output" == *"fix this file, then deploy again"* ]]
+  [ "$(docker_calls)" = "up gateway@aaaaaaa" ]
+}
+
+@test "a service applied again is left alone when another one fails and is rolled back" {
+  deploy_services gateway=aaaaaaa session=bbbbbbb
+  : >"$DOCKER_LOG"
+  FAKE_DOCKER_FAIL="ccccccc" run deploy_services gateway=aaaaaaa session=ccccccc
+  [ "$status" -eq 1 ]
+  [ "$(docker_calls)" = "$(printf 'up gateway@aaaaaaa\nup session@ccccccc\nup session@bbbbbbb')" ]
 }
 
 @test "the shared env file is passed to compose and never stored in the release" {

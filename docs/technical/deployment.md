@@ -17,7 +17,7 @@ Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environne
 
 - **Release** : le compose d'un service (plus les fichiers livrés avec lui) pour un sha donné. L'image est tirée au tag `${CHARIOT_IMAGE_TAG}`, égal au sha.
 - **Manifeste** : la liste `service=sha` de tous les services d'un environnement. Chaque déploiement réussi en crée un nouveau, numéroté.
-- **Déploiement segmenté** : seuls les services dont le sha change sont redémarrés.
+- **Déploiement segmenté** : seuls les services dont le sha change, ou dont le déploiement est forcé, sont redémarrés.
 - **Contrôle préalable** : un compose invalide, ou une variable absente de `shared/<service>.env`, fait refuser tout le déploiement avant de toucher au moindre service.
 - **Rollback automatique** : si un service échoue au healthcheck (`docker compose up --wait`), tous les services touchés par le déploiement reviennent au manifeste précédent. Le manifeste courant ne change pas.
 - **Rollback manuel** : `rollback <env> [n]` revient au manifeste précédent (ou au numéro `n`). Revenir sur un seul service (`rollback-service … --force`) reste possible, avec un avertissement : la combinaison obtenue n'a jamais été testée.
@@ -94,7 +94,9 @@ Lancement manuel (`workflow_dispatch`) :
 |---|---|
 | `environment` | `integration` (depuis n'importe quelle branche) ou `production` (refusé hors de `main`) |
 | `services` | services à considérer, séparés par des virgules ; vide = tous |
-| `force` | déploie les services considérés même s'ils n'ont pas changé |
+| `force` | déploie les services considérés même s'ils n'ont pas changé, par exemple pour prendre en compte un `.env` modifié |
+
+Après avoir modifié `shared/<service>.env` sur le serveur, lancer ce workflow avec `services: <service>` et `force`. Le service est recréé si ses variables ont changé, même au même commit. **Le serveur ne garde pas l'ancien `.env`** : si le service ne démarre plus, il n'y a pas de retour automatique (code de sortie `2`), il faut corriger le fichier puis relancer.
 
 Secrets du dépôt utilisés :
 
