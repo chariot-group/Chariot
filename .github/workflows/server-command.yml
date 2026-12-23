@@ -1,0 +1,95 @@
+name: Server command
+
+# Runs a deploy.sh command on the server over SSH (#1661). Called by ci.yml and deploy-rollback.yml.
+# About one runner in five cannot reach the server, whatever the port, and stays blocked: up to three runners try in
+# turn. The next one only starts when nothing was sent to the server (see tools/deploy/bin/run-on-server.sh).
+
+on:
+  workflow_call:
+    inputs:
+      env:
+        description: 'integ or prod'
+        required: true
+        type: string
+      command:
+        description: 'deploy.sh command, e.g. "deploy integ"; already validated by the caller'
+        required: true
+        type: string
+      matrix:
+        description: 'deploy only: services to ship, output of changed-services.sh'
+        required: false
+        default: ''
+        type: string
+      environment:
+        description: 'GitHub environment that records the deployment'
+        required: false
+        default: ''
+        type: string
+    outputs:
+      rc:
+        description: 'exit code of the command, or "unreachable"'
+        value: ${{ jobs.third.outputs.rc || jobs.second.outputs.rc || jobs.first.outputs.rc }}
+      output:
+        description: 'what the status command printed'
+        value: ${{ jobs.third.outputs.output || jobs.second.outputs.output || jobs.first.outputs.output }}
+
+permissions:
+  contents: read
+
+jobs:
+  first:
+    name: runner 1
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    outputs: &outputs
+      unreachable: ${{ steps.run.outputs.unreachable }}
+      rc: ${{ steps.run.outputs.rc }}
+      output: ${{ steps.run.outputs.output }}
+    env:
+      LAST: false
+    steps: &steps
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build bundle
+        if: inputs.matrix != ''
+        env:
+          MATRIX: ${{ inputs.matrix }}
+        run: |
+          mapfile -t specs < <(jq -r --arg sha "$GITHUB_SHA" \
+            '.[] | "\(.service)=\($sha):" + ([.compose] + .extra | join(","))' <<<"$MATRIX")
+          tools/deploy/bin/build-bundle.sh "$RUNNER_TEMP/bundle.tar" "${specs[@]}"
+
+      - name: Run on the server
+        id: run
+        env:
+          COMMAND: ${{ inputs.command }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ inputs.env == 'prod' && secrets.PROD_DEPLOY_HOST || secrets.INTEG_DEPLOY_HOST }}
+        run: |
+          export BUNDLE="$RUNNER_TEMP/bundle.tar"
+          read -r -a argv <<<"$COMMAND"
+          tools/deploy/bin/run-on-server.sh "${argv[@]}"
+
+  second:
+    name: runner 2
+    needs: first
+    if: needs.first.outputs.unreachable == 'true'
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    outputs: *outputs
+    env:
+      LAST: false
+    steps: *steps
+
+  third:
+    name: runner 3
+    needs: second
+    if: needs.second.outputs.unreachable == 'true'
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    outputs: *outputs
+    env:
+      LAST: true
+    steps: *steps

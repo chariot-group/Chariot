@@ -1,0 +1,24 @@
+# Sandbox service for testing tools/deploy without touching integ or prod (issue #1661).
+# Deployed as `sandbox` into the `sandbox` environment; see docs/technical/deployment.md.
+name: chariot-sandbox-web
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: chariot-sandbox-web
+    restart: unless-stopped
+    environment:
+      CHARIOT_RELEASE: ${CHARIOT_RELEASE:-unknown}
+      SANDBOX_MESSAGE: ${SANDBOX_MESSAGE:-hello}
+    # Serves the deployed sha, so a deployment or a rollback can be checked with curl.
+    command: >-
+      sh -c 'printf "release=%s message=%s\n" "$$CHARIOT_RELEASE" "$$SANDBOX_MESSAGE"
+      > /usr/share/nginx/html/index.html && exec nginx -g "daemon off;"'
+    ports:
+      - "127.0.0.1:${SANDBOX_PORT:-18080}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

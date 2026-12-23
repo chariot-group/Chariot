@@ -7,7 +7,10 @@ services:
     restart: unless-stopped
     volumes:
       - chariot_session_postgres_data_integ:/var/lib/postgresql/data
-      - ./postgres/init-pg-stat-statements.sql:/docker-entrypoint-initdb.d/init-pg-stat-statements.sql:ro
+    # Inline, not bind-mounted from the release: its path would change with every sha and recreate the database.
+    configs:
+      - source: init-pg-stat-statements
+        target: /docker-entrypoint-initdb.d/init-pg-stat-statements.sql
     command:
       - postgres
       - -c
@@ -42,10 +45,14 @@ services:
       - chariot-group-network-integ
 
   chariot-session:
-    image: ghcr.io/chariot-group/chariot-session-integration:latest
+    # Deployed by tools/deploy (#1661): the image is pulled at the deployed commit sha.
+    image: ghcr.io/chariot-group/chariot-session-integration:${CHARIOT_IMAGE_TAG:?set by tools/deploy to the commit sha}
     container_name: chariot-session-integ
     restart: unless-stopped
     working_dir: /app
+    # Local access on the VPS only (SSH tunnel, debugging).
+    ports:
+      - "127.0.0.1:9002:9002"
     command: sh -c "npx prisma migrate deploy --schema=./prisma/schema.prisma && node dist/src/main"
     environment:
       NODE_ENV: integration
@@ -83,11 +90,22 @@ services:
       - "traefik.http.services.chariot-session-integ.loadbalancer.server.port=9002"
       - "traefik.http.routers.chariot-session-integ.service=chariot-session-integ"
       - "traefik.docker.network=traefik-public"
-      - "com.centurylinklabs.watchtower.enable=true"
     networks:
       - chariot-network
       - chariot-group-network-integ
       - traefik-public
+    # Ready once the migrations ran and Postgres and Redis answer.
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9002/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+
+configs:
+  init-pg-stat-statements:
+    content: |
+      CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
 
 volumes:
   chariot_session_postgres_data_integ:

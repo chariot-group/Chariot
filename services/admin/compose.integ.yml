@@ -2,7 +2,8 @@ name: chariot-admin-integ
 
 services:
   chariot-admin:
-    image: ghcr.io/chariot-group/chariot-admin-integration:latest
+    # Deployed by tools/deploy (#1661): the image is pulled at the deployed commit sha.
+    image: ghcr.io/chariot-group/chariot-admin-integration:${CHARIOT_IMAGE_TAG:?set by tools/deploy to the commit sha}
     container_name: chariot-admin-integ
     restart: unless-stopped
     working_dir: /app
@@ -20,7 +21,13 @@ services:
       - "traefik.http.services.chariot-admin-integ.loadbalancer.server.port=3001"
       - "traefik.http.routers.chariot-admin-integ.service=chariot-admin-integ"
       - "traefik.docker.network=traefik-public"
-      - "com.centurylinklabs.watchtower.enable=true"
+    # Any answer below 500 (including the redirect to the SSO login) means the server is up.
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/',{redirect:'manual'}).then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 
 networks:
   chariot-group-network-integ:

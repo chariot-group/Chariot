@@ -16,6 +16,8 @@ service-specific documentation available in the repository.
 - Deployment configurations are mainly located in `compose.*.yml` files at
   each service level (for example: `services/*/compose.dev.yml`,
   `compose.prod.yml`).
+- SSH deployment with releases per sha, environment manifests and automatic rollback (#1661):
+  [deployment.md](deployment.md)
 
 ## 🎨 Frontend
 - Frontend code: [services/web/client](../../services/web/client)
@@ -31,7 +33,7 @@ service-specific documentation available in the repository.
 
 ## 🔐 Authentication & SSO
 - Keycloak and SSO configuration: [services/sso](../../services/sso)
-  - Realm exports: `services/sso/keycloak/realm-export*.json`
+  - Realm configuration (dev, integ, prod): `services/sso/keycloak/realm.yml`
   - Custom themes: `services/sso/keycloak/themes/chariot`
 
 ## 📊 Observability

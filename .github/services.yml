@@ -1,0 +1,79 @@
+# Deployable services (#1661).
+# Read by the `changes` job (A4) and the deployment matrix (A5) of .github/workflows/ci.yml.
+#
+#   image       ghcr.io/<owner>/<image>-<integration|production>:<commit sha>
+#   context     Docker build context
+#   dockerfile  file of the context to build (default: Dockerfile.prod)
+#   compose     compose file shipped as the release, {env} = integ | prod
+#   extra       paths next to the compose file shipped with it (e.g. bind-mounted files; their path changes with
+#               every release, so the container that mounts them is recreated at each deployment)
+#   paths       a change under one of these globs redeploys the service
+#
+# monitoring is not deployed by the CI.
+
+services:
+  web:
+    image: chariot-frontend
+    context: services/web/client
+    compose: services/web/compose.{env}.yml
+    extra: []
+    paths:
+      - services/web/**
+  adventure:
+    image: chariot-adventure
+    context: services/adventure/api
+    compose: services/adventure/compose.{env}.yml
+    extra: []
+    paths:
+      - services/adventure/**
+  session:
+    image: chariot-session
+    context: services/session/api
+    compose: services/session/compose.{env}.yml
+    extra: []
+    paths:
+      - services/session/**
+  gateway:
+    image: chariot-gateway
+    context: services/gateway/api
+    compose: services/gateway/compose.{env}.yml
+    extra: []
+    paths:
+      - services/gateway/**
+  payment:
+    image: chariot-payment
+    context: services/payment/api
+    compose: services/payment/compose.{env}.yml
+    extra: []
+    paths:
+      - services/payment/**
+  media:
+    image: chariot-media
+    context: services/media/api
+    compose: services/media/compose.{env}.yml
+    extra: []
+    paths:
+      - services/media/**
+  admin:
+    image: chariot-admin
+    context: services/admin/client
+    compose: services/admin/compose.{env}.yml
+    extra: []
+    paths:
+      - services/admin/**
+  sso:
+    image: chariot-sso
+    context: services/sso
+    dockerfile: Dockerfile
+    compose: services/sso/compose.{env}.yml
+    extra:
+      - compose.maintenance.yml
+      - deploy.conf
+    # Only what reaches the server: each deployment restarts Keycloak, so signing in stops for a moment.
+    paths:
+      - services/sso/Dockerfile
+      - services/sso/compose.integ.yml
+      - services/sso/compose.prod.yml
+      - services/sso/compose.maintenance.yml
+      - services/sso/deploy.conf
+      - services/sso/keycloak/**

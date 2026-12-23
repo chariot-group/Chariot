@@ -7,7 +7,10 @@ services:
     restart: unless-stopped
     volumes:
       - chariot_payment_postgres_data_integ:/var/lib/postgresql/data
-      - ./postgres/init-pg-stat-statements.sql:/docker-entrypoint-initdb.d/init-pg-stat-statements.sql:ro
+    # Inline, not bind-mounted from the release: its path would change with every sha and recreate the database.
+    configs:
+      - source: init-pg-stat-statements
+        target: /docker-entrypoint-initdb.d/init-pg-stat-statements.sql
     command:
       - postgres
       - -c
@@ -27,7 +30,8 @@ services:
       - chariot-group-network-integ
 
   chariot-payment:
-    image: ghcr.io/chariot-group/chariot-payment-integration:latest
+    # Deployed by tools/deploy (#1661): the image is pulled at the deployed commit sha.
+    image: ghcr.io/chariot-group/chariot-payment-integration:${CHARIOT_IMAGE_TAG:?set by tools/deploy to the commit sha}
     container_name: chariot-payment-integ
     restart: unless-stopped
     working_dir: /app
@@ -71,7 +75,18 @@ services:
       - "traefik.http.services.chariot-payment-integ.loadbalancer.server.port=9003"
       - "traefik.http.routers.chariot-payment-integ.service=chariot-payment-integ"
       - "traefik.docker.network=traefik-public"
-      - "com.centurylinklabs.watchtower.enable=true"
+    # Ready once the migrations ran and Postgres answers.
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9003/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+
+configs:
+  init-pg-stat-statements:
+    content: |
+      CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
 
 volumes:
   chariot_payment_postgres_data_integ:

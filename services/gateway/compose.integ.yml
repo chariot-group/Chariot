@@ -2,10 +2,14 @@ name: chariot-gateway-integ
 
 services:
   chariot-gateway:
-    image: ghcr.io/chariot-group/chariot-gateway-integration:latest
+    # Deployed by tools/deploy (#1661): the image is pulled at the deployed commit sha.
+    image: ghcr.io/chariot-group/chariot-gateway-integration:${CHARIOT_IMAGE_TAG:?set by tools/deploy to the commit sha}
     container_name: chariot-gateway-integ
     restart: unless-stopped
     working_dir: /app
+    # Local access on the VPS only (SSH tunnel, debugging).
+    ports:
+      - "127.0.0.1:8082:8082"
     environment:
       NODE_ENV: integration
       GATEWAY_PORT: ${GATEWAY_PORT:-8082}
@@ -32,9 +36,6 @@ services:
       - traefik-public
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.chariot-gateway-integ.rule=Host(`${GATEWAY_HOST}`)"
-      - "traefik.http.routers.chariot-gateway-integ.entrypoints=websecure"
-      - "traefik.http.routers.chariot-gateway-integ.tls.certresolver=letsencrypt"
       - "traefik.http.services.chariot-gateway-integ.loadbalancer.server.port=8082"
       - "traefik.http.routers.chariot-gateway-integ.service=chariot-gateway-integ"
       # Same-origin API for the web client: https://${FRONTEND_HOST}/gateway/* → gateway (prefix stripped).
@@ -50,7 +51,6 @@ services:
       - "traefik.http.middlewares.chariot-gateway-integ-app-no-cookies.headers.customrequestheaders.Cookie="
       - "traefik.http.middlewares.chariot-gateway-integ-app-no-cookies.headers.customresponseheaders.Set-Cookie="
       - "traefik.docker.network=traefik-public"
-      - "com.centurylinklabs.watchtower.enable=true"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8082/health"]
       interval: 30s

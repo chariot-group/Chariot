@@ -1,0 +1,16 @@
+# First administrator of the application, for dev and for a brand new server only: applying this file
+# resets the name and e-mail of the account (existing roles are kept, the password is only set on
+# creation). Integ and prod do not apply it; see "Nouveau serveur" in docs/technical/deployment.md.
+
+realm: chariot
+users:
+  - username: $(env:KEYCLOAK_ADMIN_USER)
+    email: $(env:KEYCLOAK_ADMIN_EMAIL)
+    firstName: $(env:KEYCLOAK_ADMIN_FIRSTNAME)
+    lastName: $(env:KEYCLOAK_ADMIN_LASTNAME)
+    enabled: true
+    emailVerified: true
+    credentials:
+      - type: password
+        userLabel: initial
+        value: $(env:KEYCLOAK_ADMIN_PASSWORD)
