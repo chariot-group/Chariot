@@ -1882,14 +1882,32 @@ Keycloak stores every username in lower case. The registration form mirrors it s
   - It is disabled while a character form is in edit mode, while a dialog, sheet or menu is open, and inside the sidebar
 - A select opened by a tap MUST NOT pick the option under the finger at the end of that same tap: the list opens below its field (`popper`) on touch devices
 
+### Component catalog (Storybook)
+
+- A Storybook catalog of the base UI components (`services/web/client/src/components/ui/`) is the reference for **how components are used**, next to `docs/design.md`, which stays the reference for **design rules** (tokens, spacing, typography, responsive, page layouts)
+- The catalog is a **local-only development tool**: run with `npm run storybook` (in `services/web/client`) or `make storybook`, documented under `docs/development/`
+  - It MUST NOT be deployed: no compose service, no Docker image, no deployment job, not in the CI deployment matrix
+  - A CI job MAY build it to verify that no story is broken; the output is discarded and never published
+- It resolves the `@/` alias and the app's global styles, and offers a toolbar toggle for the Dark / Light theme and a locale selector (fr default, en, es) backed by the existing `messages/*.json`
+- Each documented component shows its variants and states (default, hover/focus, disabled, loading, error, long content where relevant) in both themes
+- The accessibility addon audits every story; violations are informative and tracked in a follow-up ticket, not blocking
+- Before any frontend ticket, the agent MUST consult the catalog and reuse an existing component rather than create an equivalent one
+- Creating a new base component, or changing the API or appearance of an existing one, MUST add or update its story in the same change
+- `AGENTS.md` (root and `services/web/client/`) and its frontend gate (§1, §2) MUST state both points above
+- `AGENTS.md` MUST state that end-to-end scenarios (`tools/e2e/`, see `docs/development/E2E_TESTING.md`) are amended or added when the ticket changes a covered user journey
+
 **Prohibitions**:
 
 - Implementing new frontend features without checking documented design conventions first
 - Introducing ad-hoc spacing/color patterns that conflict with documented baseline without explicit decision
 - Keeping design governance rules only implicit or oral (must be written and versioned)
+- Deploying, containerizing or publishing the Storybook catalog
 
 **Tests**:
 
+- Manual: `npm run storybook` and `make storybook` start the catalog locally; both themes and the three locales can be switched; the `@/` alias resolves
+- Manual: every documented component shows its variants and states; the accessibility panel reports per story
+- Manual: no Storybook artifact in compose files, Dockerfiles, deployment workflows or the CI deployment matrix
 - Manual verification that the design rules document exists and covers spacing, colors, and responsive behavior
 - Manual verification that `AGENTS.md` includes an explicit pre-implementation consultation gate for frontend features
 - Unit: theme preference defaults to Dark, persists, falls back to Dark on an invalid stored value, System resolves from `prefers-color-scheme`
