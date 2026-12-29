@@ -1894,6 +1894,10 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - Stories MUST reproduce the patterns of real screens (or render the real app components), not generic examples; a thin preset wrapper of a component is a variant on that component's page
 - Every visible text of a story and of a base component is translated (fr, en, es) and follows the locale selector; story-only texts live in `.storybook/messages/`
 - In text and numeric fields a placeholder MUST be visibly distinct from a typed value (muted placeholder, strong value color), and the label of an enabled checkbox or switch shows the pointer cursor; on an invalid field only the error message below the control is red, the label keeps its color
+- Every story offers copyable code (imports and demo component) read from the story file itself, never a hand-written copy; interactive controls are shown only when they act on the story
+- A translated introduction page opens the catalog and links each need (action, field, modal, content, layout) to the component to use
+- Body text in a story has the same color as in the app
+- Docs pages follow the theme and locale selectors, including stories displayed in their own frame
 - Before any frontend ticket, the agent MUST consult the catalog and reuse an existing component rather than create an equivalent one
 - Creating a new base component, or changing the API or appearance of an existing one, MUST add or update its story in the same change
 - `AGENTS.md` (root and `services/web/client/`) and its frontend gate (§1, §2) MUST state both points above
@@ -1911,6 +1915,8 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - Manual: `npm run storybook` and `make storybook` start the catalog locally; both themes and the three locales can be switched; the `@/` alias resolves
 - Manual: every documented component shows its variants and states; the accessibility panel reports per story
 - Unit: placeholder and value use different colors (nominal); a disabled control's label has no pointer cursor (edge); story messages have the same keys in fr, en and es (guard)
+- Unit: the shown code of a story contains its imports, demo and own export, not the other stories (nominal); a story without a matching export shows them all (edge); an unknown file keeps the default code (failure); every component linked by the introduction has a story (guard)
+- Unit: an embedded story takes the theme and locale of its docs page (nominal); a story not embedded keeps the toolbar ones (edge); an unreadable parent or unknown value falls back without error (failure)
 - Manual: no Storybook artifact in compose files, Dockerfiles, deployment workflows or the CI deployment matrix
 - Manual verification that the design rules document exists and covers spacing, colors, and responsive behavior
 - Manual verification that `AGENTS.md` includes an explicit pre-implementation consultation gate for frontend features
