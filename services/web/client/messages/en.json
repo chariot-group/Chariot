@@ -628,6 +628,7 @@
   },
   "common": {
     "save": "Save",
+    "delete": "Delete",
     "cancel": "Cancel",
     "challengeRatingTooltip": "Challenge Rating",
     "errors": {
