@@ -13,7 +13,7 @@ describe("story conventions", () => {
   });
 
   it.each(stories)("$file sits in a catalog folder", ({ source }) => {
-    expect(source).toMatch(/title: "UI\/(Actions|Forms|Overlays|Display|Layout)\/[A-Za-z]+"/);
+    expect(source).toMatch(/title: "UI\/(Actions|Forms|Overlays|Display|Layout|Templates)\/[A-Za-z]+"/);
   });
 
   it.each(stories)("$file has no link that would replace the whole Storybook", ({ source }) => {

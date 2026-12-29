@@ -1898,6 +1898,7 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - A translated introduction page opens the catalog and links each need (action, field, modal, content, layout) to the component to use
 - Body text in a story has the same color as in the app
 - Docs pages follow the theme and locale selectors, including stories displayed in their own frame
+- The catalog also holds **screen templates** built from the app components: creation dialog (locked while saving, field errors under the field), result toast, empty states, page skeleton and filterable list
 - Before any frontend ticket, the agent MUST consult the catalog and reuse an existing component rather than create an equivalent one
 - Creating a new base component, or changing the API or appearance of an existing one, MUST add or update its story in the same change
 - `AGENTS.md` (root and `services/web/client/`) and its frontend gate (§1, §2) MUST state both points above

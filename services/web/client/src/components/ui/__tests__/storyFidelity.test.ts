@@ -50,6 +50,19 @@ describe("stories stay faithful to the app", () => {
     expect(read("ui/avatar.stories.tsx")).toContain("<MediaAvatar");
   });
 
+ it("builds screen templates from the app screens", () => {
+    expect(read("ui/form-dialog-template.stories.tsx")).toContain("<NameLabelField");
+    expect(read("ui/toast-template.stories.tsx")).toContain("showToast(");
+    expect(read("ui/empty-state-template.stories.tsx")).toContain("<ListCard");
+    expect(read("ui/page-loading-template.stories.tsx")).toContain("<CharacterSheetSkeleton");
+  });
+
+  it("locks the template dialog while saving and keeps a rejected name in it", () => {
+    const story = read("ui/form-dialog-template.stories.tsx");
+    expect(story).toContain("if (saving) return;");
+    expect(story).toContain("setServerError(true);\n        return;");
+  });
+
   it("keeps a way out in every dialog and blocks it only while saving", () => {
     const story = read("ui/dialog.stories.tsx");
     expect(story.match(/<DialogContent/g)!.length).toBeLessThanOrEqual(story.match(/t\("cancel"\)/g)!.length);

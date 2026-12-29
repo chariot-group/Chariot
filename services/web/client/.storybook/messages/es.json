@@ -157,7 +157,8 @@
         "actions": "Acciones",
         "fields": "Campos",
         "overlays": "Modales y menús",
-        "content": "Contenido y diseño"
+        "content": "Contenido y diseño",
+        "screens": "Plantillas de pantalla"
       },
       "needs": {
         "action": "Lanzar una acción",
@@ -180,7 +181,12 @@
         "fold": "Plegar y desplegar",
         "identity": "Identidad y etiquetas",
         "loading": "Carga y desplazamiento",
-        "menuApp": "Menú lateral de la aplicación"
+        "menuApp": "Menú lateral de la aplicación",
+        "createScreen": "Crear o editar en una ventana",
+        "result": "Anunciar un resultado",
+        "empty": "Mostrar un estado vacío",
+        "pageLoading": "Cargar una página",
+        "filtering": "Filtrar una lista"
       }
     },
     "spaces": "Tus espacios",
@@ -207,6 +213,16 @@
     "sizeMedium": "Mediano",
     "sizeLarge": "Grande",
     "loading": "Cargando",
-    "or": "o"
+    "or": "o",
+    "createGroup": "Crear un grupo",
+    "createGroupText": "Ponle un nombre a tu grupo.",
+    "groupCreated": "Grupo {name} creado.",
+    "noGroups": "Ningún grupo",
+    "toast": {
+      "success": "Guardado",
+      "error": "Error al guardar",
+      "info": "Sesión en curso",
+      "warning": "Conexión inestable"
+    }
   }
 }

@@ -29,4 +29,11 @@ export const NEEDS = {
     ["loading", ["Display/Skeleton", "Display/Scrollbar"]],
     ["menuApp", ["Layout/Sidebar"]],
   ],
+  screens: [
+    ["createScreen", ["Templates/FormDialog"]],
+    ["result", ["Templates/Toast"]],
+    ["empty", ["Templates/EmptyState"]],
+    ["pageLoading", ["Templates/PageLoading"]],
+    ["filtering", ["Templates/SearchableList"]],
+  ],
 } as const;

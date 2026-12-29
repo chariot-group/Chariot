@@ -157,7 +157,8 @@
         "actions": "Actions",
         "fields": "Champs",
         "overlays": "Modales et menus",
-        "content": "Contenu et mise en page"
+        "content": "Contenu et mise en page",
+        "screens": "Gabarits d’écran"
       },
       "needs": {
         "action": "Déclencher une action",
@@ -180,7 +181,12 @@
         "fold": "Plier et déplier",
         "identity": "Identité et étiquettes",
         "loading": "Chargement et défilement",
-        "menuApp": "Menu latéral de l’application"
+        "menuApp": "Menu latéral de l’application",
+        "createScreen": "Créer ou modifier en modale",
+        "result": "Annoncer un résultat",
+        "empty": "Afficher un état vide",
+        "pageLoading": "Charger une page",
+        "filtering": "Filtrer une liste"
       }
     },
     "spaces": "Vos espaces",
@@ -207,6 +213,16 @@
     "sizeMedium": "Moyenne",
     "sizeLarge": "Grande",
     "loading": "Chargement",
-    "or": "ou"
+    "or": "ou",
+    "createGroup": "Créer un groupe",
+    "createGroupText": "Donnez un nom à votre groupe.",
+    "groupCreated": "Le groupe {name} a été créé.",
+    "noGroups": "Aucun groupe",
+    "toast": {
+      "success": "Enregistré",
+      "error": "Échec de l’enregistrement",
+      "info": "Session en cours",
+      "warning": "Connexion instable"
+    }
   }
 }

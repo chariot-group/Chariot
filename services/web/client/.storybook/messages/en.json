@@ -157,7 +157,8 @@
         "actions": "Actions",
         "fields": "Fields",
         "overlays": "Modals and menus",
-        "content": "Content and layout"
+        "content": "Content and layout",
+        "screens": "Screen templates"
       },
       "needs": {
         "action": "Trigger an action",
@@ -180,7 +181,12 @@
         "fold": "Fold and unfold",
         "identity": "Identity and labels",
         "loading": "Loading and scrolling",
-        "menuApp": "Side menu of the app"
+        "menuApp": "Side menu of the app",
+        "createScreen": "Create or edit in a dialog",
+        "result": "Announce a result",
+        "empty": "Show an empty state",
+        "pageLoading": "Load a page",
+        "filtering": "Filter a list"
       }
     },
     "spaces": "Your spaces",
@@ -207,6 +213,16 @@
     "sizeMedium": "Medium",
     "sizeLarge": "Large",
     "loading": "Loading",
-    "or": "or"
+    "or": "or",
+    "createGroup": "Create a group",
+    "createGroupText": "Name your group.",
+    "groupCreated": "Group {name} created.",
+    "noGroups": "No group",
+    "toast": {
+      "success": "Saved",
+      "error": "Saving failed",
+      "info": "Session in progress",
+      "warning": "Unstable connection"
+    }
   }
 }
