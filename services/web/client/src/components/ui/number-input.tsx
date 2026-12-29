@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 
@@ -116,6 +117,7 @@ function NumberInput({
   onDrop,
   ...props
 }: NumberInputProps) {
+  const t = useTranslations("ui");
   const innerRef = React.useRef<HTMLInputElement>(null);
   // Last value let through by `digitsOnly`, restored when an impossible one is typed (uncontrolled use).
   const acceptedRef = React.useRef(String(props.value ?? props.defaultValue ?? ""));
@@ -208,7 +210,7 @@ function NumberInput({
         className="flex h-full w-7 shrink-0 flex-col self-stretch">
         <button
           type="button"
-          aria-label="Incrémenter"
+          aria-label={t("increment")}
           tabIndex={-1}
           disabled={!!disabled}
           onMouseDown={(e) => {
@@ -220,7 +222,7 @@ function NumberInput({
         </button>
         <button
           type="button"
-          aria-label="Décrémenter"
+          aria-label={t("decrement")}
           tabIndex={-1}
           disabled={!!disabled}
           onMouseDown={(e) => {

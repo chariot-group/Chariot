@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { TagInput } from "@/components/ui/tag-input";
+
+vi.mock("next-intl", () => ({ useTranslations: () => (key: string, values?: { tag?: string }) => (values?.tag ? `Remove ${values.tag}` : key) }));
 
 const noop = () => {};
 

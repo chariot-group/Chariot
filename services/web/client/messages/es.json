@@ -1,4 +1,10 @@
 {
+  "ui": {
+    "increment": "Aumentar",
+    "decrement": "Disminuir",
+    "custom": "(personalizado)",
+    "removeTag": "Quitar {tag}"
+  },
   "sidebar": {
     "disabledInSession": "Algunas acciones están deshabilitadas durante la sesión",
     "gmSpace": "Espacio del máster",

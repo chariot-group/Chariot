@@ -1,4 +1,10 @@
 {
+  "ui": {
+    "increment": "Increase",
+    "decrement": "Decrease",
+    "custom": "(custom)",
+    "removeTag": "Remove {tag}"
+  },
   "sidebar": {
     "disabledInSession": "Some actions are disabled during session",
     "gmSpace": "Game Master Space",
