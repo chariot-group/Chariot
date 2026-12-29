@@ -46,4 +46,4 @@ Creating a new base component, or changing the API or appearance of an existing 
 
 ## Build check
 
-`npm run build-storybook` produces `storybook-static/` (git-ignored). It is only meant for a CI check that no story is broken; the output is never published.
+`npm run build-storybook` produces `storybook-static/` (git-ignored). The `ci-storybook` job of `.github/workflows/ci.yml` runs it on every pull request to catch broken stories; the output is discarded, never published.
