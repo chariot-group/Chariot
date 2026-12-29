@@ -205,6 +205,8 @@
     "size": "Tamaño",
     "sizeSmall": "Pequeño",
     "sizeMedium": "Mediano",
-    "sizeLarge": "Grande"
+    "sizeLarge": "Grande",
+    "loading": "Cargando",
+    "or": "o"
   }
 }

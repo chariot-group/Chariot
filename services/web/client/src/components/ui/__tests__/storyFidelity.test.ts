@@ -42,4 +42,17 @@ describe("stories stay faithful to the app", () => {
   it("does not teach a hint component the app never uses", () => {
     expect(read("ui/field.stories.tsx")).not.toContain("FieldDescription");
   });
+
+  it("builds menus, drawer and placeholders from the app components", () => {
+    expect(read("ui/context-menu.stories.tsx")).toContain("<SidebarItemWithActions");
+    expect(read("ui/sheet.stories.tsx")).toContain("<MobileMenuNav");
+    expect(read("ui/skeleton.stories.tsx")).toContain("<SkeletonBar");
+    expect(read("ui/avatar.stories.tsx")).toContain("<MediaAvatar");
+  });
+
+  it("keeps a way out in every dialog and blocks it only while saving", () => {
+    const story = read("ui/dialog.stories.tsx");
+    expect(story.match(/<DialogContent/g)!.length).toBeLessThanOrEqual(story.match(/t\("cancel"\)/g)!.length);
+    expect(story).toContain("onOpenChange={(next) => !saving && setOpen(next)}");
+  });
 });

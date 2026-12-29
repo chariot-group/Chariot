@@ -21,6 +21,29 @@ function ShortRest() {
   );
 }
 
+/** `helpPlacement="corner"`: the « ? » sits on the corner of a full-width control (sheet footer). */
+function Corner() {
+  const t = useTranslations("storybook");
+  return (
+    <div className="w-56 p-10">
+      <InfoTooltip
+        content={t("shortRestHelp")}
+        moreInfoLabel={t("shortRestHelp")}
+        helpPlacement="corner"
+        className="w-full">
+        <span className="inline-flex w-full cursor-not-allowed">
+          <Button
+            variant="secondary"
+            className="w-full"
+            disabled>
+            {t("shortRest")}
+          </Button>
+        </span>
+      </InfoTooltip>
+    </div>
+  );
+}
+
 /**
  * Explanation of a control: tooltip on hover devices, « ? » button and popover on touch devices.
  */
@@ -30,3 +53,4 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const DisabledButtonExplanation: Story = { render: () => <ShortRest /> };
+export const CornerHelp: Story = { render: () => <Corner /> };

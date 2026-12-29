@@ -2,46 +2,40 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useTranslations } from "next-intl";
 
 import { Copy, Link, Pencil, Trash2 } from "lucide-react";
-import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuTrigger } from "@/components/ui/context-menu";
+import { SidebarItemWithActions } from "@/components/layout/Sidebar/shared/SidebarItemWithActions";
 
-const ACTIONS = [
-  { key: "edit", Icon: Pencil },
-  { key: "duplicate", Icon: Copy },
-  { key: "linkCompanion", Icon: Link },
-] as const;
-
-function RowContextMenu() {
+function Row() {
   const t = useTranslations("storybook");
+  const name = t("characterNameValue");
   return (
-    <ContextMenu>
-      <ContextMenuTrigger className="flex w-64 items-center justify-between rounded-[13px] bg-card px-3 py-2 text-sm">
-        <span>{t("characterNameValue")}</span>
-        <span className="text-xs text-muted-foreground">{t("rightClick")}</span>
-      </ContextMenuTrigger>
-      <ContextMenuContent className="w-56">
-        <ContextMenuLabel>{t("characterNameValue")}</ContextMenuLabel>
-        <ContextMenuSeparator />
-        {ACTIONS.map(({ key, Icon }) => (
-          <ContextMenuItem key={key}>
-            <Icon aria-hidden="true" />
-            {t(key)}
-          </ContextMenuItem>
-        ))}
-        <ContextMenuItem variant="destructive">
-          <Trash2 aria-hidden="true" />
-          {t("delete")}
-        </ContextMenuItem>
-      </ContextMenuContent>
-    </ContextMenu>
+    <div className="flex w-64 flex-col gap-2">
+      <SidebarItemWithActions
+        contextMenuLabel={t("moreActions", { name })}
+        className="rounded-[12px] hover:bg-white/10"
+        actions={[
+          { id: "edit", label: t("edit"), icon: <Pencil />, onSelect: () => undefined },
+          { id: "duplicate", label: t("duplicate"), icon: <Copy />, onSelect: () => undefined },
+          { id: "link", label: t("linkCompanion"), icon: <Link />, disabled: true, onSelect: () => undefined },
+          { id: "delete", label: t("delete"), icon: <Trash2 />, variant: "destructive", onSelect: () => undefined },
+        ]}>
+        <button
+          type="button"
+          className="w-full cursor-pointer truncate px-3 py-1.5 text-left text-sm">
+          {name}
+        </button>
+      </SidebarItemWithActions>
+      <p className="text-xs text-muted-foreground">{t("rightClick")}</p>
+    </div>
   );
 }
 
 /**
- * Right-click (or long press) version of a row menu: same entries as the « … » `DropdownMenu`.
+ * Row actions, with `SidebarItemWithActions`: right-click on desktop, « ⋮ » button on tablet and mobile (narrow
+ * the window to see it). Same entries in both. The row is a `button`, so the keyboard menu key works.
  */
 const meta = { title: "UI/Overlays/ContextMenu", tags: ["autodocs"] } satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { render: () => <RowContextMenu /> };
+export const RowActions: Story = { render: () => <Row /> };

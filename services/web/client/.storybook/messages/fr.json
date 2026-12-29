@@ -205,6 +205,8 @@
     "size": "Taille",
     "sizeSmall": "Petite",
     "sizeMedium": "Moyenne",
-    "sizeLarge": "Grande"
+    "sizeLarge": "Grande",
+    "loading": "Chargement",
+    "or": "ou"
   }
 }

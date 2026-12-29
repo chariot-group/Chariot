@@ -14,7 +14,8 @@ function Demo({ disabled }: { disabled?: boolean }) {
 }
 
 /**
- * The only trash button for removing a row or block in edit forms. `aria-label` is required.
+ * Trash button removing a row or block in edit forms. `aria-label` is required. Deleting a whole entity goes
+ * through a `destructive` button or menu item and a confirmation.
  */
 const meta = { title: "UI/Actions/DeleteIconButton", tags: ["autodocs"] } satisfies Meta;
 

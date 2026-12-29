@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useTranslations } from "next-intl";
 
-import { Menu } from "lucide-react";
+import Image from "next/image";
+import { House, Mail, Menu, Tag } from "lucide-react";
+import LogoTypo from "@public/site/logo_typo.svg";
+import { MobileMenuNav } from "@/components/public/layout/Header";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
@@ -22,33 +25,38 @@ function PublicMenu({ open }: { open?: boolean }) {
         className="w-72 gap-0 p-0"
         aria-describedby={undefined}>
         <SheetHeader className="px-3 pt-4 pb-2">
-          <SheetTitle>{t("menu")}</SheetTitle>
+          <SheetTitle className="sr-only">{t("menu")}</SheetTitle>
+          <Image
+            src={LogoTypo}
+            alt="Chariot"
+            width={120}
+            height={40}
+          />
         </SheetHeader>
-        <nav className="flex flex-col gap-1 px-3">
-          {(["home", "pricing", "contact"] as const).map((key) => (
-            <SheetClose
-              key={key}
-              asChild>
-              <Button
-                variant="ghost"
-                align="start">
-                {t(key)}
-              </Button>
-            </SheetClose>
-          ))}
-        </nav>
-        <div className="mt-auto p-3">
+        <MobileMenuNav
+          label={t("menu")}
+          items={[
+            { id: "home", libelle: t("home"), icon: House },
+            { id: "pricing", libelle: t("pricing"), icon: Tag },
+            { id: "contact", libelle: t("contact"), icon: Mail },
+          ]}
+          onSelect={() => undefined}>
           <SheetClose asChild>
-            <Button className="w-full">{t("signIn")}</Button>
+            <Button
+              variant="primary"
+              className="w-full">
+              {t("signIn")}
+            </Button>
           </SheetClose>
-        </div>
+        </MobileMenuNav>
       </SheetContent>
     </Sheet>
   );
 }
 
 /**
- * Side panel. Used for the public site mobile menu and, inside `Sidebar`, for the app mobile sidebar.
+ * Side panel. Used for the public site mobile menu (below) and, inside `Sidebar`, for the app mobile sidebar:
+ * hidden title, logo, `menuItemClassName` rows, footer on `bg-card`.
  */
 const meta = { title: "UI/Overlays/Sheet", tags: ["autodocs"], parameters: { docs: { story: { inline: false, height: "420px" } } } } satisfies Meta;
 

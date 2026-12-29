@@ -14,6 +14,18 @@ function Rows() {
   );
 }
 
+/** Two ways to do the same thing, as in the character creation dialog. */
+function Alternative() {
+  const t = useTranslations("storybook");
+  return (
+    <div className="flex max-w-xs items-center gap-3">
+      <Separator className="flex-1" />
+      <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("or")}</span>
+      <Separator className="flex-1" />
+    </div>
+  );
+}
+
 /**
  * Thin line between two blocks or rows.
  */
@@ -23,3 +35,4 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const BetweenRows: Story = { render: () => <Rows /> };
+export const Or: Story = { render: () => <Alternative /> };

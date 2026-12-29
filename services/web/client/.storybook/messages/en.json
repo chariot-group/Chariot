@@ -205,6 +205,8 @@
     "size": "Size",
     "sizeSmall": "Small",
     "sizeMedium": "Medium",
-    "sizeLarge": "Large"
+    "sizeLarge": "Large",
+    "loading": "Loading",
+    "or": "or"
   }
 }

@@ -58,7 +58,7 @@ function Facts() {
 }
 
 /**
- * Panel surface (`docs/design.md` §5.3). The app never composes `CardHeader` / `CardFooter`: it uses a section card (`GeneralSectionCard`), a compact tile (`GeneralTile`) or a « label: value » fact card (spell sheet).
+ * Panel surface (`docs/design.md` §5.3). Screens do not compose `CardHeader` / `CardFooter` (only the error pages do): use a section card (`GeneralSectionCard`), a compact tile (`GeneralTile`) or a « label: value » fact card (spell sheet).
  */
 const meta = { title: "UI/Display/Card", tags: ["autodocs"] } satisfies Meta;
 

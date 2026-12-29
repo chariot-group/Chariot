@@ -61,7 +61,8 @@ function Segmented() {
 }
 
 /**
- * The two tab patterns of the app: the character sheet tabs (`CharacterTabs`, joined group, domain colors) and the segmented tabs of dialogs (session community library). The unstyled `TabsList` look is not used as is.
+ * The two tab patterns of the app: the character sheet tabs (`CharacterTabs`, joined group, domain colors) and the segmented tabs of dialogs (session community library). The unstyled `TabsList` look is not used as is. The concentration spell
+ * dialog has its own pink segmented style (not unified yet).
  */
 const meta = { title: "UI/Display/Tabs", tags: ["autodocs"] } satisfies Meta;
 

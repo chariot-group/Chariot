@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useTranslations } from "next-intl";
 
-import { Copy, Ellipsis, Link, Pencil, Trash2 } from "lucide-react";
+import { Copy, Link, MoreVertical, Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
@@ -11,7 +11,7 @@ const ACTIONS = [
   { key: "linkCompanion", Icon: Link },
 ] as const;
 
-function RowMenu({ open }: { open?: boolean }) {
+function RowMenu({ open, title }: { open?: boolean; title?: boolean }) {
   const t = useTranslations("storybook");
   return (
     <DropdownMenu defaultOpen={open}>
@@ -20,14 +20,19 @@ function RowMenu({ open }: { open?: boolean }) {
           variant="ghost"
           size="icon-sm"
           aria-label={t("moreActions", { name: t("characterNameValue") })}>
-          <Ellipsis />
+          <MoreVertical />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        align="start"
-        className="w-56">
-        <DropdownMenuLabel>{t("characterNameValue")}</DropdownMenuLabel>
-        <DropdownMenuSeparator />
+        align="end"
+        sideOffset={4}
+        className="z-[100] w-56">
+        {title && (
+          <>
+            <DropdownMenuLabel className="text-sm font-bold break-words text-pretty text-white">{t("group1")}</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+          </>
+        )}
         {ACTIONS.map(({ key, Icon }) => (
           <DropdownMenuItem
             key={key}
@@ -46,7 +51,9 @@ function RowMenu({ open }: { open?: boolean }) {
 }
 
 /**
- * Actions of a row (« … » button), as in the sidebar: title, separator, icon + label, destructive action last.
+ * Actions of a row behind its « ⋮ » button: icon + label, menu aligned to the end, destructive action last.
+ * A title only where the row name may be cut (sidebar groups). For sidebar rows use `SidebarItemWithActions`
+ * (see ContextMenu).
  */
 const meta = { title: "UI/Overlays/DropdownMenu", tags: ["autodocs"], parameters: { docs: { story: { inline: false, height: "420px" } } } } satisfies Meta;
 
@@ -54,4 +61,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Closed: Story = { render: () => <RowMenu /> };
+export const WithTitle: Story = { render: () => <RowMenu open title /> };
 export const Open: Story = { render: () => <RowMenu open /> };
