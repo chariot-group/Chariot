@@ -93,7 +93,7 @@ export const inputFrameClassName = cn(
 
 /** Native input living inside `inputFrameClassName` (the frame owns background and focus). */
 export const framedInputClassName =
-  "placeholder:text-foreground selection:bg-primary selection:text-primary-foreground h-full w-full min-w-0 flex-1 bg-transparent p-0 outline-none [text-align:inherit] disabled:pointer-events-none disabled:cursor-not-allowed";
+  "text-white placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground h-full w-full min-w-0 flex-1 bg-transparent p-0 outline-none [text-align:inherit] disabled:pointer-events-none disabled:cursor-not-allowed";
 
 const stepperButtonClassName =
   "flex flex-1 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-30";
