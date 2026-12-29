@@ -57,7 +57,7 @@ const render = (player: Player) =>
 
 /** The inspiration use button (static markup, node environment): visible text and accessible name, or `null`. */
 const useButtonOf = (html: string) => {
-  const match = [...html.matchAll(/<button\b([^>]*)>([^<]*)<\/button>/g)].find(([, attrs]) =>
+  const match = [...html.matchAll(/<button\b([^>]*)>(?:<span class="truncate">)?([^<]*)(?:<\/span>)?<\/button>/g)].find(([, attrs]) =>
     attrs.includes("inspiration"),
   );
   if (!match) return null;

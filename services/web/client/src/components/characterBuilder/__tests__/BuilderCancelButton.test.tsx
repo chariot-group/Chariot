@@ -42,7 +42,7 @@ describe("BuilderCancelButton — FR-ruleset-character-builder (cancel)", () => 
 
     expect(html).toContain('data-testid="confirm-dialog"');
     expect(html).toContain("bg-destructive");
-    expect(html).toContain(">Annuler</button>");
+    expect(html).toContain('><span class="truncate">Annuler</span></button>');
     expect(confirmProps.current).toMatchObject({
       title: "Abandonner la création ?",
       description: "Les choix faits jusqu'ici seront perdus.",

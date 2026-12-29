@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  * Each hover has a `disabled:hover:` reset so a disabled button never reacts to the pointer.
  */
 const buttonVariantsBase = cva(
-  "inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[13px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 aria-invalid:border-destructive aria-invalid:ring-destructive/40",
+  "inline-flex max-w-full shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[13px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 aria-invalid:border-destructive aria-invalid:ring-destructive/40",
   {
     variants: {
       variant: {
@@ -107,6 +107,38 @@ type ButtonVariantProps = VariantProps<typeof buttonVariantsBase>;
 type ButtonTone = NonNullable<ButtonVariantProps["tone"]>;
 type ButtonVariant = NonNullable<ButtonVariantProps["variant"]>;
 
+/**
+ * Wraps each run of text in a `truncate` span so a long label ends with an ellipsis instead of being cut
+ * (a flex container cannot ellipsize its own text). Icons and elements are left as they are.
+ */
+function truncateTextRuns(children: React.ReactNode): React.ReactNode[] {
+  const nodes: React.ReactNode[] = [];
+  let run = "";
+  const flush = () => {
+    if (run.trim()) {
+      nodes.push(
+        <span
+          key={`text-${nodes.length}`}
+          className="truncate">
+          {run}
+        </span>,
+      );
+    }
+    run = "";
+  };
+
+  for (const child of React.Children.toArray(children)) {
+    if (typeof child === "string" || typeof child === "number") {
+      run += child;
+      continue;
+    }
+    flush();
+    nodes.push(child);
+  }
+  flush();
+  return nodes;
+}
+
 function Button({
   className,
   variant = "accent",
@@ -114,6 +146,7 @@ function Button({
   size = "default",
   align = "center",
   asChild = false,
+  children,
   ...props
 }: React.ComponentProps<"button"> &
   ButtonVariantProps & {
@@ -128,8 +161,9 @@ function Button({
       data-tone={variant === "accent" ? tone : undefined}
       data-size={size}
       className={buttonVariants({ variant, tone, size, align, className })}
-      {...props}
-    />
+      {...props}>
+      {asChild ? children : truncateTextRuns(children)}
+    </Comp>
   );
 }
 

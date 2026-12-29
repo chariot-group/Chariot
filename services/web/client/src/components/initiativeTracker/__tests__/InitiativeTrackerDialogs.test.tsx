@@ -75,7 +75,7 @@ const row: InitiativeTrackerRow = {
 };
 
 const buttonTag = (html: string, label: string) =>
-  (html.match(/<button[^>]*>[^<]*/g) ?? []).find((tag) => tag.endsWith(`>${label}`)) ?? "";
+  (html.match(/<button[^>]*>(<span class="truncate">)?[^<]*/g) ?? []).find((tag) => tag.endsWith(`>${label}`)) ?? "";
 
 const renderBulk = (selectedCount: number) =>
   renderToStaticMarkup(
