@@ -144,6 +144,44 @@
     "secondCharacter": "Gimli",
     "thirdCharacter": "Arwen",
     "createCharacter": "Nouveau personnage",
-    "noResults": "Aucun élément"
+    "noResults": "Aucun élément",
+    "intro": {
+      "title": "Catalogue des composants Chariot",
+      "lead": "Partez du besoin, ouvrez le composant, copiez son code depuis « Show code ».",
+      "ruleReuse": "Réutiliser un composant existant avant d’en créer un.",
+      "ruleStory": "Tout composant créé ou modifié a sa story dans le même changement.",
+      "ruleText": "Aucun texte en dur : tout passe par les traductions (fr, en, es).",
+      "ruleDesign": "Les règles de design (couleurs, espacements, mobile) sont dans docs/design.md.",
+      "rulesTitle": "Avant d’écrire un écran",
+      "groups": {
+        "actions": "Actions",
+        "fields": "Champs",
+        "overlays": "Modales et menus",
+        "content": "Contenu et mise en page"
+      },
+      "needs": {
+        "action": "Déclencher une action",
+        "remove": "Supprimer un élément",
+        "grouped": "Coller deux actions",
+        "changing": "Bouton dont le texte change",
+        "text": "Saisir un texte",
+        "number": "Saisir un nombre ou des dés",
+        "choice": "Choisir une valeur",
+        "several": "Choisir plusieurs valeurs",
+        "toggle": "Activer un réglage",
+        "code": "Saisir un code",
+        "layout": "Libellé, aide et erreur d’un champ",
+        "form": "Formulaire dans une modale",
+        "confirm": "Confirmer une action",
+        "panel": "Panneau latéral",
+        "menu": "Actions d’une ligne",
+        "explain": "Expliquer un élément",
+        "block": "Regrouper du contenu",
+        "fold": "Plier et déplier",
+        "identity": "Identité et étiquettes",
+        "loading": "Chargement et défilement",
+        "menuApp": "Menu latéral de l’application"
+      }
+    }
   }
 }

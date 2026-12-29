@@ -70,6 +70,7 @@ function LocalizedButtons(args: React.ComponentProps<typeof Button>) {
 const meta = {
   title: "UI/Actions/Button",
   component: Button,
+  parameters: { controls: { disable: false } },
   tags: ["autodocs"],
   argTypes: {
     variant: { control: "select", options: VARIANTS },

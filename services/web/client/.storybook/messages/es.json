@@ -144,6 +144,44 @@
     "secondCharacter": "Gimli",
     "thirdCharacter": "Arwen",
     "createCharacter": "Nuevo personaje",
-    "noResults": "Sin elementos"
+    "noResults": "Sin elementos",
+    "intro": {
+      "title": "Catálogo de componentes de Chariot",
+      "lead": "Parte de la necesidad, abre el componente y copia su código en «Show code».",
+      "ruleReuse": "Reutilizar un componente existente antes de crear uno.",
+      "ruleStory": "Todo componente creado o modificado tiene su story en el mismo cambio.",
+      "ruleText": "Ningún texto fijo: todo pasa por las traducciones (fr, en, es).",
+      "ruleDesign": "Las reglas de diseño (colores, espaciado, móvil) están en docs/design.md.",
+      "rulesTitle": "Antes de escribir una pantalla",
+      "groups": {
+        "actions": "Acciones",
+        "fields": "Campos",
+        "overlays": "Modales y menús",
+        "content": "Contenido y diseño"
+      },
+      "needs": {
+        "action": "Lanzar una acción",
+        "remove": "Eliminar un elemento",
+        "grouped": "Unir dos acciones",
+        "changing": "Botón cuyo texto cambia",
+        "text": "Escribir un texto",
+        "number": "Escribir un número o dados",
+        "choice": "Elegir un valor",
+        "several": "Elegir varios valores",
+        "toggle": "Activar un ajuste",
+        "code": "Escribir un código",
+        "layout": "Etiqueta, ayuda y error de un campo",
+        "form": "Formulario en un modal",
+        "confirm": "Confirmar una acción",
+        "panel": "Panel lateral",
+        "menu": "Acciones de una fila",
+        "explain": "Explicar un elemento",
+        "block": "Agrupar contenido",
+        "fold": "Plegar y desplegar",
+        "identity": "Identidad y etiquetas",
+        "loading": "Carga y desplazamiento",
+        "menuApp": "Menú lateral de la aplicación"
+      }
+    }
   }
 }

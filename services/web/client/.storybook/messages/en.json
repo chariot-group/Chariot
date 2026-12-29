@@ -144,6 +144,44 @@
     "secondCharacter": "Gimli",
     "thirdCharacter": "Arwen",
     "createCharacter": "New character",
-    "noResults": "Nothing to show"
+    "noResults": "Nothing to show",
+    "intro": {
+      "title": "Chariot component catalog",
+      "lead": "Start from the need, open the component, copy its code from “Show code”.",
+      "ruleReuse": "Reuse an existing component before creating one.",
+      "ruleStory": "Every created or changed component gets its story in the same change.",
+      "ruleText": "No hardcoded text: everything goes through translations (fr, en, es).",
+      "ruleDesign": "Design rules (colors, spacing, mobile) are in docs/design.md.",
+      "rulesTitle": "Before writing a screen",
+      "groups": {
+        "actions": "Actions",
+        "fields": "Fields",
+        "overlays": "Modals and menus",
+        "content": "Content and layout"
+      },
+      "needs": {
+        "action": "Trigger an action",
+        "remove": "Remove an item",
+        "grouped": "Attach two actions",
+        "changing": "Button whose text changes",
+        "text": "Type a text",
+        "number": "Type a number or dice",
+        "choice": "Pick one value",
+        "several": "Pick several values",
+        "toggle": "Turn a setting on",
+        "code": "Type a code",
+        "layout": "Label, help and error of a field",
+        "form": "Form in a modal",
+        "confirm": "Confirm an action",
+        "panel": "Side panel",
+        "menu": "Actions of a row",
+        "explain": "Explain an element",
+        "block": "Group content",
+        "fold": "Fold and unfold",
+        "identity": "Identity and labels",
+        "loading": "Loading and scrolling",
+        "menuApp": "Side menu of the app"
+      }
+    }
   }
 }
