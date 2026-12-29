@@ -16,7 +16,7 @@ function Demo({ disabled }: { disabled?: boolean }) {
 /**
  * The only trash button for removing a row or block in edit forms. `aria-label` is required.
  */
-const meta = { title: "UI/Display/DeleteIconButton", tags: ["autodocs"] } satisfies Meta;
+const meta = { title: "UI/Actions/DeleteIconButton", tags: ["autodocs"] } satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

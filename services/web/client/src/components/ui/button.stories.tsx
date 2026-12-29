@@ -68,7 +68,7 @@ function LocalizedButtons(args: React.ComponentProps<typeof Button>) {
  * `secondary` for secondary actions, `destructive` for irreversible ones.
  */
 const meta = {
-  title: "UI/Button",
+  title: "UI/Actions/Button",
   component: Button,
   tags: ["autodocs"],
   argTypes: {

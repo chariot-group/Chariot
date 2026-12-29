@@ -35,6 +35,8 @@ Put `component.stories.tsx` next to the component (imports with `@/`, no relativ
 
 - **Start from the app.** Find the screens that use the component and reproduce their pattern, or render the real app component (`CharacterTabs`, `GeneralSectionCard`). No generic example that exists nowhere.
 - **One page per visual component.** A thin preset wrapper (`DamageTypeInput`, `StoredUnitNumberInput`) is a variant on its component's page.
+- **Always in a folder.** Titles are `UI/{folder}/{Component}`: `Actions` (buttons), `Forms` (inputs), `Overlays` (modals, menus, tooltips), `Display` (content and loading), `Layout` (page structure).
+- **No dead or escaping controls.** Buttons that close an overlay in the app close it in the story (`DialogClose`, `SheetClose`). Never `href="#"`: the preview frame opens links in the whole Storybook window.
 - **No hardcoded text.** Use `useTranslations("storybook")` and add the key to `.storybook/messages/{fr,en,es}.json`.
 - Show the states that exist: placeholder, filled, disabled, invalid, long content.
 

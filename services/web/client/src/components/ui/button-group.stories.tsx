@@ -32,7 +32,7 @@ function Split({ disabled }: { disabled?: boolean }) {
 /**
  * Split button, as for spell casting: main action plus a menu trigger, separated by `ButtonGroupSeparator`.
  */
-const meta = { title: "UI/Display/ButtonGroup", tags: ["autodocs"] } satisfies Meta;
+const meta = { title: "UI/Actions/ButtonGroup", tags: ["autodocs"] } satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
