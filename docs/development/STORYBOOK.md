@@ -31,18 +31,12 @@ The `@/` alias comes from `tsconfig.json`, as in the app.
 
 ## Writing a story
 
-Put `Component.stories.tsx` next to the component (imports with `@/`, no relative path):
+Put `component.stories.tsx` next to the component (imports with `@/`, no relative path). See `field.stories.tsx`.
 
-```tsx
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Button } from "@/components/ui/button";
-
-const meta = { title: "UI/Button", component: Button, tags: ["autodocs"] } satisfies Meta<typeof Button>;
-export default meta;
-export const Default: StoryObj<typeof meta> = { args: { children: "Button" } };
-```
-
-Show every variant and state (default, hover/focus, disabled, loading, error, long content) so the story can be used as a reference. See `button.stories.tsx`.
+- **Start from the app.** Find the screens that use the component and reproduce their pattern, or render the real app component (`CharacterTabs`, `GeneralSectionCard`). No generic example that exists nowhere.
+- **One page per visual component.** A thin preset wrapper (`DamageTypeInput`, `StoredUnitNumberInput`) is a variant on its component's page.
+- **No hardcoded text.** Use `useTranslations("storybook")` and add the key to `.storybook/messages/{fr,en,es}.json`.
+- Show the states that exist: placeholder, filled, disabled, invalid, long content.
 
 Creating a new base component, or changing the API or appearance of an existing one, MUST add or update its story in the same change.
 

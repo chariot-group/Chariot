@@ -5,8 +5,16 @@ import "@/app/(app)/[locale]/globals.css";
 import enMessages from "../messages/en.json";
 import esMessages from "../messages/es.json";
 import frMessages from "../messages/fr.json";
+import storyEn from "./messages/en.json";
+import storyEs from "./messages/es.json";
+import storyFr from "./messages/fr.json";
 
-const MESSAGES = { fr: frMessages, en: enMessages, es: esMessages } as const;
+/** App messages plus the texts that only exist in stories (`storybook` namespace). */
+const MESSAGES = {
+  fr: { ...frMessages, ...storyFr },
+  en: { ...enMessages, ...storyEn },
+  es: { ...esMessages, ...storyEs },
+} as const;
 type StoryLocale = keyof typeof MESSAGES;
 
 type AppContextProps = { theme: "dark" | "light"; locale: StoryLocale; children: React.ReactNode };

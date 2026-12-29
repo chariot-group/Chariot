@@ -8,6 +8,39 @@ const VARIANTS = ["primary", "accent", "secondary", "destructive", "ghost", "lin
 const TONES = ["violet", "blue", "red", "pink", "yellow", "green"] as const;
 const SIZES = ["sm", "default", "lg"] as const;
 
+/** Default story: translated label, props driven by the Controls panel. */
+function TranslatedButton(args: React.ComponentProps<typeof Button>) {
+  const t = useTranslations("common");
+  return <Button {...args}>{t("save")}</Button>;
+}
+
+function IconButtons(args: React.ComponentProps<typeof Button>) {
+  const t = useTranslations("storybook");
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button {...args}>
+        <Plus />
+        {t("add")}
+      </Button>
+      <Button
+        {...args}
+        size="icon"
+        aria-label={t("add")}>
+        <Plus />
+      </Button>
+    </div>
+  );
+}
+
+function LongButton(args: React.ComponentProps<typeof Button>) {
+  const t = useTranslations("storybook");
+  return (
+    <div className="w-48">
+      <Button {...args}>{t("longLabel")}</Button>
+    </div>
+  );
+}
+
 /** Real labels from `messages/*.json`, so the Locale toolbar is visible on the story. */
 function LocalizedButtons(args: React.ComponentProps<typeof Button>) {
   const t = useTranslations("common");
@@ -38,7 +71,6 @@ const meta = {
   title: "UI/Button",
   component: Button,
   tags: ["autodocs"],
-  args: { children: "Button" },
   argTypes: {
     variant: { control: "select", options: VARIANTS },
     tone: { control: "select", options: TONES, description: "Only applies to `variant=\"accent\"`" },
@@ -51,7 +83,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = { render: (args) => <TranslatedButton {...args} /> };
 
 export const Variants: Story = {
   render: (args) => (
@@ -85,21 +117,11 @@ export const Sizes: Story = {
           {size}
         </Button>
       ))}
-      <Button {...args} size="icon" aria-label="Add">
-        <Plus />
-      </Button>
     </div>
   ),
 };
 
-export const WithIcon: Story = {
-  render: (args) => (
-    <Button {...args}>
-      <Plus />
-      Add
-    </Button>
-  ),
-};
+export const WithIcon: Story = { render: (args) => <IconButtons {...args} /> };
 
 export const Localized: Story = {
   render: (args) => <LocalizedButtons {...args} />,
@@ -117,11 +139,4 @@ export const Disabled: Story = {
   ),
 };
 
-export const LongLabel: Story = {
-  args: { children: "A very long button label that must not overflow its container" },
-  render: (args) => (
-    <div className="w-48">
-      <Button {...args} />
-    </div>
-  ),
-};
+export const LongLabel: Story = { render: (args) => <LongButton {...args} /> };
