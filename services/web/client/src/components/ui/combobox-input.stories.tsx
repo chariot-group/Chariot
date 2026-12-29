@@ -7,13 +7,14 @@ import { DamageTypeInput } from "@/components/ui/damage-type-input";
 import { Label } from "@/components/ui/label";
 
 function Demo({ filled, invalid }: { filled?: boolean; invalid?: boolean }) {
+  const uid = React.useId();
   const t = useTranslations("storybook");
   const [value, setValue] = React.useState(filled ? t("evocation") : "");
   return (
     <div className="flex max-w-xs flex-col gap-2">
-      <Label htmlFor="school">{t("school")}</Label>
+      <Label htmlFor={`${uid}school`}>{t("school")}</Label>
       <ComboboxInput
-        id="school"
+        id={`${uid}school`}
         value={value}
         onChange={setValue}
         suggestions={[t("abjuration"), t("divination"), t("evocation")]}
@@ -25,13 +26,14 @@ function Demo({ filled, invalid }: { filled?: boolean; invalid?: boolean }) {
 }
 
 function DamageDemo() {
+  const uid = React.useId();
   const t = useTranslations("storybook");
   const [value, setValue] = React.useState("");
   return (
     <div className="flex max-w-xs flex-col gap-2">
-      <Label htmlFor="damage">{t("damageType")}</Label>
+      <Label htmlFor={`${uid}damage`}>{t("damageType")}</Label>
       <DamageTypeInput
-        id="damage"
+        id={`${uid}damage`}
         value={value}
         onChange={setValue}
         placeholder={t("choose")}

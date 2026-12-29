@@ -195,6 +195,16 @@
     "startCombatTitle": "Initiatives manquantes",
     "startCombatText": "Certains combattants n’ont pas d’initiative. Lancer quand même ?",
     "deleteCharacterTitle": "Supprimer le personnage ?",
-    "deleteCharacterText": "Cette action est définitive."
+    "deleteCharacterText": "Cette action est définitive.",
+    "visibleFields": "Informations visibles",
+    "sessionCode": "Code de session",
+    "groupName": "Nom du groupe",
+    "password": "Mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "diceInvalid": "Formule de dés invalide (ex. 2d6+3).",
+    "size": "Taille",
+    "sizeSmall": "Petite",
+    "sizeMedium": "Moyenne",
+    "sizeLarge": "Grande"
   }
 }

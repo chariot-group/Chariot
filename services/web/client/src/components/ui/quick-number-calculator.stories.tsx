@@ -6,11 +6,12 @@ import { Label } from "@/components/ui/label";
 import { QuickNumberCalculator } from "@/components/ui/quick-number-calculator";
 
 function HitPoints({ disabled }: { disabled?: boolean }) {
+  const uid = React.useId();
   const t = useTranslations("storybook");
   const [value, setValue] = React.useState(24);
   return (
     <div className="flex max-w-[12rem] flex-col gap-2 pb-32">
-      <Label htmlFor="current-hp">{t("currentHp")}</Label>
+      <Label htmlFor={`${uid}current-hp`}>{t("currentHp")}</Label>
       <QuickNumberCalculator
         value={value}
         currentValue={value}
@@ -19,7 +20,7 @@ function HitPoints({ disabled }: { disabled?: boolean }) {
         disabled={disabled}
         onValueChange={setValue}
         onApply={setValue}
-        inputProps={{ id: "current-hp" }}
+        inputProps={{ id: `${uid}current-hp` }}
       />
     </div>
   );

@@ -5,17 +5,18 @@ import { useTranslations } from "next-intl";
 import { SearchableSelect } from "@/components/ui/searchable-select";
 
 function Demo({ initial = null, disabled }: { initial?: string | null; disabled?: boolean }) {
+  const uid = React.useId();
   const t = useTranslations("storybook");
   const [value, setValue] = React.useState<string | null>(initial);
   return (
     <div className="max-w-xs">
       <span
-        id="monster-label"
+        id={`${uid}monster-label`}
         className="mb-2 block text-sm font-medium">
         {t("monster")}
       </span>
       <SearchableSelect
-        aria-labelledby="monster-label"
+        aria-labelledby={`${uid}monster-label`}
         value={value}
         onChange={setValue}
         options={[
@@ -28,13 +29,15 @@ function Demo({ initial = null, disabled }: { initial?: string | null; disabled?
         emptyText={t("noResult")}
         disabled={disabled}
         selectTrigger
+        floating
       />
     </div>
   );
 }
 
 /**
- * Single choice in a long list, filtered by typing.
+ * Single choice in a long list, filtered by typing. Inside a dialog or a scrolling area add `floating`, so the
+ * list is not clipped (encounter builder).
  */
 const meta = { title: "UI/Forms/SearchableSelect", tags: ["autodocs"] } satisfies Meta;
 

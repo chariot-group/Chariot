@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 function FormDialog({ open }: { open?: boolean }) {
+  const uid = React.useId();
   const t = useTranslations("storybook");
   return (
     <Dialog defaultOpen={open}>
@@ -28,16 +30,16 @@ function FormDialog({ open }: { open?: boolean }) {
         </DialogHeader>
         <div className="flex items-end gap-3">
           <div className="grid flex-1 gap-2">
-            <Label htmlFor="duplicate-name">{t("characterName")}</Label>
+            <Label htmlFor={`${uid}duplicate-name`}>{t("characterName")}</Label>
             <Input
-              id="duplicate-name"
+              id={`${uid}duplicate-name`}
               defaultValue={t("characterNameValue")}
             />
           </div>
           <div className="grid w-20 gap-2">
-            <Label htmlFor="duplicate-count">{t("copies")}</Label>
+            <Label htmlFor={`${uid}duplicate-count`}>{t("copies")}</Label>
             <Input
-              id="duplicate-count"
+              id={`${uid}duplicate-count`}
               type="number"
               min={1}
               defaultValue={1}
@@ -58,6 +60,7 @@ function FormDialog({ open }: { open?: boolean }) {
 }
 
 function SectionedDialog() {
+  const uid = React.useId();
   const t = useTranslations("storybook");
   return (
     <Dialog defaultOpen>
@@ -75,10 +78,10 @@ function SectionedDialog() {
               key={key}
               className="flex items-center gap-3">
               <Checkbox
-                id={`dialog-${key}`}
+                id={`${uid}dialog-${key}`}
                 className="size-5"
               />
-              <Label htmlFor={`dialog-${key}`}>{t(key)}</Label>
+              <Label htmlFor={`${uid}dialog-${key}`}>{t(key)}</Label>
             </div>
           ))}
         </div>

@@ -22,4 +22,24 @@ describe("stories stay faithful to the app", () => {
   it("never wires a sidebar action to nothing", () => {
     expect(read("ui/sidebar.stories.tsx")).not.toContain("onSelect: () => undefined");
   });
+
+  it("builds form stories from the app components and states", () => {
+    expect(read("ui/input.stories.tsx")).toContain("<NameLabelField");
+    expect(read("ui/input.stories.tsx")).toContain("<CompanionsSearchField");
+    expect(read("ui/field-help.stories.tsx")).toContain("<LabelWithHelp");
+    expect(read("ui/radio.stories.tsx")).toContain("optionCardStateClass");
+    expect(read("ui/number-input.stories.tsx")).toContain("displayDistanceFt");
+  });
+
+  it("links every invalid field to its error message", () => {
+    for (const name of ["input", "textarea", "select", "number-input", "dice-input"]) {
+      const story = read(`ui/${name}.stories.tsx`);
+      expect(story, name).toContain("<FieldError");
+      expect(story, name).toContain("aria-describedby");
+    }
+  });
+
+  it("does not teach a hint component the app never uses", () => {
+    expect(read("ui/field.stories.tsx")).not.toContain("FieldDescription");
+  });
 });

@@ -195,6 +195,16 @@
     "startCombatTitle": "Faltan iniciativas",
     "startCombatText": "Algunos combatientes no tienen iniciativa. ¿Iniciar igualmente?",
     "deleteCharacterTitle": "¿Eliminar el personaje?",
-    "deleteCharacterText": "Esta acción es definitiva."
+    "deleteCharacterText": "Esta acción es definitiva.",
+    "visibleFields": "Información visible",
+    "sessionCode": "Código de sesión",
+    "groupName": "Nombre del grupo",
+    "password": "Contraseña",
+    "showPassword": "Mostrar la contraseña",
+    "diceInvalid": "Fórmula de dados no válida (p. ej. 2d6+3).",
+    "size": "Tamaño",
+    "sizeSmall": "Pequeño",
+    "sizeMedium": "Mediano",
+    "sizeLarge": "Grande"
   }
 }

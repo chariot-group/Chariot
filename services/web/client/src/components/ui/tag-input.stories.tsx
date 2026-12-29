@@ -7,13 +7,14 @@ import { Label } from "@/components/ui/label";
 import { TagInput } from "@/components/ui/tag-input";
 
 function Demo({ filled, invalid }: { filled?: boolean; invalid?: boolean }) {
+  const uid = React.useId();
   const t = useTranslations("storybook");
   const [value, setValue] = React.useState<string[]>(filled ? [t("common"), t("elvish")] : []);
   return (
     <div className="flex max-w-xs flex-col gap-2">
-      <Label htmlFor="languages">{t("languages")}</Label>
+      <Label htmlFor={`${uid}languages`}>{t("languages")}</Label>
       <TagInput
-        id="languages"
+        id={`${uid}languages`}
         value={value}
         onChange={setValue}
         suggestions={[t("common"), t("elvish"), t("dwarvish")]}
@@ -25,13 +26,14 @@ function Demo({ filled, invalid }: { filled?: boolean; invalid?: boolean }) {
 }
 
 function DamageDemo() {
+  const uid = React.useId();
   const t = useTranslations("storybook");
   const [value, setValue] = React.useState<string[]>(["fire", "cold"]);
   return (
     <div className="flex max-w-xs flex-col gap-2">
-      <Label htmlFor="resistances">{t("resistances")}</Label>
+      <Label htmlFor={`${uid}resistances`}>{t("resistances")}</Label>
       <DamageTypeTagInput
-        id="resistances"
+        id={`${uid}resistances`}
         value={value}
         onChange={setValue}
         placeholder={t("addType")}

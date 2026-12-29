@@ -195,6 +195,16 @@
     "startCombatTitle": "Missing initiatives",
     "startCombatText": "Some combatants have no initiative. Start anyway?",
     "deleteCharacterTitle": "Delete the character?",
-    "deleteCharacterText": "This cannot be undone."
+    "deleteCharacterText": "This cannot be undone.",
+    "visibleFields": "Visible information",
+    "sessionCode": "Session code",
+    "groupName": "Group name",
+    "password": "Password",
+    "showPassword": "Show password",
+    "diceInvalid": "Invalid dice formula (e.g. 2d6+3).",
+    "size": "Size",
+    "sizeSmall": "Small",
+    "sizeMedium": "Medium",
+    "sizeLarge": "Large"
   }
 }
