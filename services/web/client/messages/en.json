@@ -1,4 +1,23 @@
 {
+  "ui": {
+    "close": "Close",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "moreInfo": "More information",
+    "quickCalculator": "Quick calculator",
+    "value": "Value",
+    "enterValue": "Enter a value",
+    "add": "Add",
+    "subtract": "Subtract",
+    "assign": "Set",
+    "sidebar": "Sidebar",
+    "sidebarDescription": "Navigation side menu.",
+    "toggleSidebar": "Toggle sidebar",
+    "increment": "Increase",
+    "decrement": "Decrease",
+    "custom": "(custom)",
+    "removeTag": "Remove {tag}"
+  },
   "sidebar": {
     "disabledInSession": "Some actions are disabled during session",
     "gmSpace": "Game Master Space",
@@ -628,6 +647,7 @@
   },
   "common": {
     "save": "Save",
+    "delete": "Delete",
     "cancel": "Cancel",
     "challengeRatingTooltip": "Challenge Rating",
     "errors": {

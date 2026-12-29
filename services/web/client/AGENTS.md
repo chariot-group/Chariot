@@ -15,3 +15,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Component catalog (Storybook)
+
+The mandatory workflow is in the repository root `AGENTS.md`. For any ticket in this folder:
+
+- Before writing UI, consult the catalog: stories in `src/components/ui/*.stories.tsx` (`npm run storybook` to see them), conventions in `docs/development/STORYBOOK.md` at the repository root. Design rules stay in `docs/design.md`.
+- Reuse an existing component or screen template (`UI/Templates`) rather than create an equivalent one.
+- A new base component, or a change of API or appearance, adds or updates its story in the same change.
+- A change to a user journey covered by `tools/e2e/` amends or adds its scenario (`docs/development/E2E_TESTING.md`).

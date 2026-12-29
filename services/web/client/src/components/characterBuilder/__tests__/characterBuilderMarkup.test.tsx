@@ -154,7 +154,7 @@ describe("character builder markup — FR-ruleset-character-builder (Accessibili
     expect(html).toContain('aria-label="Base de strength"');
     expect(html).toContain("Suggestion : 15");
     // The reset is a link under the field, not a button next to it.
-    expect(html).toContain(">Revenir à la suggestion</button>");
+    expect(html).toContain('><span class="truncate">Revenir à la suggestion</span></button>');
   });
 
   it("failure: a missing required choice is an error linked to its field, with an icon and a text", () => {
@@ -234,7 +234,7 @@ describe("character builder spells markup — FR-ruleset-character-builder (Spel
     expect(row).toContain("border-b border-border");
     expect(row).not.toMatch(/border-input|bg-gray-middle-light px-3/);
     expect(row.match(/rounded-full bg-gray-middle-light/g)).toHaveLength(2);
-    expect(html).toContain("Librairie communautaire</button>");
+    expect(html).toContain("Librairie communautaire</span></button>");
     expect(html).toContain("Ajouter à la main");
   });
 
@@ -257,7 +257,7 @@ describe("character builder spells markup — FR-ruleset-character-builder (Spel
     // The explanation is the accessible description (and tooltip), not a visible text below.
     expect(html).toMatch(/<span id="[^"]*-codex-unavailable" class="sr-only">La librairie communautaire/);
     // Same order as with the Codex: search first, then manual entry (the main action).
-    expect(html.indexOf("Librairie communautaire</button>")).toBeLessThan(html.indexOf("Ajouter à la main"));
+    expect(html.indexOf("Librairie communautaire</span></button>")).toBeLessThan(html.indexOf("Ajouter à la main"));
   });
 
   it("failure: without spell the field says so and warns about the count", () => {

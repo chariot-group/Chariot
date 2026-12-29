@@ -47,7 +47,7 @@ describe("EmailVerificationStep", () => {
     const html = render(withSentAt(new Date().toISOString()));
 
     expect(html).toContain(">sentTo<");
-    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>resendIn:\{&quot;seconds&quot;:(60|59)\}<\/button>/);
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*><span class="truncate">resendIn:\{&quot;seconds&quot;:(60|59)\}<\/span><\/button>/);
     expect(html).not.toContain("account-gate-email-cooldown");
     expect(html).not.toContain(">cooldown");
   });

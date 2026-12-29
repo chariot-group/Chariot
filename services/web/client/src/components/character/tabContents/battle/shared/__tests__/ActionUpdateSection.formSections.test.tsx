@@ -95,7 +95,7 @@ describe("ActionUpdateSection — expanded row form sections", () => {
 
   it("edge: the long-range control is a labelled text button under the range field (FR-character-action-dual-range)", () => {
     const html = render();
-    const button = html.match(/<button[^>]*>(?:(?!<\/button>)[\s\S])*addLongRange<\/button>/)?.[0];
+    const button = html.match(/<button[^>]*>(?:(?!<\/button>)[\s\S])*addLongRange(?:<\/span>)?<\/button>/)?.[0];
 
     expect(button).toBeDefined();
     expect(button).not.toContain("aria-label=");

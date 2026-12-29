@@ -12,6 +12,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog";
+import { useTranslations } from "next-intl";
 
 interface ConfirmDialogProps {
     /** The element that opens the dialog (e.g. a Button). */
@@ -20,9 +21,9 @@ interface ConfirmDialogProps {
     title: string;
     /** Confirmation message shown in the dialog body. */
     description: string;
-    /** Label for the confirm button. Defaults to "Confirm". */
+    /** Label for the confirm button. Defaults to the translated « Confirm ». */
     confirmLabel?: string;
-    /** Label for the cancel button. Defaults to "Cancel". */
+    /** Label for the cancel button. Defaults to the translated « Cancel ». */
     cancelLabel?: string;
     /** Visual variant of the confirm button. Defaults to "destructive". */
     confirmVariant?: React.ComponentProps<typeof Button>["variant"];
@@ -34,11 +35,12 @@ export function ConfirmDialog({
     children,
     title,
     description,
-    confirmLabel = "Confirm",
-    cancelLabel = "Cancel",
+    confirmLabel,
+    cancelLabel,
     confirmVariant = "destructive",
     onConfirm,
 }: ConfirmDialogProps) {
+  const tUi = useTranslations("ui");
     const [open, setOpen] = React.useState(false);
 
     const handleConfirm = () => {
@@ -57,14 +59,14 @@ export function ConfirmDialog({
                 <DialogFooter>
                     <DialogClose asChild>
                         <Button type="button" variant="secondary">
-                            {cancelLabel}
+                            {cancelLabel ?? tUi("cancel")}
                         </Button>
                     </DialogClose>
                     <Button
                         type="button"
                         variant={confirmVariant}
                         onClick={handleConfirm}>
-                        {confirmLabel}
+                        {confirmLabel ?? tUi("confirm")}
                     </Button>
                 </DialogFooter>
             </DialogContent>

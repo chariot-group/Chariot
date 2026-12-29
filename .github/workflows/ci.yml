@@ -60,6 +60,32 @@ jobs:
         working-directory: ./services/web/client
         run: npm run build
 
+  # Vérifie qu'aucune story n'est cassée (FR-frontend-design). Le build est jeté : Storybook n'est jamais déployé.
+  ci-storybook:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js for Storybook
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install dependencies for web
+        uses: ./.github/actions/npm-ci
+        with:
+          working-directory: services/web/client
+
+      - name: Build Storybook
+        working-directory: ./services/web/client
+        run: npm run build-storybook
+
   # Job CI pour le backend adventure
   ci-adventure:
     runs-on: ubuntu-latest

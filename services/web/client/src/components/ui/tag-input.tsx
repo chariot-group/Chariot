@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, KeyboardEvent } from "react";
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { menuItemClassName, menuSurfaceClassName } from "@/components/ui/menu-styles";
@@ -27,6 +28,7 @@ export function TagInput({
   "aria-invalid": ariaInvalid,
   "aria-describedby": ariaDescribedby,
 }: TagInputProps) {
+  const t = useTranslations("ui");
   const [inputValue, setInputValue] = useState("");
   const [isInputFocused, setIsInputFocused] = useState(false);
   const [isSuggestionsDismissed, setIsSuggestionsDismissed] = useState(false);
@@ -191,7 +193,7 @@ export function TagInput({
                       isCustom && "italic",
                     )}>
                     {option}
-                    {isCustom && <span className="mx-1">(custom)</span>}
+                    {isCustom && <span className="mx-1">{t("custom")}</span>}
                   </button>
                 );
               })}
@@ -212,7 +214,7 @@ export function TagInput({
                 type="button"
                 onClick={() => removeTag(index)}
                 className="hover:bg-blue/30 rounded-[8px] p-0.5 transition-colors cursor-pointer"
-                aria-label={`Remove ${tag}`}>
+                aria-label={t("removeTag", { tag })}>
                 <X size={14} />
               </button>
             </span>

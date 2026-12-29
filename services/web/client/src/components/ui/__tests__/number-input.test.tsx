@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   canReachRange,
   computeSteppedValue,
@@ -8,6 +8,8 @@ import {
   NumberInput,
 } from "@/components/ui/number-input";
 import { Input } from "@/components/ui/input";
+
+vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 
 const stepInput = (value: string, { step = "", min = "", max = "" } = {}) => ({ value, step, min, max });
 

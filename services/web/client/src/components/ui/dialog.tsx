@@ -7,6 +7,7 @@ import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { DialogPortalContainerProvider } from "@/components/ui/dialog-portal-container";
+import { useTranslations } from "next-intl";
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return (
@@ -66,6 +67,7 @@ function DialogContent({
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
 }) {
+  const tUi = useTranslations("ui");
   const [portalContainer, setPortalContainer] = React.useState<HTMLElement | null>(null);
 
   return (
@@ -86,7 +88,7 @@ function DialogContent({
               data-slot="dialog-close"
               className="ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 cursor-pointer rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4">
               <XIcon />
-              <span className="sr-only">Close</span>
+              <span className="sr-only">{tUi("close")}</span>
             </DialogPrimitive.Close>
           )}
         </DialogPortalContainerProvider>
@@ -113,6 +115,7 @@ function DialogFooter({
 }: React.ComponentProps<"div"> & {
   showCloseButton?: boolean;
 }) {
+  const tUi = useTranslations("ui");
   return (
     <div
       data-slot="dialog-footer"
@@ -121,7 +124,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close asChild>
-          <Button variant="secondary">Close</Button>
+          <Button variant="secondary">{tUi("close")}</Button>
         </DialogPrimitive.Close>
       )}
     </div>
