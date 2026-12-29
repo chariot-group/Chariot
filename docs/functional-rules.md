@@ -5834,7 +5834,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Corner radius: one radius for `default`, `sm` and their icon sizes (same as the Player / GM selector and the character sheet tabs) and a slightly rounder one for `lg` / `icon-lg` (the app's card radius); values owned by `buttonVariants` (`docs/design.md` section 2.4). No button may be pill-shaped or use another radius, except the documented joined groups: the character sheet tabs and the initiative tracker `previous | round | next` control (square inner segments, `docs/design.md` section 5.7).
 - Content is centered by default; `align="start"` left-aligns it when the layout requires it (sidebar lists, full-width rows).
 - An icon is optional and MUST be placed on the **left** of the label. The only trailing glyphs allowed are the disclosure chevron of a menu trigger and the forward arrow of a "next" action (e.g. tracker « Suivant »).
-- A label longer than the space available is cut with an ellipsis on one line (`docs/design.md` §6.4): a button never exceeds the width of its container and its text is never clipped mid-glyph. The full label stays in the DOM, so the accessible name is unchanged; icons are never truncated.
+- A label longer than the space available is cut with an ellipsis on one line (`docs/design.md` §6.4): a button never exceeds the width of its container and its text is never clipped mid-glyph. A button that opts into several lines (`whitespace-normal`, e.g. welcome action, builder suggestions) wraps its label instead of cutting it. The full label stays in the DOM, so the accessible name is unchanged; icons are never truncated.
 
 **Explicit mappings**:
 
@@ -5861,7 +5861,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Edge: `accent` with `tone="red"` uses `text-on-accent` like the other tones; `align="start"` left-aligns content; `lg` is rounder than the other sizes
 - Failure/guard: disabled buttons expose no hover style change; an inactive segmented option renders the secondary style
 - Sheet footer: « Exporter en PDF » has no local font size or weight (nominal); below `sm` the edit button shows « Modifier » with « Modifier le personnage » as accessible name, plain and split (edge)
-- Label truncation: a text label is rendered in a truncating element and the button is bounded by its container (nominal); several text parts stay one label next to an icon (edge); `asChild` adds no wrapper (guard)
+- Label truncation: a text label is rendered in a truncating element and the button is bounded by its container (nominal); several text parts stay one label next to an icon (edge); `asChild` adds no wrapper, and a `whitespace-normal` button keeps a wrapping label (guard)
 - Two-state controls: the Profile preferences use only switches (nominal); every `aria-pressed` button of the tracker toolbar, the damage « AUTO » bonus and the builder suggestions has a visible pressed style (edge); no toggle button uses a violet fill when pressed (guard)
 - Copy confirmation: keeps the secondary fill and text color (nominal); both labels are rendered in the same slot so the width is constant, and the button stays at full opacity while disabled and hovered (edge); never renders a green fill or icon (guard)
 

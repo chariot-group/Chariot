@@ -153,6 +153,9 @@ function Button({
     asChild?: boolean;
   }) {
   const Comp = asChild ? Slot : "button";
+  const classes = buttonVariants({ variant, tone, size, align, className });
+  // A consumer asking for several lines (`whitespace-normal`) keeps them: `truncate` would force one line.
+  const keepsChildren = asChild || /(?:^|\s)whitespace-normal(?:\s|$)/.test(classes);
 
   return (
     <Comp
@@ -160,9 +163,9 @@ function Button({
       data-variant={variant}
       data-tone={variant === "accent" ? tone : undefined}
       data-size={size}
-      className={buttonVariants({ variant, tone, size, align, className })}
+      className={classes}
       {...props}>
-      {asChild ? children : truncateTextRuns(children)}
+      {keepsChildren ? children : truncateTextRuns(children)}
     </Comp>
   );
 }

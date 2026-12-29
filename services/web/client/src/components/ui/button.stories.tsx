@@ -223,3 +223,13 @@ export const Segmented: Story = { render: () => <SegmentedSelector /> };
 export const PressedFilter: Story = { render: () => <PressedToggle /> };
 
 export const LongLabel: Story = { render: (args) => <LongButton {...args} /> };
+
+/** Several lines instead of an ellipsis, when the whole text matters (suggestion, welcome action). */
+export const Wrapping: Story = {
+  render: (args) => (
+    <LongButton
+      {...args}
+      className="h-auto min-h-9 whitespace-normal py-1.5"
+    />
+  ),
+};

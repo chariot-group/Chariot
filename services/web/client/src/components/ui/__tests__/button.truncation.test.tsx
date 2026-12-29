@@ -21,6 +21,12 @@ describe("Button label truncation (FR-frontend-button-system)", () => {
     expect(html).toContain('<svg aria-hidden="true"></svg><span class="truncate">Add 3 items</span>');
   });
 
+  it("leaves the label free to wrap when the button asks for several lines", () => {
+    const html = renderToStaticMarkup(<Button className="h-auto whitespace-normal">A long suggestion</Button>);
+    expect(html).not.toContain("<span");
+    expect(html).toContain(">A long suggestion</button>");
+  });
+
   it("does not wrap anything when rendering another element through asChild", () => {
     const html = renderToStaticMarkup(
       <Button asChild>
