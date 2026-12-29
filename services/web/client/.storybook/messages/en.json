@@ -182,6 +182,19 @@
         "loading": "Loading and scrolling",
         "menuApp": "Side menu of the app"
       }
-    }
+    },
+    "spaces": "Your spaces",
+    "playerSpace": "Player",
+    "gmSpace": "GM",
+    "newCharacter": "New character",
+    "npc": "NPC",
+    "joinSession": "Join a session",
+    "filter": "Prepared spells",
+    "castAtLevel": "Cast at level {level}",
+    "startCombat": "Start combat",
+    "startCombatTitle": "Missing initiatives",
+    "startCombatText": "Some combatants have no initiative. Start anyway?",
+    "deleteCharacterTitle": "Delete the character?",
+    "deleteCharacterText": "This cannot be undone."
   }
 }

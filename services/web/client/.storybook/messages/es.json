@@ -182,6 +182,19 @@
         "loading": "Carga y desplazamiento",
         "menuApp": "Menú lateral de la aplicación"
       }
-    }
+    },
+    "spaces": "Tus espacios",
+    "playerSpace": "Jugador",
+    "gmSpace": "DJ",
+    "newCharacter": "Nuevo personaje",
+    "npc": "PNJ",
+    "joinSession": "Unirse a una sesión",
+    "filter": "Conjuros preparados",
+    "castAtLevel": "Lanzar a nivel {level}",
+    "startCombat": "Iniciar combate",
+    "startCombatTitle": "Faltan iniciativas",
+    "startCombatText": "Algunos combatientes no tienen iniciativa. ¿Iniciar igualmente?",
+    "deleteCharacterTitle": "¿Eliminar el personaje?",
+    "deleteCharacterText": "Esta acción es definitiva."
   }
 }

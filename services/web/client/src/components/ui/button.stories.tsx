@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Plus } from "lucide-react";
+import * as React from "react";
+import { Loader2, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { Button, toggleButtonPressedClassName } from "@/components/ui/button";
 
 const VARIANTS = ["primary", "accent", "secondary", "destructive", "ghost", "link"] as const;
 const TONES = ["violet", "blue", "red", "pink", "yellow", "green"] as const;
@@ -22,16 +24,75 @@ function IconButtons(args: React.ComponentProps<typeof Button>) {
         <Plus />
         {t("add")}
       </Button>
-      <Button
-        {...args}
-        size="icon"
-        aria-label={t("add")}>
-        <Plus />
-      </Button>
+      {/* Icon-only buttons are mostly `secondary` or `ghost`, always with an accessible name. */}
+      {(["secondary", "ghost"] as const).map((variant) => (
+        <Button
+          key={variant}
+          {...args}
+          variant={variant}
+          size="icon"
+          aria-label={t("add")}>
+          <Plus />
+        </Button>
+      ))}
     </div>
   );
 }
-
+function LoadingButton(args: React.ComponentProps<typeof Button>) {
+  const t = useTranslations("common");
+  const [loading, setLoading] = React.useState(false);
+  return (
+    <Button
+      {...args}
+      disabled={loading}
+      aria-busy={loading}
+      onClick={() => {
+        setLoading(true);
+        window.setTimeout(() => setLoading(false), 2000);
+      }}>
+      {loading && (
+        <Loader2
+          className="animate-spin"
+          aria-hidden="true"
+        />
+      )}
+      {t("save")}
+    </Button>
+  );
+}
+function SegmentedSelector() {
+  const t = useTranslations("storybook");
+  const [space, setSpace] = React.useState<"playerSpace" | "gmSpace">("playerSpace");
+  return (
+    <div
+      className="flex gap-2"
+      role="group"
+      aria-label={t("spaces")}>
+      {(["playerSpace", "gmSpace"] as const).map((key) => (
+        <Button
+          key={key}
+          variant={space === key ? "primary" : "secondary"}
+          aria-pressed={space === key}
+          onClick={() => setSpace(key)}>
+          {t(key)}
+        </Button>
+      ))}
+    </div>
+  );
+}
+function PressedToggle() {
+  const t = useTranslations("storybook");
+  const [pressed, setPressed] = React.useState(true);
+  return (
+    <Button
+      variant="secondary"
+      aria-pressed={pressed}
+      className={cn(pressed && toggleButtonPressedClassName)}
+      onClick={() => setPressed(!pressed)}>
+      {t("filter")}
+    </Button>
+  );
+}
 function LongButton(args: React.ComponentProps<typeof Button>) {
   const t = useTranslations("storybook");
   return (
@@ -63,9 +124,14 @@ function LocalizedButtons(args: React.ComponentProps<typeof Button>) {
 }
 
 /**
- * Unified button system (FR-frontend-button-system, `docs/design.md` §5.1).
- * Use `accent` (violet) for the main action of a view, `primary` for a neutral strong action,
- * `secondary` for secondary actions, `destructive` for irreversible ones.
+ * Unified button system (FR-frontend-button-system, `docs/design.md` §5.1). Pick by role:
+ * - `primary` (white): main action of a screen, sheet footer, sidebar create buttons, active segmented option;
+ * - default (`accent`, violet): dialog validations, welcome and shop calls to action;
+ * - `accent` + `tone`: color-coded context (sheet tab, sidebar session action, combat turn controls);
+ * - `secondary`: cancel, export, back, inactive segmented option;
+ * - `ghost`, `link`, `destructive`, icon sizes: utility cases.
+ *
+ * Set layout classes only (`w-full`, `flex-1`), never fill, text color, hover, height or radius.
  */
 const meta = {
   title: "UI/Actions/Button",
@@ -118,6 +184,16 @@ export const Sizes: Story = {
           {size}
         </Button>
       ))}
+      {(["icon-sm", "icon", "icon-lg"] as const).map((size) => (
+        <Button
+          key={size}
+          {...args}
+          size={size}
+          variant="secondary"
+          aria-label={size}>
+          <Plus />
+        </Button>
+      ))}
     </div>
   ),
 };
@@ -139,5 +215,11 @@ export const Disabled: Story = {
     </div>
   ),
 };
+
+export const Loading: Story = { render: (args) => <LoadingButton {...args} /> };
+
+export const Segmented: Story = { render: () => <SegmentedSelector /> };
+
+export const PressedFilter: Story = { render: () => <PressedToggle /> };
 
 export const LongLabel: Story = { render: (args) => <LongButton {...args} /> };

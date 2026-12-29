@@ -1,64 +1,126 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import * as React from "react";
-import { Copy, Pencil, Trash2, UserPlus } from "lucide-react";
+import { BookOpen, ChevronDown, Copy, Trash2, User, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { SidebarCharacterKindBadge } from "@/components/layout/Sidebar/shared/SidebarCharacterKindBadge";
 import { SidebarItemWithActions } from "@/components/layout/Sidebar/shared/SidebarItemWithActions";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
-const ROWS = ["characterNameValue", "secondCharacter", "thirdCharacter"] as const;
+type Row = { id: number; name: string; npc: boolean };
 
-function AppMenu() {
+function AppMenu({ initialSpace = "player" }: { initialSpace?: "player" | "gm" }) {
   const t = useTranslations("storybook");
-  const [selected, setSelected] = React.useState<(typeof ROWS)[number]>(ROWS[0]);
-  const actions = [
-    { id: "edit" as const, label: t("edit"), icon: <Pencil />, onSelect: () => undefined },
-    { id: "duplicate" as const, label: t("duplicate"), icon: <Copy />, onSelect: () => undefined },
-    { id: "delete" as const, label: t("delete"), icon: <Trash2 />, onSelect: () => undefined, variant: "destructive" as const },
-  ];
+  const [space, setSpace] = React.useState(initialSpace);
+  const [rows, setRows] = React.useState<Row[]>(() => [
+    { id: 1, name: t("characterNameValue"), npc: false },
+    { id: 2, name: t("secondCharacter"), npc: false },
+    { id: 3, name: t("thirdCharacter"), npc: true },
+  ]);
+  const [selected, setSelected] = React.useState(1);
+  const nextId = () => Math.max(0, ...rows.map((row) => row.id)) + 1;
+  const isGm = space === "gm";
+
   return (
     <SidebarProvider>
       <Sidebar className="border-r border-frame text-white sm:bg-transparent">
-        <SidebarHeader className="px-3 py-4 text-lg font-semibold sm:bg-transparent">Chariot</SidebarHeader>
+        <SidebarHeader className="sm:bg-transparent">
+          {/* Space selector: segmented buttons, active = `primary`, inactive = `secondary`. */}
+          <div
+            className="flex gap-2"
+            role="group"
+            aria-label={t("spaces")}>
+            <button
+              type="button"
+              aria-pressed={!isGm}
+              onClick={() => setSpace("player")}
+              className={cn(buttonVariants({ variant: isGm ? "secondary" : "primary" }), "min-w-0 flex-1")}>
+              <User aria-hidden="true" />
+              <span className="truncate">{t("playerSpace")}</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={isGm}
+              onClick={() => setSpace("gm")}
+              className={cn(buttonVariants({ variant: isGm ? "primary" : "secondary" }), "min-w-0 flex-1")}>
+              <BookOpen aria-hidden="true" />
+              <span className="truncate">{t("gmSpace")}</span>
+              <ChevronDown
+                className="ml-auto size-3"
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        </SidebarHeader>
         <SidebarContent className="sm:bg-transparent">
           <nav
             aria-label={t("characters")}
             className="flex flex-col gap-3 px-3 py-4">
             <h2 className="text-lg text-white">{t("characters")}</h2>
             <Button
+              variant="primary"
               align="start"
-              className="w-full">
+              className="w-full"
+              onClick={() => setRows([...rows, { id: nextId(), name: t("newCharacter"), npc: false }])}>
               <UserPlus
                 aria-hidden="true"
                 className="size-5"
               />
               {t("createCharacter")}
             </Button>
-            {ROWS.map((key) => (
+            {rows.map((row) => (
               <SidebarItemWithActions
-                key={key}
-                actions={actions}
-                contextMenuLabel={t("moreActions", { name: t(key) })}
-                menuTitle={t(key)}
-                className={cn("rounded-[12px] transition-all duration-150", key === selected ? "bg-white/15" : "hover:bg-white/10")}>
+                key={row.id}
+                contextMenuLabel={t("moreActions", { name: row.name })}
+                className={cn(
+                  "rounded-[12px] transition-all duration-150",
+                  row.id === selected ? "bg-white/15 text-white" : "hover:bg-white/10",
+                )}
+                actions={[
+                  {
+                    id: "duplicate",
+                    label: t("duplicate"),
+                    icon: <Copy />,
+                    onSelect: () => setRows([...rows, { ...row, id: nextId() }]),
+                  },
+                  {
+                    id: "delete",
+                    label: t("delete"),
+                    icon: <Trash2 />,
+                    variant: "destructive",
+                    onSelect: () => setRows(rows.filter((other) => other.id !== row.id)),
+                  },
+                ]}>
                 <button
                   type="button"
-                  aria-current={key === selected ? "page" : undefined}
-                  onClick={() => setSelected(key)}
+                  aria-current={row.id === selected ? "page" : undefined}
+                  onClick={() => setSelected(row.id)}
                   className={cn(
-                    "flex min-w-0 flex-1 cursor-pointer items-center px-3 py-1.5 text-left text-sm",
-                    key === selected && "font-bold",
+                    "flex min-w-0 flex-1 cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-sm",
+                    row.id === selected && "font-bold",
                   )}>
-                  <span className="min-w-0 flex-1 truncate">{t(key)}</span>
+                  <span className="min-w-0 flex-1 truncate">{row.name}</span>
+                  {row.npc && (
+                    <SidebarCharacterKindBadge
+                      label={t("npc")}
+                      selected={row.id === selected}
+                    />
+                  )}
                 </button>
               </SidebarItemWithActions>
             ))}
           </nav>
         </SidebarContent>
         <SidebarFooter className="bg-card sm:bg-transparent">
-          <Button variant="secondary">{t("launchSession")}</Button>
+          {/* Session action: `accent`, size `lg`, tone by context (yellow: GM launches, green: player joins). */}
+          <Button
+            tone={isGm ? "yellow" : "green"}
+            size="lg"
+            className="w-full">
+            <span className="truncate">{t(isGm ? "launchSession" : "joinSession")}</span>
+          </Button>
         </SidebarFooter>
       </Sidebar>
       <main className="p-4">
@@ -69,8 +131,9 @@ function AppMenu() {
 }
 
 /**
- * App side menu: header, scrollable list and footer action. Rows are `SidebarItemWithActions` (selected row
- * in `bg-white/15`, « … » and right-click menus). Below the mobile breakpoint it opens as a `Sheet`.
+ * App side menu: space selector in the header, list with its create button (`primary`), session action in the
+ * footer. Rows are `SidebarItemWithActions` (selected row in `bg-white/15`, « … » and right-click menus, NPC
+ * badge). Below the mobile breakpoint it opens as a `Sheet`. Avatars, GM groups and archives are not shown here.
  */
 const meta = {
   title: "UI/Layout/Sidebar",
@@ -81,4 +144,5 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const App: Story = { render: () => <AppMenu /> };
+export const PlayerSpace: Story = { render: () => <AppMenu /> };
+export const GmSpace: Story = { render: () => <AppMenu initialSpace="gm" /> };

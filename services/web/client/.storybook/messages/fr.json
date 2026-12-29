@@ -182,6 +182,19 @@
         "loading": "Chargement et défilement",
         "menuApp": "Menu latéral de l’application"
       }
-    }
+    },
+    "spaces": "Vos espaces",
+    "playerSpace": "Joueur",
+    "gmSpace": "MJ",
+    "newCharacter": "Nouveau personnage",
+    "npc": "PNJ",
+    "joinSession": "Rejoindre une session",
+    "filter": "Sorts préparés",
+    "castAtLevel": "Lancer au niveau {level}",
+    "startCombat": "Lancer le combat",
+    "startCombatTitle": "Initiatives manquantes",
+    "startCombatText": "Certains combattants n’ont pas d’initiative. Lancer quand même ?",
+    "deleteCharacterTitle": "Supprimer le personnage ?",
+    "deleteCharacterText": "Cette action est définitive."
   }
 }
