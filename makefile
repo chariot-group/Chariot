@@ -1,5 +1,5 @@
 # Makefile principal pour gérer tous les microservices
-.PHONY: help up down restart logs ps clean build test test-watch test-cov test-e2e e2e e2e-install e2e-perf web-prod-local web-dev-local e2e-ui e2e-report deploy pull deploy-prod deploy-integ stripe-login stripe-listen stripe-trigger-checkout lint lint-status lint-adventure lint-gateway lint-session lint-payment lint-media lint-web lint-admin lint-fix lint-fix-adventure lint-fix-gateway lint-fix-session lint-fix-payment lint-fix-media lint-fix-web lint-fix-admin ruleset-import users-names-cleanup users-email-verification-reset
+.PHONY: help up down restart logs ps clean build test test-watch storybook test-cov test-e2e e2e e2e-install e2e-perf web-prod-local web-dev-local e2e-ui e2e-report deploy pull deploy-prod deploy-integ stripe-login stripe-listen stripe-trigger-checkout lint lint-status lint-adventure lint-gateway lint-session lint-payment lint-media lint-web lint-admin lint-fix lint-fix-adventure lint-fix-gateway lint-fix-session lint-fix-payment lint-fix-media lint-fix-web lint-fix-admin ruleset-import users-names-cleanup users-email-verification-reset
 
 # Configuration
 SERVICES_DIR := services
@@ -364,6 +364,10 @@ else
 	fi
 	@echo "$(GREEN)✓ Tests terminés$(NC)"
 endif
+
+storybook: ## Lance le catalogue de composants Storybook en local (http://localhost:6006, jamais déployé)
+	@echo "$(YELLOW)Démarrage de Storybook (outil local uniquement)...$(NC)"
+	@cd $(SERVICES_DIR)/web/client && npm run storybook
 
 test-watch: ## Lance les tests en mode watch (SERVICE requis)
 ifndef SERVICE
