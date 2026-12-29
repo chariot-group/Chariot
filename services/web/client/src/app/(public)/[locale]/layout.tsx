@@ -51,6 +51,8 @@ export default async function PublicLayout({
         {/* The language select is the app one: it reads the language names of the profile (FR-public-site). */}
         <NextIntlClientProvider
           messages={{
+            // Default labels of the base components (close, more info…).
+            ui: messages.ui,
             public: messages.public,
             ProfilePage: { languages: (messages.ProfilePage as { languages: unknown }).languages },
           }}>

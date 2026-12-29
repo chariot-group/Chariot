@@ -6,6 +6,7 @@ import { CircleHelp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useTranslations } from "next-intl";
 
 interface InfoTooltipProps {
   /** Contenu affiché dans le tooltip (desktop) et le popover (mobile/tablette). */
@@ -51,9 +52,10 @@ export function InfoTooltip({
   side = "top",
   align = "center",
   className,
-  moreInfoLabel = "Plus d'informations",
+  moreInfoLabel,
   helpPlacement = "inline",
 }: InfoTooltipProps) {
+  const tUi = useTranslations("ui");
   const isCorner = helpPlacement === "corner";
 
   return (
@@ -82,7 +84,7 @@ export function InfoTooltip({
                 ? "absolute -top-1.5 -right-1.5 z-10 size-5 bg-card ring-1 ring-white/20 shadow-sm"
                 : "size-4",
             )}
-            aria-label={moreInfoLabel}>
+            aria-label={moreInfoLabel ?? tUi("moreInfo")}>
             <CircleHelp
               className="size-3.5"
               aria-hidden="true"
