@@ -201,3 +201,10 @@ export const FormOpen: Story = { render: () => <FormDialog open /> };
 export const Scrolling: Story = { render: () => <ScrollingDialog /> };
 export const Submitting: Story = { render: () => <SubmittingDialog /> };
 export const Sectioned: Story = { render: () => <SectionedDialog /> };
+
+/** Phone width: pick another one with the viewport tool of the toolbar. */
+export const Mobile: Story = {
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+  parameters: { docs: { story: { inline: false, height: "640px" } } },
+  render: () => <FormDialog open />,
+};

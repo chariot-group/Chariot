@@ -39,3 +39,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const RowActions: Story = { render: () => <Row /> };
+
+/** Phone width: pick another one with the viewport tool of the toolbar. */
+export const Mobile: Story = {
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+  parameters: { docs: { story: { inline: false, height: "360px" } } },
+  render: () => <Row />,
+};

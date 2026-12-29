@@ -1,5 +1,9 @@
 /** Need (translation key) → catalog pages (`{folder}/{Component}`) that answer it. */
 export const NEEDS = {
+  foundations: [
+    ["color", ["Foundations/Colors"]],
+    ["textStyle", ["Foundations/Typography"]],
+  ],
   actions: [
     ["action", ["Actions/Button"]],
     ["remove", ["Actions/DeleteIconButton"]],

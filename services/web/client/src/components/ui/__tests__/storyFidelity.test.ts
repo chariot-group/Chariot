@@ -63,6 +63,13 @@ describe("stories stay faithful to the app", () => {
     expect(story).toContain("setServerError(true);\n        return;");
   });
 
+  it("shows tokens by name, never a copied value, and the phone layouts", () => {
+    expect(read("ui/colors-foundation.stories.tsx")).not.toMatch(/#[0-9a-fA-F]{3,8}\b|oklch|rgb\(/);
+    for (const name of ["sidebar", "context-menu", "dialog", "form-dialog-template"]) {
+      expect(read(`ui/${name}.stories.tsx`), name).toContain('viewport: { value: "mobile1"');
+    }
+  });
+
   it("keeps a way out in every dialog and blocks it only while saving", () => {
     const story = read("ui/dialog.stories.tsx");
     expect(story.match(/<DialogContent/g)!.length).toBeLessThanOrEqual(story.match(/t\("cancel"\)/g)!.length);

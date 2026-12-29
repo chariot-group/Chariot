@@ -158,7 +158,8 @@
         "fields": "Campos",
         "overlays": "Modales y menús",
         "content": "Contenido y diseño",
-        "screens": "Plantillas de pantalla"
+        "screens": "Plantillas de pantalla",
+        "foundations": "Fundamentos"
       },
       "needs": {
         "action": "Lanzar una acción",
@@ -186,7 +187,9 @@
         "result": "Anunciar un resultado",
         "empty": "Mostrar un estado vacío",
         "pageLoading": "Cargar una página",
-        "filtering": "Filtrar una lista"
+        "filtering": "Filtrar una lista",
+        "color": "Elegir un color",
+        "textStyle": "Dar estilo a texto o esquinas"
       }
     },
     "spaces": "Tus espacios",
@@ -223,6 +226,40 @@
       "error": "Error al guardar",
       "info": "Sesión en curso",
       "warning": "Conexión inestable"
+    },
+    "colors": {
+      "surfaces": {
+        "title": "Superficies",
+        "use": "De atrás hacia delante: fondo, tarjeta, campo, cursor."
+      },
+      "texts": {
+        "title": "Textos",
+        "use": "Texto, contraste máximo, secundario, violeta."
+      },
+      "actions": {
+        "title": "Acciones",
+        "use": "Violeta para fondos, rojo para destruir."
+      },
+      "domains": {
+        "title": "Dominios",
+        "use": "General azul, combate rojo, magia rosa, inventario amarillo, historial verde."
+      },
+      "lines": {
+        "title": "Líneas",
+        "use": "Borde discreto, marco estructural, campo, separador de barra."
+      }
+    },
+    "typography": {
+      "pageTitle": "Título de página",
+      "sectionTitle": "Título de sección",
+      "body": "Texto",
+      "label": "Etiqueta de campo",
+      "meta": "Información secundaria",
+      "hint": "Ayuda de campo",
+      "rows": "Filas",
+      "controls": "Campos y tarjetas",
+      "cards": "Tarjetas grandes",
+      "pills": "Píldoras"
     }
   }
 }

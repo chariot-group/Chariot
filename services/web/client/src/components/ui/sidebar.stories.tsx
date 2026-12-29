@@ -6,12 +6,19 @@ import { useTranslations } from "next-intl";
 import { SidebarCharacterKindBadge } from "@/components/layout/Sidebar/shared/SidebarCharacterKindBadge";
 import { SidebarItemWithActions } from "@/components/layout/Sidebar/shared/SidebarItemWithActions";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
 type Row = { id: number; name: string; npc: boolean };
 
-function AppMenu({ initialSpace = "player" }: { initialSpace?: "player" | "gm" }) {
+/** Opens the phone drawer on load, so the mobile story shows the menu itself. */
+function OpenDrawer() {
+  const { setOpenMobile } = useSidebar();
+  React.useEffect(() => setOpenMobile(true), [setOpenMobile]);
+  return null;
+}
+
+function AppMenu({ initialSpace = "player", drawerOpen }: { initialSpace?: "player" | "gm"; drawerOpen?: boolean }) {
   const t = useTranslations("storybook");
   const [space, setSpace] = React.useState(initialSpace);
   const [rows, setRows] = React.useState<Row[]>(() => [
@@ -25,6 +32,7 @@ function AppMenu({ initialSpace = "player" }: { initialSpace?: "player" | "gm" }
 
   return (
     <SidebarProvider>
+      {drawerOpen && <OpenDrawer />}
       <Sidebar className="border-r border-frame text-white sm:bg-transparent">
         <SidebarHeader className="sm:bg-transparent">
           {/* Space selector: segmented buttons, active = `primary`, inactive = `secondary`. */}
@@ -146,3 +154,10 @@ type Story = StoryObj<typeof meta>;
 
 export const PlayerSpace: Story = { render: () => <AppMenu /> };
 export const GmSpace: Story = { render: () => <AppMenu initialSpace="gm" /> };
+
+/** Phone width: pick another one with the viewport tool of the toolbar. */
+export const Mobile: Story = {
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+  parameters: { docs: { story: { inline: false, height: "640px" } } },
+  render: () => <AppMenu drawerOpen />,
+};

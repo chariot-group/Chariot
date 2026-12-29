@@ -158,7 +158,8 @@
         "fields": "Fields",
         "overlays": "Modals and menus",
         "content": "Content and layout",
-        "screens": "Screen templates"
+        "screens": "Screen templates",
+        "foundations": "Foundations"
       },
       "needs": {
         "action": "Trigger an action",
@@ -186,7 +187,9 @@
         "result": "Announce a result",
         "empty": "Show an empty state",
         "pageLoading": "Load a page",
-        "filtering": "Filter a list"
+        "filtering": "Filter a list",
+        "color": "Pick a color",
+        "textStyle": "Style a text or a corner"
       }
     },
     "spaces": "Your spaces",
@@ -223,6 +226,40 @@
       "error": "Saving failed",
       "info": "Session in progress",
       "warning": "Unstable connection"
+    },
+    "colors": {
+      "surfaces": {
+        "title": "Surfaces",
+        "use": "From back to front: page, card, field, hover."
+      },
+      "texts": {
+        "title": "Text",
+        "use": "Body, maximum contrast, secondary, violet."
+      },
+      "actions": {
+        "title": "Actions",
+        "use": "Violet for fills, red to destroy."
+      },
+      "domains": {
+        "title": "Domains",
+        "use": "General blue, battle red, magic pink, inventory yellow, history green."
+      },
+      "lines": {
+        "title": "Lines",
+        "use": "Subtle border, structural frame, field, action bar divider."
+      }
+    },
+    "typography": {
+      "pageTitle": "Page title",
+      "sectionTitle": "Section title",
+      "body": "Body text",
+      "label": "Field label",
+      "meta": "Meta information",
+      "hint": "Field hint",
+      "rows": "Rows",
+      "controls": "Fields and cards",
+      "cards": "Large cards",
+      "pills": "Pills"
     }
   }
 }

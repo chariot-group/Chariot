@@ -158,7 +158,8 @@
         "fields": "Champs",
         "overlays": "Modales et menus",
         "content": "Contenu et mise en page",
-        "screens": "Gabarits d’écran"
+        "screens": "Gabarits d’écran",
+        "foundations": "Fondations"
       },
       "needs": {
         "action": "Déclencher une action",
@@ -186,7 +187,9 @@
         "result": "Annoncer un résultat",
         "empty": "Afficher un état vide",
         "pageLoading": "Charger une page",
-        "filtering": "Filtrer une liste"
+        "filtering": "Filtrer une liste",
+        "color": "Choisir une couleur",
+        "textStyle": "Styler un texte ou un angle"
       }
     },
     "spaces": "Vos espaces",
@@ -223,6 +226,40 @@
       "error": "Échec de l’enregistrement",
       "info": "Session en cours",
       "warning": "Connexion instable"
+    },
+    "colors": {
+      "surfaces": {
+        "title": "Surfaces",
+        "use": "Du fond vers le survol : fond, carte, champ, survol."
+      },
+      "texts": {
+        "title": "Textes",
+        "use": "Texte courant, contraste maximal, texte secondaire, violet."
+      },
+      "actions": {
+        "title": "Actions",
+        "use": "Violet pour les fonds, rouge pour détruire."
+      },
+      "domains": {
+        "title": "Domaines",
+        "use": "Général bleu, combat rouge, magie rose, inventaire jaune, historique vert."
+      },
+      "lines": {
+        "title": "Traits",
+        "use": "Bordure discrète, cadre structurel, champ, séparateur de barre d’action."
+      }
+    },
+    "typography": {
+      "pageTitle": "Titre de page",
+      "sectionTitle": "Titre de section",
+      "body": "Texte courant",
+      "label": "Libellé de champ",
+      "meta": "Information secondaire",
+      "hint": "Aide d’un champ",
+      "rows": "Lignes",
+      "controls": "Champs et cartes",
+      "cards": "Grandes cartes",
+      "pills": "Pastilles"
     }
   }
 }
