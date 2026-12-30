@@ -146,6 +146,41 @@ setup() { setup_env; }
   [ "${lines[0]}" = "manifest=1" ]
 }
 
+@test "rollback without argument skips the broken version that a first rollback left behind" {
+  deploy_services gateway=aaaaaaa
+  deploy_services gateway=bbbbbbb
+  "$BIN_DIR/deploy.sh" rollback test
+  deploy_services gateway=ccccccc
+  run "$BIN_DIR/deploy.sh" rollback test
+  [ "$status" -eq 0 ]
+  run "$BIN_DIR/deploy.sh" status test
+  [ "$output" = "$(printf 'manifest=1\ngateway=aaaaaaa')" ]
+  # Manifest 1 replaced nothing: there is nothing further back.
+  run "$BIN_DIR/deploy.sh" rollback test
+  [ "$status" -eq 64 ]
+}
+
+@test "rollback without argument uses the number below for manifests that do not record the previous one" {
+  deploy_services gateway=aaaaaaa
+  deploy_services gateway=ccccccc
+  sed -i '/^# previous=/d' "$CHARIOT_DEPLOY_ROOT"/test/manifests/*
+  run "$BIN_DIR/deploy.sh" rollback test
+  [ "$status" -eq 0 ]
+  run "$BIN_DIR/deploy.sh" status test
+  [ "${lines[0]}" = "manifest=1" ]
+}
+
+@test "the manifest that current replaced is kept, however old" {
+  export DEPLOY_KEEP_MANIFESTS=2
+  deploy_services gateway=aaaaaaa
+  deploy_services gateway=bbbbbbb
+  "$BIN_DIR/deploy.sh" rollback test
+  deploy_services gateway=ccccccc
+  [ -e "$CHARIOT_DEPLOY_ROOT/test/manifests/1" ]
+  run "$BIN_DIR/deploy.sh" rollback test
+  [ "$status" -eq 0 ]
+}
+
 @test "rollback to an explicit manifest, then a new deployment gets the next number" {
   deploy_services gateway=aaaaaaa
   deploy_services gateway=ccccccc
@@ -276,4 +311,35 @@ setup() { setup_env; }
   [ ! -d "$CHARIOT_DEPLOY_ROOT/test/services/gateway/releases/aaaaaaa" ]
   [ -d "$CHARIOT_DEPLOY_ROOT/test/services/gateway/releases/ccccccc" ]
   [ -d "$CHARIOT_DEPLOY_ROOT/test/services/session/releases/bbbbbbb" ]
+}
+
+# --- old images -----------------------------------------------------------
+
+images() { printf '%s\n' "$@" >"$FAKE_STATE/images"; }
+
+@test "images of the releases that are no longer kept are removed, and nothing else" {
+  export DEPLOY_KEEP_MANIFESTS=2
+  deploy_services gateway=aaaaaaa session=bbbbbbb
+  deploy_services gateway=ccccccc
+  images example/gateway:aaaaaaa example/gateway:ccccccc example/gateway:ddddddd example/gateway:latest \
+    example/session:bbbbbbb example/other:aaaaaaa postgres:16
+  run deploy_services gateway=ddddddd
+  [ "$status" -eq 0 ]
+  [ "$(cat "$FAKE_STATE/images")" = "$(printf '%s\n' example/gateway:ccccccc example/gateway:ddddddd \
+    example/gateway:latest example/session:bbbbbbb example/other:aaaaaaa postgres:16)" ]
+}
+
+@test "an old image that docker refuses to remove does not fail the deployment" {
+  images example/gateway:aaaaaaa example/gateway:eeeeeee
+  FAKE_IMAGE_IN_USE="eeeeeee" run deploy_services gateway=aaaaaaa
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"could not remove old image example/gateway:eeeeeee"* ]]
+}
+
+@test "a failed deployment removes no image" {
+  deploy_services gateway=aaaaaaa
+  images example/gateway:aaaaaaa example/gateway:eeeeeee
+  FAKE_DOCKER_FAIL="ccccccc" run deploy_services gateway=ccccccc
+  [ "$status" -eq 1 ]
+  [ "$(wc -l <"$FAKE_STATE/images")" -eq 2 ]
 }

@@ -2,7 +2,7 @@ name: Deploy - Rollback
 
 # Manual rollback of an environment deployed by tools/deploy (#1661, A6).
 # - history: shows the manifests kept on the server (read-only, the default)
-# - rollback: goes back to a manifest, the one before current when `manifest` is empty
+# - rollback: goes back to a manifest, the one that current replaced when `manifest` is empty
 # - rollback-service: moves a single service to a kept release (combination never tested together)
 # The server is the source of truth: the GitHub environment history is not rewritten by a rollback.
 
@@ -27,7 +27,7 @@ on:
           - rollback
           - rollback-service
       manifest:
-        description: 'rollback: manifest number (empty = the one before current)'
+        description: 'rollback: manifest number (empty = the one that current replaced)'
         required: false
         default: ''
         type: string

@@ -26,6 +26,14 @@ setup_env() {
 # maintenance file), "run", "save", "restore". FAKE_CONFIGURE_FAIL and FAKE_OPEN_FAIL list tags; FAKE_SAVE_FAIL and
 # FAKE_RESTORE_FAIL are flags.
 version_of() { for v in ${FAKE_VERSIONS:-}; do [[ "${v%%:*}" == "$1" ]] && echo "${v#*:}"; done; return 0; }
+# Images on the server: "<repository>:<tag>" lines of $FAKE_STATE/images. FAKE_IMAGE_IN_USE lists tags docker keeps.
+if [[ "$1 $2" == "image ls" ]]; then sed -n "s|^${*: -1}:||p" "$FAKE_STATE/images" 2>/dev/null; exit 0; fi
+if [[ "$1 $2" == "image rm" ]]; then
+  [[ " ${FAKE_IMAGE_IN_USE:-} " == *" ${3##*:} "* ]] && exit 1
+  grep -vxF "$3" "$FAKE_STATE/images" >"$FAKE_STATE/images.new"
+  mv "$FAKE_STATE/images.new" "$FAKE_STATE/images"
+  exit 0
+fi
 if [[ "$1" == image ]]; then image="${*: -1}"; version_of "${image##*:}"; exit 0; fi
 if [[ "$1" == inspect ]]; then cat "$FAKE_STATE/container"; exit 0; fi
 action=""
@@ -37,7 +45,7 @@ for arg in "$@"; do
   prev="$arg"
 done
 service="$(basename "$(dirname "$(dirname "$dir")")")"
-[[ "$action" == config && "$*" == *--images* ]] && { echo "postgres:16"; echo "example/app:$CHARIOT_IMAGE_TAG"; exit 0; }
+[[ "$action" == config && "$*" == *--images* ]] && { echo "postgres:16"; echo "example/$service:$CHARIOT_IMAGE_TAG"; exit 0; }
 case "$action" in
 ps) [[ -f "$FAKE_STATE/container" ]] && echo cid; exit 0 ;;
 pull) [[ " ${FAKE_PULL_FAIL:-} " == *" $CHARIOT_IMAGE_TAG "* ]] && exit 1; exit 0 ;;

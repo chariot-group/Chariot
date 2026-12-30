@@ -20,9 +20,9 @@ Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environne
 - **Déploiement segmenté** : seuls les services dont le sha change, ou dont le déploiement est forcé, sont redémarrés.
 - **Contrôle préalable** : un compose invalide, ou une variable absente de `shared/<service>.env`, fait refuser tout le déploiement avant de toucher au moindre service.
 - **Rollback automatique** : si un service échoue au healthcheck (`docker compose up --wait`), tous les services touchés par le déploiement reviennent au manifeste précédent. Le manifeste courant ne change pas.
-- **Rollback manuel** : `rollback <env> [n]` revient au manifeste précédent (ou au numéro `n`). Revenir sur un seul service (`rollback-service … --force`) reste possible, avec un avertissement : la combinaison obtenue n'a jamais été testée.
+- **Rollback manuel** : `rollback <env> [n]` revient au manifeste que le courant a remplacé (ou au numéro `n`). Après un retour de 2 à 1 puis un déploiement 3, c'est donc 1, pas la version 2 abandonnée. Un manifeste écrit avant que cette information soit enregistrée revient au numéro juste en dessous. Revenir sur un seul service (`rollback-service … --force`) reste possible, avec un avertissement : la combinaison obtenue n'a jamais été testée.
 - **Verrou** : un seul déploiement à la fois par environnement (`flock`).
-- **Rétention** : les 10 derniers manifestes et les releases qu'ils référencent (`DEPLOY_KEEP_MANIFESTS`).
+- **Rétention** : les 10 derniers manifestes (`DEPLOY_KEEP_MANIFESTS`), celui que le courant a remplacé, et les releases et images qu'ils référencent. Après chaque déploiement réussi, les autres images au tag sha des services de l'environnement sont supprimées. Les images `latest`, tierces ou utilisées par un conteneur ne sont pas touchées.
 
 ## Arborescence serveur
 
@@ -48,7 +48,7 @@ Déploiement par SSH depuis la CI, avec releases par sha, manifestes d'environne
 | `deploy <env>` | Lit un bundle (tar) sur l'entrée standard et déploie les services qu'il contient. |
 | `status <env>` | Affiche le manifeste courant. |
 | `history <env>` | Liste les manifestes conservés, le courant marqué `*`. |
-| `rollback <env> [n]` | Revient au manifeste précédent ou au manifeste `n`. |
+| `rollback <env> [n]` | Revient au manifeste que le courant a remplacé, ou au manifeste `n`. |
 | `rollback <env> <n> --restore-database` | Idem en restaurant une base plus ancienne. Perd ce qui a été écrit depuis. Réservé à un administrateur, refusé par la clé CI. |
 | `rollback-service <env> <service> <sha> --force` | Ramène un seul service sur une release conservée. |
 | `init <env>` | Crée l'arborescence d'un environnement. Réservé à un administrateur, refusé par la clé CI. |
@@ -117,7 +117,7 @@ Workflow **Deploy - Rollback** (`.github/workflows/deploy-rollback.yml`), lancé
 | `action` | Effet |
 |---|---|
 | `history` (par défaut) | affiche les manifestes conservés, sans rien changer |
-| `rollback` | revient au manifeste `manifest`, ou à celui d'avant le courant si le champ est vide |
+| `rollback` | revient au manifeste `manifest`, ou à celui que le courant a remplacé si le champ est vide |
 | `rollback-service` | ramène `service` sur la release `sha` (doit être conservée sur le serveur), avec l'avertissement « jamais testé ensemble » |
 
 Il partage le verrou de concurrence du job `deploy` : un rollback n'interrompt jamais un déploiement. Le résumé du run affiche le résultat et l'historique après l'opération. L'historique des environnements GitHub n'est pas réécrit : le serveur fait foi.
@@ -179,7 +179,7 @@ Le `curl` passe par un compte humain : la clé CI n'accepte que `deploy-gate`.
 ## Règles pour les composes déployés
 
 Chaque `compose.integ.yml` et `compose.prod.yml` d'un service de `.github/services.yml` :
-- tire son image au tag `${CHARIOT_IMAGE_TAG:?…}` : le script le fixe au sha, et un lancement manuel sans ce tag échoue au lieu de prendre `:latest` ;
+- tire son image au tag `${CHARIOT_IMAGE_TAG:?…}` : le script le fixe au sha, et un lancement manuel sans ce tag échoue au lieu de prendre `:latest`. Dans le `makefile`, `up`, `restart`, `pull`, `rebuild`, `deploy` et `down-volumes` l'exigent en integ et prod ; `down`, `logs`, `ps` et les scripts de données s'en passent ;
 - a un `healthcheck`, sans quoi `--wait` ne vérifie que le démarrage du conteneur ;
 - ne monte pas de fichier de la release dans une base de données : le chemin change à chaque sha, donc la base serait recréée à chaque déploiement. Utiliser `configs` avec `content` (exemple : session, payment) ;
 - garde son `name:`, dont dépend le nom des volumes.

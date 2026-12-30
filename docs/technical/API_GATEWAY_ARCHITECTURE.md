@@ -120,11 +120,7 @@ Exposed on `/metrics`:
 # Development
 make up SERVICE=gateway ENV=dev
 
-# Integration
-make up SERVICE=gateway ENV=integ
-
-# Production
-make up SERVICE=gateway ENV=prod
+# Integration and production: deployed by the CI, see deployment.md
 
 # View logs
 make logs SERVICE=gateway

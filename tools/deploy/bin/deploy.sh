@@ -6,7 +6,8 @@
 #     .lock                          flock target, one deployment at a time per environment
 #     shared/<service>.env           secrets and settings, never part of a release
 #     services/<service>/releases/<sha>/compose.yml (+ files shipped with it)
-#     manifests/<n>                  full set of "service=sha" lines that ran together
+#     manifests/<n>                  full set of "service=sha" lines that ran together, with the number of the
+#                                    manifest it replaced ("# previous=<n>")
 #     current -> manifests/<n>       the manifest that runs now (source of truth)
 #     history.log                    audit trail
 #     migration.log                  docker output of the last database migration
@@ -20,7 +21,7 @@
 #                                            changes of its shared/<service>.env
 #   status <env>                             print the current manifest
 #   history <env>                            list the kept manifests, current one marked
-#   rollback <env> [n] [--restore-database]  switch back to manifest n (default: the one before current).
+#   rollback <env> [n] [--restore-database]  switch back to manifest n (default: the one that current replaced).
 #                                            --restore-database (admin only, not allowed by deploy-gate) is needed
 #                                            to go back to an older database version: what was written since is lost
 #   rollback-service <env> <service> <sha> --force
@@ -139,6 +140,18 @@ manifest_services() {
   local file="$1"
   [[ -n "$file" && -f "$file" ]] || return 0
   grep -E '^[a-z][a-z0-9-]*=' "$file" | cut -d= -f1 || true
+}
+
+# Number of the manifest that ran before this one. It is not always the number just below: after a rollback from
+# 2 to 1, manifest 3 replaces 1. Manifests written before this was recorded fall back to the number below.
+previous_number() {
+  local n="$1" recorded
+  recorded="$(grep -E '^# previous=[0-9]*$' "$ENV_DIR/manifests/$n" | head -n 1)" || true
+  if [[ -n "$recorded" ]]; then
+    echo "${recorded#*=}"
+  else
+    manifest_numbers | awk -v c="$n" '$1 < c' | tail -n 1
+  fi
 }
 
 # Validates "service=sha" lines (comments and blank lines allowed).
@@ -501,16 +514,37 @@ point_current_to() {
   mv -f "$ENV_DIR/current.tmp" "$ENV_DIR/current"
 }
 
-# Keeps the last $KEEP_MANIFESTS manifests (and current) and the releases they reference.
+# Removes the images of a service that no kept manifest references. $2 is its deployed release, which names the
+# image repository: one per service and environment, so the other environment of the server is never touched.
+# Only sha tags are removed. Never fails: docker refuses to remove an image in use, and a full disk is not a
+# reason to report a successful deployment as failed.
+prune_images() {
+  local service="$1" sha="$2" image repository tag
+  image="$(compose "$service" "$sha" config --images 2>/dev/null | grep -E ":$sha$" | head -n 1)" || true
+  [[ -n "$image" ]] || return 0
+  repository="${image%:*}"
+  while IFS= read -r tag; do
+    [[ "$tag" =~ $RE_SHA && -z "${referenced["$service@$tag"]:-}" ]] || continue
+    if "$DOCKER_BIN" image rm "$repository:$tag" >/dev/null 2>&1; then
+      log "removed old image $repository:$tag"
+    else
+      log "could not remove old image $repository:$tag"
+    fi
+  done < <("$DOCKER_BIN" image ls --format '{{.Tag}}' "$repository" 2>/dev/null)
+}
+
+# Keeps the last $KEEP_MANIFESTS manifests (with current and the one it replaced), and the releases and images
+# they reference.
 prune() {
-  local keep_from n cur file service sha dir i
+  local keep_from n cur previous file service sha dir i
   local -a all
   cur="$(current_number)"
+  previous="$(previous_number "$cur")"
   mapfile -t all < <(manifest_numbers)
   keep_from=$((${#all[@]} - KEEP_MANIFESTS))
   for ((i = 0; i < keep_from; i++)); do
     n="${all[$i]}"
-    [[ "$n" == "$cur" ]] && continue
+    [[ "$n" == "$cur" || "$n" == "$previous" ]] && continue
     rm -f "$ENV_DIR/manifests/$n"
   done
 
@@ -527,6 +561,9 @@ prune() {
     service="$(basename "$(dirname "$(dirname "$dir")")")"
     [[ -n "${referenced["$service@$sha"]:-}" ]] || rm -rf "$dir"
   done
+  for service in $(manifest_services "$(current_file)"); do
+    prune_images "$service" "$(manifest_sha "$(current_file)" "$service")"
+  done
 }
 
 # Runs the transition from current to manifest file $candidate and records the result.
@@ -535,7 +572,7 @@ commit_transition() {
   local candidate="$1" label="$2" from n rc=0
   from="$(current_file)"
   n="$(next_number)"
-  cp "$candidate" "$ENV_DIR/manifests/$n"
+  { echo "# previous=$(current_number)"; cat "$candidate"; } >"$ENV_DIR/manifests/$n"
   apply_transition "$from" "$ENV_DIR/manifests/$n" || rc=$?
   if [[ "$rc" == 0 ]]; then
     # Same services at the same shas: a new manifest would make "rollback" go back to the same state.
@@ -649,7 +686,7 @@ cmd_rollback() {
   cur="$(current_number)"
   [[ -n "$cur" ]] || die 64 "nothing deployed yet on $ENV_NAME"
   if [[ -z "$target" ]]; then
-    target="$(manifest_numbers | awk -v c="$cur" '$1 < c' | tail -n 1)"
+    target="$(previous_number "$cur")"
     [[ -n "$target" ]] || die 64 "no manifest before $cur"
   fi
   [[ "$target" =~ $RE_NUM ]] || die 64 "invalid manifest number: $target"
