@@ -1889,7 +1889,7 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - An invalid field (text, number, select, textarea) shows a visible error border, in addition to its error message
 - Every visible text and accessible name is translated (fr, en, es), calculator buttons and inputs included
 - Dialogs use the default dialog background, and `DialogFooter` keeps its own layout: the button order is the same in every dialog
-- Every confirmation dialog is one shared `ui` component, supporting a trigger or a controlled open state, a loading state that blocks closing, and confirmation with Enter
+- Every confirmation dialog is one shared `ui` component, supporting a trigger or a controlled open state, a loading state that blocks closing, and the Enter behavior of FR-sidebar-context-actions (Confirmation dialogs)
 - Destructive actions use the destructive button type, never a hand-styled red button
 - Field labels use the `Label` primitive without local typography
 - The `secondary` badge meets WCAG AA (4.5:1) in both themes
@@ -3671,7 +3671,8 @@ Each initiative tracker row carries:
 
 **Confirmation dialogs**:
 
-- **Enter** MUST confirm the primary/destructive action when focus is inside the dialog and no text input is focused.
+- The dialog opens with the focus on the confirm button, so that **Enter** confirms at once. When another button has the focus (Cancel, close), **Enter** MUST activate that button and MUST NOT confirm (decision 2026-12-30, #1709). A held Enter key MUST NOT confirm.
+- **Enter** MUST confirm the primary/destructive action when the focus is inside the dialog on no button and no text input.
 - **Escape** MUST cancel/close the dialog unless a blocking operation is in progress.
 - Applies to all sidebar-triggered delete confirmations and equivalent shared confirm dialog component.
 - **Focus after a menu action** (decision 2026-12-10, #1537): when an action of the context menu or of the overflow menu opens a dialog, closing the menu MUST NOT move focus back to the row: the dialog keeps its initial focus (e.g. the « Nom du personnage » field of Duplicate, so Enter creates the copy). Closing the menu without choosing an action still returns focus to the row (or the overflow trigger).
@@ -3697,7 +3698,7 @@ Each initiative tracker row carries:
 
 - Nominal: each entity type exposes expected actions via context menu.
 - Touch: overflow menu reveals actions and triggers the same handler as context menu.
-- Confirmation: Enter confirms, Escape cancels on delete dialogs.
+- Confirmation: Enter confirms on opening, Escape cancels on delete dialogs; with the focus on Cancel, Enter cancels (edge); a repeated Enter does nothing (guard).
 - Edge: move character excludes current group; delete redirects when viewing deleted entity.
 - Move — nominal: the target group is picked from a select (no text input rendered when closed or open).
 - Move — edge: with a single group in the campaign, « Déplacer » is still offered; creating « Nouveau groupe » from the dialog creates the group and moves the character into it.
