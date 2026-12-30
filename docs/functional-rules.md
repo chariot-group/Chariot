@@ -1891,7 +1891,7 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - Dialogs use the default dialog background, and `DialogFooter` keeps its own layout: the button order is the same in every dialog
 - Every confirmation dialog is one shared `ui` component, supporting a trigger or a controlled open state, a loading state that blocks closing, and the Enter behavior of FR-sidebar-context-actions (Confirmation dialogs)
 - Destructive actions use a destructive button type, never a hand-styled red button: the solid `destructive` one, or its quiet form (neutral at rest, red on hover) for a small dismiss cross set inside another control
-- A button gets its fill, height and radius from its variants and sizes, never from a local override (split buttons, which join two buttons, excepted); a recurring need becomes a variant of the primitive
+- A button gets its fill, height and radius from its variants and sizes, never from a local override (joined button groups, such as split buttons, excepted); a recurring need becomes a variant of the primitive
 - Field labels use the `Label` primitive without local typography
 - The `secondary` badge meets WCAG AA (4.5:1) in both themes
 - Autocomplete and tag fields expose the `combobox` role
@@ -4840,6 +4840,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 - Global form shortcuts that cancel create/edit on Escape MUST ignore Escape when a nested dialog (or equivalent modal layer) is open.
 - Escape on an open nested dialog MUST close that dialog only; the form remains in create/edit mode with unsaved changes preserved.
+- **Enter** follows the focus (decision 2026-12-30, #1709): the form-level Enter shortcut (save / create) MUST NOT run while a nested dialog is open, nor when the focus is on a button, link, tab, menu item or option, which keeps its own action. Checkboxes, switches and radios, which have no Enter action of their own, leave the shortcut active. The same applies to the profile edit form.
 - After the nested dialog is closed, a subsequent Escape MAY cancel/leave the form (existing create/edit shortcut behavior).
 - Behavior MUST remain keyboard-accessible and consistent with dialog focus trap conventions (FR-frontend-design).
 
