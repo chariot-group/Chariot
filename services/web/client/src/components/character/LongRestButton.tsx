@@ -170,7 +170,7 @@ export function LongRestButton({ character, onApplied, showLabel = false }: Long
                             <p className="text-sm text-muted-foreground sm:text-base">{t("noMechanicalEffect")}</p>
                         )}
                     </div>
-                    <DialogFooter className="flex-row justify-end gap-2">
+                    <DialogFooter>
                         <Button
                             type="button"
                             variant="secondary"

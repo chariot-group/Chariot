@@ -6,7 +6,6 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -63,7 +62,8 @@ export function ConcentrationSaveDialog({
 
         <p className="text-sm text-white/70">{t("saveDialogReminder", { dc: pendingCheck.dc })}</p>
 
-        <DialogFooter className="flex-col gap-2 sm:flex-col sm:items-stretch">
+        {/* A stacked list of choices rather than a DialogFooter: the same order on every screen size. */}
+        <div className="flex flex-col gap-2">
           <Button
             type="button"
             className="w-full"
@@ -86,7 +86,7 @@ export function ConcentrationSaveDialog({
               {t("later")}
             </Button>
           ) : null}
-        </DialogFooter>
+        </div>
       </DialogContent>
     </Dialog>
   );

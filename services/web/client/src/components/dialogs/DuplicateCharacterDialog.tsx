@@ -265,7 +265,7 @@ export function DuplicateCharacterDialog({
           )
         ) : null}
 
-        <DialogFooter className="flex-col gap-2 sm:flex-row">
+        <DialogFooter>
           <Button
             type="button"
             variant="secondary"

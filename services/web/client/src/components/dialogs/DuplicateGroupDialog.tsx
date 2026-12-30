@@ -125,7 +125,7 @@ export function DuplicateGroupDialog({
           </div>
         </div>
 
-        <DialogFooter className="flex-col gap-2 sm:flex-row">
+        <DialogFooter>
           <Button
             type="button"
             variant="secondary"

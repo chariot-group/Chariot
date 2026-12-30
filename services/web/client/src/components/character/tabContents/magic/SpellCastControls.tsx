@@ -141,7 +141,7 @@ export default function SpellCastControls({
               {tMagic("concentrationPromptDescription", { name: selectedSpell.name })}
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter className="gap-2 sm:gap-0">
+          <DialogFooter>
             <Button
               type="button"
               variant="secondary"

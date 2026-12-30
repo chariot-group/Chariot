@@ -161,7 +161,7 @@ export default function ProfileGdprActions() {
                 <DialogTitle>{t("deleteDialogTitle")}</DialogTitle>
                 <DialogDescription>{t("deleteDialogDescription")}</DialogDescription>
               </DialogHeader>
-              <DialogFooter className="flex-col sm:flex-row gap-2">
+              <DialogFooter>
                 <Button
                   type="button"
                   variant="secondary"

@@ -404,7 +404,7 @@ export function ShortRestButton({ player, isInSession, onApplied, showLabel = fa
                             </p>
                         )}
                     </div>
-                    <DialogFooter className="flex-row justify-end gap-2 shrink-0 border-t border-border pt-2">
+                    <DialogFooter className="shrink-0 border-t border-border pt-2">
                         <Button
                             type="button"
                             variant="secondary"

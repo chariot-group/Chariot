@@ -218,7 +218,7 @@ function InitiativeTrackerBulkVisibilityDialogContent({
         </Button>
       </div>
 
-      <DialogFooter className={cn("gap-2 sm:gap-2", DIALOG_SECTION_FOOTER_CLASS)}>
+      <DialogFooter className={DIALOG_SECTION_FOOTER_CLASS}>
         <Button
           type="button"
           variant="secondary"

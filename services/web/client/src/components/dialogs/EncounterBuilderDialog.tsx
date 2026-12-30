@@ -756,7 +756,7 @@ export function EncounterBuilderDialog({ children, onCreateGroup, onRefreshGroup
           </div>
 
           <DialogFooter
-            className={cn(DIALOG_SECTION_FOOTER_CLASS, "flex-row justify-between gap-2 sm:justify-between")}>
+            className={cn(DIALOG_SECTION_FOOTER_CLASS, "sm:justify-between")}>
             <Button
               type="button"
               variant="destructive"
@@ -764,7 +764,7 @@ export function EncounterBuilderDialog({ children, onCreateGroup, onRefreshGroup
               onClick={() => setConfirmCloseOpen(true)}>
               {tCommon("cancel")}
             </Button>
-            <div className="flex gap-2">
+            <div className="flex justify-end gap-2">
               <Button
                 type="button"
                 variant="secondary"
