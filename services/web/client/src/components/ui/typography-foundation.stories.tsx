@@ -54,8 +54,7 @@ function Shapes() {
 }
 
 /**
- * Text hierarchy and shapes. The app declares Inter Tight but does not apply it yet (ticket #1709): text shows in
- * the system font.
+ * Text hierarchy and shapes. The app font is Inter Tight, here as in the app.
  */
 const meta = { title: "UI/Foundations/Typography", tags: ["autodocs"] } satisfies Meta;
 
