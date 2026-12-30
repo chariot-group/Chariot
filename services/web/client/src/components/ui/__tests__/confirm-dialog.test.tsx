@@ -38,9 +38,11 @@ const render = (props: Partial<ConfirmDialogProps>) => {
   return renderToStaticMarkup(<ConfirmDialog title="Delete?" description="Gone" onConfirm={() => {}} {...props} />);
 };
 
-const enter = (inTextField = false) => ({
+/** `on` is the tag of the focused element: `closest` matches when the selector lists it. */
+const enter = (on = "div", repeat = false) => ({
   key: "Enter",
-  target: { closest: () => (inTextField ? {} : null) },
+  repeat,
+  target: { closest: (selector: string) => (selector.split(", ").includes(on) ? {} : null) },
   preventDefault: vi.fn(),
 });
 
@@ -66,12 +68,30 @@ describe("FR-frontend-design — shared confirmation dialog", () => {
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 
-  it("ignores Enter in a text field, and on a dialog with its own trigger", () => {
+  it("opens with the focus on the confirm button", () => {
+    render({ open: true });
+    const event = { preventDefault: vi.fn() };
+    const focus = vi.fn();
+    captured.buttons[1].ref.current = { focus };
+    captured.content!.onOpenAutoFocus(event);
+    expect(event.preventDefault).toHaveBeenCalled();
+    expect(focus).toHaveBeenCalled();
+  });
+
+  it.each(["button", "input", "textarea"])("leaves Enter to a focused %s", (tag) => {
     render({ open: true, onOpenChange, onConfirm });
-    captured.content!.onKeyDown(enter(true));
-    render({ onConfirm, children: <button /> });
-    captured.content!.onKeyDown(enter());
+    const event = enter(tag);
+    captured.content!.onKeyDown(event);
     expect(onConfirm).not.toHaveBeenCalled();
+    expect(event.preventDefault).not.toHaveBeenCalled();
+  });
+
+  it("swallows a held Enter, even on the confirm button", () => {
+    render({ open: true, onOpenChange, onConfirm });
+    const event = enter("button", true);
+    captured.content!.onKeyDown(event);
+    expect(onConfirm).not.toHaveBeenCalled();
+    expect(event.preventDefault).toHaveBeenCalled();
   });
 
   it("blocks Enter, closing and both buttons while loading", () => {

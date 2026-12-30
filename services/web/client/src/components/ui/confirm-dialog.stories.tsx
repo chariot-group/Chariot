@@ -56,8 +56,9 @@ function AsyncDeletion() {
  * Confirmation before an action that loses data or interrupts the user. One component, two modes:
  * - with a trigger as child, it closes at once: for an immediate action;
  * - controlled with `open` / `onOpenChange`, the caller closes it: for an action that calls the server (`isLoading`
- *   blocks closing). Enter confirms in this mode.
- * The confirm button is `destructive` unless `confirmVariant` says otherwise.
+ *   blocks closing).
+ * The confirm button is `destructive` unless `confirmVariant` says otherwise. It has the focus on opening, so Enter
+ * confirms; with the focus on another button, Enter activates that button.
  */
 const meta = { title: "UI/Overlays/ConfirmDialog", tags: ["autodocs"] } satisfies Meta;
 
