@@ -6,7 +6,7 @@ import { useQuickLinks } from "@/hooks/useQuickLinks";
 import { AddQuickLinkDialog } from "@/components/dialogs/AddQuickLinkDialog";
 import { getIconByName } from "@/lib/quickLinkIcons";
 import { isSharedQuickLink, splitQuickLinks } from "@/lib/quickLinkVisibility";
-import { ConfirmDialog } from "@/components/layout/Sidebar/shared/ConfirmDialog";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { SidebarItemWithActions } from "@/components/layout/Sidebar/shared/SidebarItemWithActions";
 import type { SidebarActionItem } from "@/components/layout/Sidebar/shared/sidebarActions.types";
 import { useState, useEffect, useMemo } from "react";

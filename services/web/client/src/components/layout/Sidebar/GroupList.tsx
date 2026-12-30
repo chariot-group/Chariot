@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { truncatedTextTooltipClassName } from "@/components/ui/truncated-text";
 import { SidebarItemWithActions } from "@/components/layout/Sidebar/shared/SidebarItemWithActions";
-import { ConfirmDialog } from "@/components/layout/Sidebar/shared/ConfirmDialog";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { deletePlayerCharacterWithCompanionChoice, syncReduxAfterPlayerDelete } from "@/lib/playerDeleteCompanions";
 import { localeFromPathname, resolveCampaignDeleteDestination } from "@/lib/campaignDeleteNavigation";
 import {
@@ -849,7 +849,7 @@ export default function GroupList({
         cancelLabel={t("cancel")}
         onConfirm={handleConfirmGroupLongRest}
         isLoading={isRestingGroup}
-        destructive={false}
+        confirmVariant="accent"
       />
 
       <ConfirmDialog

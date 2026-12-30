@@ -13,10 +13,11 @@ describe("stories stay faithful to the app", () => {
     expect(story).toContain('tone={isGm ? "yellow" : "green"}');
   });
 
-  it("shows both confirmation components while they coexist", () => {
+  it("shows the single confirmation component in both modes", () => {
     const story = read("ui/confirm-dialog.stories.tsx");
     expect(story).toContain('from "@/components/ui/confirm-dialog"');
-    expect(story).toContain('from "@/components/layout/Sidebar/shared/ConfirmDialog"');
+    expect(story).not.toContain("Sidebar/shared/ConfirmDialog");
+    expect(story).toContain("isLoading={deleting}");
   });
 
   it("never wires a sidebar action to nothing", () => {

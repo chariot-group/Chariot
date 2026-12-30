@@ -33,7 +33,7 @@ import { menuItemClassName, menuItemSelectedClassName } from "@/components/ui/me
 import * as React from "react";
 import { Campaign } from "@/types/campaign";
 import { SidebarItemWithActions } from "@/components/layout/Sidebar/shared/SidebarItemWithActions";
-import { ConfirmDialog } from "@/components/layout/Sidebar/shared/ConfirmDialog";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import type { SidebarActionItem } from "@/components/layout/Sidebar/shared/sidebarActions.types";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { truncatedTextTooltipClassName, useIsTextTruncated } from "@/components/ui/truncated-text";
