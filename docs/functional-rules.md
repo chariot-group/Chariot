@@ -1890,7 +1890,7 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - Every visible text and accessible name is translated (fr, en, es), calculator buttons and inputs included
 - Dialogs use the default dialog background, and `DialogFooter` keeps its own layout: the button order is the same in every dialog
 - Every confirmation dialog is one shared `ui` component, supporting a trigger or a controlled open state, a loading state that blocks closing, and the Enter behavior of FR-sidebar-context-actions (Confirmation dialogs)
-- Destructive actions use the destructive button type, never a hand-styled red button
+- Destructive actions use a destructive button type, never a hand-styled red button: the solid `destructive` one, or its quiet form (neutral at rest, red on hover) for a small dismiss cross set inside another control
 - A button gets its fill, height and radius from its variants and sizes, never from a local override (split buttons, which join two buttons, excepted); a recurring need becomes a variant of the primitive
 - Field labels use the `Label` primitive without local typography
 - The `secondary` badge meets WCAG AA (4.5:1) in both themes

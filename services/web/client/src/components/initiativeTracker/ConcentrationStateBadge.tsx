@@ -129,7 +129,8 @@ export function ConcentrationStateBadge({
         <Button
           type="button"
           size="icon-sm"
-          variant="destructive"
+          variant="destructive-quiet"
+          shape="pill"
           className="size-5 shrink-0"
           aria-label={dropLabel}
           onClick={(event) => {

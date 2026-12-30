@@ -22,6 +22,8 @@ const buttonVariantsBase = cva(
         secondary:
           "border border-input bg-gray-middle-light text-white hover:bg-gray disabled:hover:bg-gray-middle-light",
         destructive: "bg-destructive-fill text-on-destructive hover:bg-destructive-fill-hover disabled:hover:bg-destructive-fill",
+        /** Small dismiss cross set inside another control: red only on hover. */
+        "destructive-quiet": "text-inherit/70 hover:bg-red/15 hover:text-red disabled:hover:bg-transparent disabled:hover:text-inherit/70",
         ghost: "hover:bg-white/10 hover:text-white disabled:hover:bg-transparent disabled:hover:text-inherit",
         link: "underline-offset-4 hover:text-primary-light hover:underline disabled:hover:text-inherit disabled:hover:no-underline",
       },

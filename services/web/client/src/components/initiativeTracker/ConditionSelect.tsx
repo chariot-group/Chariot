@@ -683,8 +683,9 @@ export function ConditionSelect({
                   {activeConcentration ? (
                     <Button
                       type="button"
-                      variant="destructive"
+                      variant="destructive-quiet"
                       size="icon-sm"
+                      shape="pill"
                       aria-label={concentration.dropLabel}
                       onClick={() => concentration.onSetConcentration(null)}>
                       <X className="size-3.5" aria-hidden="true" />

@@ -213,7 +213,7 @@ Main types:
 
 Hover tokens (`--{tone}-hover`, `--primary-hover`) live in `globals.css` (`color-mix` with white), so a palette change stays a one-file edit. Every hover has a `disabled:hover:` reset.
 
-Utility types (minority): `ghost` (transparent, `hover:bg-white/10`), `link`, `destructive`, icon-only sizes.
+Utility types (minority): `ghost` (transparent, `hover:bg-white/10`), `link`, `destructive`, `destructive-quiet` (small dismiss cross inside another control, e.g. end of concentration: inherits the surrounding color, red on hover), icon-only sizes.
 
 Sizes:
 

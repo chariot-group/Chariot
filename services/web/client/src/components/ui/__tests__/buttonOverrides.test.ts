@@ -17,8 +17,14 @@ describe("FR-frontend-design — buttons take their look from variants", () => {
     "character/tabContents/magic/CodexSpellSearchDialog.tsx",
   ])("nominal: %s uses the destructive variant, with no red styled by hand", (file) => {
     const source = read(file);
-    expect(source).toContain('"destructive"');
+    expect(source).toMatch(/"destructive(-quiet)?"/);
     expect(source).not.toMatch(/hover:(bg|text)-(red|destructive)/);
+  });
+
+  it("edge: the quiet destructive cross has no fill at rest and turns red on hover", () => {
+    const classes = buttonVariants({ variant: "destructive-quiet" }).split(" ");
+    expect(classes).toContain("hover:text-red");
+    expect(classes.some((name) => name.startsWith("bg-"))).toBe(false);
   });
 
   it("edge: a wrapping button grows with its label instead of truncating it", () => {
