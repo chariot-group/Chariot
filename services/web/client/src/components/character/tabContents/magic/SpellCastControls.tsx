@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { DisabledTrigger } from "@/components/ui/disabled-trigger";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -82,7 +83,6 @@ export default function SpellCastControls({
 
   const baseLevel = selectedSpell?.level ?? -1;
   const upcastLevels = selectedSpell ? getUpcastSlotLevels(spellcasting, baseLevel) : [];
-  const compactSingleButton = "h-8 gap-1.5 px-3 has-[>svg]:px-2.5 text-sm rounded-[15px]";
   const cantripCastLabel = `${tMagic("castSpell")} ∞`;
 
   useEffect(() => {
@@ -133,14 +133,14 @@ export default function SpellCastControls({
       <Dialog
         open={concentrationPromptOpen}
         onOpenChange={setConcentrationPromptOpen}>
-        <DialogContent className="sm:max-w-md rounded-[15px] bg-card">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>{tMagic("concentrationPromptTitle")}</DialogTitle>
             <DialogDescription>
               {tMagic("concentrationPromptDescription", { name: selectedSpell.name })}
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter className="gap-2 sm:gap-0">
+          <DialogFooter>
             <Button
               type="button"
               variant="secondary"
@@ -289,8 +289,7 @@ export default function SpellCastControls({
           <Button
             type="button"
             variant="secondary"
-            size="default"
-            className={compactSingleButton}
+            size="sm"
             aria-label={tMagic("castSpellNpcInnateAria", { name: selectedSpell.name })}
             onClick={triggerLightCastFeedback}>
             {showLightCastFeedback ? (
@@ -312,9 +311,8 @@ export default function SpellCastControls({
       <Button
         type="button"
         variant="secondary"
-        size="default"
+        size="sm"
         disabled={noUsesLeft || busy}
-        className={compactSingleButton}
         aria-busy={busy}
         aria-label={tMagic("castSpellNpcInnateAria", { name: selectedSpell.name })}
         onClick={() => void castInnateLimited()}>
@@ -338,7 +336,7 @@ export default function SpellCastControls({
           {noUsesLeft ? (
             <Tooltip>
               <TooltipTrigger asChild>
-                <span className="inline-flex">{innateButton}</span>
+                <DisabledTrigger label={tMagic("castSpell")}>{innateButton}</DisabledTrigger>
               </TooltipTrigger>
               <TooltipContent side="top">{innateTooltip}</TooltipContent>
             </Tooltip>
@@ -352,13 +350,12 @@ export default function SpellCastControls({
   }
 
   if (blockedBecauseNotPrepared) {
-    const compactBlocked = "h-8 gap-1.5 px-3 has-[>svg]:px-2.5 text-sm rounded-[15px]";
     const blockedBtn = (
       <Button
         type="button"
         variant="secondary"
         disabled
-        className={compactBlocked}
+        size="sm"
         aria-label={tMagic("spellCastNotPreparedAria")}>
         {tMagic("castSpell")}
       </Button>
@@ -371,7 +368,7 @@ export default function SpellCastControls({
         aria-label={tMagic("spellCastRegion")}>
         <Tooltip>
           <TooltipTrigger asChild>
-            <span className="inline-flex">{blockedBtn}</span>
+            <DisabledTrigger label={tMagic("spellCastNotPreparedAria")}>{blockedBtn}</DisabledTrigger>
           </TooltipTrigger>
           <TooltipContent side="top">{tMagic("spellNotPreparedTooltip")}</TooltipContent>
         </Tooltip>
@@ -390,8 +387,7 @@ export default function SpellCastControls({
         <Button
           type="button"
           variant="secondary"
-          size="default"
-          className={compactSingleButton}
+          size="sm"
           aria-label={tMagic("castSpellAtLevelAria", { level: 0, name: selectedSpell.name })}
           onClick={triggerLightCastFeedback}>
           {showLightCastFeedback ? (
@@ -411,9 +407,8 @@ export default function SpellCastControls({
   const allUpcastExhausted =
     upcastLevels.length > 0 && upcastLevels.every((l) => !hasAvailableSpellSlot(spellcasting, l));
 
-  const mainRounded = showUpcastTrigger ? "rounded-l-[15px] rounded-r-none" : "rounded-[15px]";
-  const chevronRounded = "rounded-r-[15px] rounded-l-none";
-  const compactBtn = "h-8 gap-1.5 px-3 has-[>svg]:px-2.5 text-sm";
+  /* Joined to the upcast chevron: the inner corners are squared. */
+  const mainRounded = showUpcastTrigger ? "rounded-r-none" : undefined;
 
   const slotTooltip = tMagic("spellSlotExhaustedTooltip");
   const baseSlotCount = getRemainingSpellSlots(spellcasting, baseLevel);
@@ -422,9 +417,9 @@ export default function SpellCastControls({
     <Button
       type="button"
       variant="secondary"
-      size="default"
+      size="sm"
       disabled={noSlotForBase || busy}
-      className={cn(compactBtn, mainRounded)}
+      className={mainRounded}
       aria-busy={busy}
       aria-label={
         noSlotForBase
@@ -449,8 +444,8 @@ export default function SpellCastControls({
     <Button
       type="button"
       variant="secondary"
-      size="default"
-      className={cn(compactBtn, "border", chevronRounded, "px-2.5")}
+      size="sm"
+      className="rounded-l-none px-2.5"
       disabled={chevronDisabled}
       aria-label={tMagic("spellCastMoreOptionsAria")}>
       <ChevronDown
@@ -471,7 +466,7 @@ export default function SpellCastControls({
           {noSlotForBase ? (
             <Tooltip>
               <TooltipTrigger asChild>
-                <span className="inline-flex">{mainButton}</span>
+                <DisabledTrigger label={tMagic("castSpell")}>{mainButton}</DisabledTrigger>
               </TooltipTrigger>
               <TooltipContent side="top">{slotTooltip}</TooltipContent>
             </Tooltip>
@@ -485,9 +480,9 @@ export default function SpellCastControls({
                 {allUpcastExhausted && !busy ? (
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <span className="inline-flex">
+                      <DisabledTrigger label={tMagic("spellCastMoreOptionsAria")}>
                         <DropdownMenuTrigger asChild>{chevronButton}</DropdownMenuTrigger>
-                      </span>
+                      </DisabledTrigger>
                     </TooltipTrigger>
                     <TooltipContent side="top">{slotTooltip}</TooltipContent>
                   </Tooltip>

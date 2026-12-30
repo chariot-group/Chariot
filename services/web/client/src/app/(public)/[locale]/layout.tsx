@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter_Tight } from "next/font/google";
+import { interTight } from "@/lib/fonts";
 import "./public.css";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
@@ -11,11 +11,6 @@ import { PostHogProvider } from "@/components/public/analytics/PostHogProvider";
 import { PostHogPageView } from "@/components/public/analytics/PostHogPageView";
 import { ConsentBanner } from "@/components/public/analytics/ConsentBanner";
 import ReferralCodeCapture from "@/components/ReferralCodeCapture";
-
-const interTight = Inter_Tight({
-  variable: "--font-inter-tight",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = getSharedMetadata();
 

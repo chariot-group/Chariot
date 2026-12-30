@@ -66,7 +66,7 @@ export default function ProfileNewsletterSwitch() {
       />
       <Label
         htmlFor="profile-newsletter-switch"
-        className="text-sm font-medium cursor-pointer">
+        className="cursor-pointer">
         {t("switchLabel")}
       </Label>
       <NewsletterUnsubscribeDialog

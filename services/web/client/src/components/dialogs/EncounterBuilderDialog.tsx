@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Info, Loader2, Minus, Plus, RotateCw } from "lucide-react";
 import { BuilderBreadcrumb } from "@/components/characterBuilder/BuilderBreadcrumb";
 import { OPTION_CARD_BASE_CLASS, optionCardStateClass } from "@/components/characterBuilder/fields/optionCardState";
-import { ConfirmDialog } from "@/components/layout/Sidebar/shared/ConfirmDialog";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import {
@@ -756,7 +756,7 @@ export function EncounterBuilderDialog({ children, onCreateGroup, onRefreshGroup
           </div>
 
           <DialogFooter
-            className={cn(DIALOG_SECTION_FOOTER_CLASS, "flex-row justify-between gap-2 sm:justify-between")}>
+            className={cn(DIALOG_SECTION_FOOTER_CLASS, "sm:justify-between")}>
             <Button
               type="button"
               variant="destructive"
@@ -764,7 +764,7 @@ export function EncounterBuilderDialog({ children, onCreateGroup, onRefreshGroup
               onClick={() => setConfirmCloseOpen(true)}>
               {tCommon("cancel")}
             </Button>
-            <div className="flex gap-2">
+            <div className="flex justify-end gap-2">
               <Button
                 type="button"
                 variant="secondary"
@@ -805,7 +805,6 @@ export function EncounterBuilderDialog({ children, onCreateGroup, onRefreshGroup
         description={t("closeConfirmDescription")}
         confirmLabel={t("closeConfirmAction")}
         cancelLabel={t("closeConfirmCancel")}
-        destructive
         onConfirm={handleConfirmClose}
       />
     </>

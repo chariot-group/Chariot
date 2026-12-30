@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ConfirmDialog } from "@/components/layout/Sidebar/shared/ConfirmDialog";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { truncateForToast } from "@/lib/truncateForSidebarMenuLabel";
 
 export interface UnlinkNpcConfirmDialogProps {
@@ -43,7 +43,6 @@ export function UnlinkNpcConfirmDialog({
       cancelLabel={t("cancel")}
       onConfirm={onConfirm}
       isLoading={isLoading}
-      destructive={false}
       confirmVariant="primary"
     />
   );

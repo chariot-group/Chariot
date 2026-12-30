@@ -202,7 +202,7 @@ export function LevelUpEditButton({
       <Dialog
         open={confirmDelete}
         onOpenChange={setConfirmDelete}>
-        <DialogContent className={cn("rounded-[15px] bg-card sm:max-w-sm")}>
+        <DialogContent className="sm:max-w-sm">
           <DialogHeader>
             <DialogTitle>{tLevelUp("deleteConfirm.title", { level: level })}</DialogTitle>
             <DialogDescription>{tLevelUp("deleteConfirm.description")}</DialogDescription>

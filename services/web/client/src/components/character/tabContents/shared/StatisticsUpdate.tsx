@@ -489,8 +489,8 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                       onConstraintResult={({ wasClamped, source }) =>
                         handleCurrentHpConstraintResult({ wasClamped, source })
                       }
-                      triggerLabel={`${tEdit("currentHP")} quick calculator`}
-                      inputLabel={`${tEdit("currentHP")} value`}
+                      triggerLabel={tEdit("quickCalculatorFor", { field: tEdit("currentHP") })}
+                      inputLabel={tEdit("quickCalculatorValue", { field: tEdit("currentHP") })}
                       tooltipPlaceholder={tEdit("quickNumberPlaceholder")}
                       inputProps={{
                         id: "health-current",
@@ -527,8 +527,8 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                       onConstraintResult={({ wasClamped, source }) =>
                         handleMaxHpConstraintResult({ wasClamped, source })
                       }
-                      triggerLabel={`${tEdit("maxHP")} quick calculator`}
-                      inputLabel={`${tEdit("maxHP")} value`}
+                      triggerLabel={tEdit("quickCalculatorFor", { field: tEdit("maxHP") })}
+                      inputLabel={tEdit("quickCalculatorValue", { field: tEdit("maxHP") })}
                       tooltipPlaceholder={tEdit("quickNumberPlaceholder")}
                       inputProps={{
                         id: "health-max",
@@ -562,8 +562,8 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                       min={fieldBounds("tempHitPoints").min}
                       onValueChange={(nextValue) => field.onChange(nextValue)}
                       onApply={(nextValue) => field.onChange(nextValue)}
-                      triggerLabel={`${tEdit("tempHP")} quick calculator`}
-                      inputLabel={`${tEdit("tempHP")} value`}
+                      triggerLabel={tEdit("quickCalculatorFor", { field: tEdit("tempHP") })}
+                      inputLabel={tEdit("quickCalculatorValue", { field: tEdit("tempHP") })}
                       tooltipPlaceholder={tEdit("quickNumberPlaceholder")}
                       inputProps={{
                         id: "health-temp",
@@ -752,8 +752,8 @@ export default function StatisticsUpdate({ accentColor, form, className }: Stati
                               onConstraintResult={(payload) =>
                                 handleHitDiceRemainingConstraintResult(index, dicePoolCeiling, payload)
                               }
-                              triggerLabel={`${t("hitDiceRemaining")} quick calculator`}
-                              inputLabel={`${t("hitDiceRemaining")} value`}
+                              triggerLabel={tEdit("quickCalculatorFor", { field: t("hitDiceRemaining") })}
+                              inputLabel={tEdit("quickCalculatorValue", { field: t("hitDiceRemaining") })}
                               tooltipPlaceholder={tEdit("quickNumberPlaceholder")}
                               inputProps={{
                                 id: `class-${index}-hit-dice-left`,

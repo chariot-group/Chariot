@@ -3,6 +3,7 @@
 import type { MouseEvent, KeyboardEvent } from "react";
 import { Check, Circle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DisabledTrigger } from "@/components/ui/disabled-trigger";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 export interface SpellPreparedPillProps {
@@ -101,7 +102,11 @@ export default function SpellPreparedPill({
     return (
       <Tooltip>
         <TooltipTrigger asChild>
-          <span className="inline-flex shrink-0">{button}</span>
+          <DisabledTrigger
+            label={isPrepared ? ariaPrepared : ariaUnprepared}
+            className="shrink-0 rounded-full">
+            {button}
+          </DisabledTrigger>
         </TooltipTrigger>
         <TooltipContent side="top">
           <p>{prepareBlockedTooltip}</p>

@@ -1076,16 +1076,13 @@ export default function CodexSpellSearchDialog({
                   <>
                     <Button
                       type="button"
-                      variant="secondary"
-                      size="icon-sm"
+                      variant={isCurrentSpellQueued ? "destructive" : "secondary"}
+                      size="sm"
                       onClick={handleToggleQueueSelection}
                       disabled={spellActionsDisabled}
                       aria-pressed={isCurrentSpellQueued}
                       aria-label={isCurrentSpellQueued ? tDialog("removeFromSelection") : tDialog("selectThisSpell")}
-                      className={cn(
-                        "shrink-0 sm:size-auto sm:h-8 sm:px-3",
-                        isCurrentSpellQueued && "border-destructive/50 text-destructive hover:bg-destructive/5",
-                      )}>
+                      className="shrink-0">
                       {isCurrentSpellQueued ? (
                         <ListMinus
                           className="size-4"

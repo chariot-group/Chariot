@@ -181,7 +181,8 @@ export function FeaturesSection({ initialIndex = 0 }: { initialIndex?: number })
                 data-testid="features-autoplay-toggle"
                 onClick={autoplay.togglePaused}
                 aria-label={autoplay.isPaused ? t("autoplayPlay") : t("autoplayPause")}
-                className="shrink-0 rounded-full">
+                shape="pill"
+                className="shrink-0">
                 {autoplay.isPaused ? (
                   <Play
                     className="size-4"

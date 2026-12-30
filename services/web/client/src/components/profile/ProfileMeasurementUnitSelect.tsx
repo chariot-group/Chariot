@@ -25,8 +25,7 @@ export default function ProfileMeasurementUnitSelect({ value, onValueChange, dis
   return (
     <div className="flex flex-col gap-2 w-full min-w-0">
       <Label
-        htmlFor="profile-measurement-unit-select"
-        className="text-sm font-medium">
+        htmlFor="profile-measurement-unit-select">
         {t("measurementUnitPreference")}
       </Label>
       <Select

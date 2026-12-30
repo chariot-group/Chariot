@@ -55,7 +55,7 @@ export default function SkillsEditCard({ form, accentColor, className }: SkillsE
           <Label
             htmlFor="enable-half-proficiency"
             onClick={() => setEnableHalfProficiency((prev) => !prev)}
-            className="cursor-pointer text-sm text-card-foreground">
+            className="cursor-pointer">
             {t("enableHalfProficiency")}
           </Label>
           <CharacterFieldHelp
@@ -73,7 +73,7 @@ export default function SkillsEditCard({ form, accentColor, className }: SkillsE
           <Label
             htmlFor="enable-expertise"
             onClick={() => setEnableExpertise((prev) => !prev)}
-            className="cursor-pointer text-sm text-card-foreground">
+            className="cursor-pointer">
             {t("enableExpertise")}
           </Label>
           <CharacterFieldHelp

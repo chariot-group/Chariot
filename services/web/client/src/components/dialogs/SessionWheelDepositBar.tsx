@@ -148,9 +148,9 @@ export function SessionWheelDepositBar({
                 onConfirm={onRemoveAll}>
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="destructive"
                   size="sm"
-                  className="shrink-0 text-destructive hover:bg-destructive/15 hover:text-destructive">
+                  className="shrink-0">
                   {t("removeAllButton", { count: myDeposited })}
                 </Button>
               </ConfirmDialog>

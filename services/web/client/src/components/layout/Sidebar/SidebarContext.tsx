@@ -19,7 +19,7 @@ import { CreateGroupDialog } from "@/components/dialogs/CreateGroupDialog";
 import { EncounterBuilderButton } from "@/components/dialogs/EncounterBuilderButton";
 import GmSessionPlayersSidebarSection from "@/components/layout/Sidebar/GmSessionPlayersSidebarSection";
 import { SidebarItemWithActions } from "@/components/layout/Sidebar/shared/SidebarItemWithActions";
-import { ConfirmDialog } from "@/components/layout/Sidebar/shared/ConfirmDialog";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import type { SidebarActionItem } from "@/components/layout/Sidebar/shared/sidebarActions.types";
 import { selectIsSessionLaunched } from "@/store/slices/sessionSlice";
 import { cn } from "@/lib/utils";

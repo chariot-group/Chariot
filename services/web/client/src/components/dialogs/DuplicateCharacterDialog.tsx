@@ -2,6 +2,7 @@
 
 /** @see FR-character-duplicate, FR-player-companion-choice */
 
+import { RADIO_INPUT_CLASS } from "@/components/ui/radio";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -32,7 +33,7 @@ export function buildDuplicateName(
 }
 
 const companionChoiceRowClass =
-  "flex w-full min-w-0 cursor-pointer items-start gap-2 rounded-md py-1.5 text-left has-[:focus-visible]:outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50";
+  "flex w-full min-w-0 cursor-pointer items-start gap-2 rounded-md py-1.5 text-left has-[:focus-visible]:outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50";
 
 interface DuplicateCharacterDialogProps {
   character: { firstname: string; lastname?: string } | null;
@@ -140,7 +141,7 @@ export function DuplicateCharacterDialog({
       onOpenChange={(next) => {
         if (!next && !isCreating) onOpenChange(false);
       }}>
-      <DialogContent className="sm:max-w-md rounded-[15px] bg-card">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("duplicateCharacterDialogTitle")}</DialogTitle>
           <DialogDescription>
@@ -210,7 +211,7 @@ export function DuplicateCharacterDialog({
                   <input
                     type="radio"
                     name="duplicate-companion-mode"
-                    className="mt-0.5 size-4 shrink-0 accent-primary"
+                    className={cn(RADIO_INPUT_CLASS, "mt-0.5")}
                     checked={companionMode === "playerOnly"}
                     onChange={() => setCompanionMode("playerOnly")}
                     aria-label={t("duplicatePlayerOnlyAria")}
@@ -227,7 +228,7 @@ export function DuplicateCharacterDialog({
                   <input
                     type="radio"
                     name="duplicate-companion-mode"
-                    className="mt-0.5 size-4 shrink-0 accent-primary"
+                    className={cn(RADIO_INPUT_CLASS, "mt-0.5")}
                     checked={companionMode === "copyCompanions"}
                     onChange={() => setCompanionMode("copyCompanions")}
                     aria-label={t("duplicatePlayerAndCompanionsAria")}
@@ -245,7 +246,7 @@ export function DuplicateCharacterDialog({
                   <input
                     type="radio"
                     name="duplicate-companion-mode"
-                    className="mt-0.5 size-4 shrink-0 accent-primary"
+                    className={cn(RADIO_INPUT_CLASS, "mt-0.5")}
                     checked={companionMode === "moveCompanions"}
                     disabled={moveCompanionsDisabled}
                     onChange={() => setCompanionMode("moveCompanions")}
@@ -265,7 +266,7 @@ export function DuplicateCharacterDialog({
           )
         ) : null}
 
-        <DialogFooter className="flex-col gap-2 sm:flex-row">
+        <DialogFooter>
           <Button
             type="button"
             variant="secondary"

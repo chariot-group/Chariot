@@ -177,6 +177,10 @@ A compact Tailwind scale is used most frequently:
 
 ## 4. Typography and Sizing
 
+The app font is Inter Tight, loaded once by `lib/fonts.ts` and exposed through the `--font-sans` token.
+
+An invalid field shows the `destructive` border on `aria-invalid`, in addition to its error message.
+
 ## 4.1 Observed Text Hierarchy
 
 - Page titles: `text-xl` to `text-3xl`
@@ -209,7 +213,7 @@ Main types:
 
 Hover tokens (`--{tone}-hover`, `--primary-hover`) live in `globals.css` (`color-mix` with white), so a palette change stays a one-file edit. Every hover has a `disabled:hover:` reset.
 
-Utility types (minority): `ghost` (transparent, `hover:bg-white/10`), `link`, `destructive`, icon-only sizes.
+Utility types (minority): `ghost` (transparent, `hover:bg-white/10`), `link`, `destructive`, `destructive-quiet` (small dismiss cross inside another control, e.g. end of concentration: inherits the surrounding color, red on hover), `overlay` (icon button over an image, white in both themes), icon-only sizes.
 
 Sizes:
 
@@ -219,6 +223,9 @@ Height, radius, label and icon size of each size are defined in `buttonVariants`
 - `default`: create character, dialog and sheet footers
 - `sm`: dense toolbars and rows
 - `icon` / `icon-sm` / `icon-lg`: square, matching the height and radius of the text size
+- `multiline`: grows with a label that wraps (welcome call to action)
+
+`shape="pill"` rounds a button fully, next to pill controls (features autoplay toggle). Screens never override a button's fill, height or radius locally (split buttons excepted).
 
 Content and alignment:
 
@@ -229,6 +236,7 @@ Content and alignment:
 Toggles (`aria-pressed`), never a violet fill:
 
 - Segmented selector (one option among a few: Player / GM, attack ability suggestion, codex preview language): active = `primary`, inactive = `secondary`
+- Segmented tabs of dialogs (session community library, concentration spell) share `segmentedTabsListClassName` / `segmentedTabsTriggerClassName` (`ui/tabs.tsx`): same active `primary` look
 - Segmented selector also covers one-answer suggestion chips (character builder suggestions): the chosen chip is `primary`
 - On/off filter toggle (Action / Bonus action / Reaction priority, prepared spells edit mode, tracker selection modes, « AUTO » ability bonus of a damage line): `secondary` + `toggleButtonPressedClassName` when pressed (`border-frame bg-white/15 font-semibold text-white`)
 - A pressed state is always visible: a button with `aria-pressed` never looks the same pressed and not pressed
@@ -557,6 +565,7 @@ To reduce regressions, prefer existing project primitives that already embed acc
 - `components/ui/dialog.tsx`
 - `components/ui/select.tsx`
 - `components/ui/input.tsx`
+- `components/ui/disabled-trigger.tsx` (around any disabled button that carries an explanation: keyboard focus and tooltip)
 
 If custom behavior is required, match the same accessibility level as these primitives.
 

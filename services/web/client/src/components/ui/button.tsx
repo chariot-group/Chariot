@@ -22,6 +22,10 @@ const buttonVariantsBase = cva(
         secondary:
           "border border-input bg-gray-middle-light text-white hover:bg-gray disabled:hover:bg-gray-middle-light",
         destructive: "bg-destructive-fill text-on-destructive hover:bg-destructive-fill-hover disabled:hover:bg-destructive-fill",
+        /** Small dismiss cross set inside another control: red only on hover. */
+        "destructive-quiet": "text-inherit/70 hover:bg-red/15 hover:text-red disabled:hover:bg-transparent disabled:hover:text-inherit/70",
+        /** Icon button laid over an image: stays white in both themes. */
+        overlay: "text-static-white hover:bg-static-white/20 hover:text-static-white",
         ghost: "hover:bg-white/10 hover:text-white disabled:hover:bg-transparent disabled:hover:text-inherit",
         link: "underline-offset-4 hover:text-primary-light hover:underline disabled:hover:text-inherit disabled:hover:no-underline",
       },
@@ -40,6 +44,12 @@ const buttonVariantsBase = cva(
         icon: "size-9",
         "icon-sm": "size-8",
         "icon-lg": "size-12 rounded-[15px] [&_svg:not([class*='size-'])]:size-6",
+        /** Grows with a label that wraps. */
+        multiline: "h-auto min-h-11 whitespace-normal px-4 py-2.5 text-sm",
+      },
+      shape: {
+        default: "",
+        pill: "rounded-full",
       },
       align: {
         center: "justify-center text-center",
@@ -144,6 +154,7 @@ function Button({
   variant = "accent",
   tone = "violet",
   size = "default",
+  shape,
   align = "center",
   asChild = false,
   children,
@@ -153,7 +164,7 @@ function Button({
     asChild?: boolean;
   }) {
   const Comp = asChild ? Slot : "button";
-  const classes = buttonVariants({ variant, tone, size, align, className });
+  const classes = buttonVariants({ variant, tone, size, shape, align, className });
   // A consumer asking for several lines (`whitespace-normal`) keeps them: `truncate` would force one line.
   const keepsChildren = asChild || /(?:^|\s)whitespace-normal(?:\s|$)/.test(classes);
 

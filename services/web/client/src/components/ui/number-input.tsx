@@ -88,7 +88,7 @@ export function computeSteppedValue(
  */
 export const inputFrameClassName = cn(
   "flex h-9 w-full min-w-0 items-center gap-1.5 overflow-hidden rounded-[15px] bg-gray-middle-light px-3 text-base shadow-xs transition-[color,box-shadow] md:text-sm",
-  "focus-within:border has-[input[aria-invalid=true]]:border-destructive",
+  "focus-within:border has-[input[aria-invalid=true]]:border has-[input[aria-invalid=true]]:border-destructive",
   "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
 );
 

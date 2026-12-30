@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Play, XCircle } from "lucide-react";
+import { DisabledTrigger } from "@/components/ui/disabled-trigger";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -142,7 +143,9 @@ export function InitiativeTrackerTurnControls({
           className={cn(TURN_NAVIGATION_GROUP_CLASS, "sm:justify-self-center")}>
           <Tooltip>
             <TooltipTrigger asChild>
-              <span className="inline-flex">
+              <DisabledTrigger
+                disabled={!canGoPrevious}
+                label={labels.previous}>
                 <Button
                   type="button"
                   variant="secondary"
@@ -156,7 +159,7 @@ export function InitiativeTrackerTurnControls({
                   />
                   <span className="sr-only sm:not-sr-only">{labels.previous}</span>
                 </Button>
-              </span>
+              </DisabledTrigger>
             </TooltipTrigger>
             <TooltipContent className="max-w-xs text-center">{previousHint}</TooltipContent>
           </Tooltip>
@@ -231,9 +234,9 @@ export function InitiativeTrackerTurnControls({
               onConfirm={onCancelCombat}>
               <Button
                 type="button"
-                variant="secondary"
+                variant="destructive"
                 aria-label={labels.cancelCombat}
-                className="min-w-[4.5rem] border-red/50 bg-transparent text-red hover:bg-red/15 sm:min-w-0">
+                className="min-w-[4.5rem] sm:min-w-0">
                 <XCircle
                   className="size-4 sm:hidden"
                   aria-hidden="true"

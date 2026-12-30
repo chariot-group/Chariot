@@ -85,7 +85,7 @@ export default function NewsletterUnsubscribeDialog({ open, onOpenChange, onConf
       onOpenChange={(next) => {
         if (!isSubmitting) onOpenChange(next);
       }}>
-      <DialogContent className={`${DIALOG_SECTIONED_CONTENT_CLASS} sm:max-w-md bg-card`}>
+      <DialogContent className={`${DIALOG_SECTIONED_CONTENT_CLASS} sm:max-w-md`}>
         <DialogHeader className={DIALOG_SECTION_HEADER_CLASS}>
           <DialogTitle className={DIALOG_SECTION_TITLE_CLASS}>{t("unsubscribeTitle")}</DialogTitle>
         </DialogHeader>
@@ -117,7 +117,7 @@ export default function NewsletterUnsubscribeDialog({ open, onOpenChange, onConf
                   />
                   <Label
                     htmlFor={checkboxId}
-                    className="text-sm font-normal cursor-pointer">
+                    className="cursor-pointer">
                     {t(`reasons.${reason}`)}
                   </Label>
                 </div>
@@ -126,8 +126,7 @@ export default function NewsletterUnsubscribeDialog({ open, onOpenChange, onConf
             {otherChecked && (
               <div className="flex flex-col gap-2 pl-6">
                 <Label
-                  htmlFor={otherFieldId}
-                  className="text-sm">
+                  htmlFor={otherFieldId}>
                   {t("otherLabel")}
                 </Label>
                 <Textarea

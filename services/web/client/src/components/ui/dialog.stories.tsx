@@ -24,7 +24,7 @@ function FormDialog({ open }: { open?: boolean }) {
       <DialogTrigger asChild>
         <Button variant="secondary">{t("open")}</Button>
       </DialogTrigger>
-      <DialogContent className="rounded-[15px] bg-card sm:max-w-md">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("duplicateTitle")}</DialogTitle>
           <DialogDescription>{t("duplicateText")}</DialogDescription>
@@ -149,7 +149,7 @@ function SubmittingDialog() {
       <DialogTrigger asChild>
         <Button variant="secondary">{t("open")}</Button>
       </DialogTrigger>
-      <DialogContent className="rounded-[15px] bg-card sm:max-w-md">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("duplicateTitle")}</DialogTitle>
           <DialogDescription>{t("duplicateText")}</DialogDescription>
@@ -188,7 +188,7 @@ function SubmittingDialog() {
 
 /**
  * Modal window, always with a title and a way out. Two layouts exist: the compact form dialog (e.g.
- * duplication; screens use either `bg-card` or the default background, not unified yet) and the sectioned
+ * duplication) and the sectioned
  * dialog (`dialog-sections.ts`: header and footer split from the body by the layout line).
  */
 const meta = { title: "UI/Overlays/Dialog", tags: ["autodocs"], parameters: { docs: { story: { inline: false, height: "420px" } } } } satisfies Meta;

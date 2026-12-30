@@ -1,3 +1,4 @@
+import { DisabledTrigger } from "@/components/ui/disabled-trigger";
 import { Accordion } from "@/components/ui/accordion";
 import { Loader2, Moon, Clock } from "lucide-react";
 import ListCard from "@/components/character/tabContents/shared/listCard/ListCard";
@@ -210,7 +211,9 @@ const AbilitiesSection = ({
                   {atLimit && !useBusy ? (
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <span className="inline-flex w-full sm:w-auto sm:justify-end">
+                        <DisabledTrigger
+                          label={t("abilityUseAria", { name: ability.name, current: remaining, max })}
+                          className="w-full sm:w-auto sm:justify-end">
                           <Button
                             type="button"
                             variant="secondary"
@@ -220,7 +223,7 @@ const AbilitiesSection = ({
                             aria-label={`${t("abilityUseAria", { name: ability.name, current: remaining, max })}. ${t("abilityUseLimitReached")}`}>
                             {t("abilityUse")}
                           </Button>
-                        </span>
+                        </DisabledTrigger>
                       </TooltipTrigger>
                       <TooltipContent>{t("abilityUseLimitReached")}</TooltipContent>
                     </Tooltip>

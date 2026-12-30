@@ -48,7 +48,7 @@ export default function ProfileShowBothUnitsSwitch() {
       />
       <Label
         htmlFor="show-both-units"
-        className="text-sm font-medium cursor-pointer">
+        className="cursor-pointer">
         {t("showBothUnits")}
       </Label>
       <InfoTooltip

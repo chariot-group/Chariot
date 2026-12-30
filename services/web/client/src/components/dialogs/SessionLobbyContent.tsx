@@ -374,9 +374,8 @@ function SessionLobbyCopyActions({
       <div className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
         <Button
           variant="secondary"
-          size="sm"
           className={cn(
-            "h-8 w-full min-w-0 px-3 transition-colors sm:h-9",
+            "w-full min-w-0 px-3 transition-colors",
             codeCopyState === "success" && copySuccessButtonClassName,
           )}
           aria-label={t("sessionCode.copyAriaLabel")}
@@ -397,7 +396,7 @@ function SessionLobbyCopyActions({
               size="icon"
               aria-label={t("sessionCode.copyLinkAriaLabel")}
               className={cn(
-                "h-8 w-8 shrink-0 transition-colors sm:h-9 sm:w-9",
+                "shrink-0 transition-colors",
                 linkCopyState === "success" && copySuccessButtonClassName,
               )}
               disabled={linkCopyState !== "idle"}
@@ -419,7 +418,7 @@ function SessionLobbyCopyActions({
         variant="secondary"
         size="sm"
         className={cn(
-          "h-8 w-auto shrink-0 px-3 transition-colors",
+          "w-auto shrink-0 px-3 transition-colors",
           codeCopyState === "success" && copySuccessButtonClassName,
         )}
         aria-label={t("sessionCode.copyAriaLabel")}

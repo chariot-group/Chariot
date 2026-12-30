@@ -12,7 +12,7 @@ describe("FR-character-long-rest — sidebar group menu and counter flags", () =
   it("nominal: active groups expose the group long rest with a non-destructive confirmation", () => {
     expect(groupList).toContain('id: "longRest"');
     expect(groupList).toContain("items.push(longRestAction)");
-    expect(groupList).toContain("destructive={false}");
+    expect(groupList).toContain('confirmVariant="accent"');
     expect(groupList).toContain("onConfirm={handleConfirmGroupLongRest}");
   });
 

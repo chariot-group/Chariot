@@ -5,6 +5,7 @@ import { SquarePen, X, Save, FileDown } from "lucide-react";
 import { Player, NPC } from "@/types/character";
 import { useTranslations } from "next-intl";
 import EditCharacterLabel from "@/components/character/EditCharacterLabel";
+import { DisabledTrigger } from "@/components/ui/disabled-trigger";
 import { Tabs } from "@/components/ui/tabs";
 import React, { useEffect, useMemo, useState } from "react";
 import CharacterTabs, { CharacterTab, tabsForCharacterSheet } from "@/components/character/CharacterTabs";
@@ -22,6 +23,7 @@ import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { InfoTooltip } from "@/components/ui/info-tooltip";
 import {
   isEnterWithModifiers,
+  isEnterOwnedElsewhere,
   isEnterWithoutModifiers,
   isModalOverlayOpen,
   isTypingInInputElement,
@@ -411,7 +413,7 @@ export default function CharacterDetailView({
       }
 
       if (!isEditing || !isEnterWithoutModifiers(event) || isTypingInInputElement(event.target)) return;
-      if (!hasPendingChanges) return;
+      if (!hasPendingChanges || isEnterOwnedElsewhere(event.target)) return;
 
       event.preventDefault();
       event.stopPropagation();
@@ -438,7 +440,6 @@ export default function CharacterDetailView({
         setIsExportPdfDialogOpen(true);
       }}
       disabled={isNpcPdfExportDisabled}
-      tabIndex={0}
       className={cn(
         "max-w-full min-w-0",
         FOOTER_ACTION_FILL_INNER_CLASS,
@@ -459,9 +460,11 @@ export default function CharacterDetailView({
       helpPlacement="corner"
       className={cn("max-w-full min-w-0", FOOTER_ACTION_FILL_INNER_CLASS)}
       moreInfoLabel={t("pdfExport.npcComingSoon")}>
-      <span className={cn("inline-flex max-w-full min-w-0 cursor-not-allowed", FOOTER_ACTION_FILL_INNER_CLASS)}>
+      <DisabledTrigger
+        label={t("pdfExport.npcComingSoonAria")}
+        className={cn("max-w-full min-w-0", FOOTER_ACTION_FILL_INNER_CLASS)}>
         {exportPdfButton}
-      </span>
+      </DisabledTrigger>
     </InfoTooltip>
   ) : (
     exportPdfButton

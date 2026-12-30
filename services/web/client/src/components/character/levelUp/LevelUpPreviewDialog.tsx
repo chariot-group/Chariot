@@ -259,7 +259,7 @@ export function LevelUpPreviewDialog({
       open={open}
       onOpenChange={(next) => !applying && onOpenChange(next)}>
       <DialogContent
-        className="flex max-h-[85dvh] flex-col rounded-[15px] bg-card sm:max-w-lg"
+        className="flex max-h-[85dvh] flex-col sm:max-w-lg"
         onCloseAutoFocus={(event) => {
           if (returnFocusRef?.current) {
             event.preventDefault();

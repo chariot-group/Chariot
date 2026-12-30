@@ -35,7 +35,7 @@ import CharacterService from "@/services/CharacterService";
 import { Character, NPC } from "@/types/character";
 import { isPlayer } from "@/utils/global.utils";
 import { SidebarItemWithActions } from "@/components/layout/Sidebar/shared/SidebarItemWithActions";
-import { ConfirmDialog } from "@/components/layout/Sidebar/shared/ConfirmDialog";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { UnlinkNpcConfirmDialog } from "@/components/layout/Sidebar/shared/UnlinkNpcConfirmDialog";
 import {
   deletePlayerCharacterWithCompanionChoice,
@@ -741,7 +741,7 @@ export default function CharactersWithoutGroupList() {
           void persistNpcLink(npcPendingReassign.npc, npcPendingReassign.player._id);
         }}
         isLoading={isLinkingNpc}
-        destructive={false}
+        confirmVariant="accent"
       />
 
       <UnlinkNpcConfirmDialog

@@ -86,7 +86,7 @@ const ActionSection = ({
             type="button"
             size="sm"
             className={cn(
-              "h-7 shrink-0 px-2 text-xs",
+              "shrink-0 px-2 text-xs",
               isSelected && toggleButtonPressedClassName,
               !isAvailable && "opacity-45 grayscale cursor-default!",
             )}
@@ -113,9 +113,7 @@ const ActionSection = ({
         if (!isAvailable) {
           return (
             <Tooltip key={option}>
-              <TooltipTrigger asChild>
-                <span className="inline-flex max-w-full">{button}</span>
-              </TooltipTrigger>
+              <TooltipTrigger asChild>{button}</TooltipTrigger>
               <TooltipContent>{t("usageTypeUnavailableTooltip", { type: usageLabel })}</TooltipContent>
             </Tooltip>
           );

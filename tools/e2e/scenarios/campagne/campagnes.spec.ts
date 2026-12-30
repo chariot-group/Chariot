@@ -165,6 +165,17 @@ test.describe("Gestion des campagnes", () => {
       expect(await campaignLabels(gm.api)).toContain(other.label);
     });
 
+    await test.step("Entrée suit le focus : sur « Annuler », elle annule", async () => {
+      const menu = gm.page.getByRole("menu", { name: "Espace maître du jeu" });
+      const actions = await openCampaignActions(gm.page, menu, other.label);
+      await actions.getByRole("menuitem", { name: "Supprimer" }).click();
+      await expect(confirm.getByRole("button", { name: "Supprimer" })).toBeFocused();
+      await confirm.getByRole("button", { name: "Annuler" }).focus();
+      await gm.page.keyboard.press("Enter");
+      await expect(confirm).toBeHidden();
+      expect(await campaignLabels(gm.api)).toContain(other.label);
+    });
+
     await test.step("Supprimer confirme : le menu se ferme, la campagne disparaît du menu et de l'API", async () => {
       // Annuler laisse le menu ouvert et utilisable : on peut enchaîner sur la même campagne.
       const menu = gm.page.getByRole("menu", { name: "Espace maître du jeu" });

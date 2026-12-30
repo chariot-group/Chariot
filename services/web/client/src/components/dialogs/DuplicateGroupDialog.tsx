@@ -88,7 +88,7 @@ export function DuplicateGroupDialog({
       onOpenChange={(next) => {
         if (!next && !isCreating) onOpenChange(false);
       }}>
-      <DialogContent className="sm:max-w-md rounded-[15px] bg-card">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("duplicateGroupDialogTitle")}</DialogTitle>
           <DialogDescription>{t("duplicateGroupDialogDescription")}</DialogDescription>
@@ -125,7 +125,7 @@ export function DuplicateGroupDialog({
           </div>
         </div>
 
-        <DialogFooter className="flex-col gap-2 sm:flex-row">
+        <DialogFooter>
           <Button
             type="button"
             variant="secondary"

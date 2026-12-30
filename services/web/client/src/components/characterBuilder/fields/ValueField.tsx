@@ -127,7 +127,7 @@ export function ValueField({ field, answer, issues, domId, onAnswer, evaluation,
       <div className={embedded ? "leading-snug" : "contents"}>
         <Label
           htmlFor={domId}
-          className={embedded ? "inline leading-snug text-white" : "sr-only"}>
+          className={embedded ? "inline leading-snug" : "sr-only"}>
           {field.label}
           <RequiredMention
             required={field.required}

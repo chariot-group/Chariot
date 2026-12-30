@@ -1,75 +1,117 @@
 "use client";
 
 import * as React from "react";
-import { Button } from "@/components/ui/button";
-import {
-    Dialog,
-    DialogClose,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from "@/components/ui/dialog";
 import { useTranslations } from "next-intl";
 
-interface ConfirmDialogProps {
-    /** The element that opens the dialog (e.g. a Button). */
-    children: React.ReactNode;
-    /** Dialog title. */
-    title: string;
-    /** Confirmation message shown in the dialog body. */
-    description: string;
-    /** Label for the confirm button. Defaults to the translated « Confirm ». */
-    confirmLabel?: string;
-    /** Label for the cancel button. Defaults to the translated « Cancel ». */
-    cancelLabel?: string;
-    /** Visual variant of the confirm button. Defaults to "destructive". */
-    confirmVariant?: React.ComponentProps<typeof Button>["variant"];
-    /** Called when the user clicks the confirm button. */
-    onConfirm: () => void;
+import { Button, type ButtonVariant } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+
+export interface ConfirmDialogProps {
+  /** Trigger of an uncontrolled dialog (e.g. a Button). Omit it when `open` drives the dialog. */
+  children?: React.ReactNode;
+  /** Controlled state: the dialog then stays open on confirm, the caller closes it once the action succeeded. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  title: string;
+  description: string;
+  /** Defaults to the translated « Confirm ». */
+  confirmLabel?: string;
+  /** Defaults to the translated « Cancel ». */
+  cancelLabel?: string;
+  confirmVariant?: ButtonVariant;
+  /** Disables both buttons and blocks closing while the action runs. */
+  isLoading?: boolean;
+  onConfirm: () => void | Promise<void>;
 }
 
 export function ConfirmDialog({
-    children,
-    title,
-    description,
-    confirmLabel,
-    cancelLabel,
-    confirmVariant = "destructive",
-    onConfirm,
+  children,
+  open,
+  onOpenChange,
+  title,
+  description,
+  confirmLabel,
+  cancelLabel,
+  confirmVariant = "destructive",
+  isLoading = false,
+  onConfirm,
 }: ConfirmDialogProps) {
   const tUi = useTranslations("ui");
-    const [open, setOpen] = React.useState(false);
+  const [ownOpen, setOwnOpen] = React.useState(false);
+  const isControlled = open !== undefined;
+  const confirmRef = React.useRef<HTMLButtonElement>(null);
 
-    const handleConfirm = () => {
-        onConfirm();
-        setOpen(false);
-    };
+  const setOpen = (nextOpen: boolean) => {
+    if (!nextOpen && isLoading) return;
+    if (!isControlled) setOwnOpen(nextOpen);
+    onOpenChange?.(nextOpen);
+  };
 
-    return (
-        <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>{children}</DialogTrigger>
-            <DialogContent className="sm:max-w-sm rounded-[15px] bg-card">
-                <DialogHeader>
-                    <DialogTitle>{title}</DialogTitle>
-                    <DialogDescription>{description}</DialogDescription>
-                </DialogHeader>
-                <DialogFooter>
-                    <DialogClose asChild>
-                        <Button type="button" variant="secondary">
-                            {cancelLabel ?? tUi("cancel")}
-                        </Button>
-                    </DialogClose>
-                    <Button
-                        type="button"
-                        variant={confirmVariant}
-                        onClick={handleConfirm}>
-                        {confirmLabel ?? tUi("confirm")}
-                    </Button>
-                </DialogFooter>
-            </DialogContent>
-        </Dialog>
-    );
+  const handleConfirm = () => {
+    void onConfirm();
+    if (!isControlled) setOpen(false);
+  };
+
+  // FR-sidebar-context-actions (Confirmation dialogs): Enter follows the focus. A focused button keeps its own
+  // action; elsewhere in the dialog, outside text fields, Enter confirms.
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key !== "Enter" || isLoading) return;
+    // A key still held from the trigger must not confirm.
+    if (event.repeat) {
+      event.preventDefault();
+      return;
+    }
+    const target = event.target as HTMLElement | null;
+    if (target?.closest("button, a, input, textarea, select, [contenteditable='true']")) return;
+    event.preventDefault();
+    handleConfirm();
+  };
+
+  return (
+    <Dialog
+      open={isControlled ? open : ownOpen}
+      onOpenChange={setOpen}>
+      {children ? <DialogTrigger asChild>{children}</DialogTrigger> : null}
+      <DialogContent
+        className="sm:max-w-sm"
+        onKeyDown={handleKeyDown}
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          confirmRef.current?.focus();
+        }}
+        onEscapeKeyDown={(event) => {
+          if (isLoading) event.preventDefault();
+        }}>
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={isLoading}
+            onClick={() => setOpen(false)}>
+            {cancelLabel ?? tUi("cancel")}
+          </Button>
+          <Button
+            ref={confirmRef}
+            type="button"
+            variant={confirmVariant}
+            disabled={isLoading}
+            onClick={handleConfirm}>
+            {confirmLabel ?? tUi("confirm")}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
 }

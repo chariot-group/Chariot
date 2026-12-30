@@ -48,7 +48,7 @@ describe("Unlink NPC confirmation", () => {
   });
 
   it("guard: dialog uses the white primary button, non-destructive, and cannot be dismissed while the request is pending", () => {
-    expect(dialog).toContain("destructive={false}");
+    expect(dialog).not.toContain("destructive");
     expect(dialog).toContain('confirmVariant="primary"');
     expect(dialog).toContain("if (!open && !isLoading) onCancel();");
   });

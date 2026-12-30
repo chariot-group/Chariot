@@ -67,7 +67,7 @@ function MethodCards() {
 
 /**
  * Single choice among a few visible options: native radio styled with `RADIO_INPUT_CLASS`. Important choices
- * are option cards (character builder). Some older screens still use other radio styles (to be unified).
+ * are option cards (character builder, encounter builder), some of which hide the native radio.
  */
 const meta = { title: "UI/Forms/Radio", tags: ["autodocs"] } satisfies Meta;
 

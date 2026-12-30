@@ -74,4 +74,21 @@ function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPr
   );
 }
 
-export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants };
+/**
+ * Segmented tabs of dialogs (docs/design.md §5.1): one option among a few, the active one in the `primary` look.
+ * Put the list class on `TabsList` with its grid columns, the trigger class on each `TabsTrigger`.
+ */
+const segmentedTabsListClassName = "grid h-auto w-full gap-1 rounded-[15px] border border-white/10 bg-gray-middle-light/80 p-1";
+
+const segmentedTabsTriggerClassName =
+  "rounded-[12px] border border-transparent px-3 py-2.5 text-sm font-semibold text-white/65 transition-all hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=active]:border-frame data-[state=active]:bg-white data-[state=active]:text-on-white data-[state=active]:shadow-sm dark:data-[state=active]:border-frame dark:data-[state=active]:bg-white dark:data-[state=active]:text-on-white";
+
+export {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  tabsListVariants,
+  segmentedTabsListClassName,
+  segmentedTabsTriggerClassName,
+};

@@ -1,5 +1,6 @@
 "use client";
 
+import { DisabledTrigger } from "@/components/ui/disabled-trigger";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -183,17 +184,13 @@ export function ShortRestButton({ player, isInSession, onApplied, showLabel = fa
         }
     };
 
-    const buttonClass = showLabel
-        ? "h-8 shrink-0 border-border/70 bg-background/60 px-3 text-xs font-medium text-foreground hover:bg-white/10 disabled:pointer-events-none disabled:opacity-50 disabled:text-muted-foreground"
-        : "shrink-0 size-9 sm:size-10 border-white/40 bg-white/5 text-white hover:bg-white/15 hover:text-white disabled:pointer-events-none disabled:opacity-50";
-
     const triggerButton = (
         <Button
             type="button"
             variant="secondary"
             size={showLabel ? "sm" : "icon"}
             disabled={!isInSession || pending || dialogOpen}
-            className={buttonClass}
+            className="shrink-0 disabled:pointer-events-none"
             onClick={() => {
                 if (isInSession && !pending && !dialogOpen) setDialogOpen(true);
             }}
@@ -244,7 +241,7 @@ export function ShortRestButton({ player, isInSession, onApplied, showLabel = fa
                     content={t("disabledTooltip")}
                     side="bottom"
                     moreInfoLabel={t("disabledTooltip")}>
-                    <span className="inline-flex cursor-not-allowed">{triggerButton}</span>
+                    <DisabledTrigger label={t("ariaLabel")}>{triggerButton}</DisabledTrigger>
                 </InfoTooltip>
             ) : (
                 triggerButton
@@ -403,7 +400,7 @@ export function ShortRestButton({ player, isInSession, onApplied, showLabel = fa
                             </p>
                         )}
                     </div>
-                    <DialogFooter className="flex-row justify-end gap-2 shrink-0 border-t border-border pt-2">
+                    <DialogFooter className="shrink-0 border-t border-border pt-2">
                         <Button
                             type="button"
                             variant="secondary"

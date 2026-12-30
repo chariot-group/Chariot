@@ -14,7 +14,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  segmentedTabsListClassName,
+  segmentedTabsTriggerClassName,
+} from "@/components/ui/tabs";
 import {
   buildTrackerConcentration,
   listConcentrationSpellsFromCharacter,
@@ -158,7 +164,7 @@ export function ConcentrationSpellDialog({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md rounded-[15px] bg-card">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{dialogTitle}</DialogTitle>
           {!showTabs && !hasSpellList && !loadingSpells ? (
@@ -171,15 +177,15 @@ export function ConcentrationSpellDialog({
             value={activeTab}
             onValueChange={(value) => setActiveTab(value as DialogTab)}
             className="gap-4">
-            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 rounded-[15px] border border-white/10 bg-gray-middle-light/80 p-1">
+            <TabsList className={`${segmentedTabsListClassName} grid-cols-2`}>
               <TabsTrigger
                 value="replace"
-                className="rounded-[12px] border border-transparent px-3 py-2.5 text-sm font-medium text-white/55 transition-all data-[state=active]:border-pink/50 data-[state=active]:bg-pink/15 data-[state=active]:text-pink data-[state=active]:shadow-sm">
+                className={segmentedTabsTriggerClassName}>
                 {t("tabReplace")}
               </TabsTrigger>
               <TabsTrigger
                 value="rename"
-                className="rounded-[12px] border border-transparent px-3 py-2.5 text-sm font-medium text-white/55 transition-all data-[state=active]:border-pink/50 data-[state=active]:bg-pink/15 data-[state=active]:text-pink data-[state=active]:shadow-sm">
+                className={segmentedTabsTriggerClassName}>
                 {t("tabRename")}
               </TabsTrigger>
             </TabsList>

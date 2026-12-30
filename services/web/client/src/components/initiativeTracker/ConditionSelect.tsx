@@ -681,13 +681,15 @@ export function ConditionSelect({
                     </span>
                   </button>
                   {activeConcentration ? (
-                    <button
+                    <Button
                       type="button"
+                      variant="destructive-quiet"
+                      size="icon-sm"
+                      shape="pill"
                       aria-label={concentration.dropLabel}
-                      onClick={() => concentration.onSetConcentration(null)}
-                      className="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/60 transition-colors hover:bg-red/15 hover:text-red">
+                      onClick={() => concentration.onSetConcentration(null)}>
                       <X className="size-3.5" aria-hidden="true" />
-                    </button>
+                    </Button>
                   ) : null}
                 </div>
               ) : null}

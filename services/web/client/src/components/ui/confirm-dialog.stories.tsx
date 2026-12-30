@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { ConfirmDialog as ControlledConfirmDialog } from "@/components/layout/Sidebar/shared/ConfirmDialog";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 
@@ -33,7 +32,7 @@ function AsyncDeletion() {
         onClick={() => setOpen(true)}>
         {t("delete")}
       </Button>
-      <ControlledConfirmDialog
+      <ConfirmDialog
         open={open}
         onOpenChange={setOpen}
         title={t("deleteCharacterTitle")}
@@ -54,11 +53,12 @@ function AsyncDeletion() {
 }
 
 /**
- * Confirmation before an action that loses data or interrupts the user. The app has **two** components (merge not
- * decided yet):
- * - `ui/confirm-dialog`: the trigger is the child, closes at once. For an immediate action.
- * - `layout/Sidebar/shared/ConfirmDialog`: controlled, with `isLoading` (blocks closing) and Enter to confirm.
- *   For an action that calls the server, e.g. deleting a character, group or campaign.
+ * Confirmation before an action that loses data or interrupts the user. One component, two modes:
+ * - with a trigger as child, it closes at once: for an immediate action;
+ * - controlled with `open` / `onOpenChange`, the caller closes it: for an action that calls the server (`isLoading`
+ *   blocks closing).
+ * The confirm button is `destructive` unless `confirmVariant` says otherwise. It has the focus on opening, so Enter
+ * confirms; with the focus on another button, Enter activates that button.
  */
 const meta = { title: "UI/Overlays/ConfirmDialog", tags: ["autodocs"] } satisfies Meta;
 

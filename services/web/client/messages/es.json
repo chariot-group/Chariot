@@ -1202,6 +1202,8 @@
       "damageType": "Tipo de daño",
       "damageTypePlaceholder": "Perforante, fuego, fuerza",
       "quickNumberPlaceholder": "Introduce un numero",
+      "quickCalculatorFor": "Calculadora rápida: {field}",
+      "quickCalculatorValue": "Valor: {field}",
       "hitDiceRemainingExceedsClassLevel": "Este valor supera lo permitido por el nivel de esta clase para los dados restantes (máx. {max}).",
       "levelPlaceholder": "1",
       "zeroPlaceholder": "0",

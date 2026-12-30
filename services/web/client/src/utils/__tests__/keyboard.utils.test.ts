@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isModalOverlayOpen } from "@/utils/keyboard.utils";
+import { isEnterOwnedElsewhere, isModalOverlayOpen } from "@/utils/keyboard.utils";
 
 type FakeAttrs = Record<string, string>;
 
@@ -50,5 +50,28 @@ describe("FR-character-form-nested-escape — isModalOverlayOpen", () => {
   it("failure/guard: returns true for alertdialog so form Escape does not run", () => {
     const root = new FakeRoot([new FakeElement({ role: "alertdialog" })]);
     expect(isModalOverlayOpen(root as unknown as ParentNode)).toBe(true);
+  });
+});
+
+/** Root without or with an open dialog, and a focus target of one tag. */
+const root = (dialogOpen: boolean) =>
+  ({
+    querySelectorAll: () => (dialogOpen ? [{ getAttribute: () => null }] : []),
+  }) as unknown as ParentNode;
+const focused = (tag: string) =>
+  ({ closest: (selector: string) => (selector.split(", ").some((part) => part.startsWith(tag)) ? {} : null) }) as never;
+
+describe("FR-character-form-nested-escape — Enter follows the focus", () => {
+  it("nominal: Enter stays with the form when the focus is on nothing activable", () => {
+    expect(isEnterOwnedElsewhere(focused("div"), root(false))).toBe(false);
+  });
+
+  it.each(["button", "a[href]", "[role='tab']"])("edge: a focused %s keeps its own Enter", (tag) => {
+    expect(isEnterOwnedElsewhere(focused(tag), root(false))).toBe(true);
+  });
+
+  it("guard: an open dialog takes Enter, whatever has the focus", () => {
+    expect(isEnterOwnedElsewhere(focused("div"), root(true))).toBe(true);
+    expect(isEnterOwnedElsewhere(null, root(true))).toBe(true);
   });
 });

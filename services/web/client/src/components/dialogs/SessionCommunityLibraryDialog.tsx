@@ -3,7 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  segmentedTabsListClassName,
+  segmentedTabsTriggerClassName,
+} from "@/components/ui/tabs";
 import CodexSpellSearchDialog from "@/components/character/tabContents/magic/CodexSpellSearchDialog";
 import MonsterCodexDialog from "@/components/character/MonsterCodexDialog";
 import {
@@ -12,9 +19,6 @@ import {
 } from "@/lib/portaledFilterOpenTracker";
 
 type LibraryTab = "spells" | "monsters" | "players";
-
-const LIBRARY_TAB_TRIGGER_CLASS =
-  "rounded-[12px] border border-transparent px-3 py-2.5 text-sm font-semibold text-white/65 transition-all hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple/40 data-[state=active]:border-purple/60 data-[state=active]:bg-purple/25 data-[state=active]:text-white data-[state=active]:shadow-sm";
 
 interface SessionCommunityLibraryDialogProps {
   open: boolean;
@@ -105,12 +109,12 @@ export function SessionCommunityLibraryDialog({ open, onOpenChange }: SessionCom
           <div className="shrink-0 border-b border-frame px-6 pb-4 pt-2">
             <TabsList
               aria-label={t("tabsAriaLabel")}
-              className="grid h-auto w-full grid-cols-3 gap-1 rounded-[15px] border border-white/10 bg-gray-middle-light/80 p-1">
+              className={`${segmentedTabsListClassName} grid-cols-3`}>
               {(Object.keys(tabLabels) as LibraryTab[]).map((tab) => (
                 <TabsTrigger
                   key={tab}
                   value={tab}
-                  className={LIBRARY_TAB_TRIGGER_CLASS}>
+                  className={segmentedTabsTriggerClassName}>
                   {tabLabels[tab]}
                 </TabsTrigger>
               ))}
