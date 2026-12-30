@@ -298,7 +298,7 @@ const AbilitiesUpdateSection = ({
                           />
                           <Label
                             htmlFor={`${fieldArrayName}-hasCounter-${index}`}
-                            className="text-sm font-medium leading-none cursor-pointer">
+                            className="cursor-pointer">
                             {tBattle("abilityHasCounter")}
                           </Label>
                           <CharacterFieldHelp
@@ -470,7 +470,7 @@ const AbilitiesUpdateSection = ({
                                 />
                                 <Label
                                   htmlFor={`${fieldArrayName}-counterResetShort-${index}`}
-                                  className="min-w-0 flex-1 cursor-pointer text-xs sm:text-sm font-normal leading-snug break-words">
+                                  className="min-w-0 flex-1 cursor-pointer leading-snug break-words">
                                   <span className="2xl:hidden">{tBattle("abilityCounterResetShortRestShort")}</span>
                                   <span className="hidden 2xl:inline">{tBattle("abilityCounterResetShortRest")}</span>
                                 </Label>
@@ -495,7 +495,7 @@ const AbilitiesUpdateSection = ({
                                 />
                                 <Label
                                   htmlFor={`${fieldArrayName}-counterResetLong-${index}`}
-                                  className="min-w-0 flex-1 cursor-pointer text-xs sm:text-sm font-normal leading-snug break-words">
+                                  className="min-w-0 flex-1 cursor-pointer leading-snug break-words">
                                   <span className="2xl:hidden">{tBattle("abilityCounterResetLongRestShort")}</span>
                                   <span className="hidden 2xl:inline">{tBattle("abilityCounterResetLongRest")}</span>
                                 </Label>

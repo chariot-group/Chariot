@@ -223,7 +223,7 @@ export function AddQuickLinkDialog({
               />
               <Label
                 htmlFor="ql-visible-all-campaigns"
-                className="cursor-pointer text-sm font-normal">
+                className="cursor-pointer">
                 {t("visibleInAllCampaigns")}
               </Label>
             </div>
@@ -237,7 +237,7 @@ export function AddQuickLinkDialog({
                 />
                 <Label
                   htmlFor="ql-visible-player-space"
-                  className="cursor-pointer text-sm font-normal">
+                  className="cursor-pointer">
                   {t("visibleInPlayerSpace")}
                 </Label>
               </div>

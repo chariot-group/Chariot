@@ -104,7 +104,7 @@ export default function ProfilePreferencesSection({ onViewReleaseNotes }: Profil
               />
               <Label
                 htmlFor="mute-release-notes"
-                className="text-sm font-medium cursor-pointer select-none">
+                className="cursor-pointer select-none">
                 {t("releaseNotes.muteLabel")}
               </Label>
             </div>

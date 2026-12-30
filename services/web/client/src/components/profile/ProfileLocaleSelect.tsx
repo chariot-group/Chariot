@@ -17,8 +17,7 @@ export default function ProfileLocaleSelect({ value, onValueChange, disabled = f
   return (
     <div className="flex flex-col gap-2 w-full min-w-0">
       <Label
-        htmlFor="profile-locale-select"
-        className="text-sm font-medium">
+        htmlFor="profile-locale-select">
         {t("languagePreference")}
       </Label>
       <LocaleSelect

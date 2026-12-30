@@ -51,7 +51,7 @@ export default function ProfileFieldHelpSwitch() {
         />
         <Label
           htmlFor="profile-field-help-switch"
-          className="text-sm font-medium cursor-pointer">
+          className="cursor-pointer">
           {t("switchLabel")}
         </Label>
       </div>

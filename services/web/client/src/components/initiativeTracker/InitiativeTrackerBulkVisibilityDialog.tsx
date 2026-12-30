@@ -146,15 +146,14 @@ function InitiativeTrackerBulkVisibilityDialogContent({
           />
           <Label
             htmlFor="bulk-visibility-show-row"
-            className="cursor-pointer text-sm font-medium">
+            className="cursor-pointer">
             {labels.showToPlayers}
           </Label>
         </div>
 
         <div className="flex flex-col gap-2">
           <Label
-            htmlFor="bulk-visibility-player-display-name"
-            className="text-sm font-medium">
+            htmlFor="bulk-visibility-player-display-name">
             {labels.playerDisplayName}
           </Label>
           <Input
@@ -198,7 +197,7 @@ function InitiativeTrackerBulkVisibilityDialogContent({
               />
               <Label
                 htmlFor={`bulk-visibility-field-${key}`}
-                className="cursor-pointer text-sm">
+                className="cursor-pointer">
                 {labels.fields[key]}
               </Label>
             </div>

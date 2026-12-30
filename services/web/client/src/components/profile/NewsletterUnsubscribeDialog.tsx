@@ -117,7 +117,7 @@ export default function NewsletterUnsubscribeDialog({ open, onOpenChange, onConf
                   />
                   <Label
                     htmlFor={checkboxId}
-                    className="text-sm font-normal cursor-pointer">
+                    className="cursor-pointer">
                     {t(`reasons.${reason}`)}
                   </Label>
                 </div>
@@ -126,8 +126,7 @@ export default function NewsletterUnsubscribeDialog({ open, onOpenChange, onConf
             {otherChecked && (
               <div className="flex flex-col gap-2 pl-6">
                 <Label
-                  htmlFor={otherFieldId}
-                  className="text-sm">
+                  htmlFor={otherFieldId}>
                   {t("otherLabel")}
                 </Label>
                 <Textarea

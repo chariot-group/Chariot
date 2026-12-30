@@ -491,7 +491,7 @@ export function InitBattleDialog({ children }: InitBattleDialogProps) {
                       />
                       <Label
                         htmlFor="allow-player-initiative-input"
-                        className="cursor-pointer text-sm text-card-foreground">
+                        className="cursor-pointer">
                         {t("initBattleAllowPlayerInitiativeInput")}
                       </Label>
                     </div>
@@ -507,7 +507,7 @@ export function InitBattleDialog({ children }: InitBattleDialogProps) {
                     />
                     <Label
                       htmlFor="enable-half-proficiency"
-                      className="cursor-pointer text-sm text-card-foreground">
+                      className="cursor-pointer">
                       {t("initBattleShowAllOpponents")}
                     </Label>
                   </div>
