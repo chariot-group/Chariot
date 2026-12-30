@@ -31,6 +31,7 @@ import { addCharacterToGroup } from "@/store/slices/groupSlice";
 import { selectContextMode } from "@/store/slices/environmentSlice";
 import {
   isEnterWithModifiers,
+  isEnterOwnedElsewhere,
   isEnterWithoutModifiers,
   isModalOverlayOpen,
   isTypingInInputElement,
@@ -601,6 +602,7 @@ export default function CharacterFormView({ characterType, groupId }: CharacterF
       }
 
       if (!isEnterWithoutModifiers(event) || isTypingInInputElement(event.target)) return;
+      if (isEnterOwnedElsewhere(event.target)) return;
 
       event.preventDefault();
       event.stopPropagation();

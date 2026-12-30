@@ -7,7 +7,12 @@ import { Controller, UseFormReturn, useFormState } from "react-hook-form";
 import { ProfileFormData } from "@/hooks/useProfileForm";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { isEnterWithModifiers, isEnterWithoutModifiers, isTypingInInputElement } from "@/utils/keyboard.utils";
+import {
+  isEnterOwnedElsewhere,
+  isEnterWithModifiers,
+  isEnterWithoutModifiers,
+  isTypingInInputElement,
+} from "@/utils/keyboard.utils";
 import { MediaAvatarRequirementsHint, MediaAvatarUpload } from "@/components/media/MediaAvatarUpload";
 import MediaService from "@/services/MediaService";
 import { invalidateMediaAvatarCache } from "@/lib/mediaAvatarCache";
@@ -162,7 +167,7 @@ export default function UpdateProfile({
       }
 
       if (!isEnterWithoutModifiers(event) || isTypingInInputElement(event.target)) return;
-      if (!hasPendingChanges) return;
+      if (!hasPendingChanges || isEnterOwnedElsewhere(event.target)) return;
 
       event.preventDefault();
       event.stopPropagation();

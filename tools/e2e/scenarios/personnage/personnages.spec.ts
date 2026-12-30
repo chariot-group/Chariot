@@ -137,6 +137,15 @@ test.describe("Personnages joueurs — espace joueur", () => {
         await expect(player.page.getByLabel("Prénom", { exact: true })).toHaveValue(name);
       });
 
+      await test.step("Entrée suit le focus : sur « Annuler », elle abandonne sans enregistrer", async () => {
+        await player.page.getByLabel("Prénom", { exact: true }).fill(renamed);
+        await player.page.getByRole("button", { name: "Annuler", exact: true }).focus();
+        await player.page.keyboard.press("Enter");
+        await expect(player.page.getByRole("button", { name: "Modifier le personnage" })).toBeVisible();
+        expect((await player.api.getCharacter(character._id)).firstname).toBe(name);
+        await player.page.getByRole("button", { name: "Modifier le personnage" }).click();
+      });
+
       await test.step("Sauvegarder enregistre le nouveau prénom", async () => {
         await player.page.getByLabel("Prénom", { exact: true }).fill(renamed);
         await player.page.getByRole("button", { name: "Sauvegarder", exact: true }).click();

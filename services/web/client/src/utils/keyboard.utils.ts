@@ -69,3 +69,18 @@ export function isModalOverlayOpen(root: ParentNode = document): boolean {
 
   return false;
 }
+
+/** Controls with their own Enter action. Checkboxes, switches and radios have none. */
+const ENTER_ACTIVATED_SELECTOR =
+  "button:not([role='checkbox']):not([role='switch']):not([role='radio']), a[href], summary, [role='button'], [role='tab'], [role='menuitem'], [role='option']";
+
+/**
+ * True when a form-level Enter shortcut (save, create) must leave the key to the page: a nested dialog is open, or the
+ * focused control has its own Enter action.
+ *
+ * @see FR-character-form-nested-escape
+ */
+export function isEnterOwnedElsewhere(target: EventTarget | null, root: ParentNode = document): boolean {
+  if (isModalOverlayOpen(root)) return true;
+  return !!(target as Element | null)?.closest?.(ENTER_ACTIVATED_SELECTOR);
+}

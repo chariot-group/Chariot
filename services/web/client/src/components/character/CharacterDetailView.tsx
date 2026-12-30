@@ -23,6 +23,7 @@ import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { InfoTooltip } from "@/components/ui/info-tooltip";
 import {
   isEnterWithModifiers,
+  isEnterOwnedElsewhere,
   isEnterWithoutModifiers,
   isModalOverlayOpen,
   isTypingInInputElement,
@@ -412,7 +413,7 @@ export default function CharacterDetailView({
       }
 
       if (!isEditing || !isEnterWithoutModifiers(event) || isTypingInInputElement(event.target)) return;
-      if (!hasPendingChanges) return;
+      if (!hasPendingChanges || isEnterOwnedElsewhere(event.target)) return;
 
       event.preventDefault();
       event.stopPropagation();
