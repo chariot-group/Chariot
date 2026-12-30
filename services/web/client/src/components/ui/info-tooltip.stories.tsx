@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
+import { DisabledTrigger } from "@/components/ui/disabled-trigger";
 import { InfoTooltip } from "@/components/ui/info-tooltip";
 
 function ShortRest() {
@@ -9,13 +10,13 @@ function ShortRest() {
   return (
     <div className="p-10">
       <InfoTooltip content={t("shortRestHelp")}>
-        <span className="inline-flex cursor-not-allowed">
+        <DisabledTrigger label={t("shortRest")}>
           <Button
             variant="secondary"
             disabled>
             {t("shortRest")}
           </Button>
-        </span>
+        </DisabledTrigger>
       </InfoTooltip>
     </div>
   );
@@ -31,21 +32,24 @@ function Corner() {
         moreInfoLabel={t("shortRestHelp")}
         helpPlacement="corner"
         className="w-full">
-        <span className="inline-flex w-full cursor-not-allowed">
+        <DisabledTrigger
+          label={t("shortRest")}
+          className="w-full">
           <Button
             variant="secondary"
             className="w-full"
             disabled>
             {t("shortRest")}
           </Button>
-        </span>
+        </DisabledTrigger>
       </InfoTooltip>
     </div>
   );
 }
 
 /**
- * Explanation of a control: tooltip on hover devices, « ? » button and popover on touch devices.
+ * Explanation of a control: tooltip on hover devices, « ? » button and popover on touch devices. Around a disabled button,
+ * `DisabledTrigger` takes the focus so that keyboard users reach the explanation.
  */
 const meta = { title: "UI/Overlays/InfoTooltip", tags: ["autodocs"] } satisfies Meta;
 

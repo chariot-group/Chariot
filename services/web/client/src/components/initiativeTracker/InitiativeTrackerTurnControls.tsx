@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Play, XCircle } from "lucide-react";
+import { DisabledTrigger } from "@/components/ui/disabled-trigger";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -142,7 +143,9 @@ export function InitiativeTrackerTurnControls({
           className={cn(TURN_NAVIGATION_GROUP_CLASS, "sm:justify-self-center")}>
           <Tooltip>
             <TooltipTrigger asChild>
-              <span className="inline-flex">
+              <DisabledTrigger
+                disabled={!canGoPrevious}
+                label={labels.previous}>
                 <Button
                   type="button"
                   variant="secondary"
@@ -156,7 +159,7 @@ export function InitiativeTrackerTurnControls({
                   />
                   <span className="sr-only sm:not-sr-only">{labels.previous}</span>
                 </Button>
-              </span>
+              </DisabledTrigger>
             </TooltipTrigger>
             <TooltipContent className="max-w-xs text-center">{previousHint}</TooltipContent>
           </Tooltip>

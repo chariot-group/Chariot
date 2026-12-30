@@ -1,5 +1,6 @@
 "use client";
 
+import { DisabledTrigger } from "@/components/ui/disabled-trigger";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -244,7 +245,7 @@ export function ShortRestButton({ player, isInSession, onApplied, showLabel = fa
                     content={t("disabledTooltip")}
                     side="bottom"
                     moreInfoLabel={t("disabledTooltip")}>
-                    <span className="inline-flex cursor-not-allowed">{triggerButton}</span>
+                    <DisabledTrigger label={t("ariaLabel")}>{triggerButton}</DisabledTrigger>
                 </InfoTooltip>
             ) : (
                 triggerButton

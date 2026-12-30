@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { DisabledTrigger } from "@/components/ui/disabled-trigger";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -338,7 +339,7 @@ export default function SpellCastControls({
           {noUsesLeft ? (
             <Tooltip>
               <TooltipTrigger asChild>
-                <span className="inline-flex">{innateButton}</span>
+                <DisabledTrigger label={tMagic("castSpell")}>{innateButton}</DisabledTrigger>
               </TooltipTrigger>
               <TooltipContent side="top">{innateTooltip}</TooltipContent>
             </Tooltip>
@@ -371,7 +372,7 @@ export default function SpellCastControls({
         aria-label={tMagic("spellCastRegion")}>
         <Tooltip>
           <TooltipTrigger asChild>
-            <span className="inline-flex">{blockedBtn}</span>
+            <DisabledTrigger label={tMagic("spellCastNotPreparedAria")}>{blockedBtn}</DisabledTrigger>
           </TooltipTrigger>
           <TooltipContent side="top">{tMagic("spellNotPreparedTooltip")}</TooltipContent>
         </Tooltip>
@@ -471,7 +472,7 @@ export default function SpellCastControls({
           {noSlotForBase ? (
             <Tooltip>
               <TooltipTrigger asChild>
-                <span className="inline-flex">{mainButton}</span>
+                <DisabledTrigger label={tMagic("castSpell")}>{mainButton}</DisabledTrigger>
               </TooltipTrigger>
               <TooltipContent side="top">{slotTooltip}</TooltipContent>
             </Tooltip>
@@ -485,9 +486,9 @@ export default function SpellCastControls({
                 {allUpcastExhausted && !busy ? (
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <span className="inline-flex">
+                      <DisabledTrigger label={tMagic("spellCastMoreOptionsAria")}>
                         <DropdownMenuTrigger asChild>{chevronButton}</DropdownMenuTrigger>
-                      </span>
+                      </DisabledTrigger>
                     </TooltipTrigger>
                     <TooltipContent side="top">{slotTooltip}</TooltipContent>
                   </Tooltip>

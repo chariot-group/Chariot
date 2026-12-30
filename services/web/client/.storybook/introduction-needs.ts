@@ -24,7 +24,7 @@ export const NEEDS = {
     ["confirm", ["Overlays/ConfirmDialog"]],
     ["panel", ["Overlays/Sheet"]],
     ["menu", ["Overlays/DropdownMenu", "Overlays/ContextMenu"]],
-    ["explain", ["Overlays/Tooltip", "Overlays/InfoTooltip", "Overlays/Popover"]],
+    ["explain", ["Overlays/Tooltip", "Overlays/InfoTooltip", "Overlays/DisabledTrigger", "Overlays/Popover"]],
   ],
   content: [
     ["block", ["Display/Card", "Display/Tabs", "Display/Separator"]],

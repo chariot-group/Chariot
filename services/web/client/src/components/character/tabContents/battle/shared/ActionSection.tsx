@@ -1,3 +1,4 @@
+import { DisabledTrigger } from "@/components/ui/disabled-trigger";
 import { Accordion } from "@/components/ui/accordion";
 import { Action, ActionUsageType } from "@/types/character";
 import { useTranslations } from "next-intl";
@@ -114,7 +115,11 @@ const ActionSection = ({
           return (
             <Tooltip key={option}>
               <TooltipTrigger asChild>
-                <span className="inline-flex max-w-full">{button}</span>
+                <DisabledTrigger
+                  label={`${usageLabel} (${count})`}
+                  className="max-w-full">
+                  {button}
+                </DisabledTrigger>
               </TooltipTrigger>
               <TooltipContent>{t("usageTypeUnavailableTooltip", { type: usageLabel })}</TooltipContent>
             </Tooltip>

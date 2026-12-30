@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DisabledTrigger } from "@/components/ui/disabled-trigger";
 import { Button, type ButtonTone } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -450,7 +451,11 @@ export function ActionButton() {
   return button.disabled && button.tooltip ? (
     <Tooltip>
       <TooltipTrigger asChild>
-        <span className="w-full inline-flex">{buttonContent}</span>
+        <DisabledTrigger
+          label={button.label}
+          className="w-full">
+          {buttonContent}
+        </DisabledTrigger>
       </TooltipTrigger>
       <TooltipContent side="top">{button.tooltip}</TooltipContent>
     </Tooltip>

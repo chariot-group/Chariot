@@ -561,6 +561,7 @@ To reduce regressions, prefer existing project primitives that already embed acc
 - `components/ui/dialog.tsx`
 - `components/ui/select.tsx`
 - `components/ui/input.tsx`
+- `components/ui/disabled-trigger.tsx` (around any disabled button that carries an explanation: keyboard focus and tooltip)
 
 If custom behavior is required, match the same accessibility level as these primitives.
 
