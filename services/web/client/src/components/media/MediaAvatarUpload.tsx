@@ -210,14 +210,13 @@ export function MediaAvatarUpload({
             />
             <Button
               type="button"
-              variant="ghost"
-              size="icon"
+              variant="overlay"
+              size="icon-sm"
               disabled={disabled || isUploading}
               onClick={() => inputRef.current?.click()}
               aria-label={t("upload")}
               aria-controls={`avatar-upload-${scope}-${entityId}`}
-              aria-describedby={requirementsId}
-              className="size-7 text-static-white hover:bg-static-white/20 hover:text-static-white">
+              aria-describedby={requirementsId}>
               <ImagePlus
                 className="size-4"
                 aria-hidden="true"

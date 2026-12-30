@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { Button, toggleButtonPressedClassName } from "@/components/ui/button";
 
-const VARIANTS = ["primary", "accent", "secondary", "destructive", "destructive-quiet", "ghost", "link"] as const;
+const VARIANTS = ["primary", "accent", "secondary", "destructive", "destructive-quiet", "overlay", "ghost", "link"] as const;
 const TONES = ["violet", "blue", "red", "pink", "yellow", "green"] as const;
 const SIZES = ["sm", "default", "lg"] as const;
 

@@ -21,6 +21,16 @@ describe("FR-frontend-design — buttons take their look from variants", () => {
     expect(source).not.toMatch(/hover:(bg|text)-(red|destructive)/);
   });
 
+  it.each([
+    "character/LongRestButton.tsx",
+    "character/ShortRestButton.tsx",
+    "character/tabContents/magic/SpellCastControls.tsx",
+  ])("nominal: %s keeps no button height, radius or fill in a class variable", (file) => {
+    const source = read(file);
+    expect(source).toContain('"sm"');
+    expect(source).not.toMatch(/buttonClass|compact(Btn|SingleButton|Blocked)|rounded(-[lr])?-\[15px\]/);
+  });
+
   it("edge: the quiet destructive cross has no fill at rest and turns red on hover", () => {
     const classes = buttonVariants({ variant: "destructive-quiet" }).split(" ");
     expect(classes).toContain("hover:text-red");

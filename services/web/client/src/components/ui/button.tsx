@@ -24,6 +24,8 @@ const buttonVariantsBase = cva(
         destructive: "bg-destructive-fill text-on-destructive hover:bg-destructive-fill-hover disabled:hover:bg-destructive-fill",
         /** Small dismiss cross set inside another control: red only on hover. */
         "destructive-quiet": "text-inherit/70 hover:bg-red/15 hover:text-red disabled:hover:bg-transparent disabled:hover:text-inherit/70",
+        /** Icon button laid over an image: stays white in both themes. */
+        overlay: "text-static-white hover:bg-static-white/20 hover:text-static-white",
         ghost: "hover:bg-white/10 hover:text-white disabled:hover:bg-transparent disabled:hover:text-inherit",
         link: "underline-offset-4 hover:text-primary-light hover:underline disabled:hover:text-inherit disabled:hover:no-underline",
       },
