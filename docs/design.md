@@ -223,6 +223,9 @@ Height, radius, label and icon size of each size are defined in `buttonVariants`
 - `default`: create character, dialog and sheet footers
 - `sm`: dense toolbars and rows
 - `icon` / `icon-sm` / `icon-lg`: square, matching the height and radius of the text size
+- `multiline`: grows with a label that wraps (welcome call to action)
+
+`shape="pill"` rounds a button fully, next to pill controls (features autoplay toggle). Screens never override a button's fill, height or radius locally (split buttons excepted).
 
 Content and alignment:
 
