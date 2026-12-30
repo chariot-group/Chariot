@@ -47,6 +47,7 @@
   --color-red: var(--red);
   --color-pink: var(--pink);
   --color-yellow: var(--yellow);
+  --color-purple: var(--purple);
   --color-gray: var(--gray);
   --color-gray-middle-light: var(--gray-middle-light);
   /* Button hover fills (FR-frontend-button-system): colored buttons get lighter on hover */
