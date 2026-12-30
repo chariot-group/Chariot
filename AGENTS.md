@@ -10,8 +10,11 @@ The keywords **MUST**, **MUST NOT**, **SHOULD**, and **MAY** are to be interpret
 
 - The functional source of truth is `docs/functional-rules.md`.
 - The frontend design baseline source of truth is `docs/design.md`.
+- The reference for how UI components are used is the Storybook component catalog (`make storybook`, stories in `services/web/client/src/components/ui/*.stories.tsx`, conventions in `docs/development/STORYBOOK.md`).
 - Before any implementation, the agent MUST validate that the request is functionally covered.
 - Before any frontend feature implementation (UI, page, component, style, responsive behavior), the agent MUST read `docs/design.md` and align with its rules.
+- Before any frontend ticket, the agent MUST consult the catalog (the story files are readable without running it) and MUST reuse an existing component or screen template rather than create an equivalent one.
+- Creating a base component, or changing its API or appearance, MUST add or update its story in the same change.
 - For every frontend ticket, accessibility MUST be treated as a mandatory acceptance criterion, not an optional enhancement.
 - The agent MUST obtain explicit functional confirmation before writing production code.
 
@@ -21,14 +24,16 @@ For every new request that can impact behavior:
 
 1. The agent MUST read `docs/functional-rules.md`.
 2. For any frontend feature request, the agent MUST read `docs/design.md` before proposing or writing UI code.
-3. The agent MUST identify rules applicable to the requested module/feature.
-4. For frontend requests, the agent MUST explicitly include accessibility checks in the implementation/validation scope.
-5. The agent MUST classify the request into one of these states:
+3. For any frontend feature request, the agent MUST consult the component catalog, and state which components and templates it will reuse and which stories it will add or update.
+4. The agent MUST identify rules applicable to the requested module/feature.
+5. For frontend requests, the agent MUST explicitly include accessibility checks in the implementation/validation scope.
+6. When the request changes a user journey covered by end-to-end scenarios (`tools/e2e/`, see `docs/development/E2E_TESTING.md`), the agent MUST include amending or adding those scenarios in the implementation scope.
+7. The agent MUST classify the request into one of these states:
    - **Covered**: at least one applicable rule exists and no conflict is detected.
    - **Missing rule**: no applicable rule exists.
    - **Conflict**: request contradicts one or more existing rules.
-6. The agent MUST follow the corresponding branch in sections 3, 4, or 5.
-7. The agent MUST ask for explicit functional confirmation before implementation.
+8. The agent MUST follow the corresponding branch in sections 3, 4, or 5.
+9. The agent MUST ask for explicit functional confirmation before implementation.
 
 ## 3) Branch A - Covered by Existing Rules
 
@@ -112,6 +117,7 @@ After a feature is implemented and presented to the user:
 1. The agent MUST explicitly ask the user whether they are satisfied with the delivered feature.
 2. When a feature is developed, the agent MUST add or update focused unit tests that cover expected behavior and provide non-regression protection for that feature.
 3. The minimum expected unit-test coverage MUST include: one nominal case, at least one relevant edge case, and one error/failure case when applicable.
+   - When the change touches a user journey covered by end-to-end scenarios, those scenarios MUST be amended or added in the same change.
 4. If the user confirms satisfaction, the agent MUST perform a dedicated cleanup and optimization pass before closure.
 5. This pass MUST follow project technical standards from repository documentation (including `docs/*.md`), and SHOULD align with recent best practices of the technologies in use when compatible with project constraints.
 6. As part of this pass, the agent MUST run the linter and relevant test suite(s), then report results.

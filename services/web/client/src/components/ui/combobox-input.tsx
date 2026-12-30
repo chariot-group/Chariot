@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useLayoutEffect, KeyboardEvent, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Check } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { menuItemClassName, menuItemSelectedClassName, menuSurfaceClassName } from "@/components/ui/menu-styles";
@@ -27,6 +28,7 @@ export function ComboboxInput({
   "aria-invalid": ariaInvalid,
   "aria-describedby": ariaDescribedby,
 }: ComboboxInputProps) {
+  const t = useTranslations("ui");
   const [inputValue, setInputValue] = useState(value);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
@@ -196,7 +198,7 @@ export function ComboboxInput({
                     )}>
                     <span>
                       {option}
-                      {isCustom && <span className="mx-1">(custom)</span>}
+                      {isCustom && <span className="mx-1">{t("custom")}</span>}
                     </span>
                     {isSelected && (
                       <Check

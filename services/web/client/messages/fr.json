@@ -1,4 +1,23 @@
 {
+  "ui": {
+    "close": "Fermer",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "moreInfo": "Plus d'informations",
+    "quickCalculator": "Calculatrice rapide",
+    "value": "Valeur",
+    "enterValue": "Saisir une valeur",
+    "add": "Ajouter",
+    "subtract": "Soustraire",
+    "assign": "Affecter",
+    "sidebar": "Barre latérale",
+    "sidebarDescription": "Menu latéral de navigation.",
+    "toggleSidebar": "Afficher ou masquer la barre latérale",
+    "increment": "Incrémenter",
+    "decrement": "Décrémenter",
+    "custom": "(personnalisé)",
+    "removeTag": "Retirer {tag}"
+  },
   "sidebar": {
     "disabledInSession": "Certaines actions sont désactivées en session",
     "gmSpace": "Espace maître du jeu",

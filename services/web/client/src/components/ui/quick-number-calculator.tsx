@@ -4,6 +4,7 @@ import { type ComponentProps, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useTranslations } from "next-intl";
 
 type QuickCalculatorOperation = "add" | "subtract" | "set";
 
@@ -40,12 +41,13 @@ export function QuickNumberCalculator({
   max,
   disabled = false,
   onEmptyInput,
-  triggerLabel = "Quick calculator",
-  inputLabel = "Value",
-  tooltipPlaceholder = "Saisir une valeur",
+  triggerLabel,
+  inputLabel,
+  tooltipPlaceholder,
   onConstraintResult,
   inputProps,
 }: QuickNumberCalculatorProps) {
+  const tUi = useTranslations("ui");
   const [isOpen, setIsOpen] = useState(false);
   const [operationValue, setOperationValue] = useState<string>("");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -217,7 +219,7 @@ export function QuickNumberCalculator({
         <div
           className="absolute top-full left-0 mt-1 z-50 w-full min-w-36 max-w-[calc(100vw-2rem)] rounded-[15px] border border-frame bg-popover p-2 shadow-lg sm:w-44"
           role="dialog"
-          aria-label={triggerLabel}>
+          aria-label={triggerLabel ?? tUi("quickCalculator")}>
           <Input
             ref={operationInputRef}
             type="number"
@@ -249,8 +251,8 @@ export function QuickNumberCalculator({
                 addButtonRef.current?.focus();
               }
             }}
-            aria-label={inputLabel}
-            placeholder={tooltipPlaceholder}
+            aria-label={inputLabel ?? tUi("value")}
+            placeholder={tooltipPlaceholder ?? tUi("enterValue")}
             className="h-8 rounded-md px-2 text-xs"
           />
           <div className="mt-2 grid grid-cols-3 gap-1">
@@ -274,7 +276,7 @@ export function QuickNumberCalculator({
                   operationInputRef.current?.focus();
                 }
               }}
-              aria-label="Ajouter">
+              aria-label={tUi("add")}>
               +
             </Button>
             <Button
@@ -297,7 +299,7 @@ export function QuickNumberCalculator({
                   operationInputRef.current?.focus();
                 }
               }}
-              aria-label="Soustraire">
+              aria-label={tUi("subtract")}>
               -
             </Button>
             <Button
@@ -320,7 +322,7 @@ export function QuickNumberCalculator({
                   operationInputRef.current?.focus();
                 }
               }}
-              aria-label="Affecter">
+              aria-label={tUi("assign")}>
               =
             </Button>
           </div>

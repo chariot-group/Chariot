@@ -1,4 +1,23 @@
 {
+  "ui": {
+    "close": "Cerrar",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "moreInfo": "Más información",
+    "quickCalculator": "Calculadora rápida",
+    "value": "Valor",
+    "enterValue": "Introduce un valor",
+    "add": "Añadir",
+    "subtract": "Restar",
+    "assign": "Asignar",
+    "sidebar": "Barra lateral",
+    "sidebarDescription": "Menú lateral de navegación.",
+    "toggleSidebar": "Mostrar u ocultar la barra lateral",
+    "increment": "Aumentar",
+    "decrement": "Disminuir",
+    "custom": "(personalizado)",
+    "removeTag": "Quitar {tag}"
+  },
   "sidebar": {
     "disabledInSession": "Algunas acciones están deshabilitadas durante la sesión",
     "gmSpace": "Espacio del máster",
@@ -628,6 +647,7 @@
   },
   "common": {
     "save": "Guardar",
+    "delete": "Eliminar",
     "cancel": "Cancelar",
     "challengeRatingTooltip": "Índice de peligrosidad",
     "errors": {

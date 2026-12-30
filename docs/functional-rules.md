@@ -1882,14 +1882,44 @@ Keycloak stores every username in lower case. The registration form mirrors it s
   - It is disabled while a character form is in edit mode, while a dialog, sheet or menu is open, and inside the sidebar
 - A select opened by a tap MUST NOT pick the option under the finger at the end of that same tap: the list opens below its field (`popper`) on touch devices
 
+### Component catalog (Storybook)
+
+- A Storybook catalog of the base UI components (`services/web/client/src/components/ui/`) is the reference for **how components are used**, next to `docs/design.md`, which stays the reference for **design rules** (tokens, spacing, typography, responsive, page layouts)
+- The catalog is a **local-only development tool**: run with `npm run storybook` (in `services/web/client`) or `make storybook`, documented under `docs/development/`
+  - It MUST NOT be deployed: no compose service, no Docker image, no deployment job, not in the CI deployment matrix
+  - A CI job MAY build it to verify that no story is broken; the output is discarded and never published
+- It resolves the `@/` alias and the app's global styles, and offers a toolbar toggle for the Dark / Light theme and a locale selector (fr default, en, es) backed by the existing `messages/*.json`
+- Each documented component shows its variants and states (default, hover/focus, disabled, loading, error, long content where relevant) in both themes
+- The accessibility addon audits every story; violations are informative and tracked in a follow-up ticket, not blocking
+- Stories MUST reproduce the patterns of real screens (or render the real app components), not generic examples; a thin preset wrapper of a component is a variant on that component's page
+- Every visible text of a story and of a base component is translated (fr, en, es) and follows the locale selector; story-only texts live in `.storybook/messages/`
+- In text and numeric fields a placeholder MUST be visibly distinct from a typed value (muted placeholder, strong value color), and the label of an enabled checkbox or switch shows the pointer cursor; on an invalid field only the error message below the control is red, the label keeps its color
+- Every story offers copyable code (imports and demo component) read from the story file itself, never a hand-written copy; interactive controls are shown only when they act on the story
+- A translated introduction page opens the catalog and links each need (action, field, modal, content, layout) to the component to use
+- Body text in a story has the same color as in the app
+- Docs pages follow the theme and locale selectors, including stories displayed in their own frame
+- The catalog also holds **screen templates** built from the app components: creation dialog (locked while saving, field errors under the field), result toast, empty states, page skeleton and filterable list
+- A « Foundations » section shows the color tokens by role and the text and radius hierarchy of `docs/design.md`, without copying token values; screens whose layout changes on a phone (side menu, row actions, dialogs) have a mobile view story
+- Before any frontend ticket, the agent MUST consult the catalog and reuse an existing component rather than create an equivalent one
+- Creating a new base component, or changing the API or appearance of an existing one, MUST add or update its story in the same change
+- `AGENTS.md` (root and `services/web/client/`) and its frontend gate (§1, §2) MUST state both points above
+- `AGENTS.md` MUST state that end-to-end scenarios (`tools/e2e/`, see `docs/development/E2E_TESTING.md`) are amended or added when the ticket changes a covered user journey
+
 **Prohibitions**:
 
 - Implementing new frontend features without checking documented design conventions first
 - Introducing ad-hoc spacing/color patterns that conflict with documented baseline without explicit decision
 - Keeping design governance rules only implicit or oral (must be written and versioned)
+- Deploying, containerizing or publishing the Storybook catalog
 
 **Tests**:
 
+- Manual: `npm run storybook` and `make storybook` start the catalog locally; both themes and the three locales can be switched; the `@/` alias resolves
+- Manual: every documented component shows its variants and states; the accessibility panel reports per story
+- Unit: placeholder and value use different colors (nominal); a disabled control's label has no pointer cursor (edge); story messages have the same keys in fr, en and es (guard)
+- Unit: the shown code of a story contains its imports, demo and own export, not the other stories (nominal); a story without a matching export shows them all (edge); an unknown file keeps the default code (failure); every component linked by the introduction has a story (guard)
+- Unit: an embedded story takes the theme and locale of its docs page (nominal); a story not embedded keeps the toolbar ones (edge); an unreadable parent or unknown value falls back without error (failure)
+- Manual: no Storybook artifact in compose files, Dockerfiles, deployment workflows or the CI deployment matrix
 - Manual verification that the design rules document exists and covers spacing, colors, and responsive behavior
 - Manual verification that `AGENTS.md` includes an explicit pre-implementation consultation gate for frontend features
 - Unit: theme preference defaults to Dark, persists, falls back to Dark on an invalid stored value, System resolves from `prefers-color-scheme`
@@ -5804,6 +5834,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Corner radius: one radius for `default`, `sm` and their icon sizes (same as the Player / GM selector and the character sheet tabs) and a slightly rounder one for `lg` / `icon-lg` (the app's card radius); values owned by `buttonVariants` (`docs/design.md` section 2.4). No button may be pill-shaped or use another radius, except the documented joined groups: the character sheet tabs and the initiative tracker `previous | round | next` control (square inner segments, `docs/design.md` section 5.7).
 - Content is centered by default; `align="start"` left-aligns it when the layout requires it (sidebar lists, full-width rows).
 - An icon is optional and MUST be placed on the **left** of the label. The only trailing glyphs allowed are the disclosure chevron of a menu trigger and the forward arrow of a "next" action (e.g. tracker « Suivant »).
+- A label longer than the space available is cut with an ellipsis on one line (`docs/design.md` §6.4): a button never exceeds the width of its container and its text is never clipped mid-glyph. A button that opts into several lines (`whitespace-normal`, e.g. welcome action, builder suggestions) wraps its label instead of cutting it. The full label stays in the DOM, so the accessible name is unchanged; icons are never truncated.
 
 **Explicit mappings**:
 
@@ -5830,6 +5861,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Edge: `accent` with `tone="red"` uses `text-on-accent` like the other tones; `align="start"` left-aligns content; `lg` is rounder than the other sizes
 - Failure/guard: disabled buttons expose no hover style change; an inactive segmented option renders the secondary style
 - Sheet footer: « Exporter en PDF » has no local font size or weight (nominal); below `sm` the edit button shows « Modifier » with « Modifier le personnage » as accessible name, plain and split (edge)
+- Label truncation: a text label is rendered in a truncating element and the button is bounded by its container (nominal); several text parts stay one label next to an icon (edge); `asChild` adds no wrapper, and a `whitespace-normal` button keeps a wrapping label (guard)
 - Two-state controls: the Profile preferences use only switches (nominal); every `aria-pressed` button of the tracker toolbar, the damage « AUTO » bonus and the builder suggestions has a visible pressed style (edge); no toggle button uses a violet fill when pressed (guard)
 - Copy confirmation: keeps the secondary fill and text color (nominal); both labels are rendered in the same slot so the width is constant, and the button stays at full opacity while disabled and hovered (edge); never renders a green fill or icon (guard)
 
