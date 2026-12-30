@@ -85,7 +85,7 @@ export default function NewsletterUnsubscribeDialog({ open, onOpenChange, onConf
       onOpenChange={(next) => {
         if (!isSubmitting) onOpenChange(next);
       }}>
-      <DialogContent className={`${DIALOG_SECTIONED_CONTENT_CLASS} sm:max-w-md bg-card`}>
+      <DialogContent className={`${DIALOG_SECTIONED_CONTENT_CLASS} sm:max-w-md`}>
         <DialogHeader className={DIALOG_SECTION_HEADER_CLASS}>
           <DialogTitle className={DIALOG_SECTION_TITLE_CLASS}>{t("unsubscribeTitle")}</DialogTitle>
         </DialogHeader>

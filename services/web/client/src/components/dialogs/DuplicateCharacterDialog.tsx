@@ -140,7 +140,7 @@ export function DuplicateCharacterDialog({
       onOpenChange={(next) => {
         if (!next && !isCreating) onOpenChange(false);
       }}>
-      <DialogContent className="sm:max-w-md rounded-[15px] bg-card">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("duplicateCharacterDialogTitle")}</DialogTitle>
           <DialogDescription>

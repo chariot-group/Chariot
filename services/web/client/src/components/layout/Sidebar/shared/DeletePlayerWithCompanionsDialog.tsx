@@ -70,7 +70,7 @@ export function DeletePlayerWithCompanionsDialog({
         onOpenChange(nextOpen);
       }}>
       <DialogContent
-        className="min-w-0 overflow-x-hidden rounded-[15px] bg-card sm:max-w-md"
+        className="min-w-0 overflow-x-hidden sm:max-w-md"
         onEscapeKeyDown={(event) => {
           if (isLoading) event.preventDefault();
         }}>

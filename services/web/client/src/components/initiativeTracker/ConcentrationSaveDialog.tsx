@@ -45,7 +45,7 @@ export function ConcentrationSaveDialog({
       open={open}
       onOpenChange={handleOpenChange}>
       <DialogContent
-        className="sm:max-w-md rounded-[15px] bg-card"
+        className="sm:max-w-md"
         showCloseButton={!requireResolution}
         onInteractOutside={requireResolution ? (event) => event.preventDefault() : undefined}
         onEscapeKeyDown={requireResolution ? (event) => event.preventDefault() : undefined}>

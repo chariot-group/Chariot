@@ -158,7 +158,7 @@ export function ConcentrationSpellDialog({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md rounded-[15px] bg-card">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{dialogTitle}</DialogTitle>
           {!showTabs && !hasSpellList && !loadingSpells ? (

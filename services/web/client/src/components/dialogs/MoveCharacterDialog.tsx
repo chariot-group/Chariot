@@ -206,7 +206,7 @@ export function MoveCharacterDialog({
         if (!nextOpen && !isMoving) onOpenChange(false);
       }}>
       <DialogContent
-        className="sm:max-w-md rounded-[15px] bg-card"
+        className="sm:max-w-md"
         onKeyDown={handleKeyDown}>
         <DialogHeader>
           <DialogTitle>{t("moveCharacterDialogTitle")}</DialogTitle>

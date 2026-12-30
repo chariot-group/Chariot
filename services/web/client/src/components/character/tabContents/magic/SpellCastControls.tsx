@@ -134,7 +134,7 @@ export default function SpellCastControls({
       <Dialog
         open={concentrationPromptOpen}
         onOpenChange={setConcentrationPromptOpen}>
-        <DialogContent className="sm:max-w-md rounded-[15px] bg-card">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>{tMagic("concentrationPromptTitle")}</DialogTitle>
             <DialogDescription>

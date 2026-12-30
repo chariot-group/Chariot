@@ -81,7 +81,7 @@ export function ConfirmDialog({
       onOpenChange={setOpen}>
       {children ? <DialogTrigger asChild>{children}</DialogTrigger> : null}
       <DialogContent
-        className="rounded-[15px] bg-card sm:max-w-sm"
+        className="sm:max-w-sm"
         onKeyDown={handleKeyDown}
         onOpenAutoFocus={(event) => {
           event.preventDefault();
