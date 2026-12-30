@@ -236,6 +236,7 @@ Content and alignment:
 Toggles (`aria-pressed`), never a violet fill:
 
 - Segmented selector (one option among a few: Player / GM, attack ability suggestion, codex preview language): active = `primary`, inactive = `secondary`
+- Segmented tabs of dialogs (session community library, concentration spell) share `segmentedTabsListClassName` / `segmentedTabsTriggerClassName` (`ui/tabs.tsx`): same active `primary` look
 - Segmented selector also covers one-answer suggestion chips (character builder suggestions): the chosen chip is `primary`
 - On/off filter toggle (Action / Bonus action / Reaction priority, prepared spells edit mode, tracker selection modes, « AUTO » ability bonus of a damage line): `secondary` + `toggleButtonPressedClassName` when pressed (`border-frame bg-white/15 font-semibold text-white`)
 - A pressed state is always visible: a button with `aria-pressed` never looks the same pressed and not pressed
