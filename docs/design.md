@@ -177,6 +177,10 @@ A compact Tailwind scale is used most frequently:
 
 ## 4. Typography and Sizing
 
+The app font is Inter Tight, loaded once by `lib/fonts.ts` and exposed through the `--font-sans` token.
+
+An invalid field shows the `destructive` border on `aria-invalid`, in addition to its error message.
+
 ## 4.1 Observed Text Hierarchy
 
 - Page titles: `text-xl` to `text-3xl`
