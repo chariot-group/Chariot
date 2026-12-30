@@ -226,11 +226,10 @@ export function MediaAvatarUpload({
             {showRemove ? (
               <Button
                 type="button"
-                variant="ghost"
-                size="icon"
+                variant="destructive"
+                size="icon-sm"
                 disabled={disabled || isUploading}
                 onClick={() => void handleRemove()}
-                className="size-7 text-static-white hover:bg-red/30 hover:text-red"
                 aria-label={t("remove")}>
                 <Trash2
                   className="size-4"
@@ -272,11 +271,10 @@ export function MediaAvatarUpload({
           {showRemove ? (
             <Button
               type="button"
-              variant="ghost"
+              variant="destructive"
               size="sm"
               disabled={disabled || isUploading}
               onClick={() => void handleRemove()}
-              className="text-gray-light hover:bg-red/15 hover:text-red"
               aria-label={t("remove")}>
               <Trash2
                 className="size-4"

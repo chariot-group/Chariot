@@ -234,9 +234,9 @@ export function InitiativeTrackerTurnControls({
               onConfirm={onCancelCombat}>
               <Button
                 type="button"
-                variant="secondary"
+                variant="destructive"
                 aria-label={labels.cancelCombat}
-                className="min-w-[4.5rem] border-red/50 bg-transparent text-red hover:bg-red/15 sm:min-w-0">
+                className="min-w-[4.5rem] sm:min-w-0">
                 <XCircle
                   className="size-4 sm:hidden"
                   aria-hidden="true"

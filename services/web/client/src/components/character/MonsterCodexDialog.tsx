@@ -1293,18 +1293,15 @@ export default function MonsterCodexDialog({
                     <>
                       <Button
                         type="button"
-                        variant="secondary"
-                        size="icon-sm"
+                        variant={isCurrentCharacterQueued ? "destructive" : "secondary"}
+                        size="sm"
                         onClick={handleToggleQueueSelection}
                         disabled={characterActionsDisabled}
                         aria-pressed={isCurrentCharacterQueued}
                         aria-label={
                           isCurrentCharacterQueued ? tDialog("removeFromSelection") : tDialog("selectThisEntry")
                         }
-                        className={cn(
-                          "shrink-0 sm:size-auto sm:h-8 sm:px-3",
-                          isCurrentCharacterQueued && "border-destructive/50 text-destructive hover:bg-destructive/5",
-                        )}>
+                        className="shrink-0">
                         {isCurrentCharacterQueued ? (
                           <ListMinus
                             className="size-4"

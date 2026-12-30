@@ -72,8 +72,8 @@ export function ConcentrationSaveDialog({
           </Button>
           <Button
             type="button"
-            variant="secondary"
-            className="w-full border-red/40 text-red hover:bg-red/15 hover:text-red"
+            variant="destructive"
+            className="w-full"
             onClick={() => onResolve("lost")}>
             {t("lost")}
           </Button>
