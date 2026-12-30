@@ -1202,6 +1202,8 @@
       "damageType": "Damage Type",
       "damageTypePlaceholder": "Piercing, fire, force",
       "quickNumberPlaceholder": "Enter a number",
+      "quickCalculatorFor": "Quick calculator: {field}",
+      "quickCalculatorValue": "Value: {field}",
       "hitDiceRemainingExceedsClassLevel": "This value exceeds what this class allows for remaining hit dice (max {max}).",
       "levelPlaceholder": "1",
       "zeroPlaceholder": "0",
