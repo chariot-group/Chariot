@@ -2,6 +2,7 @@ import * as React from "react";
 import type { Decorator, Preview } from "@storybook/nextjs-vite";
 import { NextIntlClientProvider } from "next-intl";
 import "@/app/(app)/[locale]/globals.css";
+import { interTight } from "@/lib/fonts";
 import enMessages from "../messages/en.json";
 import esMessages from "../messages/es.json";
 import frMessages from "../messages/fr.json";
@@ -37,6 +38,11 @@ function AppContext({ fromGlobals, children }: { fromGlobals: Settings; children
     const observer = new MutationObserver(() => setInherited(embeddingSettings(window)));
     observer.observe(window.parent.document.documentElement, { attributeFilter: ["data-theme", "lang"] });
     return () => observer.disconnect();
+  }, []);
+
+  // On <body>, so that portalled content (dialogs, menus) gets the app font too.
+  React.useEffect(() => {
+    document.body.classList.add(interTight.variable, "font-sans");
   }, []);
 
   React.useEffect(() => {

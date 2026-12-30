@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter_Tight } from "next/font/google";
+import { interTight } from "@/lib/fonts";
 import "./globals.css";
 import { KeycloakProvider } from "@/providers/KeycloakProvider";
 import AuthenticatedShellGate from "@/components/layout/AuthenticatedShellGate";
@@ -10,11 +10,6 @@ import { preconnect } from "react-dom";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import ThemeSync from "@/components/theme/ThemeSync";
 import InputModalitySync from "@/components/a11y/InputModalitySync";
-
-const interTight = Inter_Tight({
-  variable: "--font-inter-tight",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: process.env.NEXT_PUBLIC_ENV_NAME === "integration" ? "Chariot Integ" : "Chariot App",
