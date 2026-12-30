@@ -87,7 +87,7 @@ const ActionSection = ({
             type="button"
             size="sm"
             className={cn(
-              "h-7 shrink-0 px-2 text-xs",
+              "shrink-0 px-2 text-xs",
               isSelected && toggleButtonPressedClassName,
               !isAvailable && "opacity-45 grayscale cursor-default!",
             )}

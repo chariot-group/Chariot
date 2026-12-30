@@ -40,6 +40,12 @@ const buttonVariantsBase = cva(
         icon: "size-9",
         "icon-sm": "size-8",
         "icon-lg": "size-12 rounded-[15px] [&_svg:not([class*='size-'])]:size-6",
+        /** Grows with a label that wraps. */
+        multiline: "h-auto min-h-11 whitespace-normal px-4 py-2.5 text-sm",
+      },
+      shape: {
+        default: "",
+        pill: "rounded-full",
       },
       align: {
         center: "justify-center text-center",
@@ -144,6 +150,7 @@ function Button({
   variant = "accent",
   tone = "violet",
   size = "default",
+  shape,
   align = "center",
   asChild = false,
   children,
@@ -153,7 +160,7 @@ function Button({
     asChild?: boolean;
   }) {
   const Comp = asChild ? Slot : "button";
-  const classes = buttonVariants({ variant, tone, size, align, className });
+  const classes = buttonVariants({ variant, tone, size, shape, align, className });
   // A consumer asking for several lines (`whitespace-normal`) keeps them: `truncate` would force one line.
   const keepsChildren = asChild || /(?:^|\s)whitespace-normal(?:\s|$)/.test(classes);
 

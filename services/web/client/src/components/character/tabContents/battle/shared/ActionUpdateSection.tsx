@@ -489,7 +489,6 @@ const ActionUpdateSection = ({
                               key={suggestion.key}
                               type="button"
                               variant={isSelected ? "primary" : "secondary"}
-                              size="sm"
                               onClick={() => {
                                 clearAutoDamageBonusForAction(index, true);
                                 form.setValue(`${fieldArrayName}.${index}.attackBonus`, suggestion.attackBonus, {
@@ -506,7 +505,7 @@ const ActionUpdateSection = ({
                                 bonus: formatSignedBonus(suggestion.attackBonus),
                                 selected: isSelected ? t("selected") : t("notSelected"),
                               })}
-                              className="h-9 rounded-[15px] px-3 text-xs">
+                              className="px-3 text-xs">
                               {tAbilitiesAbbr(suggestion.key)} {formatSignedBonus(suggestion.attackBonus)}
                             </Button>
                           );
@@ -621,7 +620,7 @@ const ActionUpdateSection = ({
                                       return next;
                                     });
                                   }}
-                                  className="h-7 self-start gap-1 px-2 text-xs text-muted-foreground hover:text-foreground">
+                                  className="self-start gap-1 px-2 text-xs text-muted-foreground hover:text-foreground">
                                   <X
                                     className="size-3.5"
                                     aria-hidden="true"
@@ -634,7 +633,7 @@ const ActionUpdateSection = ({
                                   variant="ghost"
                                   size="sm"
                                   onClick={() => setExpandedLongRanges((prev) => new Set([...prev, field.id]))}
-                                  className="h-7 self-start gap-1 px-2 text-xs text-muted-foreground hover:text-foreground">
+                                  className="self-start gap-1 px-2 text-xs text-muted-foreground hover:text-foreground">
                                   <Plus
                                     className="size-3.5"
                                     aria-hidden="true"
@@ -725,7 +724,6 @@ const ActionUpdateSection = ({
                                   <Button
                                     type="button"
                                     variant="secondary"
-                                    size="sm"
                                     disabled={!hasSelectedAttackAbility}
                                     onClick={() => {
                                       const updatedDamages = [...damages];
@@ -754,7 +752,7 @@ const ActionUpdateSection = ({
                                     }
                                     aria-pressed={Boolean(damage?.applyAbilityBonus)}
                                     className={cn(
-                                      "h-9 w-22 shrink-0 self-end px-0 text-xs",
+                                      "w-22 shrink-0 self-end px-0 text-xs",
                                       damage?.applyAbilityBonus && toggleButtonPressedClassName,
                                     )}>
                                     AUTO {hasSelectedAttackAbility ? formatSignedBonus(selectedDamageModifier) : ""}

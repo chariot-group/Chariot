@@ -141,7 +141,8 @@ const meta = {
   argTypes: {
     variant: { control: "select", options: VARIANTS },
     tone: { control: "select", options: TONES, description: "Only applies to `variant=\"accent\"`" },
-    size: { control: "select", options: [...SIZES, "icon", "icon-sm", "icon-lg"] },
+    size: { control: "select", options: [...SIZES, "icon", "icon-sm", "icon-lg", "multiline"] },
+    shape: { control: "inline-radio", options: ["default", "pill"] },
     align: { control: "inline-radio", options: ["center", "start"] },
     disabled: { control: "boolean" },
   },
@@ -222,6 +223,9 @@ export const Segmented: Story = { render: () => <SegmentedSelector /> };
 
 export const PressedFilter: Story = { render: () => <PressedToggle /> };
 
+/** Fully rounded, next to pill controls only. */
+export const Pill: Story = { args: { variant: "secondary", shape: "pill" }, render: (args) => <TranslatedButton {...args} /> };
+
 export const LongLabel: Story = { render: (args) => <LongButton {...args} /> };
 
 /** Several lines instead of an ellipsis, when the whole text matters (suggestion, welcome action). */
@@ -229,7 +233,7 @@ export const Wrapping: Story = {
   render: (args) => (
     <LongButton
       {...args}
-      className="h-auto min-h-9 whitespace-normal py-1.5"
+      size="multiline"
     />
   ),
 };
