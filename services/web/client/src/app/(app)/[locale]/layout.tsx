@@ -7,7 +7,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { locales } from "@/i18n/request";
 import { preconnect } from "react-dom";
-import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import ThemeInitScript from "@/components/theme/ThemeInitScript";
 import ThemeSync from "@/components/theme/ThemeSync";
 import InputModalitySync from "@/components/a11y/InputModalitySync";
 
@@ -65,7 +65,7 @@ export default async function RootLayout({
       lang={locale}
       suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <ThemeInitScript />
       </head>
       <body className={`${interTight.variable} antialiased font-sans overflow-hidden h-dvh`}>
         <ThemeSync />
