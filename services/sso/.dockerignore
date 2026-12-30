@@ -22,7 +22,6 @@ compose*.yml
 
 # Scripts
 *.sh
-!keycloak-config.sh
 
 # Logs
 logs

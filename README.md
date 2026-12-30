@@ -79,15 +79,7 @@ Chariot/
    make up
    ```
 
-   **Integration** (production build, testing):
-   ```bash
-   make up ENV=integ
-   ```
-
-   **Production** (optimized, resource limits):
-   ```bash
-   make up ENV=prod
-   ```
+   Integration and production are deployed by the CI, see [docs/technical/deployment.md](docs/technical/deployment.md).
 
    Or start specific services:
    ```bash

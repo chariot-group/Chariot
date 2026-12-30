@@ -3,7 +3,8 @@ name: chariot-web-integ
 services:
 
   chariot-frontend:
-    image: ghcr.io/chariot-group/chariot-frontend-integration:latest
+    # Deployed by tools/deploy (#1661): the image is pulled at the deployed commit sha.
+    image: ghcr.io/chariot-group/chariot-frontend-integration:${CHARIOT_IMAGE_TAG:?set by tools/deploy to the commit sha}
     container_name: chariot-frontend-integ
     restart: unless-stopped
     working_dir: /app
@@ -27,7 +28,12 @@ services:
       - "traefik.http.services.chariot-frontend-integ.loadbalancer.server.port=3000"
       - "traefik.http.routers.chariot-frontend-integ.service=chariot-frontend-integ"
       - "traefik.docker.network=traefik-public"
-      - "com.centurylinklabs.watchtower.enable=true"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
 
 networks:
   chariot-group-network-integ:

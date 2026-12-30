@@ -1,6 +1,6 @@
 # Généré par run-capacity-artillery.mjs — ne pas committer
 config:
-  target: "https://integ-api.chariot.tools"
+  target: "https://integ.chariot.tools/gateway"
   processor: "../capacity-processor.cjs"
   http:
     timeout: 30
@@ -10,7 +10,7 @@ config:
   plugins:
     expect: {}
   variables:
-    gatewayUrl: "https://integ-api.chariot.tools"
+    gatewayUrl: "https://integ.chariot.tools/gateway"
     sessionWsUrl: "https://integ-session.chariot.tools"
     holdSeconds: 150
     pollSeconds: 20

@@ -29,7 +29,8 @@ services:
       - chariot-group-network-integ
 
   chariot-adventure:
-    image: ghcr.io/chariot-group/chariot-adventure-integration:latest
+    # Deployed by tools/deploy (#1661): the image is pulled at the deployed commit sha.
+    image: ghcr.io/chariot-group/chariot-adventure-integration:${CHARIOT_IMAGE_TAG:?set by tools/deploy to the commit sha}
     container_name: chariot-adventure-integ
     restart: unless-stopped
     working_dir: /app
@@ -67,11 +68,16 @@ services:
     depends_on:
       chariot-mongo:
         condition: service_healthy
-    labels:
-      - "com.centurylinklabs.watchtower.enable=true"
     networks:
       - chariot-network
       - chariot-group-network-integ
+    # Ready once MongoDB answers.
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9000/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
 
 volumes:
   chariot_mongodb_data_integ:

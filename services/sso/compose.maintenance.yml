@@ -1,0 +1,9 @@
+# Added by deploy.sh to compose.<env>.yml while Keycloak changes version: the new version runs, migrates
+# its database and gets its configuration, but nobody reaches it, neither from the Internet nor from the
+# other services. The backup can then be restored without losing anything.
+services:
+  keycloak:
+    labels:
+      traefik.enable: "false"
+    networks: !override
+      - sso-network

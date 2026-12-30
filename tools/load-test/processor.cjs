@@ -113,7 +113,7 @@ function assertSessionWsTargetMatchesConfig() {
   const fromEnv = process.env.SESSION_WS_URL
     ? stripTrailingSlash(process.env.SESSION_WS_URL)
     : null;
-  const expected = "https://integ.session.chariot.tools";
+  const expected = "https://integ-session.chariot.tools";
   if (fromEnv && fromEnv !== expected) {
     console.warn(
       `[load-test] SESSION_WS_URL=${fromEnv} diffère de config.target (${expected}). ` +
@@ -280,7 +280,7 @@ async function prepareSessionJoin(context, events) {
 
 function sessionWsBaseUrl(context) {
   return stripTrailingSlash(
-    process.env.SESSION_WS_URL || context.vars.sessionWsUrl || "https://integ.session.chariot.tools",
+    process.env.SESSION_WS_URL || context.vars.sessionWsUrl || "https://integ-session.chariot.tools",
   );
 }
 

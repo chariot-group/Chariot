@@ -46,15 +46,15 @@ config:
           duration: 300
           arrivalRate: 20
   variables:
-    gatewayUrl: "https://integ.api.chariot.tools"
-    sessionHttpUrl: "https://integ.session.chariot.tools"
-    paymentHttpUrl: "https://integ.payment.chariot.tools"
-    minioUrl: "https://integ.cdn.chariot.tools"
-    webUrl: "https://integ.app.chariot.tools"
-    keycloakUrl: "https://integ.sso.chariot.tools"
+    gatewayUrl: "https://integ.chariot.tools/gateway"
+    sessionHttpUrl: "https://integ-session.chariot.tools"
+    paymentHttpUrl: "https://integ-payment.chariot.tools"
+    minioUrl: "https://integ-cdn.chariot.tools"
+    webUrl: "https://integ.chariot.tools"
+    keycloakUrl: "https://integ-sso.chariot.tools"
     keycloakAuthPrefix: ""
-    keycloakOidcBase: "https://integ.sso.chariot.tools/realms/chariot"
-    sessionWsUrl: "https://integ.session.chariot.tools"
+    keycloakOidcBase: "https://integ-sso.chariot.tools/realms/chariot"
+    sessionWsUrl: "https://integ-session.chariot.tools"
     keycloakRealm: "chariot"
     keycloakClientId: "chariot-app"
     loadTestUsername: ""

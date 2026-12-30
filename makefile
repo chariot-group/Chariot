@@ -1,10 +1,16 @@
 # Makefile principal pour gérer tous les microservices
-.PHONY: help up down restart logs ps clean build test test-watch storybook test-cov test-e2e e2e e2e-install e2e-perf web-prod-local web-dev-local e2e-ui e2e-report deploy pull deploy-prod deploy-integ stripe-login stripe-listen stripe-trigger-checkout lint lint-status lint-adventure lint-gateway lint-session lint-payment lint-media lint-web lint-admin lint-fix lint-fix-adventure lint-fix-gateway lint-fix-session lint-fix-payment lint-fix-media lint-fix-web lint-fix-admin ruleset-import users-names-cleanup users-email-verification-reset
+.PHONY: help require-image-tag up down restart logs ps clean build test test-watch storybook test-cov test-e2e e2e e2e-install e2e-perf web-prod-local web-dev-local e2e-ui e2e-report deploy pull deploy-prod deploy-integ stripe-login stripe-listen stripe-trigger-checkout lint lint-status lint-adventure lint-gateway lint-session lint-payment lint-media lint-web lint-admin lint-fix lint-fix-adventure lint-fix-gateway lint-fix-session lint-fix-payment lint-fix-media lint-fix-web lint-fix-admin ruleset-import users-names-cleanup users-email-verification-reset
 
 # Configuration
 SERVICES_DIR := services
 NETWORK_NAME := traefik-public
 ENV ?= dev
+
+# En integ et prod, les composes exigent CHARIOT_IMAGE_TAG (#1661). Les commandes qui ne démarrent rien (down, logs, ps,
+# exec) n'utilisent pas l'image : une valeur factice suffit. Les autres passent par require-image-tag.
+COMPOSE = CHARIOT_IMAGE_TAG="$${CHARIOT_IMAGE_TAG:-unused}" docker compose -f compose.$(ENV).yml
+# Fin d'une boucle sur les services : échoue si l'un d'eux a échoué.
+REPORT_FAILED = if [ -n "$$failed" ]; then echo "$(RED)✗ Échec :$$failed$(NC)"; exit 1; fi
 
 # Couleurs
 RED := \033[0;31m
@@ -23,15 +29,15 @@ help: ## Affiche cette aide
 	@echo "$(BLUE)Variables:$(NC)"
 	@echo "  $(GREEN)ENV$(NC)              Environnement (dev|integ|prod) [défaut: dev]"
 	@echo "  $(GREEN)SERVICE$(NC)          Service spécifique à cibler (adventure|gateway|sso|web)"
+	@echo "  $(GREEN)CHARIOT_IMAGE_TAG$(NC) Sha de l'image, requis en integ et prod pour démarrer un service"
 	@echo ""
 	@echo "$(BLUE)Exemples:$(NC)"
 	@echo "  make up ENV=dev"
 	@echo "  make down ENV=prod"
-	@echo "  make pull ENV=integ"
-	@echo "  make deploy ENV=prod"
+	@echo "  make pull SERVICE=web ENV=integ CHARIOT_IMAGE_TAG=<sha>"
 	@echo "  make logs SERVICE=adventure"
 	@echo "  make logs SERVICE=gateway"
-	@echo "  make restart SERVICE=web ENV=integ"
+	@echo "  make restart SERVICE=web"
 	@echo "  make test SERVICE=adventure"
 	@echo "  make test-cov SERVICE=gateway"
 	@echo "  make lint"
@@ -39,16 +45,27 @@ help: ## Affiche cette aide
 	@echo "  make lint-status"
 	@echo "  make lint-fix SERVICE=gateway"
 
+require-image-tag:
+ifneq ($(ENV),dev)
+ifneq ($(SERVICE),monitoring)
+	@if [ -z "$$CHARIOT_IMAGE_TAG" ]; then \
+		echo "$(RED)✗ ENV=$(ENV) : ces services sont déployés par la CI (docs/technical/deployment.md).$(NC)"; \
+		echo "  Pour une action manuelle : make <commande> SERVICE=<service> ENV=$(ENV) CHARIOT_IMAGE_TAG=<sha>"; \
+		exit 1; \
+	fi
+endif
+endif
+
 network: ## Crée le réseau Docker si nécessaire
 	@docker network inspect $(NETWORK_NAME) >/dev/null 2>&1 || \
 		(echo "$(YELLOW)Création du réseau $(NETWORK_NAME)...$(NC)" && \
 		docker network create $(NETWORK_NAME) && \
 		echo "$(GREEN)✓ Réseau créé$(NC)")
 
-up: network ## Lance tous les services (ENV=dev par défaut)
+up: require-image-tag network ## Lance tous les services (ENV=dev par défaut)
 ifdef SERVICE
 	@echo "$(YELLOW)Démarrage du service $(SERVICE) ($(ENV))...$(NC)"
-	@cd $(SERVICES_DIR)/$(SERVICE) && docker compose -f compose.$(ENV).yml up -d --remove-orphans
+	@cd $(SERVICES_DIR)/$(SERVICE) && $(COMPOSE) up -d --remove-orphans
 	@echo "$(GREEN)✓ Service $(SERVICE) démarré$(NC)"
 else
 	@echo "$(YELLOW)Démarrage de tous les services ($(ENV))...$(NC)"
@@ -57,18 +74,19 @@ else
 		compose_file="$(SERVICES_DIR)/$$service/compose.$(ENV).yml"; \
 		if [ -f "$$compose_file" ]; then \
 			echo "$(BLUE)→ Démarrage de $$service...$(NC)"; \
-			cd $(SERVICES_DIR)/$$service && docker compose -f compose.$(ENV).yml up -d --remove-orphans; cd ../..; \
+			(cd $(SERVICES_DIR)/$$service && $(COMPOSE) up -d --remove-orphans) || failed="$$failed $$service"; \
 		else \
 			echo "$(RED)✗ Fichier $$compose_file introuvable$(NC)"; \
 		fi; \
-	done
+	done; \
+	$(REPORT_FAILED)
 	@echo "$(GREEN)✓ Tous les services sont démarrés$(NC)"
 endif
 
 down: ## Arrête tous les services
 ifdef SERVICE
 	@echo "$(YELLOW)Arrêt du service $(SERVICE) ($(ENV))...$(NC)"
-	@cd $(SERVICES_DIR)/$(SERVICE) && docker compose -f compose.$(ENV).yml down
+	@cd $(SERVICES_DIR)/$(SERVICE) && $(COMPOSE) down
 	@echo "$(GREEN)✓ Service $(SERVICE) arrêté$(NC)"
 else
 	@echo "$(YELLOW)Arrêt de tous les services ($(ENV))...$(NC)"
@@ -77,32 +95,34 @@ else
 		compose_file="$(SERVICES_DIR)/$$service/compose.$(ENV).yml"; \
 		if [ -f "$$compose_file" ]; then \
 			echo "$(BLUE)→ Arrêt de $$service...$(NC)"; \
-			cd $(SERVICES_DIR)/$$service && docker compose -f compose.$(ENV).yml down; cd ../..; \
+			(cd $(SERVICES_DIR)/$$service && $(COMPOSE) down) || failed="$$failed $$service"; \
 		fi; \
-	done
+	done; \
+	$(REPORT_FAILED)
 	@echo "$(GREEN)✓ Tous les services sont arrêtés$(NC)"
 endif
 
-down-volumes: ## Arrête tous les services et supprime les volumes
+down-volumes: require-image-tag ## Arrête tous les services et supprime les volumes
 ifdef SERVICE
-	@cd $(SERVICES_DIR)/$(SERVICE) && docker compose -f compose.$(ENV).yml down -v
+	@cd $(SERVICES_DIR)/$(SERVICE) && $(COMPOSE) down -v
 else
 	@for dir in $(SERVICES_DIR)/*/; do \
 		service=$$(basename $$dir); \
 		compose_file="$(SERVICES_DIR)/$$service/compose.$(ENV).yml"; \
 		if [ -f "$$compose_file" ]; then \
-			cd $(SERVICES_DIR)/$$service && docker compose -f compose.$(ENV).yml down -v; cd ../..; \
+			(cd $(SERVICES_DIR)/$$service && $(COMPOSE) down -v) || failed="$$failed $$service"; \
 		fi; \
-	done
+	done; \
+	$(REPORT_FAILED)
 endif
 	@echo "$(GREEN)✓ Services arrêtés et volumes supprimés$(NC)"
 
-restart: down up ## Redémarre les services
+restart: require-image-tag down up ## Redémarre les services
 
-rebuild: ## Rebuild et lance les services (avec reconstruction des images)
+rebuild: require-image-tag ## Rebuild et lance les services (avec reconstruction des images)
 ifdef SERVICE
 	@echo "$(YELLOW)Rebuild et démarrage du service $(SERVICE) ($(ENV))...$(NC)"
-	@cd $(SERVICES_DIR)/$(SERVICE) && docker compose -f compose.$(ENV).yml up --build -d
+	@cd $(SERVICES_DIR)/$(SERVICE) && $(COMPOSE) up --build -d
 	@echo "$(GREEN)✓ Service $(SERVICE) rebuilded et démarré$(NC)"
 else
 	@echo "$(YELLOW)Rebuild et démarrage de tous les services ($(ENV))...$(NC)"
@@ -111,16 +131,17 @@ else
 		compose_file="$(SERVICES_DIR)/$$service/compose.$(ENV).yml"; \
 		if [ -f "$$compose_file" ]; then \
 			echo "$(BLUE)→ Rebuild de $$service...$(NC)"; \
-			cd $(SERVICES_DIR)/$$service && docker compose -f compose.$(ENV).yml up --build -d; cd ../..; \
+			(cd $(SERVICES_DIR)/$$service && $(COMPOSE) up --build -d) || failed="$$failed $$service"; \
 		fi; \
-	done
+	done; \
+	$(REPORT_FAILED)
 	@echo "$(GREEN)✓ Tous les services sont rebuilded et démarrés$(NC)"
 endif
 
-pull: ## Pull les images depuis le registry (pour prod/integ)
+pull: require-image-tag ## Pull les images depuis le registry (pour prod/integ)
 ifdef SERVICE
 	@echo "$(YELLOW)Pull des images pour $(SERVICE) ($(ENV))...$(NC)"
-	@cd $(SERVICES_DIR)/$(SERVICE) && docker compose -f compose.$(ENV).yml pull
+	@cd $(SERVICES_DIR)/$(SERVICE) && $(COMPOSE) pull
 	@echo "$(GREEN)✓ Images pullées$(NC)"
 else
 	@echo "$(YELLOW)Pull des images pour tous les services ($(ENV))...$(NC)"
@@ -129,18 +150,19 @@ else
 		compose_file="$(SERVICES_DIR)/$$service/compose.$(ENV).yml"; \
 		if [ -f "$$compose_file" ]; then \
 			echo "$(BLUE)→ Pull de $$service...$(NC)"; \
-			cd $(SERVICES_DIR)/$$service && docker compose -f compose.$(ENV).yml pull; cd ../..; \
+			(cd $(SERVICES_DIR)/$$service && $(COMPOSE) pull) || failed="$$failed $$service"; \
 		fi; \
-	done
+	done; \
+	$(REPORT_FAILED)
 	@echo "$(GREEN)✓ Toutes les images sont pullées$(NC)"
 endif
 
-deploy: network down pull up ## Déploiement complet (down + pull + up)
+deploy: require-image-tag network down pull up ## Déploiement complet (down + pull + up)
 	@echo "$(GREEN)✓✓✓ Déploiement terminé avec succès! ✓✓✓$(NC)"
 
 logs: ## Affiche les logs (SERVICE requis ou ALL pour tous)
 ifdef SERVICE
-	@cd $(SERVICES_DIR)/$(SERVICE) && docker compose -f compose.$(ENV).yml logs -f
+	@cd $(SERVICES_DIR)/$(SERVICE) && $(COMPOSE) logs -f
 else
 	@echo "$(RED)Veuillez spécifier un SERVICE ou utilisez 'make logs-all'$(NC)"
 endif
@@ -150,7 +172,7 @@ logs-all: ## Affiche les logs de tous les services
 		service=$$(basename $$dir); \
 		compose_file="$(SERVICES_DIR)/$$service/compose.$(ENV).yml"; \
 		if [ -f "$$compose_file" ]; then \
-			cd $(SERVICES_DIR)/$$service && docker compose -f compose.$(ENV).yml logs --tail=50; cd ../..; \
+			cd $(SERVICES_DIR)/$$service && $(COMPOSE) logs --tail=50; cd ../..; \
 		fi; \
 	done
 
@@ -161,22 +183,23 @@ ps: ## Liste tous les conteneurs en cours d'exécution
 		compose_file="$(SERVICES_DIR)/$$service/compose.$(ENV).yml"; \
 		if [ -f "$$compose_file" ]; then \
 			echo "$(YELLOW)→ $$service:$(NC)"; \
-			cd $(SERVICES_DIR)/$$service && docker compose -f compose.$(ENV).yml ps; cd ../..; \
+			cd $(SERVICES_DIR)/$$service && $(COMPOSE) ps; cd ../..; \
 		fi; \
 	done
 
 build: ## Rebuild tous les services sans les démarrer
 ifdef SERVICE
-	@cd $(SERVICES_DIR)/$(SERVICE) && docker compose -f compose.$(ENV).yml build
+	@cd $(SERVICES_DIR)/$(SERVICE) && $(COMPOSE) build
 else
 	@for dir in $(SERVICES_DIR)/*/; do \
 		service=$$(basename $$dir); \
 		compose_file="$(SERVICES_DIR)/$$service/compose.$(ENV).yml"; \
 		if [ -f "$$compose_file" ]; then \
 			echo "$(BLUE)→ Build de $$service...$(NC)"; \
-			cd $(SERVICES_DIR)/$$service && docker compose -f compose.$(ENV).yml build; cd ../..; \
+			(cd $(SERVICES_DIR)/$$service && $(COMPOSE) build) || failed="$$failed $$service"; \
 		fi; \
-	done
+	done; \
+	$(REPORT_FAILED)
 	@echo "$(GREEN)✓ Build terminé$(NC)"
 endif
 
@@ -328,7 +351,7 @@ list: ## Liste tous les services disponibles
 
 swagger-generate: ## Regénère le fichier swagger.json pour le service adventure
 	@echo "$(YELLOW)Génération de swagger.json pour adventure...$(NC)"
-	@cd $(SERVICES_DIR)/adventure && docker compose -f compose.$(ENV).yml exec chariot-adventure npm run swagger:generate
+	@cd $(SERVICES_DIR)/adventure && $(COMPOSE) exec chariot-adventure npm run swagger:generate
 	@echo "$(GREEN)✓ swagger.json généré$(NC)"
 
 # Alias pratiques
@@ -430,24 +453,24 @@ stripe-trigger-checkout: ## Déclenche un event Stripe checkout.session.complete
 
 seed: ## Lance le seeder pour adventure
 	@echo "$(YELLOW)Exécution du seeder pour adventure...$(NC)"
-	@cd $(SERVICES_DIR)/adventure && docker compose -f compose.$(ENV).yml exec chariot-adventure npm run seed
+	@cd $(SERVICES_DIR)/adventure && $(COMPOSE) exec chariot-adventure npm run seed
 	@echo "$(GREEN)✓ Seeder exécuté$(NC)"
 
 seed-clean: ## Lance le seeder avec nettoyage pour adventure
 	@echo "$(YELLOW)Nettoyage et exécution du seeder pour adventure...$(NC)"
-	@cd $(SERVICES_DIR)/adventure && docker compose -f compose.$(ENV).yml exec chariot-adventure npm run seed:clean
+	@cd $(SERVICES_DIR)/adventure && $(COMPOSE) exec chariot-adventure npm run seed:clean
 	@echo "$(GREEN)✓ Base de données nettoyée et seeder exécuté$(NC)"
 # --- Scripts de données adventure ---
 # En dev, le conteneur exécute les sources (ts-node) ; en integ/prod, l'image ne contient que dist/ (ni npm ni ts-node).
 adventure_script = $(if $(filter dev,$(ENV)),npm run $(1) --,node dist/$(2).js)
-ADVENTURE_EXEC = cd $(SERVICES_DIR)/adventure && docker compose -f compose.$(ENV).yml exec chariot-adventure
+ADVENTURE_EXEC = cd $(SERVICES_DIR)/adventure && $(COMPOSE) exec chariot-adventure
 
 ruleset-import: ## Importe les rulesets (ENV=dev|integ|prod, ARGS="--dry-run" ou "--key=dnd5e-2014")
 	@$(ADVENTURE_EXEC) $(call adventure_script,ruleset:import,seeder/rulesets/import-rulesets) $(ARGS)
 
 users-names-cleanup: ## Régularise les noms Keycloak (dry run ; ARGS=--apply) et copie le rapport CSV (données personnelles) ici
 	@$(ADVENTURE_EXEC) $(call adventure_script,users:names-cleanup,scripts/user-names-cleanup/run-user-names-cleanup) --out /tmp/user-names-report.csv $(ARGS)
-	@cd $(SERVICES_DIR)/adventure && docker compose -f compose.$(ENV).yml cp chariot-adventure:/tmp/user-names-report.csv $(CURDIR)/user-names-report-$(ENV).csv
+	@cd $(SERVICES_DIR)/adventure && $(COMPOSE) cp chariot-adventure:/tmp/user-names-report.csv $(CURDIR)/user-names-report-$(ENV).csv
 	@echo "$(YELLOW)Rapport : user-names-report-$(ENV).csv (données personnelles, à supprimer après usage)$(NC)"
 
 users-email-verification-reset: ## Réinitialise la vérification d'e-mail (dry run ; ARGS=--apply)

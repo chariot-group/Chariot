@@ -12,7 +12,7 @@ services:
     volumes:
       - keycloak_db_data_integ:/var/lib/postgresql/data
     networks:
-      - sso-network-integ
+      - sso-network
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${KEYCLOAK_DB_USER}"]
       interval: 15s
@@ -21,17 +21,13 @@ services:
       start_period: 20s
 
   keycloak:
-    build:
-      context: .
-      dockerfile_inline: |
-        FROM quay.io/keycloak/keycloak:26.4
-        RUN /opt/keycloak/bin/kc.sh build --db=postgres --health-enabled=true --metrics-enabled=true
+    image: ghcr.io/chariot-group/chariot-sso-integration:${CHARIOT_IMAGE_TAG:?set by deploy.sh}
     restart: unless-stopped
     container_name: keycloak-integ
+    stop_grace_period: 30s
     command:
       - start
       - --optimized
-      - --import-realm
     environment:
       KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN_USER}
       KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
@@ -57,14 +53,11 @@ services:
       CHARIOT_EMAIL_LOGO_URL: ${CHARIOT_EMAIL_LOGO_URL:-https://integ.chariot.tools/assets/email/logo.png}
       # Privacy policy link of the registration newsletter checkbox; hidden when empty (FR-profile-gdpr).
       CHARIOT_PRIVACY_POLICY_URL: ${CHARIOT_PRIVACY_POLICY_URL:-}
-    volumes:
-      - ./keycloak/realm-export.integ.json:/opt/keycloak/data/import/realm-export.json:ro
-      - ./keycloak/themes:/opt/keycloak/themes:ro
     depends_on:
       keycloak-db:
         condition: service_healthy
     networks:
-      - sso-network-integ
+      - sso-network
       - traefik-public
       - chariot-group-network-integ
     labels:
@@ -78,17 +71,32 @@ services:
       - "traefik.http.middlewares.keycloak-headers.headers.customrequestheaders.X-Forwarded-Port=443"
       - "traefik.http.routers.keycloak-integ.middlewares=keycloak-headers"
     healthcheck:
-      test: ["CMD-SHELL", "/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080/auth --realm master --user $${KEYCLOAK_ADMIN} --password $${KEYCLOAK_ADMIN_PASSWORD} 2>&1 | grep -q 'Logging into'"]
+      # Ready once the server runs and reaches its database (no curl in the image).
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.0\r\n\r\n' >&3 && grep -q '200 OK' <&3"]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 120s
 
+  # Applies keycloak/realm.yml, then stops.
   keycloak-config:
-    image: quay.io/keycloak/keycloak:26.4
+    image: ghcr.io/chariot-group/chariot-sso-integration:${CHARIOT_IMAGE_TAG:?set by deploy.sh}
+    entrypoint: ["java", "-jar", "/opt/chariot/keycloak-config-cli.jar"]
+    # Started by deploy.sh once Keycloak is healthy, or by hand: docker compose run --rm keycloak-config
+    profiles: [config]
     container_name: keycloak-config-integ
     restart: "no"
     environment:
+      KEYCLOAK_URL: http://keycloak-integ:8080
+      KEYCLOAK_USER: ${KEYCLOAK_ADMIN_USER}
+      KEYCLOAK_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      REALM_DISPLAY_NAME: Chariot SSO - Integration
+      REALM_DISPLAY_NAME_HTML: <b>Chariot</b> SSO - Integration
+      # Sites allowed to sign in with the SSO.
+      CHARIOT_WEB_URL: https://integ.chariot.tools
+      CHARIOT_APP_URL: https://integ-app.chariot.tools
+      CHARIOT_ADMIN_URL: https://${ADMIN_HOST:?set ADMIN_HOST, same value as the admin service}
+      CHARIOT_CODEX_URL: https://integ.codex.chariot.tools
       KEYCLOAK_SMTP_HOST: ${SMTP_HOST}
       KEYCLOAK_SMTP_PORT: ${SMTP_PORT}
       KEYCLOAK_SMTP_USER: ${SMTP_USER}
@@ -97,26 +105,24 @@ services:
       KEYCLOAK_SMTP_FROM_DISPLAY_NAME: ${KEYCLOAK_SMTP_FROM_DISPLAY_NAME}
       KEYCLOAK_SMTP_REPLY_TO: ${KEYCLOAK_SMTP_REPLY_TO}
       KEYCLOAK_SMTP_REPLY_TO_DISPLAY_NAME: ${KEYCLOAK_SMTP_REPLY_TO_DISPLAY_NAME}
+      KEYCLOAK_SMTP_STARTTLS: "true"
+      # Only used by first-admin.yml.
       KEYCLOAK_ADMIN_USER: ${KEYCLOAK_ADMIN_USER}
-      KEYCLOAK_ADMIN_EMAIL: ${KEYCLOAK_ADMIN_EMAIL}
       KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KEYCLOAK_ADMIN_EMAIL: ${KEYCLOAK_ADMIN_EMAIL}
       KEYCLOAK_ADMIN_FIRSTNAME: ${KEYCLOAK_ADMIN_FIRSTNAME}
       KEYCLOAK_ADMIN_LASTNAME: ${KEYCLOAK_ADMIN_LASTNAME}
-    volumes:
-      - ./keycloak-config.sh:/keycloak-config.sh:ro
     networks:
-      - sso-network-integ
+      - sso-network
     depends_on:
       keycloak:
         condition: service_healthy
-    entrypoint: ["/bin/sh"]
-    command: ["/keycloak-config.sh", "integ"]
 
 volumes:
   keycloak_db_data_integ:
 
 networks:
-  sso-network-integ:
+  sso-network:
     driver: bridge
   traefik-public:
     external: true
