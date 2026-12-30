@@ -231,6 +231,7 @@ export function ComboboxInput({
           placeholder={placeholder}
           aria-invalid={ariaInvalid}
           aria-describedby={ariaDescribedby}
+          role="combobox"
           aria-autocomplete="list"
           aria-expanded={showSuggestions}
           aria-controls={showSuggestions ? suggestionsListId : undefined}
