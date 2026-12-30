@@ -1882,6 +1882,19 @@ Keycloak stores every username in lower case. The registration form mirrors it s
   - It is disabled while a character form is in edit mode, while a dialog, sheet or menu is open, and inside the sidebar
 - A select opened by a tap MUST NOT pick the option under the finger at the end of that same tap: the list opens below its field (`popper`) on touch devices
 
+### Shared visual conventions (#1709)
+
+- The app font is Inter Tight on every page of the web client, portalled content (dialogs, menus, tooltips) and the Storybook catalog included
+- Every theme color used by a class, the violet `purple` included, MUST work with opacity and state variants (`bg-purple/25`, `focus-visible:ring-purple/40`)
+- An invalid field (text, number, select, textarea) shows a visible error border, in addition to its error message
+- Every visible text and accessible name is translated (fr, en, es), calculator buttons and inputs included
+- Dialogs use the default dialog background, and `DialogFooter` keeps its own layout: the button order is the same in every dialog
+- Every confirmation dialog is one shared `ui` component, supporting a trigger or a controlled open state, a loading state that blocks closing, and confirmation with Enter
+- Destructive actions use the destructive button type, never a hand-styled red button
+- Field labels use the `Label` primitive without local typography
+- The `secondary` badge meets WCAG AA (4.5:1) in both themes
+- Autocomplete and tag fields expose the `combobox` role
+
 ### Component catalog (Storybook)
 
 - A Storybook catalog of the base UI components (`services/web/client/src/components/ui/`) is the reference for **how components are used**, next to `docs/design.md`, which stays the reference for **design rules** (tokens, spacing, typography, responsive, page layouts)
@@ -1928,6 +1941,9 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - Manual: every page readable in Light (text, focus, hover, selection), Dark unchanged
 - Unit (touch): the pull-to-refresh decision reloads only past the threshold, from the top of the content, outside edit mode and dialogs (nominal, below threshold, edit mode guard)
 - Manual (iPhone Safari): focusing a field in the app, the class select and the login page does not zoom; pinch-to-zoom still works; pulling down from the top of a page reloads it; tapping the class select opens the list without picking a class
+- Unit: the sans font token points to the app font variable and `purple` is a theme color (nominal); the Storybook preview provides the font variable (edge); no theme font token points to an undefined variable for sans (guard)
+- Unit: an invalid input, number field, select and textarea carry a border width and the error color (nominal); a valid field shows no error border (guard)
+- Unit: the calculator accessible names come from the translations, with the same keys in fr, en and es (nominal, guard)
 
 **References**:
 
@@ -4328,6 +4344,7 @@ Each initiative tracker row carries:
 - Repeated identical icons (e.g., SRD badge, "Validated by Chariot" badge) that appear on every item in a list MUST be explained once via a visible **legend** (static labeled row) rather than per-item tooltips.
 - Tooltips that are **redundant** with an immediately visible label or with an `aria-label` identical to the tooltip content MUST be removed; the `aria-label` alone is sufficient for screen readers.
 - Tooltips on **disabled** interactive elements (explaining why the element is disabled) are exempt from the InfoTooltip migration when the element cannot receive focus; they SHOULD still be converted to InfoTooltip to support touch devices.
+- The explanation of a disabled button MUST be reachable with the keyboard: the wrapper around the disabled control takes focus, shows a visible focus ring and opens the tooltip.
 - The `?` button MUST be hidden on devices with fine pointer / hover capability via `[@media(hover:hover)]:hidden`; it MUST be visible on touch/coarse pointer devices.
 - The Popover content MUST be responsive: `max-w-[min(20rem,calc(100vw-2rem))]`, positioned to avoid viewport overflow.
 
@@ -4341,6 +4358,7 @@ Each initiative tracker row carries:
 
 - Nominal: `InfoTooltip` renders children + hidden `?` button on DOM; tooltip visible on hover (desktop simulation).
 - Edge: `?` button is visible when `@media (hover: none)` is active (touch simulation); Popover opens on click.
+- Keyboard: the explanation of a disabled button opens on focus (nominal); an enabled button adds no extra tab stop (guard).
 - Regression: no raw `Tooltip` wrapping icon-only informational elements without a corresponding `InfoTooltip` or legend.
 
 **References**:
