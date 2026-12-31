@@ -5,7 +5,10 @@
     "label": {
       "en": "Light armor",
       "fr": "Armures légères",
-      "es": "Armaduras ligeras"
+      "es": "Armaduras ligeras",
+      "de": "Leichte Rüstung",
+      "pt": "Armadura leve",
+      "it": "Armature leggere"
     },
     "tags": [],
     "data": {}
@@ -16,7 +19,10 @@
     "label": {
       "en": "Medium armor",
       "fr": "Armures intermédiaires",
-      "es": "Armaduras medias"
+      "es": "Armaduras medias",
+      "de": "Mittelschwere Rüstung",
+      "pt": "Armadura média",
+      "it": "Armature medie"
     },
     "tags": [],
     "data": {}
@@ -27,7 +33,10 @@
     "label": {
       "en": "Heavy armor",
       "fr": "Armures lourdes",
-      "es": "Armaduras pesadas"
+      "es": "Armaduras pesadas",
+      "de": "Schwere Rüstung",
+      "pt": "Armadura pesada",
+      "it": "Armature pesanti"
     },
     "tags": [],
     "data": {}
@@ -38,7 +47,10 @@
     "label": {
       "en": "Shields",
       "fr": "Boucliers",
-      "es": "Escudos"
+      "es": "Escudos",
+      "de": "Schilde",
+      "pt": "Escudos",
+      "it": "Scudi"
     },
     "tags": [],
     "data": {}
@@ -49,7 +61,10 @@
     "label": {
       "en": "Padded armor",
       "fr": "Armure matelassée",
-      "es": "Armadura acolchada"
+      "es": "Armadura acolchada",
+      "de": "Wattierte Rüstung",
+      "pt": "Armadura acolchoada",
+      "it": "Armatura imbottita"
     },
     "parentKey": "light-armor",
     "tags": ["light-armor"],
@@ -70,7 +85,10 @@
     "label": {
       "en": "Leather armor",
       "fr": "Armure de cuir",
-      "es": "Armadura de cuero"
+      "es": "Armadura de cuero",
+      "de": "Lederrüstung",
+      "pt": "Armadura de couro",
+      "it": "Armatura di cuoio"
     },
     "parentKey": "light-armor",
     "tags": ["light-armor"],
@@ -91,7 +109,10 @@
     "label": {
       "en": "Studded leather armor",
       "fr": "Armure de cuir clouté",
-      "es": "Armadura de cuero tachonado"
+      "es": "Armadura de cuero tachonado",
+      "de": "Beschlagene Lederrüstung",
+      "pt": "Armadura de couro batido",
+      "it": "Armatura di cuoio borchiato"
     },
     "parentKey": "light-armor",
     "tags": ["light-armor"],
@@ -112,7 +133,10 @@
     "label": {
       "en": "Hide armor",
       "fr": "Armure de peau",
-      "es": "Armadura de pieles"
+      "es": "Armadura de pieles",
+      "de": "Fellrüstung",
+      "pt": "Gibão de peles",
+      "it": "Armatura di pelle"
     },
     "parentKey": "medium-armor",
     "tags": ["medium-armor"],
@@ -133,7 +157,10 @@
     "label": {
       "en": "Chain shirt",
       "fr": "Chemise de mailles",
-      "es": "Camisote de mallas"
+      "es": "Camisote de mallas",
+      "de": "Kettenhemd",
+      "pt": "Camisão de malha",
+      "it": "Giaco di maglia"
     },
     "parentKey": "medium-armor",
     "tags": ["medium-armor"],
@@ -154,7 +181,10 @@
     "label": {
       "en": "Scale mail",
       "fr": "Armure d'écailles",
-      "es": "Cota de escamas"
+      "es": "Cota de escamas",
+      "de": "Schuppenpanzer",
+      "pt": "Brunea",
+      "it": "Corazza di scaglie"
     },
     "parentKey": "medium-armor",
     "tags": ["medium-armor"],
@@ -175,7 +205,10 @@
     "label": {
       "en": "Breastplate",
       "fr": "Cuirasse",
-      "es": "Coraza"
+      "es": "Coraza",
+      "de": "Brustplatte",
+      "pt": "Peitoral",
+      "it": "Corazza di piastre"
     },
     "parentKey": "medium-armor",
     "tags": ["medium-armor"],
@@ -196,7 +229,10 @@
     "label": {
       "en": "Half plate",
       "fr": "Demi-plate",
-      "es": "Semiplacas"
+      "es": "Semiplacas",
+      "de": "Halber Plattenpanzer",
+      "pt": "Meia-armadura",
+      "it": "Mezza armatura"
     },
     "parentKey": "medium-armor",
     "tags": ["medium-armor"],
@@ -217,7 +253,10 @@
     "label": {
       "en": "Ring mail",
       "fr": "Broigne",
-      "es": "Cota de anillas"
+      "es": "Cota de anillas",
+      "de": "Ringpanzer",
+      "pt": "Cota de anéis",
+      "it": "Corazza ad anelli"
     },
     "parentKey": "heavy-armor",
     "tags": ["heavy-armor"],
@@ -238,7 +277,10 @@
     "label": {
       "en": "Chain mail",
       "fr": "Cotte de mailles",
-      "es": "Cota de mallas"
+      "es": "Cota de mallas",
+      "de": "Kettenrüstung",
+      "pt": "Cota de malha",
+      "it": "Cotta di maglia"
     },
     "parentKey": "heavy-armor",
     "tags": ["heavy-armor"],
@@ -259,7 +301,10 @@
     "label": {
       "en": "Splint armor",
       "fr": "Clibanion",
-      "es": "Armadura de bandas"
+      "es": "Armadura de bandas",
+      "de": "Schienenpanzer",
+      "pt": "Cota de talas",
+      "it": "Corazza a strisce"
     },
     "parentKey": "heavy-armor",
     "tags": ["heavy-armor"],
@@ -280,7 +325,10 @@
     "label": {
       "en": "Plate armor",
       "fr": "Harnois",
-      "es": "Armadura de placas"
+      "es": "Armadura de placas",
+      "de": "Plattenpanzer",
+      "pt": "Armadura de placas",
+      "it": "Armatura completa"
     },
     "parentKey": "heavy-armor",
     "tags": ["heavy-armor"],
@@ -301,7 +349,10 @@
     "label": {
       "en": "Shield",
       "fr": "Bouclier",
-      "es": "Escudo"
+      "es": "Escudo",
+      "de": "Schild",
+      "pt": "Escudo",
+      "it": "Scudo"
     },
     "parentKey": "shields",
     "tags": ["shields"],

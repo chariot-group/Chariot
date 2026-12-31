@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { ReleaseNote, SupportedLocale } from "@/data/release-notes";
+import { LOCALE_REGIONS } from "@/i18n/request";
 import { cn } from "@/lib/utils";
 import { publicCardClass } from "@/components/public/PublicCard";
 
@@ -29,7 +30,7 @@ export interface ReleaseNotesViewerLabels {
 
 /** Dates are calendar days (`YYYY-MM-DD`): formatted in UTC so server and browser render the same day. */
 export function formatReleaseDate(isoDate: string, locale: SupportedLocale): string {
-  return new Date(isoDate).toLocaleDateString(locale === "fr" ? "fr-FR" : locale === "es" ? "es-ES" : "en-GB", {
+  return new Date(isoDate).toLocaleDateString(locale === "en" ? "en-GB" : LOCALE_REGIONS[locale], {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -206,7 +207,7 @@ export function ReleaseNoteContent({
   headingLevel?: "h2" | "h3";
   appearance?: ReleaseNotesAppearance;
 }) {
-  const translation = note.translations[locale];
+  const translation = note.translations[locale] ?? note.translations.en;
   const Heading = headingLevel;
   const isPublic = appearance === "public";
   return (

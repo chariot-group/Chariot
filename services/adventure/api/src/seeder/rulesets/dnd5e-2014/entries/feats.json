@@ -5,12 +5,18 @@
     "label": {
       "en": "Alert",
       "fr": "Vigilant",
-      "es": "Alerta"
+      "es": "Alerta",
+      "de": "Wachsam",
+      "pt": "Alerta",
+      "it": "Allerta"
     },
     "description": {
       "en": "Always on the lookout for danger: you gain a +5 bonus to initiative, you can't be surprised while you are conscious, and other creatures don't gain advantage on attack rolls against you as a result of being unseen by you.",
       "fr": "Toujours à l'affût du danger : tu obtiens un bonus de +5 à l'initiative, tu ne peux pas être surpris tant que tu es conscient, et les autres créatures n'ont pas l'avantage à leurs attaques contre toi du fait que tu ne les vois pas.",
-      "es": "Siempre atento al peligro: obtienes un +5 a la iniciativa, no puedes ser sorprendido mientras estés consciente y las demás criaturas no obtienen ventaja en sus ataques contra ti por no ser vistas por ti."
+      "es": "Siempre atento al peligro: obtienes un +5 a la iniciativa, no puedes ser sorprendido mientras estés consciente y las demás criaturas no obtienen ventaja en sus ataques contra ti por no ser vistas por ti.",
+      "de": "Du hältst stets Ausschau nach Gefahren: Du erhältst einen Bonus von +5 auf Initiative, kannst nicht überrascht werden, solange du bei Bewusstsein bist, und andere Kreaturen haben keinen Vorteil bei Angriffswürfen gegen dich, weil du sie nicht siehst.",
+      "pt": "Sempre atento ao perigo: você recebe +5 na iniciativa, não pode ser surpreendido enquanto estiver consciente, e outras criaturas não têm vantagem nas jogadas de ataque contra você por não serem vistas.",
+      "it": "Sempre all'erta: ottieni un bonus di +5 all'iniziativa, non puoi essere sorpreso finché sei cosciente e le altre creature non ottengono vantaggio ai tiri per colpire contro di te perché non le vedi."
     },
     "tags": [],
     "data": {},
@@ -29,12 +35,18 @@
     "label": {
       "en": "Athlete",
       "fr": "Athlète",
-      "es": "Atleta"
+      "es": "Atleta",
+      "de": "Athlet",
+      "pt": "Atleta",
+      "it": "Atleta"
     },
     "description": {
       "en": "Increase your Strength or Dexterity by 1. Standing up from prone uses only 5 feet of movement, climbing doesn't cost extra movement, and you can make a running long or high jump after moving only 5 feet.",
       "fr": "Augmente ta Force ou ta Dextérité de 1. Te relever ne te coûte que 1,50 m de mouvement, escalader ne te coûte pas de mouvement supplémentaire, et tu peux sauter en longueur ou en hauteur avec élan après seulement 1,50 m de course.",
-      "es": "Aumenta tu Fuerza o Destreza en 1. Levantarte del suelo solo te cuesta 5 pies de movimiento, trepar no te cuesta movimiento adicional y puedes hacer un salto largo o alto con carrerilla tras moverte solo 5 pies."
+      "es": "Aumenta tu Fuerza o Destreza en 1. Levantarte del suelo solo te cuesta 5 pies de movimiento, trepar no te cuesta movimiento adicional y puedes hacer un salto largo o alto con carrerilla tras moverte solo 5 pies.",
+      "de": "Erhöhe deine Stärke oder Geschicklichkeit um 1. Aufstehen kostet nur 1,5 m Bewegung, Klettern kostet keine zusätzliche Bewegung, und für Weit- und Hochsprünge aus dem Lauf genügen dir 1,5 m Anlauf.",
+      "pt": "Aumente sua Força ou Destreza em 1. Levantar-se custa só 1,5 m de movimento, escalar não custa movimento extra, e você pode saltar em distância ou altura com corrida após se mover só 1,5 m.",
+      "it": "Aumenta di 1 la tua Forza o Destrezza. Rialzarti da prono usa solo 1,5 m di movimento, scalare non costa movimento extra e puoi saltare in lungo o in alto con rincorsa dopo soli 1,5 m."
     },
     "tags": [],
     "data": {},
@@ -46,12 +58,18 @@
         "label": {
           "en": "Ability score (+1)",
           "fr": "Caractéristique (+1)",
-          "es": "Característica (+1)"
+          "es": "Característica (+1)",
+          "de": "Attributswert (+1)",
+          "pt": "Valor de atributo (+1)",
+          "it": "Punteggio di caratteristica (+1)"
         },
         "description": {
           "en": "The chosen ability score increases.",
           "fr": "La caractéristique choisie augmente.",
-          "es": "La característica elegida aumenta."
+          "es": "La característica elegida aumenta.",
+          "de": "Der gewählte Attributswert steigt.",
+          "pt": "O valor de atributo escolhido aumenta.",
+          "it": "Il punteggio di caratteristica scelto aumenta."
         },
         "from": {
           "type": "ability",
@@ -74,12 +92,18 @@
     "label": {
       "en": "Actor",
       "fr": "Comédien",
-      "es": "Actor"
+      "es": "Actor",
+      "de": "Schauspieler",
+      "pt": "Ator",
+      "it": "Attore"
     },
     "description": {
       "en": "Increase your Charisma by 1. You have advantage on Charisma (Deception) and Charisma (Performance) checks when trying to pass yourself off as a different person, and you can mimic the speech of another person or the sounds of creatures you have heard for at least 1 minute.",
       "fr": "Augmente ton Charisme de 1. Tu as l'avantage aux tests de Charisme (Tromperie) et (Représentation) pour te faire passer pour quelqu'un d'autre, et tu peux imiter la voix d'une personne ou les sons de créatures que tu as entendus pendant au moins 1 minute.",
-      "es": "Aumenta tu Carisma en 1. Tienes ventaja en las pruebas de Carisma (Engaño) y (Interpretación) para hacerte pasar por otra persona, y puedes imitar la voz de alguien o los sonidos de criaturas que hayas oído durante al menos 1 minuto."
+      "es": "Aumenta tu Carisma en 1. Tienes ventaja en las pruebas de Carisma (Engaño) y (Interpretación) para hacerte pasar por otra persona, y puedes imitar la voz de alguien o los sonidos de criaturas que hayas oído durante al menos 1 minuto.",
+      "de": "Erhöhe dein Charisma um 1. Du hast Vorteil bei Charismawürfen (Täuschen) und (Auftreten), wenn du dich als jemand anderes ausgibst, und kannst die Sprechweise einer Person oder die Laute von Kreaturen nachahmen, die du mindestens 1 Minute lang gehört hast.",
+      "pt": "Aumente seu Carisma em 1. Você tem vantagem em testes de Carisma (Enganação) e Carisma (Atuação) quando tenta se passar por outra pessoa, e pode imitar a fala de outra pessoa ou os sons de criaturas que ouviu por pelo menos 1 minuto.",
+      "it": "Aumenta di 1 il tuo Carisma. Hai vantaggio alle prove di Carisma (Inganno) e Carisma (Intrattenere) quando cerchi di farti passare per un'altra persona, e puoi imitare la parlata di una persona o i versi di creature che hai sentito per almeno 1 minuto."
     },
     "tags": [],
     "data": {},
@@ -98,12 +122,18 @@
     "label": {
       "en": "Charger",
       "fr": "Charge",
-      "es": "Cargador"
+      "es": "Cargador",
+      "de": "Anstürmer",
+      "pt": "Investida",
+      "it": "Carica"
     },
     "description": {
       "en": "When you use your action to Dash, you can use a bonus action to make one melee weapon attack or to shove a creature. If you move at least 10 feet in a straight line first, you gain +5 to the attack's damage or push the target up to 10 feet.",
       "fr": "Lorsque tu utilises ton action pour Foncer, tu peux utiliser une action bonus pour faire une attaque d'arme de corps à corps ou pousser une créature. Si tu t'es d'abord déplacé d'au moins 3 m en ligne droite, tu obtiens +5 aux dégâts de l'attaque ou repousses la cible de 3 m.",
-      "es": "Cuando usas tu acción para Correr, puedes usar una acción adicional para hacer un ataque con arma cuerpo a cuerpo o empujar a una criatura. Si antes te mueves al menos 10 pies en línea recta, obtienes +5 al daño del ataque o empujas al objetivo hasta 10 pies."
+      "es": "Cuando usas tu acción para Correr, puedes usar una acción adicional para hacer un ataque con arma cuerpo a cuerpo o empujar a una criatura. Si antes te mueves al menos 10 pies en línea recta, obtienes +5 al daño del ataque o empujas al objetivo hasta 10 pies.",
+      "de": "Wenn du die Aktion Spurt ausführst, kannst du als Bonusaktion einen Nahkampfwaffenangriff ausführen oder eine Kreatur stoßen. Bewegst du dich zuvor mindestens 3 m in gerader Linie, erhältst du +5 auf den Schaden oder stößt das Ziel bis zu 3 m weit.",
+      "pt": "Quando usa sua ação para Disparada, você pode usar uma ação bônus para fazer um ataque com arma corpo a corpo ou empurrar uma criatura. Se antes se mover pelo menos 3 m em linha reta, recebe +5 no dano do ataque ou empurra o alvo até 3 m.",
+      "it": "Quando usi l'azione di Scatto, puoi usare un'azione bonus per effettuare un attacco con arma da mischia o spingere una creatura. Se prima ti muovi di almeno 3 m in linea retta, ottieni +5 ai danni dell'attacco o spingi il bersaglio fino a 3 m."
     },
     "tags": [],
     "data": {},
@@ -116,12 +146,18 @@
     "label": {
       "en": "Crossbow Expert",
       "fr": "Expert en arbalète",
-      "es": "Experto en ballestas"
+      "es": "Experto en ballestas",
+      "de": "Armbrustexperte",
+      "pt": "Especialista em Bestas",
+      "it": "Esperto di Balestre"
     },
     "description": {
       "en": "You ignore the loading property of crossbows you are proficient with; being within 5 feet of a hostile creature doesn't impose disadvantage on your ranged attack rolls; and when you attack with a one-handed weapon using the Attack action, you can attack with a loaded hand crossbow as a bonus action.",
       "fr": "Tu ignores la propriété chargement des arbalètes que tu maîtrises ; être à 1,50 m d'une créature hostile ne t'impose pas le désavantage aux attaques à distance ; et lorsque tu attaques avec une arme à une main en faisant l'action Attaquer, tu peux attaquer avec une arbalète de poing chargée par une action bonus.",
-      "es": "Ignoras la propiedad de recarga de las ballestas con las que eres competente; estar a 5 pies de una criatura hostil no te impone desventaja en los ataques a distancia; y al atacar con un arma a una mano en la acción de Atacar, puedes atacar con una ballesta de mano cargada como acción adicional."
+      "es": "Ignoras la propiedad de recarga de las ballestas con las que eres competente; estar a 5 pies de una criatura hostil no te impone desventaja en los ataques a distancia; y al atacar con un arma a una mano en la acción de Atacar, puedes atacar con una ballesta de mano cargada como acción adicional.",
+      "de": "Du ignorierst die Eigenschaft Laden bei Armbrüsten, mit denen du geübt bist; eine feindliche Kreatur im Abstand von bis zu 1,5 m gibt dir keinen Nachteil bei Fernkampfangriffswürfen; und wenn du mit der Angriffsaktion mit einer Einhandwaffe angreifst, kannst du als Bonusaktion mit einer geladenen Handarmbrust angreifen.",
+      "pt": "Você ignora a propriedade recarga das bestas com que tem proficiência; estar a até 1,5 m de uma criatura hostil não impõe desvantagem nas suas jogadas de ataque à distância; e, ao atacar com uma arma de uma mão usando a ação Atacar, pode atacar com uma besta de mão carregada como ação bônus.",
+      "it": "Ignori la proprietà ricarica delle balestre in cui hai competenza; trovarti entro 1,5 m da una creatura ostile non impone svantaggio ai tuoi tiri per colpire a distanza; e quando attacchi con un'arma a una mano usando l'azione di Attacco, puoi attaccare con una balestra a mano carica come azione bonus."
     },
     "tags": [],
     "data": {},
@@ -134,12 +170,18 @@
     "label": {
       "en": "Defensive Duelist",
       "fr": "Duelliste défensif",
-      "es": "Duelista defensivo"
+      "es": "Duelista defensivo",
+      "de": "Defensiver Duellant",
+      "pt": "Duelista Defensivo",
+      "it": "Duellante Difensivo"
     },
     "description": {
       "en": "When you are wielding a finesse weapon you are proficient with and another creature hits you with a melee attack, you can use your reaction to add your proficiency bonus to your AC for that attack, potentially causing it to miss.",
       "fr": "Lorsque tu manies une arme de finesse que tu maîtrises et qu'une autre créature te touche avec une attaque au corps à corps, tu peux utiliser ta réaction pour ajouter ton bonus de maîtrise à ta CA contre cette attaque, ce qui peut la faire rater.",
-      "es": "Cuando empuñas un arma sutil con la que eres competente y otra criatura te impacta con un ataque cuerpo a cuerpo, puedes usar tu reacción para sumar tu bonificador por competencia a tu CA contra ese ataque, pudiendo hacer que falle."
+      "es": "Cuando empuñas un arma sutil con la que eres competente y otra criatura te impacta con un ataque cuerpo a cuerpo, puedes usar tu reacción para sumar tu bonificador por competencia a tu CA contra ese ataque, pudiendo hacer que falle.",
+      "de": "Wenn du eine Finessewaffe führst, mit der du geübt bist, und eine andere Kreatur dich mit einem Nahkampfangriff trifft, kannst du als Reaktion deinen Übungsbonus für diesen Angriff zu deiner RK addieren, sodass er dich möglicherweise verfehlt.",
+      "pt": "Quando estiver empunhando uma arma com acuidade em que tem proficiência e outra criatura o atingir com um ataque corpo a corpo, você pode usar sua reação para somar seu bônus de proficiência à CA contra esse ataque, podendo fazê-lo errar.",
+      "it": "Quando impugni un'arma accurata in cui hai competenza e un'altra creatura ti colpisce con un attacco in mischia, puoi usare la reazione per aggiungere il bonus di competenza alla CA per quell'attacco, facendolo eventualmente mancare."
     },
     "tags": [],
     "data": {
@@ -157,12 +199,18 @@
     "label": {
       "en": "Dual Wielder",
       "fr": "Combattant à deux armes",
-      "es": "Combatiente con dos armas"
+      "es": "Combatiente con dos armas",
+      "de": "Beidhändiger Kämpfer",
+      "pt": "Ambidestro",
+      "it": "Combattente a Due Armi"
     },
     "description": {
       "en": "You gain a +1 bonus to AC while wielding a separate melee weapon in each hand; you can use two-weapon fighting even when the weapons aren't light; and you can draw or stow two one-handed weapons when you would normally draw or stow only one.",
       "fr": "Tu obtiens un bonus de +1 à la CA lorsque tu manies une arme de corps à corps dans chaque main ; tu peux combattre à deux armes même si elles ne sont pas légères ; et tu peux dégainer ou rengainer deux armes à une main au lieu d'une.",
-      "es": "Obtienes un +1 a la CA mientras empuñes un arma cuerpo a cuerpo distinta en cada mano; puedes combatir con dos armas aunque no sean ligeras; y puedes desenvainar o envainar dos armas a una mano cuando normalmente solo podrías una."
+      "es": "Obtienes un +1 a la CA mientras empuñes un arma cuerpo a cuerpo distinta en cada mano; puedes combatir con dos armas aunque no sean ligeras; y puedes desenvainar o envainar dos armas a una mano cuando normalmente solo podrías una.",
+      "de": "Du erhältst einen Bonus von +1 auf die RK, wenn du in jeder Hand eine eigene Nahkampfwaffe führst; du kannst auch mit nicht leichten Waffen mit zwei Waffen kämpfen; und du kannst zwei Einhandwaffen ziehen oder wegstecken, wenn du sonst nur eine ziehen oder wegstecken könntest.",
+      "pt": "Você recebe +1 na CA enquanto empunha uma arma corpo a corpo diferente em cada mão; pode lutar com duas armas mesmo que não sejam leves; e pode sacar ou guardar duas armas de uma mão quando normalmente sacaria ou guardaria só uma.",
+      "it": "Ottieni un bonus di +1 alla CA quando impugni un'arma da mischia diversa in ogni mano; puoi combattere con due armi anche se non sono leggere; e puoi estrarre o riporre due armi a una mano quando normalmente potresti farlo con una sola."
     },
     "tags": [],
     "data": {},
@@ -175,12 +223,18 @@
     "label": {
       "en": "Dungeon Delver",
       "fr": "Explorateur de donjons",
-      "es": "Explorador de mazmorras"
+      "es": "Explorador de mazmorras",
+      "de": "Gewölbeforscher",
+      "pt": "Explorador de Masmorras",
+      "it": "Esploratore di Dungeon"
     },
     "description": {
       "en": "You have advantage on Wisdom (Perception) and Intelligence (Investigation) checks to detect secret doors, and on saving throws to avoid or resist traps; you have resistance to trap damage; and you can search for traps while traveling at a normal pace.",
       "fr": "Tu as l'avantage aux tests de Sagesse (Perception) et d'Intelligence (Investigation) pour détecter les portes secrètes, et aux jets de sauvegarde pour éviter ou résister aux pièges ; tu as la résistance aux dégâts des pièges ; et tu peux chercher les pièges en voyageant à allure normale.",
-      "es": "Tienes ventaja en las pruebas de Sabiduría (Percepción) e Inteligencia (Investigación) para detectar puertas secretas, y en las tiradas de salvación para evitar o resistir trampas; tienes resistencia al daño de trampas; y puedes buscar trampas viajando a ritmo normal."
+      "es": "Tienes ventaja en las pruebas de Sabiduría (Percepción) e Inteligencia (Investigación) para detectar puertas secretas, y en las tiradas de salvación para evitar o resistir trampas; tienes resistencia al daño de trampas; y puedes buscar trampas viajando a ritmo normal.",
+      "de": "Du hast Vorteil bei Weisheitswürfen (Wahrnehmung) und Intelligenzwürfen (Nachforschungen), um Geheimtüren zu entdecken, sowie bei Rettungswürfen, um Fallen zu entgehen oder zu widerstehen; du hast Resistenz gegen Schaden durch Fallen; und du kannst in normalem Reisetempo nach Fallen suchen.",
+      "pt": "Você tem vantagem em testes de Sabedoria (Percepção) e Inteligência (Investigação) para detectar portas secretas e em testes de resistência para evitar ou resistir a armadilhas; tem resistência ao dano de armadilhas; e pode procurar armadilhas viajando em ritmo normal.",
+      "it": "Hai vantaggio alle prove di Saggezza (Percezione) e Intelligenza (Indagare) per individuare porte segrete e ai tiri salvezza per evitare o resistere alle trappole; hai resistenza ai danni delle trappole; e puoi cercare trappole viaggiando a passo normale."
     },
     "tags": [],
     "data": {},
@@ -193,12 +247,18 @@
     "label": {
       "en": "Durable",
       "fr": "Robuste",
-      "es": "Duro"
+      "es": "Duro",
+      "de": "Zäh",
+      "pt": "Resistente",
+      "it": "Coriaceo"
     },
     "description": {
       "en": "Increase your Constitution by 1. When you roll a Hit Die to regain hit points, the minimum number of hit points you regain equals twice your Constitution modifier (minimum 2).",
       "fr": "Augmente ta Constitution de 1. Lorsque tu lances un dé de vie pour récupérer des points de vie, tu en récupères au minimum le double de ton modificateur de Constitution (minimum 2).",
-      "es": "Aumenta tu Constitución en 1. Cuando tiras un Dado de Golpe para recuperar puntos de golpe, recuperas como mínimo el doble de tu modificador de Constitución (mínimo 2)."
+      "es": "Aumenta tu Constitución en 1. Cuando tiras un Dado de Golpe para recuperar puntos de golpe, recuperas como mínimo el doble de tu modificador de Constitución (mínimo 2).",
+      "de": "Erhöhe deine Konstitution um 1. Wenn du einen Trefferwürfel wirfst, um Trefferpunkte zurückzugewinnen, erhältst du mindestens das Doppelte deines Konstitutionsmodifikators zurück (mindestens 2).",
+      "pt": "Aumente sua Constituição em 1. Quando rolar um Dado de Vida para recuperar pontos de vida, o mínimo recuperado é o dobro do seu modificador de Constituição (mínimo 2).",
+      "it": "Aumenta di 1 la tua Costituzione. Quando tiri un Dado Vita per recuperare punti ferita, ne recuperi almeno il doppio del modificatore di Costituzione (minimo 2)."
     },
     "tags": [],
     "data": {},
@@ -217,12 +277,18 @@
     "label": {
       "en": "Elemental Adept",
       "fr": "Adepte élémentaire",
-      "es": "Adepto elemental"
+      "es": "Adepto elemental",
+      "de": "Elementaradept",
+      "pt": "Adepto Elemental",
+      "it": "Adepto Elementale"
     },
     "description": {
       "en": "Choose acid, cold, fire, lightning or thunder. Spells you cast ignore resistance to that damage type, and when you roll damage for such a spell, you can treat any 1 on a damage die as a 2. You can take this feat multiple times, choosing a different type each time.",
       "fr": "Choisis acide, froid, feu, foudre ou tonnerre. Tes sorts ignorent la résistance à ce type de dégâts, et lorsque tu lances les dégâts d'un tel sort, tu peux considérer chaque 1 sur un dé comme un 2. Tu peux prendre ce don plusieurs fois en choisissant un type différent.",
-      "es": "Elige ácido, frío, fuego, relámpago o trueno. Tus conjuros ignoran la resistencia a ese tipo de daño y, al tirar el daño de un conjuro así, puedes tratar cualquier 1 en un dado como un 2. Puedes elegir esta dote varias veces con un tipo distinto."
+      "es": "Elige ácido, frío, fuego, relámpago o trueno. Tus conjuros ignoran la resistencia a ese tipo de daño y, al tirar el daño de un conjuro así, puedes tratar cualquier 1 en un dado como un 2. Puedes elegir esta dote varias veces con un tipo distinto.",
+      "de": "Wähle Säure, Kälte, Feuer, Blitz oder Schall. Deine Zauber ignorieren Resistenz gegen diese Schadensart, und beim Würfeln des Schadens eines solchen Zaubers kannst du jede 1 als 2 werten. Du kannst dieses Talent mehrmals nehmen und wählst jedes Mal eine andere Art.",
+      "pt": "Escolha ácido, frio, fogo, elétrico ou trovejante. Suas magias ignoram resistência a esse tipo de dano, e, ao rolar o dano de uma magia assim, você pode tratar qualquer 1 em um dado de dano como 2. Você pode escolher este talento várias vezes, com um tipo diferente a cada vez.",
+      "it": "Scegli acido, freddo, fuoco, fulmine o tuono. I tuoi incantesimi ignorano la resistenza a quel tipo di danno e, quando ne tiri i danni, puoi considerare ogni 1 come un 2. Puoi prendere questo talento più volte, scegliendo ogni volta un tipo diverso."
     },
     "tags": [],
     "data": {
@@ -238,12 +304,18 @@
         "label": {
           "en": "Damage type",
           "fr": "Type de dégâts",
-          "es": "Tipo de daño"
+          "es": "Tipo de daño",
+          "de": "Schadensart",
+          "pt": "Tipo de dano",
+          "it": "Tipo di danno"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "damage-type",
@@ -265,12 +337,18 @@
     "label": {
       "en": "Grappler",
       "fr": "Lutteur",
-      "es": "Agarrador"
+      "es": "Agarrador",
+      "de": "Ringer",
+      "pt": "Agarrador",
+      "it": "Lottatore"
     },
     "description": {
       "en": "You have advantage on attack rolls against a creature you are grappling, and you can use your action to try to pin it: make another grapple check, and on a success, you and the creature are both restrained until the grapple ends.",
       "fr": "Tu as l'avantage aux jets d'attaque contre une créature que tu agrippes, et tu peux utiliser ton action pour tenter de l'immobiliser : fais un nouveau test de lutte et, en cas de réussite, toi et la créature êtes entravés jusqu'à la fin de la prise.",
-      "es": "Tienes ventaja en las tiradas de ataque contra una criatura que estés agarrando, y puedes usar tu acción para intentar inmovilizarla: haz otra prueba de presa y, si tienes éxito, tú y la criatura quedáis apresados hasta que termine la presa."
+      "es": "Tienes ventaja en las tiradas de ataque contra una criatura que estés agarrando, y puedes usar tu acción para intentar inmovilizarla: haz otra prueba de presa y, si tienes éxito, tú y la criatura quedáis apresados hasta que termine la presa.",
+      "de": "Du hast Vorteil bei Angriffswürfen gegen eine Kreatur, die du gepackt hältst, und kannst als Aktion versuchen, sie festzusetzen: Führe einen weiteren Haltegriffwurf aus; bei Erfolg seid ihr beide festgesetzt, bis der Haltegriff endet.",
+      "pt": "Você tem vantagem nas jogadas de ataque contra uma criatura que esteja agarrando e pode usar sua ação para tentar imobilizá-la: faça outro teste para agarrar e, em um sucesso, você e a criatura ficam impedidos até o agarrão terminar.",
+      "it": "Hai vantaggio ai tiri per colpire contro una creatura che stai afferrando e puoi usare la tua azione per tentare di immobilizzarla: effettua un'altra prova di lotta e, se riesci, tu e la creatura siete entrambi trattenuti finché la lotta non termina."
     },
     "tags": [],
     "data": {
@@ -288,12 +366,18 @@
     "label": {
       "en": "Great Weapon Master",
       "fr": "Maître d'armes lourdes",
-      "es": "Maestro en armas grandes"
+      "es": "Maestro en armas grandes",
+      "de": "Meister der schweren Waffen",
+      "pt": "Mestre das Armas Grandes",
+      "it": "Maestro delle Armi Possenti"
     },
     "description": {
       "en": "On your turn, when you score a critical hit with a melee weapon or reduce a creature to 0 hit points with one, you can make one melee weapon attack as a bonus action. Before you make a melee attack with a heavy weapon you are proficient with, you can choose to take a −5 penalty to the attack roll for +10 damage.",
       "fr": "Pendant ton tour, lorsque tu obtiens un coup critique avec une arme de corps à corps ou réduis une créature à 0 point de vie avec elle, tu peux faire une attaque d'arme de corps à corps par une action bonus. Avant une attaque au corps à corps avec une arme lourde que tu maîtrises, tu peux choisir un malus de −5 au jet d'attaque pour +10 aux dégâts.",
-      "es": "En tu turno, cuando consigas un crítico con un arma cuerpo a cuerpo o reduzcas a una criatura a 0 puntos de golpe con ella, puedes hacer un ataque con arma cuerpo a cuerpo como acción adicional. Antes de atacar cuerpo a cuerpo con un arma pesada con la que seas competente, puedes aceptar un −5 a la tirada de ataque a cambio de +10 al daño."
+      "es": "En tu turno, cuando consigas un crítico con un arma cuerpo a cuerpo o reduzcas a una criatura a 0 puntos de golpe con ella, puedes hacer un ataque con arma cuerpo a cuerpo como acción adicional. Antes de atacar cuerpo a cuerpo con un arma pesada con la que seas competente, puedes aceptar un −5 a la tirada de ataque a cambio de +10 al daño.",
+      "de": "Wenn du in deinem Zug mit einer Nahkampfwaffe einen kritischen Treffer erzielst oder eine Kreatur auf 0 Trefferpunkte bringst, kannst du als Bonusaktion einen Nahkampfwaffenangriff ausführen. Vor einem Nahkampfangriff mit einer schweren Waffe, mit der du geübt bist, kannst du −5 auf den Angriffswurf in Kauf nehmen, um +10 Schaden zu verursachen.",
+      "pt": "No seu turno, quando conseguir um acerto crítico com uma arma corpo a corpo ou reduzir uma criatura a 0 pontos de vida com uma, você pode fazer um ataque com arma corpo a corpo como ação bônus. Antes de atacar corpo a corpo com uma arma pesada em que tem proficiência, pode aceitar −5 na jogada de ataque para causar +10 de dano.",
+      "it": "Nel tuo turno, quando metti a segno un colpo critico con un'arma da mischia o porti una creatura a 0 punti ferita con essa, puoi effettuare un attacco con arma da mischia come azione bonus. Prima di un attacco in mischia con un'arma pesante in cui hai competenza, puoi scegliere di subire −5 al tiro per colpire per ottenere +10 ai danni."
     },
     "tags": [],
     "data": {},
@@ -306,12 +390,18 @@
     "label": {
       "en": "Healer",
       "fr": "Guérisseur",
-      "es": "Sanador"
+      "es": "Sanador",
+      "de": "Heiler",
+      "pt": "Curandeiro",
+      "it": "Guaritore"
     },
     "description": {
       "en": "When you use a healer's kit to stabilize a dying creature, it also regains 1 hit point. As an action, you can spend one use of a healer's kit to restore 1d6 + 4 hit points to a creature, plus hit points equal to its maximum number of Hit Dice; a creature can benefit from this once per short or long rest.",
       "fr": "Lorsque tu utilises une trousse de soins pour stabiliser une créature mourante, elle récupère aussi 1 point de vie. Par une action, tu peux dépenser une utilisation d'une trousse de soins pour rendre 1d6 + 4 points de vie à une créature, plus un nombre égal à son nombre maximal de dés de vie ; une créature ne peut en bénéficier qu'une fois par repos court ou long.",
-      "es": "Cuando usas un botiquín de sanador para estabilizar a una criatura moribunda, también recupera 1 punto de golpe. Como acción, puedes gastar un uso de un botiquín para devolver 1d6 + 4 puntos de golpe a una criatura, más tantos como su número máximo de Dados de Golpe; una criatura solo puede beneficiarse una vez por descanso corto o largo."
+      "es": "Cuando usas un botiquín de sanador para estabilizar a una criatura moribunda, también recupera 1 punto de golpe. Como acción, puedes gastar un uso de un botiquín para devolver 1d6 + 4 puntos de golpe a una criatura, más tantos como su número máximo de Dados de Golpe; una criatura solo puede beneficiarse una vez por descanso corto o largo.",
+      "de": "Wenn du eine sterbende Kreatur mit einer Heilertasche stabilisierst, erhält sie auch 1 Trefferpunkt zurück. Als Aktion kannst du eine Anwendung einer Heilertasche verbrauchen, um einer Kreatur 1W6 + 4 Trefferpunkte plus Trefferpunkte in Höhe ihrer maximalen Trefferwürfel wiederherzustellen; pro kurzer oder langer Rast kann eine Kreatur einmal davon profitieren.",
+      "pt": "Quando usa um kit de primeiros socorros para estabilizar uma criatura à beira da morte, ela também recupera 1 ponto de vida. Com uma ação, você pode gastar um uso do kit para restaurar 1d6 + 4 pontos de vida a uma criatura, mais pontos de vida iguais ao número máximo de Dados de Vida dela; uma criatura só pode se beneficiar disso uma vez por descanso curto ou longo.",
+      "it": "Quando usi una borsa del guaritore per stabilizzare una creatura morente, questa recupera anche 1 punto ferita. Con un'azione, puoi spendere un utilizzo della borsa per ripristinare 1d6 + 4 punti ferita a una creatura, più un numero di punti ferita pari al suo massimo di Dadi Vita; una creatura può beneficiarne una volta per riposo breve o lungo."
     },
     "tags": [],
     "data": {},
@@ -324,12 +414,18 @@
     "label": {
       "en": "Heavily Armored",
       "fr": "Protection lourde",
-      "es": "Armadura pesada"
+      "es": "Armadura pesada",
+      "de": "Schwer gerüstet",
+      "pt": "Armadura Pesada",
+      "it": "Corazzatura Pesante"
     },
     "description": {
       "en": "Increase your Strength by 1, and you gain proficiency with heavy armor.",
       "fr": "Augmente ta Force de 1, et tu obtiens la maîtrise des armures lourdes.",
-      "es": "Aumenta tu Fuerza en 1 y obtienes competencia con armaduras pesadas."
+      "es": "Aumenta tu Fuerza en 1 y obtienes competencia con armaduras pesadas.",
+      "de": "Erhöhe deine Stärke um 1, und du bist im Umgang mit schwerer Rüstung geübt.",
+      "pt": "Aumente sua Força em 1 e ganhe proficiência com armaduras pesadas.",
+      "it": "Aumenta di 1 la tua Forza e ottieni competenza nelle armature pesanti."
     },
     "tags": [],
     "data": {
@@ -357,12 +453,18 @@
     "label": {
       "en": "Heavy Armor Master",
       "fr": "Maître des armures lourdes",
-      "es": "Maestro en armadura pesada"
+      "es": "Maestro en armadura pesada",
+      "de": "Meister der schweren Rüstung",
+      "pt": "Mestre da Armadura Pesada",
+      "it": "Maestro delle Armature Pesanti"
     },
     "description": {
       "en": "Increase your Strength by 1. While you are wearing heavy armor, bludgeoning, piercing and slashing damage that you take from nonmagical weapons is reduced by 3.",
       "fr": "Augmente ta Force de 1. Tant que tu portes une armure lourde, les dégâts contondants, perforants et tranchants que tu subis des armes non magiques sont réduits de 3.",
-      "es": "Aumenta tu Fuerza en 1. Mientras lleves armadura pesada, el daño contundente, perforante y cortante que recibas de armas no mágicas se reduce en 3."
+      "es": "Aumenta tu Fuerza en 1. Mientras lleves armadura pesada, el daño contundente, perforante y cortante que recibas de armas no mágicas se reduce en 3.",
+      "de": "Erhöhe deine Stärke um 1. Solange du schwere Rüstung trägst, wird Wucht-, Stich- und Hiebschaden durch nichtmagische Waffen gegen dich um 3 verringert.",
+      "pt": "Aumente sua Força em 1. Enquanto usar armadura pesada, o dano de concussão, perfurante e cortante que você sofre de armas não mágicas é reduzido em 3.",
+      "it": "Aumenta di 1 la tua Forza. Quando indossi un'armatura pesante, i danni contundenti, perforanti e taglienti che subisci da armi non magiche sono ridotti di 3."
     },
     "tags": [],
     "data": {
@@ -385,12 +487,18 @@
     "label": {
       "en": "Inspiring Leader",
       "fr": "Meneur exaltant",
-      "es": "Líder inspirador"
+      "es": "Líder inspirador",
+      "de": "Inspirierender Anführer",
+      "pt": "Líder Inspirador",
+      "it": "Condottiero Ispiratore"
     },
     "description": {
       "en": "You can spend 10 minutes inspiring your companions. Up to six friendly creatures (which can include you) within 30 feet who can hear and understand you gain temporary hit points equal to your level + your Charisma modifier. A creature can't gain them again until it finishes a short or long rest.",
       "fr": "Tu peux passer 10 minutes à galvaniser tes compagnons. Jusqu'à six créatures amies (toi compris) à 9 m qui t'entendent et te comprennent gagnent des points de vie temporaires égaux à ton niveau + ton modificateur de Charisme. Une créature ne peut pas en regagner avant d'avoir terminé un repos court ou long.",
-      "es": "Puedes pasar 10 minutos animando a tus compañeros. Hasta seis criaturas amistosas (tú incluido) a 30 pies que puedan oírte y entenderte obtienen puntos de golpe temporales iguales a tu nivel + tu modificador de Carisma. Una criatura no puede volver a obtenerlos hasta terminar un descanso corto o largo."
+      "es": "Puedes pasar 10 minutos animando a tus compañeros. Hasta seis criaturas amistosas (tú incluido) a 30 pies que puedan oírte y entenderte obtienen puntos de golpe temporales iguales a tu nivel + tu modificador de Carisma. Una criatura no puede volver a obtenerlos hasta terminar un descanso corto o largo.",
+      "de": "Du kannst deine Gefährten 10 Minuten lang inspirieren. Bis zu sechs befreundete Kreaturen (auch du selbst) im Abstand von bis zu 9 m, die dich hören und verstehen können, erhalten temporäre Trefferpunkte in Höhe deiner Stufe + deinem Charismamodifikator. Eine Kreatur kann sie erst nach einer kurzen oder langen Rast erneut erhalten.",
+      "pt": "Você pode passar 10 minutos inspirando seus companheiros. Até seis criaturas amigáveis (você incluído) a até 9 m que possam ouvi-lo e entendê-lo ganham pontos de vida temporários iguais ao seu nível + seu modificador de Carisma. Uma criatura só pode ganhá-los de novo após terminar um descanso curto ou longo.",
+      "it": "Puoi trascorrere 10 minuti a ispirare i tuoi compagni. Fino a sei creature amichevoli (te compreso) entro 9 m che possono sentirti e capirti ottengono punti ferita temporanei pari al tuo livello + il modificatore di Carisma. Una creatura non può ottenerli di nuovo finché non completa un riposo breve o lungo."
     },
     "tags": [],
     "data": {
@@ -408,12 +516,18 @@
     "label": {
       "en": "Keen Mind",
       "fr": "Esprit affûté",
-      "es": "Mente aguda"
+      "es": "Mente aguda",
+      "de": "Scharfer Verstand",
+      "pt": "Mente Aguçada",
+      "it": "Mente Acuta"
     },
     "description": {
       "en": "Increase your Intelligence by 1. You always know which way is north and the number of hours left before the next sunrise or sunset, and you can accurately recall anything you have seen or heard within the past month.",
       "fr": "Augmente ton Intelligence de 1. Tu sais toujours où est le nord et combien d'heures il reste avant le prochain lever ou coucher du soleil, et tu te souviens avec précision de tout ce que tu as vu ou entendu au cours du dernier mois.",
-      "es": "Aumenta tu Inteligencia en 1. Siempre sabes dónde está el norte y cuántas horas faltan para el siguiente amanecer o anochecer, y recuerdas con precisión todo lo que hayas visto u oído durante el último mes."
+      "es": "Aumenta tu Inteligencia en 1. Siempre sabes dónde está el norte y cuántas horas faltan para el siguiente amanecer o anochecer, y recuerdas con precisión todo lo que hayas visto u oído durante el último mes.",
+      "de": "Erhöhe deine Intelligenz um 1. Du weißt immer, wo Norden ist und wie viele Stunden bis zum nächsten Sonnenauf- oder -untergang bleiben, und erinnerst dich genau an alles, was du im letzten Monat gesehen oder gehört hast.",
+      "pt": "Aumente sua Inteligência em 1. Você sempre sabe onde fica o norte e quantas horas faltam para o próximo nascer ou pôr do sol, e se lembra com precisão de tudo o que viu ou ouviu no último mês.",
+      "it": "Aumenta di 1 la tua Intelligenza. Sai sempre dov'è il nord e quante ore mancano alla prossima alba o al prossimo tramonto, e ricordi con precisione tutto ciò che hai visto o sentito nell'ultimo mese."
     },
     "tags": [],
     "data": {},
@@ -432,12 +546,18 @@
     "label": {
       "en": "Lightly Armored",
       "fr": "Protection légère",
-      "es": "Armadura ligera"
+      "es": "Armadura ligera",
+      "de": "Leicht gerüstet",
+      "pt": "Armadura Leve",
+      "it": "Corazzatura Leggera"
     },
     "description": {
       "en": "Increase your Strength or Dexterity by 1, and you gain proficiency with light armor.",
       "fr": "Augmente ta Force ou ta Dextérité de 1, et tu obtiens la maîtrise des armures légères.",
-      "es": "Aumenta tu Fuerza o Destreza en 1 y obtienes competencia con armaduras ligeras."
+      "es": "Aumenta tu Fuerza o Destreza en 1 y obtienes competencia con armaduras ligeras.",
+      "de": "Erhöhe deine Stärke oder Geschicklichkeit um 1, und du bist im Umgang mit leichter Rüstung geübt.",
+      "pt": "Aumente sua Força ou Destreza em 1 e ganhe proficiência com armaduras leves.",
+      "it": "Aumenta di 1 la tua Forza o Destrezza e ottieni competenza nelle armature leggere."
     },
     "tags": [],
     "data": {},
@@ -455,12 +575,18 @@
         "label": {
           "en": "Ability score (+1)",
           "fr": "Caractéristique (+1)",
-          "es": "Característica (+1)"
+          "es": "Característica (+1)",
+          "de": "Attributswert (+1)",
+          "pt": "Valor de atributo (+1)",
+          "it": "Punteggio di caratteristica (+1)"
         },
         "description": {
           "en": "The chosen ability score increases.",
           "fr": "La caractéristique choisie augmente.",
-          "es": "La característica elegida aumenta."
+          "es": "La característica elegida aumenta.",
+          "de": "Der gewählte Attributswert steigt.",
+          "pt": "O valor de atributo escolhido aumenta.",
+          "it": "Il punteggio di caratteristica scelto aumenta."
         },
         "from": {
           "type": "ability",
@@ -483,12 +609,18 @@
     "label": {
       "en": "Linguist",
       "fr": "Linguiste",
-      "es": "Lingüista"
+      "es": "Lingüista",
+      "de": "Sprachkundiger",
+      "pt": "Linguista",
+      "it": "Linguista"
     },
     "description": {
       "en": "Increase your Intelligence by 1. You learn three languages of your choice, and you can create written ciphers that others can't decipher without magic or a successful Intelligence check (DC = your Intelligence score + your proficiency bonus).",
       "fr": "Augmente ton Intelligence de 1. Tu apprends trois langues de ton choix, et tu peux créer des codes écrits que les autres ne peuvent déchiffrer sans magie ou sans réussir un test d'Intelligence (DD = ta valeur d'Intelligence + ton bonus de maîtrise).",
-      "es": "Aumenta tu Inteligencia en 1. Aprendes tres idiomas de tu elección y puedes crear cifrados escritos que otros no pueden descifrar sin magia o sin superar una prueba de Inteligencia (CD = tu puntuación de Inteligencia + tu bonificador por competencia)."
+      "es": "Aumenta tu Inteligencia en 1. Aprendes tres idiomas de tu elección y puedes crear cifrados escritos que otros no pueden descifrar sin magia o sin superar una prueba de Inteligencia (CD = tu puntuación de Inteligencia + tu bonificador por competencia).",
+      "de": "Erhöhe deine Intelligenz um 1. Du lernst drei Sprachen deiner Wahl und kannst Geheimschriften verfassen, die andere nur mit Magie oder einem erfolgreichen Intelligenzwurf entziffern (SG = dein Intelligenzwert + dein Übungsbonus).",
+      "pt": "Aumente sua Inteligência em 1. Você aprende três idiomas à sua escolha e pode criar cifras escritas que outros só decifram com magia ou um teste de Inteligência bem-sucedido (CD = seu valor de Inteligência + seu bônus de proficiência).",
+      "it": "Aumenta di 1 la tua Intelligenza. Impari tre linguaggi a tua scelta e puoi creare codici scritti che gli altri possono decifrare solo con la magia o con una prova di Intelligenza riuscita (CD = il tuo punteggio di Intelligenza + il bonus di competenza)."
     },
     "tags": [],
     "data": {},
@@ -506,12 +638,18 @@
         "label": {
           "en": "Languages",
           "fr": "Langues",
-          "es": "Idiomas"
+          "es": "Idiomas",
+          "de": "Sprachen",
+          "pt": "Idiomas",
+          "it": "Linguaggi"
         },
         "description": {
           "en": "You can speak, read and write these languages.",
           "fr": "Tu sais parler, lire et écrire ces langues.",
-          "es": "Puedes hablar, leer y escribir estos idiomas."
+          "es": "Puedes hablar, leer y escribir estos idiomas.",
+          "de": "Du kannst diese Sprachen sprechen, lesen und schreiben.",
+          "pt": "Você sabe falar, ler e escrever estes idiomas.",
+          "it": "Sai parlare, leggere e scrivere questi linguaggi."
         },
         "from": {
           "type": "language"
@@ -533,12 +671,18 @@
     "label": {
       "en": "Lucky",
       "fr": "Chanceux",
-      "es": "Afortunado"
+      "es": "Afortunado",
+      "de": "Glückspilz",
+      "pt": "Sortudo",
+      "it": "Fortunato"
     },
     "description": {
       "en": "You have 3 luck points, regained after a long rest. Whenever you make an attack roll, ability check or saving throw, or an attack roll is made against you, you can spend one luck point to roll an additional d20 (with your own dice) and choose which d20 is used.",
       "fr": "Tu as 3 points de chance, récupérés après un repos long. Chaque fois que tu fais un jet d'attaque, un test de caractéristique ou un jet de sauvegarde, ou qu'une attaque te vise, tu peux dépenser un point de chance pour lancer un d20 supplémentaire (avec tes propres dés) et choisir le d20 retenu.",
-      "es": "Tienes 3 puntos de suerte, que recuperas tras un descanso largo. Cuando hagas una tirada de ataque, prueba de característica o tirada de salvación, o te ataquen, puedes gastar un punto de suerte para tirar un d20 adicional (con tus propios dados) y elegir qué d20 se usa."
+      "es": "Tienes 3 puntos de suerte, que recuperas tras un descanso largo. Cuando hagas una tirada de ataque, prueba de característica o tirada de salvación, o te ataquen, puedes gastar un punto de suerte para tirar un d20 adicional (con tus propios dados) y elegir qué d20 se usa.",
+      "de": "Du hast 3 Glückspunkte, die du nach einer langen Rast zurückerhältst. Wenn du einen Angriffs-, Attributs- oder Rettungswurf ausführst oder ein Angriffswurf gegen dich ausgeführt wird, kannst du einen Glückspunkt ausgeben, um einen zusätzlichen W20 (mit deinen eigenen Würfeln) zu werfen und zu wählen, welcher W20 zählt.",
+      "pt": "Você tem 3 pontos de sorte, recuperados após um descanso longo. Sempre que fizer uma jogada de ataque, teste de atributo ou teste de resistência, ou quando uma jogada de ataque for feita contra você, pode gastar um ponto de sorte para rolar um d20 adicional (com seus próprios dados) e escolher qual d20 usar.",
+      "it": "Hai 3 punti fortuna, che recuperi dopo un riposo lungo. Ogni volta che effettui un tiro per colpire, una prova di caratteristica o un tiro salvezza, o che un attacco è rivolto contro di te, puoi spendere un punto fortuna per tirare un d20 aggiuntivo (con i tuoi dadi) e scegliere quale d20 usare."
     },
     "tags": [],
     "data": {
@@ -558,12 +702,18 @@
     "label": {
       "en": "Mage Slayer",
       "fr": "Tueur de mages",
-      "es": "Asesino de magos"
+      "es": "Asesino de magos",
+      "de": "Magiertöter",
+      "pt": "Matador de Magos",
+      "it": "Uccisore di Maghi"
     },
     "description": {
       "en": "When a creature within 5 feet of you casts a spell, you can use your reaction to make a melee weapon attack against it. When you damage a creature concentrating on a spell, it has disadvantage on the saving throw to maintain concentration. You have advantage on saving throws against spells cast by creatures within 5 feet of you.",
       "fr": "Lorsqu'une créature à 1,50 m de toi lance un sort, tu peux utiliser ta réaction pour faire une attaque d'arme de corps à corps contre elle. Lorsque tu blesses une créature qui se concentre sur un sort, elle a le désavantage au jet de sauvegarde pour maintenir sa concentration. Tu as l'avantage aux jets de sauvegarde contre les sorts lancés par des créatures à 1,50 m de toi.",
-      "es": "Cuando una criatura a 5 pies de ti lanza un conjuro, puedes usar tu reacción para hacer un ataque con arma cuerpo a cuerpo contra ella. Cuando dañas a una criatura que se concentra en un conjuro, tiene desventaja en la tirada para mantener la concentración. Tienes ventaja en las tiradas de salvación contra conjuros lanzados por criaturas a 5 pies de ti."
+      "es": "Cuando una criatura a 5 pies de ti lanza un conjuro, puedes usar tu reacción para hacer un ataque con arma cuerpo a cuerpo contra ella. Cuando dañas a una criatura que se concentra en un conjuro, tiene desventaja en la tirada para mantener la concentración. Tienes ventaja en las tiradas de salvación contra conjuros lanzados por criaturas a 5 pies de ti.",
+      "de": "Wenn eine Kreatur im Abstand von bis zu 1,5 m von dir einen Zauber wirkt, kannst du sie als Reaktion mit einer Nahkampfwaffe angreifen. Fügst du einer Kreatur Schaden zu, die sich auf einen Zauber konzentriert, hat sie Nachteil beim Rettungswurf zum Halten der Konzentration. Du hast Vorteil bei Rettungswürfen gegen Zauber von Kreaturen im Abstand von bis zu 1,5 m.",
+      "pt": "Quando uma criatura a até 1,5 m de você conjura uma magia, você pode usar sua reação para fazer um ataque com arma corpo a corpo contra ela. Quando causa dano a uma criatura concentrada em uma magia, ela tem desvantagem no teste de resistência para manter a concentração. Você tem vantagem em testes de resistência contra magias conjuradas por criaturas a até 1,5 m de você.",
+      "it": "Quando una creatura entro 1,5 m da te lancia un incantesimo, puoi usare la reazione per effettuare un attacco con arma da mischia contro di essa. Quando infliggi danni a una creatura concentrata su un incantesimo, questa ha svantaggio al tiro salvezza per mantenere la concentrazione. Hai vantaggio ai tiri salvezza contro gli incantesimi lanciati da creature entro 1,5 m da te."
     },
     "tags": [],
     "data": {},
@@ -576,12 +726,18 @@
     "label": {
       "en": "Magic Initiate",
       "fr": "Initié à la magie",
-      "es": "Iniciado en la magia"
+      "es": "Iniciado en la magia",
+      "de": "Eingeweihter der Magie",
+      "pt": "Iniciado em Magia",
+      "it": "Iniziato alla Magia"
     },
     "description": {
       "en": "Choose a class: bard, cleric, druid, sorcerer, warlock or wizard. You learn two cantrips and one 1st-level spell from its list; you can cast that spell once at its lowest level, regaining the ability after a long rest. Your spellcasting ability for them depends on the class chosen.",
       "fr": "Choisis une classe : barde, clerc, druide, ensorceleur, sorcier ou magicien. Tu apprends deux sorts mineurs et un sort de niveau 1 de sa liste ; tu peux lancer ce sort une fois à son niveau minimal et retrouves cette capacité après un repos long. Ta caractéristique d'incantation pour ces sorts dépend de la classe choisie.",
-      "es": "Elige una clase: bardo, clérigo, druida, hechicero, brujo o mago. Aprendes dos trucos y un conjuro de nivel 1 de su lista; puedes lanzar ese conjuro una vez a su nivel mínimo y recuperas la capacidad tras un descanso largo. Tu característica para lanzarlos depende de la clase elegida."
+      "es": "Elige una clase: bardo, clérigo, druida, hechicero, brujo o mago. Aprendes dos trucos y un conjuro de nivel 1 de su lista; puedes lanzar ese conjuro una vez a su nivel mínimo y recuperas la capacidad tras un descanso largo. Tu característica para lanzarlos depende de la clase elegida.",
+      "de": "Wähle eine Klasse: Barde, Kleriker, Druide, Zauberer, Hexenmeister oder Magier. Du lernst zwei Zaubertricks und einen Zauber des 1. Grades von ihrer Liste; diesen Zauber kannst du einmal auf seinem niedrigsten Grad wirken und erhältst die Möglichkeit nach einer langen Rast zurück. Dein Zauberattribut dafür hängt von der gewählten Klasse ab.",
+      "pt": "Escolha uma classe: bardo, clérigo, druida, feiticeiro, bruxo ou mago. Você aprende dois truques e uma magia de 1º nível da lista dela; pode conjurar essa magia uma vez no nível mais baixo, recuperando a capacidade após um descanso longo. O atributo de conjuração depende da classe escolhida.",
+      "it": "Scegli una classe: bardo, chierico, druido, stregone, warlock o mago. Impari due trucchetti e un incantesimo di 1° livello dalla sua lista; puoi lanciare quell'incantesimo una volta al livello più basso e recuperi la capacità dopo un riposo lungo. La caratteristica da incantatore dipende dalla classe scelta."
     },
     "tags": [],
     "data": {},
@@ -593,12 +749,18 @@
         "label": {
           "en": "Spell list",
           "fr": "Liste de sorts",
-          "es": "Lista de conjuros"
+          "es": "Lista de conjuros",
+          "de": "Zauberliste",
+          "pt": "Lista de magias",
+          "it": "Lista degli incantesimi"
         },
         "description": {
           "en": "The spell list your feat spells come from.",
           "fr": "La liste de sorts dans laquelle tu choisis les sorts de ce don.",
-          "es": "La lista de conjuros de la que eliges los conjuros de esta dote."
+          "es": "La lista de conjuros de la que eliges los conjuros de esta dote.",
+          "de": "Die Zauberliste, von der die Zauber deines Talents stammen.",
+          "pt": "A lista de onde vêm as magias do seu talento.",
+          "it": "La lista da cui provengono gli incantesimi del tuo talento."
         },
         "from": {
           "type": "class",
@@ -643,12 +805,18 @@
     "label": {
       "en": "Martial Adept",
       "fr": "Adepte martial",
-      "es": "Adepto marcial"
+      "es": "Adepto marcial",
+      "de": "Kampfadept",
+      "pt": "Adepto Marcial",
+      "it": "Adepto Marziale"
     },
     "description": {
       "en": "You learn two maneuvers of your choice from the Battle Master archetype (save DC 8 + proficiency bonus + Strength or Dexterity modifier) and gain one superiority die (a d6), regained after a short or long rest. It adds to any superiority dice you already have.",
       "fr": "Tu apprends deux manœuvres de ton choix de l'archétype Maître de guerre (DD 8 + bonus de maîtrise + modificateur de Force ou de Dextérité) et obtiens un dé de supériorité (un d6), récupéré après un repos court ou long. Il s'ajoute aux dés de supériorité que tu possèdes déjà.",
-      "es": "Aprendes dos maniobras de tu elección del arquetipo Maestro de batalla (CD 8 + bonificador por competencia + modificador de Fuerza o Destreza) y obtienes un dado de superioridad (un d6), que recuperas tras un descanso corto o largo. Se suma a los dados de superioridad que ya tengas."
+      "es": "Aprendes dos maniobras de tu elección del arquetipo Maestro de batalla (CD 8 + bonificador por competencia + modificador de Fuerza o Destreza) y obtienes un dado de superioridad (un d6), que recuperas tras un descanso corto o largo. Se suma a los dados de superioridad que ya tengas.",
+      "de": "Du lernst zwei Manöver deiner Wahl aus dem Archetyp Kampfmeister (Rettungswurf-SG 8 + Übungsbonus + Stärke- oder Geschicklichkeitsmodifikator) und erhältst einen Überlegenheitswürfel (W6), der sich nach einer kurzen oder langen Rast erneuert. Er kommt zu bereits vorhandenen Überlegenheitswürfeln hinzu.",
+      "pt": "Você aprende duas manobras à sua escolha do arquétipo Mestre de Batalha (CD de resistência 8 + bônus de proficiência + modificador de Força ou Destreza) e ganha um dado de superioridade (d6), recuperado após um descanso curto ou longo. Ele se soma aos dados de superioridade que você já tenha.",
+      "it": "Impari due manovre a tua scelta dall'archetipo Maestro di Battaglia (CD del tiro salvezza 8 + bonus di competenza + modificatore di Forza o Destrezza) e ottieni un dado di superiorità (d6), che recuperi dopo un riposo breve o lungo. Si aggiunge ai dadi di superiorità che già possiedi."
     },
     "tags": [],
     "data": {
@@ -667,12 +835,18 @@
         "label": {
           "en": "Maneuvers",
           "fr": "Manœuvres",
-          "es": "Maniobras"
+          "es": "Maniobras",
+          "de": "Manöver",
+          "pt": "Manobras",
+          "it": "Manovre"
         },
         "description": {
           "en": "Special combat moves fueled by your superiority dice.",
           "fr": "Des techniques de combat qui utilisent tes dés de supériorité.",
-          "es": "Técnicas de combate que usan tus dados de superioridad."
+          "es": "Técnicas de combate que usan tus dados de superioridad.",
+          "de": "Besondere Kampfaktionen, die deine Überlegenheitswürfel antreiben.",
+          "pt": "Golpes especiais de combate alimentados pelos seus dados de superioridade.",
+          "it": "Mosse speciali di combattimento alimentate dai tuoi dadi di superiorità."
         },
         "from": {
           "type": "maneuver"
@@ -694,12 +868,18 @@
     "label": {
       "en": "Medium Armor Master",
       "fr": "Maître des armures intermédiaires",
-      "es": "Maestro en armadura media"
+      "es": "Maestro en armadura media",
+      "de": "Meister der mittelschweren Rüstung",
+      "pt": "Mestre da Armadura Média",
+      "it": "Maestro delle Armature Medie"
     },
     "description": {
       "en": "Wearing medium armor doesn't impose disadvantage on your Dexterity (Stealth) checks, and you can add up to 3, rather than 2, to your AC if you have a Dexterity of 16 or higher while wearing medium armor.",
       "fr": "Porter une armure intermédiaire ne t'impose pas le désavantage aux tests de Dextérité (Discrétion), et tu peux ajouter jusqu'à 3, au lieu de 2, à ta CA si ta Dextérité est de 16 ou plus en armure intermédiaire.",
-      "es": "Llevar armadura media no te impone desventaja en las pruebas de Destreza (Sigilo), y puedes sumar hasta 3, en lugar de 2, a tu CA si tienes Destreza 16 o más con armadura media."
+      "es": "Llevar armadura media no te impone desventaja en las pruebas de Destreza (Sigilo), y puedes sumar hasta 3, en lugar de 2, a tu CA si tienes Destreza 16 o más con armadura media.",
+      "de": "Mittelschwere Rüstung gibt dir keinen Nachteil bei Geschicklichkeitswürfen (Heimlichkeit), und du kannst darin bis zu 3 statt 2 zu deiner RK addieren, wenn deine Geschicklichkeit mindestens 16 beträgt.",
+      "pt": "Usar armadura média não impõe desvantagem nos seus testes de Destreza (Furtividade), e você pode somar até 3, em vez de 2, à sua CA se tiver Destreza 16 ou maior ao usar armadura média.",
+      "it": "Indossare un'armatura media non impone svantaggio alle prove di Destrezza (Furtività) e, se hai Destrezza 16 o superiore, con un'armatura media puoi aggiungere fino a 3, anziché 2, alla CA."
     },
     "tags": [],
     "data": {
@@ -716,12 +896,18 @@
     "label": {
       "en": "Mobile",
       "fr": "Mobile",
-      "es": "Móvil"
+      "es": "Móvil",
+      "de": "Beweglich",
+      "pt": "Mobilidade",
+      "it": "Mobile"
     },
     "description": {
       "en": "Your speed increases by 10 feet. When you use the Dash action, difficult terrain doesn't cost you extra movement that turn. When you make a melee attack against a creature, you don't provoke opportunity attacks from it for the rest of the turn, whether you hit or not.",
       "fr": "Ta vitesse augmente de 3 m. Lorsque tu fais l'action Foncer, le terrain difficile ne te coûte pas de mouvement supplémentaire ce tour-ci. Lorsque tu fais une attaque au corps à corps contre une créature, tu ne provoques pas ses attaques d'opportunité jusqu'à la fin du tour, que tu la touches ou non.",
-      "es": "Tu velocidad aumenta en 10 pies. Cuando usas la acción de Correr, el terreno difícil no te cuesta movimiento adicional ese turno. Cuando haces un ataque cuerpo a cuerpo contra una criatura, no provocas sus ataques de oportunidad durante el resto del turno, impactes o no."
+      "es": "Tu velocidad aumenta en 10 pies. Cuando usas la acción de Correr, el terreno difícil no te cuesta movimiento adicional ese turno. Cuando haces un ataque cuerpo a cuerpo contra una criatura, no provocas sus ataques de oportunidad durante el resto del turno, impactes o no.",
+      "de": "Deine Bewegungsrate steigt um 3 m. Wenn du die Aktion Spurt ausführst, kostet dich schwieriges Gelände in diesem Zug keine zusätzliche Bewegung. Wenn du eine Kreatur im Nahkampf angreifst, provozierst du bei ihr für den Rest des Zugs keine Gelegenheitsangriffe, ob du triffst oder nicht.",
+      "pt": "Seu deslocamento aumenta em 3 m. Quando usa a ação Disparada, terreno difícil não custa movimento extra naquele turno. Quando faz um ataque corpo a corpo contra uma criatura, você não provoca ataques de oportunidade dela pelo resto do turno, acertando ou não.",
+      "it": "La tua velocità aumenta di 3 m. Quando usi l'azione di Scatto, il terreno difficile non ti costa movimento extra in quel turno. Quando attacchi in mischia una creatura, non provochi attacchi di opportunità da parte sua per il resto del turno, che tu colpisca o meno."
     },
     "tags": [],
     "data": {},
@@ -740,12 +926,18 @@
     "label": {
       "en": "Moderately Armored",
       "fr": "Protection intermédiaire",
-      "es": "Armadura moderada"
+      "es": "Armadura moderada",
+      "de": "Mittelschwer gerüstet",
+      "pt": "Armadura Média",
+      "it": "Corazzatura Media"
     },
     "description": {
       "en": "Increase your Strength or Dexterity by 1, and you gain proficiency with medium armor and shields.",
       "fr": "Augmente ta Force ou ta Dextérité de 1, et tu obtiens la maîtrise des armures intermédiaires et des boucliers.",
-      "es": "Aumenta tu Fuerza o Destreza en 1 y obtienes competencia con armaduras medias y escudos."
+      "es": "Aumenta tu Fuerza o Destreza en 1 y obtienes competencia con armaduras medias y escudos.",
+      "de": "Erhöhe deine Stärke oder Geschicklichkeit um 1, und du bist im Umgang mit mittelschwerer Rüstung und Schilden geübt.",
+      "pt": "Aumente sua Força ou Destreza em 1 e ganhe proficiência com armaduras médias e escudos.",
+      "it": "Aumenta di 1 la tua Forza o Destrezza e ottieni competenza nelle armature medie e negli scudi."
     },
     "tags": [],
     "data": {
@@ -767,12 +959,18 @@
         "label": {
           "en": "Ability score (+1)",
           "fr": "Caractéristique (+1)",
-          "es": "Característica (+1)"
+          "es": "Característica (+1)",
+          "de": "Attributswert (+1)",
+          "pt": "Valor de atributo (+1)",
+          "it": "Punteggio di caratteristica (+1)"
         },
         "description": {
           "en": "The chosen ability score increases.",
           "fr": "La caractéristique choisie augmente.",
-          "es": "La característica elegida aumenta."
+          "es": "La característica elegida aumenta.",
+          "de": "Der gewählte Attributswert steigt.",
+          "pt": "O valor de atributo escolhido aumenta.",
+          "it": "Il punteggio di caratteristica scelto aumenta."
         },
         "from": {
           "type": "ability",
@@ -795,12 +993,18 @@
     "label": {
       "en": "Mounted Combatant",
       "fr": "Combattant monté",
-      "es": "Combatiente montado"
+      "es": "Combatiente montado",
+      "de": "Berittener Kämpfer",
+      "pt": "Combatente Montado",
+      "it": "Combattente in Sella"
     },
     "description": {
       "en": "While mounted and not incapacitated, you have advantage on melee attack rolls against unmounted creatures smaller than your mount; you can force an attack targeting your mount to target you instead; and if your mount is subjected to an effect allowing a Dexterity saving throw for half damage, it takes no damage on a success and half on a failure.",
       "fr": "Lorsque tu es monté et non neutralisé, tu as l'avantage aux attaques au corps à corps contre les créatures non montées plus petites que ta monture ; tu peux faire en sorte qu'une attaque visant ta monture te vise à la place ; et si ta monture subit un effet qui permet un jet de sauvegarde de Dextérité pour la moitié des dégâts, elle n'en subit aucun en cas de réussite et la moitié en cas d'échec.",
-      "es": "Mientras estés montado y no incapacitado, tienes ventaja en los ataques cuerpo a cuerpo contra criaturas no montadas más pequeñas que tu montura; puedes hacer que un ataque contra tu montura te tenga a ti como objetivo; y si tu montura sufre un efecto con salvación de Destreza para la mitad del daño, no recibe daño si la supera y la mitad si la falla."
+      "es": "Mientras estés montado y no incapacitado, tienes ventaja en los ataques cuerpo a cuerpo contra criaturas no montadas más pequeñas que tu montura; puedes hacer que un ataque contra tu montura te tenga a ti como objetivo; y si tu montura sufre un efecto con salvación de Destreza para la mitad del daño, no recibe daño si la supera y la mitad si la falla.",
+      "de": "Solange du beritten und nicht kampfunfähig bist, hast du Vorteil bei Nahkampfangriffswürfen gegen unberittene Kreaturen, die kleiner als dein Reittier sind; du kannst einen Angriff auf dein Reittier auf dich lenken; und wenn dein Reittier per Geschicklichkeitsrettungswurf halben Schaden erleiden könnte, erleidet es bei Erfolg keinen und bei einem Fehlschlag halben Schaden.",
+      "pt": "Enquanto estiver montado e não incapacitado, você tem vantagem nas jogadas de ataque corpo a corpo contra criaturas desmontadas menores que sua montaria; pode forçar um ataque contra a montaria a ter você como alvo; e, se a montaria sofrer um efeito que permita um teste de resistência de Destreza para metade do dano, ela não sofre dano em um sucesso e sofre metade em uma falha.",
+      "it": "Quando sei in sella e non sei incapacitato, hai vantaggio ai tiri per colpire in mischia contro creature non in sella più piccole della tua cavalcatura; puoi deviare su di te un attacco rivolto alla cavalcatura; e se questa subisce un effetto che permette un tiro salvezza su Destrezza per dimezzare i danni, non ne subisce se riesce e ne subisce metà se fallisce."
     },
     "tags": [],
     "data": {},
@@ -813,12 +1017,18 @@
     "label": {
       "en": "Observant",
       "fr": "Observateur",
-      "es": "Observador"
+      "es": "Observador",
+      "de": "Aufmerksam",
+      "pt": "Observador",
+      "it": "Osservatore"
     },
     "description": {
       "en": "Increase your Intelligence or Wisdom by 1. If you can see a creature's mouth while it speaks a language you understand, you can read its lips. You have a +5 bonus to your passive Wisdom (Perception) and passive Intelligence (Investigation) scores.",
       "fr": "Augmente ton Intelligence ou ta Sagesse de 1. Si tu vois la bouche d'une créature qui parle une langue que tu comprends, tu peux lire sur ses lèvres. Tu obtiens un bonus de +5 à ta Sagesse (Perception) passive et à ton Intelligence (Investigation) passive.",
-      "es": "Aumenta tu Inteligencia o Sabiduría en 1. Si ves la boca de una criatura que habla un idioma que entiendes, puedes leerle los labios. Obtienes un +5 a tu Sabiduría (Percepción) pasiva y a tu Inteligencia (Investigación) pasiva."
+      "es": "Aumenta tu Inteligencia o Sabiduría en 1. Si ves la boca de una criatura que habla un idioma que entiendes, puedes leerle los labios. Obtienes un +5 a tu Sabiduría (Percepción) pasiva y a tu Inteligencia (Investigación) pasiva.",
+      "de": "Erhöhe deine Intelligenz oder Weisheit um 1. Wenn du den Mund einer Kreatur siehst, die eine dir verständliche Sprache spricht, kannst du von ihren Lippen lesen. Du hast einen Bonus von +5 auf deine passive Weisheit (Wahrnehmung) und passive Intelligenz (Nachforschungen).",
+      "pt": "Aumente sua Inteligência ou Sabedoria em 1. Se puder ver a boca de uma criatura enquanto ela fala um idioma que você entende, você consegue ler os lábios dela. Você recebe +5 na sua Sabedoria (Percepção) passiva e Inteligência (Investigação) passiva.",
+      "it": "Aumenta di 1 la tua Intelligenza o Saggezza. Se vedi la bocca di una creatura mentre parla un linguaggio che comprendi, puoi leggerne le labbra. Hai un bonus di +5 ai punteggi passivi di Saggezza (Percezione) e Intelligenza (Indagare)."
     },
     "tags": [],
     "data": {},
@@ -836,12 +1046,18 @@
         "label": {
           "en": "Ability score (+1)",
           "fr": "Caractéristique (+1)",
-          "es": "Característica (+1)"
+          "es": "Característica (+1)",
+          "de": "Attributswert (+1)",
+          "pt": "Valor de atributo (+1)",
+          "it": "Punteggio di caratteristica (+1)"
         },
         "description": {
           "en": "The chosen ability score increases.",
           "fr": "La caractéristique choisie augmente.",
-          "es": "La característica elegida aumenta."
+          "es": "La característica elegida aumenta.",
+          "de": "Der gewählte Attributswert steigt.",
+          "pt": "O valor de atributo escolhido aumenta.",
+          "it": "Il punteggio di caratteristica scelto aumenta."
         },
         "from": {
           "type": "ability",
@@ -864,12 +1080,18 @@
     "label": {
       "en": "Polearm Master",
       "fr": "Maître d'armes d'hast",
-      "es": "Maestro en armas de asta"
+      "es": "Maestro en armas de asta",
+      "de": "Meister der Stangenwaffen",
+      "pt": "Mestre das Armas de Haste",
+      "it": "Maestro delle Armi su Asta"
     },
     "description": {
       "en": "When you take the Attack action with only a glaive, halberd, quarterstaff or spear, you can use a bonus action to attack with the opposite end (1d4 bludgeoning). While wielding a glaive, halberd, pike, quarterstaff or spear, creatures provoke an opportunity attack from you when they enter your reach.",
       "fr": "Lorsque tu fais l'action Attaquer avec seulement une coutille, une hallebarde, un bâton ou une lance, tu peux utiliser une action bonus pour attaquer avec l'autre extrémité (1d4 contondant). Lorsque tu manies une coutille, une hallebarde, une pique, un bâton ou une lance, les créatures provoquent une attaque d'opportunité de ta part en entrant dans ton allonge.",
-      "es": "Cuando realizas la acción de Atacar solo con una guja, alabarda, bastón o lanza, puedes usar una acción adicional para atacar con el otro extremo (1d4 contundente). Mientras empuñes una guja, alabarda, pica, bastón o lanza, las criaturas provocan un ataque de oportunidad tuyo al entrar en tu alcance."
+      "es": "Cuando realizas la acción de Atacar solo con una guja, alabarda, bastón o lanza, puedes usar una acción adicional para atacar con el otro extremo (1d4 contundente). Mientras empuñes una guja, alabarda, pica, bastón o lanza, las criaturas provocan un ataque de oportunidad tuyo al entrar en tu alcance.",
+      "de": "Wenn du mit der Angriffsaktion nur mit einer Gleve, Hellebarde, einem Kampfstab oder Speer angreifst, kannst du als Bonusaktion mit dem anderen Ende angreifen (1W4 Wucht). Führst du eine Gleve, Hellebarde, Pike, einen Kampfstab oder Speer, provozieren Kreaturen einen Gelegenheitsangriff von dir, wenn sie in deine Reichweite kommen.",
+      "pt": "Quando realiza a ação Atacar apenas com uma glaive, alabarda, bordão ou lança, você pode usar uma ação bônus para atacar com a ponta oposta (1d4 de concussão). Enquanto empunha uma glaive, alabarda, pique, bordão ou lança, as criaturas provocam um ataque de oportunidade seu ao entrar no seu alcance.",
+      "it": "Quando effettui l'azione di Attacco solo con un falcione, un'alabarda, un bastone ferrato o una lancia, puoi usare un'azione bonus per attaccare con l'estremità opposta (1d4 contundenti). Quando impugni un falcione, un'alabarda, una picca, un bastone ferrato o una lancia, le creature provocano un tuo attacco di opportunità quando entrano nella tua portata."
     },
     "tags": [],
     "data": {},
@@ -882,12 +1104,18 @@
     "label": {
       "en": "Resilient",
       "fr": "Résilient",
-      "es": "Resistente"
+      "es": "Resistente",
+      "de": "Standhaft",
+      "pt": "Resiliente",
+      "it": "Resiliente"
     },
     "description": {
       "en": "Choose one ability score. Increase it by 1, and you gain proficiency in saving throws using it.",
       "fr": "Choisis une caractéristique. Augmente-la de 1, et tu obtiens la maîtrise des jets de sauvegarde qui l'utilisent.",
-      "es": "Elige una característica. Auméntala en 1 y obtienes competencia en las tiradas de salvación que la usen."
+      "es": "Elige una característica. Auméntala en 1 y obtienes competencia en las tiradas de salvación que la usen.",
+      "de": "Wähle einen Attributswert. Erhöhe ihn um 1, und du bist in Rettungswürfen damit geübt.",
+      "pt": "Escolha um valor de atributo. Aumente-o em 1 e ganhe proficiência em testes de resistência com ele.",
+      "it": "Scegli un punteggio di caratteristica. Aumentalo di 1 e ottieni competenza nei tiri salvezza che lo usano."
     },
     "tags": [],
     "data": {},
@@ -899,12 +1127,18 @@
         "label": {
           "en": "Ability score (+1)",
           "fr": "Caractéristique (+1)",
-          "es": "Característica (+1)"
+          "es": "Característica (+1)",
+          "de": "Attributswert (+1)",
+          "pt": "Valor de atributo (+1)",
+          "it": "Punteggio di caratteristica (+1)"
         },
         "description": {
           "en": "The chosen ability score increases.",
           "fr": "La caractéristique choisie augmente.",
-          "es": "La característica elegida aumenta."
+          "es": "La característica elegida aumenta.",
+          "de": "Der gewählte Attributswert steigt.",
+          "pt": "O valor de atributo escolhido aumenta.",
+          "it": "Il punteggio di caratteristica scelto aumenta."
         },
         "from": {
           "type": "ability",
@@ -939,12 +1173,18 @@
     "label": {
       "en": "Ritual Caster",
       "fr": "Ritualiste",
-      "es": "Ritualista"
+      "es": "Ritualista",
+      "de": "Ritualwirker",
+      "pt": "Conjurador de Rituais",
+      "it": "Incantatore Rituale"
     },
     "description": {
       "en": "Choose a class: bard, cleric, druid, sorcerer, warlock or wizard. You gain a ritual book holding two 1st-level ritual spells of that class, which you can cast as rituals, and you can copy other ritual spells of that class you find (level up to half your level, rounded up) at 2 hours and 50 gp per spell level.",
       "fr": "Choisis une classe : barde, clerc, druide, ensorceleur, sorcier ou magicien. Tu obtiens un livre de rituels contenant deux sorts rituels de niveau 1 de cette classe, que tu peux lancer comme rituels, et tu peux y copier d'autres sorts rituels de cette classe que tu trouves (de niveau au plus égal à la moitié de ton niveau, arrondie au supérieur) pour 2 heures et 50 po par niveau de sort.",
-      "es": "Elige una clase: bardo, clérigo, druida, hechicero, brujo o mago. Obtienes un libro de rituales con dos conjuros rituales de nivel 1 de esa clase, que puedes lanzar como rituales, y puedes copiar otros conjuros rituales de esa clase que encuentres (de nivel hasta la mitad de tu nivel, redondeando hacia arriba) por 2 horas y 50 po por nivel de conjuro."
+      "es": "Elige una clase: bardo, clérigo, druida, hechicero, brujo o mago. Obtienes un libro de rituales con dos conjuros rituales de nivel 1 de esa clase, que puedes lanzar como rituales, y puedes copiar otros conjuros rituales de esa clase que encuentres (de nivel hasta la mitad de tu nivel, redondeando hacia arriba) por 2 horas y 50 po por nivel de conjuro.",
+      "de": "Wähle eine Klasse: Barde, Kleriker, Druide, Zauberer, Hexenmeister oder Magier. Du erhältst ein Ritualbuch mit zwei Ritualzaubern des 1. Grades dieser Klasse, die du als Rituale wirken kannst, und kannst weitere gefundene Ritualzauber dieser Klasse abschreiben (Grad höchstens die Hälfte deiner Stufe, aufgerundet), für 2 Stunden und 50 GM pro Zaubergrad.",
+      "pt": "Escolha uma classe: bardo, clérigo, druida, feiticeiro, bruxo ou mago. Você ganha um livro de rituais com duas magias rituais de 1º nível dessa classe, que pode conjurar como rituais, e pode copiar outras magias rituais dessa classe que encontrar (nível até metade do seu nível, arredondado para cima), por 2 horas e 50 PO por nível da magia.",
+      "it": "Scegli una classe: bardo, chierico, druido, stregone, warlock o mago. Ottieni un libro dei rituali con due incantesimi rituali di 1° livello di quella classe, che puoi lanciare come rituali, e puoi copiare altri incantesimi rituali di quella classe che trovi (livello fino a metà del tuo livello, arrotondato per eccesso) al costo di 2 ore e 50 mo per livello dell'incantesimo."
     },
     "tags": [],
     "data": {
@@ -961,12 +1201,18 @@
         "label": {
           "en": "Spell list",
           "fr": "Liste de sorts",
-          "es": "Lista de conjuros"
+          "es": "Lista de conjuros",
+          "de": "Zauberliste",
+          "pt": "Lista de magias",
+          "it": "Lista degli incantesimi"
         },
         "description": {
           "en": "The spell list your feat spells come from.",
           "fr": "La liste de sorts dans laquelle tu choisis les sorts de ce don.",
-          "es": "La lista de conjuros de la que eliges los conjuros de esta dote."
+          "es": "La lista de conjuros de la que eliges los conjuros de esta dote.",
+          "de": "Die Zauberliste, von der die Zauber deines Talents stammen.",
+          "pt": "A lista de onde vêm as magias do seu talento.",
+          "it": "La lista da cui provengono gli incantesimi del tuo talento."
         },
         "from": {
           "type": "class",
@@ -1004,12 +1250,18 @@
     "label": {
       "en": "Savage Attacker",
       "fr": "Agresseur sauvage",
-      "es": "Atacante salvaje"
+      "es": "Atacante salvaje",
+      "de": "Brutaler Angreifer",
+      "pt": "Atacante Selvagem",
+      "it": "Attaccante Selvaggio"
     },
     "description": {
       "en": "Once per turn when you roll damage for a melee weapon attack, you can reroll the weapon's damage dice and use either total.",
       "fr": "Une fois par tour, lorsque tu lances les dégâts d'une attaque d'arme de corps à corps, tu peux relancer les dés de dégâts de l'arme et garder l'un ou l'autre total.",
-      "es": "Una vez por turno, al tirar el daño de un ataque con arma cuerpo a cuerpo, puedes volver a tirar los dados de daño del arma y usar cualquiera de los dos totales."
+      "es": "Una vez por turno, al tirar el daño de un ataque con arma cuerpo a cuerpo, puedes volver a tirar los dados de daño del arma y usar cualquiera de los dos totales.",
+      "de": "Einmal pro Zug kannst du beim Schadenswurf eines Nahkampfwaffenangriffs die Schadenswürfel der Waffe erneut werfen und eines der beiden Ergebnisse verwenden.",
+      "pt": "Uma vez por turno, ao rolar o dano de um ataque com arma corpo a corpo, você pode rolar novamente os dados de dano da arma e usar qualquer um dos totais.",
+      "it": "Una volta per turno, quando tiri i danni di un attacco con arma da mischia, puoi ripetere i dadi di danno dell'arma e usare uno dei due totali."
     },
     "tags": [],
     "data": {},
@@ -1022,12 +1274,18 @@
     "label": {
       "en": "Sentinel",
       "fr": "Sentinelle",
-      "es": "Centinela"
+      "es": "Centinela",
+      "de": "Wächter",
+      "pt": "Sentinela",
+      "it": "Sentinella"
     },
     "description": {
       "en": "When you hit a creature with an opportunity attack, its speed becomes 0 for the rest of the turn. Creatures provoke opportunity attacks from you even if they take the Disengage action. When a creature within 5 feet attacks a target other than you (without this feat), you can use your reaction to make a melee weapon attack against it.",
       "fr": "Lorsque tu touches une créature avec une attaque d'opportunité, sa vitesse tombe à 0 jusqu'à la fin du tour. Les créatures provoquent tes attaques d'opportunité même si elles se désengagent. Lorsqu'une créature à 1,50 m attaque une autre cible que toi (qui n'a pas ce don), tu peux utiliser ta réaction pour faire une attaque d'arme de corps à corps contre elle.",
-      "es": "Cuando impactas a una criatura con un ataque de oportunidad, su velocidad pasa a 0 durante el resto del turno. Las criaturas provocan tus ataques de oportunidad aunque se retiren. Cuando una criatura a 5 pies ataque a un objetivo que no seas tú (y que no tenga esta dote), puedes usar tu reacción para hacer un ataque con arma cuerpo a cuerpo contra ella."
+      "es": "Cuando impactas a una criatura con un ataque de oportunidad, su velocidad pasa a 0 durante el resto del turno. Las criaturas provocan tus ataques de oportunidad aunque se retiren. Cuando una criatura a 5 pies ataque a un objetivo que no seas tú (y que no tenga esta dote), puedes usar tu reacción para hacer un ataque con arma cuerpo a cuerpo contra ella.",
+      "de": "Wenn du eine Kreatur mit einem Gelegenheitsangriff triffst, sinkt ihre Bewegungsrate für den Rest des Zugs auf 0. Kreaturen provozieren bei dir auch dann Gelegenheitsangriffe, wenn sie die Aktion Rückzug ausführen. Wenn eine Kreatur im Abstand von bis zu 1,5 m ein anderes Ziel als dich angreift (das dieses Talent nicht hat), kannst du sie als Reaktion mit einer Nahkampfwaffe angreifen.",
+      "pt": "Quando você acerta uma criatura com um ataque de oportunidade, o deslocamento dela passa a 0 pelo resto do turno. As criaturas provocam ataques de oportunidade seus mesmo que usem a ação Desengajar. Quando uma criatura a até 1,5 m ataca um alvo que não seja você (e que não tenha este talento), você pode usar sua reação para fazer um ataque com arma corpo a corpo contra ela.",
+      "it": "Quando colpisci una creatura con un attacco di opportunità, la sua velocità diventa 0 per il resto del turno. Le creature provocano i tuoi attacchi di opportunità anche se effettuano l'azione di Disimpegno. Quando una creatura entro 1,5 m attacca un bersaglio diverso da te (privo di questo talento), puoi usare la reazione per effettuare un attacco con arma da mischia contro di essa."
     },
     "tags": [],
     "data": {},
@@ -1040,12 +1298,18 @@
     "label": {
       "en": "Sharpshooter",
       "fr": "Tireur d'élite",
-      "es": "Tirador de primera"
+      "es": "Tirador de primera",
+      "de": "Scharfschütze",
+      "pt": "Atirador de Elite",
+      "it": "Tiratore Scelto"
     },
     "description": {
       "en": "Attacking at long range doesn't impose disadvantage on your ranged weapon attack rolls; your ranged weapon attacks ignore half and three-quarters cover; and before you attack with a ranged weapon you are proficient with, you can take a −5 penalty to the attack roll for +10 damage.",
       "fr": "Attaquer à longue portée ne t'impose pas le désavantage aux attaques d'arme à distance ; tes attaques d'arme à distance ignorent les abris partiels et supérieurs ; et avant une attaque avec une arme à distance que tu maîtrises, tu peux choisir un malus de −5 au jet d'attaque pour +10 aux dégâts.",
-      "es": "Atacar a largo alcance no impone desventaja a tus ataques con arma a distancia; tus ataques a distancia ignoran la cobertura media y de tres cuartos; y antes de atacar con un arma a distancia con la que seas competente, puedes aceptar un −5 a la tirada a cambio de +10 al daño."
+      "es": "Atacar a largo alcance no impone desventaja a tus ataques con arma a distancia; tus ataques a distancia ignoran la cobertura media y de tres cuartos; y antes de atacar con un arma a distancia con la que seas competente, puedes aceptar un −5 a la tirada a cambio de +10 al daño.",
+      "de": "Angriffe auf hohe Reichweite geben dir keinen Nachteil bei Angriffswürfen mit Fernkampfwaffen; deine Fernkampfwaffenangriffe ignorieren halbe und Dreivierteldeckung; und vor einem Angriff mit einer Fernkampfwaffe, mit der du geübt bist, kannst du −5 auf den Angriffswurf in Kauf nehmen, um +10 Schaden zu verursachen.",
+      "pt": "Atacar a longo alcance não impõe desvantagem nas suas jogadas de ataque com armas à distância; esses ataques ignoram meia cobertura e três quartos de cobertura; e, antes de atacar com uma arma à distância em que tem proficiência, você pode aceitar −5 na jogada de ataque para causar +10 de dano.",
+      "it": "Attaccare a gittata lunga non impone svantaggio ai tuoi tiri per colpire con armi a distanza; i tuoi attacchi con armi a distanza ignorano la mezza copertura e quella di tre quarti; e prima di attaccare con un'arma a distanza in cui hai competenza, puoi subire −5 al tiro per colpire per ottenere +10 ai danni."
     },
     "tags": [],
     "data": {},
@@ -1058,12 +1322,18 @@
     "label": {
       "en": "Shield Master",
       "fr": "Maître du bouclier",
-      "es": "Maestro en escudos"
+      "es": "Maestro en escudos",
+      "de": "Schildmeister",
+      "pt": "Mestre do Escudo",
+      "it": "Maestro degli Scudi"
     },
     "description": {
       "en": "If you take the Attack action, you can use a bonus action to shove a creature within 5 feet with your shield. If you aren't incapacitated, you add your shield's AC bonus to Dexterity saving throws against effects targeting only you. If you succeed on a Dexterity saving throw for half damage, you can use your reaction to take no damage.",
       "fr": "Si tu fais l'action Attaquer, tu peux utiliser une action bonus pour pousser une créature à 1,50 m avec ton bouclier. Si tu n'es pas neutralisé, tu ajoutes le bonus de CA de ton bouclier aux jets de sauvegarde de Dextérité contre les effets qui ne ciblent que toi. Si tu réussis un jet de sauvegarde de Dextérité pour la moitié des dégâts, tu peux utiliser ta réaction pour n'en subir aucun.",
-      "es": "Si realizas la acción de Atacar, puedes usar una acción adicional para empujar con tu escudo a una criatura a 5 pies. Si no estás incapacitado, sumas el bonificador de CA del escudo a las tiradas de salvación de Destreza contra efectos que solo te afecten a ti. Si superas una tirada de Destreza para la mitad del daño, puedes usar tu reacción para no recibir ninguno."
+      "es": "Si realizas la acción de Atacar, puedes usar una acción adicional para empujar con tu escudo a una criatura a 5 pies. Si no estás incapacitado, sumas el bonificador de CA del escudo a las tiradas de salvación de Destreza contra efectos que solo te afecten a ti. Si superas una tirada de Destreza para la mitad del daño, puedes usar tu reacción para no recibir ninguno.",
+      "de": "Wenn du die Angriffsaktion ausführst, kannst du als Bonusaktion eine Kreatur im Abstand von bis zu 1,5 m mit dem Schild stoßen. Bist du nicht kampfunfähig, addierst du den RK-Bonus deines Schilds zu Geschicklichkeitsrettungswürfen gegen Effekte, die nur auf dich zielen. Gelingt dir ein Geschicklichkeitsrettungswurf für halben Schaden, kannst du als Reaktion gar keinen Schaden erleiden.",
+      "pt": "Se realizar a ação Atacar, você pode usar uma ação bônus para empurrar com o escudo uma criatura a até 1,5 m. Se não estiver incapacitado, soma o bônus de CA do escudo aos testes de resistência de Destreza contra efeitos que tenham só você como alvo. Se passar em um teste de resistência de Destreza para metade do dano, pode usar sua reação para não sofrer dano.",
+      "it": "Se effettui l'azione di Attacco, puoi usare un'azione bonus per spingere con lo scudo una creatura entro 1,5 m. Se non sei incapacitato, aggiungi il bonus alla CA dello scudo ai tiri salvezza su Destrezza contro effetti che bersagliano solo te. Se superi un tiro salvezza su Destrezza per dimezzare i danni, puoi usare la reazione per non subirne affatto."
     },
     "tags": [],
     "data": {},
@@ -1076,12 +1346,18 @@
     "label": {
       "en": "Skilled",
       "fr": "Doué",
-      "es": "Hábil"
+      "es": "Hábil",
+      "de": "Geschult",
+      "pt": "Habilidoso",
+      "it": "Abile"
     },
     "description": {
       "en": "You gain proficiency in any combination of three skills or tools of your choice.",
       "fr": "Tu obtiens la maîtrise d'une combinaison de trois compétences ou outils de ton choix.",
-      "es": "Obtienes competencia en cualquier combinación de tres habilidades o herramientas a tu elección."
+      "es": "Obtienes competencia en cualquier combinación de tres habilidades o herramientas a tu elección.",
+      "de": "Du bist in einer beliebigen Kombination aus drei Fertigkeiten oder Werkzeugen deiner Wahl geübt.",
+      "pt": "Você ganha proficiência em qualquer combinação de três perícias ou ferramentas à sua escolha.",
+      "it": "Ottieni competenza in una qualsiasi combinazione di tre abilità o strumenti a tua scelta."
     },
     "tags": [],
     "data": {},
@@ -1093,12 +1369,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -1140,12 +1422,18 @@
     "label": {
       "en": "Skulker",
       "fr": "Rôdeur dans l'ombre",
-      "es": "Furtivo"
+      "es": "Furtivo",
+      "de": "Schleicher",
+      "pt": "Espreitador",
+      "it": "Appostato"
     },
     "description": {
       "en": "You can try to hide when you are lightly obscured; when you are hidden and miss with a ranged weapon attack, making the attack doesn't reveal your position; and dim light doesn't impose disadvantage on your Wisdom (Perception) checks relying on sight.",
       "fr": "Tu peux tenter de te cacher lorsque tu es légèrement masqué ; lorsque tu es caché et rates une attaque d'arme à distance, l'attaque ne révèle pas ta position ; et la pénombre n'impose pas le désavantage à tes tests de Sagesse (Perception) basés sur la vue.",
-      "es": "Puedes intentar esconderte cuando estés ligeramente oculto; cuando estás escondido y fallas un ataque con arma a distancia, el ataque no revela tu posición; y la luz tenue no impone desventaja a tus pruebas de Sabiduría (Percepción) basadas en la vista."
+      "es": "Puedes intentar esconderte cuando estés ligeramente oculto; cuando estás escondido y fallas un ataque con arma a distancia, el ataque no revela tu posición; y la luz tenue no impone desventaja a tus pruebas de Sabiduría (Percepción) basadas en la vista.",
+      "de": "Du kannst versuchen, dich zu verstecken, wenn du leicht verschleiert bist; wenn du versteckt bist und mit einem Fernkampfwaffenangriff verfehlst, verrät der Angriff deine Position nicht; und dämmriges Licht gibt dir keinen Nachteil bei Weisheitswürfen (Wahrnehmung), die auf Sicht beruhen.",
+      "pt": "Você pode tentar se esconder quando estiver levemente obscurecido; quando está escondido e erra um ataque com arma à distância, o ataque não revela sua posição; e a penumbra não impõe desvantagem nos seus testes de Sabedoria (Percepção) baseados na visão.",
+      "it": "Puoi tentare di nasconderti quando sei leggermente oscurato; quando sei nascosto e manchi con un attacco con arma a distanza, l'attacco non rivela la tua posizione; e la luce fioca non impone svantaggio alle prove di Saggezza (Percezione) basate sulla vista."
     },
     "tags": [],
     "data": {
@@ -1163,12 +1451,18 @@
     "label": {
       "en": "Spell Sniper",
       "fr": "Tireur d'élite magique",
-      "es": "Francotirador de conjuros"
+      "es": "Francotirador de conjuros",
+      "de": "Zauberscharfschütze",
+      "pt": "Atirador de Magia",
+      "it": "Cecchino di Incantesimi"
     },
     "description": {
       "en": "When you cast a spell that requires an attack roll, its range is doubled; your ranged spell attacks ignore half and three-quarters cover; and you learn one cantrip that requires an attack roll from the bard, cleric, druid, sorcerer, warlock or wizard list.",
       "fr": "Lorsque tu lances un sort qui demande un jet d'attaque, sa portée est doublée ; tes attaques de sort à distance ignorent les abris partiels et supérieurs ; et tu apprends un sort mineur demandant un jet d'attaque de la liste du barde, du clerc, du druide, de l'ensorceleur, du sorcier ou du magicien.",
-      "es": "Cuando lanzas un conjuro que requiere tirada de ataque, su alcance se duplica; tus ataques de conjuro a distancia ignoran la cobertura media y de tres cuartos; y aprendes un truco que requiera tirada de ataque de la lista de bardo, clérigo, druida, hechicero, brujo o mago."
+      "es": "Cuando lanzas un conjuro que requiere tirada de ataque, su alcance se duplica; tus ataques de conjuro a distancia ignoran la cobertura media y de tres cuartos; y aprendes un truco que requiera tirada de ataque de la lista de bardo, clérigo, druida, hechicero, brujo o mago.",
+      "de": "Wenn du einen Zauber wirkst, der einen Angriffswurf erfordert, verdoppelt sich seine Reichweite; deine Fernkampf-Zauberangriffe ignorieren halbe und Dreivierteldeckung; und du lernst einen Zaubertrick mit Angriffswurf von der Liste des Barden, Klerikers, Druiden, Zauberers, Hexenmeisters oder Magiers.",
+      "pt": "Quando conjura uma magia que exige uma jogada de ataque, o alcance dela dobra; seus ataques mágicos à distância ignoram meia cobertura e três quartos de cobertura; e você aprende um truque que exige jogada de ataque da lista de bardo, clérigo, druida, feiticeiro, bruxo ou mago.",
+      "it": "Quando lanci un incantesimo che richiede un tiro per colpire, la sua gittata raddoppia; i tuoi attacchi con incantesimo a distanza ignorano la mezza copertura e quella di tre quarti; e impari un trucchetto che richiede un tiro per colpire dalla lista del bardo, chierico, druido, stregone, warlock o mago."
     },
     "tags": [],
     "data": {
@@ -1185,12 +1479,18 @@
     "label": {
       "en": "Tavern Brawler",
       "fr": "Bagarreur de taverne",
-      "es": "Camorrista de taberna"
+      "es": "Camorrista de taberna",
+      "de": "Kneipenschläger",
+      "pt": "Brigão de Taverna",
+      "it": "Attaccabrighe da Taverna"
     },
     "description": {
       "en": "Increase your Strength or Constitution by 1. You are proficient with improvised weapons, your unarmed strike uses a d4 for damage, and when you hit a creature with an unarmed strike or improvised weapon on your turn, you can use a bonus action to attempt to grapple it.",
       "fr": "Augmente ta Force ou ta Constitution de 1. Tu maîtrises les armes improvisées, ton attaque à mains nues inflige 1d4 dégâts, et lorsque tu touches une créature à mains nues ou avec une arme improvisée pendant ton tour, tu peux utiliser une action bonus pour tenter de l'agripper.",
-      "es": "Aumenta tu Fuerza o Constitución en 1. Eres competente con armas improvisadas, tu ataque sin armas usa un d4 de daño y, cuando impactas a una criatura sin armas o con un arma improvisada en tu turno, puedes usar una acción adicional para intentar agarrarla."
+      "es": "Aumenta tu Fuerza o Constitución en 1. Eres competente con armas improvisadas, tu ataque sin armas usa un d4 de daño y, cuando impactas a una criatura sin armas o con un arma improvisada en tu turno, puedes usar una acción adicional para intentar agarrarla.",
+      "de": "Erhöhe deine Stärke oder Konstitution um 1. Du bist mit improvisierten Waffen geübt, deine waffenlosen Schläge verursachen 1W4 Schaden, und wenn du in deinem Zug eine Kreatur mit einem waffenlosen Schlag oder einer improvisierten Waffe triffst, kannst du als Bonusaktion versuchen, sie zu packen.",
+      "pt": "Aumente sua Força ou Constituição em 1. Você tem proficiência com armas improvisadas, seu ataque desarmado usa um d4 de dano e, quando acerta uma criatura com um ataque desarmado ou arma improvisada no seu turno, pode usar uma ação bônus para tentar agarrá-la.",
+      "it": "Aumenta di 1 la tua Forza o Costituzione. Hai competenza nelle armi improvvisate, il tuo colpo senz'armi usa un d4 per i danni e, quando colpisci una creatura con un colpo senz'armi o un'arma improvvisata nel tuo turno, puoi usare un'azione bonus per tentare di afferrarla."
     },
     "tags": [],
     "data": {},
@@ -1202,12 +1502,18 @@
         "label": {
           "en": "Ability score (+1)",
           "fr": "Caractéristique (+1)",
-          "es": "Característica (+1)"
+          "es": "Característica (+1)",
+          "de": "Attributswert (+1)",
+          "pt": "Valor de atributo (+1)",
+          "it": "Punteggio di caratteristica (+1)"
         },
         "description": {
           "en": "The chosen ability score increases.",
           "fr": "La caractéristique choisie augmente.",
-          "es": "La característica elegida aumenta."
+          "es": "La característica elegida aumenta.",
+          "de": "Der gewählte Attributswert steigt.",
+          "pt": "O valor de atributo escolhido aumenta.",
+          "it": "Il punteggio di caratteristica scelto aumenta."
         },
         "from": {
           "type": "ability",
@@ -1230,12 +1536,18 @@
     "label": {
       "en": "Tough",
       "fr": "Robustesse",
-      "es": "Duro de pelar"
+      "es": "Duro de pelar",
+      "de": "Robust",
+      "pt": "Vigoroso",
+      "it": "Robusto"
     },
     "description": {
       "en": "Your hit point maximum increases by an amount equal to twice your level when you gain this feat, and by 2 more each time you gain a level.",
       "fr": "Ton maximum de points de vie augmente d'un montant égal à deux fois ton niveau lorsque tu obtiens ce don, puis de 2 à chaque niveau gagné.",
-      "es": "Tus puntos de golpe máximos aumentan en el doble de tu nivel al obtener esta dote, y en 2 más cada vez que subas de nivel."
+      "es": "Tus puntos de golpe máximos aumentan en el doble de tu nivel al obtener esta dote, y en 2 más cada vez que subas de nivel.",
+      "de": "Dein Trefferpunktemaximum steigt um das Doppelte deiner Stufe, wenn du dieses Talent erhältst, und bei jedem weiteren Stufenaufstieg um 2.",
+      "pt": "Seu máximo de pontos de vida aumenta em um valor igual ao dobro do seu nível quando ganha este talento, e em mais 2 a cada nível ganho.",
+      "it": "Il tuo massimo di punti ferita aumenta del doppio del tuo livello quando ottieni questo talento, e di altri 2 ogni volta che ottieni un livello."
     },
     "tags": [],
     "data": {},
@@ -1254,12 +1566,18 @@
     "label": {
       "en": "War Caster",
       "fr": "Mage de guerre",
-      "es": "Lanzador de guerra"
+      "es": "Lanzador de guerra",
+      "de": "Kriegszauberer",
+      "pt": "Conjurador de Guerra",
+      "it": "Incantatore da Guerra"
     },
     "description": {
       "en": "You have advantage on Constitution saving throws to maintain concentration when you take damage; you can perform somatic components even with weapons or a shield in both hands; and when a creature provokes an opportunity attack from you, you can cast a spell at it with a casting time of 1 action and a single target instead of making the attack.",
       "fr": "Tu as l'avantage aux jets de sauvegarde de Constitution pour maintenir ta concentration lorsque tu subis des dégâts ; tu peux accomplir les composantes somatiques même avec des armes ou un bouclier dans les mains ; et lorsqu'une créature provoque une attaque d'opportunité de ta part, tu peux lancer sur elle un sort d'une action à cible unique au lieu d'attaquer.",
-      "es": "Tienes ventaja en las tiradas de salvación de Constitución para mantener la concentración al recibir daño; puedes realizar componentes somáticos aunque tengas armas o escudo en las manos; y cuando una criatura provoque tu ataque de oportunidad, puedes lanzarle un conjuro de 1 acción y objetivo único en lugar de atacar."
+      "es": "Tienes ventaja en las tiradas de salvación de Constitución para mantener la concentración al recibir daño; puedes realizar componentes somáticos aunque tengas armas o escudo en las manos; y cuando una criatura provoque tu ataque de oportunidad, puedes lanzarle un conjuro de 1 acción y objetivo único en lugar de atacar.",
+      "de": "Du hast Vorteil bei Konstitutionsrettungswürfen, um die Konzentration zu halten, wenn du Schaden erleidest; du kannst Gestenkomponenten auch mit Waffen oder einem Schild in beiden Händen ausführen; und wenn eine Kreatur bei dir einen Gelegenheitsangriff provoziert, kannst du statt des Angriffs einen Zauber mit einem Zeitaufwand von 1 Aktion und einem einzigen Ziel auf sie wirken.",
+      "pt": "Você tem vantagem em testes de resistência de Constituição para manter a concentração ao sofrer dano; pode executar componentes somáticos mesmo com armas ou um escudo nas duas mãos; e, quando uma criatura provoca um ataque de oportunidade seu, pode conjurar nela uma magia com tempo de conjuração de 1 ação e um único alvo em vez de atacar.",
+      "it": "Hai vantaggio ai tiri salvezza su Costituzione per mantenere la concentrazione quando subisci danni; puoi eseguire le componenti somatiche anche con armi o uno scudo in entrambe le mani; e quando una creatura provoca un tuo attacco di opportunità, puoi lanciarle un incantesimo con tempo di lancio di 1 azione e un solo bersaglio invece di attaccare."
     },
     "tags": [],
     "data": {
@@ -1276,12 +1594,18 @@
     "label": {
       "en": "Weapon Master",
       "fr": "Maître d'armes",
-      "es": "Maestro de armas"
+      "es": "Maestro de armas",
+      "de": "Waffenmeister",
+      "pt": "Mestre das Armas",
+      "it": "Maestro d'Armi"
     },
     "description": {
       "en": "Increase your Strength or Dexterity by 1, and you gain proficiency with four weapons of your choice, each a simple or martial weapon.",
       "fr": "Augmente ta Force ou ta Dextérité de 1, et tu obtiens la maîtrise de quatre armes de ton choix, courantes ou de guerre.",
-      "es": "Aumenta tu Fuerza o Destreza en 1 y obtienes competencia con cuatro armas de tu elección, sencillas o marciales."
+      "es": "Aumenta tu Fuerza o Destreza en 1 y obtienes competencia con cuatro armas de tu elección, sencillas o marciales.",
+      "de": "Erhöhe deine Stärke oder Geschicklichkeit um 1, und du bist mit vier Waffen deiner Wahl geübt, jeweils einer einfachen Waffe oder Kriegswaffe.",
+      "pt": "Aumente sua Força ou Destreza em 1 e ganhe proficiência com quatro armas à sua escolha, cada uma simples ou marcial.",
+      "it": "Aumenta di 1 la tua Forza o Destrezza e ottieni competenza in quattro armi a tua scelta, ciascuna semplice o da guerra."
     },
     "tags": [],
     "data": {},
@@ -1293,12 +1617,18 @@
         "label": {
           "en": "Ability score (+1)",
           "fr": "Caractéristique (+1)",
-          "es": "Característica (+1)"
+          "es": "Característica (+1)",
+          "de": "Attributswert (+1)",
+          "pt": "Valor de atributo (+1)",
+          "it": "Punteggio di caratteristica (+1)"
         },
         "description": {
           "en": "The chosen ability score increases.",
           "fr": "La caractéristique choisie augmente.",
-          "es": "La característica elegida aumenta."
+          "es": "La característica elegida aumenta.",
+          "de": "Der gewählte Attributswert steigt.",
+          "pt": "O valor de atributo escolhido aumenta.",
+          "it": "Il punteggio di caratteristica scelto aumenta."
         },
         "from": {
           "type": "ability",
@@ -1319,12 +1649,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon"

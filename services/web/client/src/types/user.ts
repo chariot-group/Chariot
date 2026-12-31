@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/request";
+
 export interface User {
     keycloakId: string;
     email: string;
@@ -7,7 +9,7 @@ export interface User {
     avatar?: string;
     balance: number;
     history: History[];
-    preferredLocale?: 'fr' | 'en' | 'es';
+    preferredLocale?: Locale;
     preferredMeasurementUnit?: 'metric' | 'imperial';
     showBothUnits?: boolean;
     /** Newsletter consent, recorded server-side (FR-profile-gdpr). */
@@ -49,7 +51,7 @@ export interface UpdateUserDto {
     firstName?: string;
     lastName?: string;
     email?: string;
-    preferredLocale?: 'fr' | 'en' | 'es';
+    preferredLocale?: Locale;
     preferredMeasurementUnit?: 'metric' | 'imperial';
     showBothUnits?: boolean;
     showFieldHelp?: boolean;

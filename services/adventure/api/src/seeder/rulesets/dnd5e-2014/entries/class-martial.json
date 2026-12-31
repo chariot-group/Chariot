@@ -5,24 +5,36 @@
     "label": {
       "en": "Barbarian",
       "fr": "Barbare",
-      "es": "Bárbaro"
+      "es": "Bárbaro",
+      "de": "Barbar",
+      "pt": "Bárbaro",
+      "it": "Barbaro"
     },
     "description": {
       "en": "A fierce warrior who channels primal rage to hit harder, endure more and shrug off danger.",
       "fr": "Un guerrier farouche qui canalise une rage primitive pour frapper plus fort, encaisser davantage et ignorer le danger.",
-      "es": "Un guerrero feroz que canaliza una furia primigenia para golpear más fuerte, aguantar más e ignorar el peligro."
+      "es": "Un guerrero feroz que canaliza una furia primigenia para golpear más fuerte, aguantar más e ignorar el peligro.",
+      "de": "Ein wilder Krieger, der seine urtümliche Wut nutzt, um härter zuzuschlagen, mehr auszuhalten und Gefahren abzuschütteln.",
+      "pt": "Um guerreiro feroz que canaliza uma fúria primitiva para bater mais forte, aguentar mais e ignorar o perigo.",
+      "it": "Un guerriero feroce che incanala un'ira primordiale per colpire più forte, resistere di più e scrollarsi di dosso il pericolo."
     },
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
         "en": "13 Strength advised to multiclass",
         "fr": "13 en Force conseillé pour multiclasser",
-        "es": "13 de Fuerza recomendado para multiclasear"
+        "es": "13 de Fuerza recomendado para multiclasear",
+        "de": "Stärke 13 für mehrere Klassen empfohlen",
+        "pt": "13 de Força recomendado para multiclasse",
+        "it": "13 in Forza consigliato per il multiclasse"
       },
       "recommendedAbilities": {
         "en": "Recommended ability: Strength",
         "fr": "Caractéristique conseillée : Force",
-        "es": "Característica recomendada: Fuerza"
+        "es": "Característica recomendada: Fuerza",
+        "de": "Empfohlenes Attribut: Stärke",
+        "pt": "Atributo recomendado: Força",
+        "it": "Caratteristica consigliata: Forza"
       },
       "sheetName": "Barbarian",
       "hitDie": 12,
@@ -133,12 +145,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -175,12 +193,18 @@
         "label": {
           "en": "Subclass",
           "fr": "Sous-classe",
-          "es": "Subclase"
+          "es": "Subclase",
+          "de": "Unterklasse",
+          "pt": "Subclasse",
+          "it": "Sottoclasse"
         },
         "description": {
           "en": "Your specialization: it gives you new features at certain levels.",
           "fr": "Ta spécialisation : elle te donne de nouvelles aptitudes à certains niveaux.",
-          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles."
+          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles.",
+          "de": "Deine Spezialisierung: Sie verleiht dir auf bestimmten Stufen neue Merkmale.",
+          "pt": "Sua especialização: ela concede novas características em certos níveis.",
+          "it": "La tua specializzazione: ti conferisce nuovi privilegi a determinati livelli."
         },
         "from": {
           "type": "subclass",
@@ -195,12 +219,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -214,12 +244,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -233,12 +269,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -252,12 +294,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -271,12 +319,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -292,13 +346,19 @@
     "label": {
       "en": "Rage",
       "fr": "Rage",
-      "es": "Furia"
+      "es": "Furia",
+      "de": "Kampfrausch",
+      "pt": "Fúria",
+      "it": "Ira"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "As a bonus action, you enter a rage for up to 1 minute while not wearing heavy armor. While raging you have advantage on Strength checks and saving throws, a bonus to melee weapon damage using Strength (+2, +3 at 9th level, +4 at 16th) and resistance to bludgeoning, piercing and slashing damage. You can't cast or concentrate on spells. The rage ends early if you are knocked unconscious or if your turn ends without you attacking a hostile creature or taking damage since your last turn. You can rage 2 times (3 at 3rd level, 4 at 6th, 5 at 12th, 6 at 17th, unlimited at 20th) and regain all uses after a long rest.",
       "fr": "Par une action bonus, tu entres en rage pendant 1 minute au maximum si tu ne portes pas d'armure lourde. En rage, tu as l'avantage aux tests et jets de sauvegarde de Force, un bonus aux dégâts des armes de corps à corps utilisant la Force (+2, +3 au niveau 9, +4 au niveau 16) et la résistance aux dégâts contondants, perforants et tranchants. Tu ne peux ni lancer de sorts ni te concentrer sur un sort. La rage prend fin plus tôt si tu tombes inconscient ou si ton tour se termine sans que tu aies attaqué une créature hostile ni subi de dégâts depuis ton tour précédent. Tu peux entrer en rage 2 fois (3 au niveau 3, 4 au niveau 6, 5 au niveau 12, 6 au niveau 17, illimité au niveau 20) et récupères toutes les utilisations après un repos long.",
-      "es": "Como acción adicional, entras en furia durante hasta 1 minuto si no llevas armadura pesada. En furia tienes ventaja en pruebas y tiradas de salvación de Fuerza, un bonificador al daño con armas cuerpo a cuerpo que usen Fuerza (+2, +3 en el nivel 9, +4 en el 16) y resistencia al daño contundente, perforante y cortante. No puedes lanzar conjuros ni concentrarte en ellos. La furia termina antes si quedas inconsciente o si tu turno acaba sin haber atacado a una criatura hostil ni recibido daño desde tu turno anterior. Puedes enfurecerte 2 veces (3 en el nivel 3, 4 en el 6, 5 en el 12, 6 en el 17, ilimitadas en el 20) y recuperas todos los usos tras un descanso largo."
+      "es": "Como acción adicional, entras en furia durante hasta 1 minuto si no llevas armadura pesada. En furia tienes ventaja en pruebas y tiradas de salvación de Fuerza, un bonificador al daño con armas cuerpo a cuerpo que usen Fuerza (+2, +3 en el nivel 9, +4 en el 16) y resistencia al daño contundente, perforante y cortante. No puedes lanzar conjuros ni concentrarte en ellos. La furia termina antes si quedas inconsciente o si tu turno acaba sin haber atacado a una criatura hostil ni recibido daño desde tu turno anterior. Puedes enfurecerte 2 veces (3 en el nivel 3, 4 en el 6, 5 en el 12, 6 en el 17, ilimitadas en el 20) y recuperas todos los usos tras un descanso largo.",
+      "de": "Als Bonusaktion verfällst du für bis zu 1 Minute in Kampfrausch, sofern du keine schwere Rüstung trägst. Währenddessen hast du Vorteil bei Stärke- und Stärkerettungswürfen, einen Bonus auf den Schaden von Nahkampfwaffen mit Stärke (+2, +3 auf der 9. Stufe, +4 auf der 16.) und Resistenz gegen Wucht-, Stich- und Hiebschaden. Du kannst weder Zauber wirken noch dich darauf konzentrieren. Der Kampfrausch endet vorzeitig, wenn du bewusstlos wirst oder dein Zug endet, ohne dass du seit deinem letzten Zug eine feindliche Kreatur angegriffen oder Schaden erlitten hast. Du kannst 2-mal in Kampfrausch verfallen (3 auf der 3. Stufe, 4 auf der 6., 5 auf der 12., 6 auf der 17., unbegrenzt auf der 20.) und erhältst nach einer langen Rast alle Nutzungen zurück.",
+      "pt": "Com uma ação bônus, você entra em fúria por até 1 minuto, desde que não use armadura pesada. Em fúria, você tem vantagem em testes de Força e testes de resistência de Força, um bônus no dano de armas corpo a corpo que usam Força (+2, +3 no 9º nível, +4 no 16º) e resistência a dano de concussão, perfurante e cortante. Você não pode conjurar magias nem se concentrar nelas. A fúria termina antes se você ficar inconsciente ou se seu turno acabar sem que você tenha atacado uma criatura hostil ou sofrido dano desde o seu último turno. Você pode entrar em fúria 2 vezes (3 no 3º nível, 4 no 6º, 5 no 12º, 6 no 17º, ilimitado no 20º) e recupera todos os usos após um descanso longo.",
+      "it": "Con un'azione bonus, entri in ira per un massimo di 1 minuto se non indossi un'armatura pesante. Durante l'ira hai vantaggio alle prove e ai tiri salvezza di Forza, un bonus ai danni con armi da mischia che usano la Forza (+2, +3 al 9° livello, +4 al 16°) e resistenza ai danni contundenti, perforanti e taglienti. Non puoi lanciare incantesimi né concentrarti su di essi. L'ira termina prima se cadi privo di sensi o se il tuo turno finisce senza che tu abbia attaccato una creatura ostile o subito danni dal tuo ultimo turno. Puoi entrare in ira 2 volte (3 al 3° livello, 4 al 6°, 5 al 12°, 6 al 17°, illimitate al 20°) e recuperi tutti gli utilizzi dopo un riposo lungo."
     },
     "level": 1,
     "tags": [],
@@ -342,13 +402,19 @@
     "label": {
       "en": "Unarmored Defense",
       "fr": "Défense sans armure",
-      "es": "Defensa sin armadura"
+      "es": "Defensa sin armadura",
+      "de": "Ungerüstete Verteidigung",
+      "pt": "Defesa sem Armadura",
+      "it": "Difesa Senza Armatura"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "While you are not wearing any armor, your Armor Class equals 10 + your Dexterity modifier + your Constitution modifier. You can use a shield and still gain this benefit.",
       "fr": "Tant que tu ne portes pas d'armure, ta CA est égale à 10 + ton modificateur de Dextérité + ton modificateur de Constitution. Tu peux utiliser un bouclier et conserver ce bénéfice.",
-      "es": "Mientras no lleves armadura, tu CA es 10 + tu modificador de Destreza + tu modificador de Constitución. Puedes usar un escudo y seguir obteniendo este beneficio."
+      "es": "Mientras no lleves armadura, tu CA es 10 + tu modificador de Destreza + tu modificador de Constitución. Puedes usar un escudo y seguir obteniendo este beneficio.",
+      "de": "Solange du keine Rüstung trägst, beträgt deine Rüstungsklasse 10 + dein Geschicklichkeitsmodifikator + dein Konstitutionsmodifikator. Du kannst dabei einen Schild verwenden.",
+      "pt": "Enquanto não estiver usando armadura, sua Classe de Armadura é igual a 10 + seu modificador de Destreza + seu modificador de Constituição. Você pode usar um escudo e ainda obter esse benefício.",
+      "it": "Quando non indossi alcuna armatura, la tua Classe Armatura è pari a 10 + il modificatore di Destrezza + il modificatore di Costituzione. Puoi usare uno scudo e ottenere comunque questo beneficio."
     },
     "level": 1,
     "tags": [],
@@ -368,13 +434,19 @@
     "label": {
       "en": "Reckless Attack",
       "fr": "Attaque téméraire",
-      "es": "Ataque temerario"
+      "es": "Ataque temerario",
+      "de": "Rücksichtsloser Angriff",
+      "pt": "Ataque Descuidado",
+      "it": "Attacco Irruento"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "When you make your first attack on your turn, you can decide to attack recklessly: you have advantage on melee weapon attack rolls using Strength during this turn, but attack rolls against you have advantage until your next turn.",
       "fr": "Lorsque tu fais ta première attaque de ton tour, tu peux décider d'attaquer de façon téméraire : tu as l'avantage aux jets d'attaque d'arme de corps à corps utilisant la Force pendant ce tour, mais les jets d'attaque contre toi ont l'avantage jusqu'à ton prochain tour.",
-      "es": "Cuando haces tu primer ataque en tu turno, puedes atacar temerariamente: tienes ventaja en las tiradas de ataque con armas cuerpo a cuerpo que usen Fuerza durante ese turno, pero las tiradas de ataque contra ti tienen ventaja hasta tu siguiente turno."
+      "es": "Cuando haces tu primer ataque en tu turno, puedes atacar temerariamente: tienes ventaja en las tiradas de ataque con armas cuerpo a cuerpo que usen Fuerza durante ese turno, pero las tiradas de ataque contra ti tienen ventaja hasta tu siguiente turno.",
+      "de": "Bei deinem ersten Angriff in deinem Zug kannst du dich entscheiden, rücksichtslos anzugreifen: Du hast in diesem Zug Vorteil bei Angriffswürfen mit Nahkampfwaffen, die Stärke nutzen, aber Angriffswürfe gegen dich haben bis zu deinem nächsten Zug Vorteil.",
+      "pt": "Ao fazer seu primeiro ataque no seu turno, você pode decidir atacar descuidadamente: tem vantagem nas jogadas de ataque com armas corpo a corpo que usam Força durante este turno, mas as jogadas de ataque contra você têm vantagem até seu próximo turno.",
+      "it": "Quando effettui il primo attacco del tuo turno, puoi decidere di attaccare con irruenza: hai vantaggio ai tiri per colpire con armi da mischia che usano la Forza in questo turno, ma i tiri per colpire contro di te hanno vantaggio fino al tuo prossimo turno."
     },
     "level": 2,
     "tags": [],
@@ -388,13 +460,19 @@
     "label": {
       "en": "Danger Sense",
       "fr": "Sens du danger",
-      "es": "Sentir el peligro"
+      "es": "Sentir el peligro",
+      "de": "Gefahrensinn",
+      "pt": "Sentido de Perigo",
+      "it": "Percezione del Pericolo"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "You have advantage on Dexterity saving throws against effects you can see, such as traps and spells, as long as you are not blinded, deafened or incapacitated.",
       "fr": "Tu as l'avantage aux jets de sauvegarde de Dextérité contre les effets que tu peux voir, comme les pièges et les sorts, tant que tu n'es ni aveuglé, ni assourdi, ni neutralisé.",
-      "es": "Tienes ventaja en las tiradas de salvación de Destreza contra efectos que puedas ver, como trampas y conjuros, siempre que no estés cegado, ensordecido ni incapacitado."
+      "es": "Tienes ventaja en las tiradas de salvación de Destreza contra efectos que puedas ver, como trampas y conjuros, siempre que no estés cegado, ensordecido ni incapacitado.",
+      "de": "Du hast Vorteil bei Geschicklichkeitsrettungswürfen gegen Effekte, die du sehen kannst, etwa Fallen und Zauber, solange du nicht blind, taub oder kampfunfähig bist.",
+      "pt": "Você tem vantagem em testes de resistência de Destreza contra efeitos que possa ver, como armadilhas e magias, desde que não esteja cego, surdo ou incapacitado.",
+      "it": "Hai vantaggio ai tiri salvezza su Destrezza contro gli effetti che puoi vedere, come trappole e incantesimi, purché tu non sia accecato, assordato o incapacitato."
     },
     "level": 2,
     "tags": [],
@@ -408,13 +486,19 @@
     "label": {
       "en": "Extra Attack",
       "fr": "Attaque supplémentaire",
-      "es": "Ataque adicional"
+      "es": "Ataque adicional",
+      "de": "Zusätzlicher Angriff",
+      "pt": "Ataque Extra",
+      "it": "Attacco Extra"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "You can attack twice, instead of once, whenever you take the Attack action on your turn.",
       "fr": "Tu peux attaquer deux fois, au lieu d'une, lorsque tu fais l'action Attaquer pendant ton tour.",
-      "es": "Puedes atacar dos veces, en lugar de una, cuando realizas la acción de Atacar en tu turno."
+      "es": "Puedes atacar dos veces, en lugar de una, cuando realizas la acción de Atacar en tu turno.",
+      "de": "Du kannst zweimal statt einmal angreifen, wenn du in deinem Zug die Angriffsaktion ausführst.",
+      "pt": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a ação Atacar no seu turno.",
+      "it": "Puoi attaccare due volte, anziché una, ogni volta che effettui l'azione di Attacco nel tuo turno."
     },
     "level": 5,
     "tags": [],
@@ -428,13 +512,19 @@
     "label": {
       "en": "Fast Movement",
       "fr": "Déplacement rapide",
-      "es": "Movimiento rápido"
+      "es": "Movimiento rápido",
+      "de": "Schnelle Bewegung",
+      "pt": "Movimento Rápido",
+      "it": "Movimento Veloce"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "Your speed increases by 10 feet while you aren't wearing heavy armor.",
       "fr": "Ta vitesse augmente de 3 m tant que tu ne portes pas d'armure lourde.",
-      "es": "Tu velocidad aumenta en 10 pies mientras no lleves armadura pesada."
+      "es": "Tu velocidad aumenta en 10 pies mientras no lleves armadura pesada.",
+      "de": "Deine Bewegungsrate steigt um 3 m, solange du keine schwere Rüstung trägst.",
+      "pt": "Seu deslocamento aumenta em 3 m enquanto você não estiver usando armadura pesada.",
+      "it": "La tua velocità aumenta di 3 m quando non indossi un'armatura pesante."
     },
     "level": 5,
     "tags": [],
@@ -454,13 +544,19 @@
     "label": {
       "en": "Feral Instinct",
       "fr": "Instinct sauvage",
-      "es": "Instinto salvaje"
+      "es": "Instinto salvaje",
+      "de": "Wilder Instinkt",
+      "pt": "Instinto Selvagem",
+      "it": "Istinto Ferino"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "You have advantage on initiative rolls. If you are surprised at the start of combat and not incapacitated, you can act normally on your first turn, but only if you enter your rage first.",
       "fr": "Tu as l'avantage aux jets d'initiative. Si tu es surpris au début d'un combat sans être neutralisé, tu peux agir normalement lors de ton premier tour, à condition d'entrer en rage avant toute autre chose.",
-      "es": "Tienes ventaja en las tiradas de iniciativa. Si eres sorprendido al comienzo del combate y no estás incapacitado, puedes actuar con normalidad en tu primer turno, pero solo si entras en furia antes de hacer nada más."
+      "es": "Tienes ventaja en las tiradas de iniciativa. Si eres sorprendido al comienzo del combate y no estás incapacitado, puedes actuar con normalidad en tu primer turno, pero solo si entras en furia antes de hacer nada más.",
+      "de": "Du hast Vorteil bei Initiativewürfen. Wenn du zu Kampfbeginn überrascht und nicht kampfunfähig bist, kannst du in deinem ersten Zug normal handeln, aber nur, wenn du zuerst in Kampfrausch verfällst.",
+      "pt": "Você tem vantagem em rolagens de iniciativa. Se for surpreendido no início do combate e não estiver incapacitado, pode agir normalmente no seu primeiro turno, mas somente se entrar em fúria antes.",
+      "it": "Hai vantaggio ai tiri di iniziativa. Se sei sorpreso all'inizio del combattimento e non sei incapacitato, puoi agire normalmente nel tuo primo turno, ma solo se prima entri in ira."
     },
     "level": 7,
     "tags": [],
@@ -474,13 +570,19 @@
     "label": {
       "en": "Brutal Critical",
       "fr": "Critique brutal",
-      "es": "Crítico brutal"
+      "es": "Crítico brutal",
+      "de": "Brutaler kritischer Treffer",
+      "pt": "Crítico Brutal",
+      "it": "Critico Brutale"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "You can roll one additional weapon damage die when determining the extra damage for a critical hit with a melee attack. This becomes two additional dice at 13th level and three at 17th level.",
       "fr": "Tu peux lancer un dé de dégâts d'arme supplémentaire pour calculer les dégâts en plus d'un coup critique au corps à corps. Ce nombre passe à deux dés au niveau 13 et à trois au niveau 17.",
-      "es": "Puedes tirar un dado de daño de arma adicional al calcular el daño extra de un crítico con un ataque cuerpo a cuerpo. Pasan a ser dos dados en el nivel 13 y tres en el 17."
+      "es": "Puedes tirar un dado de daño de arma adicional al calcular el daño extra de un crítico con un ataque cuerpo a cuerpo. Pasan a ser dos dados en el nivel 13 y tres en el 17.",
+      "de": "Bei einem kritischen Treffer mit einem Nahkampfangriff kannst du einen zusätzlichen Waffenschadenswürfel werfen. Auf der 13. Stufe sind es zwei zusätzliche Würfel, auf der 17. drei.",
+      "pt": "Você pode rolar um dado de dano da arma adicional ao determinar o dano extra de um acerto crítico com um ataque corpo a corpo. Passa a dois dados adicionais no 13º nível e três no 17º.",
+      "it": "Puoi tirare un dado di danno dell'arma aggiuntivo quando determini i danni extra di un colpo critico con un attacco in mischia. Diventano due dadi aggiuntivi al 13° livello e tre al 17°."
     },
     "level": 9,
     "tags": [],
@@ -496,13 +598,19 @@
     "label": {
       "en": "Relentless Rage",
       "fr": "Rage implacable",
-      "es": "Furia implacable"
+      "es": "Furia implacable",
+      "de": "Unerbittlicher Kampfrausch",
+      "pt": "Fúria Implacável",
+      "it": "Ira Implacabile"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "If you drop to 0 hit points while raging and don't die outright, you can make a DC 10 Constitution saving throw to drop to 1 hit point instead. Each time you use this feature after the first, the DC increases by 5; it resets to 10 after a short or long rest.",
       "fr": "Si tes points de vie tombent à 0 pendant ta rage sans que tu meures sur le coup, tu peux faire un jet de sauvegarde de Constitution DD 10 pour rester à 1 point de vie. Chaque utilisation après la première augmente le DD de 5 ; il revient à 10 après un repos court ou long.",
-      "es": "Si tus puntos de golpe caen a 0 mientras estás en furia y no mueres en el acto, puedes hacer una tirada de salvación de Constitución CD 10 para quedarte a 1 punto de golpe. Cada uso después del primero aumenta la CD en 5; vuelve a 10 tras un descanso corto o largo."
+      "es": "Si tus puntos de golpe caen a 0 mientras estás en furia y no mueres en el acto, puedes hacer una tirada de salvación de Constitución CD 10 para quedarte a 1 punto de golpe. Cada uso después del primero aumenta la CD en 5; vuelve a 10 tras un descanso corto o largo.",
+      "de": "Wenn du im Kampfrausch auf 0 Trefferpunkte sinkst und nicht sofort stirbst, kannst du einen Konstitutionsrettungswurf gegen SG 10 ausführen, um stattdessen auf 1 Trefferpunkt zu sinken. Nach der ersten Nutzung steigt der SG jedes Mal um 5; nach einer kurzen oder langen Rast beträgt er wieder 10.",
+      "pt": "Se você cair a 0 pontos de vida em fúria e não morrer imediatamente, pode fazer um teste de resistência de Constituição CD 10 para ficar com 1 ponto de vida. A cada uso após o primeiro, a CD aumenta em 5; ela volta a 10 após um descanso curto ou longo.",
+      "it": "Se scendi a 0 punti ferita durante l'ira e non muori sul colpo, puoi effettuare un tiro salvezza su Costituzione con CD 10 per restare invece a 1 punto ferita. A ogni utilizzo dopo il primo, la CD aumenta di 5; torna a 10 dopo un riposo breve o lungo."
     },
     "level": 11,
     "tags": [],
@@ -516,13 +624,19 @@
     "label": {
       "en": "Persistent Rage",
       "fr": "Rage persistante",
-      "es": "Furia persistente"
+      "es": "Furia persistente",
+      "de": "Anhaltender Kampfrausch",
+      "pt": "Fúria Persistente",
+      "it": "Ira Persistente"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "Your rage is so fierce that it ends early only if you fall unconscious or if you choose to end it.",
       "fr": "Ta rage est si intense qu'elle ne prend fin plus tôt que si tu tombes inconscient ou si tu choisis d'y mettre fin.",
-      "es": "Tu furia es tan intensa que solo termina antes si caes inconsciente o decides ponerle fin."
+      "es": "Tu furia es tan intensa que solo termina antes si caes inconsciente o decides ponerle fin.",
+      "de": "Dein Kampfrausch ist so heftig, dass er nur vorzeitig endet, wenn du bewusstlos wirst oder ihn beenden willst.",
+      "pt": "Sua fúria é tão feroz que só termina antes se você ficar inconsciente ou decidir encerrá-la.",
+      "it": "La tua ira è così feroce che termina prima solo se cadi privo di sensi o se scegli di porvi fine."
     },
     "level": 15,
     "tags": [],
@@ -536,13 +650,19 @@
     "label": {
       "en": "Indomitable Might",
       "fr": "Puissance indomptable",
-      "es": "Poder indomable"
+      "es": "Poder indomable",
+      "de": "Unbezwingbare Kraft",
+      "pt": "Força Indomável",
+      "it": "Potenza Indomabile"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "If your total for a Strength check is less than your Strength score, you can use that score in place of the total.",
       "fr": "Si le résultat total d'un test de Force est inférieur à ta valeur de Force, tu peux utiliser cette valeur à la place du total.",
-      "es": "Si el total de una prueba de Fuerza es menor que tu puntuación de Fuerza, puedes usar esa puntuación en lugar del total."
+      "es": "Si el total de una prueba de Fuerza es menor que tu puntuación de Fuerza, puedes usar esa puntuación en lugar del total.",
+      "de": "Wenn das Ergebnis eines Stärkewurfs niedriger als dein Stärkewert ist, kannst du stattdessen diesen Wert verwenden.",
+      "pt": "Se o total de um teste de Força for menor que seu valor de Força, você pode usar esse valor no lugar do total.",
+      "it": "Se il totale di una prova di Forza è inferiore al tuo punteggio di Forza, puoi usare quel punteggio al posto del totale."
     },
     "level": 18,
     "tags": [],
@@ -556,13 +676,19 @@
     "label": {
       "en": "Primal Champion",
       "fr": "Champion primitif",
-      "es": "Campeón primigenio"
+      "es": "Campeón primigenio",
+      "de": "Urtümlicher Champion",
+      "pt": "Campeão Primitivo",
+      "it": "Campione Primordiale"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "You embody the power of the wilds. Your Strength and Constitution scores increase by 4, and your maximum for those scores is now 24.",
       "fr": "Tu incarnes la puissance de la nature sauvage. Ta Force et ta Constitution augmentent de 4, et leur maximum passe à 24.",
-      "es": "Encarnas el poder de lo salvaje. Tu Fuerza y Constitución aumentan en 4, y su máximo pasa a ser 24."
+      "es": "Encarnas el poder de lo salvaje. Tu Fuerza y Constitución aumentan en 4, y su máximo pasa a ser 24.",
+      "de": "Du verkörperst die Kraft der Wildnis. Deine Stärke- und Konstitutionswerte steigen um 4, und dein Maximum für diese Werte beträgt nun 24.",
+      "pt": "Você encarna o poder das terras selvagens. Seus valores de Força e Constituição aumentam em 4, e seu máximo para eles agora é 24.",
+      "it": "Incarni la potenza delle terre selvagge. I tuoi punteggi di Forza e Costituzione aumentano di 4 e il loro massimo è ora 24."
     },
     "level": 20,
     "tags": [],
@@ -587,24 +713,36 @@
     "label": {
       "en": "Fighter",
       "fr": "Guerrier",
-      "es": "Guerrero"
+      "es": "Guerrero",
+      "de": "Kämpfer",
+      "pt": "Guerreiro",
+      "it": "Guerriero"
     },
     "description": {
       "en": "A master of weapons and armor, trained to fight in any style and to keep going when others fall.",
       "fr": "Un maître des armes et des armures, entraîné à combattre dans tous les styles et à tenir quand les autres tombent.",
-      "es": "Un maestro de las armas y las armaduras, entrenado para luchar en cualquier estilo y resistir cuando otros caen."
+      "es": "Un maestro de las armas y las armaduras, entrenado para luchar en cualquier estilo y resistir cuando otros caen.",
+      "de": "Ein Meister der Waffen und Rüstungen, geübt in jedem Kampfstil, der noch steht, wenn andere fallen.",
+      "pt": "Um mestre das armas e armaduras, treinado para lutar em qualquer estilo e seguir em frente quando os outros caem.",
+      "it": "Un maestro di armi e armature, addestrato a combattere in ogni stile e a resistere quando gli altri cadono."
     },
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
         "en": "13 Strength or Dexterity advised to multiclass",
         "fr": "13 en Force ou en Dextérité conseillé pour multiclasser",
-        "es": "13 de Fuerza o de Destreza recomendado para multiclasear"
+        "es": "13 de Fuerza o de Destreza recomendado para multiclasear",
+        "de": "Stärke oder Geschicklichkeit 13 für mehrere Klassen empfohlen",
+        "pt": "13 de Força ou Destreza recomendado para multiclasse",
+        "it": "13 in Forza o Destrezza consigliato per il multiclasse"
       },
       "recommendedAbilities": {
         "en": "Recommended abilities: Strength or Dexterity",
         "fr": "Caractéristiques conseillées : Force ou Dextérité",
-        "es": "Características recomendadas: Fuerza o Destreza"
+        "es": "Características recomendadas: Fuerza o Destreza",
+        "de": "Empfohlene Attribute: Stärke oder Geschicklichkeit",
+        "pt": "Atributos recomendados: Força ou Destreza",
+        "it": "Caratteristiche consigliate: Forza o Destrezza"
       },
       "sheetName": "Fighter",
       "hitDie": 10,
@@ -723,12 +861,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -767,12 +911,18 @@
         "label": {
           "en": "Subclass",
           "fr": "Sous-classe",
-          "es": "Subclase"
+          "es": "Subclase",
+          "de": "Unterklasse",
+          "pt": "Subclasse",
+          "it": "Sottoclasse"
         },
         "description": {
           "en": "Your specialization: it gives you new features at certain levels.",
           "fr": "Ta spécialisation : elle te donne de nouvelles aptitudes à certains niveaux.",
-          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles."
+          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles.",
+          "de": "Deine Spezialisierung: Sie verleiht dir auf bestimmten Stufen neue Merkmale.",
+          "pt": "Sua especialização: ela concede novas características em certos níveis.",
+          "it": "La tua specializzazione: ti conferisce nuovi privilegi a determinati livelli."
         },
         "from": {
           "type": "subclass",
@@ -787,12 +937,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -806,12 +962,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -825,12 +987,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -844,12 +1012,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -863,12 +1037,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -882,12 +1062,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -901,12 +1087,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -920,12 +1112,18 @@
         "label": {
           "en": "Fighting style",
           "fr": "Style de combat",
-          "es": "Estilo de combate"
+          "es": "Estilo de combate",
+          "de": "Kampfstil",
+          "pt": "Estilo de luta",
+          "it": "Stile di combattimento"
         },
         "description": {
           "en": "A combat specialty that improves one way of fighting.",
           "fr": "Une spécialité de combat qui améliore une façon de te battre.",
-          "es": "Una especialidad de combate que mejora una forma de luchar."
+          "es": "Una especialidad de combate que mejora una forma de luchar.",
+          "de": "Eine Kampfspezialität, die eine Kampfweise verbessert.",
+          "pt": "Uma especialidade de combate que aprimora uma forma de lutar.",
+          "it": "Una specialità di combattimento che migliora un modo di lottare."
         },
         "from": {
           "type": "fighting-style"
@@ -948,13 +1146,19 @@
     "label": {
       "en": "Fighting Style",
       "fr": "Style de combat",
-      "es": "Estilo de combate"
+      "es": "Estilo de combate",
+      "de": "Kampfstil",
+      "pt": "Estilo de Luta",
+      "it": "Stile di Combattimento"
     },
     "parentKey": "fighter",
     "description": {
       "en": "You adopt a particular style of fighting as your specialty. You can't take the same Fighting Style option more than once, even if you later get to choose again.",
       "fr": "Tu adoptes un style de combat particulier comme spécialité. Tu ne peux pas choisir plusieurs fois la même option de style de combat, même si tu peux en choisir une autre plus tard.",
-      "es": "Adoptas un estilo de combate concreto como especialidad. No puedes elegir la misma opción de estilo más de una vez, aunque más adelante puedas elegir otra."
+      "es": "Adoptas un estilo de combate concreto como especialidad. No puedes elegir la misma opción de estilo más de una vez, aunque más adelante puedas elegir otra.",
+      "de": "Du wählst einen bestimmten Kampfstil als Spezialität. Du kannst dieselbe Kampfstil-Option nicht mehrmals nehmen, auch wenn du später erneut wählen darfst.",
+      "pt": "Você adota um estilo particular de luta como especialidade. Não pode escolher a mesma opção de Estilo de Luta mais de uma vez, mesmo que depois possa escolher novamente.",
+      "it": "Adotti un particolare stile di combattimento come specialità. Non puoi scegliere la stessa opzione di Stile di Combattimento più di una volta, anche se in seguito puoi scegliere di nuovo."
     },
     "level": 1,
     "tags": [],
@@ -968,13 +1172,19 @@
     "label": {
       "en": "Second Wind",
       "fr": "Second souffle",
-      "es": "Nuevas energías"
+      "es": "Nuevas energías",
+      "de": "Zweite Luft",
+      "pt": "Retomar o Fôlego",
+      "it": "Recuperare Energie"
     },
     "parentKey": "fighter",
     "description": {
       "en": "On your turn, you can use a bonus action to regain hit points equal to 1d10 + your fighter level. You can use it again after a short or long rest.",
       "fr": "Pendant ton tour, tu peux utiliser une action bonus pour récupérer 1d10 + ton niveau de guerrier points de vie. Tu peux l'utiliser à nouveau après un repos court ou long.",
-      "es": "En tu turno, puedes usar una acción adicional para recuperar 1d10 + tu nivel de guerrero puntos de golpe. Puedes volver a usarlo tras un descanso corto o largo."
+      "es": "En tu turno, puedes usar una acción adicional para recuperar 1d10 + tu nivel de guerrero puntos de golpe. Puedes volver a usarlo tras un descanso corto o largo.",
+      "de": "In deinem Zug kannst du als Bonusaktion Trefferpunkte in Höhe von 1W10 + deine Kämpferstufe zurückgewinnen. Nach einer kurzen oder langen Rast kannst du dies erneut tun.",
+      "pt": "No seu turno, você pode usar uma ação bônus para recuperar pontos de vida iguais a 1d10 + seu nível de guerreiro. Pode usar isso de novo após um descanso curto ou longo.",
+      "it": "Nel tuo turno, puoi usare un'azione bonus per recuperare punti ferita pari a 1d10 + il tuo livello da guerriero. Puoi rifarlo dopo un riposo breve o lungo."
     },
     "level": 1,
     "tags": [],
@@ -995,13 +1205,19 @@
     "label": {
       "en": "Action Surge",
       "fr": "Fougue",
-      "es": "Oleada de acción"
+      "es": "Oleada de acción",
+      "de": "Tatendrang",
+      "pt": "Surto de Ação",
+      "it": "Azione Impetuosa"
     },
     "parentKey": "fighter",
     "description": {
       "en": "On your turn, you can take one additional action. Once you use this feature, you must finish a short or long rest before using it again. From 17th level you can use it twice before a rest, but only once on the same turn.",
       "fr": "Pendant ton tour, tu peux effectuer une action supplémentaire. Une fois utilisée, tu dois terminer un repos court ou long avant de pouvoir la réutiliser. À partir du niveau 17, tu peux l'utiliser deux fois entre deux repos, mais une seule fois par tour.",
-      "es": "En tu turno, puedes realizar una acción adicional. Tras usarlo, debes terminar un descanso corto o largo para volver a usarlo. A partir del nivel 17 puedes usarlo dos veces entre descansos, pero solo una vez por turno."
+      "es": "En tu turno, puedes realizar una acción adicional. Tras usarlo, debes terminar un descanso corto o largo para volver a usarlo. A partir del nivel 17 puedes usarlo dos veces entre descansos, pero solo una vez por turno.",
+      "de": "In deinem Zug kannst du eine zusätzliche Aktion ausführen. Danach musst du eine kurze oder lange Rast beenden, bevor du dies erneut tun kannst. Ab der 17. Stufe geht es zweimal vor einer Rast, aber nur einmal pro Zug.",
+      "pt": "No seu turno, você pode realizar uma ação adicional. Depois disso, precisa terminar um descanso curto ou longo antes de usar de novo. A partir do 17º nível, pode usar duas vezes antes de um descanso, mas só uma no mesmo turno.",
+      "it": "Nel tuo turno, puoi effettuare un'azione aggiuntiva. Dopo averlo fatto, devi completare un riposo breve o lungo prima di poterlo rifare. Dal 17° livello puoi usarlo due volte prima di un riposo, ma solo una volta nello stesso turno."
     },
     "level": 2,
     "tags": [],
@@ -1042,13 +1258,19 @@
     "label": {
       "en": "Extra Attack",
       "fr": "Attaque supplémentaire",
-      "es": "Ataque adicional"
+      "es": "Ataque adicional",
+      "de": "Zusätzlicher Angriff",
+      "pt": "Ataque Extra",
+      "it": "Attacco Extra"
     },
     "parentKey": "fighter",
     "description": {
       "en": "You can attack twice, instead of once, whenever you take the Attack action on your turn. This becomes three attacks at 11th level and four at 20th level.",
       "fr": "Tu peux attaquer deux fois, au lieu d'une, lorsque tu fais l'action Attaquer pendant ton tour. Tu attaques trois fois au niveau 11 et quatre fois au niveau 20.",
-      "es": "Puedes atacar dos veces, en lugar de una, cuando realizas la acción de Atacar en tu turno. Pasan a ser tres ataques en el nivel 11 y cuatro en el 20."
+      "es": "Puedes atacar dos veces, en lugar de una, cuando realizas la acción de Atacar en tu turno. Pasan a ser tres ataques en el nivel 11 y cuatro en el 20.",
+      "de": "Du kannst zweimal statt einmal angreifen, wenn du in deinem Zug die Angriffsaktion ausführst. Auf der 11. Stufe sind es drei Angriffe, auf der 20. vier.",
+      "pt": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a ação Atacar no seu turno. Passa a três ataques no 11º nível e quatro no 20º.",
+      "it": "Puoi attaccare due volte, anziché una, ogni volta che effettui l'azione di Attacco nel tuo turno. Diventano tre attacchi all'11° livello e quattro al 20°."
     },
     "level": 5,
     "tags": [],
@@ -1064,13 +1286,19 @@
     "label": {
       "en": "Indomitable",
       "fr": "Inflexible",
-      "es": "Indomable"
+      "es": "Indomable",
+      "de": "Unbeugsam",
+      "pt": "Indomável",
+      "it": "Indomabile"
     },
     "parentKey": "fighter",
     "description": {
       "en": "You can reroll a saving throw that you fail, but you must use the new roll. You regain this feature after a long rest. You can use it twice between long rests from 13th level and three times from 17th level.",
       "fr": "Tu peux relancer un jet de sauvegarde raté, mais tu dois garder le nouveau résultat. Tu récupères cette aptitude après un repos long. Tu peux l'utiliser deux fois entre deux repos longs à partir du niveau 13 et trois fois à partir du niveau 17.",
-      "es": "Puedes repetir una tirada de salvación fallada, pero debes usar el nuevo resultado. Recuperas este rasgo tras un descanso largo. Puedes usarlo dos veces entre descansos largos a partir del nivel 13 y tres veces a partir del 17."
+      "es": "Puedes repetir una tirada de salvación fallada, pero debes usar el nuevo resultado. Recuperas este rasgo tras un descanso largo. Puedes usarlo dos veces entre descansos largos a partir del nivel 13 y tres veces a partir del 17.",
+      "de": "Du kannst einen misslungenen Rettungswurf wiederholen, musst aber das neue Ergebnis verwenden. Nach einer langen Rast kannst du dies erneut tun. Ab der 13. Stufe geht es zweimal zwischen langen Rasten, ab der 17. dreimal.",
+      "pt": "Você pode refazer um teste de resistência em que falhou, mas deve usar o novo resultado. Você recupera esta característica após um descanso longo. Pode usá-la duas vezes entre descansos longos a partir do 13º nível e três a partir do 17º.",
+      "it": "Puoi ripetere un tiro salvezza fallito, ma devi usare il nuovo risultato. Recuperi questo privilegio dopo un riposo lungo. Puoi usarlo due volte tra un riposo lungo e l'altro dal 13° livello e tre dal 17°."
     },
     "level": 9,
     "tags": [],
@@ -1111,24 +1339,36 @@
     "label": {
       "en": "Monk",
       "fr": "Moine",
-      "es": "Monje"
+      "es": "Monje",
+      "de": "Mönch",
+      "pt": "Monge",
+      "it": "Monaco"
     },
     "description": {
       "en": "A martial artist who harnesses ki to strike with blinding speed, move like the wind and resist harm.",
       "fr": "Un adepte des arts martiaux qui maîtrise le ki pour frapper avec une vitesse fulgurante, se déplacer comme le vent et résister aux coups.",
-      "es": "Un artista marcial que domina el ki para golpear con una velocidad cegadora, moverse como el viento y resistir el daño."
+      "es": "Un artista marcial que domina el ki para golpear con una velocidad cegadora, moverse como el viento y resistir el daño.",
+      "de": "Ein Kampfkünstler, der sein Ki nutzt, um blitzschnell zuzuschlagen, sich wie der Wind zu bewegen und Schaden zu widerstehen.",
+      "pt": "Um artista marcial que domina o ki para golpear com velocidade estonteante, mover-se como o vento e resistir ao dano.",
+      "it": "Un artista marziale che sfrutta il ki per colpire a velocità fulminea, muoversi come il vento e resistere ai danni."
     },
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
         "en": "13 Dexterity and 13 Wisdom advised to multiclass",
         "fr": "13 en Dextérité et en Sagesse conseillés pour multiclasser",
-        "es": "13 de Destreza y de Sabiduría recomendados para multiclasear"
+        "es": "13 de Destreza y de Sabiduría recomendados para multiclasear",
+        "de": "Geschicklichkeit 13 und Weisheit 13 für mehrere Klassen empfohlen",
+        "pt": "13 de Destreza e 13 de Sabedoria recomendados para multiclasse",
+        "it": "13 in Destrezza e 13 in Saggezza consigliati per il multiclasse"
       },
       "recommendedAbilities": {
         "en": "Recommended abilities: Dexterity and Wisdom",
         "fr": "Caractéristiques conseillées : Dextérité et Sagesse",
-        "es": "Características recomendadas: Destreza y Sabiduría"
+        "es": "Características recomendadas: Destreza y Sabiduría",
+        "de": "Empfohlene Attribute: Geschicklichkeit und Weisheit",
+        "pt": "Atributos recomendados: Destreza e Sabedoria",
+        "it": "Caratteristiche consigliate: Destrezza e Saggezza"
       },
       "sheetName": "Monk",
       "hitDie": 8,
@@ -1221,12 +1461,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -1263,12 +1509,18 @@
         "label": {
           "en": "Subclass",
           "fr": "Sous-classe",
-          "es": "Subclase"
+          "es": "Subclase",
+          "de": "Unterklasse",
+          "pt": "Subclasse",
+          "it": "Sottoclasse"
         },
         "description": {
           "en": "Your specialization: it gives you new features at certain levels.",
           "fr": "Ta spécialisation : elle te donne de nouvelles aptitudes à certains niveaux.",
-          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles."
+          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles.",
+          "de": "Deine Spezialisierung: Sie verleiht dir auf bestimmten Stufen neue Merkmale.",
+          "pt": "Sua especialização: ela concede novas características em certos níveis.",
+          "it": "La tua specializzazione: ti conferisce nuovi privilegi a determinati livelli."
         },
         "from": {
           "type": "subclass",
@@ -1283,12 +1535,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1302,12 +1560,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1321,12 +1585,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1340,12 +1610,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1359,12 +1635,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1378,12 +1660,18 @@
         "label": {
           "en": "Tools",
           "fr": "Outils",
-          "es": "Herramientas"
+          "es": "Herramientas",
+          "de": "Werkzeuge",
+          "pt": "Ferramentas",
+          "it": "Strumenti"
         },
         "description": {
           "en": "You are proficient with these tools: add your proficiency bonus to checks made with them.",
           "fr": "Tu maîtrises ces outils : tu ajoutes ton bonus de maîtrise aux tests faits avec eux.",
-          "es": "Eres competente con estas herramientas: sumas tu bonificador de competencia a las pruebas con ellas."
+          "es": "Eres competente con estas herramientas: sumas tu bonificador de competencia a las pruebas con ellas.",
+          "de": "Du bist im Umgang mit diesen Werkzeugen geübt: Addiere deinen Übungsbonus zu Würfen damit.",
+          "pt": "Você tem proficiência com estas ferramentas: some seu bônus de proficiência aos testes feitos com elas.",
+          "it": "Hai competenza in questi strumenti: aggiungi il bonus di competenza alle prove effettuate con essi."
         },
         "from": {
           "type": "tool",
@@ -1443,13 +1731,19 @@
     "label": {
       "en": "Unarmored Defense",
       "fr": "Défense sans armure",
-      "es": "Defensa sin armadura"
+      "es": "Defensa sin armadura",
+      "de": "Ungerüstete Verteidigung",
+      "pt": "Defesa sem Armadura",
+      "it": "Difesa Senza Armatura"
     },
     "parentKey": "monk",
     "description": {
       "en": "While you are wearing no armor and not wielding a shield, your AC equals 10 + your Dexterity modifier + your Wisdom modifier.",
       "fr": "Tant que tu ne portes ni armure ni bouclier, ta CA est égale à 10 + ton modificateur de Dextérité + ton modificateur de Sagesse.",
-      "es": "Mientras no lleves armadura ni escudo, tu CA es 10 + tu modificador de Destreza + tu modificador de Sabiduría."
+      "es": "Mientras no lleves armadura ni escudo, tu CA es 10 + tu modificador de Destreza + tu modificador de Sabiduría.",
+      "de": "Solange du weder Rüstung trägst noch einen Schild führst, beträgt deine RK 10 + dein Geschicklichkeitsmodifikator + dein Weisheitsmodifikator.",
+      "pt": "Enquanto não estiver usando armadura nem empunhando um escudo, sua CA é igual a 10 + seu modificador de Destreza + seu modificador de Sabedoria.",
+      "it": "Quando non indossi armature e non impugni uno scudo, la tua CA è pari a 10 + il modificatore di Destrezza + il modificatore di Saggezza."
     },
     "level": 1,
     "tags": [],
@@ -1469,13 +1763,19 @@
     "label": {
       "en": "Martial Arts",
       "fr": "Arts martiaux",
-      "es": "Artes marciales"
+      "es": "Artes marciales",
+      "de": "Kampfkunst",
+      "pt": "Artes Marciais",
+      "it": "Arti Marziali"
     },
     "parentKey": "monk",
     "description": {
       "en": "While unarmed or wielding only monk weapons (shortswords and simple melee weapons without the two-handed or heavy property) and wearing no armor or shield: you can use Dexterity instead of Strength for attack and damage rolls; you can roll a d4 in place of the normal damage (d6 at 5th level, d8 at 11th, d10 at 17th); and when you take the Attack action, you can make one unarmed strike as a bonus action.",
       "fr": "Lorsque tu es à mains nues ou que tu ne manies que des armes de moine (épée courte et armes courantes de corps à corps sans les propriétés à deux mains ou lourde) sans armure ni bouclier : tu peux utiliser la Dextérité au lieu de la Force pour les jets d'attaque et de dégâts ; tu peux lancer un d4 à la place des dégâts normaux (d6 au niveau 5, d8 au niveau 11, d10 au niveau 17) ; et lorsque tu fais l'action Attaquer, tu peux porter une attaque à mains nues par une action bonus.",
-      "es": "Sin armas o empuñando solo armas de monje (espadas cortas y armas sencillas cuerpo a cuerpo sin las propiedades a dos manos o pesada) y sin armadura ni escudo: puedes usar Destreza en lugar de Fuerza para las tiradas de ataque y daño; puedes tirar un d4 en lugar del daño normal (d6 en el nivel 5, d8 en el 11, d10 en el 17); y al realizar la acción de Atacar puedes hacer un ataque sin armas como acción adicional."
+      "es": "Sin armas o empuñando solo armas de monje (espadas cortas y armas sencillas cuerpo a cuerpo sin las propiedades a dos manos o pesada) y sin armadura ni escudo: puedes usar Destreza en lugar de Fuerza para las tiradas de ataque y daño; puedes tirar un d4 en lugar del daño normal (d6 en el nivel 5, d8 en el 11, d10 en el 17); y al realizar la acción de Atacar puedes hacer un ataque sin armas como acción adicional.",
+      "de": "Solange du unbewaffnet bist oder nur Mönchswaffen (Kurzschwerter und einfache Nahkampfwaffen ohne die Eigenschaft Zweihändig oder Schwer) und weder Rüstung noch Schild trägst: Du kannst für Angriffs- und Schadenswürfe Geschicklichkeit statt Stärke verwenden; du kannst einen W4 statt des normalen Schadens würfeln (W6 auf der 5. Stufe, W8 auf der 11., W10 auf der 17.); und nach der Angriffsaktion kannst du als Bonusaktion einen waffenlosen Schlag ausführen.",
+      "pt": "Enquanto estiver desarmado ou empunhando apenas armas de monge (espadas curtas e armas corpo a corpo simples sem a propriedade duas mãos ou pesada), sem armadura nem escudo: você pode usar Destreza em vez de Força nas jogadas de ataque e dano; pode rolar um d4 no lugar do dano normal (d6 no 5º nível, d8 no 11º, d10 no 17º); e, ao realizar a ação Atacar, pode fazer um ataque desarmado como ação bônus.",
+      "it": "Quando sei senz'armi o impugni solo armi da monaco (spade corte e armi semplici da mischia senza la proprietà a due mani o pesante), senza armatura né scudo: puoi usare la Destrezza al posto della Forza per i tiri per colpire e per i danni; puoi tirare un d4 al posto dei danni normali (d6 al 5° livello, d8 all'11°, d10 al 17°); e quando effettui l'azione di Attacco puoi sferrare un colpo senz'armi come azione bonus."
     },
     "level": 1,
     "tags": [],
@@ -1493,13 +1793,19 @@
     "label": {
       "en": "Ki",
       "fr": "Ki",
-      "es": "Ki"
+      "es": "Ki",
+      "de": "Ki",
+      "pt": "Ki",
+      "it": "Ki"
     },
     "parentKey": "monk",
     "description": {
       "en": "You have a number of ki points equal to your monk level, regained after a short or long rest. Your ki save DC is 8 + your proficiency bonus + your Wisdom modifier. You know: Flurry of Blows (1 ki after the Attack action: two unarmed strikes as a bonus action); Patient Defense (1 ki: Dodge as a bonus action); Step of the Wind (1 ki: Disengage or Dash as a bonus action, and your jump distance is doubled for the turn).",
       "fr": "Tu disposes d'un nombre de points de ki égal à ton niveau de moine, récupérés après un repos court ou long. Le DD de sauvegarde de ton ki est 8 + ton bonus de maîtrise + ton modificateur de Sagesse. Tu connais : Déluge de coups (1 ki après l'action Attaquer : deux attaques à mains nues par une action bonus) ; Défense patiente (1 ki : Esquiver par une action bonus) ; Pas du vent (1 ki : Se désengager ou Foncer par une action bonus, et ta distance de saut est doublée pour ce tour).",
-      "es": "Tienes tantos puntos de ki como tu nivel de monje, que recuperas tras un descanso corto o largo. La CD de salvación de tu ki es 8 + tu bonificador por competencia + tu modificador de Sabiduría. Conoces: Ráfaga de golpes (1 ki tras la acción de Atacar: dos ataques sin armas como acción adicional); Defensa paciente (1 ki: Esquivar como acción adicional); Paso del viento (1 ki: Retirarse o Correr como acción adicional, y tu distancia de salto se duplica ese turno)."
+      "es": "Tienes tantos puntos de ki como tu nivel de monje, que recuperas tras un descanso corto o largo. La CD de salvación de tu ki es 8 + tu bonificador por competencia + tu modificador de Sabiduría. Conoces: Ráfaga de golpes (1 ki tras la acción de Atacar: dos ataques sin armas como acción adicional); Defensa paciente (1 ki: Esquivar como acción adicional); Paso del viento (1 ki: Retirarse o Correr como acción adicional, y tu distancia de salto se duplica ese turno).",
+      "de": "Du hast Ki-Punkte in Höhe deiner Mönchsstufe, die du nach einer kurzen oder langen Rast zurückerhältst. Dein Ki-Rettungswurf-SG beträgt 8 + dein Übungsbonus + dein Weisheitsmodifikator. Du beherrschst: Schlaghagel (1 Ki nach der Angriffsaktion: zwei waffenlose Schläge als Bonusaktion); Geduldige Verteidigung (1 Ki: Ausweichen als Bonusaktion); Schritt des Windes (1 Ki: Rückzug oder Spurt als Bonusaktion, und deine Sprungweite verdoppelt sich in diesem Zug).",
+      "pt": "Você tem um número de pontos de ki igual ao seu nível de monge, recuperados após um descanso curto ou longo. A CD de resistência do seu ki é 8 + seu bônus de proficiência + seu modificador de Sabedoria. Você conhece: Rajada de Golpes (1 ki após a ação Atacar: dois ataques desarmados como ação bônus); Defesa Paciente (1 ki: Esquivar como ação bônus); Passo do Vento (1 ki: Desengajar ou Disparada como ação bônus, e sua distância de salto dobra no turno).",
+      "it": "Hai un numero di punti ki pari al tuo livello da monaco, che recuperi dopo un riposo breve o lungo. La CD dei tiri salvezza del tuo ki è 8 + il bonus di competenza + il modificatore di Saggezza. Conosci: Raffica di Colpi (1 ki dopo l'azione di Attacco: due colpi senz'armi come azione bonus); Difesa Paziente (1 ki: Schivata come azione bonus); Passo del Vento (1 ki: Disimpegno o Scatto come azione bonus, e la distanza di salto è raddoppiata per il turno)."
     },
     "level": 2,
     "tags": [],
@@ -1540,13 +1846,19 @@
     "label": {
       "en": "Unarmored Movement",
       "fr": "Déplacement sans armure",
-      "es": "Movimiento sin armadura"
+      "es": "Movimiento sin armadura",
+      "de": "Ungerüstete Bewegung",
+      "pt": "Movimento sem Armadura",
+      "it": "Movimento Senza Armatura"
     },
     "parentKey": "monk",
     "description": {
       "en": "Your speed increases by 10 feet while you are not wearing armor or wielding a shield (15 ft at 6th level, 20 ft at 10th, 25 ft at 14th, 30 ft at 18th). From 9th level, you can move along vertical surfaces and across liquids on your turn without falling during the move.",
       "fr": "Ta vitesse augmente de 3 m tant que tu ne portes ni armure ni bouclier (4,50 m au niveau 6, 6 m au niveau 10, 7,50 m au niveau 14, 9 m au niveau 18). À partir du niveau 9, tu peux te déplacer sur les surfaces verticales et sur les liquides pendant ton tour sans tomber au cours du déplacement.",
-      "es": "Tu velocidad aumenta en 10 pies mientras no lleves armadura ni escudo (15 pies en el nivel 6, 20 en el 10, 25 en el 14, 30 en el 18). A partir del nivel 9 puedes moverte por superficies verticales y sobre líquidos en tu turno sin caer durante el movimiento."
+      "es": "Tu velocidad aumenta en 10 pies mientras no lleves armadura ni escudo (15 pies en el nivel 6, 20 en el 10, 25 en el 14, 30 en el 18). A partir del nivel 9 puedes moverte por superficies verticales y sobre líquidos en tu turno sin caer durante el movimiento.",
+      "de": "Deine Bewegungsrate steigt um 3 m, solange du weder Rüstung trägst noch einen Schild führst (4,5 m auf der 6. Stufe, 6 m auf der 10., 7,5 m auf der 14., 9 m auf der 18.). Ab der 9. Stufe kannst du dich in deinem Zug an senkrechten Flächen entlang und über Flüssigkeiten bewegen, ohne dabei zu fallen.",
+      "pt": "Seu deslocamento aumenta em 3 m enquanto não estiver usando armadura nem escudo (4,5 m no 6º nível, 6 m no 10º, 7,5 m no 14º, 9 m no 18º). A partir do 9º nível, você pode se mover por superfícies verticais e sobre líquidos no seu turno sem cair durante o movimento.",
+      "it": "La tua velocità aumenta di 3 m quando non indossi armature e non impugni uno scudo (4,5 m al 6° livello, 6 m al 10°, 7,5 m al 14°, 9 m al 18°). Dal 9° livello puoi muoverti lungo superfici verticali e sui liquidi nel tuo turno senza cadere durante il movimento."
     },
     "level": 2,
     "tags": [],
@@ -1623,13 +1935,19 @@
     "label": {
       "en": "Deflect Missiles",
       "fr": "Parade de projectiles",
-      "es": "Desviar proyectiles"
+      "es": "Desviar proyectiles",
+      "de": "Geschosse abwehren",
+      "pt": "Defletir Projéteis",
+      "it": "Deviare Proiettili"
     },
     "parentKey": "monk",
     "description": {
       "en": "You can use your reaction to deflect or catch a missile when hit by a ranged weapon attack, reducing the damage by 1d10 + your Dexterity modifier + your monk level. If the damage drops to 0 and you have a free hand, you can catch it and spend 1 ki point to throw it back as part of the same reaction (range 20/60 ft, monk weapon).",
       "fr": "Tu peux utiliser ta réaction pour dévier ou attraper un projectile lorsqu'une attaque d'arme à distance te touche, en réduisant les dégâts de 1d10 + ton modificateur de Dextérité + ton niveau de moine. Si les dégâts tombent à 0 et que tu as une main libre, tu peux l'attraper et dépenser 1 point de ki pour le renvoyer dans la même réaction (portée 6/18 m, arme de moine).",
-      "es": "Puedes usar tu reacción para desviar o atrapar un proyectil cuando te impacta un ataque con arma a distancia, reduciendo el daño en 1d10 + tu modificador de Destreza + tu nivel de monje. Si el daño baja a 0 y tienes una mano libre, puedes atraparlo y gastar 1 punto de ki para devolverlo en la misma reacción (alcance 20/60 pies, arma de monje)."
+      "es": "Puedes usar tu reacción para desviar o atrapar un proyectil cuando te impacta un ataque con arma a distancia, reduciendo el daño en 1d10 + tu modificador de Destreza + tu nivel de monje. Si el daño baja a 0 y tienes una mano libre, puedes atraparlo y gastar 1 punto de ki para devolverlo en la misma reacción (alcance 20/60 pies, arma de monje).",
+      "de": "Wenn dich ein Fernkampfwaffenangriff trifft, kannst du das Geschoss als Reaktion ablenken oder fangen und den Schaden um 1W10 + dein Geschicklichkeitsmodifikator + deine Mönchsstufe verringern. Sinkt der Schaden auf 0 und hast du eine Hand frei, kannst du das Geschoss fangen und für 1 Ki-Punkt im Rahmen derselben Reaktion zurückwerfen (Reichweite 6/18 m, Mönchswaffe).",
+      "pt": "Você pode usar sua reação para defletir ou apanhar um projétil quando for atingido por um ataque de arma à distância, reduzindo o dano em 1d10 + seu modificador de Destreza + seu nível de monge. Se o dano cair a 0 e você tiver uma mão livre, pode apanhá-lo e gastar 1 ponto de ki para arremessá-lo de volta na mesma reação (alcance 6/18 m, arma de monge).",
+      "it": "Quando vieni colpito da un attacco con arma a distanza, puoi usare la reazione per deviare o afferrare il proiettile, riducendo i danni di 1d10 + il modificatore di Destrezza + il tuo livello da monaco. Se i danni scendono a 0 e hai una mano libera, puoi afferrarlo e spendere 1 punto ki per rilanciarlo con la stessa reazione (gittata 6/18 m, arma da monaco)."
     },
     "level": 3,
     "tags": [],
@@ -1643,13 +1961,19 @@
     "label": {
       "en": "Slow Fall",
       "fr": "Chute ralentie",
-      "es": "Caída lenta"
+      "es": "Caída lenta",
+      "de": "Sanfter Fall",
+      "pt": "Queda Lenta",
+      "it": "Caduta Lenta"
     },
     "parentKey": "monk",
     "description": {
       "en": "You can use your reaction when you fall to reduce any falling damage you take by an amount equal to five times your monk level.",
       "fr": "Tu peux utiliser ta réaction lorsque tu tombes pour réduire les dégâts de chute subis d'un montant égal à cinq fois ton niveau de moine.",
-      "es": "Puedes usar tu reacción al caer para reducir el daño por caída en una cantidad igual a cinco veces tu nivel de monje."
+      "es": "Puedes usar tu reacción al caer para reducir el daño por caída en una cantidad igual a cinco veces tu nivel de monje.",
+      "de": "Wenn du fällst, kannst du als Reaktion den erlittenen Fallschaden um das Fünffache deiner Mönchsstufe verringern.",
+      "pt": "Você pode usar sua reação ao cair para reduzir o dano de queda em um valor igual a cinco vezes seu nível de monge.",
+      "it": "Quando cadi, puoi usare la reazione per ridurre i danni da caduta di un valore pari a cinque volte il tuo livello da monaco."
     },
     "level": 4,
     "tags": [],
@@ -1663,13 +1987,19 @@
     "label": {
       "en": "Extra Attack",
       "fr": "Attaque supplémentaire",
-      "es": "Ataque adicional"
+      "es": "Ataque adicional",
+      "de": "Zusätzlicher Angriff",
+      "pt": "Ataque Extra",
+      "it": "Attacco Extra"
     },
     "parentKey": "monk",
     "description": {
       "en": "You can attack twice, instead of once, whenever you take the Attack action on your turn.",
       "fr": "Tu peux attaquer deux fois, au lieu d'une, lorsque tu fais l'action Attaquer pendant ton tour.",
-      "es": "Puedes atacar dos veces, en lugar de una, cuando realizas la acción de Atacar en tu turno."
+      "es": "Puedes atacar dos veces, en lugar de una, cuando realizas la acción de Atacar en tu turno.",
+      "de": "Du kannst zweimal statt einmal angreifen, wenn du in deinem Zug die Angriffsaktion ausführst.",
+      "pt": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a ação Atacar no seu turno.",
+      "it": "Puoi attaccare due volte, anziché una, ogni volta che effettui l'azione di Attacco nel tuo turno."
     },
     "level": 5,
     "tags": [],
@@ -1683,13 +2013,19 @@
     "label": {
       "en": "Stunning Strike",
       "fr": "Frappe étourdissante",
-      "es": "Golpe aturdidor"
+      "es": "Golpe aturdidor",
+      "de": "Betäubender Schlag",
+      "pt": "Ataque Atordoante",
+      "it": "Colpo Stordente"
     },
     "parentKey": "monk",
     "description": {
       "en": "When you hit another creature with a melee weapon attack, you can spend 1 ki point: the target must succeed on a Constitution saving throw or be stunned until the end of your next turn.",
       "fr": "Lorsque tu touches une autre créature avec une attaque d'arme de corps à corps, tu peux dépenser 1 point de ki : la cible doit réussir un jet de sauvegarde de Constitution ou être étourdie jusqu'à la fin de ton prochain tour.",
-      "es": "Cuando impactas a otra criatura con un ataque con arma cuerpo a cuerpo, puedes gastar 1 punto de ki: el objetivo debe superar una tirada de salvación de Constitución o quedar aturdido hasta el final de tu siguiente turno."
+      "es": "Cuando impactas a otra criatura con un ataque con arma cuerpo a cuerpo, puedes gastar 1 punto de ki: el objetivo debe superar una tirada de salvación de Constitución o quedar aturdido hasta el final de tu siguiente turno.",
+      "de": "Wenn du eine andere Kreatur mit einem Nahkampfwaffenangriff triffst, kannst du 1 Ki-Punkt ausgeben: Dem Ziel muss ein Konstitutionsrettungswurf gelingen, oder es ist bis zum Ende deines nächsten Zugs betäubt.",
+      "pt": "Quando você acerta outra criatura com um ataque de arma corpo a corpo, pode gastar 1 ponto de ki: o alvo deve passar em um teste de resistência de Constituição ou ficar atordoado até o fim do seu próximo turno.",
+      "it": "Quando colpisci un'altra creatura con un attacco con arma da mischia, puoi spendere 1 punto ki: il bersaglio deve superare un tiro salvezza su Costituzione o essere stordito fino alla fine del tuo prossimo turno."
     },
     "level": 5,
     "tags": [],
@@ -1703,13 +2039,19 @@
     "label": {
       "en": "Ki-Empowered Strikes",
       "fr": "Frappes de ki",
-      "es": "Golpes potenciados por el ki"
+      "es": "Golpes potenciados por el ki",
+      "de": "Ki-verstärkte Schläge",
+      "pt": "Golpes de Ki",
+      "it": "Colpi Potenziati dal Ki"
     },
     "parentKey": "monk",
     "description": {
       "en": "Your unarmed strikes count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage.",
       "fr": "Tes attaques à mains nues sont considérées comme magiques pour surmonter la résistance et l'immunité aux attaques et dégâts non magiques.",
-      "es": "Tus ataques sin armas cuentan como mágicos para superar la resistencia y la inmunidad a ataques y daño no mágicos."
+      "es": "Tus ataques sin armas cuentan como mágicos para superar la resistencia y la inmunidad a ataques y daño no mágicos.",
+      "de": "Deine waffenlosen Schläge gelten als magisch, um Resistenzen und Immunitäten gegen nichtmagische Angriffe und nichtmagischen Schaden zu überwinden.",
+      "pt": "Seus ataques desarmados contam como mágicos para superar resistência e imunidade a ataques e danos não mágicos.",
+      "it": "I tuoi colpi senz'armi contano come magici per superare resistenze e immunità ad attacchi e danni non magici."
     },
     "level": 6,
     "tags": [],
@@ -1723,13 +2065,19 @@
     "label": {
       "en": "Evasion",
       "fr": "Dérobade",
-      "es": "Evasión"
+      "es": "Evasión",
+      "de": "Entrinnen",
+      "pt": "Evasão",
+      "it": "Elusione"
     },
     "parentKey": "monk",
     "description": {
       "en": "When an effect allows a Dexterity saving throw to take only half damage, you take no damage on a success and only half damage on a failure.",
       "fr": "Lorsqu'un effet permet un jet de sauvegarde de Dextérité pour ne subir que la moitié des dégâts, tu ne subis aucun dégât en cas de réussite et seulement la moitié en cas d'échec.",
-      "es": "Cuando un efecto permite una tirada de salvación de Destreza para recibir solo la mitad del daño, no recibes daño si la superas y solo la mitad si la fallas."
+      "es": "Cuando un efecto permite una tirada de salvación de Destreza para recibir solo la mitad del daño, no recibes daño si la superas y solo la mitad si la fallas.",
+      "de": "Wenn du bei einem Effekt durch einen Geschicklichkeitsrettungswurf nur halben Schaden erleiden würdest, erleidest du bei einem Erfolg keinen und bei einem Fehlschlag nur halben Schaden.",
+      "pt": "Quando um efeito permite um teste de resistência de Destreza para sofrer só metade do dano, você não sofre dano em um sucesso e sofre só metade em uma falha.",
+      "it": "Quando un effetto permette un tiro salvezza su Destrezza per dimezzare i danni, non subisci danni se riesci e ne subisci solo metà se fallisci."
     },
     "level": 7,
     "tags": [],
@@ -1743,13 +2091,19 @@
     "label": {
       "en": "Stillness of Mind",
       "fr": "Sérénité",
-      "es": "Quietud mental"
+      "es": "Quietud mental",
+      "de": "Geistige Ruhe",
+      "pt": "Quietude da Mente",
+      "it": "Quiete della Mente"
     },
     "parentKey": "monk",
     "description": {
       "en": "You can use your action to end one effect on yourself that is causing you to be charmed or frightened.",
       "fr": "Tu peux utiliser ton action pour mettre fin à un effet qui te charme ou t'effraie.",
-      "es": "Puedes usar tu acción para poner fin a un efecto que te tenga hechizado o asustado."
+      "es": "Puedes usar tu acción para poner fin a un efecto que te tenga hechizado o asustado.",
+      "de": "Du kannst deine Aktion verwenden, um einen Effekt auf dir zu beenden, durch den du bezaubert oder verängstigt bist.",
+      "pt": "Você pode usar sua ação para encerrar um efeito em você que o deixe enfeitiçado ou amedrontado.",
+      "it": "Puoi usare la tua azione per porre fine a un effetto su di te che ti rende affascinato o spaventato."
     },
     "level": 7,
     "tags": [],
@@ -1763,13 +2117,19 @@
     "label": {
       "en": "Purity of Body",
       "fr": "Pureté du corps",
-      "es": "Pureza corporal"
+      "es": "Pureza corporal",
+      "de": "Reinheit des Körpers",
+      "pt": "Pureza do Corpo",
+      "it": "Purezza del Corpo"
     },
     "parentKey": "monk",
     "description": {
       "en": "Your mastery of the ki flowing through you makes you immune to disease and poison.",
       "fr": "Ta maîtrise du ki qui circule en toi te rend immunisé contre les maladies et le poison.",
-      "es": "Tu dominio del ki que fluye por ti te hace inmune a las enfermedades y el veneno."
+      "es": "Tu dominio del ki que fluye por ti te hace inmune a las enfermedades y el veneno.",
+      "de": "Deine Beherrschung des Ki, das dich durchströmt, macht dich immun gegen Krankheiten und Gift.",
+      "pt": "Seu domínio do ki que flui em você o torna imune a doenças e venenos.",
+      "it": "La tua padronanza del ki che scorre in te ti rende immune a malattie e veleni."
     },
     "level": 10,
     "tags": [],
@@ -1789,13 +2149,19 @@
     "label": {
       "en": "Tongue of the Sun and Moon",
       "fr": "Langue du soleil et de la lune",
-      "es": "Lengua del sol y la luna"
+      "es": "Lengua del sol y la luna",
+      "de": "Zunge von Sonne und Mond",
+      "pt": "Idioma do Sol e da Lua",
+      "it": "Lingua del Sole e della Luna"
     },
     "parentKey": "monk",
     "description": {
       "en": "You understand all spoken languages, and any creature that can understand a language can understand what you say.",
       "fr": "Tu comprends toutes les langues parlées, et toute créature capable de comprendre une langue comprend ce que tu dis.",
-      "es": "Entiendes todos los idiomas hablados, y cualquier criatura que entienda un idioma entiende lo que dices."
+      "es": "Entiendes todos los idiomas hablados, y cualquier criatura que entienda un idioma entiende lo que dices.",
+      "de": "Du verstehst alle gesprochenen Sprachen, und jede Kreatur, die eine Sprache versteht, versteht auch dich.",
+      "pt": "Você entende todos os idiomas falados, e qualquer criatura capaz de entender um idioma entende o que você diz.",
+      "it": "Comprendi tutti i linguaggi parlati, e ogni creatura in grado di capire un linguaggio comprende ciò che dici."
     },
     "level": 13,
     "tags": [],
@@ -1809,13 +2175,19 @@
     "label": {
       "en": "Diamond Soul",
       "fr": "Âme de diamant",
-      "es": "Alma de diamante"
+      "es": "Alma de diamante",
+      "de": "Diamantene Seele",
+      "pt": "Alma de Diamante",
+      "it": "Anima di Diamante"
     },
     "parentKey": "monk",
     "description": {
       "en": "You gain proficiency in all saving throws. Whenever you fail a saving throw, you can spend 1 ki point to reroll it and take the second result.",
       "fr": "Tu obtiens la maîtrise de tous les jets de sauvegarde. Lorsque tu rates un jet de sauvegarde, tu peux dépenser 1 point de ki pour le relancer et garder le second résultat.",
-      "es": "Obtienes competencia en todas las tiradas de salvación. Cuando falles una, puedes gastar 1 punto de ki para repetirla y quedarte con el segundo resultado."
+      "es": "Obtienes competencia en todas las tiradas de salvación. Cuando falles una, puedes gastar 1 punto de ki para repetirla y quedarte con el segundo resultado.",
+      "de": "Du bist in allen Rettungswürfen geübt. Wenn dir ein Rettungswurf misslingt, kannst du 1 Ki-Punkt ausgeben, um ihn zu wiederholen, und musst das zweite Ergebnis nehmen.",
+      "pt": "Você ganha proficiência em todos os testes de resistência. Sempre que falhar em um, pode gastar 1 ponto de ki para refazê-lo e ficar com o segundo resultado.",
+      "it": "Ottieni competenza in tutti i tiri salvezza. Ogni volta che ne fallisci uno, puoi spendere 1 punto ki per ripeterlo e tenere il secondo risultato."
     },
     "level": 14,
     "tags": [],
@@ -1860,13 +2232,19 @@
     "label": {
       "en": "Timeless Body",
       "fr": "Jeunesse éternelle",
-      "es": "Cuerpo atemporal"
+      "es": "Cuerpo atemporal",
+      "de": "Zeitloser Körper",
+      "pt": "Corpo Atemporal",
+      "it": "Corpo Senza Tempo"
     },
     "parentKey": "monk",
     "description": {
       "en": "Your ki sustains you: you no longer suffer the frailty of old age, can't be aged magically, and no longer need food or water.",
       "fr": "Ton ki te soutient : tu ne subis plus les effets de la vieillesse, ne peux pas être vieilli par magie et n'as plus besoin de nourriture ni d'eau.",
-      "es": "Tu ki te sustenta: ya no sufres la fragilidad de la vejez, no puedes ser envejecido mágicamente y ya no necesitas comida ni agua."
+      "es": "Tu ki te sustenta: ya no sufres la fragilidad de la vejez, no puedes ser envejecido mágicamente y ya no necesitas comida ni agua.",
+      "de": "Dein Ki erhält dich: Du leidest nicht mehr unter Altersschwäche, kannst nicht magisch gealtert werden und brauchst weder Nahrung noch Wasser.",
+      "pt": "Seu ki o sustenta: você não sofre mais com a fragilidade da velhice, não pode ser envelhecido por magia e não precisa mais de comida nem água.",
+      "it": "Il tuo ki ti sostiene: non soffri più la fragilità della vecchiaia, non puoi essere invecchiato magicamente e non hai più bisogno di cibo né acqua."
     },
     "level": 15,
     "tags": [],
@@ -1880,13 +2258,19 @@
     "label": {
       "en": "Empty Body",
       "fr": "Désertion de l'âme",
-      "es": "Cuerpo vacío"
+      "es": "Cuerpo vacío",
+      "de": "Leerer Körper",
+      "pt": "Corpo Vazio",
+      "it": "Corpo Vuoto"
     },
     "parentKey": "monk",
     "description": {
       "en": "You can spend 4 ki points to become invisible for 1 minute, with resistance to all damage except force. You can also spend 8 ki points to cast astral projection without material components, alone.",
       "fr": "Tu peux dépenser 4 points de ki pour devenir invisible pendant 1 minute, avec la résistance à tous les dégâts sauf de force. Tu peux aussi dépenser 8 points de ki pour lancer projection astrale sans composantes matérielles, seul.",
-      "es": "Puedes gastar 4 puntos de ki para volverte invisible durante 1 minuto, con resistencia a todo el daño salvo de fuerza. También puedes gastar 8 puntos de ki para lanzar proyección astral sin componentes materiales, solo para ti."
+      "es": "Puedes gastar 4 puntos de ki para volverte invisible durante 1 minuto, con resistencia a todo el daño salvo de fuerza. También puedes gastar 8 puntos de ki para lanzar proyección astral sin componentes materiales, solo para ti.",
+      "de": "Du kannst 4 Ki-Punkte ausgeben, um 1 Minute lang unsichtbar zu werden und Resistenz gegen allen Schaden außer Energieschaden zu erhalten. Für 8 Ki-Punkte kannst du Astrale Projektion ohne Materialkomponenten wirken, aber nur auf dich selbst.",
+      "pt": "Você pode gastar 4 pontos de ki para ficar invisível por 1 minuto, com resistência a todos os danos exceto energia. Também pode gastar 8 pontos de ki para conjurar projeção astral sem componentes materiais, apenas em si mesmo.",
+      "it": "Puoi spendere 4 punti ki per diventare invisibile per 1 minuto, con resistenza a tutti i danni tranne quelli da forza. Puoi anche spendere 8 punti ki per lanciare proiezione astrale senza componenti materiali, solo su te stesso."
     },
     "level": 18,
     "tags": [],
@@ -1900,13 +2284,19 @@
     "label": {
       "en": "Perfect Self",
       "fr": "Perfection de l'être",
-      "es": "Perfección del ser"
+      "es": "Perfección del ser",
+      "de": "Vollkommenes Selbst",
+      "pt": "Autoperfeição",
+      "it": "Perfezione Interiore"
     },
     "parentKey": "monk",
     "description": {
       "en": "When you roll for initiative and have no ki points remaining, you regain 4 ki points.",
       "fr": "Lorsque tu lances l'initiative et qu'il ne te reste aucun point de ki, tu en récupères 4.",
-      "es": "Cuando tiras iniciativa y no te quedan puntos de ki, recuperas 4."
+      "es": "Cuando tiras iniciativa y no te quedan puntos de ki, recuperas 4.",
+      "de": "Wenn du Initiative würfelst und keine Ki-Punkte mehr hast, erhältst du 4 Ki-Punkte zurück.",
+      "pt": "Quando você rola iniciativa e não tem mais pontos de ki, recupera 4 pontos de ki.",
+      "it": "Quando tiri per l'iniziativa e non hai più punti ki, ne recuperi 4."
     },
     "level": 20,
     "tags": [],
@@ -1920,24 +2310,36 @@
     "label": {
       "en": "Rogue",
       "fr": "Roublard",
-      "es": "Pícaro"
+      "es": "Pícaro",
+      "de": "Schurke",
+      "pt": "Ladino",
+      "it": "Ladro"
     },
     "description": {
       "en": "A cunning expert who relies on stealth, skill and precise strikes against distracted foes.",
       "fr": "Un expert rusé qui compte sur la discrétion, ses compétences et des frappes précises contre les adversaires distraits.",
-      "es": "Un experto astuto que confía en el sigilo, la habilidad y golpes precisos contra enemigos distraídos."
+      "es": "Un experto astuto que confía en el sigilo, la habilidad y golpes precisos contra enemigos distraídos.",
+      "de": "Ein gerissener Experte, der auf Heimlichkeit, Können und präzise Treffer gegen abgelenkte Gegner setzt.",
+      "pt": "Um especialista astuto que se vale de furtividade, perícia e golpes precisos contra inimigos distraídos.",
+      "it": "Un esperto scaltro che si affida a furtività, abilità e colpi precisi contro nemici distratti."
     },
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
         "en": "13 Dexterity advised to multiclass",
         "fr": "13 en Dextérité conseillé pour multiclasser",
-        "es": "13 de Destreza recomendado para multiclasear"
+        "es": "13 de Destreza recomendado para multiclasear",
+        "de": "Geschicklichkeit 13 für mehrere Klassen empfohlen",
+        "pt": "13 de Destreza recomendado para multiclasse",
+        "it": "13 in Destrezza consigliato per il multiclasse"
       },
       "recommendedAbilities": {
         "en": "Recommended ability: Dexterity",
         "fr": "Caractéristique conseillée : Dextérité",
-        "es": "Característica recomendada: Destreza"
+        "es": "Característica recomendada: Destreza",
+        "de": "Empfohlenes Attribut: Geschicklichkeit",
+        "pt": "Atributo recomendado: Destreza",
+        "it": "Caratteristica consigliata: Destrezza"
       },
       "sheetName": "Rogue",
       "hitDie": 8,
@@ -2067,12 +2469,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -2114,12 +2522,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -2161,12 +2575,18 @@
         "label": {
           "en": "Subclass",
           "fr": "Sous-classe",
-          "es": "Subclase"
+          "es": "Subclase",
+          "de": "Unterklasse",
+          "pt": "Subclasse",
+          "it": "Sottoclasse"
         },
         "description": {
           "en": "Your specialization: it gives you new features at certain levels.",
           "fr": "Ta spécialisation : elle te donne de nouvelles aptitudes à certains niveaux.",
-          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles."
+          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles.",
+          "de": "Deine Spezialisierung: Sie verleiht dir auf bestimmten Stufen neue Merkmale.",
+          "pt": "Sua especialização: ela concede novas características em certos níveis.",
+          "it": "La tua specializzazione: ti conferisce nuovi privilegi a determinati livelli."
         },
         "from": {
           "type": "subclass",
@@ -2181,12 +2601,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -2200,12 +2626,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -2219,12 +2651,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -2238,12 +2676,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -2257,12 +2701,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -2276,12 +2726,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -2313,12 +2769,18 @@
         "label": {
           "en": "Expertise",
           "fr": "Expertise",
-          "es": "Pericia"
+          "es": "Pericia",
+          "de": "Expertise",
+          "pt": "Especialização",
+          "it": "Maestria"
         },
         "description": {
           "en": "Your proficiency bonus is doubled for the chosen skills.",
           "fr": "Ton bonus de maîtrise est doublé pour les compétences choisies.",
-          "es": "Tu bonificador de competencia se duplica para las habilidades elegidas."
+          "es": "Tu bonificador de competencia se duplica para las habilidades elegidas.",
+          "de": "Dein Übungsbonus wird für die gewählten Fertigkeiten verdoppelt.",
+          "pt": "Seu bônus de proficiência é dobrado para as perícias escolhidas.",
+          "it": "Il tuo bonus di competenza è raddoppiato per le abilità scelte."
         },
         "from": {
           "type": "skill",
@@ -2378,12 +2840,18 @@
         "label": {
           "en": "Expertise",
           "fr": "Expertise",
-          "es": "Pericia"
+          "es": "Pericia",
+          "de": "Expertise",
+          "pt": "Especialização",
+          "it": "Maestria"
         },
         "description": {
           "en": "Your proficiency bonus is doubled for the chosen skills.",
           "fr": "Ton bonus de maîtrise est doublé pour les compétences choisies.",
-          "es": "Tu bonificador de competencia se duplica para las habilidades elegidas."
+          "es": "Tu bonificador de competencia se duplica para las habilidades elegidas.",
+          "de": "Dein Übungsbonus wird für die gewählten Fertigkeiten verdoppelt.",
+          "pt": "Seu bônus de proficiência é dobrado para as perícias escolhidas.",
+          "it": "Il tuo bonus di competenza è raddoppiato per le abilità scelte."
         },
         "from": {
           "type": "skill",
@@ -2427,13 +2895,19 @@
     "label": {
       "en": "Expertise",
       "fr": "Expertise",
-      "es": "Pericia"
+      "es": "Pericia",
+      "de": "Expertise",
+      "pt": "Especialização",
+      "it": "Maestria"
     },
     "parentKey": "rogue",
     "description": {
       "en": "Choose two of your skill proficiencies, or one skill and your proficiency with thieves' tools: your proficiency bonus is doubled for any ability check using them. At 6th level, choose two more.",
       "fr": "Choisis deux de tes compétences maîtrisées, ou une compétence et ta maîtrise des outils de voleur : ton bonus de maîtrise est doublé pour tout test qui les utilise. Au niveau 6, choisis-en deux de plus.",
-      "es": "Elige dos de tus habilidades con competencia, o una habilidad y tu competencia con herramientas de ladrón: tu bonificador por competencia se duplica en cualquier prueba que las use. En el nivel 6, elige dos más."
+      "es": "Elige dos de tus habilidades con competencia, o una habilidad y tu competencia con herramientas de ladrón: tu bonificador por competencia se duplica en cualquier prueba que las use. En el nivel 6, elige dos más.",
+      "de": "Wähle zwei geübte Fertigkeiten oder eine Fertigkeit und deine Übung mit Diebeswerkzeug: Dein Übungsbonus wird für alle Attributswürfe damit verdoppelt. Auf der 6. Stufe wählst du zwei weitere.",
+      "pt": "Escolha duas das suas perícias com proficiência, ou uma perícia e sua proficiência com ferramentas de ladrão: seu bônus de proficiência é dobrado em qualquer teste de atributo com elas. No 6º nível, escolha mais duas.",
+      "it": "Scegli due abilità in cui hai competenza, oppure un'abilità e la tua competenza negli arnesi da scasso: il bonus di competenza è raddoppiato per ogni prova di caratteristica che le usa. Al 6° livello, scegline altre due."
     },
     "level": 1,
     "tags": [],
@@ -2447,13 +2921,19 @@
     "label": {
       "en": "Sneak Attack",
       "fr": "Attaque sournoise",
-      "es": "Ataque furtivo"
+      "es": "Ataque furtivo",
+      "de": "Hinterhältiger Angriff",
+      "pt": "Ataque Furtivo",
+      "it": "Attacco Furtivo"
     },
     "parentKey": "rogue",
     "description": {
       "en": "Once per turn, you deal extra damage to one creature you hit with an attack using a finesse or ranged weapon if you have advantage on the attack roll, or if another enemy of the target is within 5 feet of it, isn't incapacitated, and you don't have disadvantage. The extra damage is 1d6 and increases by 1d6 at every odd rogue level (10d6 at 19th level).",
       "fr": "Une fois par tour, tu infliges des dégâts supplémentaires à une créature que tu touches avec une arme de finesse ou à distance si tu as l'avantage au jet d'attaque, ou si un autre ennemi de la cible se trouve à 1,50 m d'elle, n'est pas neutralisé et que tu n'as pas le désavantage. Les dégâts supplémentaires sont de 1d6 et augmentent de 1d6 à chaque niveau impair de roublard (10d6 au niveau 19).",
-      "es": "Una vez por turno, infliges daño adicional a una criatura que impactes con un arma sutil o a distancia si tienes ventaja en la tirada de ataque, o si otro enemigo del objetivo está a 5 pies de él, no está incapacitado y tú no tienes desventaja. El daño adicional es 1d6 y aumenta en 1d6 en cada nivel impar de pícaro (10d6 en el nivel 19)."
+      "es": "Una vez por turno, infliges daño adicional a una criatura que impactes con un arma sutil o a distancia si tienes ventaja en la tirada de ataque, o si otro enemigo del objetivo está a 5 pies de él, no está incapacitado y tú no tienes desventaja. El daño adicional es 1d6 y aumenta en 1d6 en cada nivel impar de pícaro (10d6 en el nivel 19).",
+      "de": "Einmal pro Zug verursachst du bei einer Kreatur, die du mit einer Finesse- oder Fernkampfwaffe triffst, zusätzlichen Schaden, wenn du Vorteil beim Angriffswurf hast oder wenn sich ein anderer, nicht kampfunfähiger Feind des Ziels im Abstand von bis zu 1,5 m von ihm befindet und du keinen Nachteil hast. Der zusätzliche Schaden beträgt 1W6 und steigt auf jeder ungeraden Schurkenstufe um 1W6 (10W6 auf der 19. Stufe).",
+      "pt": "Uma vez por turno, você causa dano extra a uma criatura que acertar com um ataque usando uma arma com acuidade ou à distância se tiver vantagem na jogada de ataque, ou se outro inimigo do alvo estiver a até 1,5 m dele, não estiver incapacitado e você não tiver desvantagem. O dano extra é 1d6 e aumenta em 1d6 a cada nível ímpar de ladino (10d6 no 19º nível).",
+      "it": "Una volta per turno, infliggi danni extra a una creatura che colpisci con un'arma accurata o a distanza se hai vantaggio al tiro per colpire, oppure se un altro nemico del bersaglio si trova entro 1,5 m da esso, non è incapacitato e tu non hai svantaggio. I danni extra sono 1d6 e aumentano di 1d6 a ogni livello dispari da ladro (10d6 al 19° livello)."
     },
     "level": 1,
     "tags": [],
@@ -2471,13 +2951,19 @@
     "label": {
       "en": "Thieves' Cant",
       "fr": "Argot des voleurs",
-      "es": "Jerga de ladrones"
+      "es": "Jerga de ladrones",
+      "de": "Diebessprache",
+      "pt": "Gíria de Ladrão",
+      "it": "Gergo Ladresco"
     },
     "parentKey": "rogue",
     "description": {
       "en": "You know thieves' cant, a secret mix of dialect, jargon and code that lets you hide messages in normal conversation, plus a set of secret signs and symbols. It takes four times longer to convey such a message than to say it plainly.",
       "fr": "Tu connais l'argot des voleurs, un mélange secret de dialecte, de jargon et de code qui permet de dissimuler des messages dans une conversation ordinaire, ainsi qu'un ensemble de signes et symboles secrets. Transmettre un tel message prend quatre fois plus de temps que de le dire clairement.",
-      "es": "Conoces la jerga de ladrones, una mezcla secreta de dialecto, jerga y código que permite ocultar mensajes en una conversación normal, además de un conjunto de signos y símbolos secretos. Transmitir así un mensaje lleva cuatro veces más que decirlo claramente."
+      "es": "Conoces la jerga de ladrones, una mezcla secreta de dialecto, jerga y código que permite ocultar mensajes en una conversación normal, además de un conjunto de signos y símbolos secretos. Transmitir así un mensaje lleva cuatro veces más que decirlo claramente.",
+      "de": "Du beherrschst die Diebessprache, eine geheime Mischung aus Dialekt, Jargon und Code, mit der du Nachrichten in normalen Gesprächen versteckst, sowie geheime Zeichen und Symbole. Eine solche Nachricht zu übermitteln dauert viermal so lange, wie sie offen auszusprechen.",
+      "pt": "Você conhece a gíria de ladrão, uma mistura secreta de dialeto, jargão e código que permite esconder mensagens em uma conversa normal, além de um conjunto de sinais e símbolos secretos. Transmitir uma mensagem assim leva quatro vezes mais tempo do que dizê-la claramente.",
+      "it": "Conosci il gergo ladresco, un misto segreto di dialetto, gergo e codici che ti permette di nascondere messaggi in una normale conversazione, oltre a una serie di segni e simboli segreti. Trasmettere un messaggio simile richiede il quadruplo del tempo necessario a dirlo chiaramente."
     },
     "level": 1,
     "tags": [],
@@ -2497,13 +2983,19 @@
     "label": {
       "en": "Cunning Action",
       "fr": "Ruse",
-      "es": "Acción astuta"
+      "es": "Acción astuta",
+      "de": "Raffinierte Aktion",
+      "pt": "Ação Ardilosa",
+      "it": "Azione Scaltra"
     },
     "parentKey": "rogue",
     "description": {
       "en": "You can take a bonus action on each of your turns to take the Dash, Disengage or Hide action.",
       "fr": "Tu peux utiliser une action bonus à chacun de tes tours pour Foncer, Se désengager ou Se cacher.",
-      "es": "Puedes usar una acción adicional en cada uno de tus turnos para Correr, Retirarte o Esconderte."
+      "es": "Puedes usar una acción adicional en cada uno de tus turnos para Correr, Retirarte o Esconderte.",
+      "de": "In jedem deiner Züge kannst du als Bonusaktion Spurt, Rückzug oder Verstecken ausführen.",
+      "pt": "Você pode usar uma ação bônus em cada um dos seus turnos para Disparada, Desengajar ou Esconder.",
+      "it": "In ogni tuo turno puoi usare un'azione bonus per effettuare l'azione di Scatto, Disimpegno o Nascondersi."
     },
     "level": 2,
     "tags": [],
@@ -2517,13 +3009,19 @@
     "label": {
       "en": "Uncanny Dodge",
       "fr": "Esquive instinctive",
-      "es": "Esquiva asombrosa"
+      "es": "Esquiva asombrosa",
+      "de": "Unglaubliches Ausweichen",
+      "pt": "Esquiva Sobrenatural",
+      "it": "Schivata Prodigiosa"
     },
     "parentKey": "rogue",
     "description": {
       "en": "When an attacker that you can see hits you with an attack, you can use your reaction to halve the attack's damage against you.",
       "fr": "Lorsqu'un attaquant que tu vois te touche avec une attaque, tu peux utiliser ta réaction pour réduire de moitié les dégâts de cette attaque.",
-      "es": "Cuando un atacante que puedas ver te impacta con un ataque, puedes usar tu reacción para reducir a la mitad el daño de ese ataque."
+      "es": "Cuando un atacante que puedas ver te impacta con un ataque, puedes usar tu reacción para reducir a la mitad el daño de ese ataque.",
+      "de": "Wenn dich ein Angreifer, den du sehen kannst, mit einem Angriff trifft, kannst du als Reaktion den Schaden dieses Angriffs gegen dich halbieren.",
+      "pt": "Quando um atacante que você possa ver acerta você com um ataque, você pode usar sua reação para reduzir o dano à metade.",
+      "it": "Quando un attaccante che puoi vedere ti colpisce, puoi usare la reazione per dimezzare i danni di quell'attacco contro di te."
     },
     "level": 5,
     "tags": [],
@@ -2537,13 +3035,19 @@
     "label": {
       "en": "Evasion",
       "fr": "Dérobade",
-      "es": "Evasión"
+      "es": "Evasión",
+      "de": "Entrinnen",
+      "pt": "Evasão",
+      "it": "Elusione"
     },
     "parentKey": "rogue",
     "description": {
       "en": "When an effect allows a Dexterity saving throw to take only half damage, you take no damage on a success and only half damage on a failure.",
       "fr": "Lorsqu'un effet permet un jet de sauvegarde de Dextérité pour ne subir que la moitié des dégâts, tu ne subis aucun dégât en cas de réussite et seulement la moitié en cas d'échec.",
-      "es": "Cuando un efecto permite una tirada de salvación de Destreza para recibir solo la mitad del daño, no recibes daño si la superas y solo la mitad si la fallas."
+      "es": "Cuando un efecto permite una tirada de salvación de Destreza para recibir solo la mitad del daño, no recibes daño si la superas y solo la mitad si la fallas.",
+      "de": "Wenn du bei einem Effekt durch einen Geschicklichkeitsrettungswurf nur halben Schaden erleiden würdest, erleidest du bei einem Erfolg keinen und bei einem Fehlschlag nur halben Schaden.",
+      "pt": "Quando um efeito permite um teste de resistência de Destreza para sofrer só metade do dano, você não sofre dano em um sucesso e sofre só metade em uma falha.",
+      "it": "Quando un effetto permette un tiro salvezza su Destrezza per dimezzare i danni, non subisci danni se riesci e ne subisci solo metà se fallisci."
     },
     "level": 7,
     "tags": [],
@@ -2557,13 +3061,19 @@
     "label": {
       "en": "Reliable Talent",
       "fr": "Talent fiable",
-      "es": "Talento fiable"
+      "es": "Talento fiable",
+      "de": "Verlässliches Talent",
+      "pt": "Talento Confiável",
+      "it": "Dote Affidabile"
     },
     "parentKey": "rogue",
     "description": {
       "en": "Whenever you make an ability check that lets you add your proficiency bonus, you can treat a d20 roll of 9 or lower as a 10.",
       "fr": "Lorsque tu fais un test de caractéristique qui te permet d'ajouter ton bonus de maîtrise, tu peux considérer un résultat de 9 ou moins au d20 comme un 10.",
-      "es": "Cuando hagas una prueba de característica que te permita sumar tu bonificador por competencia, puedes tratar un resultado de 9 o menos en el d20 como un 10."
+      "es": "Cuando hagas una prueba de característica que te permita sumar tu bonificador por competencia, puedes tratar un resultado de 9 o menos en el d20 como un 10.",
+      "de": "Bei jedem Attributswurf, zu dem du deinen Übungsbonus addieren darfst, kannst du ein W20-Ergebnis von 9 oder weniger als 10 werten.",
+      "pt": "Sempre que fizer um teste de atributo que permita somar seu bônus de proficiência, você pode tratar um resultado de 9 ou menos no d20 como 10.",
+      "it": "Ogni volta che effettui una prova di caratteristica a cui puoi aggiungere il bonus di competenza, puoi considerare un tiro di 9 o meno sul d20 come un 10."
     },
     "level": 11,
     "tags": [],
@@ -2577,13 +3087,19 @@
     "label": {
       "en": "Blindsense",
       "fr": "Perception aveugle",
-      "es": "Sentido ciego"
+      "es": "Sentido ciego",
+      "de": "Blindgespür",
+      "pt": "Sentido Cego",
+      "it": "Senso Cieco"
     },
     "parentKey": "rogue",
     "description": {
       "en": "If you are able to hear, you are aware of the location of any hidden or invisible creature within 10 feet of you.",
       "fr": "Si tu peux entendre, tu connais la position de toute créature cachée ou invisible située à 3 m de toi.",
-      "es": "Si puedes oír, conoces la posición de cualquier criatura escondida o invisible a 10 pies de ti."
+      "es": "Si puedes oír, conoces la posición de cualquier criatura escondida o invisible a 10 pies de ti.",
+      "de": "Wenn du hören kannst, kennst du den Aufenthaltsort jeder versteckten oder unsichtbaren Kreatur im Abstand von bis zu 3 m.",
+      "pt": "Se você puder ouvir, sabe a localização de qualquer criatura escondida ou invisível a até 3 m de você.",
+      "it": "Se puoi sentire, conosci la posizione di ogni creatura nascosta o invisibile entro 3 m da te."
     },
     "level": 14,
     "tags": [],
@@ -2608,13 +3124,19 @@
     "label": {
       "en": "Slippery Mind",
       "fr": "Esprit fuyant",
-      "es": "Mente escurridiza"
+      "es": "Mente escurridiza",
+      "de": "Entgleitender Geist",
+      "pt": "Mente Escorregadia",
+      "it": "Mente Sfuggente"
     },
     "parentKey": "rogue",
     "description": {
       "en": "You gain proficiency in Wisdom saving throws.",
       "fr": "Tu obtiens la maîtrise des jets de sauvegarde de Sagesse.",
-      "es": "Obtienes competencia en las tiradas de salvación de Sabiduría."
+      "es": "Obtienes competencia en las tiradas de salvación de Sabiduría.",
+      "de": "Du bist in Weisheitsrettungswürfen geübt.",
+      "pt": "Você ganha proficiência em testes de resistência de Sabedoria.",
+      "it": "Ottieni competenza nei tiri salvezza su Saggezza."
     },
     "level": 15,
     "tags": [],
@@ -2634,13 +3156,19 @@
     "label": {
       "en": "Elusive",
       "fr": "Insaisissable",
-      "es": "Escurridizo"
+      "es": "Escurridizo",
+      "de": "Schwer zu fassen",
+      "pt": "Elusivo",
+      "it": "Inafferrabile"
     },
     "parentKey": "rogue",
     "description": {
       "en": "No attack roll has advantage against you while you aren't incapacitated.",
       "fr": "Aucun jet d'attaque n'a l'avantage contre toi tant que tu n'es pas neutralisé.",
-      "es": "Ninguna tirada de ataque tiene ventaja contra ti mientras no estés incapacitado."
+      "es": "Ninguna tirada de ataque tiene ventaja contra ti mientras no estés incapacitado.",
+      "de": "Kein Angriffswurf hat Vorteil gegen dich, solange du nicht kampfunfähig bist.",
+      "pt": "Nenhuma jogada de ataque tem vantagem contra você enquanto não estiver incapacitado.",
+      "it": "Nessun tiro per colpire ha vantaggio contro di te finché non sei incapacitato."
     },
     "level": 18,
     "tags": [],
@@ -2654,13 +3182,19 @@
     "label": {
       "en": "Stroke of Luck",
       "fr": "Coup de chance",
-      "es": "Golpe de suerte"
+      "es": "Golpe de suerte",
+      "de": "Glückstreffer",
+      "pt": "Golpe de Sorte",
+      "it": "Colpo di Fortuna"
     },
     "parentKey": "rogue",
     "description": {
       "en": "If your attack misses a target within range, you can turn the miss into a hit. Alternatively, if you fail an ability check, you can treat the d20 roll as a 20. You can use it again after a short or long rest.",
       "fr": "Si ton attaque rate une cible à portée, tu peux transformer cet échec en réussite. Sinon, si tu rates un test de caractéristique, tu peux considérer le d20 comme un 20. Tu peux l'utiliser à nouveau après un repos court ou long.",
-      "es": "Si fallas un ataque contra un objetivo dentro del alcance, puedes convertir el fallo en un impacto. O bien, si fallas una prueba de característica, puedes tratar el d20 como un 20. Puedes volver a usarlo tras un descanso corto o largo."
+      "es": "Si fallas un ataque contra un objetivo dentro del alcance, puedes convertir el fallo en un impacto. O bien, si fallas una prueba de característica, puedes tratar el d20 como un 20. Puedes volver a usarlo tras un descanso corto o largo.",
+      "de": "Wenn dein Angriff ein Ziel in Reichweite verfehlt, kannst du ihn in einen Treffer verwandeln. Oder du kannst bei einem misslungenen Attributswurf das W20-Ergebnis als 20 werten. Nach einer kurzen oder langen Rast kannst du dies erneut tun.",
+      "pt": "Se seu ataque errar um alvo ao alcance, você pode transformar o erro em acerto. Ou, se falhar em um teste de atributo, pode tratar a rolagem do d20 como 20. Pode usar isso de novo após um descanso curto ou longo.",
+      "it": "Se il tuo attacco manca un bersaglio a portata, puoi trasformare il fallimento in un colpo a segno. In alternativa, se fallisci una prova di caratteristica, puoi considerare il tiro del d20 come un 20. Puoi rifarlo dopo un riposo breve o lungo."
     },
     "level": 20,
     "tags": [],

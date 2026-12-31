@@ -108,6 +108,6 @@ describe("getSiteLocale", () => {
 
   it("failure: an unsupported prefix and no preference fall back to the browser locale", () => {
     vi.mocked(localStorage.getItem).mockReturnValue(null);
-    expect(getSiteLocale("/de/profile")).toBe("en");
+    expect(getSiteLocale("/nl/profile")).toBe("en");
   });
 });

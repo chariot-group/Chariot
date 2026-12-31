@@ -5,7 +5,10 @@
     "label": {
       "en": "Lawful Good",
       "fr": "Loyal Bon",
-      "es": "Legal bueno"
+      "es": "Legal bueno",
+      "de": "Rechtschaffen gut",
+      "pt": "Leal e Bom",
+      "it": "Legale Buono"
     },
     "tags": [],
     "data": {
@@ -19,7 +22,10 @@
     "label": {
       "en": "Neutral Good",
       "fr": "Neutre Bon",
-      "es": "Neutral bueno"
+      "es": "Neutral bueno",
+      "de": "Neutral gut",
+      "pt": "Neutro e Bom",
+      "it": "Neutrale Buono"
     },
     "tags": [],
     "data": {
@@ -33,7 +39,10 @@
     "label": {
       "en": "Chaotic Good",
       "fr": "Chaotique Bon",
-      "es": "Caótico bueno"
+      "es": "Caótico bueno",
+      "de": "Chaotisch gut",
+      "pt": "Caótico e Bom",
+      "it": "Caotico Buono"
     },
     "tags": [],
     "data": {
@@ -47,7 +56,10 @@
     "label": {
       "en": "Lawful Neutral",
       "fr": "Loyal Neutre",
-      "es": "Legal neutral"
+      "es": "Legal neutral",
+      "de": "Rechtschaffen neutral",
+      "pt": "Leal e Neutro",
+      "it": "Legale Neutrale"
     },
     "tags": [],
     "data": {
@@ -61,7 +73,10 @@
     "label": {
       "en": "True Neutral",
       "fr": "Neutre",
-      "es": "Neutral"
+      "es": "Neutral",
+      "de": "Neutral",
+      "pt": "Neutro",
+      "it": "Neutrale"
     },
     "tags": [],
     "data": {
@@ -75,7 +90,10 @@
     "label": {
       "en": "Chaotic Neutral",
       "fr": "Chaotique Neutre",
-      "es": "Caótico neutral"
+      "es": "Caótico neutral",
+      "de": "Chaotisch neutral",
+      "pt": "Caótico e Neutro",
+      "it": "Caotico Neutrale"
     },
     "tags": [],
     "data": {
@@ -89,7 +107,10 @@
     "label": {
       "en": "Lawful Evil",
       "fr": "Loyal Mauvais",
-      "es": "Legal malvado"
+      "es": "Legal malvado",
+      "de": "Rechtschaffen böse",
+      "pt": "Leal e Mau",
+      "it": "Legale Malvagio"
     },
     "tags": [],
     "data": {
@@ -103,7 +124,10 @@
     "label": {
       "en": "Neutral Evil",
       "fr": "Neutre Mauvais",
-      "es": "Neutral malvado"
+      "es": "Neutral malvado",
+      "de": "Neutral böse",
+      "pt": "Neutro e Mau",
+      "it": "Neutrale Malvagio"
     },
     "tags": [],
     "data": {
@@ -117,7 +141,10 @@
     "label": {
       "en": "Chaotic Evil",
       "fr": "Chaotique Mauvais",
-      "es": "Caótico malvado"
+      "es": "Caótico malvado",
+      "de": "Chaotisch böse",
+      "pt": "Caótico e Mau",
+      "it": "Caotico Malvagio"
     },
     "tags": [],
     "data": {

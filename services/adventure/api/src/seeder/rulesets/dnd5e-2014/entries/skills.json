@@ -5,12 +5,18 @@
     "label": {
       "en": "Athletics",
       "fr": "Athlétisme",
-      "es": "Atletismo"
+      "es": "Atletismo",
+      "de": "Athletik",
+      "pt": "Atletismo",
+      "it": "Atletica"
     },
     "description": {
       "en": "Climbing, jumping, swimming and grappling.",
       "fr": "Escalader, sauter, nager et lutter.",
-      "es": "Trepar, saltar, nadar y forcejear."
+      "es": "Trepar, saltar, nadar y forcejear.",
+      "de": "Klettern, springen, schwimmen und ringen.",
+      "pt": "Escalar, saltar, nadar e agarrar.",
+      "it": "Scalare, saltare, nuotare e lottare."
     },
     "tags": [],
     "data": {
@@ -24,12 +30,18 @@
     "label": {
       "en": "Acrobatics",
       "fr": "Acrobaties",
-      "es": "Acrobacias"
+      "es": "Acrobacias",
+      "de": "Akrobatik",
+      "pt": "Acrobacia",
+      "it": "Acrobazia"
     },
     "description": {
       "en": "Keeping your balance, tumbling and staying on your feet.",
       "fr": "Garder l'équilibre, faire des cabrioles et rester debout.",
-      "es": "Mantener el equilibrio, hacer piruetas y no caer."
+      "es": "Mantener el equilibrio, hacer piruetas y no caer.",
+      "de": "Das Gleichgewicht halten, Saltos schlagen und auf den Beinen bleiben.",
+      "pt": "Manter o equilíbrio, dar cambalhotas e ficar de pé.",
+      "it": "Mantenere l'equilibrio, fare capriole e restare in piedi."
     },
     "tags": [],
     "data": {
@@ -43,12 +55,18 @@
     "label": {
       "en": "Sleight of Hand",
       "fr": "Escamotage",
-      "es": "Juego de manos"
+      "es": "Juego de manos",
+      "de": "Fingerfertigkeit",
+      "pt": "Prestidigitação",
+      "it": "Rapidità di Mano"
     },
     "description": {
       "en": "Picking pockets, palming objects and other manual tricks.",
       "fr": "Faire les poches, dissimuler un objet et autres tours de main.",
-      "es": "Robar bolsillos, ocultar objetos y otros trucos manuales."
+      "es": "Robar bolsillos, ocultar objetos y otros trucos manuales.",
+      "de": "Taschendiebstahl, Gegenstände verschwinden lassen und andere Handtricks.",
+      "pt": "Bater carteiras, esconder objetos na mão e outros truques manuais.",
+      "it": "Borseggiare, nascondere oggetti in mano e altri trucchi manuali."
     },
     "tags": [],
     "data": {
@@ -62,12 +80,18 @@
     "label": {
       "en": "Stealth",
       "fr": "Discrétion",
-      "es": "Sigilo"
+      "es": "Sigilo",
+      "de": "Heimlichkeit",
+      "pt": "Furtividade",
+      "it": "Furtività"
     },
     "description": {
       "en": "Hiding and moving without being noticed.",
       "fr": "Se cacher et se déplacer sans être remarqué.",
-      "es": "Esconderse y moverse sin ser visto."
+      "es": "Esconderse y moverse sin ser visto.",
+      "de": "Sich verstecken und unbemerkt bewegen.",
+      "pt": "Esconder-se e mover-se sem ser notado.",
+      "it": "Nascondersi e muoversi senza farsi notare."
     },
     "tags": [],
     "data": {
@@ -81,12 +105,18 @@
     "label": {
       "en": "Arcana",
       "fr": "Arcanes",
-      "es": "Arcanos"
+      "es": "Arcanos",
+      "de": "Arkane Kunde",
+      "pt": "Arcanismo",
+      "it": "Arcano"
     },
     "description": {
       "en": "Knowledge of spells, magic items, planes and magical traditions.",
       "fr": "Connaissance des sorts, objets magiques, plans et traditions magiques.",
-      "es": "Conocimiento de conjuros, objetos mágicos, planos y tradiciones mágicas."
+      "es": "Conocimiento de conjuros, objetos mágicos, planos y tradiciones mágicas.",
+      "de": "Wissen über Zauber, magische Gegenstände, Existenzebenen und magische Traditionen.",
+      "pt": "Conhecimento sobre magias, itens mágicos, planos e tradições mágicas.",
+      "it": "Conoscenza di incantesimi, oggetti magici, piani e tradizioni magiche."
     },
     "tags": [],
     "data": {
@@ -100,12 +130,18 @@
     "label": {
       "en": "History",
       "fr": "Histoire",
-      "es": "Historia"
+      "es": "Historia",
+      "de": "Geschichte",
+      "pt": "História",
+      "it": "Storia"
     },
     "description": {
       "en": "Knowledge of past events, legends, wars and civilizations.",
       "fr": "Connaissance des événements passés, légendes, guerres et civilisations.",
-      "es": "Conocimiento de hechos pasados, leyendas, guerras y civilizaciones."
+      "es": "Conocimiento de hechos pasados, leyendas, guerras y civilizaciones.",
+      "de": "Wissen über vergangene Ereignisse, Legenden, Kriege und Zivilisationen.",
+      "pt": "Conhecimento sobre eventos passados, lendas, guerras e civilizações.",
+      "it": "Conoscenza di eventi passati, leggende, guerre e civiltà."
     },
     "tags": [],
     "data": {
@@ -119,12 +155,18 @@
     "label": {
       "en": "Investigation",
       "fr": "Investigation",
-      "es": "Investigación"
+      "es": "Investigación",
+      "de": "Nachforschungen",
+      "pt": "Investigação",
+      "it": "Indagare"
     },
     "description": {
       "en": "Searching for clues and drawing conclusions from them.",
       "fr": "Chercher des indices et en tirer des conclusions.",
-      "es": "Buscar pistas y extraer conclusiones de ellas."
+      "es": "Buscar pistas y extraer conclusiones de ellas.",
+      "de": "Hinweise suchen und Schlüsse daraus ziehen.",
+      "pt": "Procurar pistas e tirar conclusões delas.",
+      "it": "Cercare indizi e trarne conclusioni."
     },
     "tags": [],
     "data": {
@@ -138,12 +180,18 @@
     "label": {
       "en": "Nature",
       "fr": "Nature",
-      "es": "Naturaleza"
+      "es": "Naturaleza",
+      "de": "Naturkunde",
+      "pt": "Natureza",
+      "it": "Natura"
     },
     "description": {
       "en": "Knowledge of terrain, plants, animals and weather.",
       "fr": "Connaissance des terrains, plantes, animaux et du climat.",
-      "es": "Conocimiento del terreno, plantas, animales y clima."
+      "es": "Conocimiento del terreno, plantas, animales y clima.",
+      "de": "Wissen über Gelände, Pflanzen, Tiere und Wetter.",
+      "pt": "Conhecimento sobre terrenos, plantas, animais e clima.",
+      "it": "Conoscenza di terreni, piante, animali e clima."
     },
     "tags": [],
     "data": {
@@ -157,12 +205,18 @@
     "label": {
       "en": "Religion",
       "fr": "Religion",
-      "es": "Religión"
+      "es": "Religión",
+      "de": "Religion",
+      "pt": "Religião",
+      "it": "Religione"
     },
     "description": {
       "en": "Knowledge of deities, rites, holy symbols and cults.",
       "fr": "Connaissance des divinités, rites, symboles sacrés et cultes.",
-      "es": "Conocimiento de deidades, ritos, símbolos sagrados y cultos."
+      "es": "Conocimiento de deidades, ritos, símbolos sagrados y cultos.",
+      "de": "Wissen über Gottheiten, Riten, heilige Symbole und Kulte.",
+      "pt": "Conhecimento sobre divindades, ritos, símbolos sagrados e cultos.",
+      "it": "Conoscenza di divinità, riti, simboli sacri e culti."
     },
     "tags": [],
     "data": {
@@ -176,12 +230,18 @@
     "label": {
       "en": "Animal Handling",
       "fr": "Dressage",
-      "es": "Trato con animales"
+      "es": "Trato con animales",
+      "de": "Mit Tieren umgehen",
+      "pt": "Lidar com Animais",
+      "it": "Addestrare Animali"
     },
     "description": {
       "en": "Calming, guiding or reading the intentions of animals.",
       "fr": "Calmer, guider ou deviner les intentions d'un animal.",
-      "es": "Calmar, guiar o intuir las intenciones de un animal."
+      "es": "Calmar, guiar o intuir las intenciones de un animal.",
+      "de": "Tiere beruhigen, lenken oder ihre Absichten erkennen.",
+      "pt": "Acalmar, guiar ou perceber as intenções dos animais.",
+      "it": "Calmare, guidare o capire le intenzioni degli animali."
     },
     "tags": [],
     "data": {
@@ -195,12 +255,18 @@
     "label": {
       "en": "Insight",
       "fr": "Perspicacité",
-      "es": "Perspicacia"
+      "es": "Perspicacia",
+      "de": "Motiv erkennen",
+      "pt": "Intuição",
+      "it": "Intuizione"
     },
     "description": {
       "en": "Reading true intentions and spotting lies.",
       "fr": "Deviner les véritables intentions et repérer les mensonges.",
-      "es": "Intuir las verdaderas intenciones y detectar mentiras."
+      "es": "Intuir las verdaderas intenciones y detectar mentiras.",
+      "de": "Wahre Absichten erkennen und Lügen durchschauen.",
+      "pt": "Perceber intenções verdadeiras e identificar mentiras.",
+      "it": "Capire le vere intenzioni e smascherare le bugie."
     },
     "tags": [],
     "data": {
@@ -214,12 +280,18 @@
     "label": {
       "en": "Medicine",
       "fr": "Médecine",
-      "es": "Medicina"
+      "es": "Medicina",
+      "de": "Heilkunde",
+      "pt": "Medicina",
+      "it": "Medicina"
     },
     "description": {
       "en": "Stabilizing the dying and diagnosing illness.",
       "fr": "Stabiliser un mourant et diagnostiquer une maladie.",
-      "es": "Estabilizar a un moribundo y diagnosticar enfermedades."
+      "es": "Estabilizar a un moribundo y diagnosticar enfermedades.",
+      "de": "Sterbende stabilisieren und Krankheiten erkennen.",
+      "pt": "Estabilizar quem está morrendo e diagnosticar doenças.",
+      "it": "Stabilizzare i morenti e diagnosticare malattie."
     },
     "tags": [],
     "data": {
@@ -233,12 +305,18 @@
     "label": {
       "en": "Perception",
       "fr": "Perception",
-      "es": "Percepción"
+      "es": "Percepción",
+      "de": "Wahrnehmung",
+      "pt": "Percepção",
+      "it": "Percezione"
     },
     "description": {
       "en": "Noticing things with your senses.",
       "fr": "Remarquer des choses grâce à ses sens.",
-      "es": "Advertir cosas con los sentidos."
+      "es": "Advertir cosas con los sentidos.",
+      "de": "Dinge mit den Sinnen bemerken.",
+      "pt": "Notar as coisas com os sentidos.",
+      "it": "Notare le cose con i sensi."
     },
     "tags": [],
     "data": {
@@ -252,12 +330,18 @@
     "label": {
       "en": "Survival",
       "fr": "Survie",
-      "es": "Supervivencia"
+      "es": "Supervivencia",
+      "de": "Überlebenskunst",
+      "pt": "Sobrevivência",
+      "it": "Sopravvivenza"
     },
     "description": {
       "en": "Tracking, hunting, finding your way and foreseeing natural hazards.",
       "fr": "Pister, chasser, s'orienter et anticiper les dangers naturels.",
-      "es": "Rastrear, cazar, orientarse y prever peligros naturales."
+      "es": "Rastrear, cazar, orientarse y prever peligros naturales.",
+      "de": "Spuren lesen, jagen, sich zurechtfinden und Naturgefahren vorhersehen.",
+      "pt": "Rastrear, caçar, orientar-se e prever perigos naturais.",
+      "it": "Seguire tracce, cacciare, orientarsi e prevedere i pericoli naturali."
     },
     "tags": [],
     "data": {
@@ -271,12 +355,18 @@
     "label": {
       "en": "Deception",
       "fr": "Tromperie",
-      "es": "Engaño"
+      "es": "Engaño",
+      "de": "Täuschen",
+      "pt": "Enganação",
+      "it": "Inganno"
     },
     "description": {
       "en": "Hiding the truth through words or actions.",
       "fr": "Dissimuler la vérité par la parole ou les actes.",
-      "es": "Ocultar la verdad con palabras o actos."
+      "es": "Ocultar la verdad con palabras o actos.",
+      "de": "Die Wahrheit durch Worte oder Taten verbergen.",
+      "pt": "Esconder a verdade com palavras ou ações.",
+      "it": "Nascondere la verità con parole o azioni."
     },
     "tags": [],
     "data": {
@@ -290,12 +380,18 @@
     "label": {
       "en": "Intimidation",
       "fr": "Intimidation",
-      "es": "Intimidación"
+      "es": "Intimidación",
+      "de": "Einschüchtern",
+      "pt": "Intimidação",
+      "it": "Intimidire"
     },
     "description": {
       "en": "Influencing others through threats and hostility.",
       "fr": "Influencer autrui par la menace et l'hostilité.",
-      "es": "Influir en otros mediante amenazas y hostilidad."
+      "es": "Influir en otros mediante amenazas y hostilidad.",
+      "de": "Andere durch Drohungen und Feindseligkeit beeinflussen.",
+      "pt": "Influenciar os outros com ameaças e hostilidade.",
+      "it": "Influenzare gli altri con minacce e ostilità."
     },
     "tags": [],
     "data": {
@@ -309,12 +405,18 @@
     "label": {
       "en": "Performance",
       "fr": "Représentation",
-      "es": "Interpretación"
+      "es": "Interpretación",
+      "de": "Auftreten",
+      "pt": "Atuação",
+      "it": "Intrattenere"
     },
     "description": {
       "en": "Entertaining an audience with music, dance, acting or storytelling.",
       "fr": "Divertir un public par la musique, la danse, le jeu ou le récit.",
-      "es": "Entretener a un público con música, danza, actuación o narración."
+      "es": "Entretener a un público con música, danza, actuación o narración.",
+      "de": "Ein Publikum mit Musik, Tanz, Schauspiel oder Geschichten unterhalten.",
+      "pt": "Entreter uma plateia com música, dança, encenação ou histórias.",
+      "it": "Intrattenere un pubblico con musica, danza, recitazione o racconti."
     },
     "tags": [],
     "data": {
@@ -328,12 +430,18 @@
     "label": {
       "en": "Persuasion",
       "fr": "Persuasion",
-      "es": "Persuasión"
+      "es": "Persuasión",
+      "de": "Überzeugen",
+      "pt": "Persuasão",
+      "it": "Persuasione"
     },
     "description": {
       "en": "Influencing others with tact and good faith.",
       "fr": "Influencer autrui avec tact et bonne foi.",
-      "es": "Influir en otros con tacto y buena fe."
+      "es": "Influir en otros con tacto y buena fe.",
+      "de": "Andere mit Takt und gutem Willen beeinflussen.",
+      "pt": "Influenciar os outros com tato e boa-fé.",
+      "it": "Influenzare gli altri con tatto e buona fede."
     },
     "tags": [],
     "data": {

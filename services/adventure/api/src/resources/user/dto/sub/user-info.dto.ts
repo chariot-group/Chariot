@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsArray, IsNotEmpty, IsNumber, ValidateNested } from 'class-validator';
+import { SUPPORTED_LOCALES } from '@/common/constants/locale.constant';
 import { HistoryDto } from '@/resources/user/dto/sub/history.dto';
 import { Type } from 'class-transformer';
 import { AccountStatusDto } from '@/resources/user/dto/sub/account-status.dto';
@@ -60,7 +61,7 @@ export class UserInfoDto {
   @ApiProperty({
     description: 'User preferred UI locale',
     example: 'fr',
-    enum: ['fr', 'en', 'es'],
+    enum: SUPPORTED_LOCALES,
     required: false,
   })
   preferredLocale?: string;

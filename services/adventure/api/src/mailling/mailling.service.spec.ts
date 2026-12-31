@@ -95,6 +95,32 @@ describe('MaillingService', () => {
       });
     });
 
+    describe('German, Portuguese and Italian locales (FR-profile-language-preference)', () => {
+      it.each([
+        ['de', 'otpDe', 'Dein OTP-Code'],
+        ['pt', 'otpPt', 'Seu código OTP'],
+        ['it', 'otpIt', 'Il tuo codice OTP'],
+      ])(
+        'should send the OTP email in %s',
+        async (locale, template, subject) => {
+          mockReadFile.mockResolvedValue('<html>{{username}} {{otp}}</html>');
+          mockSendMail.mockResolvedValue({});
+
+          await service.sendOTP('testuser', 'test@example.com', 123456, locale);
+
+          expect(mockResolve).toHaveBeenCalledWith(
+            `src/mailling/templates/otp/${template}.html`,
+          );
+          expect(mockSendMail).toHaveBeenCalledWith(
+            expect.objectContaining({
+              subject,
+              html: '<html>testuser 123456</html>',
+            }),
+          );
+        },
+      );
+    });
+
     describe('English locale (default)', () => {
       it('should send OTP email in English by default', async () => {
         const htmlTemplate = '<html>{{username}} {{otp}}</html>';
@@ -123,7 +149,7 @@ describe('MaillingService', () => {
         mockReadFile.mockResolvedValue(htmlTemplate);
         mockSendMail.mockResolvedValue({});
 
-        await service.sendOTP('testuser', 'test@example.com', 123456, 'de');
+        await service.sendOTP('testuser', 'test@example.com', 123456, 'nl');
 
         expect(mockResolve).toHaveBeenCalledWith(
           'src/mailling/templates/otp/otpEn.html',

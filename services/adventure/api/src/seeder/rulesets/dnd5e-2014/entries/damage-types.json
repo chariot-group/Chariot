@@ -5,7 +5,10 @@
     "label": {
       "en": "Acid",
       "fr": "Acide",
-      "es": "Ácido"
+      "es": "Ácido",
+      "de": "Säure",
+      "pt": "Ácido",
+      "it": "Acido"
     },
     "tags": [],
     "data": {
@@ -20,7 +23,10 @@
     "label": {
       "en": "Bludgeoning",
       "fr": "Contondant",
-      "es": "Contundente"
+      "es": "Contundente",
+      "de": "Wucht",
+      "pt": "Concussão",
+      "it": "Contundenti"
     },
     "tags": [],
     "data": {
@@ -35,7 +41,10 @@
     "label": {
       "en": "Cold",
       "fr": "Froid",
-      "es": "Frío"
+      "es": "Frío",
+      "de": "Kälte",
+      "pt": "Frio",
+      "it": "Freddo"
     },
     "tags": [],
     "data": {
@@ -50,7 +59,10 @@
     "label": {
       "en": "Fire",
       "fr": "Feu",
-      "es": "Fuego"
+      "es": "Fuego",
+      "de": "Feuer",
+      "pt": "Fogo",
+      "it": "Fuoco"
     },
     "tags": [],
     "data": {
@@ -65,7 +77,10 @@
     "label": {
       "en": "Force",
       "fr": "Force",
-      "es": "Fuerza"
+      "es": "Fuerza",
+      "de": "Energie",
+      "pt": "Energia",
+      "it": "Forza"
     },
     "tags": [],
     "data": {
@@ -80,7 +95,10 @@
     "label": {
       "en": "Lightning",
       "fr": "Foudre",
-      "es": "Relámpago"
+      "es": "Relámpago",
+      "de": "Blitz",
+      "pt": "Elétrico",
+      "it": "Fulmine"
     },
     "tags": [],
     "data": {
@@ -95,7 +113,10 @@
     "label": {
       "en": "Necrotic",
       "fr": "Nécrotique",
-      "es": "Necrótico"
+      "es": "Necrótico",
+      "de": "Nekrotisch",
+      "pt": "Necrótico",
+      "it": "Necrotici"
     },
     "tags": [],
     "data": {
@@ -110,7 +131,10 @@
     "label": {
       "en": "Piercing",
       "fr": "Perforant",
-      "es": "Perforante"
+      "es": "Perforante",
+      "de": "Stich",
+      "pt": "Perfurante",
+      "it": "Perforanti"
     },
     "tags": [],
     "data": {
@@ -125,7 +149,10 @@
     "label": {
       "en": "Poison",
       "fr": "Poison",
-      "es": "Veneno"
+      "es": "Veneno",
+      "de": "Gift",
+      "pt": "Veneno",
+      "it": "Veleno"
     },
     "tags": [],
     "data": {
@@ -140,7 +167,10 @@
     "label": {
       "en": "Psychic",
       "fr": "Psychique",
-      "es": "Psíquico"
+      "es": "Psíquico",
+      "de": "Psychisch",
+      "pt": "Psíquico",
+      "it": "Psichici"
     },
     "tags": [],
     "data": {
@@ -155,7 +185,10 @@
     "label": {
       "en": "Radiant",
       "fr": "Radiant",
-      "es": "Radiante"
+      "es": "Radiante",
+      "de": "Gleißend",
+      "pt": "Radiante",
+      "it": "Radiosi"
     },
     "tags": [],
     "data": {
@@ -170,7 +203,10 @@
     "label": {
       "en": "Slashing",
       "fr": "Tranchant",
-      "es": "Cortante"
+      "es": "Cortante",
+      "de": "Hieb",
+      "pt": "Cortante",
+      "it": "Taglienti"
     },
     "tags": [],
     "data": {
@@ -185,7 +221,10 @@
     "label": {
       "en": "Thunder",
       "fr": "Tonnerre",
-      "es": "Trueno"
+      "es": "Trueno",
+      "de": "Schall",
+      "pt": "Trovejante",
+      "it": "Tuono"
     },
     "tags": [],
     "data": {

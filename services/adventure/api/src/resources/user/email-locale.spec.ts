@@ -24,8 +24,14 @@ describe('email locale', () => {
     ).toBe('fr');
   });
 
+  it('edge: regional variants resolve to the supported language', () => {
+    expect(parseEmailLocale('pt-BR,pt;q=0.9,en;q=0.8')).toBe('pt');
+    expect(parseEmailLocale('de-AT')).toBe('de');
+    expect(parseEmailLocale('it_CH')).toBe('it');
+  });
+
   it('failure: unsupported or missing values resolve to nothing (realm default)', () => {
-    expect(parseEmailLocale('de-DE,de;q=0.9')).toBeNull();
+    expect(parseEmailLocale('nl-NL,nl;q=0.9')).toBeNull();
     expect(parseEmailLocale('')).toBeNull();
     expect(resolveEmailLocale({})).toBeNull();
   });

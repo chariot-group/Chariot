@@ -5,12 +5,18 @@
     "label": {
       "en": "Common",
       "fr": "Commun",
-      "es": "Común"
+      "es": "Común",
+      "de": "Gemeinsprache",
+      "pt": "Comum",
+      "it": "Comune"
     },
     "description": {
       "en": "Typical speakers: Humans.",
       "fr": "Locuteurs typiques : Humains.",
-      "es": "Hablantes típicos: Humanos."
+      "es": "Hablantes típicos: Humanos.",
+      "de": "Typische Sprecher: Menschen.",
+      "pt": "Falantes típicos: humanos.",
+      "it": "Parlanti tipici: umani."
     },
     "tags": ["standard"],
     "data": {
@@ -24,12 +30,18 @@
     "label": {
       "en": "Dwarvish",
       "fr": "Nain",
-      "es": "Enano"
+      "es": "Enano",
+      "de": "Zwergisch",
+      "pt": "Anão",
+      "it": "Nanico"
     },
     "description": {
       "en": "Typical speakers: Dwarves.",
       "fr": "Locuteurs typiques : Nains.",
-      "es": "Hablantes típicos: Enanos."
+      "es": "Hablantes típicos: Enanos.",
+      "de": "Typische Sprecher: Zwerge.",
+      "pt": "Falantes típicos: anões.",
+      "it": "Parlanti tipici: nani."
     },
     "tags": ["standard"],
     "data": {
@@ -43,12 +55,18 @@
     "label": {
       "en": "Elvish",
       "fr": "Elfique",
-      "es": "Élfico"
+      "es": "Élfico",
+      "de": "Elfisch",
+      "pt": "Élfico",
+      "it": "Elfico"
     },
     "description": {
       "en": "Typical speakers: Elves.",
       "fr": "Locuteurs typiques : Elfes.",
-      "es": "Hablantes típicos: Elfos."
+      "es": "Hablantes típicos: Elfos.",
+      "de": "Typische Sprecher: Elfen.",
+      "pt": "Falantes típicos: elfos.",
+      "it": "Parlanti tipici: elfi."
     },
     "tags": ["standard"],
     "data": {
@@ -62,12 +80,18 @@
     "label": {
       "en": "Giant",
       "fr": "Géant",
-      "es": "Gigante"
+      "es": "Gigante",
+      "de": "Riesisch",
+      "pt": "Gigante",
+      "it": "Gigante"
     },
     "description": {
       "en": "Typical speakers: Ogres, giants.",
       "fr": "Locuteurs typiques : Ogres, géants.",
-      "es": "Hablantes típicos: Ogros, gigantes."
+      "es": "Hablantes típicos: Ogros, gigantes.",
+      "de": "Typische Sprecher: Oger, Riesen.",
+      "pt": "Falantes típicos: ogros, gigantes.",
+      "it": "Parlanti tipici: ogre, giganti."
     },
     "tags": ["standard"],
     "data": {
@@ -81,12 +105,18 @@
     "label": {
       "en": "Gnomish",
       "fr": "Gnome",
-      "es": "Gnomo"
+      "es": "Gnomo",
+      "de": "Gnomisch",
+      "pt": "Gnômico",
+      "it": "Gnomesco"
     },
     "description": {
       "en": "Typical speakers: Gnomes.",
       "fr": "Locuteurs typiques : Gnomes.",
-      "es": "Hablantes típicos: Gnomos."
+      "es": "Hablantes típicos: Gnomos.",
+      "de": "Typische Sprecher: Gnome.",
+      "pt": "Falantes típicos: gnomos.",
+      "it": "Parlanti tipici: gnomi."
     },
     "tags": ["standard"],
     "data": {
@@ -100,12 +130,18 @@
     "label": {
       "en": "Goblin",
       "fr": "Gobelin",
-      "es": "Goblin"
+      "es": "Goblin",
+      "de": "Goblinisch",
+      "pt": "Goblin",
+      "it": "Goblin"
     },
     "description": {
       "en": "Typical speakers: Goblinoids.",
       "fr": "Locuteurs typiques : Gobelinoïdes.",
-      "es": "Hablantes típicos: Goblinoides."
+      "es": "Hablantes típicos: Goblinoides.",
+      "de": "Typische Sprecher: Goblinoide.",
+      "pt": "Falantes típicos: goblinoides.",
+      "it": "Parlanti tipici: goblinoidi."
     },
     "tags": ["standard"],
     "data": {
@@ -119,12 +155,18 @@
     "label": {
       "en": "Halfling",
       "fr": "Halfelin",
-      "es": "Mediano"
+      "es": "Mediano",
+      "de": "Halblingisch",
+      "pt": "Halfling",
+      "it": "Halfling"
     },
     "description": {
       "en": "Typical speakers: Halflings.",
       "fr": "Locuteurs typiques : Halfelins.",
-      "es": "Hablantes típicos: Medianos."
+      "es": "Hablantes típicos: Medianos.",
+      "de": "Typische Sprecher: Halblinge.",
+      "pt": "Falantes típicos: halflings.",
+      "it": "Parlanti tipici: halfling."
     },
     "tags": ["standard"],
     "data": {
@@ -138,12 +180,18 @@
     "label": {
       "en": "Orc",
       "fr": "Orc",
-      "es": "Orco"
+      "es": "Orco",
+      "de": "Orkisch",
+      "pt": "Orc",
+      "it": "Orchesco"
     },
     "description": {
       "en": "Typical speakers: Orcs.",
       "fr": "Locuteurs typiques : Orcs.",
-      "es": "Hablantes típicos: Orcos."
+      "es": "Hablantes típicos: Orcos.",
+      "de": "Typische Sprecher: Orks.",
+      "pt": "Falantes típicos: orcs.",
+      "it": "Parlanti tipici: orchi."
     },
     "tags": ["standard"],
     "data": {
@@ -157,12 +205,18 @@
     "label": {
       "en": "Abyssal",
       "fr": "Abyssal",
-      "es": "Abisal"
+      "es": "Abisal",
+      "de": "Abyssisch",
+      "pt": "Abissal",
+      "it": "Abissale"
     },
     "description": {
       "en": "Typical speakers: Demons.",
       "fr": "Locuteurs typiques : Démons.",
-      "es": "Hablantes típicos: Demonios."
+      "es": "Hablantes típicos: Demonios.",
+      "de": "Typische Sprecher: Dämonen.",
+      "pt": "Falantes típicos: demônios.",
+      "it": "Parlanti tipici: demoni."
     },
     "tags": ["exotic"],
     "data": {
@@ -176,12 +230,18 @@
     "label": {
       "en": "Celestial",
       "fr": "Céleste",
-      "es": "Celestial"
+      "es": "Celestial",
+      "de": "Celestisch",
+      "pt": "Celestial",
+      "it": "Celestiale"
     },
     "description": {
       "en": "Typical speakers: Celestials.",
       "fr": "Locuteurs typiques : Célestes.",
-      "es": "Hablantes típicos: Celestiales."
+      "es": "Hablantes típicos: Celestiales.",
+      "de": "Typische Sprecher: Celestische.",
+      "pt": "Falantes típicos: celestiais.",
+      "it": "Parlanti tipici: celestiali."
     },
     "tags": ["exotic"],
     "data": {
@@ -195,12 +255,18 @@
     "label": {
       "en": "Draconic",
       "fr": "Draconique",
-      "es": "Dracónico"
+      "es": "Dracónico",
+      "de": "Drakonisch",
+      "pt": "Dracônico",
+      "it": "Draconico"
     },
     "description": {
       "en": "Typical speakers: Dragons, dragonborn.",
       "fr": "Locuteurs typiques : Dragons, drakéides.",
-      "es": "Hablantes típicos: Dragones, dracónidos."
+      "es": "Hablantes típicos: Dragones, dracónidos.",
+      "de": "Typische Sprecher: Drachen, Drachenblütige.",
+      "pt": "Falantes típicos: dragões, draconatos.",
+      "it": "Parlanti tipici: draghi, dragonidi."
     },
     "tags": ["exotic"],
     "data": {
@@ -214,12 +280,18 @@
     "label": {
       "en": "Deep Speech",
       "fr": "Profond",
-      "es": "Habla profunda"
+      "es": "Habla profunda",
+      "de": "Tiefensprache",
+      "pt": "Dialeto Subterrâneo",
+      "it": "Gergo delle Profondità"
     },
     "description": {
       "en": "Typical speakers: Aboleths, cloakers.",
       "fr": "Locuteurs typiques : Aboleths, manteleurs.",
-      "es": "Hablantes típicos: Aboleths, capas."
+      "es": "Hablantes típicos: Aboleths, capas.",
+      "de": "Typische Sprecher: Abolethen, Mantler.",
+      "pt": "Falantes típicos: aboletes, mantos.",
+      "it": "Parlanti tipici: aboleth, ammantatori."
     },
     "tags": ["exotic"],
     "data": {
@@ -233,12 +305,18 @@
     "label": {
       "en": "Infernal",
       "fr": "Infernal",
-      "es": "Infernal"
+      "es": "Infernal",
+      "de": "Infernalisch",
+      "pt": "Infernal",
+      "it": "Infernale"
     },
     "description": {
       "en": "Typical speakers: Devils.",
       "fr": "Locuteurs typiques : Diables.",
-      "es": "Hablantes típicos: Diablos."
+      "es": "Hablantes típicos: Diablos.",
+      "de": "Typische Sprecher: Teufel.",
+      "pt": "Falantes típicos: diabos.",
+      "it": "Parlanti tipici: diavoli."
     },
     "tags": ["exotic"],
     "data": {
@@ -252,12 +330,18 @@
     "label": {
       "en": "Primordial",
       "fr": "Primordial",
-      "es": "Primordial"
+      "es": "Primordial",
+      "de": "Urtümlich",
+      "pt": "Primordial",
+      "it": "Primordiale"
     },
     "description": {
       "en": "Typical speakers: Elementals.",
       "fr": "Locuteurs typiques : Élémentaires.",
-      "es": "Hablantes típicos: Elementales."
+      "es": "Hablantes típicos: Elementales.",
+      "de": "Typische Sprecher: Elementare.",
+      "pt": "Falantes típicos: elementais.",
+      "it": "Parlanti tipici: elementali."
     },
     "tags": ["exotic"],
     "data": {
@@ -271,12 +355,18 @@
     "label": {
       "en": "Sylvan",
       "fr": "Sylvestre",
-      "es": "Silvano"
+      "es": "Silvano",
+      "de": "Sylvanisch",
+      "pt": "Silvestre",
+      "it": "Silvano"
     },
     "description": {
       "en": "Typical speakers: Fey creatures.",
       "fr": "Locuteurs typiques : Créatures féeriques.",
-      "es": "Hablantes típicos: Criaturas feéricas."
+      "es": "Hablantes típicos: Criaturas feéricas.",
+      "de": "Typische Sprecher: Feenwesen.",
+      "pt": "Falantes típicos: fadas.",
+      "it": "Parlanti tipici: folletti."
     },
     "tags": ["exotic"],
     "data": {
@@ -290,12 +380,18 @@
     "label": {
       "en": "Undercommon",
       "fr": "Commun des profondeurs",
-      "es": "Infracomún"
+      "es": "Infracomún",
+      "de": "Gemeinsprache des Unterreichs",
+      "pt": "Subcomum",
+      "it": "Sottocomune"
     },
     "description": {
       "en": "Typical speakers: Underdark traders.",
       "fr": "Locuteurs typiques : Marchands de l'Outreterre.",
-      "es": "Hablantes típicos: Comerciantes de la Infraoscuridad."
+      "es": "Hablantes típicos: Comerciantes de la Infraoscuridad.",
+      "de": "Typische Sprecher: Händler des Unterreichs.",
+      "pt": "Falantes típicos: comerciantes do Subterrâneo.",
+      "it": "Parlanti tipici: mercanti del Sottosuolo."
     },
     "tags": ["exotic"],
     "data": {
@@ -309,12 +405,18 @@
     "label": {
       "en": "Druidic",
       "fr": "Druidique",
-      "es": "Druídico"
+      "es": "Druídico",
+      "de": "Druidisch",
+      "pt": "Druídico",
+      "it": "Druidico"
     },
     "description": {
       "en": "Typical speakers: Druids.",
       "fr": "Locuteurs typiques : Druides.",
-      "es": "Hablantes típicos: Druidas."
+      "es": "Hablantes típicos: Druidas.",
+      "de": "Typische Sprecher: Druiden.",
+      "pt": "Falantes típicos: druidas.",
+      "it": "Parlanti tipici: druidi."
     },
     "tags": ["secret"],
     "data": {
@@ -328,12 +430,18 @@
     "label": {
       "en": "Thieves' Cant",
       "fr": "Argot des voleurs",
-      "es": "Jerga de ladrones"
+      "es": "Jerga de ladrones",
+      "de": "Diebessprache",
+      "pt": "Gíria de Ladrão",
+      "it": "Gergo Ladresco"
     },
     "description": {
       "en": "Typical speakers: Rogues.",
       "fr": "Locuteurs typiques : Roublards.",
-      "es": "Hablantes típicos: Pícaros."
+      "es": "Hablantes típicos: Pícaros.",
+      "de": "Typische Sprecher: Schurken.",
+      "pt": "Falantes típicos: ladinos.",
+      "it": "Parlanti tipici: ladri."
     },
     "tags": ["secret"],
     "data": {

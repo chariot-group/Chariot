@@ -91,7 +91,7 @@ export default function Footer() {
           ))}
         </nav>
         <nav
-          aria-label={{ fr: "Informations légales", en: "Legal information", es: "Información legal" }[locale]}
+          aria-label={common.legalLabel}
           className="flex flex-col gap-2">
           <Link
             href={`/${locale}/TOU`}

@@ -85,7 +85,7 @@ Create the release ticket:
   - Version type (MAJOR/MINOR/PATCH) with rationale
 - Checklist in the ticket body:
   - [ ] CHANGELOG.md updated
-  - [ ] Release note written in all locales (`fr`, `en`, `es`) — `services/web/client/src/data/release-notes/versions`
+  - [ ] Release note written in all locales (`fr`, `en`, `es`, `de`, `pt`, `it`) — `services/web/client/src/data/release-notes/versions`
   - [ ] `package.json` version bumped
   - [ ] Tests pass on integ
 - Labels: `release`
@@ -146,11 +146,11 @@ Edit CHANGELOG.md:
 ...
 ```
 
-Write the in-app release note in all supported locales (`fr`, `en`, `es`):
+Write the in-app release note in all supported locales (`fr`, `en`, `es`, `de`, `pt`, `it`):
 - Create the versioned file in `services/web/client/src/data/release-notes/` (e.g., `v1.3.0.ts`)
 - Fill the `translations` record for each locale with a `title` and `highlights` written in plain user-facing language (see FR-release-notes)
 - Bump `CURRENT_APP_VERSION` in `src/data/release-notes/index.ts` to match the new version
-- All three locales MUST be present — do not ship with a missing translation
+- Every supported locale MUST be present — do not ship with a missing translation
 
 Update version in code:
 ```json
@@ -486,7 +486,7 @@ Format: MAJOR.MINOR.PATCH (e.g., v2.3.1)
 ### E. Pre-release checklist
 - [ ] Tickets done/moved
 - [ ] Changelog updated
-- [ ] Release note written in all locales (`fr`, `en`, `es`) and `CURRENT_APP_VERSION` bumped
+- [ ] Release note written in all locales (`fr`, `en`, `es`, `de`, `pt`, `it`) and `CURRENT_APP_VERSION` bumped
 - [ ] Version bumped in `package.json`
 - [ ] Tests pass
 - [ ] No debug code

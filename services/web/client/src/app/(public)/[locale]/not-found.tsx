@@ -8,6 +8,9 @@ const COPY: Record<Locale, { title: string; text: string }> = {
   fr: { title: "Page introuvable", text: "Cette page n'existe pas ou a changé d'adresse." },
   en: { title: "Page not found", text: "This page does not exist or has moved." },
   es: { title: "Página no encontrada", text: "Esta página no existe o ha cambiado de dirección." },
+  de: { title: "Seite nicht gefunden", text: "Diese Seite existiert nicht oder ist umgezogen." },
+  pt: { title: "Página não encontrada", text: "Esta página não existe ou mudou de endereço." },
+  it: { title: "Pagina non trovata", text: "Questa pagina non esiste o ha cambiato indirizzo." },
 };
 
 async function resolveLocale(): Promise<Locale> {

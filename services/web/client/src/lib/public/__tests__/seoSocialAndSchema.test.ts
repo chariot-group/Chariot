@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { locales } from "@/i18n/request";
 import {
   getHomeFaqItems,
   getHomepageMetadata,
@@ -7,12 +8,14 @@ import {
   getLegalStructuredData,
   getLocaleSeo,
 } from "@/lib/public/seo";
+import deMessages from "@/../messages/de.json";
 import enMessages from "@/../messages/en.json";
 import esMessages from "@/../messages/es.json";
 import frMessages from "@/../messages/fr.json";
+import itMessages from "@/../messages/it.json";
+import ptMessages from "@/../messages/pt.json";
 import { SHOWCASE_ASSETS } from "@/constants/public/showcase-assets";
 
-const LOCALES = ["fr", "en", "es"] as const;
 const LEGAL_PAGES = ["tou", "tos", "privacyPolicy", "legalNotice"] as const;
 
 const softwareApplication = (locale: string) =>
@@ -20,7 +23,7 @@ const softwareApplication = (locale: string) =>
 
 describe("public social images and app structured data (FR-public-site — Indexing)", () => {
   it("nominal: the home app schema offers a free account and points to static app screenshots", () => {
-    for (const locale of LOCALES) {
+    for (const locale of locales) {
       const app = softwareApplication(locale);
       expect(app.offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "EUR" });
       expect(app.image).toBe(`https://chariot.tools${SHOWCASE_ASSETS.features.characterBuilder}`);
@@ -35,7 +38,7 @@ describe("public social images and app structured data (FR-public-site — Index
       openGraph: { images: [{ url: "https://chariot.tools/fr/opengraph-image-o1kegr?abc" }] },
       twitter: { images: [{ url: "https://chariot.tools/fr/twitter-image-o1kegr?def" }] },
     } as unknown as Parameters<typeof getLegalMetadata>[3];
-    for (const locale of LOCALES) {
+    for (const locale of locales) {
       const home = getHomepageMetadata(locale);
       expect(home.openGraph).not.toHaveProperty("images");
       expect(home.twitter).not.toHaveProperty("images");
@@ -50,14 +53,14 @@ describe("public social images and app structured data (FR-public-site — Index
   });
 
   it("guard: no structured data points to the unhashed social card route, which serves the app's HTML", () => {
-    for (const locale of [...LOCALES, "xx"]) {
+    for (const locale of [...locales, "xx"]) {
       expect(JSON.stringify(getHomepageStructuredData(locale))).not.toMatch(/opengraph-image|twitter-image/);
     }
   });
 
   it("nominal: the home FAQPage carries the visible FAQ texts of each locale, in order", () => {
-    const visible = { fr: frMessages, en: enMessages, es: esMessages };
-    for (const locale of LOCALES) {
+    const visible = { fr: frMessages, en: enMessages, es: esMessages, de: deMessages, pt: ptMessages, it: itMessages };
+    for (const locale of locales) {
       const faq = visible[locale].public.faq as Record<string, string>;
       const page = getHomepageStructuredData(locale).find((node) => node["@type"] === "FAQPage") as {
         mainEntity: { name: string; acceptedAnswer: { text: string } }[];
@@ -80,7 +83,7 @@ describe("public social images and app structured data (FR-public-site — Index
   });
 
   it("guard: legal pages give the same short description in their meta tag and their WebPage schema", () => {
-    for (const locale of LOCALES) {
+    for (const locale of locales) {
       for (const page of LEGAL_PAGES) {
         const meta = getLegalMetadata(locale, page, `/${page}`);
         const webPage = getLegalStructuredData(locale, page, `/${page}`).find((node) => node["@type"] === "WebPage");

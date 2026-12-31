@@ -6,11 +6,7 @@ import { locales, type Locale } from "@/i18n/request";
 import { cn } from "@/lib/utils";
 
 /** Message keys of the language names, flag included (`ProfilePage.languages.*`). */
-const LOCALE_LABEL_KEYS: Record<Locale, "languages.fr" | "languages.en" | "languages.es"> = {
-  fr: "languages.fr",
-  en: "languages.en",
-  es: "languages.es",
-};
+const localeLabelKey = <L extends Locale>(locale: L) => `languages.${locale}` as const;
 
 export interface LocaleSelectProps {
   value: Locale;
@@ -46,14 +42,14 @@ export default function LocaleSelect({
         id={id}
         className={cn("shrink-0", className)}
         aria-label={ariaLabel}>
-        <SelectValue>{t(LOCALE_LABEL_KEYS[value])}</SelectValue>
+        <SelectValue>{t(localeLabelKey(value))}</SelectValue>
       </SelectTrigger>
       <SelectContent position="popper">
         {locales.map((locale) => (
           <SelectItem
             key={locale}
             value={locale}>
-            {t(LOCALE_LABEL_KEYS[locale])}
+            {t(localeLabelKey(locale))}
           </SelectItem>
         ))}
       </SelectContent>

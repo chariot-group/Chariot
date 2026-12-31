@@ -1,8 +1,6 @@
 import { registerDecorator, ValidationOptions } from 'class-validator';
-import {
-  REQUIRED_LOCALE,
-  SUPPORTED_LOCALES,
-} from '@/resources/ruleset/constants/ruleset.constant';
+import { SUPPORTED_LOCALES } from '@/common/constants/locale.constant';
+import { REQUIRED_LOCALE } from '@/resources/ruleset/constants/ruleset.constant';
 import { analyzeJsonLogic } from '@/resources/ruleset/validation/json-logic.validator';
 
 /** Returns the reasons a translated label is invalid (empty when valid). */
@@ -27,7 +25,7 @@ export function translatedLabelErrors(value: unknown): string[] {
   return errors;
 }
 
-/** `{ en, fr?, es? }` — `en` required, unknown locales rejected. */
+/** `{ en, fr?, es?, de?, pt?, it? }` — `en` required, unknown locales rejected. */
 export function IsTranslatedLabel(options?: ValidationOptions) {
   return (object: object, propertyName: string) => {
     registerDecorator({
