@@ -572,6 +572,75 @@ export class SessionGateway implements OnGatewayInit, OnGatewayConnection, OnGat
         }
     }
 
+    /** FR-tracker-concentration (Linked States) — relays the state a player gives with their spell; the GM client applies it. */
+    @SubscribeMessage('session:player-concentration-states')
+    async handlePlayerConcentrationStates(
+        @ConnectedSocket() client: AuthenticatedSocket,
+        @MessageBody()
+        data: {
+            sessionId: string;
+            characterId: string;
+            concentrationId: string;
+            targetRowIds: string[];
+            removedRowIds?: string[];
+            state: { kind: 'condition'; condition: string } | { kind: 'customEffect'; name: string };
+        },
+    ) {
+        try {
+            const session: SessionWithParticipants = this.extractSession(await this.sessionService.findOne(data.sessionId));
+            const me = session.participants.find((p) => p.userId === client.user.keycloakId);
+            if (!me) {
+                client.emit('session:error', { message: 'Not a session participant' });
+                return;
+            }
+            if (me.status === 'gameMaster') {
+                client.emit('session:error', { message: 'Game master cannot submit player concentration states' });
+                return;
+            }
+            if (!data.characterId || me.characterId !== data.characterId) {
+                client.emit('session:error', { message: 'Player can only submit concentration for their own character' });
+                return;
+            }
+
+            const isText = (value: unknown, maxLength: number): value is string =>
+                typeof value === 'string' && value.trim().length > 0 && value.length <= maxLength;
+            const { concentrationId, targetRowIds, removedRowIds = [], state } = data;
+            const areRowIds = (value: unknown): value is string[] =>
+                Array.isArray(value) && value.length <= 200 && value.every((rowId) => isText(rowId, 200));
+            const validState =
+                state?.kind === 'condition' && isText(state.condition, 40)
+                    ? { kind: state.kind, condition: state.condition }
+                    : state?.kind === 'customEffect' && isText(state.name, 40)
+                      ? { kind: state.kind, name: state.name.trim() }
+                      : null;
+            const validTargets =
+                areRowIds(targetRowIds) &&
+                areRowIds(removedRowIds) &&
+                targetRowIds.length + removedRowIds.length > 0;
+            if (!validState || !validTargets || !isText(concentrationId, 200)) {
+                client.emit('session:error', { message: 'Invalid concentration states payload' });
+                return;
+            }
+
+            client.to(session.id).emit('session:player-concentration-states', {
+                userId: client.user.keycloakId,
+                characterId: data.characterId,
+                concentrationId,
+                targetRowIds,
+                removedRowIds,
+                state: validState,
+            });
+            this.logger.debug(
+                `${client.user.username} submitted concentration states in session ${session.id}`,
+                this.SERVICE_NAME,
+            );
+            // Acknowledges the relay: without it, the player client reports that the state was not sent.
+            return { ok: true };
+        } catch (error: any) {
+            this.emitSessionError(client, `Failed to submit player concentration states: ${error.message}`, error);
+        }
+    }
+
     @SubscribeMessage('session:close')
     async handleCloseSession(
         @ConnectedSocket() client: AuthenticatedSocket,

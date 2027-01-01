@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   registerConcentrationUpdateApplier,
+  submitPlayerConcentrationStates,
   submitTrackerConcentrationUpdate,
 } from "@/lib/sessionConcentrationBridge";
 import { getPooledSessionSocket } from "@/lib/sessionSocketPool";
@@ -72,5 +73,38 @@ describe("FR-tracker-concentration — sessionConcentrationBridge", () => {
     });
 
     expect(emit).not.toHaveBeenCalled();
+  });
+
+  describe("states given by a player's spell", () => {
+    const payload = {
+      characterId: "char-869",
+      concentrationId: "c1",
+      targetRowIds: ["g1:david"],
+      state: { kind: "customEffect" as const, name: "Bless" },
+    };
+    const mockSocket = (connected: boolean, emitWithAck = vi.fn()) => {
+      vi.mocked(getPooledSessionSocket).mockReturnValue({ connected, timeout: () => ({ emitWithAck }) } as never);
+      return emitWithAck;
+    };
+
+    it("nominal: succeeds once the gateway acknowledges the relay", async () => {
+      const emitWithAck = mockSocket(true, vi.fn().mockResolvedValue({ ok: true }));
+      await expect(submitPlayerConcentrationStates("ABC123", payload)).resolves.toBe(true);
+      expect(emitWithAck).toHaveBeenCalledWith("session:player-concentration-states", {
+        sessionId: "ABC123",
+        ...payload,
+      });
+    });
+
+    it("failure: reports a gateway that rejects or does not know the event", async () => {
+      mockSocket(true, vi.fn().mockRejectedValue(new Error("operation has timed out")));
+      await expect(submitPlayerConcentrationStates("ABC123", payload)).resolves.toBe(false);
+    });
+
+    it("failure: reports a lost connection without sending", async () => {
+      const emitWithAck = mockSocket(false);
+      await expect(submitPlayerConcentrationStates("ABC123", payload)).resolves.toBe(false);
+      expect(emitWithAck).not.toHaveBeenCalled();
+    });
   });
 });

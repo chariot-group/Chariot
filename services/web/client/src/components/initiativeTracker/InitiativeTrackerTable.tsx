@@ -34,8 +34,13 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import type { ActiveInitiativeTrackerCondition } from "@/components/initiativeTracker/types";
-import type { ConditionSelectCustomEffectsProps } from "@/components/initiativeTracker/ConditionSelect";
+import type {
+  ConditionSelectStateLinkProps,
+  ConditionSelectCustomEffectsProps,
+} from "@/components/initiativeTracker/ConditionSelect";
+import type { StateLink } from "@/components/initiativeTracker/stateLinks";
 import {
+  listStateSources,
   characterName,
   initiativeTotalFromRoll,
   isInitiativeMissing,
@@ -70,10 +75,13 @@ export type InitiativeTrackerTableProps = {
     row: InitiativeTrackerRow,
     condition: ActiveInitiativeTrackerCondition,
     duration?: InitiativeTrackerConditionDuration,
+    link?: StateLink,
   ) => void;
   onRemoveCondition?: (row: InitiativeTrackerRow, condition: ActiveInitiativeTrackerCondition) => void;
   onClearConditions?: (row: InitiativeTrackerRow) => void;
   customEffects?: ConditionSelectCustomEffectsProps;
+  onSetStateLink?: ConditionSelectStateLinkProps["onSetLink"];
+  onAddConcentrationStates?: (row: InitiativeTrackerRow) => void;
   onHitPointsClick?: (row: InitiativeTrackerRow) => void;
   battleStarted?: boolean;
   currentRound?: number;
@@ -257,6 +265,8 @@ export function InitiativeTrackerTable({
   onRemoveCondition,
   onClearConditions,
   customEffects,
+  onSetStateLink,
+  onAddConcentrationStates,
   onHitPointsClick,
   battleStarted = false,
   currentRound = 1,
@@ -286,6 +296,7 @@ export function InitiativeTrackerTable({
   const [expandedRowIds, setExpandedRowIds] = React.useState<Set<string>>(() => new Set());
 
   const [frozenOrder, setFrozenOrder] = React.useState<string[] | null>(null);
+  const stateSources = React.useMemo(() => (isPlayerView ? [] : listStateSources(rows)), [isPlayerView, rows]);
   const displayRows = React.useMemo(
     () => (frozenOrder && !initiativeLocked ? orderRowsByFrozenIds(rows, frozenOrder) : rows),
     [rows, frozenOrder, initiativeLocked],
@@ -746,6 +757,9 @@ export function InitiativeTrackerTable({
               onRemoveCondition={isPlayerView ? undefined : onRemoveCondition}
               onClearConditions={isPlayerView ? undefined : onClearConditions}
               customEffects={isPlayerView ? undefined : customEffects}
+              stateSources={stateSources}
+              onAddConcentrationStates={onAddConcentrationStates}
+              onSetStateLink={isPlayerView ? undefined : onSetStateLink}
               onHitPointsClick={isPlayerView ? undefined : onHitPointsClick}
               battleStarted={battleStarted}
               currentRound={currentRound}

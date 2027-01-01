@@ -498,6 +498,25 @@
         "saveDialogDescription": "{name} sta mantenendo «{spell}» e ha appena subito {damage} danni.",
         "saveDialogReminder": "Serve un tiro salvezza su Costituzione (CD {dc}) per mantenere la concentrazione."
       },
+      "stateLink": {
+        "source": "Causato da",
+        "noSource": "Nessun partecipante",
+        "whileConcentrating": "Finché {source} si concentra su «{spell}»",
+        "targets": "Applica a",
+        "confirm": "Collega",
+        "link": "Collega «{state}» a un partecipante",
+        "unlink": "Scollega «{state}» dalla sua causa",
+        "causedBy": "Causato da {source}",
+        "causedByConcentration": "Causato da {source} (concentrazione: {spell})",
+        "askTitle": "Aggiungere una condizione con «{spell}»?",
+        "askDescription": "La condizione terminerà se {source} perde la concentrazione o scende a 0 PF.",
+        "chooseState": "Scegli una condizione",
+        "skip": "Non aggiungere condizioni",
+        "addToTargets": "Aggiungi una condizione ad altri",
+        "sendFailed": "Impossibile inviare la condizione. Controlla la connessione e riprova.",
+        "update": "Aggiorna",
+        "endsConcentration": "Nessuno avrà più questa condizione: la concentrazione di {source} terminerà."
+      },
       "visibilityDialog": {
         "title": "Visibilità per i giocatori",
         "showToPlayers": "Mostra questa riga ai giocatori",

@@ -30,9 +30,20 @@ import {
   type InitiativeTrackerCustomEffectEntry,
   type TrackerCustomEffectDefinition,
 } from "@/components/initiativeTracker/customEffects";
+import {
+  captureLinkedConcentrations,
+  isLinkMaintained,
+  normalizeStateLinkFields,
+  reconcileStateLinks,
+  type StateLink,
+  type StateLinkFields,
+  type TrackerStateRef,
+} from "@/components/initiativeTracker/stateLinks";
 
 /** FR-tracker-concentration — sort actif suivi sur la ligne tracker (non persisté fiche). */
 export interface TrackerConcentration {
+  /** Identifies this concentration: kept on rename, renewed when the spell is replaced (linked states). */
+  id?: string;
   spellName: string;
   spellLevel?: number;
   className?: string;
@@ -77,7 +88,7 @@ export interface InitiativeTrackerConditionDuration {
   unit: InitiativeTrackerConditionDurationUnit;
 }
 
-export interface InitiativeTrackerConditionEntry {
+export interface InitiativeTrackerConditionEntry extends StateLinkFields {
   condition: Exclude<InitiativeTrackerCondition, "none">;
   duration?: InitiativeTrackerConditionDuration;
   /** Temps restant en secondes de jeu (minimum 6 s). */
@@ -98,22 +109,24 @@ export function normalizeInitiativeTrackerConditionEntry(entry: unknown): Initia
     return null;
   }
 
+  const base = { condition: candidate.condition, ...normalizeStateLinkFields(candidate) };
+
   if (!candidate.duration) {
-    return { condition: candidate.condition };
+    return base;
   }
 
   const { amount, unit } = candidate.duration;
   if (unit === "untilCombatEnd") {
-    return { condition: candidate.condition, duration: { amount: 1, unit } };
+    return { ...base, duration: { amount: 1, unit } };
   }
 
   if (!Number.isFinite(amount) || amount <= 0) {
-    return { condition: candidate.condition };
+    return base;
   }
 
   const duration = { amount, unit };
   return {
-    condition: candidate.condition,
+    ...base,
     duration,
     remainingSeconds: durationToRemainingSeconds(duration),
   };
@@ -438,8 +451,10 @@ const removeTrackerRowsById = (state: CurrentSessionState, rowIdList: string[]) 
 
   const beforeLength = state.initiativeTrackerRows.length;
   const removedActiveTurn = state.activeTurnRowId != null && rowIds.has(state.activeTurnRowId);
+  const linkedConcentrations = captureLinkedConcentrations(state.initiativeTrackerRows);
   state.initiativeTrackerRows = state.initiativeTrackerRows.filter((row) => !rowIds.has(row.id));
   if (state.initiativeTrackerRows.length === beforeLength) return;
+  reconcileStateLinks(state.initiativeTrackerRows, linkedConcentrations);
 
   state.turnsWithActions = purgeTurnKeysForRows(state.turnsWithActions, rowIds);
 
@@ -476,10 +491,12 @@ const markActiveTurnWithActions = (state: CurrentSessionState) => {
 };
 
 const tickAllInitiativeTrackerConditions = (state: CurrentSessionState, deltaSeconds: number) => {
+  const linkedConcentrations = captureLinkedConcentrations(state.initiativeTrackerRows);
   for (const row of state.initiativeTrackerRows) {
     row.conditions = tickConditionEntries(row.conditions ?? [], deltaSeconds);
     row.customEffects = tickConditionEntries(row.customEffects ?? [], deltaSeconds);
   }
+  reconcileStateLinks(state.initiativeTrackerRows, linkedConcentrations);
 };
 
 const clearUntilCombatEndConditions = (state: CurrentSessionState) => {
@@ -671,6 +688,7 @@ const sessionSlice = createSlice({
     ) => {
       const row = state.initiativeTrackerRows.find((item) => item.id === action.payload.id);
       if (!row) return;
+      const linkedConcentrations = captureLinkedConcentrations(state.initiativeTrackerRows);
       const previousHpSnapshot = {
         hitPoints: row.hitPoints,
         tempHitPoints: row.tempHitPoints,
@@ -694,12 +712,99 @@ const sessionSlice = createSlice({
       } else {
         clearConcentrationIfIncapacitated(row);
       }
+      reconcileStateLinks(state.initiativeTrackerRows, linkedConcentrations);
       const normalized = applyPlayerRowVisibilityRules(row);
       row.visible = normalized.visible;
       row.playerFieldVisibility = normalized.playerFieldVisibility;
       if (state.battleStarted) {
         markActiveTurnWithActions(state);
       }
+    },
+    /**
+     * FR-tracker-concentration (Linked States) — applies one state to several rows in a single update,
+     * replacing the instance a row may already carry. A link whose source is gone is not kept.
+     */
+    applyTrackerState: (
+      state,
+      action: PayloadAction<
+        {
+          rowIds: string[];
+          /** Rows losing this state in the same update, only when it is tied to the same concentration. */
+          removeFromRowIds?: string[];
+        } & (
+          | { condition: InitiativeTrackerConditionEntry }
+          | { customEffect: InitiativeTrackerCustomEffectEntry }
+        )
+      >,
+    ) => {
+      const { payload } = action;
+      const rowIds = new Set(payload.rowIds);
+      const removedRowIds = new Set(payload.removeFromRowIds);
+      const { link: payloadLink } = "condition" in payload ? payload.condition : payload.customEffect;
+      const hasSameLink = ({ link }: StateLinkFields) =>
+        link?.kind === "concentration" &&
+        payloadLink?.kind === "concentration" &&
+        link.sourceRowId === payloadLink.sourceRowId &&
+        link.concentrationId === payloadLink.concentrationId;
+      const keepLink = <T extends StateLinkFields>(entry: T): T => {
+        const { link } = entry;
+        if (!link) return entry;
+        const source = state.initiativeTrackerRows.find((item) => item.id === link.sourceRowId);
+        return state.battleStarted && isLinkMaintained(link, source) ? entry : { ...entry, link: undefined };
+      };
+      const linkedConcentrations = captureLinkedConcentrations(state.initiativeTrackerRows);
+      for (const row of state.initiativeTrackerRows) {
+        if (!rowIds.has(row.id)) {
+          if (!removedRowIds.has(row.id)) continue;
+          if ("condition" in payload) {
+            const { condition } = payload.condition;
+            row.conditions = (row.conditions ?? []).filter((item) => item.condition !== condition || !hasSameLink(item));
+          } else {
+            const { effectId } = payload.customEffect;
+            row.customEffects = (row.customEffects ?? []).filter(
+              (item) => item.effectId !== effectId || !hasSameLink(item),
+            );
+          }
+          continue;
+        }
+        if ("condition" in payload) {
+          const entry = keepLink(payload.condition);
+          row.conditions = [...(row.conditions ?? []).filter((item) => item.condition !== entry.condition), entry];
+        } else {
+          const entry = keepLink(payload.customEffect);
+          row.customEffects = [...(row.customEffects ?? []).filter((item) => item.effectId !== entry.effectId), entry];
+        }
+      }
+      reconcileStateLinks(state.initiativeTrackerRows, linkedConcentrations);
+      if (state.battleStarted) {
+        markActiveTurnWithActions(state);
+      }
+    },
+    /**
+     * FR-tracker-concentration (Linked States) — links or unlinks a state already on a row.
+     * Unlinking ends neither the state nor the concentration.
+     */
+    setTrackerStateLink: (
+      state,
+      action: PayloadAction<{ rowId: string; state: TrackerStateRef; link: StateLink | null }>,
+    ) => {
+      if (!state.battleStarted) return;
+      const { rowId, state: target, link } = action.payload;
+      const row = state.initiativeTrackerRows.find((item) => item.id === rowId);
+      const entry =
+        target.kind === "condition"
+          ? row?.conditions?.find((item) => item.condition === target.key)
+          : row?.customEffects?.find((item) => item.effectId === target.key);
+      if (!entry) return;
+
+      if (link) {
+        const source = state.initiativeTrackerRows.find((item) => item.id === link.sourceRowId);
+        if (!isLinkMaintained(link, source)) return;
+        entry.link = link;
+      } else {
+        delete entry.link;
+      }
+      markActiveTurnWithActions(state);
     },
     updateInitiativeTrackerRowsBulk: (
       state,
@@ -714,6 +819,7 @@ const sessionSlice = createSlice({
       const rowIds = new Set(action.payload.ids);
       if (rowIds.size === 0) return;
 
+      const linkedConcentrations = captureLinkedConcentrations(state.initiativeTrackerRows);
       let changed = false;
       for (const row of state.initiativeTrackerRows) {
         if (!rowIds.has(row.id)) continue;
@@ -736,6 +842,7 @@ const sessionSlice = createSlice({
         row.playerFieldVisibility = normalized.playerFieldVisibility;
         changed = true;
       }
+      reconcileStateLinks(state.initiativeTrackerRows, linkedConcentrations);
 
       if (changed && state.battleStarted) {
         markActiveTurnWithActions(state);
@@ -887,6 +994,8 @@ export const {
   removeInitiativeTrackerGroups,
   updateInitiativeTrackerRow,
   updateInitiativeTrackerRowsBulk,
+  applyTrackerState,
+  setTrackerStateLink,
   resetInitiativeTracker,
   startBattle,
   endBattle,

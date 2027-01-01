@@ -498,6 +498,25 @@
         "saveDialogDescription": "{name} está mantendo “{spell}” e acabou de sofrer {damage} de dano.",
         "saveDialogReminder": "É necessário um teste de resistência de Constituição (CD {dc}) para manter a concentração."
       },
+      "stateLink": {
+        "source": "Causado por",
+        "noSource": "Nenhum participante",
+        "whileConcentrating": "Enquanto {source} se concentrar em “{spell}”",
+        "targets": "Aplicar a",
+        "confirm": "Vincular",
+        "link": "Vincular “{state}” a um participante",
+        "unlink": "Desvincular “{state}” da sua causa",
+        "causedBy": "Causado por {source}",
+        "causedByConcentration": "Causado por {source} (concentração: {spell})",
+        "askTitle": "Adicionar uma condição com “{spell}”?",
+        "askDescription": "A condição terminará se {source} perder a concentração ou cair a 0 PV.",
+        "chooseState": "Escolher uma condição",
+        "skip": "Não adicionar condição",
+        "addToTargets": "Adicionar uma condição a outros",
+        "sendFailed": "Não foi possível enviar a condição. Verifica a tua ligação e tenta novamente.",
+        "update": "Atualizar",
+        "endsConcentration": "Ninguém mais terá esta condição: a concentração de {source} terminará."
+      },
       "visibilityDialog": {
         "title": "Visibilidade para os jogadores",
         "showToPlayers": "Mostrar esta linha aos jogadores",

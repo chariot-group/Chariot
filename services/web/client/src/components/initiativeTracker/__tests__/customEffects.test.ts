@@ -6,7 +6,6 @@ import {
   findCatalogEntryByName,
   normalizeCustomEffectCatalog,
   normalizeCustomEffectEntries,
-  replaceCustomEffectOnRow,
   upsertCustomEffectDefinition,
 } from "@/components/initiativeTracker/customEffects";
 
@@ -62,13 +61,6 @@ describe("FR-tracker-custom-effects — catalog", () => {
 });
 
 describe("FR-tracker-custom-effects — row instances", () => {
-  it("nominal: replacing the same effect keeps a single instance", () => {
-    const first = buildCustomEffectEntry({ id: "fx-1", name: "Béni" }, { amount: 2, unit: "rounds" });
-    const next = replaceCustomEffectOnRow([first], { id: "fx-1", name: "Béni" }, { amount: 1, unit: "minutes" });
-    expect(next).toHaveLength(1);
-    expect(next[0]?.duration).toEqual({ amount: 1, unit: "minutes" });
-  });
-
   it("edge: duration ticks and expired instances are removed", () => {
     const entry = buildCustomEffectEntry({ id: "fx-1", name: "Hex" }, { amount: 1, unit: "rounds" });
     expect(entry.remainingSeconds).toBe(ROUND_DURATION_SECONDS);

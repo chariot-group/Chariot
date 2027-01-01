@@ -498,6 +498,25 @@
         "saveDialogDescription": "{name} maintient « {spell} » et vient de subir {damage} dégâts.",
         "saveDialogReminder": "Un jet de sauvegarde de Constitution (DC {dc}) est requis pour conserver la concentration."
       },
+      "stateLink": {
+        "source": "Causé par",
+        "noSource": "Aucun participant",
+        "whileConcentrating": "Tant que {source} se concentre sur « {spell} »",
+        "targets": "Appliquer à",
+        "confirm": "Lier",
+        "link": "Lier « {state} » à un participant",
+        "unlink": "Délier « {state} » de sa cause",
+        "causedBy": "Causé par {source}",
+        "causedByConcentration": "Causé par {source} (concentration : {spell})",
+        "askTitle": "Ajouter un état avec « {spell} » ?",
+        "askDescription": "L'état disparaîtra si {source} perd sa concentration ou tombe à 0 PV.",
+        "chooseState": "Choisir un état",
+        "skip": "Ne pas ajouter d'état",
+        "addToTargets": "Ajouter un état à d'autres",
+        "sendFailed": "L'état n'a pas pu être envoyé. Vérifie ta connexion et réessaie.",
+        "update": "Mettre à jour",
+        "endsConcentration": "Plus personne n'aura cet état : la concentration de {source} prendra fin."
+      },
       "visibilityDialog": {
         "title": "Visibilité joueurs",
         "showToPlayers": "Afficher cette ligne aux joueurs",

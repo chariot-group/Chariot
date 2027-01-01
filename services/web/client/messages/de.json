@@ -498,6 +498,25 @@
         "saveDialogDescription": "{name} hält „{spell}“ aufrecht und hat gerade {damage} Schaden erlitten.",
         "saveDialogReminder": "Ein Konstitutionsrettungswurf (SG {dc}) ist nötig, um die Konzentration zu halten."
       },
+      "stateLink": {
+        "source": "Verursacht durch",
+        "noSource": "Kein Teilnehmer",
+        "whileConcentrating": "Solange {source} sich auf „{spell}“ konzentriert",
+        "targets": "Anwenden auf",
+        "confirm": "Verknüpfen",
+        "link": "„{state}“ mit einem Teilnehmer verknüpfen",
+        "unlink": "Verknüpfung von „{state}“ mit der Ursache aufheben",
+        "causedBy": "Verursacht durch {source}",
+        "causedByConcentration": "Verursacht durch {source} (Konzentration: {spell})",
+        "askTitle": "Zustand mit „{spell}“ hinzufügen?",
+        "askDescription": "Der Zustand endet, wenn {source} die Konzentration verliert oder auf 0 TP fällt.",
+        "chooseState": "Zustand wählen",
+        "skip": "Keinen Zustand hinzufügen",
+        "addToTargets": "Anderen einen Zustand geben",
+        "sendFailed": "Der Zustand konnte nicht gesendet werden. Prüfe deine Verbindung und versuche es erneut.",
+        "update": "Aktualisieren",
+        "endsConcentration": "Niemand hat dann noch diesen Zustand: Die Konzentration von {source} endet."
+      },
       "visibilityDialog": {
         "title": "Sichtbarkeit für Spieler",
         "showToPlayers": "Diese Zeile den Spielern anzeigen",

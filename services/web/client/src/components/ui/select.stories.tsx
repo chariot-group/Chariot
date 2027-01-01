@@ -3,6 +3,8 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { Ruler } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { FieldError } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -102,6 +104,26 @@ function GroupedSelect() {
   );
 }
 
+/** In a dialog the list always opens below its field, whatever the requested `position`. */
+function DialogSelect() {
+  const t = useTranslations("storybook");
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="secondary">{t("theme")}</Button>
+      </DialogTrigger>
+      <DialogContent
+        className="sm:max-w-md"
+        aria-describedby={undefined}>
+        <DialogHeader>
+          <DialogTitle>{t("theme")}</DialogTitle>
+        </DialogHeader>
+        <GroupedSelect />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 /**
  * Closed list of choices, as in Profile preferences: `Label` above, full-width trigger. Use `SearchableSelect` for long lists and `ComboboxInput` when free text is allowed.
  */
@@ -115,6 +137,7 @@ export const Placeholder: Story = { render: () => <ThemeSelect empty /> };
 export const Disabled: Story = { render: () => <ThemeSelect disabled /> };
 export const InlineWithIcon: Story = { render: () => <InlineSelect /> };
 export const SmallWithGroup: Story = { render: () => <GroupedSelect /> };
+export const InDialog: Story = { render: () => <DialogSelect /> };
 export const Invalid: Story = { render: () => (
     <ThemeSelect
       empty

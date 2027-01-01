@@ -25,6 +25,7 @@ import {
   buildTrackerConcentration,
   listConcentrationSpellsFromCharacter,
 } from "@/components/initiativeTracker/concentration.utils";
+import { createTrackerId } from "@/components/initiativeTracker/trackerId";
 import { cn } from "@/lib/utils";
 import type { InitiativeTrackerRow, TrackerConcentration } from "@/store/slices/sessionSlice";
 import CharacterService from "@/services/CharacterService";
@@ -124,6 +125,7 @@ export function ConcentrationSpellDialog({
     onSetConcentration(
       buildTrackerConcentration({
         ...input,
+        id: createTrackerId("concentration"),
         sinceRound: currentRound,
       }),
     );
@@ -142,6 +144,7 @@ export function ConcentrationSpellDialog({
     closeDialog();
     onSetConcentration(
       buildTrackerConcentration({
+        id: row.concentration?.id,
         spellName,
         spellLevel: row.concentration?.spellLevel,
         className: row.concentration?.className,

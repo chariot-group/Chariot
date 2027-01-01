@@ -1880,7 +1880,7 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - Pinch-to-zoom MUST stay available (no `maximum-scale` / `user-scalable=no` in the viewport)
 - Pull to refresh: on a touch device, pulling down the main content while it is scrolled to the top reloads the page, with a visual cue that follows the finger and a threshold before release; below the threshold, releasing does nothing
   - It is disabled while a character form is in edit mode, while a dialog, sheet or menu is open, and inside the sidebar
-- A select opened by a tap MUST NOT pick the option under the finger at the end of that same tap: the list opens below its field (`popper`) on touch devices
+- A select opened by a tap MUST NOT pick the option under the finger at the end of that same tap: the list opens below its field (`popper`) on touch devices, and on every device inside a dialog
 
 ### Shared visual conventions (#1709)
 
@@ -4633,6 +4633,24 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - The row badge MUST show a compact generic concentration label (`badgeLabel` / `badgeShort` i18n keys) with the maintained spell name available via tooltip/detail (`badgeDetail`); while a pending check exists, a compact CON-save indicator (e.g. `CON DC {dc}`) with warning styling; activating the badge MUST reopen the save reminder when applicable.
 - Chariot MUST NOT roll dice or enforce save outcomes automatically.
 
+**Linked States (state ↔ source combatant)**:
+
+- A state (standard condition or custom effect instance, FR-tracker-custom-effects) MAY have one **source**: the combatant causing it, the carrier itself included. The source is tracker-only and MUST NOT be persisted on the character sheet.
+- A link is of one of two kinds:
+  - **combatant link** (e.g. grappled by A): the state lasts as long as the source is up;
+  - **concentration link** (e.g. invisible through A's spell): the state also depends on the source's current concentration.
+- Only the GM MAY create or remove a link, while combat is started, except for the **Player answer** below. Linking is optional: states without a source keep their current behavior.
+- **From the carrier**: the form that adds a state to a row applies it to that row only, with an optional "caused by" combatant (every combatant above 0 HP). When the chosen source is concentrating, the form MUST offer to tie the state to that spell, enabled by default; otherwise the option is not shown.
+- **From the spell**: when the GM, or a player for their own character, sets or replaces a concentration, on the tracker or by casting from a character sheet, the client MUST then ask whether the spell gives a state: one state (standard, existing custom effect, or a new one named after the spell by default) and the combatants receiving it. Once a state is chosen, the combatants who already have it from this concentration MUST be checked, the others unchecked; unchecking one takes the state back from them. Any change can be saved, unchecking the last combatant included; when that ends the concentration (last linked state), the question MUST say so before saving. The question can be skipped and is not asked when the spell is only renamed. It MUST stay available from the concentrating row (GM: its States menu; player: a button on their own row).
+- **Player answer**: a player's choice is sent to the GM client, which applies it without confirmation; the player client MUST NOT change states locally. The gateway MUST reject the GM, another character than the player's own and malformed payloads. The GM client MUST ignore an answer whose concentration is no longer current and MUST only apply it to combatants visible to players. Combatants are listed to the player under the name they can already read, and the GM's custom effect catalog is not disclosed: only the effects already given by their current spell are listed. For combatants whose states are hidden from players, the boxes rely on what the player answered since the page was loaded, without disclosing anything. The gateway MUST acknowledge the relay; without acknowledgement (connection lost, rejection, outdated gateway) the player MUST be told and keep their input.
+- The source of a state already on a row can be set or removed from the same menu. Removing it MUST keep the state and the concentration.
+- **Source → states**: every state caused by a combatant MUST be removed from all rows in the same update when that combatant becomes `unconscious` or `dead`, or leaves the tracker. States with a concentration link MUST also be removed when that concentration ends for any reason (cleared, **Lost**, replaced). Renaming the maintained spell MUST keep the links.
+- **States → concentration**: when a state with a concentration link ends for any reason (removed, all states cleared, duration expired, carrier removed from the tracker), the concentration MUST end if it was its last linked state, and MUST continue otherwise. The end of a state with a combatant link MUST NOT affect its source.
+- Re-adding a state already present on a row replaces it, link included; the replaced link MUST be handled as an ended state unless the new entry is linked to the same concentration.
+- Propagation MUST be computed by the GM client only and broadcast in a single battle snapshot; player-originated concentration changes trigger it once received by the GM. Reconnecting or late-joining players MUST converge on the GM snapshot.
+- Every control of the States menu, link controls included, MUST be reachable with the keyboard (`Tab` / `Shift+Tab`).
+- A linked state badge MUST expose its source (and the spell for a concentration link) in its help (text, not color alone). In the player view, the source MUST be stripped from the snapshot when its row or name is hidden from players, and the spell when its concentration is hidden; the state itself keeps its own visibility.
+
 **Synchronization**:
 
 - Concentration changes MUST propagate through the existing battle snapshot WebSocket flow (`session:battle-state-updated`).
@@ -4650,12 +4668,22 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Nominal: set/replace/clear concentration on GM row; player sets own row during started combat.
 - Edge: auto-clear on unconscious/dead; hidden concentration stripped from player snapshot.
 - Edge: HP decrease with active concentration creates pending check with correct DC.
+- Linked states — nominal: ending the concentration removes its linked states on every target; removing the last linked state ends the concentration.
+- Linked states — edge: removing one of several linked states keeps the concentration; replacing the spell removes the previous links, renaming keeps them; removing the caster or a target from the tracker, an expired duration and an unconscious caster all propagate.
+- Linked states — edge: a player reconnecting after the concentration ended receives neither the concentration nor its linked states.
+- Linked states — nominal: a state caused by A is removed when A drops to 0 HP or leaves the tracker; the question asked after a concentration spell applies a state to several combatants at once.
+- Linked states — edge: removing a state with a combatant link leaves its source (and its concentration) untouched; such a state survives the end of its source's concentration.
+- Linked states — guard: unlinked states are never removed by a concentration ending; link details of a hidden caster are absent from the player snapshot; a player can only create one through the question asked after their own spell.
+- Linked states — player: nominal, the answer is applied by the GM client; edge, an answer about a replaced concentration is ignored; guard, hidden combatants and other characters are refused.
 - Failure: player cannot update another character's concentration; gateway rejects invalid payload.
 
 **References**:
 
 - `services/web/client/src/store/slices/sessionSlice.ts`
 - `services/web/client/src/components/initiativeTracker/`
+- `services/web/client/src/components/initiativeTracker/stateLinks.ts`
+- `services/web/client/src/components/initiativeTracker/ConcentrationStatesDialog.tsx`
+- `services/web/client/src/components/initiativeTracker/concentrationStates.ts`
 - `services/web/client/src/lib/sessionConcentrationBridge.ts`
 - `services/web/client/src/hooks/useSessionBattleSync.ts`
 - `services/session/api/src/resources/session/session.gateway.ts`
