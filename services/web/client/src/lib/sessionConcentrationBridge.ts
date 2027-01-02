@@ -1,3 +1,4 @@
+import type { PlayerConcentrationStatesPayload } from "@/components/initiativeTracker/concentrationStates";
 import type {
   PendingConcentrationCheck,
   TrackerConcentration,
@@ -39,4 +40,26 @@ export function submitTrackerConcentrationUpdate(
     concentration: payload.concentration,
     pendingConcentrationCheck: payload.pendingConcentrationCheck ?? null,
   });
+}
+
+const STATES_ACK_TIMEOUT_MS = 5000;
+
+/**
+ * Sends the state a player gives with their concentration spell to the GM client.
+ * False when disconnected, or when the gateway did not acknowledge the relay (rejected or unknown event).
+ */
+export async function submitPlayerConcentrationStates(
+  sessionCode: string,
+  payload: PlayerConcentrationStatesPayload,
+): Promise<boolean> {
+  const socket = getPooledSessionSocket();
+  if (!socket?.connected) return false;
+  try {
+    await socket
+      .timeout(STATES_ACK_TIMEOUT_MS)
+      .emitWithAck("session:player-concentration-states", { sessionId: sessionCode, ...payload });
+    return true;
+  } catch {
+    return false;
+  }
 }

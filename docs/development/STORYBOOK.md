@@ -17,7 +17,7 @@ Open <http://localhost:6006>. Node 22.12+ (or 24+) is recommended by Storybook; 
 ## Toolbar
 
 - **Theme**: Dark (default) / Light. Same mechanism as the app (`data-theme` on `<html>`), same `globals.css` tokens.
-- **Locale**: Français (default) / English / Español, from the app's `messages/{fr,en,es}.json` and `.storybook/messages/`.
+- **Locale**: Français (default) / English / Español / Deutsch / Português / Italiano, from the app's `messages/{locale}.json` and `.storybook/messages/`.
 - **Accessibility panel** (addon a11y): audits each story. Violations are informative (`a11y.test: "todo"`) and tracked in a follow-up ticket, not blocking.
 
 ## Configuration
@@ -37,7 +37,7 @@ Put `component.stories.tsx` next to the component (imports with `@/`, no relativ
 - **One page per visual component.** A thin preset wrapper (`DamageTypeInput`, `StoredUnitNumberInput`) is a variant on its component's page.
 - **Always in a folder.** Titles are `UI/{folder}/{Component}`: `Foundations` (colors, typography), `Actions` (buttons), `Forms` (inputs), `Overlays` (modals, menus, tooltips), `Display` (content and loading), `Layout` (page structure), `Templates` (whole screen patterns). A new page is also linked from the introduction (`.storybook/introduction-needs.ts`).
 - **No dead or escaping controls.** Buttons that close an overlay in the app close it in the story (`DialogClose`, `SheetClose`). Never `href="#"`: the preview frame opens links in the whole Storybook window.
-- **No hardcoded text.** Use `useTranslations("storybook")` and add the key to `.storybook/messages/{fr,en,es}.json`.
+- **No hardcoded text.** Use `useTranslations("storybook")` and add the key to `.storybook/messages/{locale}.json`.
 - **Unique identifiers.** A docs page renders a story twice: build every `id`, `htmlFor` and radio `name` with `React.useId()`.
 - **Phone layout.** When a screen changes on a phone, add a `Mobile` story (`globals: { viewport: { value: "mobile1" } }`).
 - Show the states that exist: placeholder, filled, disabled, invalid, long content.

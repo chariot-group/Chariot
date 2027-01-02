@@ -2,6 +2,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 import mongoose from 'mongoose';
 import { ApiProperty } from '@nestjs/swagger';
+import { SUPPORTED_LOCALES } from '@/common/constants/locale.constant';
 import { History } from '@/resources/user/schemas/sub/history.schema';
 
 export type UserDocument = User & Document;
@@ -40,10 +41,14 @@ export class User {
   @ApiProperty({
     example: 'fr',
     description: 'User preferred UI locale',
-    enum: ['fr', 'en', 'es'],
+    enum: SUPPORTED_LOCALES,
     required: false,
   })
-  @Prop({ type: String, enum: ['fr', 'en', 'es'], required: false })
+  @Prop({
+    type: String,
+    enum: SUPPORTED_LOCALES,
+    required: false,
+  })
   preferredLocale?: string;
 
   @ApiProperty({

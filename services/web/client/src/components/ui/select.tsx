@@ -19,14 +19,15 @@ type SelectPosition = React.ComponentProps<typeof SelectPrimitive.Content>["posi
 
 /**
  * "item-aligned" lays the list over its field, the selected option under the finger: on a touch device the end of the
- * opening tap then picks that option. Touch devices and non-portalled lists use "popper" (list below the field).
+ * opening tap then picks that option. In a dialog, whose centering transform shifts fixed elements, the list lands
+ * beside the field. Touch devices, dialogs and non-portalled lists use "popper" (list below the field).
  * @see FR-frontend-design (Touch devices)
  */
 export function resolveSelectPosition(
   position: SelectPosition,
-  { portalled, isTouch }: { portalled: boolean; isTouch: boolean },
+  { portalled, isTouch, inDialog }: { portalled: boolean; isTouch: boolean; inDialog: boolean },
 ) {
-  return portalled && !isTouch ? position : "popper";
+  return portalled && !isTouch && !inDialog ? position : "popper";
 }
 
 function Select({ ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) {
@@ -144,7 +145,11 @@ function SelectContent({
 }) {
   const dialogPortalContainer = useDialogPortalContainer();
   const isTouch = useIsTouchDevice();
-  const resolvedPosition = resolveSelectPosition(position, { portalled, isTouch });
+  const resolvedPosition = resolveSelectPosition(position, {
+    portalled,
+    isTouch,
+    inDialog: dialogPortalContainer !== null,
+  });
   const [viewportElement, setViewportElement] = React.useState<HTMLDivElement | null>(null);
   const overflow = useScrollOverflow(scrollButtons === "overlay" ? viewportElement : null);
 

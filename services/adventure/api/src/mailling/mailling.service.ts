@@ -6,6 +6,20 @@ import {
 import * as nodemailer from 'nodemailer';
 import * as fs from 'fs/promises';
 import * as path from 'path';
+import type { SupportedLocale } from '@/common/constants/locale.constant';
+
+/** Subject and template of the OTP mail in each language; English for any other one. */
+const OTP_MAILS: Record<
+  SupportedLocale,
+  { subject: string; template: string }
+> = {
+  fr: { subject: 'Votre code OTP', template: 'otpFr' },
+  en: { subject: 'Your OTP code', template: 'otpEn' },
+  es: { subject: 'Su código OTP', template: 'otpEs' },
+  de: { subject: 'Dein OTP-Code', template: 'otpDe' },
+  pt: { subject: 'Seu código OTP', template: 'otpPt' },
+  it: { subject: 'Il tuo codice OTP', template: 'otpIt' },
+};
 
 @Injectable()
 export class MaillingService {
@@ -24,37 +38,18 @@ export class MaillingService {
         },
       });
 
-      let infos: { subjetct: string; template: string } = null;
-      switch (local) {
-        case 'fr':
-          infos = {
-            subjetct: 'Votre code OTP',
-            template: 'otpFr',
-          };
-          break;
-        case 'es':
-          infos = {
-            subjetct: 'Su código OTP',
-            template: 'otpEs',
-          };
-          break;
-        default:
-          infos = {
-            subjetct: 'Your OTP code',
-            template: 'otpEn',
-          };
-          break;
-      }
+      const { subject, template } =
+        OTP_MAILS[local as SupportedLocale] ?? OTP_MAILS.en;
 
       const html = await fs.readFile(
-        path.resolve(`src/mailling/templates/otp/${infos.template}.html`),
+        path.resolve(`src/mailling/templates/otp/${template}.html`),
         'utf8',
       );
 
       await transporter.sendMail({
         to: email,
         from: `"No Reply" <${process.env.RECEIVER_EMAIL}>`,
-        subject: infos.subjetct,
+        subject,
         html: html
           .replaceAll('{{username}}', username)
           .replaceAll('{{otp}}', otp.toString()),

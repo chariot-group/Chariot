@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   CurrentVersionBadge,
   formatReleaseDate,
+  ReleaseNoteContent,
   ReleaseNotesViewer,
   resolveSelectedNote,
   VersionSelect,
@@ -84,6 +85,20 @@ describe("ReleaseNotesModal version navigation", () => {
 
 describe("ReleaseNotesViewer", () => {
   const labels = { versionsNav: "Versions", versionSelect: "Choose a version", latest: "Current" };
+
+  it("edge: a note written before a language was added is shown in English", () => {
+    const older = ALL_RELEASE_NOTES.find((note) => !note.translations.de)!;
+    const render = (locale: "de" | "en") =>
+      renderToStaticMarkup(
+        <ReleaseNoteContent
+          note={older}
+          locale={locale}
+          versionPicker={null}
+        />,
+      );
+    expect(older).toBeDefined();
+    expect(render("de")).toContain(renderToStaticMarkup(<>{older.translations.en.title}</>));
+  });
 
   it("nominal: starts on the initial version, under the requested heading level", () => {
     const selected = ALL_RELEASE_NOTES[1];

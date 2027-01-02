@@ -5,12 +5,18 @@
     "label": {
       "en": "Dwarf",
       "fr": "Nain",
-      "es": "Enano"
+      "es": "Enano",
+      "de": "Zwerg",
+      "pt": "Anão",
+      "it": "Nano"
     },
     "description": {
       "en": "Stout folk of mountain halls and deep mines, dwarves are tireless workers, loyal to their clan and hard to bring down.",
       "fr": "Peuple robuste des halls montagnards et des mines profondes, les nains sont des travailleurs infatigables, fidèles à leur clan et difficiles à abattre.",
-      "es": "Pueblo robusto de salones montañosos y minas profundas, los enanos son trabajadores incansables, leales a su clan y difíciles de derribar."
+      "es": "Pueblo robusto de salones montañosos y minas profundas, los enanos son trabajadores incansables, leales a su clan y difíciles de derribar.",
+      "de": "Zwerge sind ein stämmiges Volk aus Berghallen und tiefen Minen: unermüdliche Arbeiter, treu zu ihrem Klan und schwer umzuwerfen.",
+      "pt": "Povo robusto dos salões das montanhas e das minas profundas, os anões são trabalhadores incansáveis, leais ao clã e difíceis de derrubar.",
+      "it": "Popolo robusto delle sale montane e delle miniere profonde, i nani sono lavoratori instancabili, fedeli al loro clan e duri da abbattere."
     },
     "tags": [],
     "data": {
@@ -68,12 +74,18 @@
         "label": {
           "en": "Subrace",
           "fr": "Sous-race",
-          "es": "Subraza"
+          "es": "Subraza",
+          "de": "Untervolk",
+          "pt": "Sub-raça",
+          "it": "Sottorazza"
         },
         "description": {
           "en": "A variant of your race, with its own traits and ability bonuses.",
           "fr": "Une variante de ta race, avec ses propres traits et bonus de caractéristiques.",
-          "es": "Una variante de tu raza, con sus propios rasgos y bonificadores de característica."
+          "es": "Una variante de tu raza, con sus propios rasgos y bonificadores de característica.",
+          "de": "Eine Variante deines Volks mit eigenen Merkmalen und Attributsboni.",
+          "pt": "Uma variante da sua raça, com traços e bônus de atributo próprios.",
+          "it": "Una variante della tua razza, con tratti e bonus di caratteristica propri."
         },
         "from": {
           "type": "subrace",
@@ -87,12 +99,18 @@
         "label": {
           "en": "Tools",
           "fr": "Outils",
-          "es": "Herramientas"
+          "es": "Herramientas",
+          "de": "Werkzeuge",
+          "pt": "Ferramentas",
+          "it": "Strumenti"
         },
         "description": {
           "en": "You are proficient with these tools: add your proficiency bonus to checks made with them.",
           "fr": "Tu maîtrises ces outils : tu ajoutes ton bonus de maîtrise aux tests faits avec eux.",
-          "es": "Eres competente con estas herramientas: sumas tu bonificador de competencia a las pruebas con ellas."
+          "es": "Eres competente con estas herramientas: sumas tu bonificador de competencia a las pruebas con ellas.",
+          "de": "Du bist im Umgang mit diesen Werkzeugen geübt: Addiere deinen Übungsbonus zu Würfen damit.",
+          "pt": "Você tem proficiência com estas ferramentas: some seu bônus de proficiência aos testes feitos com elas.",
+          "it": "Hai competenza in questi strumenti: aggiungi il bonus di competenza alle prove effettuate con essi."
         },
         "from": {
           "type": "tool",
@@ -115,13 +133,19 @@
     "label": {
       "en": "Hill dwarf",
       "fr": "Nain des collines",
-      "es": "Enano de las colinas"
+      "es": "Enano de las colinas",
+      "de": "Hügelzwerg",
+      "pt": "Anão da colina",
+      "it": "Nano delle colline"
     },
     "parentKey": "dwarf",
     "description": {
       "en": "Hill dwarves have keen senses, deep intuition and remarkable resilience.",
       "fr": "Les nains des collines ont des sens aiguisés, une profonde intuition et une résistance remarquable.",
-      "es": "Los enanos de las colinas tienen sentidos agudos, una gran intuición y una resistencia notable."
+      "es": "Los enanos de las colinas tienen sentidos agudos, una gran intuición y una resistencia notable.",
+      "de": "Hügelzwerge haben scharfe Sinne, tiefe Intuition und bemerkenswerte Zähigkeit.",
+      "pt": "Os anões da colina têm sentidos aguçados, intuição profunda e resiliência notável.",
+      "it": "I nani delle colline hanno sensi acuti, profondo intuito e notevole resistenza."
     },
     "tags": [],
     "data": {},
@@ -145,13 +169,19 @@
     "label": {
       "en": "Mountain dwarf",
       "fr": "Nain des montagnes",
-      "es": "Enano de las montañas"
+      "es": "Enano de las montañas",
+      "de": "Gebirgszwerg",
+      "pt": "Anão da montanha",
+      "it": "Nano delle montagne"
     },
     "parentKey": "dwarf",
     "description": {
       "en": "Strong and hardy, mountain dwarves are used to a rugged life in difficult terrain.",
       "fr": "Forts et endurcis, les nains des montagnes sont habitués à une vie rude en terrain difficile.",
-      "es": "Fuertes y resistentes, los enanos de las montañas están acostumbrados a una vida dura en terreno difícil."
+      "es": "Fuertes y resistentes, los enanos de las montañas están acostumbrados a una vida dura en terreno difícil.",
+      "de": "Gebirgszwerge sind stark und zäh und an ein raues Leben in schwierigem Gelände gewöhnt.",
+      "pt": "Fortes e resistentes, os anões da montanha estão acostumados a uma vida dura em terreno difícil.",
+      "it": "Forti e tenaci, i nani delle montagne sono abituati a una vita dura su terreni impervi."
     },
     "tags": [],
     "data": {},
@@ -175,12 +205,18 @@
     "label": {
       "en": "Elf",
       "fr": "Elfe",
-      "es": "Elfo"
+      "es": "Elfo",
+      "de": "Elf",
+      "pt": "Elfo",
+      "it": "Elfo"
     },
     "description": {
       "en": "Graceful and long-lived, elves live in harmony with nature and magic, in forests, starry towers or the depths of the Underdark.",
       "fr": "Gracieux et d'une grande longévité, les elfes vivent en harmonie avec la nature et la magie, dans les forêts, des tours étoilées ou les profondeurs de l'Outreterre.",
-      "es": "Gráciles y longevos, los elfos viven en armonía con la naturaleza y la magia, en bosques, torres estrelladas o las profundidades de la Infraoscuridad."
+      "es": "Gráciles y longevos, los elfos viven en armonía con la naturaleza y la magia, en bosques, torres estrelladas o las profundidades de la Infraoscuridad.",
+      "de": "Anmutig und langlebig leben Elfen im Einklang mit Natur und Magie, in Wäldern, sternenhellen Türmen oder den Tiefen des Unterreichs.",
+      "pt": "Graciosos e longevos, os elfos vivem em harmonia com a natureza e a magia, em florestas, torres estreladas ou nas profundezas do Subterrâneo.",
+      "it": "Aggraziati e longevi, gli elfi vivono in armonia con la natura e la magia, nelle foreste, in torri stellate o nelle profondità del Sottosuolo."
     },
     "tags": [],
     "data": {
@@ -233,12 +269,18 @@
         "label": {
           "en": "Subrace",
           "fr": "Sous-race",
-          "es": "Subraza"
+          "es": "Subraza",
+          "de": "Untervolk",
+          "pt": "Sub-raça",
+          "it": "Sottorazza"
         },
         "description": {
           "en": "A variant of your race, with its own traits and ability bonuses.",
           "fr": "Une variante de ta race, avec ses propres traits et bonus de caractéristiques.",
-          "es": "Una variante de tu raza, con sus propios rasgos y bonificadores de característica."
+          "es": "Una variante de tu raza, con sus propios rasgos y bonificadores de característica.",
+          "de": "Eine Variante deines Volks mit eigenen Merkmalen und Attributsboni.",
+          "pt": "Uma variante da sua raça, com traços e bônus de atributo próprios.",
+          "it": "Una variante della tua razza, con tratti e bonus di caratteristica propri."
         },
         "from": {
           "type": "subrace",
@@ -254,13 +296,19 @@
     "label": {
       "en": "High elf",
       "fr": "Haut-elfe",
-      "es": "Alto elfo"
+      "es": "Alto elfo",
+      "de": "Hochelf",
+      "pt": "Alto elfo",
+      "it": "Elfo alto"
     },
     "parentKey": "elf",
     "description": {
       "en": "High elves have a keen mind and a mastery of at least the basics of magic.",
       "fr": "Les hauts-elfes ont l'esprit vif et maîtrisent au moins les rudiments de la magie.",
-      "es": "Los altos elfos tienen una mente aguda y dominan al menos los rudimentos de la magia."
+      "es": "Los altos elfos tienen una mente aguda y dominan al menos los rudimentos de la magia.",
+      "de": "Hochelfen haben einen scharfen Verstand und beherrschen zumindest die Grundlagen der Magie.",
+      "pt": "Os altos elfos têm mente aguçada e dominam ao menos o básico da magia.",
+      "it": "Gli elfi alti hanno una mente acuta e padroneggiano almeno le basi della magia."
     },
     "tags": [],
     "data": {},
@@ -292,12 +340,18 @@
         "label": {
           "en": "Languages",
           "fr": "Langues",
-          "es": "Idiomas"
+          "es": "Idiomas",
+          "de": "Sprachen",
+          "pt": "Idiomas",
+          "it": "Linguaggi"
         },
         "description": {
           "en": "You can speak, read and write these languages.",
           "fr": "Tu sais parler, lire et écrire ces langues.",
-          "es": "Puedes hablar, leer y escribir estos idiomas."
+          "es": "Puedes hablar, leer y escribir estos idiomas.",
+          "de": "Du kannst diese Sprachen sprechen, lesen und schreiben.",
+          "pt": "Você sabe falar, ler e escrever estes idiomas.",
+          "it": "Sai parlare, leggere e scrivere questi linguaggi."
         },
         "from": {
           "type": "language",
@@ -337,13 +391,19 @@
     "label": {
       "en": "Wood elf",
       "fr": "Elfe des bois",
-      "es": "Elfo de los bosques"
+      "es": "Elfo de los bosques",
+      "de": "Waldelf",
+      "pt": "Elfo da floresta",
+      "it": "Elfo dei boschi"
     },
     "parentKey": "elf",
     "description": {
       "en": "Wood elves are swift and stealthy, at home in the deep forests.",
       "fr": "Les elfes des bois sont rapides et discrets, chez eux au cœur des forêts profondes.",
-      "es": "Los elfos de los bosques son rápidos y sigilosos, y se sienten en casa en los bosques profundos."
+      "es": "Los elfos de los bosques son rápidos y sigilosos, y se sienten en casa en los bosques profundos.",
+      "de": "Waldelfen sind flink und heimlich und in den tiefen Wäldern zu Hause.",
+      "pt": "Os elfos da floresta são rápidos e furtivos, à vontade nas matas profundas.",
+      "it": "Gli elfi dei boschi sono rapidi e furtivi, a loro agio nelle foreste profonde."
     },
     "tags": [],
     "data": {},
@@ -372,13 +432,19 @@
     "label": {
       "en": "Drow (dark elf)",
       "fr": "Drow (elfe noir)",
-      "es": "Drow (elfo oscuro)"
+      "es": "Drow (elfo oscuro)",
+      "de": "Drow (Dunkelelf)",
+      "pt": "Drow (elfo negro)",
+      "it": "Drow (elfo oscuro)"
     },
     "parentKey": "elf",
     "description": {
       "en": "Descendants of elves banished to the Underdark, drow see in deep darkness and wield innate magic, but suffer in sunlight.",
       "fr": "Descendants d'elfes bannis dans l'Outreterre, les drows voient dans les ténèbres profondes et possèdent une magie innée, mais souffrent à la lumière du soleil.",
-      "es": "Descendientes de elfos desterrados a la Infraoscuridad, los drow ven en la oscuridad profunda y poseen magia innata, pero sufren bajo la luz del sol."
+      "es": "Descendientes de elfos desterrados a la Infraoscuridad, los drow ven en la oscuridad profunda y poseen magia innata, pero sufren bajo la luz del sol.",
+      "de": "Drow sind Nachfahren von Elfen, die ins Unterreich verbannt wurden; sie sehen in tiefer Dunkelheit und besitzen angeborene Magie, leiden aber im Sonnenlicht.",
+      "pt": "Descendentes de elfos banidos para o Subterrâneo, os drow enxergam na escuridão profunda e usam magia inata, mas sofrem sob a luz do sol.",
+      "it": "Discendenti di elfi esiliati nel Sottosuolo, i drow vedono nell'oscurità profonda e possiedono una magia innata, ma soffrono alla luce del sole."
     },
     "tags": [],
     "data": {},
@@ -440,12 +506,18 @@
     "label": {
       "en": "Halfling",
       "fr": "Halfelin",
-      "es": "Mediano"
+      "es": "Mediano",
+      "de": "Halblingisch",
+      "pt": "Halfling",
+      "it": "Halfling"
     },
     "description": {
       "en": "Small, cheerful and surprisingly brave, halflings value home comforts but rarely refuse an adventure.",
       "fr": "Petits, joyeux et étonnamment courageux, les halfelins apprécient le confort du foyer mais refusent rarement une aventure.",
-      "es": "Pequeños, alegres y sorprendentemente valientes, los medianos aprecian las comodidades del hogar pero rara vez rechazan una aventura."
+      "es": "Pequeños, alegres y sorprendentemente valientes, los medianos aprecian las comodidades del hogar pero rara vez rechazan una aventura.",
+      "de": "Klein, fröhlich und überraschend mutig: Halblinge schätzen die Annehmlichkeiten des Heims, schlagen aber selten ein Abenteuer aus.",
+      "pt": "Pequenos, alegres e surpreendentemente corajosos, os halflings valorizam o conforto do lar, mas raramente recusam uma aventura.",
+      "it": "Piccoli, allegri e sorprendentemente coraggiosi, gli halfling amano le comodità di casa ma di rado rifiutano un'avventura."
     },
     "tags": [],
     "data": {
@@ -483,12 +555,18 @@
         "label": {
           "en": "Subrace",
           "fr": "Sous-race",
-          "es": "Subraza"
+          "es": "Subraza",
+          "de": "Untervolk",
+          "pt": "Sub-raça",
+          "it": "Sottorazza"
         },
         "description": {
           "en": "A variant of your race, with its own traits and ability bonuses.",
           "fr": "Une variante de ta race, avec ses propres traits et bonus de caractéristiques.",
-          "es": "Una variante de tu raza, con sus propios rasgos y bonificadores de característica."
+          "es": "Una variante de tu raza, con sus propios rasgos y bonificadores de característica.",
+          "de": "Eine Variante deines Volks mit eigenen Merkmalen und Attributsboni.",
+          "pt": "Uma variante da sua raça, com traços e bônus de atributo próprios.",
+          "it": "Una variante della tua razza, con tratti e bonus di caratteristica propri."
         },
         "from": {
           "type": "subrace",
@@ -504,13 +582,19 @@
     "label": {
       "en": "Lightfoot halfling",
       "fr": "Halfelin pied-léger",
-      "es": "Mediano piesligeros"
+      "es": "Mediano piesligeros",
+      "de": "Leichtfuß-Halbling",
+      "pt": "Halfling pés-leves",
+      "it": "Halfling piedelesto"
     },
     "parentKey": "halfling",
     "description": {
       "en": "Lightfoot halflings are discreet and affable travellers who easily slip out of sight.",
       "fr": "Les halfelins pieds-légers sont des voyageurs discrets et affables qui disparaissent facilement à la vue.",
-      "es": "Los medianos piesligeros son viajeros discretos y afables que se ocultan con facilidad."
+      "es": "Los medianos piesligeros son viajeros discretos y afables que se ocultan con facilidad.",
+      "de": "Leichtfuß-Halblinge sind unauffällige und umgängliche Reisende, die sich leicht den Blicken entziehen.",
+      "pt": "Os halflings pés-leves são viajantes discretos e afáveis que somem de vista com facilidade.",
+      "it": "Gli halfling piedelesto sono viaggiatori discreti e affabili che si sottraggono facilmente alla vista."
     },
     "tags": [],
     "data": {},
@@ -529,13 +613,19 @@
     "label": {
       "en": "Stout halfling",
       "fr": "Halfelin robuste",
-      "es": "Mediano fornido"
+      "es": "Mediano fornido",
+      "de": "Robuster Halbling",
+      "pt": "Halfling robusto",
+      "it": "Halfling tozzo"
     },
     "parentKey": "halfling",
     "description": {
       "en": "Stout halflings are hardier than other halflings and resist poison.",
       "fr": "Les halfelins robustes sont plus endurants que les autres halfelins et résistent au poison.",
-      "es": "Los medianos fornidos son más resistentes que otros medianos y resisten el veneno."
+      "es": "Los medianos fornidos son más resistentes que otros medianos y resisten el veneno.",
+      "de": "Robuste Halblinge sind zäher als andere Halblinge und widerstehen Gift.",
+      "pt": "Os halflings robustos são mais resistentes que os outros halflings e resistem a veneno.",
+      "it": "Gli halfling tozzi sono più resistenti degli altri halfling e resistono al veleno."
     },
     "tags": [],
     "data": {},
@@ -559,12 +649,18 @@
     "label": {
       "en": "Human",
       "fr": "Humain",
-      "es": "Humano"
+      "es": "Humano",
+      "de": "Mensch",
+      "pt": "Humano",
+      "it": "Umano"
     },
     "description": {
       "en": "Ambitious, adaptable and short-lived, humans are found everywhere and excel in every path.",
       "fr": "Ambitieux, adaptables et à la vie brève, les humains sont présents partout et excellent dans toutes les voies.",
-      "es": "Ambiciosos, adaptables y de vida breve, los humanos están en todas partes y destacan en cualquier camino."
+      "es": "Ambiciosos, adaptables y de vida breve, los humanos están en todas partes y destacan en cualquier camino.",
+      "de": "Ehrgeizig, anpassungsfähig und kurzlebig: Menschen gibt es überall, und sie glänzen auf jedem Weg.",
+      "pt": "Ambiciosos, adaptáveis e de vida curta, os humanos estão em toda parte e se destacam em qualquer caminho.",
+      "it": "Ambiziosi, adattabili e dalla vita breve, gli umani si trovano ovunque ed eccellono in ogni cammino."
     },
     "tags": [],
     "data": {
@@ -597,12 +693,18 @@
         "label": {
           "en": "Subrace",
           "fr": "Sous-race",
-          "es": "Subraza"
+          "es": "Subraza",
+          "de": "Untervolk",
+          "pt": "Sub-raça",
+          "it": "Sottorazza"
         },
         "description": {
           "en": "A variant of your race, with its own traits and ability bonuses.",
           "fr": "Une variante de ta race, avec ses propres traits et bonus de caractéristiques.",
-          "es": "Una variante de tu raza, con sus propios rasgos y bonificadores de característica."
+          "es": "Una variante de tu raza, con sus propios rasgos y bonificadores de característica.",
+          "de": "Eine Variante deines Volks mit eigenen Merkmalen und Attributsboni.",
+          "pt": "Uma variante da sua raça, com traços e bônus de atributo próprios.",
+          "it": "Una variante della tua razza, con tratti e bonus di caratteristica propri."
         },
         "from": {
           "type": "subrace",
@@ -616,12 +718,18 @@
         "label": {
           "en": "Languages",
           "fr": "Langues",
-          "es": "Idiomas"
+          "es": "Idiomas",
+          "de": "Sprachen",
+          "pt": "Idiomas",
+          "it": "Linguaggi"
         },
         "description": {
           "en": "You can speak, read and write these languages.",
           "fr": "Tu sais parler, lire et écrire ces langues.",
-          "es": "Puedes hablar, leer y escribir estos idiomas."
+          "es": "Puedes hablar, leer y escribir estos idiomas.",
+          "de": "Du kannst diese Sprachen sprechen, lesen und schreiben.",
+          "pt": "Você sabe falar, ler e escrever estes idiomas.",
+          "it": "Sai parlare, leggere e scrivere questi linguaggi."
         },
         "from": {
           "type": "language",
@@ -661,13 +769,19 @@
     "label": {
       "en": "Human (standard)",
       "fr": "Humain (standard)",
-      "es": "Humano (estándar)"
+      "es": "Humano (estándar)",
+      "de": "Mensch (Standard)",
+      "pt": "Humano (padrão)",
+      "it": "Umano (standard)"
     },
     "parentKey": "human",
     "description": {
       "en": "Increase each of your six ability scores by 1.",
       "fr": "Augmente chacune de tes six caractéristiques de 1.",
-      "es": "Aumenta en 1 cada una de tus seis puntuaciones de característica."
+      "es": "Aumenta en 1 cada una de tus seis puntuaciones de característica.",
+      "de": "Erhöhe jeden deiner sechs Attributswerte um 1.",
+      "pt": "Aumente em 1 cada um dos seus seis valores de atributo.",
+      "it": "Aumenta di 1 ognuno dei tuoi sei punteggi di caratteristica."
     },
     "tags": [],
     "data": {},
@@ -711,13 +825,19 @@
     "label": {
       "en": "Human (variant)",
       "fr": "Humain (variante)",
-      "es": "Humano (variante)"
+      "es": "Humano (variante)",
+      "de": "Mensch (Variante)",
+      "pt": "Humano (variante)",
+      "it": "Umano (variante)"
     },
     "parentKey": "human",
     "description": {
       "en": "Instead of increasing every ability, increase two abilities of your choice by 1, gain proficiency in one skill and gain one feat.",
       "fr": "Au lieu d'augmenter toutes tes caractéristiques, augmente deux caractéristiques de ton choix de 1, obtiens la maîtrise d'une compétence et un don.",
-      "es": "En lugar de aumentar todas las características, aumenta en 1 dos características a tu elección, obtén competencia en una habilidad y una dote."
+      "es": "En lugar de aumentar todas las características, aumenta en 1 dos características a tu elección, obtén competencia en una habilidad y una dote.",
+      "de": "Statt alle Attribute zu erhöhen, erhöhe zwei Attribute deiner Wahl um 1 und erhalte Übung in einer Fertigkeit sowie ein Talent.",
+      "pt": "Em vez de aumentar todos os atributos, aumente dois à sua escolha em 1, ganhe proficiência em uma perícia e um talento.",
+      "it": "Invece di aumentare tutte le caratteristiche, aumentane due a tua scelta di 1, ottieni competenza in un'abilità e un talento."
     },
     "tags": [],
     "data": {},
@@ -729,12 +849,18 @@
         "label": {
           "en": "Ability score (+1)",
           "fr": "Caractéristique (+1)",
-          "es": "Característica (+1)"
+          "es": "Característica (+1)",
+          "de": "Attributswert (+1)",
+          "pt": "Valor de atributo (+1)",
+          "it": "Punteggio di caratteristica (+1)"
         },
         "description": {
           "en": "The chosen ability score increases.",
           "fr": "La caractéristique choisie augmente.",
-          "es": "La característica elegida aumenta."
+          "es": "La característica elegida aumenta.",
+          "de": "Der gewählte Attributswert steigt.",
+          "pt": "O valor de atributo escolhido aumenta.",
+          "it": "Il punteggio di caratteristica scelto aumenta."
         },
         "from": {
           "type": "ability",
@@ -762,12 +888,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -807,12 +939,18 @@
         "label": {
           "en": "Feat",
           "fr": "Don",
-          "es": "Dote"
+          "es": "Dote",
+          "de": "Talent",
+          "pt": "Talento",
+          "it": "Talento"
         },
         "description": {
           "en": "A special talent that gives you new capabilities.",
           "fr": "Un talent particulier qui te donne de nouvelles capacités.",
-          "es": "Un talento especial que te da nuevas capacidades."
+          "es": "Un talento especial que te da nuevas capacidades.",
+          "de": "Ein besonderes Talent, das dir neue Möglichkeiten eröffnet.",
+          "pt": "Um talento especial que lhe dá novas capacidades.",
+          "it": "Un talento speciale che ti offre nuove capacità."
         },
         "from": {
           "type": "feat"
@@ -827,12 +965,18 @@
     "label": {
       "en": "Dragonborn",
       "fr": "Drakéide",
-      "es": "Dracónido"
+      "es": "Dracónido",
+      "de": "Drachenblütiger",
+      "pt": "Draconato",
+      "it": "Dragonide"
     },
     "description": {
       "en": "Proud humanoids with draconic blood, dragonborn breathe destructive energy and resist the element of their ancestors.",
       "fr": "Humanoïdes fiers au sang de dragon, les drakéides soufflent une énergie destructrice et résistent à l'élément de leurs ancêtres.",
-      "es": "Humanoides orgullosos con sangre de dragón, los dracónidos exhalan energía destructiva y resisten el elemento de sus ancestros."
+      "es": "Humanoides orgullosos con sangre de dragón, los dracónidos exhalan energía destructiva y resisten el elemento de sus ancestros.",
+      "de": "Drachenblütige sind stolze Humanoide mit drakonischem Blut; sie speien zerstörerische Energie und widerstehen dem Element ihrer Ahnen.",
+      "pt": "Humanoides orgulhosos de sangue dracônico, os draconatos sopram energia destrutiva e resistem ao elemento dos seus ancestrais.",
+      "it": "Fieri umanoidi di sangue draconico, i dragonidi soffiano energia distruttiva e resistono all'elemento dei loro antenati."
     },
     "tags": [],
     "data": {
@@ -875,12 +1019,18 @@
         "label": {
           "en": "Draconic ancestry",
           "fr": "Ascendance draconique",
-          "es": "Ascendencia dracónica"
+          "es": "Ascendencia dracónica",
+          "de": "Drakonische Abstammung",
+          "pt": "Ancestralidade dracônica",
+          "it": "Discendenza draconica"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "draconic-ancestry"
@@ -895,12 +1045,18 @@
     "label": {
       "en": "Gnome",
       "fr": "Gnome",
-      "es": "Gnomo"
+      "es": "Gnomo",
+      "de": "Gnom",
+      "pt": "Gnomo",
+      "it": "Gnomo"
     },
     "description": {
       "en": "Curious, inventive and full of energy, gnomes savour life and resist magic thanks to their sharp minds.",
       "fr": "Curieux, inventifs et pleins d'énergie, les gnomes savourent la vie et résistent à la magie grâce à leur esprit vif.",
-      "es": "Curiosos, ingeniosos y llenos de energía, los gnomos disfrutan la vida y resisten la magia gracias a su mente aguda."
+      "es": "Curiosos, ingeniosos y llenos de energía, los gnomos disfrutan la vida y resisten la magia gracias a su mente aguda.",
+      "de": "Neugierig, erfinderisch und voller Tatendrang: Gnome genießen das Leben und widerstehen Magie dank ihres scharfen Verstands.",
+      "pt": "Curiosos, inventivos e cheios de energia, os gnomos saboreiam a vida e resistem à magia graças à mente afiada.",
+      "it": "Curiosi, inventivi e pieni di energia, gli gnomi assaporano la vita e resistono alla magia grazie alla loro mente acuta."
     },
     "tags": [],
     "data": {
@@ -948,12 +1104,18 @@
         "label": {
           "en": "Subrace",
           "fr": "Sous-race",
-          "es": "Subraza"
+          "es": "Subraza",
+          "de": "Untervolk",
+          "pt": "Sub-raça",
+          "it": "Sottorazza"
         },
         "description": {
           "en": "A variant of your race, with its own traits and ability bonuses.",
           "fr": "Une variante de ta race, avec ses propres traits et bonus de caractéristiques.",
-          "es": "Una variante de tu raza, con sus propios rasgos y bonificadores de característica."
+          "es": "Una variante de tu raza, con sus propios rasgos y bonificadores de característica.",
+          "de": "Eine Variante deines Volks mit eigenen Merkmalen und Attributsboni.",
+          "pt": "Uma variante da sua raça, com traços e bônus de atributo próprios.",
+          "it": "Una variante della tua razza, con tratti e bonus di caratteristica propri."
         },
         "from": {
           "type": "subrace",
@@ -969,13 +1131,19 @@
     "label": {
       "en": "Forest gnome",
       "fr": "Gnome des forêts",
-      "es": "Gnomo de los bosques"
+      "es": "Gnomo de los bosques",
+      "de": "Waldgnom",
+      "pt": "Gnomo da floresta",
+      "it": "Gnomo delle foreste"
     },
     "parentKey": "gnome",
     "description": {
       "en": "Forest gnomes are secretive folk with a knack for illusion and a bond with small animals.",
       "fr": "Les gnomes des forêts sont discrets, doués pour l'illusion et proches des petits animaux.",
-      "es": "Los gnomos de los bosques son reservados, hábiles con las ilusiones y cercanos a los animales pequeños."
+      "es": "Los gnomos de los bosques son reservados, hábiles con las ilusiones y cercanos a los animales pequeños.",
+      "de": "Waldgnome leben zurückgezogen, haben ein Talent für Illusionen und eine Bindung zu kleinen Tieren.",
+      "pt": "Os gnomos da floresta são um povo reservado, com dom para a ilusão e um vínculo com animais pequenos.",
+      "it": "Gli gnomi delle foreste sono un popolo schivo, con un dono per l'illusione e un legame con i piccoli animali."
     },
     "tags": [],
     "data": {},
@@ -1006,13 +1174,19 @@
     "label": {
       "en": "Rock gnome",
       "fr": "Gnome des roches",
-      "es": "Gnomo de las rocas"
+      "es": "Gnomo de las rocas",
+      "de": "Felsengnom",
+      "pt": "Gnomo das rochas",
+      "it": "Gnomo delle rocce"
     },
     "parentKey": "gnome",
     "description": {
       "en": "Rock gnomes are inventors and tinkerers with a natural sense for craft.",
       "fr": "Les gnomes des roches sont des inventeurs et des bricoleurs au sens inné de l'artisanat.",
-      "es": "Los gnomos de las rocas son inventores y hojalateros con un talento natural para la artesanía."
+      "es": "Los gnomos de las rocas son inventores y hojalateros con un talento natural para la artesanía.",
+      "de": "Felsengnome sind Erfinder und Tüftler mit natürlichem Gespür für das Handwerk.",
+      "pt": "Os gnomos das rochas são inventores e engenhoqueiros com um senso natural para o ofício.",
+      "it": "Gli gnomi delle rocce sono inventori e armeggiatori con un talento naturale per l'artigianato."
     },
     "tags": [],
     "data": {},
@@ -1036,12 +1210,18 @@
     "label": {
       "en": "Half-elf",
       "fr": "Demi-elfe",
-      "es": "Semielfo"
+      "es": "Semielfo",
+      "de": "Halbelf",
+      "pt": "Meio-elfo",
+      "it": "Mezzelfo"
     },
     "description": {
       "en": "Between two worlds, half-elves combine human curiosity and ambition with elven grace and senses.",
       "fr": "Entre deux mondes, les demi-elfes allient la curiosité et l'ambition humaines à la grâce et aux sens elfiques.",
-      "es": "Entre dos mundos, los semielfos combinan la curiosidad y ambición humanas con la gracia y los sentidos élficos."
+      "es": "Entre dos mundos, los semielfos combinan la curiosidad y ambición humanas con la gracia y los sentidos élficos.",
+      "de": "Zwischen zwei Welten vereinen Halbelfen menschliche Neugier und Ehrgeiz mit elfischer Anmut und elfischen Sinnen.",
+      "pt": "Entre dois mundos, os meio-elfos combinam a curiosidade e a ambição humanas com a graça e os sentidos élficos.",
+      "it": "Tra due mondi, i mezzelfi uniscono la curiosità e l'ambizione umane alla grazia e ai sensi elfici."
     },
     "tags": [],
     "data": {
@@ -1089,12 +1269,18 @@
         "label": {
           "en": "Ability scores (+1 each)",
           "fr": "Caractéristiques (+1 chacune)",
-          "es": "Características (+1 cada una)"
+          "es": "Características (+1 cada una)",
+          "de": "Attributswerte (je +1)",
+          "pt": "Valores de atributo (+1 cada)",
+          "it": "Punteggi di caratteristica (+1 ciascuno)"
         },
         "description": {
           "en": "The chosen ability score increases.",
           "fr": "La caractéristique choisie augmente.",
-          "es": "La característica elegida aumenta."
+          "es": "La característica elegida aumenta.",
+          "de": "Der gewählte Attributswert steigt.",
+          "pt": "O valor de atributo escolhido aumenta.",
+          "it": "Il punteggio di caratteristica scelto aumenta."
         },
         "from": {
           "type": "ability",
@@ -1121,12 +1307,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -1166,12 +1358,18 @@
         "label": {
           "en": "Languages",
           "fr": "Langues",
-          "es": "Idiomas"
+          "es": "Idiomas",
+          "de": "Sprachen",
+          "pt": "Idiomas",
+          "it": "Linguaggi"
         },
         "description": {
           "en": "You can speak, read and write these languages.",
           "fr": "Tu sais parler, lire et écrire ces langues.",
-          "es": "Puedes hablar, leer y escribir estos idiomas."
+          "es": "Puedes hablar, leer y escribir estos idiomas.",
+          "de": "Du kannst diese Sprachen sprechen, lesen und schreiben.",
+          "pt": "Você sabe falar, ler e escrever estes idiomas.",
+          "it": "Sai parlare, leggere e scrivere questi linguaggi."
         },
         "from": {
           "type": "language",
@@ -1211,12 +1409,18 @@
     "label": {
       "en": "Half-orc",
       "fr": "Demi-orc",
-      "es": "Semiorco"
+      "es": "Semiorco",
+      "de": "Halbork",
+      "pt": "Meio-orc",
+      "it": "Mezzorco"
     },
     "description": {
       "en": "Imposing and fierce, half-orcs inherit orcish strength and endurance and refuse to fall.",
       "fr": "Imposants et farouches, les demi-orcs héritent de la force et de l'endurance orques et refusent de tomber.",
-      "es": "Imponentes y fieros, los semiorcos heredan la fuerza y el aguante orcos y se niegan a caer."
+      "es": "Imponentes y fieros, los semiorcos heredan la fuerza y el aguante orcos y se niegan a caer.",
+      "de": "Imposant und wild: Halborks erben die Stärke und Ausdauer der Orks und weigern sich zu fallen.",
+      "pt": "Imponentes e ferozes, os meio-orcs herdam a força e o vigor dos orcs e se recusam a cair.",
+      "it": "Imponenti e feroci, i mezzorchi ereditano la forza e la resistenza degli orchi e si rifiutano di cadere."
     },
     "tags": [],
     "data": {
@@ -1275,12 +1479,18 @@
     "label": {
       "en": "Tiefling",
       "fr": "Tieffelin",
-      "es": "Tiflin"
+      "es": "Tiflin",
+      "de": "Tiefling",
+      "pt": "Tiefling",
+      "it": "Tiefling"
     },
     "description": {
       "en": "Marked by an infernal heritage, tieflings bear horns and a tail, resist fire and command a little hellish magic.",
       "fr": "Marqués par un héritage infernal, les tieffelins portent cornes et queue, résistent au feu et manient un peu de magie infernale.",
-      "es": "Marcados por una herencia infernal, los tiflin tienen cuernos y cola, resisten el fuego y dominan algo de magia infernal."
+      "es": "Marcados por una herencia infernal, los tiflin tienen cuernos y cola, resisten el fuego y dominan algo de magia infernal.",
+      "de": "Vom infernalischen Erbe gezeichnet tragen Tieflinge Hörner und einen Schwanz, widerstehen Feuer und gebieten über ein wenig höllische Magie.",
+      "pt": "Marcados por uma herança infernal, os tieflings têm chifres e cauda, resistem ao fogo e dominam um pouco de magia infernal.",
+      "it": "Segnati da un'eredità infernale, i tiefling hanno corna e coda, resistono al fuoco e padroneggiano un po' di magia infernale."
     },
     "tags": [],
     "data": {
@@ -1368,12 +1578,18 @@
     "label": {
       "en": "Black dragon",
       "fr": "Dragon noir",
-      "es": "Dragón negro"
+      "es": "Dragón negro",
+      "de": "Schwarzer Drache",
+      "pt": "Dragão negro",
+      "it": "Drago nero"
     },
     "description": {
       "en": "Acid damage, breath weapon in a 5 by 30 ft line (Dexterity saving throw).",
       "fr": "Dégâts de acide, souffle en ligne de 1,50 m sur 9 m (jet de sauvegarde de Dextérité).",
-      "es": "Daño de ácido, arma de aliento en línea de 5 por 30 pies (tirada de salvación de Destreza)."
+      "es": "Daño de ácido, arma de aliento en línea de 5 por 30 pies (tirada de salvación de Destreza).",
+      "de": "Säureschaden, Odemwaffe in einer Linie von 1,5 × 9 m (Geschicklichkeitsrettungswurf).",
+      "pt": "Dano ácido, arma de sopro em uma linha de 1,5 por 9 m (teste de resistência de Destreza).",
+      "it": "Danni da acido, soffio in una linea di 1,5 × 9 m (tiro salvezza su Destrezza)."
     },
     "tags": [],
     "data": {
@@ -1405,12 +1621,18 @@
     "label": {
       "en": "Blue dragon",
       "fr": "Dragon bleu",
-      "es": "Dragón azul"
+      "es": "Dragón azul",
+      "de": "Blauer Drache",
+      "pt": "Dragão azul",
+      "it": "Drago blu"
     },
     "description": {
       "en": "Lightning damage, breath weapon in a 5 by 30 ft line (Dexterity saving throw).",
       "fr": "Dégâts de foudre, souffle en ligne de 1,50 m sur 9 m (jet de sauvegarde de Dextérité).",
-      "es": "Daño de relámpago, arma de aliento en línea de 5 por 30 pies (tirada de salvación de Destreza)."
+      "es": "Daño de relámpago, arma de aliento en línea de 5 por 30 pies (tirada de salvación de Destreza).",
+      "de": "Blitzschaden, Odemwaffe in einer Linie von 1,5 × 9 m (Geschicklichkeitsrettungswurf).",
+      "pt": "Dano elétrico, arma de sopro em uma linha de 1,5 por 9 m (teste de resistência de Destreza).",
+      "it": "Danni da fulmine, soffio in una linea di 1,5 × 9 m (tiro salvezza su Destrezza)."
     },
     "tags": [],
     "data": {
@@ -1442,12 +1664,18 @@
     "label": {
       "en": "Brass dragon",
       "fr": "Dragon airain",
-      "es": "Dragón latón"
+      "es": "Dragón latón",
+      "de": "Messingdrache",
+      "pt": "Dragão de latão",
+      "it": "Drago d'ottone"
     },
     "description": {
       "en": "Fire damage, breath weapon in a 5 by 30 ft line (Dexterity saving throw).",
       "fr": "Dégâts de feu, souffle en ligne de 1,50 m sur 9 m (jet de sauvegarde de Dextérité).",
-      "es": "Daño de fuego, arma de aliento en línea de 5 por 30 pies (tirada de salvación de Destreza)."
+      "es": "Daño de fuego, arma de aliento en línea de 5 por 30 pies (tirada de salvación de Destreza).",
+      "de": "Feuerschaden, Odemwaffe in einer Linie von 1,5 × 9 m (Geschicklichkeitsrettungswurf).",
+      "pt": "Dano de fogo, arma de sopro em uma linha de 1,5 por 9 m (teste de resistência de Destreza).",
+      "it": "Danni da fuoco, soffio in una linea di 1,5 × 9 m (tiro salvezza su Destrezza)."
     },
     "tags": [],
     "data": {
@@ -1479,12 +1707,18 @@
     "label": {
       "en": "Bronze dragon",
       "fr": "Dragon bronze",
-      "es": "Dragón bronce"
+      "es": "Dragón bronce",
+      "de": "Bronzedrache",
+      "pt": "Dragão de bronze",
+      "it": "Drago di bronzo"
     },
     "description": {
       "en": "Lightning damage, breath weapon in a 5 by 30 ft line (Dexterity saving throw).",
       "fr": "Dégâts de foudre, souffle en ligne de 1,50 m sur 9 m (jet de sauvegarde de Dextérité).",
-      "es": "Daño de relámpago, arma de aliento en línea de 5 por 30 pies (tirada de salvación de Destreza)."
+      "es": "Daño de relámpago, arma de aliento en línea de 5 por 30 pies (tirada de salvación de Destreza).",
+      "de": "Blitzschaden, Odemwaffe in einer Linie von 1,5 × 9 m (Geschicklichkeitsrettungswurf).",
+      "pt": "Dano elétrico, arma de sopro em uma linha de 1,5 por 9 m (teste de resistência de Destreza).",
+      "it": "Danni da fulmine, soffio in una linea di 1,5 × 9 m (tiro salvezza su Destrezza)."
     },
     "tags": [],
     "data": {
@@ -1516,12 +1750,18 @@
     "label": {
       "en": "Copper dragon",
       "fr": "Dragon cuivre",
-      "es": "Dragón cobre"
+      "es": "Dragón cobre",
+      "de": "Kupferdrache",
+      "pt": "Dragão de cobre",
+      "it": "Drago di rame"
     },
     "description": {
       "en": "Acid damage, breath weapon in a 5 by 30 ft line (Dexterity saving throw).",
       "fr": "Dégâts de acide, souffle en ligne de 1,50 m sur 9 m (jet de sauvegarde de Dextérité).",
-      "es": "Daño de ácido, arma de aliento en línea de 5 por 30 pies (tirada de salvación de Destreza)."
+      "es": "Daño de ácido, arma de aliento en línea de 5 por 30 pies (tirada de salvación de Destreza).",
+      "de": "Säureschaden, Odemwaffe in einer Linie von 1,5 × 9 m (Geschicklichkeitsrettungswurf).",
+      "pt": "Dano ácido, arma de sopro em uma linha de 1,5 por 9 m (teste de resistência de Destreza).",
+      "it": "Danni da acido, soffio in una linea di 1,5 × 9 m (tiro salvezza su Destrezza)."
     },
     "tags": [],
     "data": {
@@ -1553,12 +1793,18 @@
     "label": {
       "en": "Gold dragon",
       "fr": "Dragon or",
-      "es": "Dragón oro"
+      "es": "Dragón oro",
+      "de": "Golddrache",
+      "pt": "Dragão de ouro",
+      "it": "Drago d'oro"
     },
     "description": {
       "en": "Fire damage, breath weapon in a 15 ft cone (Dexterity saving throw).",
       "fr": "Dégâts de feu, souffle en cône de 4,50 m (jet de sauvegarde de Dextérité).",
-      "es": "Daño de fuego, arma de aliento en cono de 15 pies (tirada de salvación de Destreza)."
+      "es": "Daño de fuego, arma de aliento en cono de 15 pies (tirada de salvación de Destreza).",
+      "de": "Feuerschaden, Odemwaffe in einem Kegel von 4,5 m (Geschicklichkeitsrettungswurf).",
+      "pt": "Dano de fogo, arma de sopro em um cone de 4,5 m (teste de resistência de Destreza).",
+      "it": "Danni da fuoco, soffio in un cono di 4,5 m (tiro salvezza su Destrezza)."
     },
     "tags": [],
     "data": {
@@ -1590,12 +1836,18 @@
     "label": {
       "en": "Green dragon",
       "fr": "Dragon vert",
-      "es": "Dragón verde"
+      "es": "Dragón verde",
+      "de": "Grüner Drache",
+      "pt": "Dragão verde",
+      "it": "Drago verde"
     },
     "description": {
       "en": "Poison damage, breath weapon in a 15 ft cone (Constitution saving throw).",
       "fr": "Dégâts de poison, souffle en cône de 4,50 m (jet de sauvegarde de Constitution).",
-      "es": "Daño de veneno, arma de aliento en cono de 15 pies (tirada de salvación de Constitución)."
+      "es": "Daño de veneno, arma de aliento en cono de 15 pies (tirada de salvación de Constitución).",
+      "de": "Giftschaden, Odemwaffe in einem Kegel von 4,5 m (Konstitutionsrettungswurf).",
+      "pt": "Dano de veneno, arma de sopro em um cone de 4,5 m (teste de resistência de Constituição).",
+      "it": "Danni da veleno, soffio in un cono di 4,5 m (tiro salvezza su Costituzione)."
     },
     "tags": [],
     "data": {
@@ -1627,12 +1879,18 @@
     "label": {
       "en": "Red dragon",
       "fr": "Dragon rouge",
-      "es": "Dragón rojo"
+      "es": "Dragón rojo",
+      "de": "Roter Drache",
+      "pt": "Dragão vermelho",
+      "it": "Drago rosso"
     },
     "description": {
       "en": "Fire damage, breath weapon in a 15 ft cone (Dexterity saving throw).",
       "fr": "Dégâts de feu, souffle en cône de 4,50 m (jet de sauvegarde de Dextérité).",
-      "es": "Daño de fuego, arma de aliento en cono de 15 pies (tirada de salvación de Destreza)."
+      "es": "Daño de fuego, arma de aliento en cono de 15 pies (tirada de salvación de Destreza).",
+      "de": "Feuerschaden, Odemwaffe in einem Kegel von 4,5 m (Geschicklichkeitsrettungswurf).",
+      "pt": "Dano de fogo, arma de sopro em um cone de 4,5 m (teste de resistência de Destreza).",
+      "it": "Danni da fuoco, soffio in un cono di 4,5 m (tiro salvezza su Destrezza)."
     },
     "tags": [],
     "data": {
@@ -1664,12 +1922,18 @@
     "label": {
       "en": "Silver dragon",
       "fr": "Dragon argent",
-      "es": "Dragón plata"
+      "es": "Dragón plata",
+      "de": "Silberdrache",
+      "pt": "Dragão de prata",
+      "it": "Drago d'argento"
     },
     "description": {
       "en": "Cold damage, breath weapon in a 15 ft cone (Constitution saving throw).",
       "fr": "Dégâts de froid, souffle en cône de 4,50 m (jet de sauvegarde de Constitution).",
-      "es": "Daño de frío, arma de aliento en cono de 15 pies (tirada de salvación de Constitución)."
+      "es": "Daño de frío, arma de aliento en cono de 15 pies (tirada de salvación de Constitución).",
+      "de": "Kälteschaden, Odemwaffe in einem Kegel von 4,5 m (Konstitutionsrettungswurf).",
+      "pt": "Dano de frio, arma de sopro em um cone de 4,5 m (teste de resistência de Constituição).",
+      "it": "Danni da freddo, soffio in un cono di 4,5 m (tiro salvezza su Costituzione)."
     },
     "tags": [],
     "data": {
@@ -1701,12 +1965,18 @@
     "label": {
       "en": "White dragon",
       "fr": "Dragon blanc",
-      "es": "Dragón blanco"
+      "es": "Dragón blanco",
+      "de": "Weißer Drache",
+      "pt": "Dragão branco",
+      "it": "Drago bianco"
     },
     "description": {
       "en": "Cold damage, breath weapon in a 15 ft cone (Constitution saving throw).",
       "fr": "Dégâts de froid, souffle en cône de 4,50 m (jet de sauvegarde de Constitution).",
-      "es": "Daño de frío, arma de aliento en cono de 15 pies (tirada de salvación de Constitución)."
+      "es": "Daño de frío, arma de aliento en cono de 15 pies (tirada de salvación de Constitución).",
+      "de": "Kälteschaden, Odemwaffe in einem Kegel von 4,5 m (Konstitutionsrettungswurf).",
+      "pt": "Dano de frio, arma de sopro em um cone de 4,5 m (teste de resistência de Constituição).",
+      "it": "Danni da freddo, soffio in un cono di 4,5 m (tiro salvezza su Costituzione)."
     },
     "tags": [],
     "data": {
@@ -1738,13 +2008,19 @@
     "label": {
       "en": "Darkvision",
       "fr": "Vision dans le noir",
-      "es": "Visión en la oscuridad"
+      "es": "Visión en la oscuridad",
+      "de": "Dunkelsicht",
+      "pt": "Visão no Escuro",
+      "it": "Scurovisione"
     },
     "parentKey": "dwarf",
     "description": {
       "en": "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
       "fr": "Tu vois dans la pénombre jusqu'à 18 m comme en pleine lumière, et dans l'obscurité comme dans la pénombre. Dans l'obscurité, tu ne distingues pas les couleurs, seulement des nuances de gris.",
-      "es": "Ves en luz tenue a 60 pies como si fuera luz brillante, y en la oscuridad como si fuera luz tenue. En la oscuridad no distingues colores, solo tonos de gris."
+      "es": "Ves en luz tenue a 60 pies como si fuera luz brillante, y en la oscuridad como si fuera luz tenue. En la oscuridad no distingues colores, solo tonos de gris.",
+      "de": "Du siehst im Umkreis von 18 m bei dämmrigem Licht wie bei hellem Licht und in Dunkelheit wie bei dämmrigem Licht. In Dunkelheit erkennst du keine Farben, nur Grautöne.",
+      "pt": "Você enxerga na penumbra a até 18 m como se fosse luz plena, e na escuridão como se fosse penumbra. Você não distingue cores na escuridão, apenas tons de cinza.",
+      "it": "Entro 18 m puoi vedere in luce fioca come se fosse luce intensa e nell'oscurità come se fosse luce fioca. Nell'oscurità non distingui i colori, solo tonalità di grigio."
     },
     "tags": [],
     "data": {},
@@ -1757,13 +2033,19 @@
     "label": {
       "en": "Dwarven Resilience",
       "fr": "Résistance naine",
-      "es": "Resistencia enana"
+      "es": "Resistencia enana",
+      "de": "Zwergische Unverwüstlichkeit",
+      "pt": "Resiliência Anã",
+      "it": "Resilienza Nanica"
     },
     "parentKey": "dwarf",
     "description": {
       "en": "You have advantage on saving throws against poison, and you have resistance to poison damage.",
       "fr": "Tu as l'avantage aux jets de sauvegarde contre le poison et tu as la résistance aux dégâts de poison.",
-      "es": "Tienes ventaja en las tiradas de salvación contra veneno y resistencia al daño de veneno."
+      "es": "Tienes ventaja en las tiradas de salvación contra veneno y resistencia al daño de veneno.",
+      "de": "Du hast Vorteil bei Rettungswürfen gegen Gift und Resistenz gegen Giftschaden.",
+      "pt": "Você tem vantagem em testes de resistência contra veneno e resistência a dano de veneno.",
+      "it": "Hai vantaggio ai tiri salvezza contro il veleno e resistenza ai danni da veleno."
     },
     "tags": [],
     "data": {},
@@ -1776,13 +2058,19 @@
     "label": {
       "en": "Dwarven Combat Training",
       "fr": "Entraînement aux armes naines",
-      "es": "Entrenamiento de combate enano"
+      "es": "Entrenamiento de combate enano",
+      "de": "Zwergisches Kampftraining",
+      "pt": "Treinamento de Combate Anão",
+      "it": "Addestramento da Combattimento dei Nani"
     },
     "parentKey": "dwarf",
     "description": {
       "en": "You have proficiency with the battleaxe, handaxe, light hammer and warhammer.",
       "fr": "Tu maîtrises la hache d'armes, la hachette, le marteau léger et le marteau de guerre.",
-      "es": "Tienes competencia con el hacha de batalla, el hacha de mano, el martillo ligero y el martillo de guerra."
+      "es": "Tienes competencia con el hacha de batalla, el hacha de mano, el martillo ligero y el martillo de guerra.",
+      "de": "Du bist im Umgang mit Streitaxt, Beil, leichtem Hammer und Kriegshammer geübt.",
+      "pt": "Você tem proficiência com machado de batalha, machadinha, martelo leve e martelo de guerra.",
+      "it": "Hai competenza in ascia da battaglia, ascia, martello leggero e martello da guerra."
     },
     "tags": [],
     "data": {},
@@ -1795,13 +2083,19 @@
     "label": {
       "en": "Tool Proficiency",
       "fr": "Maîtrise des outils",
-      "es": "Competencia con herramientas"
+      "es": "Competencia con herramientas",
+      "de": "Werkzeugübung",
+      "pt": "Proficiência com Ferramentas",
+      "it": "Competenza negli Strumenti"
     },
     "parentKey": "dwarf",
     "description": {
       "en": "You gain proficiency with the artisan's tools of your choice: smith's tools, brewer's supplies or mason's tools.",
       "fr": "Tu maîtrises les outils d'artisan de ton choix : outils de forgeron, matériel de brasseur ou outils de maçon.",
-      "es": "Obtienes competencia con las herramientas de artesano que elijas: herramientas de herrero, suministros de cervecero o herramientas de albañil."
+      "es": "Obtienes competencia con las herramientas de artesano que elijas: herramientas de herrero, suministros de cervecero o herramientas de albañil.",
+      "de": "Du bist im Umgang mit einem Handwerkszeug deiner Wahl geübt: Schmiedewerkzeug, Brauerzubehör oder Steinmetzwerkzeug.",
+      "pt": "Você ganha proficiência com as ferramentas de artesão à sua escolha: ferramentas de ferreiro, suprimentos de cervejeiro ou ferramentas de pedreiro.",
+      "it": "Ottieni competenza negli strumenti da artigiano a tua scelta: strumenti da fabbro, scorte da mescitore o strumenti da costruttore."
     },
     "tags": [],
     "data": {},
@@ -1814,13 +2108,19 @@
     "label": {
       "en": "Stonecunning",
       "fr": "Connaissance de la pierre",
-      "es": "Afinidad con la piedra"
+      "es": "Afinidad con la piedra",
+      "de": "Steingespür",
+      "pt": "Especialização em Rochas",
+      "it": "Esperto Minatore"
     },
     "parentKey": "dwarf",
     "description": {
       "en": "Whenever you make an Intelligence (History) check related to the origin of stonework, you are considered proficient in History and add double your proficiency bonus to the check.",
       "fr": "Lorsque tu fais un test d'Intelligence (Histoire) lié à l'origine d'un ouvrage en pierre, tu es considéré comme maîtrisant Histoire et tu ajoutes le double de ton bonus de maîtrise au test.",
-      "es": "Cuando hagas una prueba de Inteligencia (Historia) relacionada con el origen de una obra de piedra, se te considera competente en Historia y sumas el doble de tu bonificador por competencia."
+      "es": "Cuando hagas una prueba de Inteligencia (Historia) relacionada con el origen de una obra de piedra, se te considera competente en Historia y sumas el doble de tu bonificador por competencia.",
+      "de": "Wenn du einen Intelligenzwurf (Geschichte) zur Herkunft von Steinmetzarbeiten ausführst, giltst du als in Geschichte geübt und addierst das Doppelte deines Übungsbonus.",
+      "pt": "Sempre que fizer um teste de Inteligência (História) relacionado à origem de um trabalho em pedra, você é considerado proficiente em História e soma o dobro do seu bônus de proficiência.",
+      "it": "Ogni volta che effettui una prova di Intelligenza (Storia) relativa all'origine di un'opera in pietra, sei considerato competente in Storia e aggiungi il doppio del bonus di competenza."
     },
     "tags": [],
     "data": {},
@@ -1833,13 +2133,19 @@
     "label": {
       "en": "Dwarven Speed",
       "fr": "Vitesse naine",
-      "es": "Velocidad enana"
+      "es": "Velocidad enana",
+      "de": "Zwergische Bewegungsrate",
+      "pt": "Deslocamento Anão",
+      "it": "Velocità Nanica"
     },
     "parentKey": "dwarf",
     "description": {
       "en": "Your base walking speed is 25 feet. Your speed is not reduced by wearing heavy armor.",
       "fr": "Ta vitesse de marche de base est de 7,50 m. Porter une armure lourde ne réduit pas ta vitesse.",
-      "es": "Tu velocidad caminando base es de 25 pies. Llevar armadura pesada no reduce tu velocidad."
+      "es": "Tu velocidad caminando base es de 25 pies. Llevar armadura pesada no reduce tu velocidad.",
+      "de": "Deine Grundbewegungsrate zu Fuß beträgt 7,5 m. Schwere Rüstung verringert deine Bewegungsrate nicht.",
+      "pt": "Seu deslocamento base de caminhada é de 7,5 m. Ele não é reduzido pelo uso de armadura pesada.",
+      "it": "La tua velocità base di camminata è 7,5 m. Non viene ridotta quando indossi un'armatura pesante."
     },
     "tags": [],
     "data": {},
@@ -1852,13 +2158,19 @@
     "label": {
       "en": "Dwarven Toughness",
       "fr": "Robustesse naine",
-      "es": "Dureza enana"
+      "es": "Dureza enana",
+      "de": "Zwergische Zähigkeit",
+      "pt": "Tenacidade Anã",
+      "it": "Robustezza Nanica"
     },
     "parentKey": "hill-dwarf",
     "description": {
       "en": "Your hit point maximum increases by 1, and it increases by 1 again every time you gain a level.",
       "fr": "Ton maximum de points de vie augmente de 1, puis de 1 à nouveau chaque fois que tu gagnes un niveau.",
-      "es": "Tus puntos de golpe máximos aumentan en 1, y vuelven a aumentar en 1 cada vez que subes de nivel."
+      "es": "Tus puntos de golpe máximos aumentan en 1, y vuelven a aumentar en 1 cada vez que subes de nivel.",
+      "de": "Dein Trefferpunktemaximum steigt um 1 und bei jedem Stufenaufstieg erneut um 1.",
+      "pt": "Seu máximo de pontos de vida aumenta em 1, e em mais 1 a cada nível que você ganha.",
+      "it": "Il tuo massimo di punti ferita aumenta di 1, e di 1 ancora ogni volta che ottieni un livello."
     },
     "tags": [],
     "data": {},
@@ -1871,13 +2183,19 @@
     "label": {
       "en": "Dwarven Armor Training",
       "fr": "Formation au port des armures naines",
-      "es": "Entrenamiento con armaduras enanas"
+      "es": "Entrenamiento con armaduras enanas",
+      "de": "Zwergisches Rüstungstraining",
+      "pt": "Treinamento Anão com Armaduras",
+      "it": "Addestramento nelle Armature dei Nani"
     },
     "parentKey": "mountain-dwarf",
     "description": {
       "en": "You have proficiency with light and medium armor.",
       "fr": "Tu maîtrises les armures légères et intermédiaires.",
-      "es": "Tienes competencia con armaduras ligeras y medias."
+      "es": "Tienes competencia con armaduras ligeras y medias.",
+      "de": "Du bist im Umgang mit leichter und mittelschwerer Rüstung geübt.",
+      "pt": "Você tem proficiência com armaduras leves e médias.",
+      "it": "Hai competenza nelle armature leggere e medie."
     },
     "tags": [],
     "data": {},
@@ -1890,13 +2208,19 @@
     "label": {
       "en": "Darkvision",
       "fr": "Vision dans le noir",
-      "es": "Visión en la oscuridad"
+      "es": "Visión en la oscuridad",
+      "de": "Dunkelsicht",
+      "pt": "Visão no Escuro",
+      "it": "Scurovisione"
     },
     "parentKey": "elf",
     "description": {
       "en": "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
       "fr": "Tu vois dans la pénombre jusqu'à 18 m comme en pleine lumière, et dans l'obscurité comme dans la pénombre. Dans l'obscurité, tu ne distingues pas les couleurs, seulement des nuances de gris.",
-      "es": "Ves en luz tenue a 60 pies como si fuera luz brillante, y en la oscuridad como si fuera luz tenue. En la oscuridad no distingues colores, solo tonos de gris."
+      "es": "Ves en luz tenue a 60 pies como si fuera luz brillante, y en la oscuridad como si fuera luz tenue. En la oscuridad no distingues colores, solo tonos de gris.",
+      "de": "Du siehst im Umkreis von 18 m bei dämmrigem Licht wie bei hellem Licht und in Dunkelheit wie bei dämmrigem Licht. In Dunkelheit erkennst du keine Farben, nur Grautöne.",
+      "pt": "Você enxerga na penumbra a até 18 m como se fosse luz plena, e na escuridão como se fosse penumbra. Você não distingue cores na escuridão, apenas tons de cinza.",
+      "it": "Entro 18 m puoi vedere in luce fioca come se fosse luce intensa e nell'oscurità come se fosse luce fioca. Nell'oscurità non distingui i colori, solo tonalità di grigio."
     },
     "tags": [],
     "data": {},
@@ -1909,13 +2233,19 @@
     "label": {
       "en": "Keen Senses",
       "fr": "Sens aiguisés",
-      "es": "Sentidos agudos"
+      "es": "Sentidos agudos",
+      "de": "Scharfe Sinne",
+      "pt": "Sentidos Aguçados",
+      "it": "Sensi Acuti"
     },
     "parentKey": "elf",
     "description": {
       "en": "You have proficiency in the Perception skill.",
       "fr": "Tu maîtrises la compétence Perception.",
-      "es": "Tienes competencia en la habilidad Percepción."
+      "es": "Tienes competencia en la habilidad Percepción.",
+      "de": "Du bist in der Fertigkeit Wahrnehmung geübt.",
+      "pt": "Você tem proficiência na perícia Percepção.",
+      "it": "Hai competenza nell'abilità Percezione."
     },
     "tags": [],
     "data": {},
@@ -1928,13 +2258,19 @@
     "label": {
       "en": "Fey Ancestry",
       "fr": "Ascendance féerique",
-      "es": "Linaje feérico"
+      "es": "Linaje feérico",
+      "de": "Feenblut",
+      "pt": "Ancestralidade Feérica",
+      "it": "Retaggio Fatato"
     },
     "parentKey": "elf",
     "description": {
       "en": "You have advantage on saving throws against being charmed, and magic can't put you to sleep.",
       "fr": "Tu as l'avantage aux jets de sauvegarde contre l'état charmé, et la magie ne peut pas t'endormir.",
-      "es": "Tienes ventaja en las tiradas de salvación para evitar ser hechizado, y la magia no puede dormirte."
+      "es": "Tienes ventaja en las tiradas de salvación para evitar ser hechizado, y la magia no puede dormirte.",
+      "de": "Du hast Vorteil bei Rettungswürfen dagegen, bezaubert zu werden, und kannst nicht durch Magie eingeschläfert werden.",
+      "pt": "Você tem vantagem em testes de resistência contra ser enfeitiçado, e magia não pode fazê-lo dormir.",
+      "it": "Hai vantaggio ai tiri salvezza per non essere affascinato e la magia non può farti addormentare."
     },
     "tags": [],
     "data": {},
@@ -1947,13 +2283,19 @@
     "label": {
       "en": "Trance",
       "fr": "Transe",
-      "es": "Trance"
+      "es": "Trance",
+      "de": "Trance",
+      "pt": "Transe",
+      "it": "Trance"
     },
     "parentKey": "elf",
     "description": {
       "en": "You don't need to sleep. Instead, you meditate deeply, semiconscious, for 4 hours a day, and gain the same benefit a human gets from 8 hours of sleep.",
       "fr": "Tu n'as pas besoin de dormir. À la place, tu médites profondément, à demi conscient, 4 heures par jour, et tu en retires le même bénéfice qu'un humain après 8 heures de sommeil.",
-      "es": "No necesitas dormir. En su lugar, meditas profundamente, semiconsciente, 4 horas al día, y obtienes el mismo beneficio que un humano tras 8 horas de sueño."
+      "es": "No necesitas dormir. En su lugar, meditas profundamente, semiconsciente, 4 horas al día, y obtienes el mismo beneficio que un humano tras 8 horas de sueño.",
+      "de": "Du brauchst keinen Schlaf. Stattdessen meditierst du 4 Stunden pro Tag tief und halb bewusst und erhältst denselben Nutzen wie ein Mensch durch 8 Stunden Schlaf.",
+      "pt": "Você não precisa dormir. Em vez disso, medita profundamente, semiconsciente, por 4 horas por dia, e obtém o mesmo benefício que um humano obtém com 8 horas de sono.",
+      "it": "Non hai bisogno di dormire. Mediti invece profondamente, in stato semicosciente, per 4 ore al giorno e ottieni lo stesso beneficio che un umano ricava da 8 ore di sonno."
     },
     "tags": [],
     "data": {},
@@ -1966,13 +2308,19 @@
     "label": {
       "en": "Elf Weapon Training",
       "fr": "Entraînement aux armes elfiques",
-      "es": "Entrenamiento con armas élficas"
+      "es": "Entrenamiento con armas élficas",
+      "de": "Elfisches Waffentraining",
+      "pt": "Treinamento Élfico com Armas",
+      "it": "Addestramento nelle Armi degli Elfi"
     },
     "parentKey": "high-elf",
     "description": {
       "en": "You have proficiency with the longsword, shortsword, shortbow and longbow.",
       "fr": "Tu maîtrises l'épée longue, l'épée courte, l'arc court et l'arc long.",
-      "es": "Tienes competencia con la espada larga, la espada corta, el arco corto y el arco largo."
+      "es": "Tienes competencia con la espada larga, la espada corta, el arco corto y el arco largo.",
+      "de": "Du bist im Umgang mit Langschwert, Kurzschwert, Kurzbogen und Langbogen geübt.",
+      "pt": "Você tem proficiência com espada longa, espada curta, arco curto e arco longo.",
+      "it": "Hai competenza in spada lunga, spada corta, arco corto e arco lungo."
     },
     "tags": [],
     "data": {},
@@ -1985,13 +2333,19 @@
     "label": {
       "en": "Cantrip",
       "fr": "Sort mineur",
-      "es": "Truco"
+      "es": "Truco",
+      "de": "Zaubertrick",
+      "pt": "Truque",
+      "it": "Trucchetto"
     },
     "parentKey": "high-elf",
     "description": {
       "en": "You know one cantrip of your choice from the wizard spell list. Intelligence is your spellcasting ability for it.",
       "fr": "Tu connais un sort mineur de ton choix de la liste des sorts de magicien. L'Intelligence est ta caractéristique d'incantation pour ce sort.",
-      "es": "Conoces un truco de tu elección de la lista de conjuros de mago. La Inteligencia es tu característica para lanzarlo."
+      "es": "Conoces un truco de tu elección de la lista de conjuros de mago. La Inteligencia es tu característica para lanzarlo.",
+      "de": "Du kennst einen Zaubertrick deiner Wahl von der Zauberliste des Magiers. Intelligenz ist dein Zauberattribut dafür.",
+      "pt": "Você conhece um truque à sua escolha da lista de magias de mago. Inteligência é seu atributo de conjuração para ele.",
+      "it": "Conosci un trucchetto a tua scelta dalla lista degli incantesimi da mago. L'Intelligenza è la tua caratteristica da incantatore per esso."
     },
     "tags": [],
     "data": {},
@@ -2004,13 +2358,19 @@
     "label": {
       "en": "Extra Language",
       "fr": "Langue supplémentaire",
-      "es": "Idioma adicional"
+      "es": "Idioma adicional",
+      "de": "Zusätzliche Sprache",
+      "pt": "Idioma Extra",
+      "it": "Linguaggio Extra"
     },
     "parentKey": "high-elf",
     "description": {
       "en": "You can speak, read and write one extra language of your choice.",
       "fr": "Tu sais parler, lire et écrire une langue supplémentaire de ton choix.",
-      "es": "Puedes hablar, leer y escribir un idioma adicional de tu elección."
+      "es": "Puedes hablar, leer y escribir un idioma adicional de tu elección.",
+      "de": "Du kannst eine zusätzliche Sprache deiner Wahl sprechen, lesen und schreiben.",
+      "pt": "Você sabe falar, ler e escrever um idioma extra à sua escolha.",
+      "it": "Sai parlare, leggere e scrivere un linguaggio extra a tua scelta."
     },
     "tags": [],
     "data": {},
@@ -2023,13 +2383,19 @@
     "label": {
       "en": "Elf Weapon Training",
       "fr": "Entraînement aux armes elfiques",
-      "es": "Entrenamiento con armas élficas"
+      "es": "Entrenamiento con armas élficas",
+      "de": "Elfisches Waffentraining",
+      "pt": "Treinamento Élfico com Armas",
+      "it": "Addestramento nelle Armi degli Elfi"
     },
     "parentKey": "wood-elf",
     "description": {
       "en": "You have proficiency with the longsword, shortsword, shortbow and longbow.",
       "fr": "Tu maîtrises l'épée longue, l'épée courte, l'arc court et l'arc long.",
-      "es": "Tienes competencia con la espada larga, la espada corta, el arco corto y el arco largo."
+      "es": "Tienes competencia con la espada larga, la espada corta, el arco corto y el arco largo.",
+      "de": "Du bist im Umgang mit Langschwert, Kurzschwert, Kurzbogen und Langbogen geübt.",
+      "pt": "Você tem proficiência com espada longa, espada curta, arco curto e arco longo.",
+      "it": "Hai competenza in spada lunga, spada corta, arco corto e arco lungo."
     },
     "tags": [],
     "data": {},
@@ -2042,13 +2408,19 @@
     "label": {
       "en": "Fleet of Foot",
       "fr": "Foulée légère",
-      "es": "Pies ligeros"
+      "es": "Pies ligeros",
+      "de": "Leichtfüßig",
+      "pt": "Pés Ligeiros",
+      "it": "Piede Lesto"
     },
     "parentKey": "wood-elf",
     "description": {
       "en": "Your base walking speed increases to 35 feet.",
       "fr": "Ta vitesse de marche de base passe à 10,50 m.",
-      "es": "Tu velocidad caminando base aumenta a 35 pies."
+      "es": "Tu velocidad caminando base aumenta a 35 pies.",
+      "de": "Deine Grundbewegungsrate zu Fuß steigt auf 10,5 m.",
+      "pt": "Seu deslocamento base de caminhada aumenta para 10,5 m.",
+      "it": "La tua velocità base di camminata aumenta a 10,5 m."
     },
     "tags": [],
     "data": {},
@@ -2061,13 +2433,19 @@
     "label": {
       "en": "Mask of the Wild",
       "fr": "Cachette naturelle",
-      "es": "Máscara de la naturaleza"
+      "es": "Máscara de la naturaleza",
+      "de": "Maske der Wildnis",
+      "pt": "Máscara da Natureza",
+      "it": "Maschera della Selva"
     },
     "parentKey": "wood-elf",
     "description": {
       "en": "You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist or other natural phenomena.",
       "fr": "Tu peux tenter de te cacher même lorsque tu n'es que légèrement masqué par du feuillage, une forte pluie, des chutes de neige, de la brume ou d'autres phénomènes naturels.",
-      "es": "Puedes intentar esconderte incluso cuando solo estés ligeramente oculto por follaje, lluvia intensa, nieve, niebla u otros fenómenos naturales."
+      "es": "Puedes intentar esconderte incluso cuando solo estés ligeramente oculto por follaje, lluvia intensa, nieve, niebla u otros fenómenos naturales.",
+      "de": "Du kannst auch dann versuchen, dich zu verstecken, wenn dich nur Blattwerk, starker Regen, Schneefall, Nebel oder andere Naturphänomene leicht verschleiern.",
+      "pt": "Você pode tentar se esconder mesmo quando estiver apenas levemente obscurecido por folhagem, chuva forte, neve caindo, névoa ou outros fenômenos naturais.",
+      "it": "Puoi tentare di nasconderti anche quando sei solo leggermente oscurato da fogliame, pioggia battente, neve, nebbia o altri fenomeni naturali."
     },
     "tags": [],
     "data": {},
@@ -2080,13 +2458,19 @@
     "label": {
       "en": "Superior Darkvision",
       "fr": "Vision dans le noir supérieure",
-      "es": "Visión en la oscuridad superior"
+      "es": "Visión en la oscuridad superior",
+      "de": "Überlegene Dunkelsicht",
+      "pt": "Visão no Escuro Superior",
+      "it": "Scurovisione Superiore"
     },
     "parentKey": "drow",
     "description": {
       "en": "Your darkvision has a radius of 120 feet.",
       "fr": "Ta vision dans le noir porte à 36 m.",
-      "es": "Tu visión en la oscuridad alcanza 120 pies."
+      "es": "Tu visión en la oscuridad alcanza 120 pies.",
+      "de": "Deine Dunkelsicht hat einen Radius von 36 m.",
+      "pt": "Sua visão no escuro tem raio de 36 m.",
+      "it": "La tua scurovisione ha un raggio di 36 m."
     },
     "tags": [],
     "data": {},
@@ -2099,13 +2483,19 @@
     "label": {
       "en": "Sunlight Sensitivity",
       "fr": "Sensibilité au soleil",
-      "es": "Sensibilidad a la luz solar"
+      "es": "Sensibilidad a la luz solar",
+      "de": "Empfindlichkeit gegen Sonnenlicht",
+      "pt": "Sensibilidade à Luz Solar",
+      "it": "Sensibilità alla Luce del Sole"
     },
     "parentKey": "drow",
     "description": {
       "en": "You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack or what you are trying to perceive is in direct sunlight.",
       "fr": "Tu as le désavantage aux jets d'attaque et aux tests de Sagesse (Perception) basés sur la vue lorsque toi, la cible de ton attaque ou ce que tu cherches à percevoir est en plein soleil.",
-      "es": "Tienes desventaja en las tiradas de ataque y en las pruebas de Sabiduría (Percepción) basadas en la vista cuando tú, el objetivo de tu ataque o lo que intentas percibir está bajo la luz directa del sol."
+      "es": "Tienes desventaja en las tiradas de ataque y en las pruebas de Sabiduría (Percepción) basadas en la vista cuando tú, el objetivo de tu ataque o lo que intentas percibir está bajo la luz directa del sol.",
+      "de": "Du hast Nachteil bei Angriffswürfen und bei Weisheitswürfen (Wahrnehmung), die auf Sicht beruhen, wenn du, das Ziel deines Angriffs oder das, was du wahrnehmen willst, in direktem Sonnenlicht ist.",
+      "pt": "Você tem desvantagem em jogadas de ataque e em testes de Sabedoria (Percepção) baseados na visão quando você, o alvo do seu ataque ou o que tenta perceber está sob luz solar direta.",
+      "it": "Hai svantaggio ai tiri per colpire e alle prove di Saggezza (Percezione) basate sulla vista quando tu, il bersaglio del tuo attacco o ciò che cerchi di percepire si trova in piena luce solare."
     },
     "tags": [],
     "data": {},
@@ -2118,13 +2508,19 @@
     "label": {
       "en": "Drow Magic",
       "fr": "Magie drow",
-      "es": "Magia drow"
+      "es": "Magia drow",
+      "de": "Drow-Magie",
+      "pt": "Magia Drow",
+      "it": "Magia Drow"
     },
     "parentKey": "drow",
     "description": {
       "en": "You know the dancing lights cantrip. From 3rd level, you can cast faerie fire once, and from 5th level darkness once, without spell slots; each recharges after a long rest. Charisma is your spellcasting ability for these spells.",
       "fr": "Tu connais le sort mineur lumières dansantes. À partir du niveau 3, tu peux lancer lueurs féeriques une fois, et à partir du niveau 5 ténèbres une fois, sans emplacement de sort ; chacun se recharge après un repos long. Le Charisme est ta caractéristique d'incantation pour ces sorts.",
-      "es": "Conoces el truco luces danzantes. A partir del nivel 3 puedes lanzar fuego feérico una vez, y a partir del nivel 5 oscuridad una vez, sin espacios de conjuro; cada uno se recupera tras un descanso largo. El Carisma es tu característica para lanzarlos."
+      "es": "Conoces el truco luces danzantes. A partir del nivel 3 puedes lanzar fuego feérico una vez, y a partir del nivel 5 oscuridad una vez, sin espacios de conjuro; cada uno se recupera tras un descanso largo. El Carisma es tu característica para lanzarlos.",
+      "de": "Du kennst den Zaubertrick Tanzende Lichter. Ab der 3. Stufe kannst du Feenfeuer einmal und ab der 5. Stufe Dunkelheit einmal ohne Zauberplatz wirken; beides erneuert sich nach einer langen Rast. Charisma ist dein Zauberattribut für diese Zauber.",
+      "pt": "Você conhece o truque globos de luz. A partir do 3º nível, pode conjurar fogo das fadas uma vez e, a partir do 5º, escuridão uma vez, sem espaços de magia; cada uma volta após um descanso longo. Carisma é seu atributo de conjuração para essas magias.",
+      "it": "Conosci il trucchetto luci danzanti. Dal 3° livello puoi lanciare luminescenza una volta e dal 5° livello oscurità una volta, senza slot; ciascuno si ricarica dopo un riposo lungo. Il Carisma è la tua caratteristica da incantatore per questi incantesimi."
     },
     "tags": [],
     "data": {
@@ -2144,13 +2540,19 @@
     "label": {
       "en": "Drow Weapon Training",
       "fr": "Entraînement aux armes drows",
-      "es": "Entrenamiento con armas drow"
+      "es": "Entrenamiento con armas drow",
+      "de": "Drow-Waffentraining",
+      "pt": "Treinamento Drow com Armas",
+      "it": "Addestramento nelle Armi dei Drow"
     },
     "parentKey": "drow",
     "description": {
       "en": "You have proficiency with rapiers, shortswords and hand crossbows.",
       "fr": "Tu maîtrises la rapière, l'épée courte et l'arbalète de poing.",
-      "es": "Tienes competencia con estoques, espadas cortas y ballestas de mano."
+      "es": "Tienes competencia con estoques, espadas cortas y ballestas de mano.",
+      "de": "Du bist im Umgang mit Rapieren, Kurzschwertern und Handarmbrüsten geübt.",
+      "pt": "Você tem proficiência com rapieiras, espadas curtas e bestas de mão.",
+      "it": "Hai competenza in stocchi, spade corte e balestre a mano."
     },
     "tags": [],
     "data": {},
@@ -2163,13 +2565,19 @@
     "label": {
       "en": "Lucky",
       "fr": "Chanceux",
-      "es": "Afortunado"
+      "es": "Afortunado",
+      "de": "Glückspilz",
+      "pt": "Sortudo",
+      "it": "Fortunato"
     },
     "parentKey": "halfling",
     "description": {
       "en": "When you roll a 1 on the d20 for an attack roll, ability check or saving throw, you can reroll the die and must use the new roll.",
       "fr": "Lorsque tu obtiens un 1 au d20 lors d'un jet d'attaque, d'un test de caractéristique ou d'un jet de sauvegarde, tu peux relancer le dé et tu dois utiliser le nouveau résultat.",
-      "es": "Cuando saques un 1 en el d20 de una tirada de ataque, prueba de característica o tirada de salvación, puedes volver a tirar el dado y debes usar el nuevo resultado."
+      "es": "Cuando saques un 1 en el d20 de una tirada de ataque, prueba de característica o tirada de salvación, puedes volver a tirar el dado y debes usar el nuevo resultado.",
+      "de": "Wenn du bei einem Angriffs-, Attributs- oder Rettungswurf eine 1 auf dem W20 würfelst, kannst du den Würfel erneut werfen und musst das neue Ergebnis verwenden.",
+      "pt": "Quando você tira 1 no d20 em uma jogada de ataque, teste de atributo ou teste de resistência, pode rolar o dado novamente e deve usar o novo resultado.",
+      "it": "Quando ottieni 1 sul d20 in un tiro per colpire, una prova di caratteristica o un tiro salvezza, puoi ripetere il tiro e devi usare il nuovo risultato."
     },
     "tags": [],
     "data": {},
@@ -2182,13 +2590,19 @@
     "label": {
       "en": "Brave",
       "fr": "Brave",
-      "es": "Valiente"
+      "es": "Valiente",
+      "de": "Tapfer",
+      "pt": "Bravura",
+      "it": "Coraggioso"
     },
     "parentKey": "halfling",
     "description": {
       "en": "You have advantage on saving throws against being frightened.",
       "fr": "Tu as l'avantage aux jets de sauvegarde contre l'état effrayé.",
-      "es": "Tienes ventaja en las tiradas de salvación para evitar ser asustado."
+      "es": "Tienes ventaja en las tiradas de salvación para evitar ser asustado.",
+      "de": "Du hast Vorteil bei Rettungswürfen dagegen, verängstigt zu werden.",
+      "pt": "Você tem vantagem em testes de resistência contra ficar amedrontado.",
+      "it": "Hai vantaggio ai tiri salvezza per non essere spaventato."
     },
     "tags": [],
     "data": {},
@@ -2201,13 +2615,19 @@
     "label": {
       "en": "Halfling Nimbleness",
       "fr": "Agilité halfeline",
-      "es": "Agilidad de mediano"
+      "es": "Agilidad de mediano",
+      "de": "Halblingsgewandtheit",
+      "pt": "Agilidade Halfling",
+      "it": "Agilità Halfling"
     },
     "parentKey": "halfling",
     "description": {
       "en": "You can move through the space of any creature that is of a size larger than yours.",
       "fr": "Tu peux traverser l'espace de toute créature d'une taille supérieure à la tienne.",
-      "es": "Puedes moverte a través del espacio de cualquier criatura de un tamaño mayor que el tuyo."
+      "es": "Puedes moverte a través del espacio de cualquier criatura de un tamaño mayor que el tuyo.",
+      "de": "Du kannst dich durch den Bereich jeder Kreatur bewegen, die größer ist als du.",
+      "pt": "Você pode atravessar o espaço de qualquer criatura de tamanho maior que o seu.",
+      "it": "Puoi muoverti attraverso lo spazio di qualsiasi creatura di taglia superiore alla tua."
     },
     "tags": [],
     "data": {},
@@ -2220,13 +2640,19 @@
     "label": {
       "en": "Naturally Stealthy",
       "fr": "Discrétion naturelle",
-      "es": "Sigiloso por naturaleza"
+      "es": "Sigiloso por naturaleza",
+      "de": "Von Natur aus heimlich",
+      "pt": "Furtividade Natural",
+      "it": "Furtività Innata"
     },
     "parentKey": "lightfoot-halfling",
     "description": {
       "en": "You can attempt to hide even when you are obscured only by a creature that is at least one size larger than you.",
       "fr": "Tu peux tenter de te cacher même lorsque tu n'es masqué que par une créature d'au moins une taille de plus que toi.",
-      "es": "Puedes intentar esconderte incluso cuando solo te oculte una criatura al menos un tamaño mayor que tú."
+      "es": "Puedes intentar esconderte incluso cuando solo te oculte una criatura al menos un tamaño mayor que tú.",
+      "de": "Du kannst auch dann versuchen, dich zu verstecken, wenn dich nur eine Kreatur verdeckt, die mindestens eine Größenkategorie größer ist als du.",
+      "pt": "Você pode tentar se esconder mesmo quando estiver encoberto apenas por uma criatura pelo menos um tamanho maior que você.",
+      "it": "Puoi tentare di nasconderti anche quando sei coperto solo da una creatura di almeno una taglia superiore alla tua."
     },
     "tags": [],
     "data": {},
@@ -2239,13 +2665,19 @@
     "label": {
       "en": "Stout Resilience",
       "fr": "Résistance des robustes",
-      "es": "Resistencia de los fornidos"
+      "es": "Resistencia de los fornidos",
+      "de": "Robuste Unverwüstlichkeit",
+      "pt": "Resiliência dos Robustos",
+      "it": "Resilienza dei Tozzi"
     },
     "parentKey": "stout-halfling",
     "description": {
       "en": "You have advantage on saving throws against poison, and you have resistance to poison damage.",
       "fr": "Tu as l'avantage aux jets de sauvegarde contre le poison et tu as la résistance aux dégâts de poison.",
-      "es": "Tienes ventaja en las tiradas de salvación contra veneno y resistencia al daño de veneno."
+      "es": "Tienes ventaja en las tiradas de salvación contra veneno y resistencia al daño de veneno.",
+      "de": "Du hast Vorteil bei Rettungswürfen gegen Gift und Resistenz gegen Giftschaden.",
+      "pt": "Você tem vantagem em testes de resistência contra veneno e resistência a dano de veneno.",
+      "it": "Hai vantaggio ai tiri salvezza contro il veleno e resistenza ai danni da veleno."
     },
     "tags": [],
     "data": {},
@@ -2258,13 +2690,19 @@
     "label": {
       "en": "Extra Language",
       "fr": "Langue supplémentaire",
-      "es": "Idioma adicional"
+      "es": "Idioma adicional",
+      "de": "Zusätzliche Sprache",
+      "pt": "Idioma Extra",
+      "it": "Linguaggio Extra"
     },
     "parentKey": "human",
     "description": {
       "en": "You can speak, read and write Common and one extra language of your choice.",
       "fr": "Tu sais parler, lire et écrire le commun et une langue supplémentaire de ton choix.",
-      "es": "Puedes hablar, leer y escribir el común y un idioma adicional de tu elección."
+      "es": "Puedes hablar, leer y escribir el común y un idioma adicional de tu elección.",
+      "de": "Du kannst die Gemeinsprache und eine zusätzliche Sprache deiner Wahl sprechen, lesen und schreiben.",
+      "pt": "Você sabe falar, ler e escrever Comum e um idioma extra à sua escolha.",
+      "it": "Sai parlare, leggere e scrivere il Comune e un linguaggio extra a tua scelta."
     },
     "tags": [],
     "data": {},
@@ -2277,13 +2715,19 @@
     "label": {
       "en": "Skills",
       "fr": "Compétences",
-      "es": "Habilidades"
+      "es": "Habilidades",
+      "de": "Fertigkeiten",
+      "pt": "Perícias",
+      "it": "Abilità"
     },
     "parentKey": "variant-human",
     "description": {
       "en": "You gain proficiency in one skill of your choice.",
       "fr": "Tu obtiens la maîtrise d'une compétence de ton choix.",
-      "es": "Obtienes competencia en una habilidad de tu elección."
+      "es": "Obtienes competencia en una habilidad de tu elección.",
+      "de": "Du bist in einer Fertigkeit deiner Wahl geübt.",
+      "pt": "Você ganha proficiência em uma perícia à sua escolha.",
+      "it": "Ottieni competenza in un'abilità a tua scelta."
     },
     "tags": [],
     "data": {},
@@ -2296,13 +2740,19 @@
     "label": {
       "en": "Feat",
       "fr": "Don",
-      "es": "Dote"
+      "es": "Dote",
+      "de": "Talent",
+      "pt": "Talento",
+      "it": "Talento"
     },
     "parentKey": "variant-human",
     "description": {
       "en": "You gain one feat of your choice.",
       "fr": "Tu obtiens un don de ton choix.",
-      "es": "Obtienes una dote de tu elección."
+      "es": "Obtienes una dote de tu elección.",
+      "de": "Du erhältst ein Talent deiner Wahl.",
+      "pt": "Você ganha um talento à sua escolha.",
+      "it": "Ottieni un talento a tua scelta."
     },
     "tags": [],
     "data": {},
@@ -2315,13 +2765,19 @@
     "label": {
       "en": "Draconic Ancestry",
       "fr": "Ascendance draconique",
-      "es": "Linaje dracónico"
+      "es": "Linaje dracónico",
+      "de": "Drakonische Abstammung",
+      "pt": "Ancestralidade Dracônica",
+      "it": "Discendenza Draconica"
     },
     "parentKey": "dragonborn",
     "description": {
       "en": "You have draconic ancestry. Choose one type of dragon: it determines the damage type and area of your breath weapon and your damage resistance.",
       "fr": "Tu as une ascendance draconique. Choisis un type de dragon : il détermine le type de dégâts et la zone de ton souffle ainsi que ta résistance aux dégâts.",
-      "es": "Tienes linaje dracónico. Elige un tipo de dragón: determina el tipo de daño y el área de tu arma de aliento y tu resistencia al daño."
+      "es": "Tienes linaje dracónico. Elige un tipo de dragón: determina el tipo de daño y el área de tu arma de aliento y tu resistencia al daño.",
+      "de": "Du hast drakonische Vorfahren. Wähle eine Drachenart: Sie bestimmt Schadensart und Wirkungsbereich deiner Odemwaffe sowie deine Schadensresistenz.",
+      "pt": "Você tem ancestralidade dracônica. Escolha um tipo de dragão: ele define o tipo de dano e a área da sua arma de sopro e sua resistência a dano.",
+      "it": "Hai antenati draconici. Scegli un tipo di drago: determina il tipo di danno e l'area del tuo soffio e la tua resistenza ai danni."
     },
     "tags": [],
     "data": {},
@@ -2334,13 +2790,19 @@
     "label": {
       "en": "Breath Weapon",
       "fr": "Souffle",
-      "es": "Arma de aliento"
+      "es": "Arma de aliento",
+      "de": "Odemwaffe",
+      "pt": "Arma de Sopro",
+      "it": "Soffio"
     },
     "parentKey": "dragonborn",
     "description": {
       "en": "As an action, you exhale destructive energy in the area set by your ancestry. Each creature in the area makes a saving throw (DC 8 + your Constitution modifier + your proficiency bonus), taking 2d6 damage on a failure or half as much on a success. The damage becomes 3d6 at 6th level, 4d6 at 11th and 5d6 at 16th. You can use it again after a short or long rest.",
       "fr": "Par une action, tu exhales une énergie destructrice dans la zone définie par ton ascendance. Chaque créature dans la zone fait un jet de sauvegarde (DD 8 + ton modificateur de Constitution + ton bonus de maîtrise) et subit 2d6 dégâts en cas d'échec, la moitié en cas de réussite. Les dégâts passent à 3d6 au niveau 6, 4d6 au niveau 11 et 5d6 au niveau 16. Tu peux l'utiliser à nouveau après un repos court ou long.",
-      "es": "Como acción, exhalas energía destructiva en el área que indique tu linaje. Cada criatura en el área hace una tirada de salvación (CD 8 + tu modificador de Constitución + tu bonificador por competencia) y recibe 2d6 de daño si falla o la mitad si tiene éxito. El daño pasa a 3d6 en el nivel 6, 4d6 en el 11 y 5d6 en el 16. Puedes volver a usarla tras un descanso corto o largo."
+      "es": "Como acción, exhalas energía destructiva en el área que indique tu linaje. Cada criatura en el área hace una tirada de salvación (CD 8 + tu modificador de Constitución + tu bonificador por competencia) y recibe 2d6 de daño si falla o la mitad si tiene éxito. El daño pasa a 3d6 en el nivel 6, 4d6 en el 11 y 5d6 en el 16. Puedes volver a usarla tras un descanso corto o largo.",
+      "de": "Als Aktion stößt du zerstörerische Energie in dem durch deine Abstammung bestimmten Bereich aus. Jede Kreatur darin führt einen Rettungswurf aus (SG 8 + dein Konstitutionsmodifikator + dein Übungsbonus) und erleidet bei einem Fehlschlag 2W6 Schaden, bei Erfolg die Hälfte. Der Schaden steigt auf 3W6 auf der 6. Stufe, 4W6 auf der 11. und 5W6 auf der 16. Nach einer kurzen oder langen Rast kannst du dies erneut tun.",
+      "pt": "Com uma ação, você exala energia destrutiva na área definida pela sua ancestralidade. Cada criatura na área faz um teste de resistência (CD 8 + seu modificador de Constituição + seu bônus de proficiência), sofrendo 2d6 de dano em uma falha ou metade em um sucesso. O dano passa a 3d6 no 6º nível, 4d6 no 11º e 5d6 no 16º. Pode usar isso de novo após um descanso curto ou longo.",
+      "it": "Con un'azione, esali energia distruttiva nell'area determinata dalla tua discendenza. Ogni creatura nell'area effettua un tiro salvezza (CD 8 + modificatore di Costituzione + bonus di competenza) e subisce 2d6 danni se fallisce o la metà se riesce. I danni diventano 3d6 al 6° livello, 4d6 all'11° e 5d6 al 16°. Puoi rifarlo dopo un riposo breve o lungo."
     },
     "tags": [],
     "data": {
@@ -2360,13 +2822,19 @@
     "label": {
       "en": "Damage Resistance",
       "fr": "Résistance aux dégâts",
-      "es": "Resistencia al daño"
+      "es": "Resistencia al daño",
+      "de": "Schadensresistenz",
+      "pt": "Resistência a Dano",
+      "it": "Resistenza ai Danni"
     },
     "parentKey": "dragonborn",
     "description": {
       "en": "You have resistance to the damage type associated with your draconic ancestry.",
       "fr": "Tu as la résistance au type de dégâts associé à ton ascendance draconique.",
-      "es": "Tienes resistencia al tipo de daño asociado a tu linaje dracónico."
+      "es": "Tienes resistencia al tipo de daño asociado a tu linaje dracónico.",
+      "de": "Du hast Resistenz gegen die Schadensart deiner drakonischen Abstammung.",
+      "pt": "Você tem resistência ao tipo de dano associado à sua ancestralidade dracônica.",
+      "it": "Hai resistenza al tipo di danno associato alla tua discendenza draconica."
     },
     "tags": [],
     "data": {},
@@ -2379,13 +2847,19 @@
     "label": {
       "en": "Darkvision",
       "fr": "Vision dans le noir",
-      "es": "Visión en la oscuridad"
+      "es": "Visión en la oscuridad",
+      "de": "Dunkelsicht",
+      "pt": "Visão no Escuro",
+      "it": "Scurovisione"
     },
     "parentKey": "gnome",
     "description": {
       "en": "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
       "fr": "Tu vois dans la pénombre jusqu'à 18 m comme en pleine lumière, et dans l'obscurité comme dans la pénombre. Dans l'obscurité, tu ne distingues pas les couleurs, seulement des nuances de gris.",
-      "es": "Ves en luz tenue a 60 pies como si fuera luz brillante, y en la oscuridad como si fuera luz tenue. En la oscuridad no distingues colores, solo tonos de gris."
+      "es": "Ves en luz tenue a 60 pies como si fuera luz brillante, y en la oscuridad como si fuera luz tenue. En la oscuridad no distingues colores, solo tonos de gris.",
+      "de": "Du siehst im Umkreis von 18 m bei dämmrigem Licht wie bei hellem Licht und in Dunkelheit wie bei dämmrigem Licht. In Dunkelheit erkennst du keine Farben, nur Grautöne.",
+      "pt": "Você enxerga na penumbra a até 18 m como se fosse luz plena, e na escuridão como se fosse penumbra. Você não distingue cores na escuridão, apenas tons de cinza.",
+      "it": "Entro 18 m puoi vedere in luce fioca come se fosse luce intensa e nell'oscurità come se fosse luce fioca. Nell'oscurità non distingui i colori, solo tonalità di grigio."
     },
     "tags": [],
     "data": {},
@@ -2398,13 +2872,19 @@
     "label": {
       "en": "Gnome Cunning",
       "fr": "Ruse gnome",
-      "es": "Astucia gnoma"
+      "es": "Astucia gnoma",
+      "de": "Gnomische Gerissenheit",
+      "pt": "Esperteza Gnômica",
+      "it": "Astuzia Gnomesca"
     },
     "parentKey": "gnome",
     "description": {
       "en": "You have advantage on all Intelligence, Wisdom and Charisma saving throws against magic.",
       "fr": "Tu as l'avantage à tous les jets de sauvegarde d'Intelligence, de Sagesse et de Charisme contre la magie.",
-      "es": "Tienes ventaja en todas las tiradas de salvación de Inteligencia, Sabiduría y Carisma contra la magia."
+      "es": "Tienes ventaja en todas las tiradas de salvación de Inteligencia, Sabiduría y Carisma contra la magia.",
+      "de": "Du hast Vorteil bei allen Intelligenz-, Weisheits- und Charismarettungswürfen gegen Magie.",
+      "pt": "Você tem vantagem em todos os testes de resistência de Inteligência, Sabedoria e Carisma contra magia.",
+      "it": "Hai vantaggio a tutti i tiri salvezza su Intelligenza, Saggezza e Carisma contro la magia."
     },
     "tags": [],
     "data": {},
@@ -2417,13 +2897,19 @@
     "label": {
       "en": "Natural Illusionist",
       "fr": "Illusionniste-né",
-      "es": "Ilusionista nato"
+      "es": "Ilusionista nato",
+      "de": "Geborener Illusionist",
+      "pt": "Ilusionista Nato",
+      "it": "Illusionista Nato"
     },
     "parentKey": "forest-gnome",
     "description": {
       "en": "You know the minor illusion cantrip. Intelligence is your spellcasting ability for it.",
       "fr": "Tu connais le sort mineur illusion mineure. L'Intelligence est ta caractéristique d'incantation pour ce sort.",
-      "es": "Conoces el truco ilusión menor. La Inteligencia es tu característica para lanzarlo."
+      "es": "Conoces el truco ilusión menor. La Inteligencia es tu característica para lanzarlo.",
+      "de": "Du kennst den Zaubertrick Einfache Illusion. Intelligenz ist dein Zauberattribut dafür.",
+      "pt": "Você conhece o truque ilusão menor. Inteligência é seu atributo de conjuração para ele.",
+      "it": "Conosci il trucchetto illusione minore. L'Intelligenza è la tua caratteristica da incantatore per esso."
     },
     "tags": [],
     "data": {},
@@ -2436,13 +2922,19 @@
     "label": {
       "en": "Speak with Small Beasts",
       "fr": "Communication avec les petits animaux",
-      "es": "Hablar con bestias pequeñas"
+      "es": "Hablar con bestias pequeñas",
+      "de": "Mit kleinen Tieren sprechen",
+      "pt": "Falar com Feras Pequenas",
+      "it": "Parlare con le Piccole Bestie"
     },
     "parentKey": "forest-gnome",
     "description": {
       "en": "Through sounds and gestures, you can communicate simple ideas with Small or smaller beasts.",
       "fr": "Par des sons et des gestes, tu peux communiquer des idées simples aux bêtes de taille Petite ou inférieure.",
-      "es": "Mediante sonidos y gestos, puedes comunicar ideas sencillas a bestias de tamaño Pequeño o inferior."
+      "es": "Mediante sonidos y gestos, puedes comunicar ideas sencillas a bestias de tamaño Pequeño o inferior.",
+      "de": "Durch Laute und Gesten kannst du Tieren der Größe Klein oder kleiner einfache Ideen vermitteln.",
+      "pt": "Por meio de sons e gestos, você pode comunicar ideias simples a feras Pequenas ou menores.",
+      "it": "Con suoni e gesti puoi comunicare idee semplici a bestie di taglia Piccola o inferiore."
     },
     "tags": [],
     "data": {},
@@ -2455,13 +2947,19 @@
     "label": {
       "en": "Artificer's Lore",
       "fr": "Connaissances d'artificier",
-      "es": "Saber de artífice"
+      "es": "Saber de artífice",
+      "de": "Wissen des Tüftlers",
+      "pt": "Conhecimento de Artífice",
+      "it": "Conoscenze da Artefice"
     },
     "parentKey": "rock-gnome",
     "description": {
       "en": "Whenever you make an Intelligence (History) check related to magic items, alchemical objects or technological devices, you can add twice your proficiency bonus instead of any proficiency bonus you normally apply.",
       "fr": "Lorsque tu fais un test d'Intelligence (Histoire) lié aux objets magiques, aux objets alchimiques ou aux appareils technologiques, tu peux ajouter le double de ton bonus de maîtrise au lieu du bonus que tu appliques normalement.",
-      "es": "Cuando hagas una prueba de Inteligencia (Historia) relacionada con objetos mágicos, alquímicos o dispositivos tecnológicos, puedes sumar el doble de tu bonificador por competencia en lugar del que aplicarías normalmente."
+      "es": "Cuando hagas una prueba de Inteligencia (Historia) relacionada con objetos mágicos, alquímicos o dispositivos tecnológicos, puedes sumar el doble de tu bonificador por competencia en lugar del que aplicarías normalmente.",
+      "de": "Bei jedem Intelligenzwurf (Geschichte) zu magischen Gegenständen, alchemistischen Objekten oder technischen Geräten kannst du statt deines üblichen Übungsbonus das Doppelte davon addieren.",
+      "pt": "Sempre que fizer um teste de Inteligência (História) relacionado a itens mágicos, objetos alquímicos ou dispositivos tecnológicos, você pode somar o dobro do seu bônus de proficiência no lugar do que somaria normalmente.",
+      "it": "Ogni volta che effettui una prova di Intelligenza (Storia) relativa a oggetti magici, oggetti alchemici o congegni tecnologici, puoi aggiungere il doppio del bonus di competenza al posto di quello che applichi normalmente."
     },
     "tags": [],
     "data": {},
@@ -2474,13 +2972,19 @@
     "label": {
       "en": "Tinker",
       "fr": "Bricoleur",
-      "es": "Hojalatero"
+      "es": "Hojalatero",
+      "de": "Tüftler",
+      "pt": "Engenhoqueiro",
+      "it": "Inventore"
     },
     "parentKey": "rock-gnome",
     "description": {
       "en": "You have proficiency with tinker's tools. Using them, you can spend 1 hour and 10 gp of materials to build a Tiny clockwork device (AC 5, 1 hp): a clockwork toy, a fire starter or a music box. A device stops working after 24 hours unless you spend 1 hour repairing it, and you can have up to three active at a time.",
       "fr": "Tu maîtrises les outils de bricoleur. Avec eux, tu peux consacrer 1 heure et 10 po de matériaux à fabriquer un mécanisme Très petit (CA 5, 1 pv) : un jouet mécanique, un allume-feu ou une boîte à musique. Un mécanisme cesse de fonctionner au bout de 24 heures sauf si tu passes 1 heure à le réparer, et tu peux en avoir jusqu'à trois actifs à la fois.",
-      "es": "Tienes competencia con herramientas de hojalatero. Con ellas puedes invertir 1 hora y 10 po de materiales en construir un mecanismo Diminuto (CA 5, 1 pg): un juguete de cuerda, un encendedor o una caja de música. Un mecanismo deja de funcionar tras 24 horas salvo que dediques 1 hora a repararlo, y puedes tener hasta tres activos a la vez."
+      "es": "Tienes competencia con herramientas de hojalatero. Con ellas puedes invertir 1 hora y 10 po de materiales en construir un mecanismo Diminuto (CA 5, 1 pg): un juguete de cuerda, un encendedor o una caja de música. Un mecanismo deja de funcionar tras 24 horas salvo que dediques 1 hora a repararlo, y puedes tener hasta tres activos a la vez.",
+      "de": "Du bist im Umgang mit Tüftlerwerkzeug geübt. Damit kannst du in 1 Stunde und mit Material für 10 GM ein winziges Uhrwerk (RK 5, 1 TP) bauen: ein Uhrwerkspielzeug, einen Feueranzünder oder eine Spieldose. Ein Gerät funktioniert nach 24 Stunden nicht mehr, es sei denn, du reparierst es 1 Stunde lang; du kannst bis zu drei gleichzeitig in Betrieb haben.",
+      "pt": "Você tem proficiência com ferramentas de engenhoqueiro. Com elas, pode gastar 1 hora e 10 PO em materiais para construir um dispositivo mecânico Miúdo (CA 5, 1 PV): um brinquedo mecânico, um acendedor ou uma caixa de música. O dispositivo para de funcionar após 24 horas, a menos que você gaste 1 hora consertando-o, e você pode ter até três ativos ao mesmo tempo.",
+      "it": "Hai competenza negli strumenti da inventore. Con essi puoi impiegare 1 ora e 10 mo di materiali per costruire un congegno meccanico Minuscolo (CA 5, 1 PF): un giocattolo meccanico, un accendifuoco o un carillon. Un congegno smette di funzionare dopo 24 ore a meno che tu non dedichi 1 ora a ripararlo, e puoi averne fino a tre attivi contemporaneamente."
     },
     "tags": [],
     "data": {},
@@ -2493,13 +2997,19 @@
     "label": {
       "en": "Darkvision",
       "fr": "Vision dans le noir",
-      "es": "Visión en la oscuridad"
+      "es": "Visión en la oscuridad",
+      "de": "Dunkelsicht",
+      "pt": "Visão no Escuro",
+      "it": "Scurovisione"
     },
     "parentKey": "half-elf",
     "description": {
       "en": "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
       "fr": "Tu vois dans la pénombre jusqu'à 18 m comme en pleine lumière, et dans l'obscurité comme dans la pénombre. Dans l'obscurité, tu ne distingues pas les couleurs, seulement des nuances de gris.",
-      "es": "Ves en luz tenue a 60 pies como si fuera luz brillante, y en la oscuridad como si fuera luz tenue. En la oscuridad no distingues colores, solo tonos de gris."
+      "es": "Ves en luz tenue a 60 pies como si fuera luz brillante, y en la oscuridad como si fuera luz tenue. En la oscuridad no distingues colores, solo tonos de gris.",
+      "de": "Du siehst im Umkreis von 18 m bei dämmrigem Licht wie bei hellem Licht und in Dunkelheit wie bei dämmrigem Licht. In Dunkelheit erkennst du keine Farben, nur Grautöne.",
+      "pt": "Você enxerga na penumbra a até 18 m como se fosse luz plena, e na escuridão como se fosse penumbra. Você não distingue cores na escuridão, apenas tons de cinza.",
+      "it": "Entro 18 m puoi vedere in luce fioca come se fosse luce intensa e nell'oscurità come se fosse luce fioca. Nell'oscurità non distingui i colori, solo tonalità di grigio."
     },
     "tags": [],
     "data": {},
@@ -2512,13 +3022,19 @@
     "label": {
       "en": "Fey Ancestry",
       "fr": "Ascendance féerique",
-      "es": "Linaje feérico"
+      "es": "Linaje feérico",
+      "de": "Feenblut",
+      "pt": "Ancestralidade Feérica",
+      "it": "Retaggio Fatato"
     },
     "parentKey": "half-elf",
     "description": {
       "en": "You have advantage on saving throws against being charmed, and magic can't put you to sleep.",
       "fr": "Tu as l'avantage aux jets de sauvegarde contre l'état charmé, et la magie ne peut pas t'endormir.",
-      "es": "Tienes ventaja en las tiradas de salvación para evitar ser hechizado, y la magia no puede dormirte."
+      "es": "Tienes ventaja en las tiradas de salvación para evitar ser hechizado, y la magia no puede dormirte.",
+      "de": "Du hast Vorteil bei Rettungswürfen dagegen, bezaubert zu werden, und kannst nicht durch Magie eingeschläfert werden.",
+      "pt": "Você tem vantagem em testes de resistência contra ser enfeitiçado, e magia não pode fazê-lo dormir.",
+      "it": "Hai vantaggio ai tiri salvezza per non essere affascinato e la magia non può farti addormentare."
     },
     "tags": [],
     "data": {},
@@ -2531,13 +3047,19 @@
     "label": {
       "en": "Skill Versatility",
       "fr": "Polyvalence",
-      "es": "Versatilidad con habilidades"
+      "es": "Versatilidad con habilidades",
+      "de": "Vielseitige Fertigkeiten",
+      "pt": "Versatilidade em Perícias",
+      "it": "Versatilità nelle Abilità"
     },
     "parentKey": "half-elf",
     "description": {
       "en": "You gain proficiency in two skills of your choice.",
       "fr": "Tu obtiens la maîtrise de deux compétences de ton choix.",
-      "es": "Obtienes competencia en dos habilidades de tu elección."
+      "es": "Obtienes competencia en dos habilidades de tu elección.",
+      "de": "Du bist in zwei Fertigkeiten deiner Wahl geübt.",
+      "pt": "Você ganha proficiência em duas perícias à sua escolha.",
+      "it": "Ottieni competenza in due abilità a tua scelta."
     },
     "tags": [],
     "data": {},
@@ -2550,13 +3072,19 @@
     "label": {
       "en": "Ability Score Increase",
       "fr": "Augmentation de caractéristiques",
-      "es": "Mejora de característica"
+      "es": "Mejora de característica",
+      "de": "Attributswerterhöhung",
+      "pt": "Aumento no Valor de Atributo",
+      "it": "Incremento dei Punteggi di Caratteristica"
     },
     "parentKey": "half-elf",
     "description": {
       "en": "Your Charisma score increases by 2, and two other ability scores of your choice increase by 1.",
       "fr": "Ton Charisme augmente de 2, et deux autres caractéristiques de ton choix augmentent de 1.",
-      "es": "Tu Carisma aumenta en 2, y otras dos características de tu elección aumentan en 1."
+      "es": "Tu Carisma aumenta en 2, y otras dos características de tu elección aumentan en 1.",
+      "de": "Dein Charismawert steigt um 2, und zwei andere Attributswerte deiner Wahl steigen um 1.",
+      "pt": "Seu valor de Carisma aumenta em 2, e dois outros valores de atributo à sua escolha aumentam em 1.",
+      "it": "Il tuo punteggio di Carisma aumenta di 2 e altri due punteggi di caratteristica a tua scelta aumentano di 1."
     },
     "tags": [],
     "data": {},
@@ -2569,13 +3097,19 @@
     "label": {
       "en": "Darkvision",
       "fr": "Vision dans le noir",
-      "es": "Visión en la oscuridad"
+      "es": "Visión en la oscuridad",
+      "de": "Dunkelsicht",
+      "pt": "Visão no Escuro",
+      "it": "Scurovisione"
     },
     "parentKey": "half-orc",
     "description": {
       "en": "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
       "fr": "Tu vois dans la pénombre jusqu'à 18 m comme en pleine lumière, et dans l'obscurité comme dans la pénombre. Dans l'obscurité, tu ne distingues pas les couleurs, seulement des nuances de gris.",
-      "es": "Ves en luz tenue a 60 pies como si fuera luz brillante, y en la oscuridad como si fuera luz tenue. En la oscuridad no distingues colores, solo tonos de gris."
+      "es": "Ves en luz tenue a 60 pies como si fuera luz brillante, y en la oscuridad como si fuera luz tenue. En la oscuridad no distingues colores, solo tonos de gris.",
+      "de": "Du siehst im Umkreis von 18 m bei dämmrigem Licht wie bei hellem Licht und in Dunkelheit wie bei dämmrigem Licht. In Dunkelheit erkennst du keine Farben, nur Grautöne.",
+      "pt": "Você enxerga na penumbra a até 18 m como se fosse luz plena, e na escuridão como se fosse penumbra. Você não distingue cores na escuridão, apenas tons de cinza.",
+      "it": "Entro 18 m puoi vedere in luce fioca come se fosse luce intensa e nell'oscurità come se fosse luce fioca. Nell'oscurità non distingui i colori, solo tonalità di grigio."
     },
     "tags": [],
     "data": {},
@@ -2588,13 +3122,19 @@
     "label": {
       "en": "Menacing",
       "fr": "Menaçant",
-      "es": "Amenazador"
+      "es": "Amenazador",
+      "de": "Bedrohlich",
+      "pt": "Ameaçador",
+      "it": "Minaccioso"
     },
     "parentKey": "half-orc",
     "description": {
       "en": "You gain proficiency in the Intimidation skill.",
       "fr": "Tu maîtrises la compétence Intimidation.",
-      "es": "Tienes competencia en la habilidad Intimidación."
+      "es": "Tienes competencia en la habilidad Intimidación.",
+      "de": "Du bist in der Fertigkeit Einschüchtern geübt.",
+      "pt": "Você ganha proficiência na perícia Intimidação.",
+      "it": "Ottieni competenza nell'abilità Intimidire."
     },
     "tags": [],
     "data": {},
@@ -2607,13 +3147,19 @@
     "label": {
       "en": "Relentless Endurance",
       "fr": "Endurance implacable",
-      "es": "Aguante incansable"
+      "es": "Aguante incansable",
+      "de": "Unerbittliche Ausdauer",
+      "pt": "Resistência Implacável",
+      "it": "Tenacia Implacabile"
     },
     "parentKey": "half-orc",
     "description": {
       "en": "When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. You can't use this feature again until you finish a long rest.",
       "fr": "Lorsque tes points de vie tombent à 0 sans que tu sois tué sur le coup, tu peux rester à 1 point de vie à la place. Tu ne peux pas réutiliser cette aptitude avant d'avoir terminé un repos long.",
-      "es": "Cuando tus puntos de golpe se reducen a 0 sin morir en el acto, puedes quedarte a 1 punto de golpe en su lugar. No puedes volver a usar este rasgo hasta terminar un descanso largo."
+      "es": "Cuando tus puntos de golpe se reducen a 0 sin morir en el acto, puedes quedarte a 1 punto de golpe en su lugar. No puedes volver a usar este rasgo hasta terminar un descanso largo.",
+      "de": "Wenn du auf 0 Trefferpunkte sinkst, aber nicht sofort getötet wirst, kannst du stattdessen auf 1 Trefferpunkt sinken. Dies geht erst nach einer langen Rast wieder.",
+      "pt": "Quando for reduzido a 0 pontos de vida sem morrer imediatamente, você pode ficar com 1 ponto de vida. Não pode usar esta característica de novo até terminar um descanso longo.",
+      "it": "Quando scendi a 0 punti ferita senza morire sul colpo, puoi restare invece a 1 punto ferita. Non puoi rifarlo finché non completi un riposo lungo."
     },
     "tags": [],
     "data": {
@@ -2633,13 +3179,19 @@
     "label": {
       "en": "Savage Attacks",
       "fr": "Attaques sauvages",
-      "es": "Ataques salvajes"
+      "es": "Ataques salvajes",
+      "de": "Wilde Angriffe",
+      "pt": "Ataques Selvagens",
+      "it": "Attacchi Selvaggi"
     },
     "parentKey": "half-orc",
     "description": {
       "en": "When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit.",
       "fr": "Lorsque tu obtiens un coup critique avec une attaque d'arme au corps à corps, tu peux lancer une fois de plus l'un des dés de dégâts de l'arme et l'ajouter aux dégâts supplémentaires du critique.",
-      "es": "Cuando consigas un impacto crítico con un ataque con arma cuerpo a cuerpo, puedes tirar una vez más uno de los dados de daño del arma y sumarlo al daño extra del crítico."
+      "es": "Cuando consigas un impacto crítico con un ataque con arma cuerpo a cuerpo, puedes tirar una vez más uno de los dados de daño del arma y sumarlo al daño extra del crítico.",
+      "de": "Bei einem kritischen Treffer mit einem Nahkampfwaffenangriff kannst du einen Schadenswürfel der Waffe ein weiteres Mal werfen und zum zusätzlichen Schaden addieren.",
+      "pt": "Quando conseguir um acerto crítico com um ataque de arma corpo a corpo, você pode rolar um dos dados de dano da arma mais uma vez e somá-lo ao dano extra do acerto crítico.",
+      "it": "Quando metti a segno un colpo critico con un attacco con arma da mischia, puoi tirare un'altra volta uno dei dadi di danno dell'arma e aggiungerlo ai danni extra del critico."
     },
     "tags": [],
     "data": {},
@@ -2652,13 +3204,19 @@
     "label": {
       "en": "Darkvision",
       "fr": "Vision dans le noir",
-      "es": "Visión en la oscuridad"
+      "es": "Visión en la oscuridad",
+      "de": "Dunkelsicht",
+      "pt": "Visão no Escuro",
+      "it": "Scurovisione"
     },
     "parentKey": "tiefling",
     "description": {
       "en": "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
       "fr": "Tu vois dans la pénombre jusqu'à 18 m comme en pleine lumière, et dans l'obscurité comme dans la pénombre. Dans l'obscurité, tu ne distingues pas les couleurs, seulement des nuances de gris.",
-      "es": "Ves en luz tenue a 60 pies como si fuera luz brillante, y en la oscuridad como si fuera luz tenue. En la oscuridad no distingues colores, solo tonos de gris."
+      "es": "Ves en luz tenue a 60 pies como si fuera luz brillante, y en la oscuridad como si fuera luz tenue. En la oscuridad no distingues colores, solo tonos de gris.",
+      "de": "Du siehst im Umkreis von 18 m bei dämmrigem Licht wie bei hellem Licht und in Dunkelheit wie bei dämmrigem Licht. In Dunkelheit erkennst du keine Farben, nur Grautöne.",
+      "pt": "Você enxerga na penumbra a até 18 m como se fosse luz plena, e na escuridão como se fosse penumbra. Você não distingue cores na escuridão, apenas tons de cinza.",
+      "it": "Entro 18 m puoi vedere in luce fioca come se fosse luce intensa e nell'oscurità come se fosse luce fioca. Nell'oscurità non distingui i colori, solo tonalità di grigio."
     },
     "tags": [],
     "data": {},
@@ -2671,13 +3229,19 @@
     "label": {
       "en": "Hellish Resistance",
       "fr": "Résistance infernale",
-      "es": "Resistencia infernal"
+      "es": "Resistencia infernal",
+      "de": "Höllische Resistenz",
+      "pt": "Resistência Infernal",
+      "it": "Resistenza Infernale"
     },
     "parentKey": "tiefling",
     "description": {
       "en": "You have resistance to fire damage.",
       "fr": "Tu as la résistance aux dégâts de feu.",
-      "es": "Tienes resistencia al daño de fuego."
+      "es": "Tienes resistencia al daño de fuego.",
+      "de": "Du hast Resistenz gegen Feuerschaden.",
+      "pt": "Você tem resistência a dano de fogo.",
+      "it": "Hai resistenza ai danni da fuoco."
     },
     "tags": [],
     "data": {},
@@ -2690,13 +3254,19 @@
     "label": {
       "en": "Infernal Legacy",
       "fr": "Héritage infernal",
-      "es": "Legado infernal"
+      "es": "Legado infernal",
+      "de": "Infernalisches Erbe",
+      "pt": "Legado Infernal",
+      "it": "Eredità Infernale"
     },
     "parentKey": "tiefling",
     "description": {
       "en": "You know the thaumaturgy cantrip. From 3rd level, you can cast hellish rebuke as a 2nd-level spell once, and from 5th level darkness once, without spell slots; each recharges after a long rest. Charisma is your spellcasting ability for these spells.",
       "fr": "Tu connais le sort mineur thaumaturgie. À partir du niveau 3, tu peux lancer représailles infernales comme un sort de niveau 2 une fois, et à partir du niveau 5 ténèbres une fois, sans emplacement de sort ; chacun se recharge après un repos long. Le Charisme est ta caractéristique d'incantation pour ces sorts.",
-      "es": "Conoces el truco taumaturgia. A partir del nivel 3 puedes lanzar reprensión infernal como conjuro de nivel 2 una vez, y a partir del nivel 5 oscuridad una vez, sin espacios de conjuro; cada uno se recupera tras un descanso largo. El Carisma es tu característica para lanzarlos."
+      "es": "Conoces el truco taumaturgia. A partir del nivel 3 puedes lanzar reprensión infernal como conjuro de nivel 2 una vez, y a partir del nivel 5 oscuridad una vez, sin espacios de conjuro; cada uno se recupera tras un descanso largo. El Carisma es tu característica para lanzarlos.",
+      "de": "Du kennst den Zaubertrick Thaumaturgie. Ab der 3. Stufe kannst du Höllischer Tadel einmal als Zauber des 2. Grades und ab der 5. Stufe Dunkelheit einmal ohne Zauberplatz wirken; beides erneuert sich nach einer langen Rast. Charisma ist dein Zauberattribut für diese Zauber.",
+      "pt": "Você conhece o truque taumaturgia. A partir do 3º nível, pode conjurar repreensão infernal uma vez como magia de 2º nível e, a partir do 5º, escuridão uma vez, sem espaços de magia; cada uma volta após um descanso longo. Carisma é seu atributo de conjuração para essas magias.",
+      "it": "Conosci il trucchetto taumaturgia. Dal 3° livello puoi lanciare intimorire infernale una volta come incantesimo di 2° livello e dal 5° livello oscurità una volta, senza slot; ciascuno si ricarica dopo un riposo lungo. Il Carisma è la tua caratteristica da incantatore per questi incantesimi."
     },
     "tags": [],
     "data": {

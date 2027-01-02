@@ -11,6 +11,9 @@ export const PUBLIC_SECTIONS = {
     fr: "creer-fiche-personnage-dnd-5e",
     en: "dnd-5e-character-builder",
     es: "crear-hoja-de-personaje-dnd-5e",
+    de: "dnd-5e-charakterbogen-erstellen",
+    pt: "criar-ficha-de-personagem-dnd-5e",
+    it: "creare-scheda-personaggio-dnd-5e",
   },
 } as const satisfies Record<string, Record<Locale, string>>;
 

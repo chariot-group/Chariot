@@ -1,5 +1,6 @@
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
+import { SUPPORTED_LOCALES } from '@/common/constants/locale.constant';
 import { UpdateUserProfileDto } from '@/resources/user/dto/update-user-profile.dto';
 
 describe('UpdateUserProfileDto', () => {
@@ -160,17 +161,20 @@ describe('UpdateUserProfileDto', () => {
     expect(errors.length).toBe(0);
   });
 
-  it('should accept valid preferredLocale', async () => {
-    const dto = new UpdateUserProfileDto();
-    dto.preferredLocale = 'es';
+  it.each(SUPPORTED_LOCALES)(
+    'FR-profile-language-preference: should accept the %s preferredLocale',
+    async (locale) => {
+      const dto = new UpdateUserProfileDto();
+      dto.preferredLocale = locale;
 
-    const errors = await validate(dto);
-    expect(errors.length).toBe(0);
-  });
+      const errors = await validate(dto);
+      expect(errors.length).toBe(0);
+    },
+  );
 
   it('should reject invalid preferredLocale', async () => {
     const dto = new UpdateUserProfileDto();
-    dto.preferredLocale = 'de' as 'fr';
+    dto.preferredLocale = 'nl' as 'fr';
 
     const errors = await validate(dto);
     expect(errors.length).toBeGreaterThan(0);

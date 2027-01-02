@@ -1,6 +1,11 @@
 import { durationToRemainingSeconds } from "@/components/initiativeTracker/conditionDuration";
+import {
+  normalizeStateLinkFields,
+  type StateLink,
+  type StateLinkFields,
+} from "@/components/initiativeTracker/stateLinks";
+import { createTrackerId } from "@/components/initiativeTracker/trackerId";
 import type { InitiativeTrackerConditionDuration } from "@/store/slices/sessionSlice";
-
 
 /** @see FR-tracker-custom-effects */
 export const CUSTOM_EFFECT_NAME_MAX_LENGTH = 40;
@@ -12,7 +17,7 @@ export interface TrackerCustomEffectDefinition {
   description?: string;
 }
 
-export interface InitiativeTrackerCustomEffectEntry {
+export interface InitiativeTrackerCustomEffectEntry extends StateLinkFields {
   effectId: string;
   name: string;
   description?: string;
@@ -68,13 +73,6 @@ export function findCatalogEntryByName(
   return catalog.find((entry) => customEffectNamesMatch(entry.name, name));
 }
 
-function createCustomEffectId(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
-  }
-  return `custom-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-}
-
 export type UpsertCustomEffectResult =
   | { ok: true; catalog: TrackerCustomEffectDefinition[]; definition: TrackerCustomEffectDefinition }
   | { ok: false; error: "empty-name" };
@@ -99,7 +97,7 @@ export function upsertCustomEffectDefinition(
   }
 
   const definition: TrackerCustomEffectDefinition = {
-    id: typeof input.id === "string" && input.id.trim() ? input.id.trim() : createCustomEffectId(),
+    id: typeof input.id === "string" && input.id.trim() ? input.id.trim() : createTrackerId("custom"),
     name,
     ...(description ? { description } : {}),
   };
@@ -109,11 +107,13 @@ export function upsertCustomEffectDefinition(
 export function buildCustomEffectEntry(
   definition: TrackerCustomEffectDefinition,
   duration?: InitiativeTrackerConditionDuration,
+  link?: StateLink,
 ): InitiativeTrackerCustomEffectEntry {
   const base: InitiativeTrackerCustomEffectEntry = {
     effectId: definition.id,
     name: definition.name,
     ...(definition.description ? { description: definition.description } : {}),
+    ...(link ? { link } : {}),
   };
 
   if (!duration) return base;
@@ -141,6 +141,7 @@ export function normalizeCustomEffectEntry(value: unknown): InitiativeTrackerCus
     effectId,
     name,
     ...(description ? { description } : {}),
+    ...normalizeStateLinkFields(candidate),
   };
 
   if (!candidate.duration) return entry;
@@ -174,13 +175,4 @@ export function normalizeCustomEffectEntries(value: unknown): InitiativeTrackerC
     entries.push(entry);
   }
   return entries;
-}
-
-export function replaceCustomEffectOnRow(
-  entries: InitiativeTrackerCustomEffectEntry[] | undefined,
-  definition: TrackerCustomEffectDefinition,
-  duration?: InitiativeTrackerConditionDuration,
-): InitiativeTrackerCustomEffectEntry[] {
-  const next = buildCustomEffectEntry(definition, duration);
-  return [...(entries ?? []).filter((entry) => entry.effectId !== definition.id), next];
 }

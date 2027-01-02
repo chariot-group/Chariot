@@ -26,6 +26,8 @@ export function effectiveTrackerHitPoints(
 }
 
 export function buildTrackerConcentration(input: {
+  /** New id = new concentration; keep the current id to rename it without breaking its linked states. */
+  id?: string;
   spellName: string;
   spellLevel?: number;
   className?: string;
@@ -33,6 +35,7 @@ export function buildTrackerConcentration(input: {
 }): TrackerConcentration {
   const spellName = input.spellName.trim();
   return {
+    ...(input.id?.trim() ? { id: input.id.trim() } : {}),
     spellName,
     ...(Number.isFinite(input.spellLevel) ? { spellLevel: Math.max(0, Math.floor(Number(input.spellLevel))) } : {}),
     ...(input.className?.trim() ? { className: input.className.trim() } : {}),
@@ -51,6 +54,7 @@ export function normalizeTrackerConcentration(value: unknown): TrackerConcentrat
   if (!spellName) return null;
 
   return buildTrackerConcentration({
+    id: "id" in value && typeof value.id === "string" ? value.id : undefined,
     spellName,
     spellLevel: "spellLevel" in value ? Number(value.spellLevel) : undefined,
     className: "className" in value && typeof value.className === "string" ? value.className : undefined,

@@ -913,6 +913,67 @@ describe('SessionGateway', () => {
 
     // ── handleCloseSession ────────────────────────────────────────────────────
 
+    describe('handlePlayerConcentrationStates — FR-tracker-concentration', () => {
+        const payload = {
+            sessionId: 'ABC123',
+            characterId: 'char-1',
+            concentrationId: 'c1',
+            targetRowIds: ['g1:david'],
+            state: { kind: 'customEffect' as const, name: ' Bless ' },
+        };
+        const submit = async (status: string, overrides: Record<string, any> = {}) => {
+            const emit = jest.fn();
+            const client = makeSocket({ to: jest.fn().mockReturnValue({ emit }) });
+            mockSessionService.findOne.mockResolvedValue({
+                message: 'ok',
+                data: makeSession({ participants: [{ userId: 'user-uuid-1', characterId: 'char-1', status }] }),
+            });
+            const ack = await gateway.handlePlayerConcentrationStates(client, { ...payload, ...overrides });
+            return { client, emit, ack };
+        };
+
+        it('nominal: relays the state with the authenticated user', async () => {
+            const { client, emit, ack } = await submit('connected');
+            expect(ack).toEqual({ ok: true });
+            expect(client.to).toHaveBeenCalledWith('sess-uuid-1');
+            expect(emit).toHaveBeenCalledWith('session:player-concentration-states', {
+                userId: 'user-uuid-1',
+                characterId: 'char-1',
+                concentrationId: 'c1',
+                targetRowIds: ['g1:david'],
+                removedRowIds: [],
+                state: { kind: 'customEffect', name: 'Bless' },
+            });
+        });
+
+        it('edge: relays an answer that only takes the state back', async () => {
+            const { emit } = await submit('connected', { targetRowIds: [], removedRowIds: ['g1:david'] });
+            expect(emit).toHaveBeenCalledWith(
+                'session:player-concentration-states',
+                expect.objectContaining({ targetRowIds: [], removedRowIds: ['g1:david'] }),
+            );
+        });
+
+        it("guard: rejects another character's spell and the game master", async () => {
+            expect((await submit('connected', { characterId: 'char-2' })).emit).not.toHaveBeenCalled();
+            expect((await submit('gameMaster')).emit).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            { targetRowIds: [] },
+            { targetRowIds: 'g1:david' },
+            { removedRowIds: [42] },
+            { concentrationId: '' },
+            { state: null },
+            { state: { kind: 'customEffect', name: 'x'.repeat(41) } },
+        ])('failure: rejects an invalid payload %j', async (overrides) => {
+            const { client, emit, ack } = await submit('connected', overrides);
+            expect(ack).toBeUndefined();
+            expect(emit).not.toHaveBeenCalled();
+            expect(client.emit).toHaveBeenCalledWith('session:error', { message: 'Invalid concentration states payload' });
+        });
+    });
+
     describe('handleCloseSession', () => {
         it('should close session and broadcast session:closed to room', async () => {
             mockSessionService.close.mockResolvedValue(makeSession());

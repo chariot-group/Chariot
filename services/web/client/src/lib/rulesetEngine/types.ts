@@ -5,7 +5,7 @@
  * @see FR-ruleset-character-builder — Builder engine
  */
 
-export const RULESET_LOCALES = ["fr", "en", "es"] as const;
+export const RULESET_LOCALES = ["fr", "en", "es", "de", "pt", "it"] as const;
 export type RulesetLocale = (typeof RULESET_LOCALES)[number];
 export const RULESET_DEFAULT_LOCALE: RulesetLocale = "en";
 

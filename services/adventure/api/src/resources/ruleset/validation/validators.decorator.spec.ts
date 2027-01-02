@@ -12,10 +12,17 @@ async function errorsOf<T extends object>(cls: new () => T, plain: object) {
 }
 
 describe('FR-ruleset-character-builder — translated labels', () => {
-  it('nominal: accepts en only and en + fr + es', () => {
+  it('nominal: accepts en only and every supported locale', () => {
     expect(translatedLabelErrors({ en: 'Elf' })).toEqual([]);
     expect(
-      translatedLabelErrors({ en: 'Elf', fr: 'Elfe', es: 'Elfo' }),
+      translatedLabelErrors({
+        en: 'Elf',
+        fr: 'Elfe',
+        es: 'Elfo',
+        de: 'Elf',
+        pt: 'Elfo',
+        it: 'Elfo',
+      }),
     ).toEqual([]);
   });
 
@@ -26,8 +33,8 @@ describe('FR-ruleset-character-builder — translated labels', () => {
   });
 
   it('failure: rejects unknown locales and empty texts', () => {
-    expect(translatedLabelErrors({ en: 'Elf', de: 'Elf' })[0]).toContain(
-      'unknown locale "de"',
+    expect(translatedLabelErrors({ en: 'Elf', nl: 'Elf' })[0]).toContain(
+      'unknown locale "nl"',
     );
     expect(translatedLabelErrors({ en: ' ' })[0]).toContain('non-empty');
     expect(translatedLabelErrors('Elf')).toEqual([

@@ -10,7 +10,12 @@ import { AddCombatantsDialog, useHasAddableCombatants } from "@/components/dialo
 import { RemoveCombatantGroupsDialog } from "@/components/dialogs/RemoveCombatantGroupsDialog";
 import { InitiativeTrackerHealthDialog } from "@/components/initiativeTracker/InitiativeTrackerHealthDialog";
 import { InitiativeTrackerTable } from "@/components/initiativeTracker/InitiativeTrackerTable";
-import type { ConditionSelectCustomEffectsProps } from "@/components/initiativeTracker/ConditionSelect";
+import type {
+  ConditionSelectStateLinkProps,
+  ConditionSelectCustomEffectsProps,
+} from "@/components/initiativeTracker/ConditionSelect";
+import { ConcentrationStatesDialog } from "@/components/initiativeTracker/ConcentrationStatesDialog";
+import type { StateLink } from "@/components/initiativeTracker/stateLinks";
 import {
   InitiativeTrackerRoundFooter,
   InitiativeTrackerTurnControls,
@@ -38,7 +43,7 @@ import {
   formatRemainingConditionDuration,
 } from "@/components/initiativeTracker/conditionDuration";
 import {
-  replaceCustomEffectOnRow,
+  buildCustomEffectEntry,
   upsertCustomEffectDefinition,
 } from "@/components/initiativeTracker/customEffects";
 import {
@@ -86,6 +91,8 @@ import {
   removeInitiativeTrackerRow,
   removeInitiativeTrackerRows,
   startBattle,
+  applyTrackerState,
+  setTrackerStateLink,
   updateInitiativeTrackerRow,
   updateInitiativeTrackerRowsBulk,
   setCustomEffectCatalog,
@@ -152,6 +159,10 @@ export default function InitiativeTrackerPage() {
     && ownCharacterId != null
     && ownParticipant?.status === "connected";
 
+  const [concentrationStatesRequest, setConcentrationStatesRequest] = React.useState<{
+    rowId: string;
+    concentration: TrackerConcentration;
+  } | null>(null);
   const [concentrationSaveDialogRow, setConcentrationSaveDialogRow] = React.useState<InitiativeTrackerRow | null>(null);
 
   const visibleRows = React.useMemo(() => {
@@ -213,6 +224,8 @@ export default function InitiativeTrackerPage() {
       | typeof removeInitiativeTrackerRow
       | typeof removeInitiativeTrackerRows
       | typeof updateInitiativeTrackerRowsBulk
+      | typeof applyTrackerState
+      | typeof setTrackerStateLink
       | typeof startBattle
       | typeof endBattle
       | typeof nextBattleTurn
@@ -281,14 +294,11 @@ export default function InitiativeTrackerPage() {
     row: InitiativeTrackerRow,
     condition: ActiveInitiativeTrackerCondition,
     duration?: Parameters<typeof buildConditionEntry>[1],
+    link?: StateLink,
   ) => {
-    const currentConditions = row.conditions ?? [];
-    const nextConditions = [
-      ...currentConditions.filter((entry) => entry.condition !== condition),
-      buildConditionEntry(condition, duration),
-    ];
-
-    updateRow(row.id, { conditions: nextConditions });
+    dispatchTrackerAction(
+      applyTrackerState({ rowIds: [row.id], condition: buildConditionEntry(condition, duration, link) }),
+    );
   };
 
   const removeCondition = (row: InitiativeTrackerRow, condition: ActiveInitiativeTrackerCondition) => {
@@ -300,14 +310,18 @@ export default function InitiativeTrackerPage() {
     updateRow(row.id, { conditions: [], customEffects: [] });
   };
 
-  const addCustomEffect: ConditionSelectCustomEffectsProps["onAdd"] = (row, input, duration) => {
+  const addCustomEffect: ConditionSelectCustomEffectsProps["onAdd"] = (row, input, duration, link) => {
     const catalog = selectCustomEffectCatalog(store.getState() as Parameters<typeof selectCustomEffectCatalog>[0]);
     const result = upsertCustomEffectDefinition(catalog, input);
     if (!result.ok) return;
     dispatch(setCustomEffectCatalog(result.catalog));
-    updateRow(row.id, {
-      customEffects: replaceCustomEffectOnRow(row.customEffects, result.definition, duration),
-    });
+    dispatchTrackerAction(
+      applyTrackerState({ rowIds: [row.id], customEffect: buildCustomEffectEntry(result.definition, duration, link) }),
+    );
+  };
+
+  const setStateLink: ConditionSelectStateLinkProps["onSetLink"] = (row, state, link) => {
+    dispatchTrackerAction(setTrackerStateLink({ rowId: row.id, state, link }));
   };
 
   const removeCustomEffect: ConditionSelectCustomEffectsProps["onRemove"] = (row, effectId) => {
@@ -464,6 +478,10 @@ export default function InitiativeTrackerPage() {
     if (!battleStarted) return;
     if (!isGameMaster && (!playerCanEditOwnConcentration || row.characterId !== ownCharacterId)) return;
     applyConcentrationUpdate(row, { concentration, pendingConcentrationCheck: null });
+    // New spell (not a rename): ask who it affects.
+    if (concentration && concentration.id !== row.concentration?.id) {
+      setConcentrationStatesRequest({ rowId: row.id, concentration });
+    }
   }, [applyConcentrationUpdate, battleStarted, isGameMaster, ownCharacterId, playerCanEditOwnConcentration]);
 
   const handleResolvePendingConcentrationCheck = React.useCallback((
@@ -678,6 +696,15 @@ export default function InitiativeTrackerPage() {
                 }
               : undefined
           }
+          onSetStateLink={isGameMaster ? setStateLink : undefined}
+          onAddConcentrationStates={
+            isGameMaster || playerCanEditOwnConcentration
+              ? (row) => {
+                  if (!row.concentration) return;
+                  setConcentrationStatesRequest({ rowId: row.id, concentration: row.concentration });
+                }
+              : undefined
+          }
           onHitPointsClick={isGameMaster && isSessionLaunched ? (row) => setHealthDialogRow(row) : undefined}
           battleStarted={battleStarted}
           currentRound={currentRound}
@@ -850,6 +877,15 @@ export default function InitiativeTrackerPage() {
           />
         ) : null}
 
+        {battleStarted && concentrationStatesRequest && (isGameMaster || (playerCanEditOwnConcentration && sessionCode)) ? (
+          <ConcentrationStatesDialog
+            key={`${concentrationStatesRequest.rowId}:${concentrationStatesRequest.concentration.id}`}
+            casterRowId={concentrationStatesRequest.rowId}
+            concentration={concentrationStatesRequest.concentration}
+            playerSessionCode={isGameMaster ? undefined : sessionCode ?? undefined}
+            onClose={() => setConcentrationStatesRequest(null)}
+          />
+        ) : null}
         {concentrationSaveDialogRow?.concentration && concentrationSaveDialogRow.pendingConcentrationCheck ? (
           <ConcentrationSaveDialog
             open

@@ -5,13 +5,19 @@
     "label": {
       "en": "Frenzy",
       "fr": "Frénésie",
-      "es": "Frenesí"
+      "es": "Frenesí",
+      "de": "Raserei",
+      "pt": "Frenesi",
+      "it": "Frenesia"
     },
     "parentKey": "path-of-the-berserker",
     "description": {
       "en": "When you rage, you can go into a frenzy. For the rest of the rage, you can make a single melee weapon attack as a bonus action on each of your turns after this one. When the rage ends, you suffer one level of exhaustion.",
       "fr": "Lorsque tu entres en rage, tu peux devenir frénétique. Jusqu'à la fin de la rage, tu peux faire une attaque d'arme de corps à corps par une action bonus à chacun de tes tours suivants. Quand la rage prend fin, tu subis un niveau d'épuisement.",
-      "es": "Cuando entras en furia, puedes entrar en frenesí. Durante el resto de la furia, puedes hacer un ataque con arma cuerpo a cuerpo como acción adicional en cada uno de tus turnos posteriores. Cuando la furia termina, sufres un nivel de cansancio."
+      "es": "Cuando entras en furia, puedes entrar en frenesí. Durante el resto de la furia, puedes hacer un ataque con arma cuerpo a cuerpo como acción adicional en cada uno de tus turnos posteriores. Cuando la furia termina, sufres un nivel de cansancio.",
+      "de": "Im Kampfrausch kannst du in Raserei verfallen. Für den Rest des Kampfrauschs kannst du in jedem deiner Züge nach diesem als Bonusaktion einen Nahkampfwaffenangriff ausführen. Endet der Kampfrausch, erleidest du eine Stufe Erschöpfung.",
+      "pt": "Ao entrar em fúria, você pode entrar em frenesi. Pelo resto da fúria, pode fazer um único ataque com arma corpo a corpo como ação bônus em cada um dos seus turnos após este. Quando a fúria termina, você sofre um nível de exaustão.",
+      "it": "Quando entri in ira, puoi abbandonarti alla frenesia. Per il resto dell'ira, puoi effettuare un singolo attacco con arma da mischia come azione bonus in ogni tuo turno successivo a questo. Quando l'ira termina, subisci un livello di indebolimento."
     },
     "level": 3,
     "tags": [],
@@ -25,13 +31,19 @@
     "label": {
       "en": "Mindless Rage",
       "fr": "Rage aveugle",
-      "es": "Furia irracional"
+      "es": "Furia irracional",
+      "de": "Blinder Kampfrausch",
+      "pt": "Fúria Irracional",
+      "it": "Ira Incontenibile"
     },
     "parentKey": "path-of-the-berserker",
     "description": {
       "en": "You can't be charmed or frightened while raging. If you are charmed or frightened when you enter your rage, the effect is suspended for the duration of the rage.",
       "fr": "Tu ne peux pas être charmé ni effrayé pendant ta rage. Si tu l'es déjà lorsque tu entres en rage, l'effet est suspendu pendant la durée de la rage.",
-      "es": "No puedes ser hechizado ni asustado mientras estás en furia. Si ya lo estás al entrar en furia, el efecto queda suspendido mientras dure."
+      "es": "No puedes ser hechizado ni asustado mientras estás en furia. Si ya lo estás al entrar en furia, el efecto queda suspendido mientras dure.",
+      "de": "Im Kampfrausch kannst du weder bezaubert noch verängstigt werden. Bist du es bereits, wenn du in Kampfrausch verfällst, wird der Effekt für dessen Dauer ausgesetzt.",
+      "pt": "Você não pode ser enfeitiçado nem amedrontado em fúria. Se já estiver ao entrar em fúria, o efeito fica suspenso enquanto ela durar.",
+      "it": "Non puoi essere affascinato né spaventato durante l'ira. Se lo sei già quando entri in ira, l'effetto è sospeso per tutta la sua durata."
     },
     "level": 6,
     "tags": [],
@@ -45,13 +57,19 @@
     "label": {
       "en": "Intimidating Presence",
       "fr": "Présence intimidante",
-      "es": "Presencia intimidante"
+      "es": "Presencia intimidante",
+      "de": "Einschüchternde Präsenz",
+      "pt": "Presença Intimidante",
+      "it": "Presenza Intimidatoria"
     },
     "parentKey": "path-of-the-berserker",
     "description": {
       "en": "As an action, choose a creature within 30 feet that can see or hear you: it must succeed on a Wisdom saving throw (DC 8 + your proficiency bonus + your Charisma modifier) or be frightened of you until the end of your next turn. You can use your action on later turns to extend the effect. If it succeeds, you can't use this feature on it again for 24 hours.",
       "fr": "Par une action, choisis une créature à 9 m qui peut te voir ou t'entendre : elle doit réussir un jet de sauvegarde de Sagesse (DD 8 + ton bonus de maîtrise + ton modificateur de Charisme) ou être effrayée par toi jusqu'à la fin de ton prochain tour. Tu peux prolonger l'effet par une action lors de tes tours suivants. Si elle réussit, tu ne peux plus l'utiliser contre elle pendant 24 heures.",
-      "es": "Como acción, elige a una criatura a 30 pies que pueda verte u oírte: debe superar una tirada de salvación de Sabiduría (CD 8 + tu bonificador por competencia + tu modificador de Carisma) o quedar asustada de ti hasta el final de tu siguiente turno. Puedes prolongar el efecto con tu acción en turnos posteriores. Si la supera, no puedes volver a usar este rasgo contra ella durante 24 horas."
+      "es": "Como acción, elige a una criatura a 30 pies que pueda verte u oírte: debe superar una tirada de salvación de Sabiduría (CD 8 + tu bonificador por competencia + tu modificador de Carisma) o quedar asustada de ti hasta el final de tu siguiente turno. Puedes prolongar el efecto con tu acción en turnos posteriores. Si la supera, no puedes volver a usar este rasgo contra ella durante 24 horas.",
+      "de": "Als Aktion wählst du eine Kreatur im Abstand von bis zu 9 m, die dich sehen oder hören kann: Ihr muss ein Weisheitsrettungswurf gelingen (SG 8 + dein Übungsbonus + dein Charismamodifikator), oder sie ist bis zum Ende deines nächsten Zugs vor dir verängstigt. In späteren Zügen kannst du den Effekt als Aktion verlängern. Gelingt ihr der Wurf, kannst du dieses Merkmal 24 Stunden lang nicht mehr gegen sie einsetzen.",
+      "pt": "Com uma ação, escolha uma criatura a até 9 m que possa ver ou ouvir você: ela deve passar em um teste de resistência de Sabedoria (CD 8 + seu bônus de proficiência + seu modificador de Carisma) ou ficar amedrontada por você até o fim do seu próximo turno. Você pode usar sua ação nos turnos seguintes para prolongar o efeito. Se ela passar, você não pode usar esta característica nela de novo por 24 horas.",
+      "it": "Con un'azione, scegli una creatura entro 9 m che può vederti o sentirti: deve superare un tiro salvezza su Saggezza (CD 8 + bonus di competenza + modificatore di Carisma) o essere spaventata da te fino alla fine del tuo prossimo turno. Nei turni successivi puoi usare l'azione per prolungare l'effetto. Se lo supera, non puoi usare di nuovo questo privilegio su di essa per 24 ore."
     },
     "level": 10,
     "tags": [],
@@ -65,13 +83,19 @@
     "label": {
       "en": "Retaliation",
       "fr": "Représailles",
-      "es": "Represalia"
+      "es": "Represalia",
+      "de": "Vergeltung",
+      "pt": "Retaliação",
+      "it": "Ritorsione"
     },
     "parentKey": "path-of-the-berserker",
     "description": {
       "en": "When you take damage from a creature within 5 feet of you, you can use your reaction to make a melee weapon attack against it.",
       "fr": "Lorsqu'une créature située à 1,50 m de toi t'inflige des dégâts, tu peux utiliser ta réaction pour faire une attaque d'arme de corps à corps contre elle.",
-      "es": "Cuando una criatura a 5 pies de ti te inflige daño, puedes usar tu reacción para hacer un ataque con arma cuerpo a cuerpo contra ella."
+      "es": "Cuando una criatura a 5 pies de ti te inflige daño, puedes usar tu reacción para hacer un ataque con arma cuerpo a cuerpo contra ella.",
+      "de": "Wenn du durch eine Kreatur im Abstand von bis zu 1,5 m Schaden erleidest, kannst du sie als Reaktion mit einer Nahkampfwaffe angreifen.",
+      "pt": "Quando sofre dano de uma criatura a até 1,5 m de você, pode usar sua reação para fazer um ataque com arma corpo a corpo contra ela.",
+      "it": "Quando subisci danni da una creatura entro 1,5 m da te, puoi usare la reazione per effettuare un attacco con arma da mischia contro di essa."
     },
     "level": 14,
     "tags": [],
@@ -85,12 +109,18 @@
     "label": {
       "en": "Bear",
       "fr": "Ours",
-      "es": "Oso"
+      "es": "Oso",
+      "de": "Bär",
+      "pt": "Urso",
+      "it": "Orso"
     },
     "description": {
       "en": "While raging, you have resistance to all damage except psychic damage.",
       "fr": "Pendant ta rage, tu as la résistance à tous les dégâts sauf psychiques.",
-      "es": "Mientras estás en furia, tienes resistencia a todo el daño excepto psíquico."
+      "es": "Mientras estás en furia, tienes resistencia a todo el daño excepto psíquico.",
+      "de": "Im Kampfrausch hast du Resistenz gegen allen Schaden außer psychischem Schaden.",
+      "pt": "Em fúria, você tem resistência a todos os danos exceto dano psíquico.",
+      "it": "Durante l'ira, hai resistenza a tutti i danni tranne quelli psichici."
     },
     "tags": [],
     "data": {
@@ -105,12 +135,18 @@
     "label": {
       "en": "Eagle",
       "fr": "Aigle",
-      "es": "Águila"
+      "es": "Águila",
+      "de": "Adler",
+      "pt": "Águia",
+      "it": "Aquila"
     },
     "description": {
       "en": "While raging without heavy armor, other creatures have disadvantage on opportunity attacks against you, and you can use the Dash action as a bonus action on your turn.",
       "fr": "Pendant ta rage, sans armure lourde, les autres créatures ont le désavantage aux attaques d'opportunité contre toi, et tu peux Foncer par une action bonus pendant ton tour.",
-      "es": "Mientras estás en furia sin armadura pesada, las demás criaturas tienen desventaja en los ataques de oportunidad contra ti, y puedes Correr como acción adicional en tu turno."
+      "es": "Mientras estás en furia sin armadura pesada, las demás criaturas tienen desventaja en los ataques de oportunidad contra ti, y puedes Correr como acción adicional en tu turno.",
+      "de": "Im Kampfrausch ohne schwere Rüstung haben andere Kreaturen Nachteil bei Gelegenheitsangriffen gegen dich, und du kannst in deinem Zug die Aktion Spurt als Bonusaktion ausführen.",
+      "pt": "Em fúria e sem armadura pesada, outras criaturas têm desvantagem em ataques de oportunidade contra você, e você pode usar a ação Disparada como ação bônus no seu turno.",
+      "it": "Durante l'ira e senza armatura pesante, le altre creature hanno svantaggio agli attacchi di opportunità contro di te e puoi usare l'azione di Scatto come azione bonus nel tuo turno."
     },
     "tags": [],
     "data": {
@@ -125,12 +161,18 @@
     "label": {
       "en": "Wolf",
       "fr": "Loup",
-      "es": "Lobo"
+      "es": "Lobo",
+      "de": "Wolf",
+      "pt": "Lobo",
+      "it": "Lupo"
     },
     "description": {
       "en": "While raging, your friends have advantage on melee attack rolls against any hostile creature within 5 feet of you.",
       "fr": "Pendant ta rage, tes alliés ont l'avantage aux jets d'attaque au corps à corps contre toute créature hostile située à 1,50 m de toi.",
-      "es": "Mientras estás en furia, tus aliados tienen ventaja en las tiradas de ataque cuerpo a cuerpo contra cualquier criatura hostil a 5 pies de ti."
+      "es": "Mientras estás en furia, tus aliados tienen ventaja en las tiradas de ataque cuerpo a cuerpo contra cualquier criatura hostil a 5 pies de ti.",
+      "de": "Im Kampfrausch haben deine Freunde Vorteil bei Nahkampfangriffswürfen gegen jede feindliche Kreatur im Abstand von bis zu 1,5 m von dir.",
+      "pt": "Em fúria, seus amigos têm vantagem nas jogadas de ataque corpo a corpo contra qualquer criatura hostil a até 1,5 m de você.",
+      "it": "Durante l'ira, i tuoi amici hanno vantaggio ai tiri per colpire in mischia contro ogni creatura ostile entro 1,5 m da te."
     },
     "tags": [],
     "data": {
@@ -145,12 +187,18 @@
     "label": {
       "en": "Aspect of the Bear",
       "fr": "Aspect de l'ours",
-      "es": "Aspecto del oso"
+      "es": "Aspecto del oso",
+      "de": "Aspekt des Bären",
+      "pt": "Aspecto do Urso",
+      "it": "Aspetto dell'Orso"
     },
     "description": {
       "en": "Your carrying capacity is doubled, and you have advantage on Strength checks to push, pull, lift or break objects.",
       "fr": "Ta capacité de charge est doublée, et tu as l'avantage aux tests de Force pour pousser, tirer, soulever ou briser des objets.",
-      "es": "Tu capacidad de carga se duplica y tienes ventaja en las pruebas de Fuerza para empujar, arrastrar, levantar o romper objetos."
+      "es": "Tu capacidad de carga se duplica y tienes ventaja en las pruebas de Fuerza para empujar, arrastrar, levantar o romper objetos.",
+      "de": "Deine Tragkraft verdoppelt sich, und du hast Vorteil bei Stärkewürfen, um Gegenstände zu schieben, zu ziehen, zu heben oder zu zerbrechen.",
+      "pt": "Sua capacidade de carga dobra, e você tem vantagem em testes de Força para empurrar, puxar, levantar ou quebrar objetos.",
+      "it": "La tua capacità di carico raddoppia e hai vantaggio alle prove di Forza per spingere, tirare, sollevare o rompere oggetti."
     },
     "tags": [],
     "data": {
@@ -165,12 +213,18 @@
     "label": {
       "en": "Aspect of the Eagle",
       "fr": "Aspect de l'aigle",
-      "es": "Aspecto del águila"
+      "es": "Aspecto del águila",
+      "de": "Aspekt des Adlers",
+      "pt": "Aspecto da Águia",
+      "it": "Aspetto dell'Aquila"
     },
     "description": {
       "en": "You can see up to 1 mile away with no difficulty, discerning fine details, and dim light doesn't impose disadvantage on your Wisdom (Perception) checks.",
       "fr": "Tu vois sans difficulté jusqu'à 1,5 km en distinguant les détails, et la pénombre n'impose pas le désavantage à tes tests de Sagesse (Perception).",
-      "es": "Puedes ver sin dificultad hasta 1 milla distinguiendo detalles, y la luz tenue no impone desventaja a tus pruebas de Sabiduría (Percepción)."
+      "es": "Puedes ver sin dificultad hasta 1 milla distinguiendo detalles, y la luz tenue no impone desventaja a tus pruebas de Sabiduría (Percepción).",
+      "de": "Du siehst mühelos bis zu 1,5 km weit und erkennst feine Details; dämmriges Licht gibt dir keinen Nachteil bei Weisheitswürfen (Wahrnehmung).",
+      "pt": "Você enxerga a até 1,5 km sem dificuldade, distinguindo detalhes, e a penumbra não impõe desvantagem nos seus testes de Sabedoria (Percepção).",
+      "it": "Puoi vedere fino a 1,5 km senza difficoltà, distinguendo i dettagli, e la luce fioca non impone svantaggio alle prove di Saggezza (Percezione)."
     },
     "tags": [],
     "data": {
@@ -185,12 +239,18 @@
     "label": {
       "en": "Aspect of the Wolf",
       "fr": "Aspect du loup",
-      "es": "Aspecto del lobo"
+      "es": "Aspecto del lobo",
+      "de": "Aspekt des Wolfs",
+      "pt": "Aspecto do Lobo",
+      "it": "Aspetto del Lupo"
     },
     "description": {
       "en": "You can track creatures while traveling at a fast pace, and you can move stealthily while traveling at a normal pace.",
       "fr": "Tu peux pister des créatures en voyageant à allure rapide, et te déplacer discrètement à allure normale.",
-      "es": "Puedes rastrear criaturas viajando a ritmo rápido y moverte sigilosamente a ritmo normal."
+      "es": "Puedes rastrear criaturas viajando a ritmo rápido y moverte sigilosamente a ritmo normal.",
+      "de": "Du kannst bei schnellem Reisetempo Spuren verfolgen und dich bei normalem Reisetempo heimlich bewegen.",
+      "pt": "Você pode rastrear criaturas viajando em ritmo rápido e se mover furtivamente viajando em ritmo normal.",
+      "it": "Puoi seguire le tracce viaggiando a passo veloce e muoverti furtivamente viaggiando a passo normale."
     },
     "tags": [],
     "data": {
@@ -205,12 +265,18 @@
     "label": {
       "en": "Attunement of the Bear",
       "fr": "Harmonie de l'ours",
-      "es": "Sintonía del oso"
+      "es": "Sintonía del oso",
+      "de": "Einstimmung des Bären",
+      "pt": "Sintonia do Urso",
+      "it": "Sintonia dell'Orso"
     },
     "description": {
       "en": "While raging, any creature within 5 feet of you that's hostile to you has disadvantage on attack rolls against targets other than you or another character with this feature.",
       "fr": "Pendant ta rage, toute créature hostile située à 1,50 m de toi a le désavantage aux jets d'attaque contre une autre cible que toi ou qu'un personnage ayant cette aptitude.",
-      "es": "Mientras estás en furia, cualquier criatura hostil a 5 pies de ti tiene desventaja en las tiradas de ataque contra objetivos que no seas tú u otro personaje con este rasgo."
+      "es": "Mientras estás en furia, cualquier criatura hostil a 5 pies de ti tiene desventaja en las tiradas de ataque contra objetivos que no seas tú u otro personaje con este rasgo.",
+      "de": "Im Kampfrausch hat jede dir feindlich gesinnte Kreatur im Abstand von bis zu 1,5 m Nachteil bei Angriffswürfen gegen andere Ziele als dich oder einen Charakter mit diesem Merkmal.",
+      "pt": "Em fúria, qualquer criatura hostil a você a até 1,5 m tem desvantagem nas jogadas de ataque contra alvos que não sejam você ou outro personagem com esta característica.",
+      "it": "Durante l'ira, ogni creatura a te ostile entro 1,5 m ha svantaggio ai tiri per colpire contro bersagli diversi da te o da un altro personaggio con questo privilegio."
     },
     "tags": [],
     "data": {
@@ -225,12 +291,18 @@
     "label": {
       "en": "Attunement of the Eagle",
       "fr": "Harmonie de l'aigle",
-      "es": "Sintonía del águila"
+      "es": "Sintonía del águila",
+      "de": "Einstimmung des Adlers",
+      "pt": "Sintonia da Águia",
+      "it": "Sintonia dell'Aquila"
     },
     "description": {
       "en": "While raging, you have a flying speed equal to your walking speed, but you fall if you end your turn in the air with nothing else holding you aloft.",
       "fr": "Pendant ta rage, tu as une vitesse de vol égale à ta vitesse de marche, mais tu tombes si tu termines ton tour en l'air sans rien d'autre pour te maintenir.",
-      "es": "Mientras estás en furia, tienes una velocidad de vuelo igual a tu velocidad caminando, pero caes si terminas tu turno en el aire sin nada más que te sostenga."
+      "es": "Mientras estás en furia, tienes una velocidad de vuelo igual a tu velocidad caminando, pero caes si terminas tu turno en el aire sin nada más que te sostenga.",
+      "de": "Im Kampfrausch hast du eine Flugbewegungsrate in Höhe deiner Bewegungsrate zu Fuß, stürzt aber ab, wenn du deinen Zug in der Luft beendest und dich nichts anderes hält.",
+      "pt": "Em fúria, você tem deslocamento de voo igual ao seu deslocamento de caminhada, mas cai se terminar o turno no ar sem nada que o sustente.",
+      "it": "Durante l'ira, hai una velocità di volo pari alla tua velocità di camminata, ma cadi se termini il turno in aria senza altro che ti sostenga."
     },
     "tags": [],
     "data": {
@@ -245,12 +317,18 @@
     "label": {
       "en": "Attunement of the Wolf",
       "fr": "Harmonie du loup",
-      "es": "Sintonía del lobo"
+      "es": "Sintonía del lobo",
+      "de": "Einstimmung des Wolfs",
+      "pt": "Sintonia do Lobo",
+      "it": "Sintonia del Lupo"
     },
     "description": {
       "en": "While raging, you can use a bonus action on your turn to knock a Large or smaller creature prone when you hit it with a melee weapon attack.",
       "fr": "Pendant ta rage, tu peux utiliser une action bonus pendant ton tour pour jeter à terre une créature de taille Grande ou inférieure que tu touches avec une attaque d'arme de corps à corps.",
-      "es": "Mientras estás en furia, puedes usar una acción adicional en tu turno para derribar a una criatura Grande o menor a la que impactes con un ataque con arma cuerpo a cuerpo."
+      "es": "Mientras estás en furia, puedes usar una acción adicional en tu turno para derribar a una criatura Grande o menor a la que impactes con un ataque con arma cuerpo a cuerpo.",
+      "de": "Im Kampfrausch kannst du als Bonusaktion in deinem Zug eine höchstens große Kreatur umstoßen, wenn du sie mit einem Nahkampfwaffenangriff triffst.",
+      "pt": "Em fúria, você pode usar uma ação bônus no seu turno para derrubar uma criatura Grande ou menor quando a acerta com um ataque de arma corpo a corpo.",
+      "it": "Durante l'ira, puoi usare un'azione bonus nel tuo turno per far cadere prona una creatura Grande o più piccola quando la colpisci con un attacco con arma da mischia."
     },
     "tags": [],
     "data": {
@@ -265,13 +343,19 @@
     "label": {
       "en": "Spirit Seeker",
       "fr": "Chercheur d'esprits",
-      "es": "Buscador espiritual"
+      "es": "Buscador espiritual",
+      "de": "Geistersucher",
+      "pt": "Buscador Espiritual",
+      "it": "Cercatore Spirituale"
     },
     "parentKey": "path-of-the-totem-warrior",
     "description": {
       "en": "You gain the ability to cast the beast sense and speak with animals spells, but only as rituals.",
       "fr": "Tu peux lancer les sorts sens animal et communication avec les animaux, mais uniquement comme rituels.",
-      "es": "Puedes lanzar los conjuros sentidos de las bestias y hablar con los animales, pero solo como rituales."
+      "es": "Puedes lanzar los conjuros sentidos de las bestias y hablar con los animales, pero solo como rituales.",
+      "de": "Du kannst die Zauber Tiersinn und Mit Tieren sprechen wirken, aber nur als Rituale.",
+      "pt": "Você pode conjurar as magias sentido bestial e falar com animais, mas somente como rituais.",
+      "it": "Puoi lanciare gli incantesimi senso animale e parlare con gli animali, ma solo come rituali."
     },
     "level": 3,
     "tags": [],
@@ -285,13 +369,19 @@
     "label": {
       "en": "Totem Spirit",
       "fr": "Esprit totem",
-      "es": "Espíritu tótem"
+      "es": "Espíritu tótem",
+      "de": "Totemgeist",
+      "pt": "Espírito Totêmico",
+      "it": "Spirito Totemico"
     },
     "parentKey": "path-of-the-totem-warrior",
     "description": {
       "en": "Choose a totem spirit (bear, eagle or wolf) and gain its feature while raging. You must make or acquire a physical totem object incorporating fur, feathers or similar elements of the animal.",
       "fr": "Choisis un esprit totem (ours, aigle ou loup) et obtiens son aptitude pendant ta rage. Tu dois fabriquer ou acquérir un totem matériel intégrant fourrure, plumes ou éléments semblables de l'animal.",
-      "es": "Elige un espíritu tótem (oso, águila o lobo) y obtén su rasgo mientras estás en furia. Debes fabricar u obtener un tótem físico con pelaje, plumas o elementos similares del animal."
+      "es": "Elige un espíritu tótem (oso, águila o lobo) y obtén su rasgo mientras estás en furia. Debes fabricar u obtener un tótem físico con pelaje, plumas o elementos similares del animal.",
+      "de": "Wähle einen Totemgeist (Bär, Adler oder Wolf) und erhalte im Kampfrausch sein Merkmal. Du musst ein Totem anfertigen oder erwerben, das Fell, Federn oder Ähnliches des Tiers enthält.",
+      "pt": "Escolha um espírito totêmico (urso, águia ou lobo) e ganhe a característica dele em fúria. Você deve fazer ou obter um totem físico com pelos, penas ou elementos semelhantes do animal.",
+      "it": "Scegli uno spirito totemico (orso, aquila o lupo) e ottieni il suo privilegio durante l'ira. Devi creare o procurarti un oggetto totem con pelliccia, piume o elementi simili dell'animale."
     },
     "level": 3,
     "tags": [],
@@ -304,12 +394,18 @@
         "label": {
           "en": "Totem spirit",
           "fr": "Esprit totem",
-          "es": "Espíritu tótem"
+          "es": "Espíritu tótem",
+          "de": "Totemgeist",
+          "pt": "Espírito totêmico",
+          "it": "Spirito totemico"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "totem-spirit"
@@ -325,13 +421,19 @@
     "label": {
       "en": "Aspect of the Beast",
       "fr": "Aspect de la bête",
-      "es": "Aspecto de la bestia"
+      "es": "Aspecto de la bestia",
+      "de": "Aspekt des Tiers",
+      "pt": "Aspecto da Fera",
+      "it": "Aspetto della Bestia"
     },
     "parentKey": "path-of-the-totem-warrior",
     "description": {
       "en": "Choose a totem animal (it can differ from your previous choice) and gain its magical benefit, active even when you aren't raging.",
       "fr": "Choisis un animal totem (il peut différer de ton choix précédent) et obtiens son bénéfice magique, actif même hors de ta rage.",
-      "es": "Elige un animal tótem (puede ser distinto del anterior) y obtén su beneficio mágico, activo incluso fuera de la furia."
+      "es": "Elige un animal tótem (puede ser distinto del anterior) y obtén su beneficio mágico, activo incluso fuera de la furia.",
+      "de": "Wähle ein Totemtier (es darf von deiner vorherigen Wahl abweichen) und erhalte seinen magischen Vorzug, der auch außerhalb des Kampfrauschs wirkt.",
+      "pt": "Escolha um animal totêmico (pode ser diferente da escolha anterior) e ganhe o benefício mágico dele, ativo mesmo fora da fúria.",
+      "it": "Scegli un animale totemico (anche diverso dalla scelta precedente) e ottieni il suo beneficio magico, attivo anche quando non sei in ira."
     },
     "level": 6,
     "tags": [],
@@ -344,12 +446,18 @@
         "label": {
           "en": "Aspect of the beast",
           "fr": "Aspect de la bête",
-          "es": "Aspecto de la bestia"
+          "es": "Aspecto de la bestia",
+          "de": "Aspekt des Tiers",
+          "pt": "Aspecto da fera",
+          "it": "Aspetto della bestia"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "totem-aspect"
@@ -365,13 +473,19 @@
     "label": {
       "en": "Spirit Walker",
       "fr": "Marcheur spirituel",
-      "es": "Caminante espiritual"
+      "es": "Caminante espiritual",
+      "de": "Geistwandler",
+      "pt": "Andarilho Espiritual",
+      "it": "Camminatore Spirituale"
     },
     "parentKey": "path-of-the-totem-warrior",
     "description": {
       "en": "You can cast the commune with nature spell, but only as a ritual. A spiritual version of one of your totem animals appears to give you the information.",
       "fr": "Tu peux lancer le sort communion avec la nature, mais uniquement comme rituel. Une version spirituelle de l'un de tes animaux totems t'apparaît pour te donner les informations.",
-      "es": "Puedes lanzar el conjuro comunión con la naturaleza, pero solo como ritual. Una versión espiritual de uno de tus animales tótem se te aparece para darte la información."
+      "es": "Puedes lanzar el conjuro comunión con la naturaleza, pero solo como ritual. Una versión espiritual de uno de tus animales tótem se te aparece para darte la información.",
+      "de": "Du kannst den Zauber Zwiesprache mit der Natur wirken, aber nur als Ritual. Eine Geistgestalt eines deiner Totemtiere erscheint und überbringt dir die Informationen.",
+      "pt": "Você pode conjurar a magia comunhão com a natureza, mas somente como ritual. Uma versão espiritual de um dos seus animais totêmicos aparece para lhe dar as informações.",
+      "it": "Puoi lanciare l'incantesimo comunione con la natura, ma solo come rituale. Una versione spirituale di uno dei tuoi animali totemici appare per darti le informazioni."
     },
     "level": 10,
     "tags": [],
@@ -385,13 +499,19 @@
     "label": {
       "en": "Totemic Attunement",
       "fr": "Harmonie totémique",
-      "es": "Sintonía totémica"
+      "es": "Sintonía totémica",
+      "de": "Totemeinstimmung",
+      "pt": "Sintonia Totêmica",
+      "it": "Sintonia Totemica"
     },
     "parentKey": "path-of-the-totem-warrior",
     "description": {
       "en": "Choose a totem animal (it can differ from your previous choices) and gain its magical benefit.",
       "fr": "Choisis un animal totem (il peut différer de tes choix précédents) et obtiens son bénéfice magique.",
-      "es": "Elige un animal tótem (puede ser distinto de los anteriores) y obtén su beneficio mágico."
+      "es": "Elige un animal tótem (puede ser distinto de los anteriores) y obtén su beneficio mágico.",
+      "de": "Wähle ein Totemtier (es darf von deinen vorherigen Entscheidungen abweichen) und erhalte seinen magischen Vorzug.",
+      "pt": "Escolha um animal totêmico (pode ser diferente das escolhas anteriores) e ganhe o benefício mágico dele.",
+      "it": "Scegli un animale totemico (anche diverso dalle scelte precedenti) e ottieni il suo beneficio magico."
     },
     "level": 14,
     "tags": [],
@@ -404,12 +524,18 @@
         "label": {
           "en": "Totemic attunement",
           "fr": "Harmonie totémique",
-          "es": "Sintonía totémica"
+          "es": "Sintonía totémica",
+          "de": "Totemeinstimmung",
+          "pt": "Sintonia totêmica",
+          "it": "Sintonia totemica"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "totem-attunement"
@@ -425,13 +551,19 @@
     "label": {
       "en": "Bonus Proficiencies",
       "fr": "Maîtrises supplémentaires",
-      "es": "Competencias adicionales"
+      "es": "Competencias adicionales",
+      "de": "Zusätzliche Übungen",
+      "pt": "Proficiências Bônus",
+      "it": "Competenze Bonus"
     },
     "parentKey": "college-of-lore",
     "description": {
       "en": "You gain proficiency with three skills of your choice.",
       "fr": "Tu obtiens la maîtrise de trois compétences de ton choix.",
-      "es": "Obtienes competencia en tres habilidades de tu elección."
+      "es": "Obtienes competencia en tres habilidades de tu elección.",
+      "de": "Du bist in drei Fertigkeiten deiner Wahl geübt.",
+      "pt": "Você ganha proficiência em três perícias à sua escolha.",
+      "it": "Ottieni competenza in tre abilità a tua scelta."
     },
     "level": 3,
     "tags": [],
@@ -444,12 +576,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -492,13 +630,19 @@
     "label": {
       "en": "Cutting Words",
       "fr": "Mots cinglants",
-      "es": "Palabras hirientes"
+      "es": "Palabras hirientes",
+      "de": "Schneidende Worte",
+      "pt": "Palavras Cortantes",
+      "it": "Parole Taglienti"
     },
     "parentKey": "college-of-lore",
     "description": {
       "en": "When a creature you can see within 60 feet makes an attack roll, ability check or damage roll, you can use your reaction to expend one use of Bardic Inspiration and subtract the die result from its roll. You can do so after the roll but before knowing the outcome. Creatures immune to charm are unaffected.",
       "fr": "Lorsqu'une créature que tu vois à 18 m fait un jet d'attaque, un test de caractéristique ou un jet de dégâts, tu peux utiliser ta réaction pour dépenser une utilisation d'Inspiration bardique et soustraire le résultat du dé de son jet. Tu peux le faire après le jet mais avant d'en connaître l'issue. Les créatures immunisées contre le charme n'y sont pas sensibles.",
-      "es": "Cuando una criatura que puedas ver a 60 pies haga una tirada de ataque, prueba de característica o tirada de daño, puedes usar tu reacción para gastar un uso de Inspiración bárdica y restar el resultado del dado a su tirada. Puedes hacerlo tras la tirada pero antes de conocer el resultado. No afecta a criaturas inmunes al encantamiento."
+      "es": "Cuando una criatura que puedas ver a 60 pies haga una tirada de ataque, prueba de característica o tirada de daño, puedes usar tu reacción para gastar un uso de Inspiración bárdica y restar el resultado del dado a su tirada. Puedes hacerlo tras la tirada pero antes de conocer el resultado. No afecta a criaturas inmunes al encantamiento.",
+      "de": "Wenn eine Kreatur, die du im Abstand von bis zu 18 m siehst, einen Angriffs-, Attributs- oder Schadenswurf ausführt, kannst du als Reaktion eine Nutzung der bardischen Inspiration ausgeben und das Würfelergebnis von ihrem Wurf abziehen. Du kannst dies nach dem Wurf tun, aber bevor der Ausgang feststeht. Kreaturen, die nicht bezaubert werden können, sind nicht betroffen.",
+      "pt": "Quando uma criatura que você possa ver a até 18 m faz uma jogada de ataque, teste de atributo ou rolagem de dano, você pode usar sua reação para gastar um uso de Inspiração de Bardo e subtrair o resultado do dado da rolagem dela. Pode fazer isso após a rolagem, mas antes de saber o resultado. Criaturas imunes a serem enfeitiçadas não são afetadas.",
+      "it": "Quando una creatura che puoi vedere entro 18 m effettua un tiro per colpire, una prova di caratteristica o un tiro dei danni, puoi usare la reazione per spendere un utilizzo di Ispirazione Bardica e sottrarre il risultato del dado dal suo tiro. Puoi farlo dopo il tiro ma prima di conoscerne l'esito. Le creature immuni al fascino non ne risentono."
     },
     "level": 3,
     "tags": [],
@@ -512,13 +656,19 @@
     "label": {
       "en": "Additional Magical Secrets",
       "fr": "Secrets magiques supplémentaires",
-      "es": "Secretos mágicos adicionales"
+      "es": "Secretos mágicos adicionales",
+      "de": "Zusätzliche magische Geheimnisse",
+      "pt": "Segredos Mágicos Adicionais",
+      "it": "Segreti Magici Aggiuntivi"
     },
     "parentKey": "college-of-lore",
     "description": {
       "en": "You learn two spells of your choice from any class, of a level you can cast. They count as bard spells for you but don't count against your number of bard spells known.",
       "fr": "Tu apprends deux sorts de ton choix de n'importe quelle classe, d'un niveau que tu peux lancer. Ils comptent pour toi comme des sorts de barde mais pas dans ton nombre de sorts de barde connus.",
-      "es": "Aprendes dos conjuros de tu elección de cualquier clase, de un nivel que puedas lanzar. Cuentan para ti como conjuros de bardo, pero no para tu número de conjuros de bardo conocidos."
+      "es": "Aprendes dos conjuros de tu elección de cualquier clase, de un nivel que puedas lanzar. Cuentan para ti como conjuros de bardo, pero no para tu número de conjuros de bardo conocidos.",
+      "de": "Du lernst zwei Zauber deiner Wahl aus beliebigen Klassen, eines Grades, den du wirken kannst. Sie gelten für dich als Bardenzauber, zählen aber nicht zur Anzahl deiner bekannten Bardenzauber.",
+      "pt": "Você aprende duas magias à sua escolha de qualquer classe, de um nível que possa conjurar. Elas contam como magias de bardo para você, mas não entram no seu número de magias de bardo conhecidas.",
+      "it": "Impari due incantesimi a tua scelta di qualsiasi classe, di un livello che puoi lanciare. Per te contano come incantesimi da bardo ma non rientrano nel numero di quelli conosciuti."
     },
     "level": 6,
     "tags": [],
@@ -532,13 +682,19 @@
     "label": {
       "en": "Peerless Skill",
       "fr": "Compétence inégalée",
-      "es": "Habilidad sin par"
+      "es": "Habilidad sin par",
+      "de": "Unvergleichliches Können",
+      "pt": "Perícia Inigualável",
+      "it": "Abilità Impareggiabile"
     },
     "parentKey": "college-of-lore",
     "description": {
       "en": "When you make an ability check, you can expend one use of Bardic Inspiration and add the die to your check, after seeing the roll but before knowing the outcome.",
       "fr": "Lorsque tu fais un test de caractéristique, tu peux dépenser une utilisation d'Inspiration bardique et ajouter le dé à ton test, après avoir vu le jet mais avant d'en connaître l'issue.",
-      "es": "Cuando hagas una prueba de característica, puedes gastar un uso de Inspiración bárdica y sumar el dado, tras ver la tirada pero antes de conocer el resultado."
+      "es": "Cuando hagas una prueba de característica, puedes gastar un uso de Inspiración bárdica y sumar el dado, tras ver la tirada pero antes de conocer el resultado.",
+      "de": "Wenn du einen Attributswurf ausführst, kannst du eine Nutzung der bardischen Inspiration ausgeben und den Würfel addieren, nachdem du den Wurf gesehen hast, aber bevor der Ausgang feststeht.",
+      "pt": "Quando faz um teste de atributo, você pode gastar um uso de Inspiração de Bardo e somar o dado ao teste, após ver a rolagem, mas antes de saber o resultado.",
+      "it": "Quando effettui una prova di caratteristica, puoi spendere un utilizzo di Ispirazione Bardica e aggiungere il dado alla prova, dopo aver visto il tiro ma prima di conoscerne l'esito."
     },
     "level": 14,
     "tags": [],
@@ -552,13 +708,19 @@
     "label": {
       "en": "Bonus Proficiencies",
       "fr": "Maîtrises supplémentaires",
-      "es": "Competencias adicionales"
+      "es": "Competencias adicionales",
+      "de": "Zusätzliche Übungen",
+      "pt": "Proficiências Bônus",
+      "it": "Competenze Bonus"
     },
     "parentKey": "college-of-valor",
     "description": {
       "en": "You gain proficiency with medium armor, shields and martial weapons.",
       "fr": "Tu obtiens la maîtrise des armures intermédiaires, des boucliers et des armes de guerre.",
-      "es": "Obtienes competencia con armaduras medias, escudos y armas marciales."
+      "es": "Obtienes competencia con armaduras medias, escudos y armas marciales.",
+      "de": "Du bist im Umgang mit mittelschwerer Rüstung, Schilden und Kriegswaffen geübt.",
+      "pt": "Você ganha proficiência com armaduras médias, escudos e armas marciais.",
+      "it": "Ottieni competenza nelle armature medie, negli scudi e nelle armi da guerra."
     },
     "level": 3,
     "tags": [],
@@ -583,13 +745,19 @@
     "label": {
       "en": "Combat Inspiration",
       "fr": "Inspiration martiale",
-      "es": "Inspiración en combate"
+      "es": "Inspiración en combate",
+      "de": "Kampfinspiration",
+      "pt": "Inspiração de Combate",
+      "it": "Ispirazione in Combattimento"
     },
     "parentKey": "college-of-valor",
     "description": {
       "en": "A creature that has a Bardic Inspiration die from you can roll it and add the number to a weapon damage roll it just made, or, when an attack roll is made against it, use its reaction to add the die to its AC against that attack.",
       "fr": "Une créature qui a reçu ton dé d'Inspiration bardique peut le lancer et ajouter le résultat à un jet de dégâts d'arme qu'elle vient de faire, ou, lorsqu'une attaque la vise, utiliser sa réaction pour ajouter le dé à sa CA contre cette attaque.",
-      "es": "Una criatura que tenga tu dado de Inspiración bárdica puede tirarlo y sumarlo a una tirada de daño con arma que acabe de hacer, o, cuando la ataquen, usar su reacción para sumar el dado a su CA contra ese ataque."
+      "es": "Una criatura que tenga tu dado de Inspiración bárdica puede tirarlo y sumarlo a una tirada de daño con arma que acabe de hacer, o, cuando la ataquen, usar su reacción para sumar el dado a su CA contra ese ataque.",
+      "de": "Eine Kreatur mit einem Würfel der bardischen Inspiration von dir kann ihn werfen und zu einem gerade ausgeführten Waffenschadenswurf addieren oder ihn, wenn sie angegriffen wird, als Reaktion gegen diesen Angriff zu ihrer RK addieren.",
+      "pt": "Uma criatura que tenha um dado de Inspiração de Bardo seu pode rolá-lo e somá-lo a uma rolagem de dano de arma que acabou de fazer ou, quando for alvo de uma jogada de ataque, usar a reação para somar o dado à CA contra esse ataque.",
+      "it": "Una creatura che possiede un tuo dado di Ispirazione Bardica può tirarlo e aggiungerlo a un tiro dei danni con un'arma appena effettuato oppure, quando subisce un tiro per colpire, usare la reazione per aggiungere il dado alla CA contro quell'attacco."
     },
     "level": 3,
     "tags": [],
@@ -603,13 +771,19 @@
     "label": {
       "en": "Extra Attack",
       "fr": "Attaque supplémentaire",
-      "es": "Ataque adicional"
+      "es": "Ataque adicional",
+      "de": "Zusätzlicher Angriff",
+      "pt": "Ataque Extra",
+      "it": "Attacco Extra"
     },
     "parentKey": "college-of-valor",
     "description": {
       "en": "You can attack twice, instead of once, whenever you take the Attack action on your turn.",
       "fr": "Tu peux attaquer deux fois, au lieu d'une, lorsque tu fais l'action Attaquer pendant ton tour.",
-      "es": "Puedes atacar dos veces, en lugar de una, cuando realizas la acción de Atacar en tu turno."
+      "es": "Puedes atacar dos veces, en lugar de una, cuando realizas la acción de Atacar en tu turno.",
+      "de": "Du kannst zweimal statt einmal angreifen, wenn du in deinem Zug die Angriffsaktion ausführst.",
+      "pt": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a ação Atacar no seu turno.",
+      "it": "Puoi attaccare due volte, anziché una, ogni volta che effettui l'azione di Attacco nel tuo turno."
     },
     "level": 6,
     "tags": [],
@@ -623,13 +797,19 @@
     "label": {
       "en": "Battle Magic",
       "fr": "Magie de combat",
-      "es": "Magia de batalla"
+      "es": "Magia de batalla",
+      "de": "Kampfmagie",
+      "pt": "Magia de Batalha",
+      "it": "Magia da Battaglia"
     },
     "parentKey": "college-of-valor",
     "description": {
       "en": "When you use your action to cast a bard spell, you can make one weapon attack as a bonus action.",
       "fr": "Lorsque tu utilises ton action pour lancer un sort de barde, tu peux faire une attaque avec une arme par une action bonus.",
-      "es": "Cuando usas tu acción para lanzar un conjuro de bardo, puedes hacer un ataque con arma como acción adicional."
+      "es": "Cuando usas tu acción para lanzar un conjuro de bardo, puedes hacer un ataque con arma como acción adicional.",
+      "de": "Wenn du mit deiner Aktion einen Bardenzauber wirkst, kannst du als Bonusaktion einen Waffenangriff ausführen.",
+      "pt": "Quando usa sua ação para conjurar uma magia de bardo, você pode fazer um ataque com arma como ação bônus.",
+      "it": "Quando usi la tua azione per lanciare un incantesimo da bardo, puoi effettuare un attacco con arma come azione bonus."
     },
     "level": 14,
     "tags": [],
@@ -643,13 +823,19 @@
     "label": {
       "en": "Domain Spells",
       "fr": "Sorts de domaine",
-      "es": "Conjuros de dominio"
+      "es": "Conjuros de dominio",
+      "de": "Domänenzauber",
+      "pt": "Magias de Domínio",
+      "it": "Incantesimi di Dominio"
     },
     "parentKey": "knowledge-domain",
     "description": {
       "en": "You always have these domain spells prepared once you reach the listed cleric level; they don't count against the number of spells you prepare.",
       "fr": "Tu as toujours ces sorts de domaine préparés dès que tu atteins le niveau de clerc indiqué ; ils ne comptent pas dans le nombre de sorts que tu prépares.",
-      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas."
+      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas.",
+      "de": "Du hast diese Domänenzauber ab der angegebenen Klerikerstufe immer vorbereitet; sie zählen nicht zur Anzahl der Zauber, die du vorbereitest.",
+      "pt": "Você sempre tem estas magias de domínio preparadas ao atingir o nível de clérigo indicado; elas não contam no número de magias que você prepara.",
+      "it": "Hai sempre preparati questi incantesimi di dominio una volta raggiunto il livello da chierico indicato; non contano nel numero di incantesimi che prepari."
     },
     "level": 1,
     "tags": [],
@@ -718,13 +904,19 @@
     "label": {
       "en": "Blessings of Knowledge",
       "fr": "Bénédictions du savoir",
-      "es": "Bendiciones del conocimiento"
+      "es": "Bendiciones del conocimiento",
+      "de": "Segen des Wissens",
+      "pt": "Bênçãos do Conhecimento",
+      "it": "Benedizioni della Conoscenza"
     },
     "parentKey": "knowledge-domain",
     "description": {
       "en": "You learn two languages of your choice. You also become proficient in your choice of two of the following skills: Arcana, History, Nature or Religion, and your proficiency bonus is doubled for any ability check using them.",
       "fr": "Tu apprends deux langues de ton choix. Tu obtiens aussi la maîtrise de deux compétences de ton choix parmi Arcanes, Histoire, Nature et Religion, et ton bonus de maîtrise est doublé pour tout test qui les utilise.",
-      "es": "Aprendes dos idiomas de tu elección. Además obtienes competencia en dos de estas habilidades a tu elección: Arcanos, Historia, Naturaleza o Religión, y tu bonificador por competencia se duplica en las pruebas que las usen."
+      "es": "Aprendes dos idiomas de tu elección. Además obtienes competencia en dos de estas habilidades a tu elección: Arcanos, Historia, Naturaleza o Religión, y tu bonificador por competencia se duplica en las pruebas que las usen.",
+      "de": "Du lernst zwei Sprachen deiner Wahl. Außerdem bist du in zwei der folgenden Fertigkeiten deiner Wahl geübt: Arkane Kunde, Geschichte, Naturkunde oder Religion; dein Übungsbonus wird für Attributswürfe damit verdoppelt.",
+      "pt": "Você aprende dois idiomas à sua escolha. Também se torna proficiente em duas das seguintes perícias à sua escolha: Arcanismo, História, Natureza ou Religião, e seu bônus de proficiência é dobrado em testes de atributo com elas.",
+      "it": "Impari due linguaggi a tua scelta. Ottieni inoltre competenza in due delle seguenti abilità a tua scelta: Arcano, Storia, Natura o Religione, e il bonus di competenza è raddoppiato per ogni prova di caratteristica che le usa."
     },
     "level": 1,
     "tags": [],
@@ -737,12 +929,18 @@
         "label": {
           "en": "Languages",
           "fr": "Langues",
-          "es": "Idiomas"
+          "es": "Idiomas",
+          "de": "Sprachen",
+          "pt": "Idiomas",
+          "it": "Linguaggi"
         },
         "description": {
           "en": "You can speak, read and write these languages.",
           "fr": "Tu sais parler, lire et écrire ces langues.",
-          "es": "Puedes hablar, leer y escribir estos idiomas."
+          "es": "Puedes hablar, leer y escribir estos idiomas.",
+          "de": "Du kannst diese Sprachen sprechen, lesen und schreiben.",
+          "pt": "Você sabe falar, ler e escrever estes idiomas.",
+          "it": "Sai parlare, leggere e scrivere questi linguaggi."
         },
         "from": {
           "type": "language"
@@ -763,12 +961,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -792,13 +996,19 @@
     "label": {
       "en": "Channel Divinity: Knowledge of the Ages",
       "fr": "Conduit divin : savoir ancestral",
-      "es": "Canalizar divinidad: conocimiento de las eras"
+      "es": "Canalizar divinidad: conocimiento de las eras",
+      "de": "Göttliche Macht fokussieren: Wissen der Zeitalter",
+      "pt": "Canalizar Divindade: Conhecimento das Eras",
+      "it": "Incanalare Divinità: Conoscenza delle Ere"
     },
     "parentKey": "knowledge-domain",
     "description": {
       "en": "As an action, choose one skill or tool: for 10 minutes, you have proficiency with it.",
       "fr": "Par une action, choisis une compétence ou un outil : pendant 10 minutes, tu le maîtrises.",
-      "es": "Como acción, elige una habilidad o herramienta: durante 10 minutos eres competente con ella."
+      "es": "Como acción, elige una habilidad o herramienta: durante 10 minutos eres competente con ella.",
+      "de": "Als Aktion wählst du eine Fertigkeit oder ein Werkzeug: 10 Minuten lang bist du darin geübt.",
+      "pt": "Com uma ação, escolha uma perícia ou ferramenta: por 10 minutos, você tem proficiência com ela.",
+      "it": "Con un'azione, scegli un'abilità o uno strumento: per 10 minuti hai competenza in esso."
     },
     "level": 2,
     "tags": [],
@@ -812,13 +1022,19 @@
     "label": {
       "en": "Channel Divinity: Read Thoughts",
       "fr": "Conduit divin : lecture des pensées",
-      "es": "Canalizar divinidad: leer pensamientos"
+      "es": "Canalizar divinidad: leer pensamientos",
+      "de": "Göttliche Macht fokussieren: Gedanken lesen",
+      "pt": "Canalizar Divindade: Ler Pensamentos",
+      "it": "Incanalare Divinità: Lettura del Pensiero"
     },
     "parentKey": "knowledge-domain",
     "description": {
       "en": "As an action, choose a creature within 60 feet: it makes a Wisdom saving throw. On a failure, you can read its surface thoughts for 1 minute while it is within 60 feet, and during that time you can use your action to end the effect and cast suggestion on it without a spell slot; it automatically fails the save.",
       "fr": "Par une action, choisis une créature à 18 m : elle fait un jet de sauvegarde de Sagesse. En cas d'échec, tu peux lire ses pensées superficielles pendant 1 minute tant qu'elle est à 18 m, et tu peux pendant ce temps utiliser ton action pour mettre fin à l'effet et lancer suggestion sur elle sans emplacement de sort ; elle rate automatiquement son jet.",
-      "es": "Como acción, elige a una criatura a 60 pies: hace una tirada de salvación de Sabiduría. Si falla, puedes leer sus pensamientos superficiales durante 1 minuto mientras esté a 60 pies, y durante ese tiempo puedes usar tu acción para terminar el efecto y lanzarle sugestión sin gastar espacios; falla automáticamente la salvación."
+      "es": "Como acción, elige a una criatura a 60 pies: hace una tirada de salvación de Sabiduría. Si falla, puedes leer sus pensamientos superficiales durante 1 minuto mientras esté a 60 pies, y durante ese tiempo puedes usar tu acción para terminar el efecto y lanzarle sugestión sin gastar espacios; falla automáticamente la salvación.",
+      "de": "Als Aktion wählst du eine Kreatur im Abstand von bis zu 18 m: Sie führt einen Weisheitsrettungswurf aus. Bei einem Fehlschlag kannst du 1 Minute lang ihre oberflächlichen Gedanken lesen, solange sie höchstens 18 m entfernt ist; in dieser Zeit kannst du den Effekt als Aktion beenden und Einflüsterung ohne Zauberplatz auf sie wirken, wobei ihr Rettungswurf automatisch misslingt.",
+      "pt": "Com uma ação, escolha uma criatura a até 18 m: ela faz um teste de resistência de Sabedoria. Se falhar, você pode ler os pensamentos superficiais dela por 1 minuto enquanto ela estiver a até 18 m e, nesse tempo, pode usar sua ação para encerrar o efeito e conjurar sugestão nela sem espaço de magia; ela falha automaticamente no teste.",
+      "it": "Con un'azione, scegli una creatura entro 18 m: effettua un tiro salvezza su Saggezza. Se fallisce, puoi leggerne i pensieri superficiali per 1 minuto finché resta entro 18 m e, in quel periodo, puoi usare l'azione per terminare l'effetto e lanciarle suggestione senza slot; fallisce automaticamente il tiro salvezza."
     },
     "level": 6,
     "tags": [],
@@ -832,13 +1048,19 @@
     "label": {
       "en": "Potent Spellcasting",
       "fr": "Incantation puissante",
-      "es": "Lanzamiento potente"
+      "es": "Lanzamiento potente",
+      "de": "Mächtige Zauber",
+      "pt": "Conjuração Poderosa",
+      "it": "Incantesimi Potenti"
     },
     "parentKey": "knowledge-domain",
     "description": {
       "en": "You add your Wisdom modifier to the damage you deal with any cleric cantrip.",
       "fr": "Tu ajoutes ton modificateur de Sagesse aux dégâts infligés par tes sorts mineurs de clerc.",
-      "es": "Sumas tu modificador de Sabiduría al daño que inflijas con cualquier truco de clérigo."
+      "es": "Sumas tu modificador de Sabiduría al daño que inflijas con cualquier truco de clérigo.",
+      "de": "Du addierst deinen Weisheitsmodifikator zum Schaden aller deiner Klerikerzaubertricks.",
+      "pt": "Você soma seu modificador de Sabedoria ao dano que causa com qualquer truque de clérigo.",
+      "it": "Aggiungi il modificatore di Saggezza ai danni che infliggi con qualsiasi trucchetto da chierico."
     },
     "level": 8,
     "tags": [],
@@ -852,13 +1074,19 @@
     "label": {
       "en": "Visions of the Past",
       "fr": "Visions du passé",
-      "es": "Visiones del pasado"
+      "es": "Visiones del pasado",
+      "de": "Visionen der Vergangenheit",
+      "pt": "Visões do Passado",
+      "it": "Visioni del Passato"
     },
     "parentKey": "knowledge-domain",
     "description": {
       "en": "You can meditate for at least 1 minute (up to concentration for 10 minutes) to receive visions of the past related to an object you hold (its previous owner) or to your surroundings (events within the last days). You must finish a short or long rest before using it again.",
       "fr": "Tu peux méditer au moins 1 minute (en te concentrant jusqu'à 10 minutes) pour recevoir des visions du passé liées à un objet que tu tiens (son précédent propriétaire) ou à ton environnement (événements des derniers jours). Tu dois terminer un repos court ou long avant de la réutiliser.",
-      "es": "Puedes meditar al menos 1 minuto (con concentración hasta 10 minutos) para recibir visiones del pasado relacionadas con un objeto que sostengas (su anterior dueño) o con tu entorno (sucesos de los últimos días). Debes terminar un descanso corto o largo antes de volver a usarlo."
+      "es": "Puedes meditar al menos 1 minuto (con concentración hasta 10 minutos) para recibir visiones del pasado relacionadas con un objeto que sostengas (su anterior dueño) o con tu entorno (sucesos de los últimos días). Debes terminar un descanso corto o largo antes de volver a usarlo.",
+      "de": "Du kannst mindestens 1 Minute lang meditieren (mit Konzentration bis zu 10 Minuten), um Visionen der Vergangenheit eines Gegenstands in deiner Hand (seines früheren Besitzers) oder deiner Umgebung (Ereignisse der letzten Tage) zu empfangen. Erst nach einer kurzen oder langen Rast kannst du dies erneut tun.",
+      "pt": "Você pode meditar por pelo menos 1 minuto (até 10 minutos de concentração) para receber visões do passado ligadas a um objeto que segure (o dono anterior) ou aos seus arredores (eventos dos últimos dias). É preciso terminar um descanso curto ou longo antes de usar isso de novo.",
+      "it": "Puoi meditare per almeno 1 minuto (fino a 10 minuti di concentrazione) per ricevere visioni del passato legate a un oggetto che tieni in mano (il precedente proprietario) o a ciò che ti circonda (eventi degli ultimi giorni). Devi completare un riposo breve o lungo prima di poterlo rifare."
     },
     "level": 17,
     "tags": [],
@@ -879,13 +1107,19 @@
     "label": {
       "en": "Domain Spells",
       "fr": "Sorts de domaine",
-      "es": "Conjuros de dominio"
+      "es": "Conjuros de dominio",
+      "de": "Domänenzauber",
+      "pt": "Magias de Domínio",
+      "it": "Incantesimi di Dominio"
     },
     "parentKey": "life-domain",
     "description": {
       "en": "You always have these domain spells prepared once you reach the listed cleric level; they don't count against the number of spells you prepare.",
       "fr": "Tu as toujours ces sorts de domaine préparés dès que tu atteins le niveau de clerc indiqué ; ils ne comptent pas dans le nombre de sorts que tu prépares.",
-      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas."
+      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas.",
+      "de": "Du hast diese Domänenzauber ab der angegebenen Klerikerstufe immer vorbereitet; sie zählen nicht zur Anzahl der Zauber, die du vorbereitest.",
+      "pt": "Você sempre tem estas magias de domínio preparadas ao atingir o nível de clérigo indicado; elas não contam no número de magias que você prepara.",
+      "it": "Hai sempre preparati questi incantesimi di dominio una volta raggiunto il livello da chierico indicato; non contano nel numero di incantesimi che prepari."
     },
     "level": 1,
     "tags": [],
@@ -954,13 +1188,19 @@
     "label": {
       "en": "Bonus Proficiency",
       "fr": "Maîtrise supplémentaire",
-      "es": "Competencia adicional"
+      "es": "Competencia adicional",
+      "de": "Zusätzliche Übung",
+      "pt": "Proficiência Bônus",
+      "it": "Competenza Bonus"
     },
     "parentKey": "life-domain",
     "description": {
       "en": "You gain proficiency with heavy armor.",
       "fr": "Tu obtiens la maîtrise des armures lourdes.",
-      "es": "Obtienes competencia con armaduras pesadas."
+      "es": "Obtienes competencia con armaduras pesadas.",
+      "de": "Du bist im Umgang mit schwerer Rüstung geübt.",
+      "pt": "Você ganha proficiência com armaduras pesadas.",
+      "it": "Ottieni competenza nelle armature pesanti."
     },
     "level": 1,
     "tags": [],
@@ -980,13 +1220,19 @@
     "label": {
       "en": "Disciple of Life",
       "fr": "Disciple de la vie",
-      "es": "Discípulo de la vida"
+      "es": "Discípulo de la vida",
+      "de": "Jünger des Lebens",
+      "pt": "Discípulo da Vida",
+      "it": "Discepolo della Vita"
     },
     "parentKey": "life-domain",
     "description": {
       "en": "Whenever you use a spell of 1st level or higher to restore hit points to a creature, it regains additional hit points equal to 2 + the spell's level.",
       "fr": "Chaque fois que tu utilises un sort de niveau 1 ou supérieur pour rendre des points de vie à une créature, elle récupère en plus 2 + le niveau du sort points de vie.",
-      "es": "Siempre que uses un conjuro de nivel 1 o superior para devolver puntos de golpe a una criatura, recupera además 2 + el nivel del conjuro."
+      "es": "Siempre que uses un conjuro de nivel 1 o superior para devolver puntos de golpe a una criatura, recupera además 2 + el nivel del conjuro.",
+      "de": "Wenn du mit einem Zauber des 1. oder eines höheren Grades Trefferpunkte einer Kreatur wiederherstellst, erhält sie zusätzlich 2 + den Grad des Zaubers an Trefferpunkten zurück.",
+      "pt": "Sempre que usa uma magia de 1º nível ou superior para restaurar pontos de vida de uma criatura, ela recupera pontos de vida adicionais iguais a 2 + o nível da magia.",
+      "it": "Ogni volta che usi un incantesimo di 1° livello o superiore per ripristinare punti ferita a una creatura, questa ne recupera altri pari a 2 + il livello dell'incantesimo."
     },
     "level": 1,
     "tags": [],
@@ -1000,13 +1246,19 @@
     "label": {
       "en": "Channel Divinity: Preserve Life",
       "fr": "Conduit divin : préservation de la vie",
-      "es": "Canalizar divinidad: preservar la vida"
+      "es": "Canalizar divinidad: preservar la vida",
+      "de": "Göttliche Macht fokussieren: Leben bewahren",
+      "pt": "Canalizar Divindade: Preservar a Vida",
+      "it": "Incanalare Divinità: Preservare la Vita"
     },
     "parentKey": "life-domain",
     "description": {
       "en": "As an action, you restore a number of hit points equal to five times your cleric level, divided as you choose among creatures within 30 feet. A creature can't be raised above half its hit point maximum. No effect on undead or constructs.",
       "fr": "Par une action, tu rends un nombre de points de vie égal à cinq fois ton niveau de clerc, répartis comme tu le souhaites entre des créatures à 9 m. Une créature ne peut pas dépasser la moitié de son maximum de points de vie. Sans effet sur les morts-vivants et les créatures artificielles.",
-      "es": "Como acción, devuelves tantos puntos de golpe como cinco veces tu nivel de clérigo, repartidos a tu elección entre criaturas a 30 pies. Ninguna puede superar la mitad de sus puntos de golpe máximos. No afecta a muertos vivientes ni constructos."
+      "es": "Como acción, devuelves tantos puntos de golpe como cinco veces tu nivel de clérigo, repartidos a tu elección entre criaturas a 30 pies. Ninguna puede superar la mitad de sus puntos de golpe máximos. No afecta a muertos vivientes ni constructos.",
+      "de": "Als Aktion stellst du Trefferpunkte in Höhe des Fünffachen deiner Klerikerstufe wieder her und verteilst sie nach Belieben auf Kreaturen im Abstand von bis zu 9 m. Keine Kreatur kann so über die Hälfte ihres Trefferpunktemaximums gebracht werden. Auf Untote und Konstrukte wirkt dies nicht.",
+      "pt": "Com uma ação, você restaura um número de pontos de vida igual a cinco vezes seu nível de clérigo, divididos como quiser entre criaturas a até 9 m. Nenhuma criatura pode passar da metade do máximo de pontos de vida. Não afeta mortos-vivos nem constructos.",
+      "it": "Con un'azione, ripristini un numero di punti ferita pari a cinque volte il tuo livello da chierico, divisi a piacere tra le creature entro 9 m. Una creatura non può superare metà del suo massimo di punti ferita. Nessun effetto su non morti o costrutti."
     },
     "level": 2,
     "tags": [],
@@ -1020,13 +1272,19 @@
     "label": {
       "en": "Blessed Healer",
       "fr": "Guérisseur béni",
-      "es": "Sanador bendito"
+      "es": "Sanador bendito",
+      "de": "Gesegneter Heiler",
+      "pt": "Curandeiro Abençoado",
+      "it": "Guaritore Benedetto"
     },
     "parentKey": "life-domain",
     "description": {
       "en": "When you cast a spell of 1st level or higher that restores hit points to a creature other than you, you regain hit points equal to 2 + the spell's level.",
       "fr": "Lorsque tu lances un sort de niveau 1 ou supérieur qui rend des points de vie à une créature autre que toi, tu récupères 2 + le niveau du sort points de vie.",
-      "es": "Cuando lanzas un conjuro de nivel 1 o superior que devuelve puntos de golpe a una criatura que no seas tú, recuperas 2 + el nivel del conjuro."
+      "es": "Cuando lanzas un conjuro de nivel 1 o superior que devuelve puntos de golpe a una criatura que no seas tú, recuperas 2 + el nivel del conjuro.",
+      "de": "Wenn du einen Zauber des 1. oder eines höheren Grades wirkst, der Trefferpunkte einer anderen Kreatur wiederherstellt, erhältst du 2 + den Grad des Zaubers an Trefferpunkten zurück.",
+      "pt": "Quando conjura uma magia de 1º nível ou superior que restaura pontos de vida de outra criatura, você recupera pontos de vida iguais a 2 + o nível da magia.",
+      "it": "Quando lanci un incantesimo di 1° livello o superiore che ripristina punti ferita a una creatura diversa da te, recuperi punti ferita pari a 2 + il livello dell'incantesimo."
     },
     "level": 6,
     "tags": [],
@@ -1040,13 +1298,19 @@
     "label": {
       "en": "Divine Strike",
       "fr": "Frappe divine",
-      "es": "Golpe divino"
+      "es": "Golpe divino",
+      "de": "Göttlicher Schlag",
+      "pt": "Ataque Divino",
+      "it": "Colpo Divino"
     },
     "parentKey": "life-domain",
     "description": {
       "en": "Once on each of your turns when you hit a creature with a weapon attack, you can deal an extra 1d8 radiant damage. The extra damage becomes 2d8 at 14th level.",
       "fr": "Une fois à chacun de tes tours, lorsque tu touches une créature avec une attaque d'arme, tu peux infliger 1d8 dégâts radiants supplémentaires. Ils passent à 2d8 au niveau 14.",
-      "es": "Una vez en cada uno de tus turnos, cuando impactas a una criatura con un ataque con arma, puedes infligir 1d8 de daño radiante adicional. Pasa a 2d8 en el nivel 14."
+      "es": "Una vez en cada uno de tus turnos, cuando impactas a una criatura con un ataque con arma, puedes infligir 1d8 de daño radiante adicional. Pasa a 2d8 en el nivel 14.",
+      "de": "Einmal in jedem deiner Züge, wenn du eine Kreatur mit einem Waffenangriff triffst, kannst du zusätzlich 1W8 gleißenden Schaden verursachen. Auf der 14. Stufe sind es 2W8.",
+      "pt": "Uma vez em cada um dos seus turnos, ao acertar uma criatura com um ataque de arma, você pode causar 1d8 de dano radiante extra. O dano extra passa a 2d8 no 14º nível.",
+      "it": "Una volta in ogni tuo turno, quando colpisci una creatura con un attacco con arma, puoi infliggere 1d8 danni radiosi extra. I danni extra diventano 2d8 al 14° livello."
     },
     "level": 8,
     "tags": [],
@@ -1060,13 +1324,19 @@
     "label": {
       "en": "Supreme Healing",
       "fr": "Guérison suprême",
-      "es": "Curación suprema"
+      "es": "Curación suprema",
+      "de": "Überlegene Heilung",
+      "pt": "Cura Suprema",
+      "it": "Guarigione Suprema"
     },
     "parentKey": "life-domain",
     "description": {
       "en": "When you would roll dice to restore hit points with a spell, you instead use the highest number possible for each die.",
       "fr": "Lorsque tu devrais lancer des dés pour rendre des points de vie avec un sort, tu utilises à la place le résultat maximal de chaque dé.",
-      "es": "Cuando debas tirar dados para devolver puntos de golpe con un conjuro, usas en su lugar el valor máximo de cada dado."
+      "es": "Cuando debas tirar dados para devolver puntos de golpe con un conjuro, usas en su lugar el valor máximo de cada dado.",
+      "de": "Wenn du für die Heilung durch einen Zauber würfeln würdest, verwendest du stattdessen für jeden Würfel das höchstmögliche Ergebnis.",
+      "pt": "Quando rolaria dados para restaurar pontos de vida com uma magia, você usa o maior número possível de cada dado.",
+      "it": "Quando dovresti tirare dadi per ripristinare punti ferita con un incantesimo, usi invece il valore massimo di ogni dado."
     },
     "level": 17,
     "tags": [],
@@ -1080,13 +1350,19 @@
     "label": {
       "en": "Domain Spells",
       "fr": "Sorts de domaine",
-      "es": "Conjuros de dominio"
+      "es": "Conjuros de dominio",
+      "de": "Domänenzauber",
+      "pt": "Magias de Domínio",
+      "it": "Incantesimi di Dominio"
     },
     "parentKey": "light-domain",
     "description": {
       "en": "You always have these domain spells prepared once you reach the listed cleric level; they don't count against the number of spells you prepare.",
       "fr": "Tu as toujours ces sorts de domaine préparés dès que tu atteins le niveau de clerc indiqué ; ils ne comptent pas dans le nombre de sorts que tu prépares.",
-      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas."
+      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas.",
+      "de": "Du hast diese Domänenzauber ab der angegebenen Klerikerstufe immer vorbereitet; sie zählen nicht zur Anzahl der Zauber, die du vorbereitest.",
+      "pt": "Você sempre tem estas magias de domínio preparadas ao atingir o nível de clérigo indicado; elas não contam no número de magias que você prepara.",
+      "it": "Hai sempre preparati questi incantesimi di dominio una volta raggiunto il livello da chierico indicato; non contano nel numero di incantesimi che prepari."
     },
     "level": 1,
     "tags": [],
@@ -1155,13 +1431,19 @@
     "label": {
       "en": "Bonus Cantrip",
       "fr": "Sort mineur supplémentaire",
-      "es": "Truco adicional"
+      "es": "Truco adicional",
+      "de": "Zusätzlicher Zaubertrick",
+      "pt": "Truque Bônus",
+      "it": "Trucchetto Bonus"
     },
     "parentKey": "light-domain",
     "description": {
       "en": "You gain the light cantrip if you don't already know it.",
       "fr": "Tu obtiens le sort mineur lumière si tu ne le connais pas déjà.",
-      "es": "Obtienes el truco luz si no lo conoces ya."
+      "es": "Obtienes el truco luz si no lo conoces ya.",
+      "de": "Du erhältst den Zaubertrick Licht, falls du ihn noch nicht kennst.",
+      "pt": "Você ganha o truque luz, se ainda não o conhece.",
+      "it": "Ottieni il trucchetto luce se non lo conosci già."
     },
     "level": 1,
     "tags": [],
@@ -1186,13 +1468,19 @@
     "label": {
       "en": "Warding Flare",
       "fr": "Flamboiement protecteur",
-      "es": "Destello protector"
+      "es": "Destello protector",
+      "de": "Schützendes Aufflackern",
+      "pt": "Labareda Protetora",
+      "it": "Bagliore di Interdizione"
     },
     "parentKey": "light-domain",
     "description": {
       "en": "When a creature you can see within 30 feet attacks you, you can use your reaction to impose disadvantage on the attack roll, unless it can't be blinded. You can use it a number of times equal to your Wisdom modifier (minimum 1), regaining uses after a long rest.",
       "fr": "Lorsqu'une créature que tu vois à 9 m t'attaque, tu peux utiliser ta réaction pour imposer le désavantage à son jet d'attaque, sauf si elle ne peut pas être aveuglée. Tu peux l'utiliser un nombre de fois égal à ton modificateur de Sagesse (minimum 1) et récupères les utilisations après un repos long.",
-      "es": "Cuando una criatura que puedas ver a 30 pies te ataque, puedes usar tu reacción para imponer desventaja a su tirada de ataque, salvo que no pueda ser cegada. Puedes usarlo tantas veces como tu modificador de Sabiduría (mínimo 1) y recuperas los usos tras un descanso largo."
+      "es": "Cuando una criatura que puedas ver a 30 pies te ataque, puedes usar tu reacción para imponer desventaja a su tirada de ataque, salvo que no pueda ser cegada. Puedes usarlo tantas veces como tu modificador de Sabiduría (mínimo 1) y recuperas los usos tras un descanso largo.",
+      "de": "Wenn dich eine Kreatur angreift, die du im Abstand von bis zu 9 m siehst, kannst du als Reaktion dem Angriffswurf Nachteil auferlegen, sofern sie geblendet werden kann. Du kannst dies so oft tun, wie dein Weisheitsmodifikator beträgt (mindestens 1); nach einer langen Rast erhältst du die Nutzungen zurück.",
+      "pt": "Quando uma criatura que você possa ver a até 9 m ataca você, pode usar sua reação para impor desvantagem à jogada de ataque, a menos que ela não possa ficar cega. Pode usar isso um número de vezes igual ao seu modificador de Sabedoria (mínimo 1), recuperando os usos após um descanso longo.",
+      "it": "Quando una creatura che puoi vedere entro 9 m ti attacca, puoi usare la reazione per imporre svantaggio al tiro per colpire, a meno che non possa essere accecata. Puoi farlo un numero di volte pari al modificatore di Saggezza (minimo 1) e recuperi gli utilizzi dopo un riposo lungo."
     },
     "level": 1,
     "tags": [],
@@ -1220,13 +1508,19 @@
     "label": {
       "en": "Channel Divinity: Radiance of the Dawn",
       "fr": "Conduit divin : radiance de l'aube",
-      "es": "Canalizar divinidad: resplandor del alba"
+      "es": "Canalizar divinidad: resplandor del alba",
+      "de": "Göttliche Macht fokussieren: Glanz der Morgenröte",
+      "pt": "Canalizar Divindade: Radiância da Aurora",
+      "it": "Incanalare Divinità: Fulgore dell'Alba"
     },
     "parentKey": "light-domain",
     "description": {
       "en": "As an action, you dispel any magical darkness within 30 feet, and each hostile creature within 30 feet makes a Constitution saving throw, taking 2d10 + your cleric level radiant damage on a failure, or half on a success. Creatures with total cover are unaffected.",
       "fr": "Par une action, tu dissipes toute obscurité magique à 9 m, et chaque créature hostile à 9 m fait un jet de sauvegarde de Constitution : elle subit 2d10 + ton niveau de clerc dégâts radiants en cas d'échec, ou la moitié en cas de réussite. Les créatures derrière un abri total ne sont pas affectées.",
-      "es": "Como acción, disipas cualquier oscuridad mágica a 30 pies, y cada criatura hostil a 30 pies hace una tirada de salvación de Constitución: recibe 2d10 + tu nivel de clérigo de daño radiante si falla, o la mitad si tiene éxito. No afecta a criaturas con cobertura total."
+      "es": "Como acción, disipas cualquier oscuridad mágica a 30 pies, y cada criatura hostil a 30 pies hace una tirada de salvación de Constitución: recibe 2d10 + tu nivel de clérigo de daño radiante si falla, o la mitad si tiene éxito. No afecta a criaturas con cobertura total.",
+      "de": "Als Aktion bannst du jede magische Dunkelheit im Umkreis von 9 m, und jede feindliche Kreatur im Umkreis von 9 m führt einen Konstitutionsrettungswurf aus. Bei einem Fehlschlag erleidet sie 2W10 + deine Klerikerstufe gleißenden Schaden, bei Erfolg die Hälfte. Kreaturen in vollständiger Deckung sind nicht betroffen.",
+      "pt": "Com uma ação, você dissipa qualquer escuridão mágica a até 9 m, e cada criatura hostil a até 9 m faz um teste de resistência de Constituição, sofrendo 2d10 + seu nível de clérigo de dano radiante em uma falha, ou metade em um sucesso. Criaturas com cobertura total não são afetadas.",
+      "it": "Con un'azione, dissolvi ogni oscurità magica entro 9 m e ogni creatura ostile entro 9 m effettua un tiro salvezza su Costituzione, subendo 2d10 + il tuo livello da chierico danni radiosi se fallisce, o la metà se riesce. Le creature dietro copertura totale non ne risentono."
     },
     "level": 2,
     "tags": [],
@@ -1240,13 +1534,19 @@
     "label": {
       "en": "Improved Flare",
       "fr": "Flamboiement amélioré",
-      "es": "Destello mejorado"
+      "es": "Destello mejorado",
+      "de": "Verbessertes Aufflackern",
+      "pt": "Labareda Aprimorada",
+      "it": "Bagliore Migliorato"
     },
     "parentKey": "light-domain",
     "description": {
       "en": "You can also use your Warding Flare when a creature you can see within 30 feet attacks a creature other than you.",
       "fr": "Tu peux aussi utiliser ton Flamboiement protecteur lorsqu'une créature que tu vois à 9 m attaque une autre créature que toi.",
-      "es": "También puedes usar tu Destello protector cuando una criatura que puedas ver a 30 pies ataque a una criatura que no seas tú."
+      "es": "También puedes usar tu Destello protector cuando una criatura que puedas ver a 30 pies ataque a una criatura que no seas tú.",
+      "de": "Du kannst Schützendes Aufflackern auch einsetzen, wenn eine Kreatur, die du im Abstand von bis zu 9 m siehst, eine andere Kreatur als dich angreift.",
+      "pt": "Você também pode usar sua Labareda Protetora quando uma criatura que possa ver a até 9 m ataca outra criatura que não seja você.",
+      "it": "Puoi usare il Bagliore di Interdizione anche quando una creatura che puoi vedere entro 9 m attacca una creatura diversa da te."
     },
     "level": 6,
     "tags": [],
@@ -1260,13 +1560,19 @@
     "label": {
       "en": "Potent Spellcasting",
       "fr": "Incantation puissante",
-      "es": "Lanzamiento potente"
+      "es": "Lanzamiento potente",
+      "de": "Mächtige Zauber",
+      "pt": "Conjuração Poderosa",
+      "it": "Incantesimi Potenti"
     },
     "parentKey": "light-domain",
     "description": {
       "en": "You add your Wisdom modifier to the damage you deal with any cleric cantrip.",
       "fr": "Tu ajoutes ton modificateur de Sagesse aux dégâts infligés par tes sorts mineurs de clerc.",
-      "es": "Sumas tu modificador de Sabiduría al daño que inflijas con cualquier truco de clérigo."
+      "es": "Sumas tu modificador de Sabiduría al daño que inflijas con cualquier truco de clérigo.",
+      "de": "Du addierst deinen Weisheitsmodifikator zum Schaden aller deiner Klerikerzaubertricks.",
+      "pt": "Você soma seu modificador de Sabedoria ao dano que causa com qualquer truque de clérigo.",
+      "it": "Aggiungi il modificatore di Saggezza ai danni che infliggi con qualsiasi trucchetto da chierico."
     },
     "level": 8,
     "tags": [],
@@ -1280,13 +1586,19 @@
     "label": {
       "en": "Corona of Light",
       "fr": "Couronne de lumière",
-      "es": "Corona de luz"
+      "es": "Corona de luz",
+      "de": "Lichtkorona",
+      "pt": "Coroa de Luz",
+      "it": "Corona di Luce"
     },
     "parentKey": "light-domain",
     "description": {
       "en": "As an action, you activate an aura of sunlight for 1 minute: bright light in a 60-foot radius and dim light 30 feet beyond. Your enemies in the bright light have disadvantage on saving throws against spells that deal fire or radiant damage.",
       "fr": "Par une action, tu actives pendant 1 minute une aura de lumière solaire : lumière vive sur 18 m et faible sur 9 m de plus. Tes ennemis dans la lumière vive ont le désavantage aux jets de sauvegarde contre les sorts infligeant des dégâts de feu ou radiants.",
-      "es": "Como acción, activas durante 1 minuto un aura de luz solar: luz brillante en 60 pies y tenue 30 pies más allá. Tus enemigos en la luz brillante tienen desventaja en las tiradas de salvación contra conjuros que inflijan daño de fuego o radiante."
+      "es": "Como acción, activas durante 1 minuto un aura de luz solar: luz brillante en 60 pies y tenue 30 pies más allá. Tus enemigos en la luz brillante tienen desventaja en las tiradas de salvación contra conjuros que inflijan daño de fuego o radiante.",
+      "de": "Als Aktion aktivierst du 1 Minute lang eine Aura aus Sonnenlicht: helles Licht im Radius von 18 m und dämmriges Licht für weitere 9 m. Deine Feinde im hellen Licht haben Nachteil bei Rettungswürfen gegen Zauber, die Feuer- oder gleißenden Schaden verursachen.",
+      "pt": "Com uma ação, você ativa uma aura de luz solar por 1 minuto: luz plena em um raio de 18 m e penumbra por mais 9 m. Seus inimigos na luz plena têm desvantagem em testes de resistência contra magias que causem dano de fogo ou radiante.",
+      "it": "Con un'azione, attivi un'aura di luce solare per 1 minuto: luce intensa in un raggio di 18 m e luce fioca per altri 9 m. I nemici nella luce intensa hanno svantaggio ai tiri salvezza contro gli incantesimi che infliggono danni da fuoco o radiosi."
     },
     "level": 17,
     "tags": [],
@@ -1300,13 +1612,19 @@
     "label": {
       "en": "Domain Spells",
       "fr": "Sorts de domaine",
-      "es": "Conjuros de dominio"
+      "es": "Conjuros de dominio",
+      "de": "Domänenzauber",
+      "pt": "Magias de Domínio",
+      "it": "Incantesimi di Dominio"
     },
     "parentKey": "nature-domain",
     "description": {
       "en": "You always have these domain spells prepared once you reach the listed cleric level; they don't count against the number of spells you prepare.",
       "fr": "Tu as toujours ces sorts de domaine préparés dès que tu atteins le niveau de clerc indiqué ; ils ne comptent pas dans le nombre de sorts que tu prépares.",
-      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas."
+      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas.",
+      "de": "Du hast diese Domänenzauber ab der angegebenen Klerikerstufe immer vorbereitet; sie zählen nicht zur Anzahl der Zauber, die du vorbereitest.",
+      "pt": "Você sempre tem estas magias de domínio preparadas ao atingir o nível de clérigo indicado; elas não contam no número de magias que você prepara.",
+      "it": "Hai sempre preparati questi incantesimi di dominio una volta raggiunto il livello da chierico indicato; non contano nel numero di incantesimi che prepari."
     },
     "level": 1,
     "tags": [],
@@ -1375,13 +1693,19 @@
     "label": {
       "en": "Acolyte of Nature",
       "fr": "Acolyte de la nature",
-      "es": "Acólito de la naturaleza"
+      "es": "Acólito de la naturaleza",
+      "de": "Akolyth der Natur",
+      "pt": "Acólito da Natureza",
+      "it": "Accolito della Natura"
     },
     "parentKey": "nature-domain",
     "description": {
       "en": "You learn one druid cantrip of your choice, which counts as a cleric cantrip for you. You also gain proficiency in one of the following skills: Animal Handling, Nature or Survival.",
       "fr": "Tu apprends un sort mineur de druide de ton choix, qui compte pour toi comme un sort mineur de clerc. Tu obtiens aussi la maîtrise d'une compétence parmi Dressage, Nature et Survie.",
-      "es": "Aprendes un truco de druida de tu elección, que cuenta para ti como truco de clérigo. También obtienes competencia en una de estas habilidades: Trato con animales, Naturaleza o Supervivencia."
+      "es": "Aprendes un truco de druida de tu elección, que cuenta para ti como truco de clérigo. También obtienes competencia en una de estas habilidades: Trato con animales, Naturaleza o Supervivencia.",
+      "de": "Du lernst einen Druidenzaubertrick deiner Wahl, der für dich als Klerikerzaubertrick gilt. Außerdem bist du in einer der folgenden Fertigkeiten geübt: Mit Tieren umgehen, Naturkunde oder Überlebenskunst.",
+      "pt": "Você aprende um truque de druida à sua escolha, que conta como truque de clérigo para você. Também ganha proficiência em uma das seguintes perícias: Lidar com Animais, Natureza ou Sobrevivência.",
+      "it": "Impari un trucchetto da druido a tua scelta, che per te conta come trucchetto da chierico. Ottieni inoltre competenza in una delle seguenti abilità: Addestrare Animali, Natura o Sopravvivenza."
     },
     "level": 1,
     "tags": [],
@@ -1403,12 +1727,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -1432,13 +1762,19 @@
     "label": {
       "en": "Bonus Proficiency",
       "fr": "Maîtrise supplémentaire",
-      "es": "Competencia adicional"
+      "es": "Competencia adicional",
+      "de": "Zusätzliche Übung",
+      "pt": "Proficiência Bônus",
+      "it": "Competenza Bonus"
     },
     "parentKey": "nature-domain",
     "description": {
       "en": "You gain proficiency with heavy armor.",
       "fr": "Tu obtiens la maîtrise des armures lourdes.",
-      "es": "Obtienes competencia con armaduras pesadas."
+      "es": "Obtienes competencia con armaduras pesadas.",
+      "de": "Du bist im Umgang mit schwerer Rüstung geübt.",
+      "pt": "Você ganha proficiência com armaduras pesadas.",
+      "it": "Ottieni competenza nelle armature pesanti."
     },
     "level": 1,
     "tags": [],
@@ -1458,13 +1794,19 @@
     "label": {
       "en": "Channel Divinity: Charm Animals and Plants",
       "fr": "Conduit divin : charme des animaux et des plantes",
-      "es": "Canalizar divinidad: hechizar animales y plantas"
+      "es": "Canalizar divinidad: hechizar animales y plantas",
+      "de": "Göttliche Macht fokussieren: Tiere und Pflanzen bezaubern",
+      "pt": "Canalizar Divindade: Enfeitiçar Animais e Plantas",
+      "it": "Incanalare Divinità: Affascinare Animali e Vegetali"
     },
     "parentKey": "nature-domain",
     "description": {
       "en": "As an action, each beast or plant creature within 30 feet that can see you makes a Wisdom saving throw. On a failure, it is charmed by you for 1 minute or until it takes damage, and is friendly to you and your allies.",
       "fr": "Par une action, chaque bête ou créature végétale à 9 m qui peut te voir fait un jet de sauvegarde de Sagesse. En cas d'échec, elle est charmée par toi pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts, et se montre amicale envers toi et tes alliés.",
-      "es": "Como acción, cada bestia o planta a 30 pies que pueda verte hace una tirada de salvación de Sabiduría. Si falla, queda hechizada por ti durante 1 minuto o hasta que reciba daño, y es amistosa contigo y tus aliados."
+      "es": "Como acción, cada bestia o planta a 30 pies que pueda verte hace una tirada de salvación de Sabiduría. Si falla, queda hechizada por ti durante 1 minuto o hasta que reciba daño, y es amistosa contigo y tus aliados.",
+      "de": "Als Aktion führt jedes Tier und jede Pflanzenkreatur im Abstand von bis zu 9 m, die dich sehen kann, einen Weisheitsrettungswurf aus. Bei einem Fehlschlag ist sie 1 Minute lang oder bis sie Schaden erleidet von dir bezaubert und dir und deinen Verbündeten freundlich gesinnt.",
+      "pt": "Com uma ação, cada fera ou planta a até 9 m que possa ver você faz um teste de resistência de Sabedoria. Se falhar, fica enfeitiçada por você por 1 minuto ou até sofrer dano, e é amigável a você e aos seus aliados.",
+      "it": "Con un'azione, ogni bestia o creatura vegetale entro 9 m che può vederti effettua un tiro salvezza su Saggezza. Se fallisce, è affascinata da te per 1 minuto o finché non subisce danni, ed è amichevole verso di te e i tuoi alleati."
     },
     "level": 2,
     "tags": [],
@@ -1478,13 +1820,19 @@
     "label": {
       "en": "Dampen Elements",
       "fr": "Atténuation des éléments",
-      "es": "Amortiguar elementos"
+      "es": "Amortiguar elementos",
+      "de": "Elemente dämpfen",
+      "pt": "Amortecer Elementos",
+      "it": "Smorzare Elementi"
     },
     "parentKey": "nature-domain",
     "description": {
       "en": "When you or a creature within 30 feet takes acid, cold, fire, lightning or thunder damage, you can use your reaction to grant resistance to that instance of damage.",
       "fr": "Lorsque toi ou une créature à 9 m subissez des dégâts d'acide, de froid, de feu, de foudre ou de tonnerre, tu peux utiliser ta réaction pour accorder la résistance contre ces dégâts.",
-      "es": "Cuando tú o una criatura a 30 pies recibáis daño de ácido, frío, fuego, relámpago o trueno, puedes usar tu reacción para otorgar resistencia a ese daño."
+      "es": "Cuando tú o una criatura a 30 pies recibáis daño de ácido, frío, fuego, relámpago o trueno, puedes usar tu reacción para otorgar resistencia a ese daño.",
+      "de": "Wenn du oder eine Kreatur im Abstand von bis zu 9 m Säure-, Kälte-, Feuer-, Blitz- oder Schallschaden erleidet, kannst du als Reaktion Resistenz gegen diesen Schaden gewähren.",
+      "pt": "Quando você ou uma criatura a até 9 m sofre dano ácido, de frio, de fogo, elétrico ou trovejante, você pode usar sua reação para conceder resistência contra essa ocorrência de dano.",
+      "it": "Quando tu o una creatura entro 9 m subite danni da acido, freddo, fuoco, fulmine o tuono, puoi usare la reazione per conferire resistenza a quei danni."
     },
     "level": 6,
     "tags": [],
@@ -1498,13 +1846,19 @@
     "label": {
       "en": "Divine Strike",
       "fr": "Frappe divine",
-      "es": "Golpe divino"
+      "es": "Golpe divino",
+      "de": "Göttlicher Schlag",
+      "pt": "Ataque Divino",
+      "it": "Colpo Divino"
     },
     "parentKey": "nature-domain",
     "description": {
       "en": "Once on each of your turns when you hit a creature with a weapon attack, you can deal an extra 1d8 cold, fire or lightning damage (your choice). The extra damage becomes 2d8 at 14th level.",
       "fr": "Une fois à chacun de tes tours, lorsque tu touches une créature avec une attaque d'arme, tu peux infliger 1d8 dégâts supplémentaires de froid, de feu ou de foudre (au choix). Ils passent à 2d8 au niveau 14.",
-      "es": "Una vez en cada uno de tus turnos, cuando impactas a una criatura con un ataque con arma, puedes infligir 1d8 de daño adicional de frío, fuego o relámpago (a tu elección). Pasa a 2d8 en el nivel 14."
+      "es": "Una vez en cada uno de tus turnos, cuando impactas a una criatura con un ataque con arma, puedes infligir 1d8 de daño adicional de frío, fuego o relámpago (a tu elección). Pasa a 2d8 en el nivel 14.",
+      "de": "Einmal in jedem deiner Züge, wenn du eine Kreatur mit einem Waffenangriff triffst, kannst du zusätzlich 1W8 Kälte-, Feuer- oder Blitzschaden (nach Wahl) verursachen. Auf der 14. Stufe sind es 2W8.",
+      "pt": "Uma vez em cada um dos seus turnos, ao acertar uma criatura com um ataque de arma, você pode causar 1d8 de dano extra de frio, fogo ou elétrico (à sua escolha). O dano extra passa a 2d8 no 14º nível.",
+      "it": "Una volta in ogni tuo turno, quando colpisci una creatura con un attacco con arma, puoi infliggere 1d8 danni extra da freddo, fuoco o fulmine (a tua scelta). I danni extra diventano 2d8 al 14° livello."
     },
     "level": 8,
     "tags": [],
@@ -1518,13 +1872,19 @@
     "label": {
       "en": "Master of Nature",
       "fr": "Maître de la nature",
-      "es": "Señor de la naturaleza"
+      "es": "Señor de la naturaleza",
+      "de": "Meister der Natur",
+      "pt": "Mestre da Natureza",
+      "it": "Signore della Natura"
     },
     "parentKey": "nature-domain",
     "description": {
       "en": "While creatures are charmed by your Charm Animals and Plants, you can take a bonus action on your turn to verbally command what each of them will do on its next turn.",
       "fr": "Tant que des créatures sont charmées par ton Charme des animaux et des plantes, tu peux utiliser une action bonus pendant ton tour pour ordonner verbalement à chacune ce qu'elle fera à son prochain tour.",
-      "es": "Mientras haya criaturas hechizadas por tu Hechizar animales y plantas, puedes usar una acción adicional en tu turno para ordenar verbalmente lo que hará cada una en su siguiente turno."
+      "es": "Mientras haya criaturas hechizadas por tu Hechizar animales y plantas, puedes usar una acción adicional en tu turno para ordenar verbalmente lo que hará cada una en su siguiente turno.",
+      "de": "Solange Kreaturen durch Tiere und Pflanzen bezaubern von dir bezaubert sind, kannst du in deinem Zug als Bonusaktion jeder von ihnen mündlich befehlen, was sie in ihrem nächsten Zug tut.",
+      "pt": "Enquanto criaturas estiverem enfeitiçadas pelo seu Enfeitiçar Animais e Plantas, você pode usar uma ação bônus no seu turno para ordenar verbalmente o que cada uma fará no próximo turno dela.",
+      "it": "Finché delle creature sono affascinate dal tuo Affascinare Animali e Vegetali, puoi usare un'azione bonus nel tuo turno per ordinare a voce cosa farà ciascuna nel suo prossimo turno."
     },
     "level": 17,
     "tags": [],
@@ -1538,13 +1898,19 @@
     "label": {
       "en": "Domain Spells",
       "fr": "Sorts de domaine",
-      "es": "Conjuros de dominio"
+      "es": "Conjuros de dominio",
+      "de": "Domänenzauber",
+      "pt": "Magias de Domínio",
+      "it": "Incantesimi di Dominio"
     },
     "parentKey": "tempest-domain",
     "description": {
       "en": "You always have these domain spells prepared once you reach the listed cleric level; they don't count against the number of spells you prepare.",
       "fr": "Tu as toujours ces sorts de domaine préparés dès que tu atteins le niveau de clerc indiqué ; ils ne comptent pas dans le nombre de sorts que tu prépares.",
-      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas."
+      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas.",
+      "de": "Du hast diese Domänenzauber ab der angegebenen Klerikerstufe immer vorbereitet; sie zählen nicht zur Anzahl der Zauber, die du vorbereitest.",
+      "pt": "Você sempre tem estas magias de domínio preparadas ao atingir o nível de clérigo indicado; elas não contam no número de magias que você prepara.",
+      "it": "Hai sempre preparati questi incantesimi di dominio una volta raggiunto il livello da chierico indicato; non contano nel numero di incantesimi che prepari."
     },
     "level": 1,
     "tags": [],
@@ -1613,13 +1979,19 @@
     "label": {
       "en": "Bonus Proficiencies",
       "fr": "Maîtrises supplémentaires",
-      "es": "Competencias adicionales"
+      "es": "Competencias adicionales",
+      "de": "Zusätzliche Übungen",
+      "pt": "Proficiências Bônus",
+      "it": "Competenze Bonus"
     },
     "parentKey": "tempest-domain",
     "description": {
       "en": "You gain proficiency with martial weapons and heavy armor.",
       "fr": "Tu obtiens la maîtrise des armes de guerre et des armures lourdes.",
-      "es": "Obtienes competencia con armas marciales y armaduras pesadas."
+      "es": "Obtienes competencia con armas marciales y armaduras pesadas.",
+      "de": "Du bist im Umgang mit Kriegswaffen und schwerer Rüstung geübt.",
+      "pt": "Você ganha proficiência com armas marciais e armaduras pesadas.",
+      "it": "Ottieni competenza nelle armi da guerra e nelle armature pesanti."
     },
     "level": 1,
     "tags": [],
@@ -1644,13 +2016,19 @@
     "label": {
       "en": "Wrath of the Storm",
       "fr": "Fureur de l'ouragan",
-      "es": "Ira de la tormenta"
+      "es": "Ira de la tormenta",
+      "de": "Zorn des Sturms",
+      "pt": "Ira da Tempestade",
+      "it": "Ira della Tempesta"
     },
     "parentKey": "tempest-domain",
     "description": {
       "en": "When a creature within 5 feet that you can see hits you with an attack, you can use your reaction to make it attempt a Dexterity saving throw: it takes 2d8 lightning or thunder damage (your choice) on a failure, or half on a success. Uses equal to your Wisdom modifier (minimum 1), regained after a long rest.",
       "fr": "Lorsqu'une créature que tu vois à 1,50 m te touche avec une attaque, tu peux utiliser ta réaction pour l'obliger à faire un jet de sauvegarde de Dextérité : elle subit 2d8 dégâts de foudre ou de tonnerre (au choix) en cas d'échec, la moitié en cas de réussite. Utilisations égales à ton modificateur de Sagesse (minimum 1), récupérées après un repos long.",
-      "es": "Cuando una criatura que puedas ver a 5 pies te impacte con un ataque, puedes usar tu reacción para obligarla a hacer una tirada de salvación de Destreza: recibe 2d8 de daño de relámpago o trueno (a tu elección) si falla, o la mitad si tiene éxito. Usos iguales a tu modificador de Sabiduría (mínimo 1), recuperados tras un descanso largo."
+      "es": "Cuando una criatura que puedas ver a 5 pies te impacte con un ataque, puedes usar tu reacción para obligarla a hacer una tirada de salvación de Destreza: recibe 2d8 de daño de relámpago o trueno (a tu elección) si falla, o la mitad si tiene éxito. Usos iguales a tu modificador de Sabiduría (mínimo 1), recuperados tras un descanso largo.",
+      "de": "Wenn dich eine Kreatur, die du im Abstand von bis zu 1,5 m siehst, mit einem Angriff trifft, kannst du sie als Reaktion zu einem Geschicklichkeitsrettungswurf zwingen: Sie erleidet bei einem Fehlschlag 2W8 Blitz- oder Schallschaden (nach Wahl), bei Erfolg die Hälfte. So oft, wie dein Weisheitsmodifikator beträgt (mindestens 1), erneuert nach einer langen Rast.",
+      "pt": "Quando uma criatura a até 1,5 m que você possa ver acerta você com um ataque, pode usar sua reação para forçá-la a um teste de resistência de Destreza: ela sofre 2d8 de dano elétrico ou trovejante (à sua escolha) em uma falha, ou metade em um sucesso. Usos iguais ao seu modificador de Sabedoria (mínimo 1), recuperados após um descanso longo.",
+      "it": "Quando una creatura che puoi vedere entro 1,5 m ti colpisce, puoi usare la reazione per obbligarla a un tiro salvezza su Destrezza: subisce 2d8 danni da fulmine o tuono (a tua scelta) se fallisce, o la metà se riesce. Utilizzi pari al modificatore di Saggezza (minimo 1), recuperati dopo un riposo lungo."
     },
     "level": 1,
     "tags": [],
@@ -1678,13 +2056,19 @@
     "label": {
       "en": "Channel Divinity: Destructive Wrath",
       "fr": "Conduit divin : fureur destructrice",
-      "es": "Canalizar divinidad: ira destructiva"
+      "es": "Canalizar divinidad: ira destructiva",
+      "de": "Göttliche Macht fokussieren: Zerstörerischer Zorn",
+      "pt": "Canalizar Divindade: Ira Destruidora",
+      "it": "Incanalare Divinità: Ira Distruttiva"
     },
     "parentKey": "tempest-domain",
     "description": {
       "en": "When you roll lightning or thunder damage, you can use your Channel Divinity to deal maximum damage instead of rolling.",
       "fr": "Lorsque tu lances des dégâts de foudre ou de tonnerre, tu peux utiliser ton Conduit divin pour infliger les dégâts maximaux au lieu de lancer les dés.",
-      "es": "Cuando tires daño de relámpago o trueno, puedes usar tu Canalizar divinidad para infligir el daño máximo en lugar de tirar."
+      "es": "Cuando tires daño de relámpago o trueno, puedes usar tu Canalizar divinidad para infligir el daño máximo en lugar de tirar.",
+      "de": "Wenn du Blitz- oder Schallschaden würfelst, kannst du Göttliche Macht fokussieren einsetzen, um stattdessen den maximalen Schaden zu verursachen.",
+      "pt": "Quando rolar dano elétrico ou trovejante, você pode usar seu Canalizar Divindade para causar o dano máximo em vez de rolar.",
+      "it": "Quando tiri danni da fulmine o tuono, puoi usare Incanalare Divinità per infliggere i danni massimi invece di tirare."
     },
     "level": 2,
     "tags": [],
@@ -1698,13 +2082,19 @@
     "label": {
       "en": "Thunderbolt Strike",
       "fr": "Frappe de l'éclair",
-      "es": "Golpe del rayo"
+      "es": "Golpe del rayo",
+      "de": "Blitzschlag",
+      "pt": "Golpe do Relâmpago",
+      "it": "Colpo di Fulmine"
     },
     "parentKey": "tempest-domain",
     "description": {
       "en": "When you deal lightning damage to a Large or smaller creature, you can also push it up to 10 feet away from you.",
       "fr": "Lorsque tu infliges des dégâts de foudre à une créature de taille Grande ou inférieure, tu peux aussi la repousser de 3 m.",
-      "es": "Cuando inflijas daño de relámpago a una criatura Grande o menor, también puedes empujarla hasta 10 pies."
+      "es": "Cuando inflijas daño de relámpago a una criatura Grande o menor, también puedes empujarla hasta 10 pies.",
+      "de": "Wenn du einer höchstens großen Kreatur Blitzschaden zufügst, kannst du sie außerdem bis zu 3 m von dir wegstoßen.",
+      "pt": "Quando causa dano elétrico a uma criatura Grande ou menor, você também pode empurrá-la até 3 m para longe de você.",
+      "it": "Quando infliggi danni da fulmine a una creatura Grande o più piccola, puoi anche spingerla fino a 3 m lontano da te."
     },
     "level": 6,
     "tags": [],
@@ -1718,13 +2108,19 @@
     "label": {
       "en": "Divine Strike",
       "fr": "Frappe divine",
-      "es": "Golpe divino"
+      "es": "Golpe divino",
+      "de": "Göttlicher Schlag",
+      "pt": "Ataque Divino",
+      "it": "Colpo Divino"
     },
     "parentKey": "tempest-domain",
     "description": {
       "en": "Once on each of your turns when you hit a creature with a weapon attack, you can deal an extra 1d8 thunder damage. The extra damage becomes 2d8 at 14th level.",
       "fr": "Une fois à chacun de tes tours, lorsque tu touches une créature avec une attaque d'arme, tu peux infliger 1d8 dégâts de tonnerre supplémentaires. Ils passent à 2d8 au niveau 14.",
-      "es": "Una vez en cada uno de tus turnos, cuando impactas a una criatura con un ataque con arma, puedes infligir 1d8 de daño de trueno adicional. Pasa a 2d8 en el nivel 14."
+      "es": "Una vez en cada uno de tus turnos, cuando impactas a una criatura con un ataque con arma, puedes infligir 1d8 de daño de trueno adicional. Pasa a 2d8 en el nivel 14.",
+      "de": "Einmal in jedem deiner Züge, wenn du eine Kreatur mit einem Waffenangriff triffst, kannst du zusätzlich 1W8 Schallschaden verursachen. Auf der 14. Stufe sind es 2W8.",
+      "pt": "Uma vez em cada um dos seus turnos, ao acertar uma criatura com um ataque de arma, você pode causar 1d8 de dano trovejante extra. O dano extra passa a 2d8 no 14º nível.",
+      "it": "Una volta in ogni tuo turno, quando colpisci una creatura con un attacco con arma, puoi infliggere 1d8 danni da tuono extra. I danni extra diventano 2d8 al 14° livello."
     },
     "level": 8,
     "tags": [],
@@ -1738,13 +2134,19 @@
     "label": {
       "en": "Stormborn",
       "fr": "Enfant de la tempête",
-      "es": "Hijo de la tormenta"
+      "es": "Hijo de la tormenta",
+      "de": "Sturmgeboren",
+      "pt": "Filho da Tormenta",
+      "it": "Figlio della Tempesta"
     },
     "parentKey": "tempest-domain",
     "description": {
       "en": "You have a flying speed equal to your current walking speed whenever you are not underground or indoors.",
       "fr": "Tu as une vitesse de vol égale à ta vitesse de marche actuelle tant que tu n'es ni sous terre ni à l'intérieur.",
-      "es": "Tienes una velocidad de vuelo igual a tu velocidad caminando actual siempre que no estés bajo tierra ni en interiores."
+      "es": "Tienes una velocidad de vuelo igual a tu velocidad caminando actual siempre que no estés bajo tierra ni en interiores.",
+      "de": "Du hast eine Flugbewegungsrate in Höhe deiner Bewegungsrate zu Fuß, solange du nicht unterirdisch oder in geschlossenen Räumen bist.",
+      "pt": "Você tem deslocamento de voo igual ao seu deslocamento de caminhada atual sempre que não estiver no subterrâneo ou em ambientes fechados.",
+      "it": "Hai una velocità di volo pari alla tua velocità di camminata attuale quando non sei sottoterra o al chiuso."
     },
     "level": 17,
     "tags": [],
@@ -1758,13 +2160,19 @@
     "label": {
       "en": "Domain Spells",
       "fr": "Sorts de domaine",
-      "es": "Conjuros de dominio"
+      "es": "Conjuros de dominio",
+      "de": "Domänenzauber",
+      "pt": "Magias de Domínio",
+      "it": "Incantesimi di Dominio"
     },
     "parentKey": "trickery-domain",
     "description": {
       "en": "You always have these domain spells prepared once you reach the listed cleric level; they don't count against the number of spells you prepare.",
       "fr": "Tu as toujours ces sorts de domaine préparés dès que tu atteins le niveau de clerc indiqué ; ils ne comptent pas dans le nombre de sorts que tu prépares.",
-      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas."
+      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas.",
+      "de": "Du hast diese Domänenzauber ab der angegebenen Klerikerstufe immer vorbereitet; sie zählen nicht zur Anzahl der Zauber, die du vorbereitest.",
+      "pt": "Você sempre tem estas magias de domínio preparadas ao atingir o nível de clérigo indicado; elas não contam no número de magias que você prepara.",
+      "it": "Hai sempre preparati questi incantesimi di dominio una volta raggiunto il livello da chierico indicato; non contano nel numero di incantesimi che prepari."
     },
     "level": 1,
     "tags": [],
@@ -1833,13 +2241,19 @@
     "label": {
       "en": "Blessing of the Trickster",
       "fr": "Bénédiction de l'escroc",
-      "es": "Bendición del embaucador"
+      "es": "Bendición del embaucador",
+      "de": "Segen des Betrügers",
+      "pt": "Bênção do Trapaceiro",
+      "it": "Benedizione dell'Ingannatore"
     },
     "parentKey": "trickery-domain",
     "description": {
       "en": "As an action, you touch a willing creature other than you to give it advantage on Dexterity (Stealth) checks for 1 hour or until you use this feature again.",
       "fr": "Par une action, tu touches une créature consentante autre que toi pour lui donner l'avantage aux tests de Dextérité (Discrétion) pendant 1 heure ou jusqu'à ce que tu réutilises cette aptitude.",
-      "es": "Como acción, tocas a una criatura voluntaria distinta de ti para darle ventaja en las pruebas de Destreza (Sigilo) durante 1 hora o hasta que vuelvas a usar este rasgo."
+      "es": "Como acción, tocas a una criatura voluntaria distinta de ti para darle ventaja en las pruebas de Destreza (Sigilo) durante 1 hora o hasta que vuelvas a usar este rasgo.",
+      "de": "Als Aktion berührst du eine andere, bereitwillige Kreatur und gibst ihr 1 Stunde lang oder bis du dieses Merkmal erneut einsetzt Vorteil bei Geschicklichkeitswürfen (Heimlichkeit).",
+      "pt": "Com uma ação, você toca uma criatura voluntária que não seja você para dar a ela vantagem em testes de Destreza (Furtividade) por 1 hora ou até usar esta característica de novo.",
+      "it": "Con un'azione, tocchi una creatura consenziente diversa da te per darle vantaggio alle prove di Destrezza (Furtività) per 1 ora o finché non usi di nuovo questo privilegio."
     },
     "level": 1,
     "tags": [],
@@ -1853,13 +2267,19 @@
     "label": {
       "en": "Channel Divinity: Invoke Duplicity",
       "fr": "Conduit divin : invocation de double",
-      "es": "Canalizar divinidad: invocar duplicidad"
+      "es": "Canalizar divinidad: invocar duplicidad",
+      "de": "Göttliche Macht fokussieren: Doppelgänger herbeirufen",
+      "pt": "Canalizar Divindade: Invocar Duplicidade",
+      "it": "Incanalare Divinità: Invocare Duplicità"
     },
     "parentKey": "trickery-domain",
     "description": {
       "en": "As an action, you create a perfect illusion of yourself within 30 feet for 1 minute (concentration). As a bonus action, you can move it up to 30 feet. You can cast spells as though you were in its space, and you have advantage on attack rolls against a creature if both you and the illusion are within 5 feet of it.",
       "fr": "Par une action, tu crées une illusion parfaite de toi à 9 m pendant 1 minute (concentration). Par une action bonus, tu peux la déplacer de 9 m. Tu peux lancer des sorts comme si tu étais à sa place, et tu as l'avantage aux jets d'attaque contre une créature si toi et l'illusion êtes à 1,50 m d'elle.",
-      "es": "Como acción, creas una ilusión perfecta de ti a 30 pies durante 1 minuto (concentración). Como acción adicional, puedes moverla hasta 30 pies. Puedes lanzar conjuros como si estuvieras en su espacio, y tienes ventaja en las tiradas de ataque contra una criatura si tú y la ilusión estáis a 5 pies de ella."
+      "es": "Como acción, creas una ilusión perfecta de ti a 30 pies durante 1 minuto (concentración). Como acción adicional, puedes moverla hasta 30 pies. Puedes lanzar conjuros como si estuvieras en su espacio, y tienes ventaja en las tiradas de ataque contra una criatura si tú y la ilusión estáis a 5 pies de ella.",
+      "de": "Als Aktion erschaffst du im Abstand von bis zu 9 m für 1 Minute (Konzentration) ein perfektes Trugbild deiner selbst. Als Bonusaktion kannst du es bis zu 9 m bewegen. Du kannst Zauber wirken, als wärst du an seiner Stelle, und hast Vorteil bei Angriffswürfen gegen eine Kreatur, wenn du und das Trugbild beide höchstens 1,5 m von ihr entfernt seid.",
+      "pt": "Com uma ação, você cria uma ilusão perfeita de si mesmo a até 9 m por 1 minuto (concentração). Com uma ação bônus, pode movê-la até 9 m. Você pode conjurar magias como se estivesse no espaço dela e tem vantagem nas jogadas de ataque contra uma criatura se você e a ilusão estiverem a até 1,5 m dela.",
+      "it": "Con un'azione, crei un'illusione perfetta di te stesso entro 9 m per 1 minuto (concentrazione). Con un'azione bonus puoi muoverla fino a 9 m. Puoi lanciare incantesimi come se fossi nel suo spazio e hai vantaggio ai tiri per colpire contro una creatura se tu e l'illusione siete entrambi entro 1,5 m da essa."
     },
     "level": 2,
     "tags": [],
@@ -1873,13 +2293,19 @@
     "label": {
       "en": "Channel Divinity: Cloak of Shadows",
       "fr": "Conduit divin : manteau d'ombres",
-      "es": "Canalizar divinidad: manto de sombras"
+      "es": "Canalizar divinidad: manto de sombras",
+      "de": "Göttliche Macht fokussieren: Schattenumhang",
+      "pt": "Canalizar Divindade: Manto de Sombras",
+      "it": "Incanalare Divinità: Manto d'Ombra"
     },
     "parentKey": "trickery-domain",
     "description": {
       "en": "As an action, you become invisible until the end of your next turn, or until you attack or cast a spell.",
       "fr": "Par une action, tu deviens invisible jusqu'à la fin de ton prochain tour, ou jusqu'à ce que tu attaques ou lances un sort.",
-      "es": "Como acción, te vuelves invisible hasta el final de tu siguiente turno, o hasta que ataques o lances un conjuro."
+      "es": "Como acción, te vuelves invisible hasta el final de tu siguiente turno, o hasta que ataques o lances un conjuro.",
+      "de": "Als Aktion wirst du bis zum Ende deines nächsten Zugs unsichtbar oder bis du angreifst oder einen Zauber wirkst.",
+      "pt": "Com uma ação, você fica invisível até o fim do seu próximo turno, ou até atacar ou conjurar uma magia.",
+      "it": "Con un'azione, diventi invisibile fino alla fine del tuo prossimo turno, o finché non attacchi o lanci un incantesimo."
     },
     "level": 6,
     "tags": [],
@@ -1893,13 +2319,19 @@
     "label": {
       "en": "Divine Strike",
       "fr": "Frappe divine",
-      "es": "Golpe divino"
+      "es": "Golpe divino",
+      "de": "Göttlicher Schlag",
+      "pt": "Ataque Divino",
+      "it": "Colpo Divino"
     },
     "parentKey": "trickery-domain",
     "description": {
       "en": "Once on each of your turns when you hit a creature with a weapon attack, you can deal an extra 1d8 poison damage. The extra damage becomes 2d8 at 14th level.",
       "fr": "Une fois à chacun de tes tours, lorsque tu touches une créature avec une attaque d'arme, tu peux infliger 1d8 dégâts de poison supplémentaires. Ils passent à 2d8 au niveau 14.",
-      "es": "Una vez en cada uno de tus turnos, cuando impactas a una criatura con un ataque con arma, puedes infligir 1d8 de daño de veneno adicional. Pasa a 2d8 en el nivel 14."
+      "es": "Una vez en cada uno de tus turnos, cuando impactas a una criatura con un ataque con arma, puedes infligir 1d8 de daño de veneno adicional. Pasa a 2d8 en el nivel 14.",
+      "de": "Einmal in jedem deiner Züge, wenn du eine Kreatur mit einem Waffenangriff triffst, kannst du zusätzlich 1W8 Giftschaden verursachen. Auf der 14. Stufe sind es 2W8.",
+      "pt": "Uma vez em cada um dos seus turnos, ao acertar uma criatura com um ataque de arma, você pode causar 1d8 de dano de veneno extra. O dano extra passa a 2d8 no 14º nível.",
+      "it": "Una volta in ogni tuo turno, quando colpisci una creatura con un attacco con arma, puoi infliggere 1d8 danni da veleno extra. I danni extra diventano 2d8 al 14° livello."
     },
     "level": 8,
     "tags": [],
@@ -1913,13 +2345,19 @@
     "label": {
       "en": "Improved Duplicity",
       "fr": "Double amélioré",
-      "es": "Duplicidad mejorada"
+      "es": "Duplicidad mejorada",
+      "de": "Verbesserter Doppelgänger",
+      "pt": "Duplicidade Aprimorada",
+      "it": "Duplicità Migliorata"
     },
     "parentKey": "trickery-domain",
     "description": {
       "en": "You can create up to four duplicates of yourself, instead of one, when you use Invoke Duplicity. As a bonus action, you can move any number of them up to 30 feet.",
       "fr": "Tu peux créer jusqu'à quatre doubles de toi, au lieu d'un, avec Invocation de double. Par une action bonus, tu peux en déplacer autant que tu veux de 9 m.",
-      "es": "Puedes crear hasta cuatro duplicados de ti, en lugar de uno, con Invocar duplicidad. Como acción adicional puedes mover cuantos quieras hasta 30 pies."
+      "es": "Puedes crear hasta cuatro duplicados de ti, en lugar de uno, con Invocar duplicidad. Como acción adicional puedes mover cuantos quieras hasta 30 pies.",
+      "de": "Mit Doppelgänger herbeirufen kannst du bis zu vier Doppelgänger statt eines erschaffen. Als Bonusaktion kannst du beliebig viele von ihnen bis zu 9 m bewegen.",
+      "pt": "Você pode criar até quatro duplicatas de si mesmo, em vez de uma, ao usar Invocar Duplicidade. Com uma ação bônus, pode mover qualquer número delas até 9 m.",
+      "it": "Quando usi Invocare Duplicità puoi creare fino a quattro duplicati di te stesso invece di uno. Con un'azione bonus puoi muoverne un numero qualsiasi fino a 9 m."
     },
     "level": 17,
     "tags": [],
@@ -1933,13 +2371,19 @@
     "label": {
       "en": "Domain Spells",
       "fr": "Sorts de domaine",
-      "es": "Conjuros de dominio"
+      "es": "Conjuros de dominio",
+      "de": "Domänenzauber",
+      "pt": "Magias de Domínio",
+      "it": "Incantesimi di Dominio"
     },
     "parentKey": "war-domain",
     "description": {
       "en": "You always have these domain spells prepared once you reach the listed cleric level; they don't count against the number of spells you prepare.",
       "fr": "Tu as toujours ces sorts de domaine préparés dès que tu atteins le niveau de clerc indiqué ; ils ne comptent pas dans le nombre de sorts que tu prépares.",
-      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas."
+      "es": "Siempre tienes preparados estos conjuros de dominio al alcanzar el nivel de clérigo indicado; no cuentan para el número de conjuros que preparas.",
+      "de": "Du hast diese Domänenzauber ab der angegebenen Klerikerstufe immer vorbereitet; sie zählen nicht zur Anzahl der Zauber, die du vorbereitest.",
+      "pt": "Você sempre tem estas magias de domínio preparadas ao atingir o nível de clérigo indicado; elas não contam no número de magias que você prepara.",
+      "it": "Hai sempre preparati questi incantesimi di dominio una volta raggiunto il livello da chierico indicato; non contano nel numero di incantesimi che prepari."
     },
     "level": 1,
     "tags": [],
@@ -2008,13 +2452,19 @@
     "label": {
       "en": "Bonus Proficiencies",
       "fr": "Maîtrises supplémentaires",
-      "es": "Competencias adicionales"
+      "es": "Competencias adicionales",
+      "de": "Zusätzliche Übungen",
+      "pt": "Proficiências Bônus",
+      "it": "Competenze Bonus"
     },
     "parentKey": "war-domain",
     "description": {
       "en": "You gain proficiency with martial weapons and heavy armor.",
       "fr": "Tu obtiens la maîtrise des armes de guerre et des armures lourdes.",
-      "es": "Obtienes competencia con armas marciales y armaduras pesadas."
+      "es": "Obtienes competencia con armas marciales y armaduras pesadas.",
+      "de": "Du bist im Umgang mit Kriegswaffen und schwerer Rüstung geübt.",
+      "pt": "Você ganha proficiência com armas marciais e armaduras pesadas.",
+      "it": "Ottieni competenza nelle armi da guerra e nelle armature pesanti."
     },
     "level": 1,
     "tags": [],
@@ -2039,13 +2489,19 @@
     "label": {
       "en": "War Priest",
       "fr": "Prêtre de guerre",
-      "es": "Sacerdote de guerra"
+      "es": "Sacerdote de guerra",
+      "de": "Kriegspriester",
+      "pt": "Sacerdote da Guerra",
+      "it": "Sacerdote Guerriero"
     },
     "parentKey": "war-domain",
     "description": {
       "en": "When you use the Attack action, you can make one weapon attack as a bonus action. Uses equal to your Wisdom modifier (minimum 1), regained after a long rest.",
       "fr": "Lorsque tu fais l'action Attaquer, tu peux faire une attaque avec une arme par une action bonus. Utilisations égales à ton modificateur de Sagesse (minimum 1), récupérées après un repos long.",
-      "es": "Cuando realizas la acción de Atacar, puedes hacer un ataque con arma como acción adicional. Usos iguales a tu modificador de Sabiduría (mínimo 1), recuperados tras un descanso largo."
+      "es": "Cuando realizas la acción de Atacar, puedes hacer un ataque con arma como acción adicional. Usos iguales a tu modificador de Sabiduría (mínimo 1), recuperados tras un descanso largo.",
+      "de": "Wenn du die Angriffsaktion ausführst, kannst du als Bonusaktion einen Waffenangriff ausführen. So oft, wie dein Weisheitsmodifikator beträgt (mindestens 1), erneuert nach einer langen Rast.",
+      "pt": "Quando usa a ação Atacar, você pode fazer um ataque com arma como ação bônus. Usos iguais ao seu modificador de Sabedoria (mínimo 1), recuperados após um descanso longo.",
+      "it": "Quando usi l'azione di Attacco, puoi effettuare un attacco con arma come azione bonus. Utilizzi pari al modificatore di Saggezza (minimo 1), recuperati dopo un riposo lungo."
     },
     "level": 1,
     "tags": [],
@@ -2073,13 +2529,19 @@
     "label": {
       "en": "Channel Divinity: Guided Strike",
       "fr": "Conduit divin : frappe guidée",
-      "es": "Canalizar divinidad: golpe guiado"
+      "es": "Canalizar divinidad: golpe guiado",
+      "de": "Göttliche Macht fokussieren: Gelenkter Schlag",
+      "pt": "Canalizar Divindade: Ataque Guiado",
+      "it": "Incanalare Divinità: Colpo Guidato"
     },
     "parentKey": "war-domain",
     "description": {
       "en": "When you make an attack roll, you can use your Channel Divinity to gain a +10 bonus to the roll, after seeing it but before knowing the outcome.",
       "fr": "Lorsque tu fais un jet d'attaque, tu peux utiliser ton Conduit divin pour obtenir un bonus de +10, après avoir vu le jet mais avant d'en connaître l'issue.",
-      "es": "Cuando haces una tirada de ataque, puedes usar tu Canalizar divinidad para obtener un +10, tras ver la tirada pero antes de conocer el resultado."
+      "es": "Cuando haces una tirada de ataque, puedes usar tu Canalizar divinidad para obtener un +10, tras ver la tirada pero antes de conocer el resultado.",
+      "de": "Wenn du einen Angriffswurf ausführst, kannst du Göttliche Macht fokussieren einsetzen, um einen Bonus von +10 zu erhalten, nachdem du den Wurf gesehen hast, aber bevor der Ausgang feststeht.",
+      "pt": "Quando faz uma jogada de ataque, você pode usar seu Canalizar Divindade para receber +10 na rolagem, após vê-la, mas antes de saber o resultado.",
+      "it": "Quando effettui un tiro per colpire, puoi usare Incanalare Divinità per ottenere un bonus di +10, dopo aver visto il tiro ma prima di conoscerne l'esito."
     },
     "level": 2,
     "tags": [],
@@ -2093,13 +2555,19 @@
     "label": {
       "en": "Channel Divinity: War God's Blessing",
       "fr": "Conduit divin : bénédiction du dieu de la guerre",
-      "es": "Canalizar divinidad: bendición del dios de la guerra"
+      "es": "Canalizar divinidad: bendición del dios de la guerra",
+      "de": "Göttliche Macht fokussieren: Segen des Kriegsgottes",
+      "pt": "Canalizar Divindade: Bênção do Deus da Guerra",
+      "it": "Incanalare Divinità: Benedizione del Dio della Guerra"
     },
     "parentKey": "war-domain",
     "description": {
       "en": "When a creature within 30 feet makes an attack roll, you can use your reaction and Channel Divinity to grant it a +10 bonus, after seeing the roll but before knowing the outcome.",
       "fr": "Lorsqu'une créature à 9 m fait un jet d'attaque, tu peux utiliser ta réaction et ton Conduit divin pour lui accorder un bonus de +10, après avoir vu le jet mais avant d'en connaître l'issue.",
-      "es": "Cuando una criatura a 30 pies haga una tirada de ataque, puedes usar tu reacción y tu Canalizar divinidad para darle un +10, tras ver la tirada pero antes de conocer el resultado."
+      "es": "Cuando una criatura a 30 pies haga una tirada de ataque, puedes usar tu reacción y tu Canalizar divinidad para darle un +10, tras ver la tirada pero antes de conocer el resultado.",
+      "de": "Wenn eine Kreatur im Abstand von bis zu 9 m einen Angriffswurf ausführt, kannst du ihr als Reaktion mit Göttliche Macht fokussieren einen Bonus von +10 geben, nachdem du den Wurf gesehen hast, aber bevor der Ausgang feststeht.",
+      "pt": "Quando uma criatura a até 9 m faz uma jogada de ataque, você pode usar sua reação e seu Canalizar Divindade para conceder a ela +10, após ver a rolagem, mas antes de saber o resultado.",
+      "it": "Quando una creatura entro 9 m effettua un tiro per colpire, puoi usare la reazione e Incanalare Divinità per conferirle un bonus di +10, dopo aver visto il tiro ma prima di conoscerne l'esito."
     },
     "level": 6,
     "tags": [],
@@ -2113,13 +2581,19 @@
     "label": {
       "en": "Divine Strike",
       "fr": "Frappe divine",
-      "es": "Golpe divino"
+      "es": "Golpe divino",
+      "de": "Göttlicher Schlag",
+      "pt": "Ataque Divino",
+      "it": "Colpo Divino"
     },
     "parentKey": "war-domain",
     "description": {
       "en": "Once on each of your turns when you hit a creature with a weapon attack, you can deal an extra 1d8 damage of the same type as the weapon. The extra damage becomes 2d8 at 14th level.",
       "fr": "Une fois à chacun de tes tours, lorsque tu touches une créature avec une attaque d'arme, tu peux infliger 1d8 dégâts supplémentaires du même type que l'arme. Ils passent à 2d8 au niveau 14.",
-      "es": "Una vez en cada uno de tus turnos, cuando impactas a una criatura con un ataque con arma, puedes infligir 1d8 de daño adicional del mismo tipo que el arma. Pasa a 2d8 en el nivel 14."
+      "es": "Una vez en cada uno de tus turnos, cuando impactas a una criatura con un ataque con arma, puedes infligir 1d8 de daño adicional del mismo tipo que el arma. Pasa a 2d8 en el nivel 14.",
+      "de": "Einmal in jedem deiner Züge, wenn du eine Kreatur mit einem Waffenangriff triffst, kannst du zusätzlich 1W8 Schaden derselben Art wie die Waffe verursachen. Auf der 14. Stufe sind es 2W8.",
+      "pt": "Uma vez em cada um dos seus turnos, ao acertar uma criatura com um ataque de arma, você pode causar 1d8 de dano extra do mesmo tipo da arma. O dano extra passa a 2d8 no 14º nível.",
+      "it": "Una volta in ogni tuo turno, quando colpisci una creatura con un attacco con arma, puoi infliggere 1d8 danni extra dello stesso tipo dell'arma. I danni extra diventano 2d8 al 14° livello."
     },
     "level": 8,
     "tags": [],
@@ -2133,13 +2607,19 @@
     "label": {
       "en": "Avatar of Battle",
       "fr": "Avatar de la bataille",
-      "es": "Avatar de batalla"
+      "es": "Avatar de batalla",
+      "de": "Avatar der Schlacht",
+      "pt": "Avatar da Batalha",
+      "it": "Avatar della Battaglia"
     },
     "parentKey": "war-domain",
     "description": {
       "en": "You gain resistance to bludgeoning, piercing and slashing damage from nonmagical weapons.",
       "fr": "Tu obtiens la résistance aux dégâts contondants, perforants et tranchants des armes non magiques.",
-      "es": "Obtienes resistencia al daño contundente, perforante y cortante de armas no mágicas."
+      "es": "Obtienes resistencia al daño contundente, perforante y cortante de armas no mágicas.",
+      "de": "Du erhältst Resistenz gegen Wucht-, Stich- und Hiebschaden durch nichtmagische Waffen.",
+      "pt": "Você ganha resistência a dano de concussão, perfurante e cortante de armas não mágicas.",
+      "it": "Ottieni resistenza ai danni contundenti, perforanti e taglienti da armi non magiche."
     },
     "level": 17,
     "tags": [],

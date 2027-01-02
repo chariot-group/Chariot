@@ -7,6 +7,7 @@ import {
   translatePublicPath,
 } from "@/lib/public/publicRoutes";
 import { LATEST_RELEASE_DATE, LEGAL_PAGES_UPDATED_AT } from "@/content/public/contentDates";
+import { locales } from "@/i18n/request";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 
@@ -17,18 +18,21 @@ describe("public routes", () => {
     expect(sectionPath("builder", "es")).toBe("/es/crear-hoja-de-personaje-dnd-5e");
   });
 
-  it("nominal: alternates list the 3 locales and x-default (en)", () => {
+  it("nominal: alternates list every supported locale and x-default (en)", () => {
     expect(sectionAlternates("builder")).toEqual({
       fr: "/fr/creer-fiche-personnage-dnd-5e",
       en: "/en/dnd-5e-character-builder",
       es: "/es/crear-hoja-de-personaje-dnd-5e",
+      de: "/de/dnd-5e-charakterbogen-erstellen",
+      pt: "/pt/criar-ficha-de-personagem-dnd-5e",
+      it: "/it/creare-scheda-personaggio-dnd-5e",
       "x-default": "/en/dnd-5e-character-builder",
     });
   });
 
   it("failure: a slug served under another locale is not that section's page (404)", () => {
     expect(isSectionLocale("builder", "dnd-5e-character-builder", "fr")).toBe(false);
-    expect(isSectionLocale("builder", "dnd-5e-character-builder", "de")).toBe(false);
+    expect(isSectionLocale("builder", "dnd-5e-character-builder", "nl")).toBe(false);
     expect(isSectionLocale("builder", "dnd-5e-character-builder", "en")).toBe(true);
   });
 });
@@ -44,8 +48,8 @@ describe("sitemap and robots", () => {
     expect(builder?.alternates?.languages).toMatchObject({
       "x-default": "https://chariot.tools/en/dnd-5e-character-builder",
     });
-    // Home, builder landing and 4 legal pages, in 3 locales.
-    expect(urls).toHaveLength(18);
+    // Home, builder landing and 4 legal pages, per locale.
+    expect(urls).toHaveLength(6 * locales.length);
     expect(new Set(urls).size).toBe(urls.length);
   });
 

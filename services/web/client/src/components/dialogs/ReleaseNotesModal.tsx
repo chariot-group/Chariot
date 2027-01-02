@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { ReleaseNotesViewer } from "@/components/releaseNotes/ReleaseNotesViewer";
 import { ALL_RELEASE_NOTES, CURRENT_APP_VERSION } from "@/data/release-notes";
 import type { SupportedLocale } from "@/data/release-notes";
+import { locales } from "@/i18n/request";
 
 interface ReleaseNotesModalProps {
   open: boolean;
@@ -15,7 +16,7 @@ interface ReleaseNotesModalProps {
 }
 
 function isSupportedLocale(value: string): value is SupportedLocale {
-  return value === "fr" || value === "en" || value === "es";
+  return (locales as readonly string[]).includes(value);
 }
 
 /** App « What's new » popup (FR-release-notes); its content is the shared release notes viewer. */

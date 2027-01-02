@@ -287,4 +287,277 @@ export const BUILDER_LANDING: Record<Locale, BuilderLandingContent> = {
       },
     ],
   },
+  de: {
+    metaTitle: "D&D-5e-Charakterbogen erstellen, ohne Konto | Chariot",
+    metaDescription:
+      "Erstelle deinen D&D-5e-Charakter in 10 Minuten mit einem kostenlosen Assistenten, ohne Anmeldung: Volk, Klasse, Attribute und Ausrüstung, dann als PDF.",
+    title: "D&D-5e-Charakterbogen erstellen, kostenlos und ohne Konto",
+    intro:
+      "Der Charakter-Assistent von Chariot führt dich Schritt für Schritt durch die Erstellung deines Charakters für Dungeons & Dragons 5e (Regeln von 2014). Du triffst die Entscheidungen, er berechnet den Rest: Modifikatoren, Trefferpunkte, Fertigkeiten, Rettungswürfe, Zauber und Startausrüstung. Am Ende lädst du deinen Bogen als PDF herunter.",
+    cta: "Jetzt meinen Bogen erstellen",
+    strengthsTitle: "Warum du deinen Charakter mit Chariot erstellen solltest",
+    strengths: [
+      {
+        title: "Kostenlos und ohne Anmeldung",
+        text: "Öffne den Assistenten und leg sofort los: Zum Erstellen und Herunterladen deines Bogens brauchst du kein Konto.",
+      },
+      {
+        title: "Die Regeln werden für dich angewendet",
+        text: "Volksboni, Übungen der Klasse, Fertigkeiten des Hintergrunds: Der Assistent zeigt nur erlaubte Optionen und berechnet jeden Wert.",
+      },
+      {
+        title: "Ein PDF, bereit für den Spieltisch",
+        text: "Ein übersichtlicher Bogen mit 2 bis 3 Seiten, im dunklen oder hellen Design, zum Ausdrucken oder für dein Tablet.",
+      },
+      {
+        title: "Ein QR-Code zu deinem Online-Bogen",
+        text: "Der QR-Code im PDF öffnet deinen Bogen auf Chariot: Du findest ihn wieder, lädst ihn erneut herunter oder speicherst ihn in deinem Konto, wann du willst.",
+      },
+    ],
+    stepsTitle: "Erstelle deinen Charakter in 6 Schritten",
+    steps: [
+      {
+        name: "Wähle Volk und Klasse",
+        text: "Wähle Volk, Untervolk, Klasse und Hintergrund deines Charakters. Jede Option wird erklärt.",
+      },
+      {
+        name: "Sieh, was sie dir bringen",
+        text: "Die Übersicht zeigt die Merkmale und Übungen, die du durch deine Wahl auf Stufe 1 erhältst.",
+      },
+      {
+        name: "Verteile deine Attributswerte",
+        text: "Nutze die Standardwerte, den Punktekauf oder deine eigenen Würfe: Die Modifikatoren werden berechnet.",
+      },
+      {
+        name: "Wähle Fertigkeiten, Sprachen und Optionen",
+        text: "Der Assistent bietet dir nur die Fertigkeiten, Sprachen, Werkzeuge und Optionen an, die dir zustehen.",
+      },
+      {
+        name: "Nimm Ausrüstung und Zauber",
+        text: "Wähle die Startausrüstung deiner Klasse und, falls du Zauber wirkst, deine Zaubertricks und bekannten Zauber.",
+      },
+      {
+        name: "Lade deinen Bogen als PDF herunter",
+        text: "Prüfe die Zusammenfassung, gib deinem Charakter einen Namen und lade den Bogen herunter oder speichere ihn in einem Konto.",
+      },
+    ],
+    exampleTitle: "So sieht dein Bogen aus",
+    exampleText:
+      "Dein Bogen enthält alles, was auch auf einem Papierbogen steht: Attribute, Fertigkeiten, Angriffe, Zauber, Ausrüstung und Geschichte. Auf Chariot kannst du ihn während des Spiels auch nach Tabs geordnet lesen.",
+    exampleAlt: "D&D-5e-Charakterbogen in Chariot",
+    faqTitle: "Häufige Fragen",
+    faq: [
+      {
+        question: "Brauche ich ein Konto, um meinen Charakter zu erstellen?",
+        answer:
+          "Nein. Der Assistent und der PDF-Download funktionieren ohne Konto. Ein kostenloses Konto brauchst du nur, um deinen Bogen später zu bearbeiten und zusammen mit deinen anderen Charakteren aufzubewahren.",
+      },
+      {
+        question: "Ist der Assistent kostenlos?",
+        answer: "Ja, das Erstellen des Charakters und der PDF-Download sind kostenlos.",
+      },
+      {
+        question: "Welche D&D-Regeln werden verwendet?",
+        answer:
+          "Die Regeln der fünften Edition von 2014 (D&D 5e). Der Assistent wendet die Startboni, Übungen und Optionen jedes Volks, jeder Klasse und jedes Hintergrunds an.",
+      },
+      {
+        question: "Wofür ist der QR-Code im PDF?",
+        answer:
+          "Er öffnet deinen Bogen auf Chariot. Du kannst ihn lesen, erneut herunterladen oder dich anmelden, um ihn zu bearbeiten und in deinem Konto zu speichern.",
+      },
+      {
+        question: "Kann ich meinen Bogen nach dem Herunterladen bearbeiten?",
+        answer:
+          "Ja: Öffne den Link des QR-Codes und wähle „Mit dem Assistenten bearbeiten“. Zum Bearbeiten brauchst du ein kostenloses Konto, in dem dein Bogen dann gespeichert wird.",
+      },
+      {
+        question: "Wie lange dauert es, einen Charakter zu erstellen?",
+        answer:
+          "Etwa zehn Minuten für den ersten Charakter. Du kannst vor dem Herunterladen zu jedem Schritt zurückkehren.",
+      },
+    ],
+  },
+  pt: {
+    metaTitle: "Criar ficha de personagem D&D 5e grátis, sem conta | Chariot",
+    metaDescription:
+      "Crie seu personagem de D&D 5e em 10 minutos com um assistente guiado, grátis e sem cadastro: raça, classe, atributos e equipamento calculados, e um PDF.",
+    title: "Crie sua ficha de personagem de D&D 5e, grátis e sem conta",
+    intro:
+      "O assistente de criação do Chariot guia você passo a passo para criar seu personagem de Dungeons & Dragons 5e (regras de 2014). Você escolhe, ele calcula o resto: modificadores, pontos de vida, perícias, testes de resistência, magias e equipamento inicial. No final, você baixa sua ficha em PDF.",
+    cta: "Criar minha ficha agora",
+    strengthsTitle: "Por que criar sua ficha com o Chariot",
+    strengths: [
+      {
+        title: "Grátis e sem cadastro",
+        text: "Abra o assistente e comece agora mesmo: não é preciso ter conta para criar e baixar sua ficha.",
+      },
+      {
+        title: "As regras aplicadas para você",
+        text: "Bônus raciais, proficiências de classe, perícias de antecedente: o assistente mostra apenas as opções permitidas e calcula cada valor.",
+      },
+      {
+        title: "Um PDF pronto para a mesa",
+        text: "Uma ficha clara de 2 a 3 páginas, em tema escuro ou claro, para imprimir ou guardar no tablet.",
+      },
+      {
+        title: "Um QR code para sua ficha online",
+        text: "O QR code do PDF abre sua ficha no Chariot: você a encontra, baixa de novo ou salva na sua conta quando quiser.",
+      },
+    ],
+    stepsTitle: "Crie seu personagem em 6 passos",
+    steps: [
+      {
+        name: "Escolha sua raça e sua classe",
+        text: "Escolha a raça, a sub-raça, a classe e o antecedente do seu personagem. Cada opção é explicada.",
+      },
+      {
+        name: "Veja o que elas oferecem",
+        text: "O resumo lista os traços, características e proficiências que suas escolhas concedem no nível 1.",
+      },
+      {
+        name: "Distribua seus atributos",
+        text: "Use o conjunto padrão, a compra de pontos ou suas próprias rolagens: os modificadores são calculados.",
+      },
+      {
+        name: "Escolha perícias, idiomas e opções",
+        text: "O assistente oferece apenas as perícias, idiomas, ferramentas e opções a que você tem direito.",
+      },
+      {
+        name: "Pegue seu equipamento e suas magias",
+        text: "Escolha o equipamento inicial da sua classe e, se você conjura magias, seus truques e magias conhecidas.",
+      },
+      {
+        name: "Baixe sua ficha em PDF",
+        text: "Confira o resumo, dê um nome ao seu personagem e baixe sua ficha ou salve-a em uma conta.",
+      },
+    ],
+    exampleTitle: "Como é a sua ficha",
+    exampleText:
+      "Sua ficha traz tudo o que uma ficha de papel tem: atributos, perícias, ataques, magias, equipamento e história. No Chariot, ela também pode ser consultada por abas durante o jogo.",
+    exampleAlt: "Ficha de personagem de D&D 5e no Chariot",
+    faqTitle: "Perguntas frequentes",
+    faq: [
+      {
+        question: "Preciso de uma conta para criar minha ficha?",
+        answer:
+          "Não. O assistente e o download do PDF funcionam sem conta. Uma conta gratuita só é necessária para editar sua ficha depois e guardá-la com seus outros personagens.",
+      },
+      {
+        question: "O assistente é gratuito?",
+        answer: "Sim, criar a ficha e baixá-la em PDF é grátis.",
+      },
+      {
+        question: "Quais regras de D&D são usadas?",
+        answer:
+          "As regras da quinta edição de 2014 (D&D 5e). O assistente aplica os bônus, proficiências e opções iniciais de cada raça, classe e antecedente.",
+      },
+      {
+        question: "Para que serve o QR code do PDF?",
+        answer:
+          "Ele abre sua ficha no Chariot. Você pode lê-la, baixá-la de novo ou entrar na sua conta para editá-la e salvá-la.",
+      },
+      {
+        question: "Posso editar minha ficha depois de baixá-la?",
+        answer:
+          "Sim: abra o link do QR code e escolha “Editar com o assistente”. A edição exige uma conta gratuita, na qual sua ficha fica salva.",
+      },
+      {
+        question: "Quanto tempo leva para criar um personagem?",
+        answer:
+          "Cerca de dez minutos para o primeiro personagem. Você pode voltar a qualquer passo antes de baixar sua ficha.",
+      },
+    ],
+  },
+  it: {
+    metaTitle: "Creare una scheda personaggio D&D 5e senza account | Chariot",
+    metaDescription:
+      "Crea il tuo personaggio di D&D 5e in 10 minuti con una procedura guidata, gratis e senza registrazione: razza, classe, caratteristiche, equipaggiamento e PDF.",
+    title: "Crea la tua scheda personaggio di D&D 5e, gratis e senza account",
+    intro:
+      "La procedura guidata di Chariot ti accompagna passo dopo passo nella creazione del tuo personaggio di Dungeons & Dragons 5e (regole del 2014). Tu scegli, lei calcola il resto: modificatori, punti ferita, abilità, tiri salvezza, incantesimi ed equipaggiamento iniziale. Alla fine scarichi la tua scheda in PDF.",
+    cta: "Crea subito la mia scheda",
+    strengthsTitle: "Perché creare la tua scheda con Chariot",
+    strengths: [
+      {
+        title: "Gratis e senza registrazione",
+        text: "Apri la procedura guidata e inizia subito: non serve un account per creare e scaricare la tua scheda.",
+      },
+      {
+        title: "Le regole applicate per te",
+        text: "Bonus razziali, competenze di classe, abilità del background: vedi solo le opzioni consentite e ogni valore viene calcolato.",
+      },
+      {
+        title: "Un PDF pronto per il tavolo",
+        text: "Una scheda chiara di 2 o 3 pagine, con tema scuro o chiaro, da stampare o tenere sul tablet.",
+      },
+      {
+        title: "Un codice QR per la tua scheda online",
+        text: "Il codice QR del PDF apre la tua scheda su Chariot: la ritrovi, la scarichi di nuovo o la salvi nel tuo account quando vuoi.",
+      },
+    ],
+    stepsTitle: "Crea il tuo personaggio in 6 passaggi",
+    steps: [
+      {
+        name: "Scegli razza e classe",
+        text: "Scegli la razza, la sottorazza, la classe e il background del tuo personaggio. Ogni opzione è spiegata.",
+      },
+      {
+        name: "Scopri cosa ti offrono",
+        text: "Il riepilogo elenca i tratti, i privilegi e le competenze che le tue scelte ti danno al livello 1.",
+      },
+      {
+        name: "Distribuisci le caratteristiche",
+        text: "Usa la serie standard, l'acquisto a punti o i tuoi tiri di dado: i modificatori vengono calcolati.",
+      },
+      {
+        name: "Scegli abilità, linguaggi e opzioni",
+        text: "Ti vengono proposti solo le abilità, i linguaggi, gli strumenti e le opzioni a cui hai diritto.",
+      },
+      {
+        name: "Prendi equipaggiamento e incantesimi",
+        text: "Scegli l'equipaggiamento iniziale della tua classe e, se lanci incantesimi, i tuoi trucchetti e incantesimi conosciuti.",
+      },
+      {
+        name: "Scarica la tua scheda in PDF",
+        text: "Controlla il riepilogo, dai un nome al personaggio, poi scarica la scheda o salvala in un account.",
+      },
+    ],
+    exampleTitle: "Ecco la tua scheda",
+    exampleText:
+      "La tua scheda contiene tutto ciò che c'è in una scheda cartacea: caratteristiche, abilità, attacchi, incantesimi, equipaggiamento e storia. Su Chariot puoi anche consultarla per schede tematiche durante la partita.",
+    exampleAlt: "Scheda personaggio di D&D 5e in Chariot",
+    faqTitle: "Domande frequenti",
+    faq: [
+      {
+        question: "Serve un account per creare la scheda?",
+        answer:
+          "No. La procedura guidata e il download del PDF funzionano senza account. Un account gratuito serve solo per modificare la scheda in seguito e conservarla con gli altri tuoi personaggi.",
+      },
+      {
+        question: "La procedura guidata è gratuita?",
+        answer: "Sì, creare la scheda e scaricarla in PDF è gratis.",
+      },
+      {
+        question: "Quali regole di D&D vengono usate?",
+        answer:
+          "Le regole della quinta edizione del 2014 (D&D 5e). Vengono applicati i bonus, le competenze e le opzioni iniziali di ogni razza, classe e background.",
+      },
+      {
+        question: "A cosa serve il codice QR del PDF?",
+        answer:
+          "Apre la tua scheda su Chariot. Puoi leggerla, scaricarla di nuovo o accedere per modificarla e salvarla nel tuo account.",
+      },
+      {
+        question: "Posso modificare la scheda dopo averla scaricata?",
+        answer:
+          "Sì: apri il link del codice QR e scegli «Modifica con la procedura guidata». Per modificarla serve un account gratuito, in cui la scheda viene salvata.",
+      },
+      {
+        question: "Quanto tempo serve per creare un personaggio?",
+        answer:
+          "Una decina di minuti per il primo personaggio. Puoi tornare a qualsiasi passaggio prima di scaricare la scheda.",
+      },
+    ],
+  },
 };

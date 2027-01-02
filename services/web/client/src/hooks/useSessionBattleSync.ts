@@ -1,5 +1,9 @@
 "use client";
 
+import {
+  applyPlayerConcentrationStates,
+  type PlayerConcentrationStatesPayload,
+} from "@/components/initiativeTracker/concentrationStates";
 import { SESSION_PARTICIPANTS_GROUP_ID } from "@/components/initiativeTracker/constants";
 import {
   selectBattleInitialized,
@@ -271,14 +275,21 @@ export function useSessionBattleSync() {
       emitBattleStateUpdate(selectBattleStateSnapshot(store.getState()));
     };
 
+    const onPlayerConcentrationStates = ({ userId, ...payload }: PlayerConcentrationStatesPayload & { userId: string }) => {
+      if (!applyPlayerConcentrationStates(store, participants, userId, payload)) return;
+      emitBattleStateUpdate(selectBattleStateSnapshot(store.getState()));
+    };
+
     socket.on("session:battle-state-requested", onBattleStateRequested);
     socket.on("session:participant-joined", onParticipantJoined);
     socket.on("session:player-concentration-updated", onPlayerConcentrationUpdated);
+    socket.on("session:player-concentration-states", onPlayerConcentrationStates);
 
     return () => {
       socket.off("session:battle-state-requested", onBattleStateRequested);
       socket.off("session:participant-joined", onParticipantJoined);
       socket.off("session:player-concentration-updated", onPlayerConcentrationUpdated);
+      socket.off("session:player-concentration-states", onPlayerConcentrationStates);
     };
   }, [broadcastSnapshot, code, dispatch, isGm, isSessionLaunched, participants, store]);
 }

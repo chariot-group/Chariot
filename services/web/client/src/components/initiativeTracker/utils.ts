@@ -2,6 +2,12 @@ import type { Character, Player } from "@/types/character";
 import type { BattleStateSnapshot, InitiativeTrackerRow } from "@/store/slices/sessionSlice";
 import { isPlayer } from "@/utils/global.utils";
 import { SESSION_PARTICIPANTS_GROUP_ID } from "@/components/initiativeTracker/constants";
+import {
+  canSourceStates,
+  resolveStateSource,
+  type StateLinkFields,
+  type StateSourceOption,
+} from "@/components/initiativeTracker/stateLinks";
 
 /**
  * FR-tracker-vital-status — seuil d'\u00e9checs aux jets de mort \u00e0 partir duquel un PJ \u00e0 0 PV est consid\u00e9r\u00e9 mort.
@@ -266,10 +272,47 @@ export function sanitizeInitiativeTrackerRowForPlayer(row: InitiativeTrackerRow)
   };
 }
 
+/** FR-tracker-concentration (Linked States) — combatants able to cause a state. */
+export function listStateSources(rows: InitiativeTrackerRow[]): StateSourceOption[] {
+  return rows.filter(canSourceStates).map((row) => ({
+    rowId: row.id,
+    name: characterName(row.firstname, row.lastname, row.surname),
+    concentration: row.concentration ?? null,
+  }));
+}
+
+/** Sources players are allowed to know, with the name they read and the spell only when it is disclosed. */
+function listPlayerVisibleSources(visibleRows: InitiativeTrackerRow[]): StateSourceOption[] {
+  return visibleRows
+    .filter((row) => row.playerFieldVisibility.name)
+    .map((row) => ({
+      rowId: row.id,
+      name: resolvePlayerTrackerDisplayName(row) ?? "",
+      concentration: row.playerFieldVisibility.concentration ? row.concentration ?? null : null,
+    }));
+}
+
+/** Replaces the link by display-only names, or drops it when the source is not disclosed to players. */
+function toPlayerStateEntry<T extends StateLinkFields>(entry: T, sources: StateSourceOption[]): T {
+  if (!entry.link) return entry;
+  const source = resolveStateSource(entry, sources);
+  const playerEntry = { ...entry };
+  delete playerEntry.link;
+  if (source) playerEntry.source = source;
+  return playerEntry;
+}
+
 export function sanitizeBattleStateSnapshotForPlayers(snapshot: BattleStateSnapshot): BattleStateSnapshot {
-  const initiativeTrackerRows = filterRowsForPlayerView(sortInitiativeTrackerRows(snapshot.initiativeTrackerRows)).map(
-    sanitizeInitiativeTrackerRowForPlayer,
-  );
+  const visibleRows = filterRowsForPlayerView(sortInitiativeTrackerRows(snapshot.initiativeTrackerRows));
+  const sources = listPlayerVisibleSources(visibleRows);
+  const initiativeTrackerRows = visibleRows.map((row) => {
+    const sanitized = sanitizeInitiativeTrackerRowForPlayer(row);
+    return {
+      ...sanitized,
+      conditions: (sanitized.conditions ?? []).map((entry) => toPlayerStateEntry(entry, sources)),
+      customEffects: (sanitized.customEffects ?? []).map((entry) => toPlayerStateEntry(entry, sources)),
+    };
+  });
   const activeTurnVisible = snapshot.activeTurnRowId
     ? initiativeTrackerRows.some((row) => row.id === snapshot.activeTurnRowId)
     : false;

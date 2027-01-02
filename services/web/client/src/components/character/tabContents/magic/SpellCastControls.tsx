@@ -19,12 +19,17 @@ import {
   selectCurrentRound,
   selectInitiativeTrackerRows,
   selectIsSessionLaunched,
+  selectSessionParticipants,
   updateInitiativeTrackerRow,
+  type TrackerConcentration,
 } from "@/store/slices/sessionSlice";
+import { selectUser } from "@/store/slices/userSlice";
 import CharacterService from "@/services/CharacterService";
 import { useToast } from "@/hooks/useToast";
 import type { NPC, Player, Spell, Spellcasting } from "@/types/character";
 import { buildTrackerConcentration, isConcentrationSpell } from "@/components/initiativeTracker/concentration.utils";
+import { ConcentrationStatesDialog } from "@/components/initiativeTracker/ConcentrationStatesDialog";
+import { createTrackerId } from "@/components/initiativeTracker/trackerId";
 import { submitTrackerConcentrationUpdate } from "@/lib/sessionConcentrationBridge";
 import {
   Dialog,
@@ -73,10 +78,19 @@ export default function SpellCastControls({
   const battleStarted = useAppSelector(selectBattleStarted);
   const currentRound = useAppSelector(selectCurrentRound);
   const trackerRows = useAppSelector(selectInitiativeTrackerRows);
+  const participants = useAppSelector(selectSessionParticipants);
+  const userId = useAppSelector(selectUser)?.keycloakId;
+  const ownParticipant = participants.find((participant) => participant.userId === userId);
+  const isGameMaster = ownParticipant?.status === "gameMaster";
+  const canGiveStates = isGameMaster || ownParticipant?.characterId === character._id;
   const sessionCode = useActiveSessionCode();
   const [busy, setBusy] = useState(false);
   const [showLightCastFeedback, setShowLightCastFeedback] = useState(false);
   const [concentrationPromptOpen, setConcentrationPromptOpen] = useState(false);
+  const [concentrationStatesRequest, setConcentrationStatesRequest] = useState<{
+    rowId: string;
+    concentration: TrackerConcentration;
+  } | null>(null);
   const lightCastFeedbackTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const showCast = isSessionLaunched && Boolean(onCharacterUpdate);
@@ -104,6 +118,7 @@ export default function SpellCastControls({
     if (!selectedSpell || !sessionCode) return;
 
     const concentration = buildTrackerConcentration({
+      id: createTrackerId("concentration"),
       spellName: selectedSpell.name,
       spellLevel: selectedSpell.level,
       className: spellcasting.className,
@@ -118,6 +133,7 @@ export default function SpellCastControls({
           changes: { concentration, pendingConcentrationCheck: null },
         }),
       );
+      if (canGiveStates) setConcentrationStatesRequest({ rowId: trackerRow.id, concentration });
     }
 
     submitTrackerConcentrationUpdate(sessionCode, {
@@ -126,7 +142,7 @@ export default function SpellCastControls({
       pendingConcentrationCheck: null,
     });
     setConcentrationPromptOpen(false);
-  }, [character._id, currentRound, dispatch, selectedSpell, sessionCode, spellcasting.className, trackerRows]);
+  }, [character._id, currentRound, dispatch, canGiveStates, selectedSpell, sessionCode, spellcasting.className, trackerRows]);
 
   const concentrationPromptDialog =
     concentrationPromptOpen && selectedSpell ? (
@@ -155,6 +171,14 @@ export default function SpellCastControls({
           </DialogFooter>
         </DialogContent>
       </Dialog>
+    ) : concentrationStatesRequest && sessionCode ? (
+      <ConcentrationStatesDialog
+        key={concentrationStatesRequest.concentration.id}
+        casterRowId={concentrationStatesRequest.rowId}
+        concentration={concentrationStatesRequest.concentration}
+        playerSessionCode={isGameMaster ? undefined : sessionCode}
+        onClose={() => setConcentrationStatesRequest(null)}
+      />
     ) : null;
 
   const triggerLightCastFeedback = useCallback(() => {

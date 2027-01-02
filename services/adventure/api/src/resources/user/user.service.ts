@@ -1,3 +1,4 @@
+import type { SupportedLocale } from '@/common/constants/locale.constant';
 import {
   BadRequestException,
   Injectable,
@@ -31,7 +32,6 @@ import {
   resolveShowFieldHelp,
 } from '@/resources/user/field-help-preference';
 import {
-  EmailLocale,
   KEYCLOAK_LOCALE_ATTRIBUTE,
   resolveEmailLocale,
 } from '@/resources/user/email-locale';
@@ -216,7 +216,7 @@ export class UserService {
   private async syncKeycloakLocale(
     keycloakId: string,
     keycloakUser: Pick<UserRepresentation, 'attributes'> | null,
-    locale: EmailLocale | null,
+    locale: SupportedLocale | null,
   ): Promise<void> {
     if (
       !locale ||

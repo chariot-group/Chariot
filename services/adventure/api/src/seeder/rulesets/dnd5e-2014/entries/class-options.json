@@ -5,12 +5,18 @@
     "label": {
       "en": "+2 to one ability",
       "fr": "+2 à une caractéristique",
-      "es": "+2 a una característica"
+      "es": "+2 a una característica",
+      "de": "+2 auf ein Attribut",
+      "pt": "+2 em um atributo",
+      "it": "+2 a una caratteristica"
     },
     "description": {
       "en": "Increase one ability score of your choice by 2. You can't raise an ability score above 20 this way.",
       "fr": "Augmente de 2 une caractéristique de ton choix. Cette aptitude ne permet pas de dépasser 20.",
-      "es": "Aumenta en 2 una característica de tu elección. No puedes superar 20 de esta forma."
+      "es": "Aumenta en 2 una característica de tu elección. No puedes superar 20 de esta forma.",
+      "de": "Erhöhe einen Attributswert deiner Wahl um 2. Auf diese Weise kannst du keinen Attributswert über 20 steigern.",
+      "pt": "Aumente em 2 um valor de atributo à sua escolha. Você não pode elevar um atributo acima de 20 dessa forma.",
+      "it": "Aumenta di 2 un punteggio di caratteristica a tua scelta. In questo modo non puoi superare 20."
     },
     "tags": [],
     "data": {},
@@ -22,12 +28,18 @@
         "label": {
           "en": "Ability score (+2)",
           "fr": "Caractéristique (+2)",
-          "es": "Característica (+2)"
+          "es": "Característica (+2)",
+          "de": "Attributswert (+2)",
+          "pt": "Valor de atributo (+2)",
+          "it": "Punteggio di caratteristica (+2)"
         },
         "description": {
           "en": "The chosen ability score increases.",
           "fr": "La caractéristique choisie augmente.",
-          "es": "La característica elegida aumenta."
+          "es": "La característica elegida aumenta.",
+          "de": "Der gewählte Attributswert steigt.",
+          "pt": "O valor de atributo escolhido aumenta.",
+          "it": "Il punteggio di caratteristica scelto aumenta."
         },
         "from": {
           "type": "ability",
@@ -57,12 +69,18 @@
     "label": {
       "en": "+1 to two abilities",
       "fr": "+1 à deux caractéristiques",
-      "es": "+1 a dos características"
+      "es": "+1 a dos características",
+      "de": "+1 auf zwei Attribute",
+      "pt": "+1 em dois atributos",
+      "it": "+1 a due caratteristiche"
     },
     "description": {
       "en": "Increase two ability scores of your choice by 1 each. You can't raise an ability score above 20 this way.",
       "fr": "Augmente de 1 deux caractéristiques de ton choix. Cette aptitude ne permet pas de dépasser 20.",
-      "es": "Aumenta en 1 dos características de tu elección. No puedes superar 20 de esta forma."
+      "es": "Aumenta en 1 dos características de tu elección. No puedes superar 20 de esta forma.",
+      "de": "Erhöhe zwei Attributswerte deiner Wahl um je 1. Auf diese Weise kannst du keinen Attributswert über 20 steigern.",
+      "pt": "Aumente em 1 dois valores de atributo à sua escolha. Você não pode elevar um atributo acima de 20 dessa forma.",
+      "it": "Aumenta di 1 due punteggi di caratteristica a tua scelta. In questo modo non puoi superare 20."
     },
     "tags": [],
     "data": {},
@@ -74,12 +92,18 @@
         "label": {
           "en": "Ability scores (+1 each)",
           "fr": "Caractéristiques (+1 chacune)",
-          "es": "Características (+1 cada una)"
+          "es": "Características (+1 cada una)",
+          "de": "Attributswerte (je +1)",
+          "pt": "Valores de atributo (+1 cada)",
+          "it": "Punteggi di caratteristica (+1 ciascuno)"
         },
         "description": {
           "en": "The chosen ability score increases.",
           "fr": "La caractéristique choisie augmente.",
-          "es": "La característica elegida aumenta."
+          "es": "La característica elegida aumenta.",
+          "de": "Der gewählte Attributswert steigt.",
+          "pt": "O valor de atributo escolhido aumenta.",
+          "it": "Il punteggio di caratteristica scelto aumenta."
         },
         "from": {
           "type": "ability",
@@ -109,12 +133,18 @@
     "label": {
       "en": "A feat",
       "fr": "Un don",
-      "es": "Una dote"
+      "es": "Una dote",
+      "de": "Ein Talent",
+      "pt": "Um talento",
+      "it": "Un talento"
     },
     "description": {
       "en": "Instead of increasing your ability scores, you gain one feat of your choice for which you meet the prerequisites.",
       "fr": "Au lieu d'augmenter tes caractéristiques, tu obtiens un don de ton choix dont tu remplis les prérequis.",
-      "es": "En lugar de aumentar tus características, obtienes una dote de tu elección cuyos requisitos cumplas."
+      "es": "En lugar de aumentar tus características, obtienes una dote de tu elección cuyos requisitos cumplas.",
+      "de": "Statt deine Attributswerte zu erhöhen, erhältst du ein Talent deiner Wahl, dessen Voraussetzungen du erfüllst.",
+      "pt": "Em vez de aumentar seus valores de atributo, você ganha um talento à sua escolha cujos pré-requisitos cumpra.",
+      "it": "Invece di aumentare i punteggi di caratteristica, ottieni un talento a tua scelta di cui soddisfi i prerequisiti."
     },
     "tags": [],
     "data": {},
@@ -126,12 +156,18 @@
         "label": {
           "en": "Feat",
           "fr": "Don",
-          "es": "Dote"
+          "es": "Dote",
+          "de": "Talent",
+          "pt": "Talento",
+          "it": "Talento"
         },
         "description": {
           "en": "A special talent that gives you new capabilities.",
           "fr": "Un talent particulier qui te donne de nouvelles capacités.",
-          "es": "Un talento especial que te da nuevas capacidades."
+          "es": "Un talento especial que te da nuevas capacidades.",
+          "de": "Ein besonderes Talent, das dir neue Möglichkeiten eröffnet.",
+          "pt": "Um talento especial que lhe dá novas capacidades.",
+          "it": "Un talento speciale che ti offre nuove capacità."
         },
         "from": {
           "type": "feat"
@@ -146,12 +182,18 @@
     "label": {
       "en": "Archery",
       "fr": "Archerie",
-      "es": "Combate con armas a distancia"
+      "es": "Combate con armas a distancia",
+      "de": "Bogenschießen",
+      "pt": "Arquearia",
+      "it": "Tiro"
     },
     "description": {
       "en": "You gain a +2 bonus to attack rolls you make with ranged weapons.",
       "fr": "Tu obtiens un bonus de +2 aux jets d'attaque effectués avec des armes à distance.",
-      "es": "Obtienes un +2 a las tiradas de ataque que hagas con armas a distancia."
+      "es": "Obtienes un +2 a las tiradas de ataque que hagas con armas a distancia.",
+      "de": "Du erhältst einen Bonus von +2 auf Angriffswürfe mit Fernkampfwaffen.",
+      "pt": "Você recebe +2 nas jogadas de ataque com armas à distância.",
+      "it": "Ottieni un bonus di +2 ai tiri per colpire con le armi a distanza."
     },
     "tags": [],
     "data": {},
@@ -170,12 +212,18 @@
     "label": {
       "en": "Defense",
       "fr": "Défense",
-      "es": "Defensa"
+      "es": "Defensa",
+      "de": "Verteidigung",
+      "pt": "Defesa",
+      "it": "Difesa"
     },
     "description": {
       "en": "While you are wearing armor, you gain a +1 bonus to AC.",
       "fr": "Tant que tu portes une armure, tu obtiens un bonus de +1 à la CA.",
-      "es": "Mientras lleves armadura, obtienes un +1 a la CA."
+      "es": "Mientras lleves armadura, obtienes un +1 a la CA.",
+      "de": "Solange du Rüstung trägst, erhältst du einen Bonus von +1 auf die RK.",
+      "pt": "Enquanto estiver usando armadura, você recebe +1 na CA.",
+      "it": "Quando indossi un'armatura, ottieni un bonus di +1 alla CA."
     },
     "tags": [],
     "data": {},
@@ -194,12 +242,18 @@
     "label": {
       "en": "Dueling",
       "fr": "Duel",
-      "es": "Combate con un arma"
+      "es": "Combate con un arma",
+      "de": "Duellieren",
+      "pt": "Duelismo",
+      "it": "Duellare"
     },
     "description": {
       "en": "When you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon.",
       "fr": "Lorsque tu manies une arme de corps à corps dans une main et aucune autre arme, tu obtiens un bonus de +2 aux jets de dégâts avec cette arme.",
-      "es": "Cuando empuñas un arma cuerpo a cuerpo en una mano y ninguna otra arma, obtienes un +2 a las tiradas de daño con esa arma."
+      "es": "Cuando empuñas un arma cuerpo a cuerpo en una mano y ninguna otra arma, obtienes un +2 a las tiradas de daño con esa arma.",
+      "de": "Wenn du eine Nahkampfwaffe in einer Hand und keine weiteren Waffen führst, erhältst du einen Bonus von +2 auf Schadenswürfe mit dieser Waffe.",
+      "pt": "Quando empunha uma arma corpo a corpo em uma mão e nenhuma outra arma, você recebe +2 nas rolagens de dano com ela.",
+      "it": "Quando impugni un'arma da mischia in una mano e nessun'altra arma, ottieni un bonus di +2 ai tiri dei danni con quell'arma."
     },
     "tags": [],
     "data": {},
@@ -218,12 +272,18 @@
     "label": {
       "en": "Great Weapon Fighting",
       "fr": "Combat avec une arme à deux mains",
-      "es": "Combate con armas grandes"
+      "es": "Combate con armas grandes",
+      "de": "Kampf mit Zweihandwaffen",
+      "pt": "Combate com Armas Grandes",
+      "it": "Combattere con Armi Possenti"
     },
     "description": {
       "en": "When you roll a 1 or 2 on a damage die for an attack with a melee weapon held in two hands, you can reroll the die and must use the new roll. The weapon must have the two-handed or versatile property.",
       "fr": "Lorsque tu obtiens 1 ou 2 sur un dé de dégâts d'une attaque avec une arme de corps à corps tenue à deux mains, tu peux relancer le dé et tu dois garder le nouveau résultat. L'arme doit avoir la propriété à deux mains ou polyvalente.",
-      "es": "Cuando saques un 1 o un 2 en un dado de daño de un ataque con un arma cuerpo a cuerpo empuñada a dos manos, puedes volver a tirarlo y debes usar el nuevo resultado. El arma debe tener la propiedad a dos manos o versátil."
+      "es": "Cuando saques un 1 o un 2 en un dado de daño de un ataque con un arma cuerpo a cuerpo empuñada a dos manos, puedes volver a tirarlo y debes usar el nuevo resultado. El arma debe tener la propiedad a dos manos o versátil.",
+      "de": "Wenn du bei einem Angriff mit einer beidhändig geführten Nahkampfwaffe eine 1 oder 2 auf einem Schadenswürfel würfelst, kannst du ihn erneut werfen und musst das neue Ergebnis verwenden. Die Waffe muss die Eigenschaft Zweihändig oder Vielseitig haben.",
+      "pt": "Quando você tira 1 ou 2 em um dado de dano de um ataque com uma arma corpo a corpo empunhada com duas mãos, pode rolar o dado novamente e deve usar o novo resultado. A arma deve ter a propriedade duas mãos ou versátil.",
+      "it": "Quando ottieni 1 o 2 su un dado dei danni di un attacco con un'arma da mischia impugnata a due mani, puoi ripetere il tiro e devi usare il nuovo risultato. L'arma deve avere la proprietà a due mani o versatile."
     },
     "tags": [],
     "data": {},
@@ -242,12 +302,18 @@
     "label": {
       "en": "Protection",
       "fr": "Protection",
-      "es": "Protección"
+      "es": "Protección",
+      "de": "Schutz",
+      "pt": "Proteção",
+      "it": "Protezione"
     },
     "description": {
       "en": "When a creature you can see attacks a target other than you within 5 feet of you, you can use your reaction to impose disadvantage on the attack roll. You must be wielding a shield.",
       "fr": "Lorsqu'une créature que tu vois attaque une cible autre que toi située à 1,50 m de toi, tu peux utiliser ta réaction pour imposer le désavantage au jet d'attaque. Tu dois porter un bouclier.",
-      "es": "Cuando una criatura que puedas ver ataque a un objetivo distinto de ti a 5 pies de ti, puedes usar tu reacción para imponer desventaja a la tirada de ataque. Debes llevar un escudo."
+      "es": "Cuando una criatura que puedas ver ataque a un objetivo distinto de ti a 5 pies de ti, puedes usar tu reacción para imponer desventaja a la tirada de ataque. Debes llevar un escudo.",
+      "de": "Wenn eine Kreatur, die du sehen kannst, ein anderes Ziel als dich im Abstand von bis zu 1,5 m von dir angreift, kannst du als Reaktion dem Angriffswurf Nachteil auferlegen. Du musst einen Schild führen.",
+      "pt": "Quando uma criatura que você possa ver ataca um alvo que não seja você a até 1,5 m de você, você pode usar sua reação para impor desvantagem à jogada de ataque. Você precisa estar empunhando um escudo.",
+      "it": "Quando una creatura che puoi vedere attacca un bersaglio diverso da te entro 1,5 m da te, puoi usare la reazione per imporre svantaggio al tiro per colpire. Devi impugnare uno scudo."
     },
     "tags": [],
     "data": {},
@@ -266,12 +332,18 @@
     "label": {
       "en": "Two-Weapon Fighting",
       "fr": "Combat à deux armes",
-      "es": "Combate con dos armas"
+      "es": "Combate con dos armas",
+      "de": "Kampf mit zwei Waffen",
+      "pt": "Combate com Duas Armas",
+      "it": "Combattere con Due Armi"
     },
     "description": {
       "en": "When you engage in two-weapon fighting, you can add your ability modifier to the damage of the second attack.",
       "fr": "Lorsque tu combats avec deux armes, tu peux ajouter ton modificateur de caractéristique aux dégâts de la seconde attaque.",
-      "es": "Cuando combates con dos armas, puedes sumar tu modificador de característica al daño del segundo ataque."
+      "es": "Cuando combates con dos armas, puedes sumar tu modificador de característica al daño del segundo ataque.",
+      "de": "Wenn du mit zwei Waffen kämpfst, kannst du deinen Attributsmodifikator zum Schaden des zweiten Angriffs addieren.",
+      "pt": "Quando luta com duas armas, você pode somar seu modificador de atributo ao dano do segundo ataque.",
+      "it": "Quando combatti con due armi, puoi aggiungere il modificatore di caratteristica ai danni del secondo attacco."
     },
     "tags": [],
     "data": {},
@@ -290,12 +362,18 @@
     "label": {
       "en": "Careful Spell",
       "fr": "Sort prudent",
-      "es": "Conjuro cuidadoso"
+      "es": "Conjuro cuidadoso",
+      "de": "Behutsamer Zauber",
+      "pt": "Magia Cuidadosa",
+      "it": "Incantesimo Attento"
     },
     "description": {
       "en": "When you cast a spell that forces other creatures to make a saving throw, spend 1 sorcery point and choose up to your Charisma modifier creatures (minimum 1): they automatically succeed on their saving throw against the spell.",
       "fr": "Lorsque tu lances un sort qui oblige d'autres créatures à faire un jet de sauvegarde, dépense 1 point de sorcellerie et choisis un nombre de créatures égal à ton modificateur de Charisme (minimum 1) : elles réussissent automatiquement leur jet contre ce sort.",
-      "es": "Cuando lanzas un conjuro que obliga a otras criaturas a hacer una tirada de salvación, gasta 1 punto de hechicería y elige tantas criaturas como tu modificador de Carisma (mínimo 1): superan automáticamente su tirada contra el conjuro."
+      "es": "Cuando lanzas un conjuro que obliga a otras criaturas a hacer una tirada de salvación, gasta 1 punto de hechicería y elige tantas criaturas como tu modificador de Carisma (mínimo 1): superan automáticamente su tirada contra el conjuro.",
+      "de": "Wenn du einen Zauber wirkst, der andere Kreaturen zu einem Rettungswurf zwingt, gib 1 Zaubereipunkt aus und wähle so viele Kreaturen, wie dein Charismamodifikator beträgt (mindestens 1): Ihr Rettungswurf gegen den Zauber gelingt automatisch.",
+      "pt": "Quando conjurar uma magia que force outras criaturas a fazer um teste de resistência, gaste 1 ponto de feitiçaria e escolha até um número de criaturas igual ao seu modificador de Carisma (mínimo 1): elas passam automaticamente no teste contra a magia.",
+      "it": "Quando lanci un incantesimo che obbliga altre creature a effettuare un tiro salvezza, spendi 1 punto stregoneria e scegli un numero di creature fino al tuo modificatore di Carisma (minimo 1): superano automaticamente il tiro salvezza contro l'incantesimo."
     },
     "tags": [],
     "data": {
@@ -310,12 +388,18 @@
     "label": {
       "en": "Distant Spell",
       "fr": "Sort distant",
-      "es": "Conjuro distante"
+      "es": "Conjuro distante",
+      "de": "Weitreichender Zauber",
+      "pt": "Magia Distante",
+      "it": "Incantesimo Distante"
     },
     "description": {
       "en": "Spend 1 sorcery point to double the range of a spell with a range of 5 feet or more, or to give a touch spell a range of 30 feet.",
       "fr": "Dépense 1 point de sorcellerie pour doubler la portée d'un sort d'au moins 1,50 m, ou pour donner une portée de 9 m à un sort de contact.",
-      "es": "Gasta 1 punto de hechicería para duplicar el alcance de un conjuro de 5 pies o más, o dar 30 pies de alcance a un conjuro de toque."
+      "es": "Gasta 1 punto de hechicería para duplicar el alcance de un conjuro de 5 pies o más, o dar 30 pies de alcance a un conjuro de toque.",
+      "de": "Gib 1 Zaubereipunkt aus, um die Reichweite eines Zaubers mit mindestens 1,5 m Reichweite zu verdoppeln oder einem Berührungszauber eine Reichweite von 9 m zu geben.",
+      "pt": "Gaste 1 ponto de feitiçaria para dobrar o alcance de uma magia com alcance de 1,5 m ou mais, ou para dar a uma magia de toque um alcance de 9 m.",
+      "it": "Spendi 1 punto stregoneria per raddoppiare la gittata di un incantesimo con gittata di almeno 1,5 m, o per dare a un incantesimo a contatto una gittata di 9 m."
     },
     "tags": [],
     "data": {
@@ -330,12 +414,18 @@
     "label": {
       "en": "Empowered Spell",
       "fr": "Sort intensifié",
-      "es": "Conjuro potenciado"
+      "es": "Conjuro potenciado",
+      "de": "Verstärkter Zauber",
+      "pt": "Magia Potencializada",
+      "it": "Incantesimo Potenziato"
     },
     "description": {
       "en": "When you roll damage for a spell, spend 1 sorcery point to reroll up to your Charisma modifier damage dice (minimum 1); you must use the new rolls. You can combine it with another Metamagic option on the same spell.",
       "fr": "Lorsque tu lances les dégâts d'un sort, dépense 1 point de sorcellerie pour relancer un nombre de dés de dégâts égal à ton modificateur de Charisme (minimum 1) ; tu dois garder les nouveaux résultats. Tu peux combiner cette option avec une autre métamagie sur le même sort.",
-      "es": "Al tirar el daño de un conjuro, gasta 1 punto de hechicería para volver a tirar tantos dados de daño como tu modificador de Carisma (mínimo 1); debes usar los nuevos resultados. Puedes combinarlo con otra opción de metamagia en el mismo conjuro."
+      "es": "Al tirar el daño de un conjuro, gasta 1 punto de hechicería para volver a tirar tantos dados de daño como tu modificador de Carisma (mínimo 1); debes usar los nuevos resultados. Puedes combinarlo con otra opción de metamagia en el mismo conjuro.",
+      "de": "Wenn du den Schaden eines Zaubers würfelst, gib 1 Zaubereipunkt aus, um so viele Schadenswürfel neu zu werfen, wie dein Charismamodifikator beträgt (mindestens 1); du musst die neuen Ergebnisse verwenden. Du kannst dies beim selben Zauber mit einer anderen Metamagie-Option kombinieren.",
+      "pt": "Quando rolar o dano de uma magia, gaste 1 ponto de feitiçaria para rolar novamente até um número de dados igual ao seu modificador de Carisma (mínimo 1); você deve usar os novos resultados. Pode combinar isso com outra opção de Metamagia na mesma magia.",
+      "it": "Quando tiri i danni di un incantesimo, spendi 1 punto stregoneria per ripetere un numero di dadi fino al tuo modificatore di Carisma (minimo 1); devi usare i nuovi risultati. Puoi combinarlo con un'altra opzione di Metamagia sullo stesso incantesimo."
     },
     "tags": [],
     "data": {
@@ -350,12 +440,18 @@
     "label": {
       "en": "Extended Spell",
       "fr": "Sort prolongé",
-      "es": "Conjuro prolongado"
+      "es": "Conjuro prolongado",
+      "de": "Ausgedehnter Zauber",
+      "pt": "Magia Estendida",
+      "it": "Incantesimo Esteso"
     },
     "description": {
       "en": "Spend 1 sorcery point to double the duration of a spell lasting 1 minute or longer, up to 24 hours.",
       "fr": "Dépense 1 point de sorcellerie pour doubler la durée d'un sort d'au moins 1 minute, jusqu'à 24 heures maximum.",
-      "es": "Gasta 1 punto de hechicería para duplicar la duración de un conjuro de 1 minuto o más, hasta un máximo de 24 horas."
+      "es": "Gasta 1 punto de hechicería para duplicar la duración de un conjuro de 1 minuto o más, hasta un máximo de 24 horas.",
+      "de": "Gib 1 Zaubereipunkt aus, um die Wirkungsdauer eines Zaubers von mindestens 1 Minute zu verdoppeln, höchstens auf 24 Stunden.",
+      "pt": "Gaste 1 ponto de feitiçaria para dobrar a duração de uma magia que dure 1 minuto ou mais, até 24 horas.",
+      "it": "Spendi 1 punto stregoneria per raddoppiare la durata di un incantesimo di almeno 1 minuto, fino a 24 ore."
     },
     "tags": [],
     "data": {
@@ -370,12 +466,18 @@
     "label": {
       "en": "Heightened Spell",
       "fr": "Sort accéléré",
-      "es": "Conjuro intensificado"
+      "es": "Conjuro intensificado",
+      "de": "Gesteigerter Zauber",
+      "pt": "Magia Elevada",
+      "it": "Incantesimo Intensificato"
     },
     "description": {
       "en": "Spend 3 sorcery points when you cast a spell that forces a saving throw: one target has disadvantage on its first saving throw against the spell.",
       "fr": "Dépense 3 points de sorcellerie lorsque tu lances un sort qui impose un jet de sauvegarde : une cible a le désavantage à son premier jet de sauvegarde contre ce sort.",
-      "es": "Gasta 3 puntos de hechicería al lanzar un conjuro que obligue a una tirada de salvación: un objetivo tiene desventaja en su primera tirada contra el conjuro."
+      "es": "Gasta 3 puntos de hechicería al lanzar un conjuro que obligue a una tirada de salvación: un objetivo tiene desventaja en su primera tirada contra el conjuro.",
+      "de": "Gib 3 Zaubereipunkte aus, wenn du einen Zauber wirkst, der einen Rettungswurf erzwingt: Ein Ziel hat Nachteil bei seinem ersten Rettungswurf gegen den Zauber.",
+      "pt": "Gaste 3 pontos de feitiçaria ao conjurar uma magia que force um teste de resistência: um alvo tem desvantagem no primeiro teste contra a magia.",
+      "it": "Spendi 3 punti stregoneria quando lanci un incantesimo che impone un tiro salvezza: un bersaglio ha svantaggio al primo tiro salvezza contro di esso."
     },
     "tags": [],
     "data": {
@@ -390,12 +492,18 @@
     "label": {
       "en": "Quickened Spell",
       "fr": "Sort rapide",
-      "es": "Conjuro acelerado"
+      "es": "Conjuro acelerado",
+      "de": "Beschleunigter Zauber",
+      "pt": "Magia Acelerada",
+      "it": "Incantesimo Rapido"
     },
     "description": {
       "en": "Spend 2 sorcery points to cast a spell with a casting time of 1 action as a bonus action instead.",
       "fr": "Dépense 2 points de sorcellerie pour lancer par une action bonus un sort dont le temps d'incantation est d'une action.",
-      "es": "Gasta 2 puntos de hechicería para lanzar como acción adicional un conjuro con tiempo de lanzamiento de 1 acción."
+      "es": "Gasta 2 puntos de hechicería para lanzar como acción adicional un conjuro con tiempo de lanzamiento de 1 acción.",
+      "de": "Gib 2 Zaubereipunkte aus, um einen Zauber mit einem Zeitaufwand von 1 Aktion stattdessen als Bonusaktion zu wirken.",
+      "pt": "Gaste 2 pontos de feitiçaria para conjurar como ação bônus uma magia cujo tempo de conjuração seja 1 ação.",
+      "it": "Spendi 2 punti stregoneria per lanciare come azione bonus un incantesimo con tempo di lancio di 1 azione."
     },
     "tags": [],
     "data": {
@@ -410,12 +518,18 @@
     "label": {
       "en": "Subtle Spell",
       "fr": "Sort discret",
-      "es": "Conjuro sutil"
+      "es": "Conjuro sutil",
+      "de": "Subtiler Zauber",
+      "pt": "Magia Sutil",
+      "it": "Incantesimo Celato"
     },
     "description": {
       "en": "Spend 1 sorcery point to cast a spell without any somatic or verbal components.",
       "fr": "Dépense 1 point de sorcellerie pour lancer un sort sans composantes somatiques ni verbales.",
-      "es": "Gasta 1 punto de hechicería para lanzar un conjuro sin componentes somáticos ni verbales."
+      "es": "Gasta 1 punto de hechicería para lanzar un conjuro sin componentes somáticos ni verbales.",
+      "de": "Gib 1 Zaubereipunkt aus, um einen Zauber ohne Gesten- und Verbalkomponenten zu wirken.",
+      "pt": "Gaste 1 ponto de feitiçaria para conjurar uma magia sem componentes somáticos nem verbais.",
+      "it": "Spendi 1 punto stregoneria per lanciare un incantesimo senza componenti somatiche né verbali."
     },
     "tags": [],
     "data": {
@@ -430,12 +544,18 @@
     "label": {
       "en": "Twinned Spell",
       "fr": "Sort jumeau",
-      "es": "Conjuro duplicado"
+      "es": "Conjuro duplicado",
+      "de": "Zwillingszauber",
+      "pt": "Magia Geminada",
+      "it": "Incantesimo Raddoppiato"
     },
     "description": {
       "en": "When you cast a spell that targets only one creature and can't target more at its current level, spend sorcery points equal to the spell's level (1 for a cantrip) to target a second creature within range.",
       "fr": "Lorsque tu lances un sort qui ne cible qu'une créature et ne peut pas en cibler davantage à son niveau actuel, dépense un nombre de points de sorcellerie égal au niveau du sort (1 pour un sort mineur) pour cibler une seconde créature à portée.",
-      "es": "Cuando lanzas un conjuro que solo puede apuntar a una criatura en su nivel actual, gasta tantos puntos de hechicería como el nivel del conjuro (1 para un truco) para apuntar a una segunda criatura dentro del alcance."
+      "es": "Cuando lanzas un conjuro que solo puede apuntar a una criatura en su nivel actual, gasta tantos puntos de hechicería como el nivel del conjuro (1 para un truco) para apuntar a una segunda criatura dentro del alcance.",
+      "de": "Wenn du einen Zauber wirkst, der nur auf eine Kreatur zielt und auf seinem aktuellen Grad nicht auf mehr zielen kann, gib Zaubereipunkte in Höhe seines Grades aus (1 für einen Zaubertrick), um auf eine zweite Kreatur in Reichweite zu zielen.",
+      "pt": "Quando conjurar uma magia que tenha como alvo apenas uma criatura e não possa ter mais alvos no nível atual, gaste pontos de feitiçaria iguais ao nível da magia (1 para um truque) para ter como alvo uma segunda criatura ao alcance.",
+      "it": "Quando lanci un incantesimo che ha come bersaglio una sola creatura e non può averne di più al livello attuale, spendi punti stregoneria pari al suo livello (1 per un trucchetto) per bersagliare una seconda creatura entro la gittata."
     },
     "tags": [],
     "data": {
@@ -450,12 +570,18 @@
     "label": {
       "en": "Pact of the Chain",
       "fr": "Pacte de la chaîne",
-      "es": "Pacto de la cadena"
+      "es": "Pacto de la cadena",
+      "de": "Pakt der Kette",
+      "pt": "Pacto da Corrente",
+      "it": "Patto della Catena"
     },
     "description": {
       "en": "You learn find familiar and can cast it as a ritual. Your familiar can also take the form of an imp, pseudodragon, quasit or sprite. When you take the Attack action, you can forgo one of your attacks to let your familiar make one attack with its reaction.",
       "fr": "Tu apprends appel de familier et peux le lancer comme rituel. Ton familier peut aussi prendre la forme d'un diablotin, d'un pseudodragon, d'un quasit ou d'un esprit follet. Lorsque tu fais l'action Attaquer, tu peux renoncer à l'une de tes attaques pour que ton familier attaque une fois avec sa réaction.",
-      "es": "Aprendes encontrar familiar y puedes lanzarlo como ritual. Tu familiar también puede adoptar la forma de un diablillo, pseudodragón, quasit o duendecillo. Al realizar la acción de Atacar, puedes renunciar a uno de tus ataques para que tu familiar ataque una vez con su reacción."
+      "es": "Aprendes encontrar familiar y puedes lanzarlo como ritual. Tu familiar también puede adoptar la forma de un diablillo, pseudodragón, quasit o duendecillo. Al realizar la acción de Atacar, puedes renunciar a uno de tus ataques para que tu familiar ataque una vez con su reacción.",
+      "de": "Du lernst Vertrauten finden und kannst ihn als Ritual wirken. Dein Vertrauter kann auch die Gestalt eines Imps, Pseudodrachen, Quasits oder Sprites annehmen. Bei der Angriffsaktion kannst du auf einen deiner Angriffe verzichten, damit dein Vertrauter mit seiner Reaktion einmal angreift.",
+      "pt": "Você aprende encontrar familiar e pode conjurá-la como ritual. Seu familiar também pode assumir a forma de um diabrete, pseudodragão, quasit ou sprite. Ao realizar a ação Atacar, você pode abrir mão de um dos seus ataques para que seu familiar faça um ataque com a reação dele.",
+      "it": "Impari trova famiglio e puoi lanciarlo come rituale. Il tuo famiglio può anche assumere la forma di un imp, uno pseudodrago, un quasit o uno spiritello. Quando effettui l'azione di Attacco, puoi rinunciare a uno dei tuoi attacchi per far attaccare il famiglio con la sua reazione."
     },
     "tags": [],
     "data": {},
@@ -468,12 +594,18 @@
     "label": {
       "en": "Pact of the Blade",
       "fr": "Pacte de la lame",
-      "es": "Pacto del filo"
+      "es": "Pacto del filo",
+      "de": "Pakt der Klinge",
+      "pt": "Pacto da Lâmina",
+      "it": "Patto della Lama"
     },
     "description": {
       "en": "As an action, you create a pact weapon in your empty hand, of any melee form you choose. You are proficient with it, and it counts as magical. You can also bind a magic weapon to you through a one-hour ritual, done during a short rest.",
       "fr": "Par une action, tu crées une arme de pacte dans ta main libre, de la forme d'arme de corps à corps de ton choix. Tu la maîtrises et elle est considérée comme magique. Tu peux aussi te lier une arme magique par un rituel d'une heure, réalisé pendant un repos court.",
-      "es": "Como acción, creas un arma de pacto en tu mano libre, con la forma de arma cuerpo a cuerpo que elijas. Eres competente con ella y cuenta como mágica. También puedes vincularte a un arma mágica con un ritual de una hora durante un descanso corto."
+      "es": "Como acción, creas un arma de pacto en tu mano libre, con la forma de arma cuerpo a cuerpo que elijas. Eres competente con ella y cuenta como mágica. También puedes vincularte a un arma mágica con un ritual de una hora durante un descanso corto.",
+      "de": "Als Aktion erschaffst du eine Paktwaffe in deiner leeren Hand, in beliebiger Nahkampfform. Du bist im Umgang mit ihr geübt, und sie gilt als magisch. Du kannst auch eine magische Waffe durch ein einstündiges Ritual während einer kurzen Rast an dich binden.",
+      "pt": "Com uma ação, você cria uma arma do pacto na sua mão vazia, em qualquer forma corpo a corpo que escolher. Você tem proficiência com ela, e ela conta como mágica. Também pode vincular uma arma mágica a você com um ritual de uma hora, feito durante um descanso curto.",
+      "it": "Con un'azione, crei un'arma del patto nella tua mano vuota, nella forma da mischia che preferisci. Hai competenza in essa e conta come magica. Puoi anche legare a te un'arma magica con un rituale di un'ora, eseguito durante un riposo breve."
     },
     "tags": [],
     "data": {},
@@ -486,12 +618,18 @@
     "label": {
       "en": "Pact of the Tome",
       "fr": "Pacte du grimoire",
-      "es": "Pacto del tomo"
+      "es": "Pacto del tomo",
+      "de": "Pakt des Buches",
+      "pt": "Pacto do Tomo",
+      "it": "Patto del Tomo"
     },
     "description": {
       "en": "Your patron gives you a Book of Shadows holding three cantrips of your choice from any class's spell list. While you carry it, you can cast them at will; they count as warlock cantrips for you.",
       "fr": "Ton protecteur te donne un Livre des ombres contenant trois sorts mineurs de ton choix, issus de n'importe quelle liste de sorts. Tant que tu le portes, tu peux les lancer à volonté ; ils comptent pour toi comme des sorts mineurs de sorcier.",
-      "es": "Tu patrón te entrega un Libro de las sombras con tres trucos de tu elección de cualquier lista de conjuros. Mientras lo lleves, puedes lanzarlos a voluntad; cuentan para ti como trucos de brujo."
+      "es": "Tu patrón te entrega un Libro de las sombras con tres trucos de tu elección de cualquier lista de conjuros. Mientras lo lleves, puedes lanzarlos a voluntad; cuentan para ti como trucos de brujo.",
+      "de": "Dein Schutzherr gibt dir ein Buch der Schatten mit drei Zaubertricks deiner Wahl aus der Liste beliebiger Klassen. Solange du es bei dir trägst, kannst du sie beliebig oft wirken; für dich gelten sie als Hexenmeisterzaubertricks.",
+      "pt": "Seu patrono lhe dá um Livro das Sombras com três truques à sua escolha da lista de qualquer classe. Enquanto o carregar, você pode conjurá-los à vontade; eles contam como truques de bruxo para você.",
+      "it": "Il tuo patrono ti dona un Libro delle Ombre con tre trucchetti a tua scelta dalla lista di qualsiasi classe. Finché lo porti con te, puoi lanciarli a volontà; per te contano come trucchetti da warlock."
     },
     "tags": [],
     "data": {},
@@ -504,12 +642,18 @@
     "label": {
       "en": "Agonizing Blast",
       "fr": "Explosion agonisante",
-      "es": "Estallido agónico"
+      "es": "Estallido agónico",
+      "de": "Quälender Strahl",
+      "pt": "Explosão Agonizante",
+      "it": "Deflagrazione Agonizzante"
     },
     "description": {
       "en": "When you cast eldritch blast, add your Charisma modifier to the damage it deals on a hit.",
       "fr": "Lorsque tu lances décharge occulte, ajoute ton modificateur de Charisme aux dégâts infligés en cas de réussite.",
-      "es": "Cuando lanzas descarga sobrenatural, suma tu modificador de Carisma al daño que inflige al impactar."
+      "es": "Cuando lanzas descarga sobrenatural, suma tu modificador de Carisma al daño que inflige al impactar.",
+      "de": "Wenn du Schauriger Strahl wirkst, addiere deinen Charismamodifikator zum Schaden bei einem Treffer.",
+      "pt": "Quando conjurar rajada mística, some seu modificador de Carisma ao dano causado em um acerto.",
+      "it": "Quando lanci deflagrazione occulta, aggiungi il modificatore di Carisma ai danni che infligge quando colpisce."
     },
     "tags": [],
     "data": {
@@ -525,12 +669,18 @@
     "label": {
       "en": "Armor of Shadows",
       "fr": "Armure d'ombres",
-      "es": "Armadura de sombras"
+      "es": "Armadura de sombras",
+      "de": "Rüstung der Schatten",
+      "pt": "Armadura das Sombras",
+      "it": "Armatura di Ombre"
     },
     "description": {
       "en": "You can cast mage armor on yourself at will, without expending a spell slot or material components.",
       "fr": "Tu peux lancer armure de mage sur toi-même à volonté, sans dépenser d'emplacement de sort ni de composantes matérielles.",
-      "es": "Puedes lanzar armadura de mago sobre ti a voluntad, sin gastar espacios de conjuro ni componentes materiales."
+      "es": "Puedes lanzar armadura de mago sobre ti a voluntad, sin gastar espacios de conjuro ni componentes materiales.",
+      "de": "Du kannst Magierrüstung beliebig oft auf dich wirken, ohne Zauberplatz oder Materialkomponenten zu verbrauchen.",
+      "pt": "Você pode conjurar armadura arcana em si mesmo à vontade, sem gastar espaço de magia nem componentes materiais.",
+      "it": "Puoi lanciare armatura magica su te stesso a volontà, senza spendere slot né componenti materiali."
     },
     "tags": [],
     "data": {
@@ -546,12 +696,18 @@
     "label": {
       "en": "Ascendant Step",
       "fr": "Ascension",
-      "es": "Paso ascendente"
+      "es": "Paso ascendente",
+      "de": "Aufsteigender Schritt",
+      "pt": "Passo Ascendente",
+      "it": "Passo Ascendente"
     },
     "description": {
       "en": "You can cast levitate on yourself at will, without expending a spell slot or material components.",
       "fr": "Tu peux lancer lévitation sur toi-même à volonté, sans dépenser d'emplacement de sort ni de composantes matérielles.",
-      "es": "Puedes lanzar levitar sobre ti a voluntad, sin gastar espacios de conjuro ni componentes materiales."
+      "es": "Puedes lanzar levitar sobre ti a voluntad, sin gastar espacios de conjuro ni componentes materiales.",
+      "de": "Du kannst Schweben beliebig oft auf dich wirken, ohne Zauberplatz oder Materialkomponenten zu verbrauchen.",
+      "pt": "Você pode conjurar levitação em si mesmo à vontade, sem gastar espaço de magia nem componentes materiais.",
+      "it": "Puoi lanciare levitazione su te stesso a volontà, senza spendere slot né componenti materiali."
     },
     "tags": [],
     "data": {
@@ -567,12 +723,18 @@
     "label": {
       "en": "Beast Speech",
       "fr": "Langage bestial",
-      "es": "Habla de las bestias"
+      "es": "Habla de las bestias",
+      "de": "Sprache der Tiere",
+      "pt": "Fala Bestial",
+      "it": "Linguaggio delle Bestie"
     },
     "description": {
       "en": "You can cast speak with animals at will, without expending a spell slot.",
       "fr": "Tu peux lancer communication avec les animaux à volonté, sans dépenser d'emplacement de sort.",
-      "es": "Puedes lanzar hablar con los animales a voluntad, sin gastar espacios de conjuro."
+      "es": "Puedes lanzar hablar con los animales a voluntad, sin gastar espacios de conjuro.",
+      "de": "Du kannst Mit Tieren sprechen beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.",
+      "pt": "Você pode conjurar falar com animais à vontade, sem gastar espaço de magia.",
+      "it": "Puoi lanciare parlare con gli animali a volontà, senza spendere slot."
     },
     "tags": [],
     "data": {
@@ -588,12 +750,18 @@
     "label": {
       "en": "Beguiling Influence",
       "fr": "Influence ensorcelante",
-      "es": "Influencia seductora"
+      "es": "Influencia seductora",
+      "de": "Betörender Einfluss",
+      "pt": "Influência Sedutora",
+      "it": "Influenza Ammaliante"
     },
     "description": {
       "en": "You gain proficiency in the Deception and Persuasion skills.",
       "fr": "Tu obtiens la maîtrise des compétences Tromperie et Persuasion.",
-      "es": "Obtienes competencia en las habilidades Engaño y Persuasión."
+      "es": "Obtienes competencia en las habilidades Engaño y Persuasión.",
+      "de": "Du bist in den Fertigkeiten Täuschen und Überzeugen geübt.",
+      "pt": "Você ganha proficiência nas perícias Enganação e Persuasão.",
+      "it": "Ottieni competenza nelle abilità Inganno e Persuasione."
     },
     "tags": [],
     "data": {
@@ -620,12 +788,18 @@
     "label": {
       "en": "Bewitching Whispers",
       "fr": "Murmures envoûtants",
-      "es": "Susurros hechiceros"
+      "es": "Susurros hechiceros",
+      "de": "Verhexendes Flüstern",
+      "pt": "Sussurros Enfeitiçantes",
+      "it": "Sussurri Stregati"
     },
     "description": {
       "en": "You can cast compulsion once using a warlock spell slot. You can't do so again until you finish a long rest.",
       "fr": "Tu peux lancer coercition mystique une fois en utilisant un emplacement de sort de sorcier. Tu ne peux pas recommencer avant d'avoir terminé un repos long.",
-      "es": "Puedes lanzar compulsión una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo."
+      "es": "Puedes lanzar compulsión una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo.",
+      "de": "Du kannst Zwang einmal mit einem Hexenmeister-Zauberplatz wirken. Dies geht erst nach einer langen Rast wieder.",
+      "pt": "Você pode conjurar compulsão uma vez usando um espaço de magia de bruxo. Não pode fazê-lo de novo até terminar um descanso longo.",
+      "it": "Puoi lanciare compulsione una volta usando uno slot incantesimo da warlock. Non puoi rifarlo finché non completi un riposo lungo."
     },
     "tags": [],
     "data": {
@@ -641,12 +815,18 @@
     "label": {
       "en": "Book of Ancient Secrets",
       "fr": "Livre des secrets anciens",
-      "es": "Libro de secretos antiguos"
+      "es": "Libro de secretos antiguos",
+      "de": "Buch der uralten Geheimnisse",
+      "pt": "Livro dos Segredos Antigos",
+      "it": "Libro degli Antichi Segreti"
     },
     "description": {
       "en": "You can inscribe magical rituals in your Book of Shadows: choose two 1st-level ritual spells from any class's list. You can cast them as rituals while holding the book, and add further ritual spells you find (level up to half your warlock level, rounded up) by spending 2 hours and 50 gp per spell level.",
       "fr": "Tu peux inscrire des rituels magiques dans ton Livre des ombres : choisis deux sorts rituels de niveau 1 issus de n'importe quelle liste. Tu peux les lancer comme rituels en tenant le livre, et y ajouter d'autres sorts rituels trouvés (de niveau au plus égal à la moitié de ton niveau de sorcier, arrondie au supérieur) en dépensant 2 heures et 50 po par niveau de sort.",
-      "es": "Puedes inscribir rituales mágicos en tu Libro de las sombras: elige dos conjuros rituales de nivel 1 de cualquier lista. Puedes lanzarlos como rituales sosteniendo el libro y añadir otros rituales que encuentres (de nivel hasta la mitad de tu nivel de brujo, redondeando hacia arriba) gastando 2 horas y 50 po por nivel de conjuro."
+      "es": "Puedes inscribir rituales mágicos en tu Libro de las sombras: elige dos conjuros rituales de nivel 1 de cualquier lista. Puedes lanzarlos como rituales sosteniendo el libro y añadir otros rituales que encuentres (de nivel hasta la mitad de tu nivel de brujo, redondeando hacia arriba) gastando 2 horas y 50 po por nivel de conjuro.",
+      "de": "Du kannst magische Rituale in dein Buch der Schatten eintragen: Wähle zwei Ritualzauber des 1. Grades aus der Liste beliebiger Klassen. Du kannst sie als Rituale wirken, wenn du das Buch in der Hand hältst, und weitere gefundene Ritualzauber hinzufügen (Grad höchstens die Hälfte deiner Hexenmeisterstufe, aufgerundet), wofür du 2 Stunden und 50 GM pro Zaubergrad aufwendest.",
+      "pt": "Você pode inscrever rituais mágicos no seu Livro das Sombras: escolha duas magias rituais de 1º nível da lista de qualquer classe. Você pode conjurá-las como rituais segurando o livro e acrescentar outras magias rituais que encontrar (nível até metade do seu nível de bruxo, arredondado para cima), gastando 2 horas e 50 PO por nível da magia.",
+      "it": "Puoi trascrivere rituali magici nel tuo Libro delle Ombre: scegli due incantesimi rituali di 1° livello dalla lista di qualsiasi classe. Puoi lanciarli come rituali impugnando il libro e aggiungere altri incantesimi rituali che trovi (livello fino a metà del tuo livello da warlock, arrotondato per eccesso) spendendo 2 ore e 50 mo per livello dell'incantesimo."
     },
     "tags": [],
     "data": {
@@ -662,12 +842,18 @@
     "label": {
       "en": "Chains of Carceri",
       "fr": "Chaînes de Carcéri",
-      "es": "Cadenas de Carceri"
+      "es": "Cadenas de Carceri",
+      "de": "Ketten von Carceri",
+      "pt": "Correntes de Cárceri",
+      "it": "Catene di Carceri"
     },
     "description": {
       "en": "You can cast hold monster at will, targeting a celestial, fiend or elemental, without expending a spell slot or material components. You must finish a long rest before targeting the same creature again.",
       "fr": "Tu peux lancer immobilisation de monstre à volonté sur un céleste, un fiélon ou un élémentaire, sans dépenser d'emplacement de sort ni de composantes matérielles. Tu dois terminer un repos long avant de cibler de nouveau la même créature.",
-      "es": "Puedes lanzar inmovilizar monstruo a voluntad sobre un celestial, infernal o elemental, sin gastar espacios de conjuro ni componentes materiales. Debes terminar un descanso largo antes de volver a elegir a la misma criatura."
+      "es": "Puedes lanzar inmovilizar monstruo a voluntad sobre un celestial, infernal o elemental, sin gastar espacios de conjuro ni componentes materiales. Debes terminar un descanso largo antes de volver a elegir a la misma criatura.",
+      "de": "Du kannst Monster festhalten beliebig oft auf einen Celestischen, einen Unhold oder ein Elementar wirken, ohne Zauberplatz oder Materialkomponenten zu verbrauchen. Dieselbe Kreatur kannst du erst nach einer langen Rast erneut als Ziel wählen.",
+      "pt": "Você pode conjurar imobilizar monstro à vontade, tendo como alvo um celestial, ínfero ou elemental, sem gastar espaço de magia nem componentes materiais. É preciso terminar um descanso longo antes de escolher a mesma criatura de novo.",
+      "it": "Puoi lanciare blocca mostri a volontà su un celestiale, un immondo o un elementale, senza spendere slot né componenti materiali. Devi completare un riposo lungo prima di bersagliare di nuovo la stessa creatura."
     },
     "tags": [],
     "data": {
@@ -683,12 +869,18 @@
     "label": {
       "en": "Devil's Sight",
       "fr": "Vue du diable",
-      "es": "Vista del diablo"
+      "es": "Vista del diablo",
+      "de": "Teufelssicht",
+      "pt": "Visão do Diabo",
+      "it": "Vista del Diavolo"
     },
     "description": {
       "en": "You can see normally in darkness, both magical and nonmagical, to a distance of 120 feet.",
       "fr": "Tu vois normalement dans les ténèbres, magiques ou non, jusqu'à 36 m.",
-      "es": "Puedes ver con normalidad en la oscuridad, mágica o no, hasta 120 pies."
+      "es": "Puedes ver con normalidad en la oscuridad, mágica o no, hasta 120 pies.",
+      "de": "Du kannst in magischer und nichtmagischer Dunkelheit bis zu 36 m weit normal sehen.",
+      "pt": "Você enxerga normalmente na escuridão, mágica ou não, a até 36 m.",
+      "it": "Puoi vedere normalmente nell'oscurità, magica e non, fino a 36 m."
     },
     "tags": [],
     "data": {
@@ -704,12 +896,18 @@
     "label": {
       "en": "Dreadful Word",
       "fr": "Mot terrible",
-      "es": "Palabra temible"
+      "es": "Palabra temible",
+      "de": "Schreckliches Wort",
+      "pt": "Palavra Terrível",
+      "it": "Parola Terrificante"
     },
     "description": {
       "en": "You can cast confusion once using a warlock spell slot. You can't do so again until you finish a long rest.",
       "fr": "Tu peux lancer confusion une fois en utilisant un emplacement de sort de sorcier. Tu ne peux pas recommencer avant d'avoir terminé un repos long.",
-      "es": "Puedes lanzar confusión una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo."
+      "es": "Puedes lanzar confusión una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo.",
+      "de": "Du kannst Verwirrung einmal mit einem Hexenmeister-Zauberplatz wirken. Dies geht erst nach einer langen Rast wieder.",
+      "pt": "Você pode conjurar confusão uma vez usando um espaço de magia de bruxo. Não pode fazê-lo de novo até terminar um descanso longo.",
+      "it": "Puoi lanciare confusione una volta usando uno slot incantesimo da warlock. Non puoi rifarlo finché non completi un riposo lungo."
     },
     "tags": [],
     "data": {
@@ -725,12 +923,18 @@
     "label": {
       "en": "Eldritch Sight",
       "fr": "Vision occulte",
-      "es": "Vista sobrenatural"
+      "es": "Vista sobrenatural",
+      "de": "Schauerliche Sicht",
+      "pt": "Visão Mística",
+      "it": "Vista Occulta"
     },
     "description": {
       "en": "You can cast detect magic at will, without expending a spell slot.",
       "fr": "Tu peux lancer détection de la magie à volonté, sans dépenser d'emplacement de sort.",
-      "es": "Puedes lanzar detectar magia a voluntad, sin gastar espacios de conjuro."
+      "es": "Puedes lanzar detectar magia a voluntad, sin gastar espacios de conjuro.",
+      "de": "Du kannst Magie entdecken beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.",
+      "pt": "Você pode conjurar detectar magia à vontade, sem gastar espaço de magia.",
+      "it": "Puoi lanciare individuazione del magico a volontà, senza spendere slot."
     },
     "tags": [],
     "data": {
@@ -746,12 +950,18 @@
     "label": {
       "en": "Eldritch Spear",
       "fr": "Lance occulte",
-      "es": "Lanza sobrenatural"
+      "es": "Lanza sobrenatural",
+      "de": "Schauerlicher Speer",
+      "pt": "Lança Mística",
+      "it": "Lancia Occulta"
     },
     "description": {
       "en": "When you cast eldritch blast, its range is 300 feet.",
       "fr": "Lorsque tu lances décharge occulte, sa portée est de 90 m.",
-      "es": "Cuando lanzas descarga sobrenatural, su alcance es de 300 pies."
+      "es": "Cuando lanzas descarga sobrenatural, su alcance es de 300 pies.",
+      "de": "Wenn du Schauriger Strahl wirkst, beträgt seine Reichweite 90 m.",
+      "pt": "Quando conjurar rajada mística, o alcance dela é de 90 m.",
+      "it": "Quando lanci deflagrazione occulta, la sua gittata è di 90 m."
     },
     "tags": [],
     "data": {
@@ -767,12 +977,18 @@
     "label": {
       "en": "Eyes of the Rune Keeper",
       "fr": "Yeux du gardien des runes",
-      "es": "Ojos del guardián de runas"
+      "es": "Ojos del guardián de runas",
+      "de": "Augen des Runenhüters",
+      "pt": "Olhos do Guardião das Runas",
+      "it": "Occhi del Custode delle Rune"
     },
     "description": {
       "en": "You can read all writing.",
       "fr": "Tu sais lire toutes les écritures.",
-      "es": "Puedes leer cualquier escritura."
+      "es": "Puedes leer cualquier escritura.",
+      "de": "Du kannst jede Schrift lesen.",
+      "pt": "Você consegue ler qualquer escrita.",
+      "it": "Puoi leggere ogni scrittura."
     },
     "tags": [],
     "data": {
@@ -788,12 +1004,18 @@
     "label": {
       "en": "Fiendish Vigor",
       "fr": "Vigueur fiélonne",
-      "es": "Vigor infernal"
+      "es": "Vigor infernal",
+      "de": "Teuflische Kraft",
+      "pt": "Vigor Ínfero",
+      "it": "Vigore Immondo"
     },
     "description": {
       "en": "You can cast false life on yourself at will as a 1st-level spell, without expending a spell slot or material components.",
       "fr": "Tu peux lancer simulacre de vie sur toi-même à volonté comme un sort de niveau 1, sans dépenser d'emplacement de sort ni de composantes matérielles.",
-      "es": "Puedes lanzar falsa vida sobre ti a voluntad como conjuro de nivel 1, sin gastar espacios de conjuro ni componentes materiales."
+      "es": "Puedes lanzar falsa vida sobre ti a voluntad como conjuro de nivel 1, sin gastar espacios de conjuro ni componentes materiales.",
+      "de": "Du kannst Falsches Leben beliebig oft als Zauber des 1. Grades auf dich wirken, ohne Zauberplatz oder Materialkomponenten zu verbrauchen.",
+      "pt": "Você pode conjurar vitalidade falsa em si mesmo à vontade como magia de 1º nível, sem gastar espaço de magia nem componentes materiais.",
+      "it": "Puoi lanciare vita falsata su te stesso a volontà come incantesimo di 1° livello, senza spendere slot né componenti materiali."
     },
     "tags": [],
     "data": {
@@ -809,12 +1031,18 @@
     "label": {
       "en": "Gaze of Two Minds",
       "fr": "Regard des deux esprits",
-      "es": "Mirada de dos mentes"
+      "es": "Mirada de dos mentes",
+      "de": "Blick der zwei Geister",
+      "pt": "Olhar de Duas Mentes",
+      "it": "Sguardo delle Due Menti"
     },
     "description": {
       "en": "You can use your action to touch a willing humanoid and perceive through its senses until the end of your next turn. As long as it stays on the same plane, you can use your action on later turns to maintain this connection. While perceiving through it, you are blinded and deafened to your own surroundings.",
       "fr": "Par une action, tu touches un humanoïde consentant et perçois à travers ses sens jusqu'à la fin de ton prochain tour. Tant qu'il reste sur le même plan, tu peux maintenir ce lien par une action lors de tes tours suivants. Pendant ce temps, tu es aveuglé et assourdi vis-à-vis de ton propre environnement.",
-      "es": "Puedes usar tu acción para tocar a un humanoide voluntario y percibir a través de sus sentidos hasta el final de tu siguiente turno. Mientras siga en el mismo plano, puedes mantener la conexión con tu acción en turnos posteriores. Mientras tanto, estás cegado y ensordecido respecto a tu propio entorno."
+      "es": "Puedes usar tu acción para tocar a un humanoide voluntario y percibir a través de sus sentidos hasta el final de tu siguiente turno. Mientras siga en el mismo plano, puedes mantener la conexión con tu acción en turnos posteriores. Mientras tanto, estás cegado y ensordecido respecto a tu propio entorno.",
+      "de": "Du kannst als Aktion einen bereitwilligen Humanoiden berühren und bis zum Ende deines nächsten Zugs mit seinen Sinnen wahrnehmen. Solange er auf derselben Existenzebene ist, kannst du die Verbindung in späteren Zügen als Aktion aufrechterhalten. Währenddessen bist du für deine eigene Umgebung blind und taub.",
+      "pt": "Você pode usar sua ação para tocar um humanoide voluntário e perceber pelos sentidos dele até o fim do seu próximo turno. Enquanto ele estiver no mesmo plano, você pode usar sua ação nos turnos seguintes para manter a conexão. Enquanto isso, você fica cego e surdo para o seu próprio entorno.",
+      "it": "Puoi usare la tua azione per toccare un umanoide consenziente e percepire con i suoi sensi fino alla fine del tuo prossimo turno. Finché resta sullo stesso piano, puoi usare l'azione nei turni successivi per mantenere il legame. Nel frattempo sei accecato e assordato rispetto a ciò che ti circonda."
     },
     "tags": [],
     "data": {
@@ -830,12 +1058,18 @@
     "label": {
       "en": "Lifedrinker",
       "fr": "Buveur de vie",
-      "es": "Bebedor de vida"
+      "es": "Bebedor de vida",
+      "de": "Lebenstrinker",
+      "pt": "Bebedor de Vida",
+      "it": "Bevitore di Vita"
     },
     "description": {
       "en": "When you hit a creature with your pact weapon, it takes extra necrotic damage equal to your Charisma modifier (minimum 1).",
       "fr": "Lorsque tu touches une créature avec ton arme de pacte, elle subit des dégâts nécrotiques supplémentaires égaux à ton modificateur de Charisme (minimum 1).",
-      "es": "Cuando impactas a una criatura con tu arma de pacto, recibe daño necrótico adicional igual a tu modificador de Carisma (mínimo 1)."
+      "es": "Cuando impactas a una criatura con tu arma de pacto, recibe daño necrótico adicional igual a tu modificador de Carisma (mínimo 1).",
+      "de": "Wenn du eine Kreatur mit deiner Paktwaffe triffst, erleidet sie zusätzlichen nekrotischen Schaden in Höhe deines Charismamodifikators (mindestens 1).",
+      "pt": "Quando você acerta uma criatura com sua arma do pacto, ela sofre dano necrótico extra igual ao seu modificador de Carisma (mínimo 1).",
+      "it": "Quando colpisci una creatura con la tua arma del patto, questa subisce danni necrotici extra pari al tuo modificatore di Carisma (minimo 1)."
     },
     "tags": [],
     "data": {
@@ -851,12 +1085,18 @@
     "label": {
       "en": "Mask of Many Faces",
       "fr": "Masque aux mille visages",
-      "es": "Máscara de muchos rostros"
+      "es": "Máscara de muchos rostros",
+      "de": "Maske der vielen Gesichter",
+      "pt": "Máscara das Muitas Faces",
+      "it": "Maschera dai Molti Volti"
     },
     "description": {
       "en": "You can cast disguise self at will, without expending a spell slot.",
       "fr": "Tu peux lancer déguisement à volonté, sans dépenser d'emplacement de sort.",
-      "es": "Puedes lanzar disfrazarse a voluntad, sin gastar espacios de conjuro."
+      "es": "Puedes lanzar disfrazarse a voluntad, sin gastar espacios de conjuro.",
+      "de": "Du kannst Selbstverkleidung beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.",
+      "pt": "Você pode conjurar disfarçar-se à vontade, sem gastar espaço de magia.",
+      "it": "Puoi lanciare camuffare se stesso a volontà, senza spendere slot."
     },
     "tags": [],
     "data": {
@@ -872,12 +1112,18 @@
     "label": {
       "en": "Master of Myriad Forms",
       "fr": "Maître des formes innombrables",
-      "es": "Maestro de formas incontables"
+      "es": "Maestro de formas incontables",
+      "de": "Meister der unzähligen Gestalten",
+      "pt": "Mestre das Infindáveis Formas",
+      "it": "Maestro delle Mille Forme"
     },
     "description": {
       "en": "You can cast alter self at will, without expending a spell slot.",
       "fr": "Tu peux lancer modification d'apparence à volonté, sans dépenser d'emplacement de sort.",
-      "es": "Puedes lanzar alterar el propio aspecto a voluntad, sin gastar espacios de conjuro."
+      "es": "Puedes lanzar alterar el propio aspecto a voluntad, sin gastar espacios de conjuro.",
+      "de": "Du kannst Gestalt verändern beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.",
+      "pt": "Você pode conjurar alterar-se à vontade, sem gastar espaço de magia.",
+      "it": "Puoi lanciare alterare se stesso a volontà, senza spendere slot."
     },
     "tags": [],
     "data": {
@@ -893,12 +1139,18 @@
     "label": {
       "en": "Minions of Chaos",
       "fr": "Serviteurs du chaos",
-      "es": "Siervos del caos"
+      "es": "Siervos del caos",
+      "de": "Diener des Chaos",
+      "pt": "Lacaios do Caos",
+      "it": "Servitori del Caos"
     },
     "description": {
       "en": "You can cast conjure elemental once using a warlock spell slot. You can't do so again until you finish a long rest.",
       "fr": "Tu peux lancer invocation d'élémentaire une fois en utilisant un emplacement de sort de sorcier. Tu ne peux pas recommencer avant d'avoir terminé un repos long.",
-      "es": "Puedes lanzar conjurar elemental una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo."
+      "es": "Puedes lanzar conjurar elemental una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo.",
+      "de": "Du kannst Elementar beschwören einmal mit einem Hexenmeister-Zauberplatz wirken. Dies geht erst nach einer langen Rast wieder.",
+      "pt": "Você pode conjurar conjurar elemental uma vez usando um espaço de magia de bruxo. Não pode fazê-lo de novo até terminar um descanso longo.",
+      "it": "Puoi lanciare evoca elementale una volta usando uno slot incantesimo da warlock. Non puoi rifarlo finché non completi un riposo lungo."
     },
     "tags": [],
     "data": {
@@ -914,12 +1166,18 @@
     "label": {
       "en": "Mire the Mind",
       "fr": "Esprit embourbé",
-      "es": "Embotar la mente"
+      "es": "Embotar la mente",
+      "de": "Den Geist umnebeln",
+      "pt": "Atolar a Mente",
+      "it": "Impantanare la Mente"
     },
     "description": {
       "en": "You can cast slow once using a warlock spell slot. You can't do so again until you finish a long rest.",
       "fr": "Tu peux lancer lenteur une fois en utilisant un emplacement de sort de sorcier. Tu ne peux pas recommencer avant d'avoir terminé un repos long.",
-      "es": "Puedes lanzar ralentizar una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo."
+      "es": "Puedes lanzar ralentizar una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo.",
+      "de": "Du kannst Verlangsamen einmal mit einem Hexenmeister-Zauberplatz wirken. Dies geht erst nach einer langen Rast wieder.",
+      "pt": "Você pode conjurar lentidão uma vez usando um espaço de magia de bruxo. Não pode fazê-lo de novo até terminar um descanso longo.",
+      "it": "Puoi lanciare lentezza una volta usando uno slot incantesimo da warlock. Non puoi rifarlo finché non completi un riposo lungo."
     },
     "tags": [],
     "data": {
@@ -935,12 +1193,18 @@
     "label": {
       "en": "Misty Visions",
       "fr": "Visions brumeuses",
-      "es": "Visiones brumosas"
+      "es": "Visiones brumosas",
+      "de": "Neblige Visionen",
+      "pt": "Visões Nebulosas",
+      "it": "Visioni Velate"
     },
     "description": {
       "en": "You can cast silent image at will, without expending a spell slot or material components.",
       "fr": "Tu peux lancer image silencieuse à volonté, sans dépenser d'emplacement de sort ni de composantes matérielles.",
-      "es": "Puedes lanzar imagen silenciosa a voluntad, sin gastar espacios de conjuro ni componentes materiales."
+      "es": "Puedes lanzar imagen silenciosa a voluntad, sin gastar espacios de conjuro ni componentes materiales.",
+      "de": "Du kannst Stilles Trugbild beliebig oft wirken, ohne Zauberplatz oder Materialkomponenten zu verbrauchen.",
+      "pt": "Você pode conjurar imagem silenciosa à vontade, sem gastar espaço de magia nem componentes materiais.",
+      "it": "Puoi lanciare immagine silenziosa a volontà, senza spendere slot né componenti materiali."
     },
     "tags": [],
     "data": {
@@ -956,12 +1220,18 @@
     "label": {
       "en": "One with Shadows",
       "fr": "Ne faire qu'un avec les ombres",
-      "es": "Uno con las sombras"
+      "es": "Uno con las sombras",
+      "de": "Eins mit den Schatten",
+      "pt": "Um com as Sombras",
+      "it": "Uno con le Ombre"
     },
     "description": {
       "en": "When you are in an area of dim light or darkness, you can use your action to become invisible until you move or take an action or a reaction.",
       "fr": "Lorsque tu te trouves dans une zone de pénombre ou d'obscurité, tu peux utiliser ton action pour devenir invisible jusqu'à ce que tu te déplaces ou fasses une action ou une réaction.",
-      "es": "Cuando estás en una zona de luz tenue u oscuridad, puedes usar tu acción para volverte invisible hasta que te muevas o realices una acción o reacción."
+      "es": "Cuando estás en una zona de luz tenue u oscuridad, puedes usar tu acción para volverte invisible hasta que te muevas o realices una acción o reacción.",
+      "de": "In dämmrigem Licht oder Dunkelheit kannst du als Aktion unsichtbar werden, bis du dich bewegst oder eine Aktion oder Reaktion ausführst.",
+      "pt": "Quando estiver em uma área de penumbra ou escuridão, você pode usar sua ação para ficar invisível até se mover ou realizar uma ação ou reação.",
+      "it": "Quando sei in un'area di luce fioca o oscurità, puoi usare la tua azione per diventare invisibile finché non ti muovi o effettui un'azione o una reazione."
     },
     "tags": [],
     "data": {
@@ -977,12 +1247,18 @@
     "label": {
       "en": "Otherworldly Leap",
       "fr": "Bond surnaturel",
-      "es": "Salto de otro mundo"
+      "es": "Salto de otro mundo",
+      "de": "Außerweltlicher Sprung",
+      "pt": "Salto Transcendental",
+      "it": "Balzo Ultraterreno"
     },
     "description": {
       "en": "You can cast jump on yourself at will, without expending a spell slot or material components.",
       "fr": "Tu peux lancer saut sur toi-même à volonté, sans dépenser d'emplacement de sort ni de composantes matérielles.",
-      "es": "Puedes lanzar salto sobre ti a voluntad, sin gastar espacios de conjuro ni componentes materiales."
+      "es": "Puedes lanzar salto sobre ti a voluntad, sin gastar espacios de conjuro ni componentes materiales.",
+      "de": "Du kannst Springen beliebig oft auf dich wirken, ohne Zauberplatz oder Materialkomponenten zu verbrauchen.",
+      "pt": "Você pode conjurar salto em si mesmo à vontade, sem gastar espaço de magia nem componentes materiais.",
+      "it": "Puoi lanciare saltare su te stesso a volontà, senza spendere slot né componenti materiali."
     },
     "tags": [],
     "data": {
@@ -998,12 +1274,18 @@
     "label": {
       "en": "Repelling Blast",
       "fr": "Décharge repoussante",
-      "es": "Estallido repulsor"
+      "es": "Estallido repulsor",
+      "de": "Zurückstoßender Strahl",
+      "pt": "Explosão Repulsiva",
+      "it": "Deflagrazione Respingente"
     },
     "description": {
       "en": "When you hit a creature with eldritch blast, you can push it up to 10 feet away from you in a straight line.",
       "fr": "Lorsque tu touches une créature avec décharge occulte, tu peux la repousser de 3 m en ligne droite.",
-      "es": "Cuando impactas a una criatura con descarga sobrenatural, puedes empujarla hasta 10 pies en línea recta."
+      "es": "Cuando impactas a una criatura con descarga sobrenatural, puedes empujarla hasta 10 pies en línea recta.",
+      "de": "Wenn du eine Kreatur mit Schauriger Strahl triffst, kannst du sie bis zu 3 m in gerader Linie von dir wegstoßen.",
+      "pt": "Quando você acerta uma criatura com rajada mística, pode empurrá-la até 3 m para longe de você em linha reta.",
+      "it": "Quando colpisci una creatura con deflagrazione occulta, puoi spingerla fino a 3 m lontano da te in linea retta."
     },
     "tags": [],
     "data": {
@@ -1019,12 +1301,18 @@
     "label": {
       "en": "Sculptor of Flesh",
       "fr": "Sculpteur de chair",
-      "es": "Escultor de carne"
+      "es": "Escultor de carne",
+      "de": "Fleischformer",
+      "pt": "Escultor de Carne",
+      "it": "Scultore della Carne"
     },
     "description": {
       "en": "You can cast polymorph once using a warlock spell slot. You can't do so again until you finish a long rest.",
       "fr": "Tu peux lancer métamorphose une fois en utilisant un emplacement de sort de sorcier. Tu ne peux pas recommencer avant d'avoir terminé un repos long.",
-      "es": "Puedes lanzar polimorfar una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo."
+      "es": "Puedes lanzar polimorfar una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo.",
+      "de": "Du kannst Verwandlung einmal mit einem Hexenmeister-Zauberplatz wirken. Dies geht erst nach einer langen Rast wieder.",
+      "pt": "Você pode conjurar metamorfose uma vez usando um espaço de magia de bruxo. Não pode fazê-lo de novo até terminar um descanso longo.",
+      "it": "Puoi lanciare metamorfosi una volta usando uno slot incantesimo da warlock. Non puoi rifarlo finché non completi un riposo lungo."
     },
     "tags": [],
     "data": {
@@ -1040,12 +1328,18 @@
     "label": {
       "en": "Sign of Ill Omen",
       "fr": "Mauvais présage",
-      "es": "Señal de mal agüero"
+      "es": "Señal de mal agüero",
+      "de": "Zeichen des bösen Omens",
+      "pt": "Sinal de Mau Agouro",
+      "it": "Segno di Malaugurio"
     },
     "description": {
       "en": "You can cast bestow curse once using a warlock spell slot. You can't do so again until you finish a long rest.",
       "fr": "Tu peux lancer malédiction une fois en utilisant un emplacement de sort de sorcier. Tu ne peux pas recommencer avant d'avoir terminé un repos long.",
-      "es": "Puedes lanzar imponer maldición una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo."
+      "es": "Puedes lanzar imponer maldición una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo.",
+      "de": "Du kannst Fluch einmal mit einem Hexenmeister-Zauberplatz wirken. Dies geht erst nach einer langen Rast wieder.",
+      "pt": "Você pode conjurar rogar maldição uma vez usando um espaço de magia de bruxo. Não pode fazê-lo de novo até terminar um descanso longo.",
+      "it": "Puoi lanciare scagliare maledizione una volta usando uno slot incantesimo da warlock. Non puoi rifarlo finché non completi un riposo lungo."
     },
     "tags": [],
     "data": {
@@ -1061,12 +1355,18 @@
     "label": {
       "en": "Thief of Five Fates",
       "fr": "Voleur des cinq destins",
-      "es": "Ladrón de los cinco destinos"
+      "es": "Ladrón de los cinco destinos",
+      "de": "Dieb der fünf Schicksale",
+      "pt": "Ladrão de Cinco Destinos",
+      "it": "Ladro dei Cinque Fati"
     },
     "description": {
       "en": "You can cast bane once using a warlock spell slot. You can't do so again until you finish a long rest.",
       "fr": "Tu peux lancer fléau une fois en utilisant un emplacement de sort de sorcier. Tu ne peux pas recommencer avant d'avoir terminé un repos long.",
-      "es": "Puedes lanzar perdición una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo."
+      "es": "Puedes lanzar perdición una vez usando un espacio de conjuro de brujo. No puedes volver a hacerlo hasta terminar un descanso largo.",
+      "de": "Du kannst Verderben einmal mit einem Hexenmeister-Zauberplatz wirken. Dies geht erst nach einer langen Rast wieder.",
+      "pt": "Você pode conjurar perdição uma vez usando um espaço de magia de bruxo. Não pode fazê-lo de novo até terminar um descanso longo.",
+      "it": "Puoi lanciare anatema una volta usando uno slot incantesimo da warlock. Non puoi rifarlo finché non completi un riposo lungo."
     },
     "tags": [],
     "data": {
@@ -1082,12 +1382,18 @@
     "label": {
       "en": "Thirsting Blade",
       "fr": "Lame assoiffée",
-      "es": "Filo sediento"
+      "es": "Filo sediento",
+      "de": "Dürstende Klinge",
+      "pt": "Lâmina Sedenta",
+      "it": "Lama Assetata"
     },
     "description": {
       "en": "You can attack with your pact weapon twice, instead of once, whenever you take the Attack action on your turn.",
       "fr": "Tu peux attaquer deux fois, au lieu d'une, avec ton arme de pacte lorsque tu fais l'action Attaquer pendant ton tour.",
-      "es": "Puedes atacar dos veces, en lugar de una, con tu arma de pacto cuando realizas la acción de Atacar en tu turno."
+      "es": "Puedes atacar dos veces, en lugar de una, con tu arma de pacto cuando realizas la acción de Atacar en tu turno.",
+      "de": "Du kannst mit deiner Paktwaffe zweimal statt einmal angreifen, wenn du in deinem Zug die Angriffsaktion ausführst.",
+      "pt": "Você pode atacar com sua arma do pacto duas vezes, em vez de uma, sempre que realizar a ação Atacar no seu turno.",
+      "it": "Puoi attaccare con la tua arma del patto due volte, anziché una, ogni volta che effettui l'azione di Attacco nel tuo turno."
     },
     "tags": [],
     "data": {
@@ -1103,12 +1409,18 @@
     "label": {
       "en": "Visions of Distant Realms",
       "fr": "Visions de royaumes lointains",
-      "es": "Visiones de reinos lejanos"
+      "es": "Visiones de reinos lejanos",
+      "de": "Visionen ferner Reiche",
+      "pt": "Visões de Reinos Distantes",
+      "it": "Visioni di Reami Lontani"
     },
     "description": {
       "en": "You can cast arcane eye at will, without expending a spell slot.",
       "fr": "Tu peux lancer œil magique à volonté, sans dépenser d'emplacement de sort.",
-      "es": "Puedes lanzar ojo arcano a voluntad, sin gastar espacios de conjuro."
+      "es": "Puedes lanzar ojo arcano a voluntad, sin gastar espacios de conjuro.",
+      "de": "Du kannst Arkanes Auge beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.",
+      "pt": "Você pode conjurar olho arcano à vontade, sem gastar espaço de magia.",
+      "it": "Puoi lanciare occhio arcano a volontà, senza spendere slot."
     },
     "tags": [],
     "data": {
@@ -1124,12 +1436,18 @@
     "label": {
       "en": "Voice of the Chain Master",
       "fr": "Voix du maître des chaînes",
-      "es": "Voz del amo de la cadena"
+      "es": "Voz del amo de la cadena",
+      "de": "Stimme des Kettenmeisters",
+      "pt": "Voz do Mestre da Corrente",
+      "it": "Voce del Signore della Catena"
     },
     "description": {
       "en": "You can communicate telepathically with your familiar and perceive through its senses as long as you are on the same plane. While doing so, you can speak through it in your own voice.",
       "fr": "Tu peux communiquer par télépathie avec ton familier et percevoir à travers ses sens tant que vous êtes sur le même plan. Ce faisant, tu peux parler par sa bouche avec ta propre voix.",
-      "es": "Puedes comunicarte telepáticamente con tu familiar y percibir a través de sus sentidos mientras estéis en el mismo plano. Mientras tanto, puedes hablar a través de él con tu propia voz."
+      "es": "Puedes comunicarte telepáticamente con tu familiar y percibir a través de sus sentidos mientras estéis en el mismo plano. Mientras tanto, puedes hablar a través de él con tu propia voz.",
+      "de": "Du kannst telepathisch mit deinem Vertrauten kommunizieren und mit seinen Sinnen wahrnehmen, solange ihr auf derselben Existenzebene seid. Dabei kannst du mit deiner eigenen Stimme durch ihn sprechen.",
+      "pt": "Você pode se comunicar por telepatia com seu familiar e perceber pelos sentidos dele enquanto estiverem no mesmo plano. Enquanto isso, pode falar através dele com sua própria voz.",
+      "it": "Puoi comunicare telepaticamente con il tuo famiglio e percepire con i suoi sensi finché siete sullo stesso piano. Mentre lo fai, puoi parlare attraverso di lui con la tua voce."
     },
     "tags": [],
     "data": {
@@ -1145,12 +1463,18 @@
     "label": {
       "en": "Whispers of the Grave",
       "fr": "Murmures d'outre-tombe",
-      "es": "Susurros de la tumba"
+      "es": "Susurros de la tumba",
+      "de": "Flüstern des Grabes",
+      "pt": "Sussurros do Túmulo",
+      "it": "Sussurri della Tomba"
     },
     "description": {
       "en": "You can cast speak with dead at will, without expending a spell slot.",
       "fr": "Tu peux lancer communication avec les morts à volonté, sans dépenser d'emplacement de sort.",
-      "es": "Puedes lanzar hablar con los muertos a voluntad, sin gastar espacios de conjuro."
+      "es": "Puedes lanzar hablar con los muertos a voluntad, sin gastar espacios de conjuro.",
+      "de": "Du kannst Mit Toten sprechen beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.",
+      "pt": "Você pode conjurar falar com os mortos à vontade, sem gastar espaço de magia.",
+      "it": "Puoi lanciare parlare con i morti a volontà, senza spendere slot."
     },
     "tags": [],
     "data": {
@@ -1166,12 +1490,18 @@
     "label": {
       "en": "Witch Sight",
       "fr": "Vue de sorcier",
-      "es": "Vista de bruja"
+      "es": "Vista de bruja",
+      "de": "Hexensicht",
+      "pt": "Visão da Bruxa",
+      "it": "Vista Stregata"
     },
     "description": {
       "en": "You can see the true form of any shapechanger or creature concealed by illusion or transmutation magic while it is within 30 feet of you and within line of sight.",
       "fr": "Tu vois la véritable forme de tout métamorphe ou de toute créature dissimulée par une illusion ou une transmutation, tant qu'elle est à 9 m de toi et dans ton champ de vision.",
-      "es": "Puedes ver la verdadera forma de cualquier cambiaformas o criatura oculta por magia de ilusión o transmutación que esté a 30 pies de ti y en tu línea de visión."
+      "es": "Puedes ver la verdadera forma de cualquier cambiaformas o criatura oculta por magia de ilusión o transmutación que esté a 30 pies de ti y en tu línea de visión.",
+      "de": "Du siehst die wahre Gestalt aller Gestaltwandler und aller durch Illusions- oder Verwandlungsmagie verborgenen Kreaturen im Abstand von bis zu 9 m, die in deiner Sichtlinie sind.",
+      "pt": "Você vê a verdadeira forma de qualquer metamorfo ou criatura oculta por magia de ilusão ou transmutação que esteja a até 9 m e na sua linha de visão.",
+      "it": "Puoi vedere la vera forma di ogni mutaforma o creatura celata da magia di illusione o trasmutazione che si trovi entro 9 m da te e nella tua linea di vista."
     },
     "tags": [],
     "data": {
@@ -1187,12 +1517,18 @@
     "label": {
       "en": "Enhanced Arcane Focus",
       "fr": "Focaliseur arcanique amélioré",
-      "es": "Canalizador arcano mejorado"
+      "es": "Canalizador arcano mejorado",
+      "de": "Verbesserter arkaner Fokus",
+      "pt": "Foco Arcano Aprimorado",
+      "it": "Focus Arcano Potenziato"
     },
     "description": {
       "en": "While holding this item, a creature gains a +1 bonus to spell attack rolls and ignores half cover when making a spell attack. The bonus becomes +2 at 10th level.",
       "fr": "Une créature qui tient cet objet obtient un bonus de +1 aux jets d'attaque de sort et ignore l'abri partiel lors d'une attaque de sort. Le bonus passe à +2 au niveau 10.",
-      "es": "Una criatura que sostenga este objeto obtiene un +1 a las tiradas de ataque de conjuro e ignora la cobertura media al hacer ataques de conjuro. El bonificador pasa a +2 en el nivel 10."
+      "es": "Una criatura que sostenga este objeto obtiene un +1 a las tiradas de ataque de conjuro e ignora la cobertura media al hacer ataques de conjuro. El bonificador pasa a +2 en el nivel 10.",
+      "de": "Wer diesen Gegenstand hält, erhält einen Bonus von +1 auf Zauberangriffswürfe und ignoriert dabei halbe Deckung. Auf der 10. Stufe beträgt der Bonus +2.",
+      "pt": "Enquanto segura este item, a criatura recebe +1 nas jogadas de ataque mágico e ignora meia cobertura nesses ataques. O bônus passa a +2 no 10º nível.",
+      "it": "Chi impugna questo oggetto ottiene un bonus di +1 ai tiri per colpire con incantesimo e ignora la mezza copertura quando li effettua. Il bonus diventa +2 al 10° livello."
     },
     "tags": [],
     "data": {
@@ -1208,12 +1544,18 @@
     "label": {
       "en": "Enhanced Defense",
       "fr": "Défense améliorée",
-      "es": "Defensa mejorada"
+      "es": "Defensa mejorada",
+      "de": "Verbesserte Verteidigung",
+      "pt": "Defesa Aprimorada",
+      "it": "Difesa Potenziata"
     },
     "description": {
       "en": "A creature gains a +1 bonus to Armor Class while wearing (armor) or wielding (shield) the infused item. The bonus becomes +2 at 10th level.",
       "fr": "Une créature obtient un bonus de +1 à la CA tant qu'elle porte (armure) ou manie (bouclier) l'objet infusé. Le bonus passe à +2 au niveau 10.",
-      "es": "Una criatura obtiene un +1 a la CA mientras lleve (armadura) o empuñe (escudo) el objeto infundido. El bonificador pasa a +2 en el nivel 10."
+      "es": "Una criatura obtiene un +1 a la CA mientras lleve (armadura) o empuñe (escudo) el objeto infundido. El bonificador pasa a +2 en el nivel 10.",
+      "de": "Wer den infundierten Gegenstand trägt (Rüstung) oder führt (Schild), erhält einen Bonus von +1 auf die Rüstungsklasse. Auf der 10. Stufe beträgt der Bonus +2.",
+      "pt": "A criatura recebe +1 na Classe de Armadura enquanto veste (armadura) ou empunha (escudo) o item infundido. O bônus passa a +2 no 10º nível.",
+      "it": "Chi indossa (armatura) o impugna (scudo) l'oggetto infuso ottiene un bonus di +1 alla Classe Armatura. Il bonus diventa +2 al 10° livello."
     },
     "tags": [],
     "data": {
@@ -1229,12 +1571,18 @@
     "label": {
       "en": "Enhanced Weapon",
       "fr": "Arme améliorée",
-      "es": "Arma mejorada"
+      "es": "Arma mejorada",
+      "de": "Verbesserte Waffe",
+      "pt": "Arma Aprimorada",
+      "it": "Arma Potenziata"
     },
     "description": {
       "en": "This magic weapon grants a +1 bonus to attack and damage rolls made with it. The bonus becomes +2 at 10th level.",
       "fr": "Cette arme magique confère un bonus de +1 aux jets d'attaque et de dégâts effectués avec elle. Le bonus passe à +2 au niveau 10.",
-      "es": "Esta arma mágica otorga un +1 a las tiradas de ataque y daño hechas con ella. El bonificador pasa a +2 en el nivel 10."
+      "es": "Esta arma mágica otorga un +1 a las tiradas de ataque y daño hechas con ella. El bonificador pasa a +2 en el nivel 10.",
+      "de": "Diese magische Waffe gewährt einen Bonus von +1 auf Angriffs- und Schadenswürfe damit. Auf der 10. Stufe beträgt der Bonus +2.",
+      "pt": "Esta arma mágica concede +1 nas jogadas de ataque e dano feitas com ela. O bônus passa a +2 no 10º nível.",
+      "it": "Quest'arma magica conferisce un bonus di +1 ai tiri per colpire e per i danni effettuati con essa. Il bonus diventa +2 al 10° livello."
     },
     "tags": [],
     "data": {
@@ -1250,12 +1598,18 @@
     "label": {
       "en": "Homunculus Servant",
       "fr": "Homoncule serviteur",
-      "es": "Homúnculo sirviente"
+      "es": "Homúnculo sirviente",
+      "de": "Homunkulusdiener",
+      "pt": "Servo Homúnculo",
+      "it": "Servitore Omuncolo"
     },
     "description": {
       "en": "You create a Tiny homunculus that is friendly to you and your companions and obeys your commands. In combat it shares your initiative and acts on your turn; it can take the Dodge action unless you use a bonus action to command it. Its statistics scale with your proficiency bonus.",
       "fr": "Tu crées un homoncule Très petit, amical envers toi et tes compagnons, qui obéit à tes ordres. En combat, il partage ton initiative et agit pendant ton tour ; il fait l'action Esquiver sauf si tu utilises une action bonus pour lui donner un ordre. Ses statistiques évoluent avec ton bonus de maîtrise.",
-      "es": "Creas un homúnculo Diminuto, amistoso contigo y tus compañeros, que obedece tus órdenes. En combate comparte tu iniciativa y actúa en tu turno; realiza la acción de Esquivar salvo que uses una acción adicional para ordenarle otra cosa. Sus estadísticas escalan con tu bonificador por competencia."
+      "es": "Creas un homúnculo Diminuto, amistoso contigo y tus compañeros, que obedece tus órdenes. En combate comparte tu iniciativa y actúa en tu turno; realiza la acción de Esquivar salvo que uses una acción adicional para ordenarle otra cosa. Sus estadísticas escalan con tu bonificador por competencia.",
+      "de": "Du erschaffst einen winzigen Homunkulus, der dir und deinen Gefährten freundlich gesinnt ist und dir gehorcht. Im Kampf teilt er deine Initiative und handelt in deinem Zug; er führt die Aktion Ausweichen aus, sofern du ihm nicht als Bonusaktion einen Befehl gibst. Seine Spielwerte richten sich nach deinem Übungsbonus.",
+      "pt": "Você cria um homúnculo Miúdo que é amigável a você e aos seus companheiros e obedece às suas ordens. Em combate, ele compartilha sua iniciativa e age no seu turno; realiza a ação Esquivar, a menos que você use uma ação bônus para comandá-lo. As estatísticas dele evoluem com seu bônus de proficiência.",
+      "it": "Crei un omuncolo Minuscolo amichevole verso di te e i tuoi compagni e che obbedisce ai tuoi ordini. In combattimento condivide la tua iniziativa e agisce nel tuo turno; effettua l'azione di Schivata, a meno che tu non usi un'azione bonus per comandarlo. Le sue statistiche crescono con il tuo bonus di competenza."
     },
     "tags": [],
     "data": {
@@ -1271,12 +1625,18 @@
     "label": {
       "en": "Mind Sharpener",
       "fr": "Aiguiseur d'esprit",
-      "es": "Afilador mental"
+      "es": "Afilador mental",
+      "de": "Geistesschärfer",
+      "pt": "Aguçador da Mente",
+      "it": "Affilamente"
     },
     "description": {
       "en": "The item has 4 charges. When the wearer fails a Constitution saving throw to maintain concentration, it can use its reaction to expend 1 charge and succeed instead. The item regains 1d4 charges daily at dawn.",
       "fr": "L'objet possède 4 charges. Lorsque son porteur rate un jet de sauvegarde de Constitution pour maintenir sa concentration, il peut utiliser sa réaction pour dépenser 1 charge et réussir à la place. L'objet récupère 1d4 charges chaque jour à l'aube.",
-      "es": "El objeto tiene 4 cargas. Cuando su portador falla una tirada de salvación de Constitución para mantener la concentración, puede usar su reacción para gastar 1 carga y superarla. El objeto recupera 1d4 cargas cada día al amanecer."
+      "es": "El objeto tiene 4 cargas. Cuando su portador falla una tirada de salvación de Constitución para mantener la concentración, puede usar su reacción para gastar 1 carga y superarla. El objeto recupera 1d4 cargas cada día al amanecer.",
+      "de": "Der Gegenstand hat 4 Ladungen. Wenn seinem Träger ein Konstitutionsrettungswurf zum Halten der Konzentration misslingt, kann er als Reaktion 1 Ladung ausgeben, damit er stattdessen gelingt. Der Gegenstand erhält täglich bei Sonnenaufgang 1W4 Ladungen zurück.",
+      "pt": "O item tem 4 cargas. Quando o usuário falha em um teste de resistência de Constituição para manter a concentração, pode usar a reação para gastar 1 carga e ter sucesso. O item recupera 1d4 cargas por dia ao amanhecer.",
+      "it": "L'oggetto ha 4 cariche. Quando chi lo indossa fallisce un tiro salvezza su Costituzione per mantenere la concentrazione, può usare la reazione per spendere 1 carica e superarlo. L'oggetto recupera 1d4 cariche ogni giorno all'alba."
     },
     "tags": [],
     "data": {
@@ -1292,12 +1652,18 @@
     "label": {
       "en": "Repeating Shot",
       "fr": "Tir répété",
-      "es": "Disparo repetido"
+      "es": "Disparo repetido",
+      "de": "Schnellladender Schuss",
+      "pt": "Tiro Repetido",
+      "it": "Colpo Ripetuto"
     },
     "description": {
       "en": "This magic weapon grants a +1 bonus to attack and damage rolls when used to make a ranged attack, ignores the loading property, and produces its own ammunition when fired without any loaded.",
       "fr": "Cette arme magique confère un bonus de +1 aux jets d'attaque et de dégâts lors des attaques à distance, ignore la propriété chargement, et produit sa propre munition si on tire sans en avoir chargé.",
-      "es": "Esta arma mágica otorga un +1 a las tiradas de ataque y daño en ataques a distancia, ignora la propiedad de recarga y crea su propia munición si se dispara sin munición cargada."
+      "es": "Esta arma mágica otorga un +1 a las tiradas de ataque y daño en ataques a distancia, ignora la propiedad de recarga y crea su propia munición si se dispara sin munición cargada.",
+      "de": "Diese magische Waffe gewährt einen Bonus von +1 auf Angriffs- und Schadenswürfe bei Fernkampfangriffen, ignoriert die Eigenschaft Laden und erzeugt eigene Munition, wenn sie ungeladen abgefeuert wird.",
+      "pt": "Esta arma mágica concede +1 nas jogadas de ataque e dano em ataques à distância, ignora a propriedade recarga e produz sua própria munição quando disparada sem carga.",
+      "it": "Quest'arma magica conferisce un bonus di +1 ai tiri per colpire e per i danni negli attacchi a distanza, ignora la proprietà ricarica e produce le proprie munizioni quando spara senza essere carica."
     },
     "tags": [],
     "data": {
@@ -1313,12 +1679,18 @@
     "label": {
       "en": "Replicate Magic Item",
       "fr": "Réplique d'objet magique",
-      "es": "Replicar objeto mágico"
+      "es": "Replicar objeto mágico",
+      "de": "Magischen Gegenstand nachbilden",
+      "pt": "Replicar Item Mágico",
+      "it": "Replicare Oggetto Magico"
     },
     "description": {
       "en": "You learn to replicate one common or uncommon magic item from the artificer list available at your level (for example a bag of holding, goggles of night or a wand of magic detection). Each time you learn this infusion, choose a different item.",
       "fr": "Tu apprends à reproduire un objet magique commun ou peu commun de la liste de l'artificier accessible à ton niveau (par exemple un sac sans fond, des lunettes de nuit ou une baguette de détection de la magie). Chaque fois que tu apprends cette infusion, choisis un objet différent.",
-      "es": "Aprendes a replicar un objeto mágico común o poco común de la lista del artífice disponible a tu nivel (por ejemplo una bolsa de contención, unas gafas de visión nocturna o una varita de detectar magia). Cada vez que aprendas esta infusión, elige un objeto distinto."
+      "es": "Aprendes a replicar un objeto mágico común o poco común de la lista del artífice disponible a tu nivel (por ejemplo una bolsa de contención, unas gafas de visión nocturna o una varita de detectar magia). Cada vez que aprendas esta infusión, elige un objeto distinto.",
+      "de": "Du lernst, einen gewöhnlichen oder ungewöhnlichen magischen Gegenstand aus der für deine Stufe verfügbaren Magieschmied-Liste nachzubilden (zum Beispiel einen Nimmervollen Beutel, eine Nachtbrille oder einen Zauberstab der Magieerkennung). Wähle jedes Mal, wenn du diese Infusion lernst, einen anderen Gegenstand.",
+      "pt": "Você aprende a replicar um item mágico comum ou incomum da lista de artífice disponível no seu nível (por exemplo, uma mochila de carga, óculos da noite ou uma varinha de detecção de magia). A cada vez que aprender esta infusão, escolha um item diferente.",
+      "it": "Impari a replicare un oggetto magico comune o non comune dalla lista dell'artefice disponibile al tuo livello (per esempio una borsa conservante, degli occhiali della notte o una bacchetta dell'individuazione del magico). Ogni volta che impari questa infusione, scegli un oggetto diverso."
     },
     "tags": [],
     "data": {
@@ -1334,12 +1706,18 @@
     "label": {
       "en": "Returning Weapon",
       "fr": "Arme de retour",
-      "es": "Arma retornante"
+      "es": "Arma retornante",
+      "de": "Zurückkehrende Waffe",
+      "pt": "Arma Retornável",
+      "it": "Arma Ritornante"
     },
     "description": {
       "en": "This magic weapon grants a +1 bonus to attack and damage rolls, and it returns to the wielder's hand immediately after it is used to make a ranged attack.",
       "fr": "Cette arme magique confère un bonus de +1 aux jets d'attaque et de dégâts, et revient dans la main de son porteur juste après une attaque à distance.",
-      "es": "Esta arma mágica otorga un +1 a las tiradas de ataque y daño, y vuelve a la mano de quien la empuña justo después de usarse en un ataque a distancia."
+      "es": "Esta arma mágica otorga un +1 a las tiradas de ataque y daño, y vuelve a la mano de quien la empuña justo después de usarse en un ataque a distancia.",
+      "de": "Diese magische Waffe gewährt einen Bonus von +1 auf Angriffs- und Schadenswürfe und kehrt nach einem Fernkampfangriff sofort in die Hand ihres Trägers zurück.",
+      "pt": "Esta arma mágica concede +1 nas jogadas de ataque e dano e volta à mão do usuário imediatamente após ser usada em um ataque à distância.",
+      "it": "Quest'arma magica conferisce un bonus di +1 ai tiri per colpire e per i danni e torna in mano a chi la usa subito dopo un attacco a distanza."
     },
     "tags": [],
     "data": {
@@ -1355,12 +1733,18 @@
     "label": {
       "en": "Boots of the Winding Path",
       "fr": "Bottes du chemin sinueux",
-      "es": "Botas del camino serpenteante"
+      "es": "Botas del camino serpenteante",
+      "de": "Stiefel des verschlungenen Pfades",
+      "pt": "Botas do Caminho Sinuoso",
+      "it": "Stivali del Sentiero Tortuoso"
     },
     "description": {
       "en": "While wearing these boots, a creature can teleport up to 15 feet as a bonus action to an unoccupied space it occupied earlier during the same turn.",
       "fr": "Une créature qui porte ces bottes peut se téléporter par une action bonus jusqu'à 4,50 m dans un espace inoccupé qu'elle a occupé plus tôt au cours du même tour.",
-      "es": "Mientras lleve estas botas, una criatura puede teletransportarse como acción adicional hasta 15 pies a un espacio desocupado que haya ocupado antes en ese mismo turno."
+      "es": "Mientras lleve estas botas, una criatura puede teletransportarse como acción adicional hasta 15 pies a un espacio desocupado que haya ocupado antes en ese mismo turno.",
+      "de": "Wer diese Stiefel trägt, kann sich als Bonusaktion bis zu 4,5 m weit in einen freien Bereich teleportieren, in dem er sich früher im selben Zug befand.",
+      "pt": "Enquanto calça estas botas, a criatura pode se teletransportar até 4,5 m com uma ação bônus para um espaço desocupado que tenha ocupado antes no mesmo turno.",
+      "it": "Chi indossa questi stivali può teletrasportarsi fino a 4,5 m come azione bonus in uno spazio libero che ha occupato in precedenza nello stesso turno."
     },
     "tags": [],
     "data": {
@@ -1376,12 +1760,18 @@
     "label": {
       "en": "Radiant Weapon",
       "fr": "Arme radieuse",
-      "es": "Arma radiante"
+      "es": "Arma radiante",
+      "de": "Strahlende Waffe",
+      "pt": "Arma Radiante",
+      "it": "Arma Radiosa"
     },
     "description": {
       "en": "This magic weapon grants a +1 bonus to attack and damage rolls and can shed light on command. It has 4 charges: as a reaction when hit by an attack, the wielder can expend 1 charge to blind the attacker until the end of its next turn unless it succeeds on a Constitution saving throw against your spell save DC. It regains 1d4 charges daily at dawn.",
       "fr": "Cette arme magique confère un bonus de +1 aux jets d'attaque et de dégâts et peut émettre de la lumière sur commande. Elle a 4 charges : par une réaction lorsqu'il est touché par une attaque, le porteur peut dépenser 1 charge pour aveugler l'attaquant jusqu'à la fin de son prochain tour, sauf s'il réussit un jet de sauvegarde de Constitution contre ton DD de sort. Elle récupère 1d4 charges chaque jour à l'aube.",
-      "es": "Esta arma mágica otorga un +1 a las tiradas de ataque y daño y puede emitir luz a voluntad. Tiene 4 cargas: como reacción al ser impactado por un ataque, quien la empuña puede gastar 1 carga para cegar al atacante hasta el final de su siguiente turno salvo que supere una tirada de salvación de Constitución contra tu CD de conjuro. Recupera 1d4 cargas cada día al amanecer."
+      "es": "Esta arma mágica otorga un +1 a las tiradas de ataque y daño y puede emitir luz a voluntad. Tiene 4 cargas: como reacción al ser impactado por un ataque, quien la empuña puede gastar 1 carga para cegar al atacante hasta el final de su siguiente turno salvo que supere una tirada de salvación de Constitución contra tu CD de conjuro. Recupera 1d4 cargas cada día al amanecer.",
+      "de": "Diese magische Waffe gewährt einen Bonus von +1 auf Angriffs- und Schadenswürfe und kann auf Befehl leuchten. Sie hat 4 Ladungen: Wird ihr Träger von einem Angriff getroffen, kann er als Reaktion 1 Ladung ausgeben, um den Angreifer bis zum Ende seines nächsten Zugs zu blenden, sofern diesem kein Konstitutionsrettungswurf gegen deinen Zauberrettungswurf-SG gelingt. Sie erhält täglich bei Sonnenaufgang 1W4 Ladungen zurück.",
+      "pt": "Esta arma mágica concede +1 nas jogadas de ataque e dano e pode emitir luz sob comando. Tem 4 cargas: com uma reação ao ser atingido por um ataque, o usuário pode gastar 1 carga para cegar o atacante até o fim do próximo turno dele, a menos que ele passe em um teste de resistência de Constituição contra sua CD de magia. Recupera 1d4 cargas por dia ao amanhecer.",
+      "it": "Quest'arma magica conferisce un bonus di +1 ai tiri per colpire e per i danni e può emettere luce a comando. Ha 4 cariche: come reazione quando viene colpito, chi la impugna può spendere 1 carica per accecare l'attaccante fino alla fine del suo prossimo turno, a meno che non superi un tiro salvezza su Costituzione contro la CD dei tuoi incantesimi. Recupera 1d4 cariche ogni giorno all'alba."
     },
     "tags": [],
     "data": {
@@ -1397,12 +1787,18 @@
     "label": {
       "en": "Repulsion Shield",
       "fr": "Bouclier répulsif",
-      "es": "Escudo repulsor"
+      "es": "Escudo repulsor",
+      "de": "Schild der Abstoßung",
+      "pt": "Escudo de Repulsão",
+      "it": "Scudo della Repulsione"
     },
     "description": {
       "en": "A creature gains a +1 bonus to AC while wielding this shield. It has 4 charges: when hit by a melee attack, the wielder can use its reaction to expend 1 charge and push the attacker up to 15 feet away. It regains 1d4 charges daily at dawn.",
       "fr": "Une créature obtient un bonus de +1 à la CA tant qu'elle manie ce bouclier. Il a 4 charges : lorsqu'il est touché par une attaque au corps à corps, le porteur peut utiliser sa réaction pour dépenser 1 charge et repousser l'attaquant de 4,50 m. Il récupère 1d4 charges chaque jour à l'aube.",
-      "es": "Una criatura obtiene un +1 a la CA mientras empuñe este escudo. Tiene 4 cargas: al ser impactado por un ataque cuerpo a cuerpo, su portador puede usar su reacción para gastar 1 carga y empujar al atacante hasta 15 pies. Recupera 1d4 cargas cada día al amanecer."
+      "es": "Una criatura obtiene un +1 a la CA mientras empuñe este escudo. Tiene 4 cargas: al ser impactado por un ataque cuerpo a cuerpo, su portador puede usar su reacción para gastar 1 carga y empujar al atacante hasta 15 pies. Recupera 1d4 cargas cada día al amanecer.",
+      "de": "Wer diesen Schild führt, erhält einen Bonus von +1 auf die RK. Er hat 4 Ladungen: Wird der Träger von einem Nahkampfangriff getroffen, kann er als Reaktion 1 Ladung ausgeben und den Angreifer bis zu 4,5 m wegstoßen. Er erhält täglich bei Sonnenaufgang 1W4 Ladungen zurück.",
+      "pt": "A criatura recebe +1 na CA enquanto empunha este escudo. Ele tem 4 cargas: ao ser atingido por um ataque corpo a corpo, o usuário pode usar a reação para gastar 1 carga e empurrar o atacante até 4,5 m. Recupera 1d4 cargas por dia ao amanhecer.",
+      "it": "Chi impugna questo scudo ottiene un bonus di +1 alla CA. Ha 4 cariche: quando viene colpito da un attacco in mischia, può usare la reazione per spendere 1 carica e spingere l'attaccante fino a 4,5 m. Recupera 1d4 cariche ogni giorno all'alba."
     },
     "tags": [],
     "data": {
@@ -1418,12 +1814,18 @@
     "label": {
       "en": "Resistant Armor",
       "fr": "Armure résistante",
-      "es": "Armadura resistente"
+      "es": "Armadura resistente",
+      "de": "Widerstandsfähige Rüstung",
+      "pt": "Armadura Resistente",
+      "it": "Armatura Resistente"
     },
     "description": {
       "en": "While wearing this armor, a creature has resistance to one damage type chosen when you infuse it: acid, cold, fire, force, lightning, necrotic, poison, psychic, radiant or thunder.",
       "fr": "Une créature qui porte cette armure a la résistance à un type de dégâts choisi lors de l'infusion : acide, froid, feu, force, foudre, nécrotique, poison, psychique, radiant ou tonnerre.",
-      "es": "Mientras lleve esta armadura, una criatura tiene resistencia a un tipo de daño elegido al infundirla: ácido, frío, fuego, fuerza, relámpago, necrótico, veneno, psíquico, radiante o trueno."
+      "es": "Mientras lleve esta armadura, una criatura tiene resistencia a un tipo de daño elegido al infundirla: ácido, frío, fuego, fuerza, relámpago, necrótico, veneno, psíquico, radiante o trueno.",
+      "de": "Wer diese Rüstung trägt, hat Resistenz gegen eine Schadensart, die du beim Infundieren wählst: Säure, Kälte, Feuer, Energie, Blitz, nekrotisch, Gift, psychisch, gleißend oder Schall.",
+      "pt": "Enquanto veste esta armadura, a criatura tem resistência a um tipo de dano escolhido quando você a infunde: ácido, frio, fogo, energia, elétrico, necrótico, veneno, psíquico, radiante ou trovejante.",
+      "it": "Chi indossa questa armatura ha resistenza a un tipo di danno scelto quando la infondi: acido, freddo, fuoco, forza, fulmine, necrotici, veleno, psichici, radiosi o tuono."
     },
     "tags": [],
     "data": {
@@ -1439,12 +1841,18 @@
     "label": {
       "en": "Spell-Refueling Ring",
       "fr": "Anneau de recharge de sorts",
-      "es": "Anillo recargador de conjuros"
+      "es": "Anillo recargador de conjuros",
+      "de": "Ring der Zauberauffrischung",
+      "pt": "Anel de Recarga de Magia",
+      "it": "Anello Ricarica Incantesimi"
     },
     "description": {
       "en": "While wearing this ring, a creature can recover one expended spell slot of 3rd level or lower as an action. Once used, the ring can't be used again until the next dawn.",
       "fr": "Une créature qui porte cet anneau peut récupérer, par une action, un emplacement de sort dépensé de niveau 3 ou inférieur. Une fois utilisé, l'anneau ne peut plus servir avant l'aube suivante.",
-      "es": "Mientras lleve este anillo, una criatura puede recuperar como acción un espacio de conjuro gastado de nivel 3 o inferior. Una vez usado, no puede volver a usarse hasta el siguiente amanecer."
+      "es": "Mientras lleve este anillo, una criatura puede recuperar como acción un espacio de conjuro gastado de nivel 3 o inferior. Una vez usado, no puede volver a usarse hasta el siguiente amanecer.",
+      "de": "Wer diesen Ring trägt, kann als Aktion einen verbrauchten Zauberplatz bis zum 3. Grad zurückerhalten. Danach kann der Ring erst nach dem nächsten Sonnenaufgang erneut verwendet werden.",
+      "pt": "Enquanto usa este anel, a criatura pode recuperar com uma ação um espaço de magia gasto de 3º nível ou inferior. Depois de usado, o anel só pode ser usado de novo no próximo amanhecer.",
+      "it": "Chi indossa questo anello può recuperare con un'azione uno slot incantesimo speso di 3° livello o inferiore. Dopo l'uso, l'anello non può essere riutilizzato fino all'alba successiva."
     },
     "tags": [],
     "data": {
@@ -1460,12 +1868,18 @@
     "label": {
       "en": "Armor of Magical Strength",
       "fr": "Armure de force magique",
-      "es": "Armadura de fuerza mágica"
+      "es": "Armadura de fuerza mágica",
+      "de": "Rüstung der magischen Stärke",
+      "pt": "Armadura da Força Mágica",
+      "it": "Armatura della Forza Magica"
     },
     "description": {
       "en": "This armor has 6 charges. The wearer can expend charges to add its Intelligence modifier to Strength checks and saving throws, or as a reaction to avoid being knocked prone. It regains 1d6 charges daily at dawn.",
       "fr": "Cette armure a 6 charges. Son porteur peut en dépenser pour ajouter son modificateur d'Intelligence à ses tests et jets de sauvegarde de Force, ou par une réaction pour éviter d'être jeté à terre. Elle récupère 1d6 charges chaque jour à l'aube.",
-      "es": "Esta armadura tiene 6 cargas. Su portador puede gastarlas para sumar su modificador de Inteligencia a pruebas y tiradas de salvación de Fuerza, o como reacción para evitar ser derribado. Recupera 1d6 cargas cada día al amanecer."
+      "es": "Esta armadura tiene 6 cargas. Su portador puede gastarlas para sumar su modificador de Inteligencia a pruebas y tiradas de salvación de Fuerza, o como reacción para evitar ser derribado. Recupera 1d6 cargas cada día al amanecer.",
+      "de": "Diese Rüstung hat 6 Ladungen. Ihr Träger kann Ladungen ausgeben, um seinen Intelligenzmodifikator zu Stärke- und Stärkerettungswürfen zu addieren oder um als Reaktion nicht umgestoßen zu werden. Sie erhält täglich bei Sonnenaufgang 1W6 Ladungen zurück.",
+      "pt": "Esta armadura tem 6 cargas. O usuário pode gastar cargas para somar seu modificador de Inteligência a testes e testes de resistência de Força, ou, com uma reação, para evitar ser derrubado. Recupera 1d6 cargas por dia ao amanhecer.",
+      "it": "Quest'armatura ha 6 cariche. Chi la indossa può spenderle per aggiungere il proprio modificatore di Intelligenza a prove e tiri salvezza di Forza, o come reazione per evitare di cadere prono. Recupera 1d6 cariche ogni giorno all'alba."
     },
     "tags": [],
     "data": {
@@ -1481,12 +1895,18 @@
     "label": {
       "en": "Helm of Awareness",
       "fr": "Heaume de vigilance",
-      "es": "Yelmo de alerta"
+      "es": "Yelmo de alerta",
+      "de": "Helm der Wachsamkeit",
+      "pt": "Elmo da Vigilância",
+      "it": "Elmo della Consapevolezza"
     },
     "description": {
       "en": "While wearing this helmet, a creature has advantage on initiative rolls and can't be surprised, provided it isn't incapacitated.",
       "fr": "Une créature qui porte ce heaume a l'avantage aux jets d'initiative et ne peut pas être surprise, tant qu'elle n'est pas neutralisée.",
-      "es": "Mientras lleve este yelmo, una criatura tiene ventaja en las tiradas de iniciativa y no puede ser sorprendida, siempre que no esté incapacitada."
+      "es": "Mientras lleve este yelmo, una criatura tiene ventaja en las tiradas de iniciativa y no puede ser sorprendida, siempre que no esté incapacitada.",
+      "de": "Wer diesen Helm trägt, hat Vorteil bei Initiativewürfen und kann nicht überrascht werden, solange er nicht kampfunfähig ist.",
+      "pt": "Enquanto usa este elmo, a criatura tem vantagem em rolagens de iniciativa e não pode ser surpreendida, desde que não esteja incapacitada.",
+      "it": "Chi indossa questo elmo ha vantaggio ai tiri di iniziativa e non può essere sorpreso, purché non sia incapacitato."
     },
     "tags": [],
     "data": {
@@ -1502,12 +1922,18 @@
     "label": {
       "en": "Arcane Propulsion Armor",
       "fr": "Armure à propulsion arcanique",
-      "es": "Armadura de propulsión arcana"
+      "es": "Armadura de propulsión arcana",
+      "de": "Rüstung mit arkanem Antrieb",
+      "pt": "Armadura de Propulsão Arcana",
+      "it": "Armatura a Propulsione Arcana"
     },
     "description": {
       "en": "The wearer's walking speed increases by 5 feet. The armor's gauntlets are magic melee weapons dealing 1d8 force damage, with a thrown range of 20/60 feet, and they return after being thrown. The armor can't be removed against the wearer's will and replaces missing limbs.",
       "fr": "La vitesse de marche du porteur augmente de 1,50 m. Les gantelets de l'armure sont des armes de corps à corps magiques infligeant 1d8 dégâts de force, lançables à 6/18 m, qui reviennent après avoir été lancées. L'armure ne peut pas être retirée contre la volonté de son porteur et remplace les membres manquants.",
-      "es": "La velocidad caminando del portador aumenta en 5 pies. Los guanteletes de la armadura son armas cuerpo a cuerpo mágicas que infligen 1d8 de daño de fuerza, arrojadizas a 20/60 pies, y regresan tras lanzarse. La armadura no puede quitarse contra la voluntad del portador y sustituye extremidades perdidas."
+      "es": "La velocidad caminando del portador aumenta en 5 pies. Los guanteletes de la armadura son armas cuerpo a cuerpo mágicas que infligen 1d8 de daño de fuerza, arrojadizas a 20/60 pies, y regresan tras lanzarse. La armadura no puede quitarse contra la voluntad del portador y sustituye extremidades perdidas.",
+      "de": "Die Bewegungsrate zu Fuß des Trägers steigt um 1,5 m. Die Panzerhandschuhe sind magische Nahkampfwaffen, die 1W8 Energieschaden verursachen, eine Wurfreichweite von 6/18 m haben und nach dem Wurf zurückkehren. Die Rüstung kann dem Träger nicht gegen seinen Willen abgenommen werden und ersetzt fehlende Gliedmaßen.",
+      "pt": "O deslocamento de caminhada do usuário aumenta em 1,5 m. As manoplas da armadura são armas mágicas corpo a corpo que causam 1d8 de dano de energia, com alcance de arremesso de 6/18 m, e voltam depois de arremessadas. A armadura não pode ser removida contra a vontade do usuário e substitui membros perdidos.",
+      "it": "La velocità di camminata di chi la indossa aumenta di 1,5 m. I guanti dell'armatura sono armi magiche da mischia che infliggono 1d8 danni da forza, con gittata da lancio di 6/18 m, e tornano dopo il lancio. L'armatura non può essere rimossa contro la volontà di chi la indossa e sostituisce gli arti mancanti."
     },
     "tags": [],
     "data": {
@@ -1523,7 +1949,10 @@
     "label": {
       "en": "Aberrations",
       "fr": "Aberrations",
-      "es": "Aberraciones"
+      "es": "Aberraciones",
+      "de": "Aberrationen",
+      "pt": "Aberrações",
+      "it": "Aberrazioni"
     },
     "tags": [],
     "data": {},
@@ -1536,7 +1965,10 @@
     "label": {
       "en": "Beasts",
       "fr": "Bêtes",
-      "es": "Bestias"
+      "es": "Bestias",
+      "de": "Tiere",
+      "pt": "Feras",
+      "it": "Bestie"
     },
     "tags": [],
     "data": {},
@@ -1549,7 +1981,10 @@
     "label": {
       "en": "Celestials",
       "fr": "Célestes",
-      "es": "Celestiales"
+      "es": "Celestiales",
+      "de": "Celestische",
+      "pt": "Celestiais",
+      "it": "Celestiali"
     },
     "tags": [],
     "data": {},
@@ -1562,7 +1997,10 @@
     "label": {
       "en": "Constructs",
       "fr": "Créatures artificielles",
-      "es": "Constructos"
+      "es": "Constructos",
+      "de": "Konstrukte",
+      "pt": "Constructos",
+      "it": "Costrutti"
     },
     "tags": [],
     "data": {},
@@ -1575,7 +2013,10 @@
     "label": {
       "en": "Dragons",
       "fr": "Dragons",
-      "es": "Dragones"
+      "es": "Dragones",
+      "de": "Drachen",
+      "pt": "Dragões",
+      "it": "Draghi"
     },
     "tags": [],
     "data": {},
@@ -1588,7 +2029,10 @@
     "label": {
       "en": "Elementals",
       "fr": "Élémentaires",
-      "es": "Elementales"
+      "es": "Elementales",
+      "de": "Elementare",
+      "pt": "Elementais",
+      "it": "Elementali"
     },
     "tags": [],
     "data": {},
@@ -1601,7 +2045,10 @@
     "label": {
       "en": "Fey",
       "fr": "Fées",
-      "es": "Feéricos"
+      "es": "Feéricos",
+      "de": "Feenwesen",
+      "pt": "Fadas",
+      "it": "Folletti"
     },
     "tags": [],
     "data": {},
@@ -1614,7 +2061,10 @@
     "label": {
       "en": "Fiends",
       "fr": "Fiélons",
-      "es": "Infernales"
+      "es": "Infernales",
+      "de": "Unholde",
+      "pt": "Ínferos",
+      "it": "Immondi"
     },
     "tags": [],
     "data": {},
@@ -1627,7 +2077,10 @@
     "label": {
       "en": "Giants",
       "fr": "Géants",
-      "es": "Gigantes"
+      "es": "Gigantes",
+      "de": "Riesen",
+      "pt": "Gigantes",
+      "it": "Giganti"
     },
     "tags": [],
     "data": {},
@@ -1640,7 +2093,10 @@
     "label": {
       "en": "Monstrosities",
       "fr": "Créatures monstrueuses",
-      "es": "Monstruosidades"
+      "es": "Monstruosidades",
+      "de": "Monstrositäten",
+      "pt": "Monstruosidades",
+      "it": "Mostruosità"
     },
     "tags": [],
     "data": {},
@@ -1653,7 +2109,10 @@
     "label": {
       "en": "Oozes",
       "fr": "Vases",
-      "es": "Cienos"
+      "es": "Cienos",
+      "de": "Schlicke",
+      "pt": "Limos",
+      "it": "Melme"
     },
     "tags": [],
     "data": {},
@@ -1666,7 +2125,10 @@
     "label": {
       "en": "Plants",
       "fr": "Plantes",
-      "es": "Plantas"
+      "es": "Plantas",
+      "de": "Pflanzen",
+      "pt": "Plantas",
+      "it": "Vegetali"
     },
     "tags": [],
     "data": {},
@@ -1679,7 +2141,10 @@
     "label": {
       "en": "Undead",
       "fr": "Morts-vivants",
-      "es": "Muertos vivientes"
+      "es": "Muertos vivientes",
+      "de": "Untote",
+      "pt": "Mortos-vivos",
+      "it": "Non morti"
     },
     "tags": [],
     "data": {},
@@ -1692,7 +2157,10 @@
     "label": {
       "en": "Two humanoid races",
       "fr": "Deux races d'humanoïdes",
-      "es": "Dos razas de humanoides"
+      "es": "Dos razas de humanoides",
+      "de": "Zwei humanoide Völker",
+      "pt": "Duas raças humanoides",
+      "it": "Due razze umanoidi"
     },
     "tags": [],
     "data": {},
@@ -1705,7 +2173,10 @@
     "label": {
       "en": "Arctic",
       "fr": "Arctique",
-      "es": "Ártico"
+      "es": "Ártico",
+      "de": "Arktis",
+      "pt": "Ártico",
+      "it": "Artico"
     },
     "tags": [],
     "data": {},
@@ -1718,7 +2189,10 @@
     "label": {
       "en": "Coast",
       "fr": "Côte",
-      "es": "Costa"
+      "es": "Costa",
+      "de": "Küste",
+      "pt": "Costa",
+      "it": "Costa"
     },
     "tags": [],
     "data": {},
@@ -1731,7 +2205,10 @@
     "label": {
       "en": "Desert",
       "fr": "Désert",
-      "es": "Desierto"
+      "es": "Desierto",
+      "de": "Wüste",
+      "pt": "Deserto",
+      "it": "Deserto"
     },
     "tags": [],
     "data": {},
@@ -1744,7 +2221,10 @@
     "label": {
       "en": "Forest",
       "fr": "Forêt",
-      "es": "Bosque"
+      "es": "Bosque",
+      "de": "Wald",
+      "pt": "Floresta",
+      "it": "Foresta"
     },
     "tags": [],
     "data": {},
@@ -1757,7 +2237,10 @@
     "label": {
       "en": "Grassland",
       "fr": "Plaine",
-      "es": "Pradera"
+      "es": "Pradera",
+      "de": "Grasland",
+      "pt": "Pradaria",
+      "it": "Prateria"
     },
     "tags": [],
     "data": {},
@@ -1770,7 +2253,10 @@
     "label": {
       "en": "Mountain",
       "fr": "Montagne",
-      "es": "Montaña"
+      "es": "Montaña",
+      "de": "Gebirge",
+      "pt": "Montanha",
+      "it": "Montagna"
     },
     "tags": [],
     "data": {},
@@ -1783,7 +2269,10 @@
     "label": {
       "en": "Swamp",
       "fr": "Marais",
-      "es": "Pantano"
+      "es": "Pantano",
+      "de": "Sumpf",
+      "pt": "Pântano",
+      "it": "Palude"
     },
     "tags": [],
     "data": {},
@@ -1796,7 +2285,10 @@
     "label": {
       "en": "Underdark",
       "fr": "Outreterre",
-      "es": "Infraoscuridad"
+      "es": "Infraoscuridad",
+      "de": "Unterreich",
+      "pt": "Subterrâneo",
+      "it": "Sottosuolo"
     },
     "tags": [],
     "data": {},

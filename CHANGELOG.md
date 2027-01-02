@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- German, Brazilian Portuguese (`pt`) and Italian: interface, public site (landing page slugs, titles, descriptions, `hreflang`, `llms.txt`), Keycloak login pages and e-mails, OTP e-mails, D&D 5e (2014) ruleset texts (seed version 40) and Storybook. The three languages are offered in the language selectors and saved as the account language; older release notes are shown in English, and Codex content stays in French, English and Spanish (FR-profile-language-preference)
+- Parity test of the messages of every supported locale (keys, ICU arguments, tags) and completeness test of the ruleset labels
+
+### Fixed
+- Missing background texts in the English and Spanish messages
+- The Keycloak login pages now declare the language they are displayed in (`lang` attribute)
+
 ## [2.12.2] - 15-12-2026
 
 ### Fixed

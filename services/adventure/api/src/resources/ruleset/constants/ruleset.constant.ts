@@ -1,3 +1,5 @@
+import type { SupportedLocale } from '@/common/constants/locale.constant';
+
 /** @see FR-ruleset-character-builder */
 
 export const RULESET_STATUSES = ['draft', 'published', 'archived'] as const;
@@ -62,9 +64,7 @@ export type EffectOp = (typeof EFFECT_OPS)[number];
 export const GRANT_KINDS = ['choose', 'give'] as const;
 export type GrantKind = (typeof GRANT_KINDS)[number];
 
-/** Locales supported by Chariot (aligned with the web client i18n config). */
-export const SUPPORTED_LOCALES = ['fr', 'en', 'es'] as const;
-export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
+/** Locale every ruleset label must have. */
 export const REQUIRED_LOCALE: SupportedLocale = 'en';
 
 /** Kebab-case identifier: ruleset key, entry type, entry key, step/field ids. */

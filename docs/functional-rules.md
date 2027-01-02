@@ -207,7 +207,7 @@ When adding a rule:
 - The list counts as loaded only once both the players page and the player-space NPCs (unlinked NPCs without group + NPCs linked to those players) are loaded. This loaded mark is persisted with the cached list.
 - If the NPC load fails or is aborted (navigation, page reload, network loss), the already loaded players stay displayed (no list error state, no blank sidebar), the list stays marked not loaded, and no cooldown or persisted cache may block a new attempt.
 - A list not marked loaded is reloaded on the next page arrival (route change or app reload); it never stays frozen until the cache is cleared.
-- Accessibility: the skeleton is a `role="status"` region with `aria-busy="true"` and a translated `sr-only` label (en, es, fr); shapes are `aria-hidden`, not focusable, pulse disabled under `prefers-reduced-motion`. The button has a translated `aria-label`.
+- Accessibility: the skeleton is a `role="status"` region with `aria-busy="true"` and a translated `sr-only` label (every supported locale); shapes are `aria-hidden`, not focusable, pulse disabled under `prefers-reduced-motion`. The button has a translated `aria-label`.
 
 **Prohibitions**:
 
@@ -548,7 +548,7 @@ When adding a rule:
 - Character without group doesn't display group label
 - Loading state displays spinner
 - Error state displays error message
-- Translations are applied correctly for all three locales
+- Translations are applied correctly for every supported locale
 - Focus indicators are visible and meet WCAG standards
 
 **References**:
@@ -558,7 +558,7 @@ When adding a rule:
 - `services/web/client/src/app/[locale]/characters/[idCharacters]/page.tsx` - Standalone route
 - `services/web/client/src/app/[locale]/campaigns/[idCampaign]/groups/[idGroup]/characters/[idCharacter]/page.tsx` - Campaign route
 - `services/web/client/src/types/character.ts` - TypeScript types
-- `services/web/client/messages/{en|es|fr}.json` - Internationalization files
+- `services/web/client/messages/{locale}.json` - Internationalization files
 
 ### Edit / Save Lifecycle
 
@@ -602,7 +602,7 @@ When adding a rule:
 **References**:
 
 - `services/web/client/src/components/character/tabContents/shared/AbilitiesSection.tsx`
-- `services/web/client/messages/{fr|en|es}.json` (`characterDetail.battle.abilityCounterShort`, `abilityUseAria`)
+- `services/web/client/messages/{locale}.json` (`characterDetail.battle.abilityCounterShort`, `abilityUseAria`)
 
 ### Character Action Dual Range Input (formerly FR-character-action-dual-range)
 
@@ -960,7 +960,7 @@ When adding a rule:
 - `services/web/client/src/hooks/usePasswordForm.ts` - Frontend password change hook
 - `services/web/client/src/types/user.ts` - PasswordChangeDto type
 - `services/web/client/src/services/UserService.ts` - API client method
-- `services/web/client/messages/{en|fr|es}.json` - Internationalization
+- `services/web/client/messages/{locale}.json` - Internationalization
 
 ---
 
@@ -1077,7 +1077,7 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 **Internationalization (i18n)**:
 
 - Translation namespace: `ProfilePage.editProfile`
-- Required keys in `messages/{en|fr|es}.json`:
+- Required keys in `messages/{locale}.json`:
   - `editProfile.successMessage`: "Profile updated successfully"
   - `editProfile.errorMessage`: "Failed to update profile"
   - `editProfile.networkError`: "Network error. Please try again."
@@ -1138,7 +1138,7 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - `services/web/client/src/hooks/useProfileForm.ts` - Profile form hook
 - `services/web/client/src/services/UserService.ts` - updateCurrentUser method
 - `services/web/client/src/types/user.ts` - UpdateUserDto type
-- `services/web/client/messages/{en|fr|es}.json` - i18n translations
+- `services/web/client/messages/{locale}.json` - i18n translations
 
 ---
 
@@ -1880,14 +1880,14 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - Pinch-to-zoom MUST stay available (no `maximum-scale` / `user-scalable=no` in the viewport)
 - Pull to refresh: on a touch device, pulling down the main content while it is scrolled to the top reloads the page, with a visual cue that follows the finger and a threshold before release; below the threshold, releasing does nothing
   - It is disabled while a character form is in edit mode, while a dialog, sheet or menu is open, and inside the sidebar
-- A select opened by a tap MUST NOT pick the option under the finger at the end of that same tap: the list opens below its field (`popper`) on touch devices
+- A select opened by a tap MUST NOT pick the option under the finger at the end of that same tap: the list opens below its field (`popper`) on touch devices, and on every device inside a dialog
 
 ### Shared visual conventions (#1709)
 
 - The app font is Inter Tight on every page of the web client, portalled content (dialogs, menus, tooltips) and the Storybook catalog included
 - Every theme color used by a class, the violet `purple` included, MUST work with opacity and state variants (`bg-purple/25`, `focus-visible:ring-purple/40`)
 - An invalid field (text, number, select, textarea) shows a visible error border, in addition to its error message
-- Every visible text and accessible name is translated (fr, en, es), calculator buttons and inputs included
+- Every visible text and accessible name is translated (every supported locale), calculator buttons and inputs included
 - Dialogs use the default dialog background, and `DialogFooter` keeps its own layout: the button order is the same in every dialog
 - Every confirmation dialog is one shared `ui` component, supporting a trigger or a controlled open state, a loading state that blocks closing, and the Enter behavior of FR-sidebar-context-actions (Confirmation dialogs)
 - Destructive actions use a destructive button type, never a hand-styled red button: the solid `destructive` one, or its quiet form (neutral at rest, red on hover) for a small dismiss cross set inside another control
@@ -1902,11 +1902,11 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - The catalog is a **local-only development tool**: run with `npm run storybook` (in `services/web/client`) or `make storybook`, documented under `docs/development/`
   - It MUST NOT be deployed: no compose service, no Docker image, no deployment job, not in the CI deployment matrix
   - A CI job MAY build it to verify that no story is broken; the output is discarded and never published
-- It resolves the `@/` alias and the app's global styles, and offers a toolbar toggle for the Dark / Light theme and a locale selector (fr default, en, es) backed by the existing `messages/*.json`
+- It resolves the `@/` alias and the app's global styles, and offers a toolbar toggle for the Dark / Light theme and a locale selector (fr default, then the other supported locales) backed by the existing `messages/*.json`
 - Each documented component shows its variants and states (default, hover/focus, disabled, loading, error, long content where relevant) in both themes
 - The accessibility addon audits every story; violations are informative and tracked in a follow-up ticket, not blocking
 - Stories MUST reproduce the patterns of real screens (or render the real app components), not generic examples; a thin preset wrapper of a component is a variant on that component's page
-- Every visible text of a story and of a base component is translated (fr, en, es) and follows the locale selector; story-only texts live in `.storybook/messages/`
+- Every visible text of a story and of a base component is translated (every supported locale) and follows the locale selector; story-only texts live in `.storybook/messages/`
 - In text and numeric fields a placeholder MUST be visibly distinct from a typed value (muted placeholder, strong value color), and the label of an enabled checkbox or switch shows the pointer cursor; on an invalid field only the error message below the control is red, the label keeps its color
 - Every story offers copyable code (imports and demo component) read from the story file itself, never a hand-written copy; interactive controls are shown only when they act on the story
 - A translated introduction page opens the catalog and links each need (action, field, modal, content, layout) to the component to use
@@ -1928,9 +1928,9 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 
 **Tests**:
 
-- Manual: `npm run storybook` and `make storybook` start the catalog locally; both themes and the three locales can be switched; the `@/` alias resolves
+- Manual: `npm run storybook` and `make storybook` start the catalog locally; both themes and every supported locale can be switched; the `@/` alias resolves
 - Manual: every documented component shows its variants and states; the accessibility panel reports per story
-- Unit: placeholder and value use different colors (nominal); a disabled control's label has no pointer cursor (edge); story messages have the same keys in fr, en and es (guard)
+- Unit: placeholder and value use different colors (nominal); a disabled control's label has no pointer cursor (edge); story messages have the same keys in every supported locale (guard)
 - Unit: the shown code of a story contains its imports, demo and own export, not the other stories (nominal); a story without a matching export shows them all (edge); an unknown file keeps the default code (failure); every component linked by the introduction has a story (guard)
 - Unit: an embedded story takes the theme and locale of its docs page (nominal); a story not embedded keeps the toolbar ones (edge); an unreadable parent or unknown value falls back without error (failure)
 - Manual: no Storybook artifact in compose files, Dockerfiles, deployment workflows or the CI deployment matrix
@@ -1944,7 +1944,7 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - Manual (iPhone Safari): focusing a field in the app, the class select and the login page does not zoom; pinch-to-zoom still works; pulling down from the top of a page reloads it; tapping the class select opens the list without picking a class
 - Unit: the sans font token points to the app font variable and `purple` is a theme color (nominal); the Storybook preview provides the font variable (edge); no theme font token points to an undefined variable for sans (guard)
 - Unit: an invalid input, number field, select and textarea carry a border width and the error color (nominal); a valid field shows no error border (guard)
-- Unit: the calculator accessible names come from the translations, with the same keys in fr, en and es (nominal, guard)
+- Unit: the calculator accessible names come from the translations, with the same keys in every supported locale (nominal, guard)
 
 **References**:
 
@@ -2103,7 +2103,7 @@ Keycloak stores every username in lower case. The registration form mirrors it s
 - `services/web/client/src/components/initiativeTracker/InitiativeTrackerRow.tsx` (showLifeStatus flag)
 - `services/web/client/src/components/initiativeTracker/InitiativeTrackerVisibilityDialog.tsx` (FIELD_KEYS)
 - `services/web/client/src/components/initiativeTracker/bulkSelection.ts` (BULK_VISIBILITY_FIELD_KEYS)
-- `services/web/client/messages/{en|fr|es}.json` (visibilityDialog.fields.lifeStatus)
+- `services/web/client/messages/{locale}.json` (visibilityDialog.fields.lifeStatus)
 
 ---
 
@@ -2770,7 +2770,7 @@ Each initiative tracker row carries:
 **Internationalization**:
 
 - Namespace: `ProfilePage`
-- Required keys (en/fr/es):
+- Required keys (every supported locale):
   - `tokenHistory` (section title)
   - `filterPurchases`, `filterExpenses` (filter labels)
   - `filterGroupLabel` (fieldset legend)
@@ -2810,7 +2810,7 @@ Each initiative tracker row carries:
 - `services/web/client/src/lib/tokenHistoryFilters.ts`
 - `services/adventure/api/src/resources/user/user.service.ts`
 - `services/payment/api/src/resources/stripe/stripe.service.ts`
-- `services/web/client/messages/{en,fr,es}.json`
+- `services/web/client/messages/{locale}.json`
 
 ---
 
@@ -2838,7 +2838,7 @@ Each initiative tracker row carries:
 
 ### Newsletter consent
 
-- **Registration**: the Keycloak registration form shows an optional newsletter switch (decision 2026-12-10, #1537: a native checkbox exposed and drawn as a switch, `role="switch"`), **off by default**, never required, with a short translated label (fr/en/es) and a link to the privacy policy when the SSO variable `CHARIOT_PRIVACY_POLICY_URL` is set (the Keycloak theme cannot read the web client's `NEXT_PUBLIC_PRIVACY_POLICY_URL`). The choice travels as the Keycloak user attribute `newsletterOptIn` (absent when unchecked). The hint under the label MUST NOT carry an « Optional » mention (the switch off already says so); it keeps « you can unsubscribe at any time from your profile ». The switch block is aligned with the form fields at every width (the switch lines up with the text inside the inputs), placed right under the last field, not centered above the submit button.
+- **Registration**: the Keycloak registration form shows an optional newsletter switch (decision 2026-12-10, #1537: a native checkbox exposed and drawn as a switch, `role="switch"`), **off by default**, never required, with a short translated label (every supported locale) and a link to the privacy policy when the SSO variable `CHARIOT_PRIVACY_POLICY_URL` is set (the Keycloak theme cannot read the web client's `NEXT_PUBLIC_PRIVACY_POLICY_URL`). The choice travels as the Keycloak user attribute `newsletterOptIn` (absent when unchecked). The hint under the label MUST NOT carry an « Optional » mention (the switch off already says so); it keeps « you can unsubscribe at any time from your profile ». The switch block is aligned with the form fields at every width (the switch lines up with the text inside the inputs), placed right under the last field, not centered above the submit button.
 - **Storage**: consent is stored on the Mongo `User` as `newsletterOptIn` (boolean, default `false`) and `newsletterConsentAt` (date of the last change, `null` if never opted in). It is recorded server-side from the registration choice (the API copies the Keycloak attribute when it creates the Mongo user on first connection), not by the client alone. Existing users read as `false` with no date (schema default, no migration script); they are never opted in implicitly.
 - **Subscribe / unsubscribe from the profile**: the profile **Preferences** card shows a « Receive the newsletter » switch reflecting `newsletterOptIn`, in its own sub-section (« E-mails », divided like the release-notes sub-section) right under the language / units row; it is usable **without entering « Edit profile »**. The profile edit form no longer contains a newsletter checkbox and `PUT /user/me` no longer changes the consent. The switch calls a dedicated endpoint `PUT /user/me/newsletter` (`{ optIn, reasons?, comment? }`). Any change of value updates `newsletterConsentAt` (an unchanged value keeps the date).
   - **Opt in** (off → on): applied immediately, no dialog, success toast.
@@ -2887,7 +2887,7 @@ Each initiative tracker row carries:
 - `services/sso/keycloak/themes/chariot/login/register.ftl` (registration checkbox)
 - `services/web/client/src/lib/gdpr.ts`
 - `services/web/client/src/app/[locale]/profile/page.tsx`
-- `services/web/client/messages/{en,fr,es}.json`
+- `services/web/client/messages/{locale}.json`
 - `docs/design.md` — sections 6.3, 9
 
 ---
@@ -2969,7 +2969,7 @@ Each initiative tracker row carries:
 - `services/web/client/src/components/layout/Sidebar/GroupList.tsx`
 - `services/web/client/src/components/layout/Sidebar/GmSessionPlayersSidebarSection.tsx`
 - `services/web/client/src/lib/buildSessionParticipantsGroup.ts`
-- `services/web/client/messages/{en,fr,es}.json`
+- `services/web/client/messages/{locale}.json`
 
 ---
 
@@ -2987,9 +2987,16 @@ Each initiative tracker row carries:
 
 **Requirements**:
 
+**Supported locales** (reference list for every other rule):
+
+- `fr`, `en` (default), `es`, `de`, `pt` and `it` (decision 2026-12-31, #1631). `pt` is written in Brazilian Portuguese and shown with the Brazilian flag; a regional browser language (`pt-BR`, `de-AT`) resolves to its base language
+- Every supported locale MUST have the same message keys as the others, with the same ICU arguments and rich-text tags; no key may be missing or left empty
+- Adding a locale MUST cover the web client messages, the API validation, the Keycloak realm and theme, the e-mails, the public site and the release notes in the same delivery
+- The language filters of the Codex list the languages of the Codex content (`fr`, `en`, `es`), not the interface locales
+
 **Backend (Adventure API)**:
 
-- User MongoDB schema MUST expose optional `preferredLocale` (`fr` | `en` | `es`)
+- User MongoDB schema MUST expose optional `preferredLocale` (one of the supported locales)
 - `GET /user/me` MUST return `preferredLocale` when set
 - `PUT /user/me` MUST accept optional `preferredLocale` and persist it on the user record (Keycloak profile fields remain unchanged)
 - Invalid locale values MUST be rejected with validation error
@@ -3031,8 +3038,8 @@ Each initiative tracker row carries:
 **Internationalization**:
 
 - Namespace: `ProfilePage`
-- Required keys (en/fr/es): `sections.preferences`, `languagePreference`, `languagePreferenceAria`
-- Locale option labels live under `ProfilePage.languages.{fr,en,es}` with flag emoji + translated language name
+- Required keys (every supported locale): `sections.preferences`, `languagePreference`, `languagePreferenceAria`
+- Locale option labels live under `ProfilePage.languages.{locale}` with flag emoji + translated language name
 
 **Prohibitions**:
 
@@ -3043,11 +3050,13 @@ Each initiative tracker row carries:
 **Tests**:
 
 - Unit: path locale replacement helper
+- Unit (guard): every supported locale has the same message keys, ICU arguments and rich-text tags, for the app and the Storybook messages
+- Unit: a regional browser language (`pt-BR`) resolves to its base locale (edge); an unsupported one falls back to the default (failure)
 - Unit: account locale sync redirects when URL locale differs from `preferredLocale`
 - API: `preferredLocale` validation and persistence on `PUT /user/me`
 - Component: locale select renders with label and accessible name
 - Component: all supported locales appear as options
-- E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): choosing English sends `PUT /user/me` `{ preferredLocale: "en" }`, moves to `/en/profile` in English, stores `user-preferred-locale` and survives a reload; a fresh SSO login applies the account locale and lands on the post-auth page under `/en`; the select opens with the keyboard, lists the three locales and closes on Escape; a failing `PUT` shows the error toast and keeps `/fr/profile`
+- E2E (`tools/e2e/scenarios/profil/profil.spec.ts`): choosing English sends `PUT /user/me` `{ preferredLocale: "en" }`, moves to `/en/profile` in English, stores `user-preferred-locale` and survives a reload; a fresh SSO login applies the account locale and lands on the post-auth page under `/en`; the select opens with the keyboard, lists every supported locale and closes on Escape; a failing `PUT` shows the error toast and keeps `/fr/profile`
 
 **References**:
 
@@ -3429,7 +3438,7 @@ Each initiative tracker row carries:
 - Each translation contains a `title` and an array of `highlights` (icon + user-friendly text).
 - Release notes are public text: they are also shown in the public home page « What's new » viewer and date the sitemap `lastmod` of the pages that describe the app (**FR-public-site**), so they MUST stay user-facing and free of internal details.
 - Highlights MUST be written in plain user-facing language, NOT as raw changelog entries.
-- All three supported locales (`fr`, `en`, `es`) MUST be present in every `ReleaseNote`.
+- `fr`, `en` and `es` MUST be present in every `ReleaseNote`. The other supported locales (**FR-profile-language-preference**) MUST be present in every release note published after their introduction (#1631); an older note without them is shown in English.
 - `CURRENT_APP_VERSION` is exported from `src/data/release-notes/index.ts` and must be bumped alongside `package.json` on each release.
 
 **Version Seen Tracking**:
@@ -3495,7 +3504,7 @@ Each initiative tracker row carries:
 - `services/web/client/src/components/ReleaseNotesProvider.tsx`
 - `services/web/client/src/app/[locale]/layout.tsx` (provider mount)
 - `services/web/client/src/app/[locale]/profile/page.tsx` (profile entry point)
-- `services/web/client/src/messages/{fr|en|es}.json` (releaseNotes i18n keys)
+- `services/web/client/src/messages/{locale}.json` (releaseNotes i18n keys)
 
 ### Application Version Display (formerly FR-app-version-display)
 
@@ -4624,6 +4633,24 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - The row badge MUST show a compact generic concentration label (`badgeLabel` / `badgeShort` i18n keys) with the maintained spell name available via tooltip/detail (`badgeDetail`); while a pending check exists, a compact CON-save indicator (e.g. `CON DC {dc}`) with warning styling; activating the badge MUST reopen the save reminder when applicable.
 - Chariot MUST NOT roll dice or enforce save outcomes automatically.
 
+**Linked States (state ↔ source combatant)**:
+
+- A state (standard condition or custom effect instance, FR-tracker-custom-effects) MAY have one **source**: the combatant causing it, the carrier itself included. The source is tracker-only and MUST NOT be persisted on the character sheet.
+- A link is of one of two kinds:
+  - **combatant link** (e.g. grappled by A): the state lasts as long as the source is up;
+  - **concentration link** (e.g. invisible through A's spell): the state also depends on the source's current concentration.
+- Only the GM MAY create or remove a link, while combat is started, except for the **Player answer** below. Linking is optional: states without a source keep their current behavior.
+- **From the carrier**: the form that adds a state to a row applies it to that row only, with an optional "caused by" combatant (every combatant above 0 HP). When the chosen source is concentrating, the form MUST offer to tie the state to that spell, enabled by default; otherwise the option is not shown.
+- **From the spell**: when the GM, or a player for their own character, sets or replaces a concentration, on the tracker or by casting from a character sheet, the client MUST then ask whether the spell gives a state: one state (standard, existing custom effect, or a new one named after the spell by default) and the combatants receiving it. Once a state is chosen, the combatants who already have it from this concentration MUST be checked, the others unchecked; unchecking one takes the state back from them. Any change can be saved, unchecking the last combatant included; when that ends the concentration (last linked state), the question MUST say so before saving. The question can be skipped and is not asked when the spell is only renamed. It MUST stay available from the concentrating row (GM: its States menu; player: a button on their own row).
+- **Player answer**: a player's choice is sent to the GM client, which applies it without confirmation; the player client MUST NOT change states locally. The gateway MUST reject the GM, another character than the player's own and malformed payloads. The GM client MUST ignore an answer whose concentration is no longer current and MUST only apply it to combatants visible to players. Combatants are listed to the player under the name they can already read, and the GM's custom effect catalog is not disclosed: only the effects already given by their current spell are listed. For combatants whose states are hidden from players, the boxes rely on what the player answered since the page was loaded, without disclosing anything. The gateway MUST acknowledge the relay; without acknowledgement (connection lost, rejection, outdated gateway) the player MUST be told and keep their input.
+- The source of a state already on a row can be set or removed from the same menu. Removing it MUST keep the state and the concentration.
+- **Source → states**: every state caused by a combatant MUST be removed from all rows in the same update when that combatant becomes `unconscious` or `dead`, or leaves the tracker. States with a concentration link MUST also be removed when that concentration ends for any reason (cleared, **Lost**, replaced). Renaming the maintained spell MUST keep the links.
+- **States → concentration**: when a state with a concentration link ends for any reason (removed, all states cleared, duration expired, carrier removed from the tracker), the concentration MUST end if it was its last linked state, and MUST continue otherwise. The end of a state with a combatant link MUST NOT affect its source.
+- Re-adding a state already present on a row replaces it, link included; the replaced link MUST be handled as an ended state unless the new entry is linked to the same concentration.
+- Propagation MUST be computed by the GM client only and broadcast in a single battle snapshot; player-originated concentration changes trigger it once received by the GM. Reconnecting or late-joining players MUST converge on the GM snapshot.
+- Every control of the States menu, link controls included, MUST be reachable with the keyboard (`Tab` / `Shift+Tab`).
+- A linked state badge MUST expose its source (and the spell for a concentration link) in its help (text, not color alone). In the player view, the source MUST be stripped from the snapshot when its row or name is hidden from players, and the spell when its concentration is hidden; the state itself keeps its own visibility.
+
 **Synchronization**:
 
 - Concentration changes MUST propagate through the existing battle snapshot WebSocket flow (`session:battle-state-updated`).
@@ -4641,12 +4668,22 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Nominal: set/replace/clear concentration on GM row; player sets own row during started combat.
 - Edge: auto-clear on unconscious/dead; hidden concentration stripped from player snapshot.
 - Edge: HP decrease with active concentration creates pending check with correct DC.
+- Linked states — nominal: ending the concentration removes its linked states on every target; removing the last linked state ends the concentration.
+- Linked states — edge: removing one of several linked states keeps the concentration; replacing the spell removes the previous links, renaming keeps them; removing the caster or a target from the tracker, an expired duration and an unconscious caster all propagate.
+- Linked states — edge: a player reconnecting after the concentration ended receives neither the concentration nor its linked states.
+- Linked states — nominal: a state caused by A is removed when A drops to 0 HP or leaves the tracker; the question asked after a concentration spell applies a state to several combatants at once.
+- Linked states — edge: removing a state with a combatant link leaves its source (and its concentration) untouched; such a state survives the end of its source's concentration.
+- Linked states — guard: unlinked states are never removed by a concentration ending; link details of a hidden caster are absent from the player snapshot; a player can only create one through the question asked after their own spell.
+- Linked states — player: nominal, the answer is applied by the GM client; edge, an answer about a replaced concentration is ignored; guard, hidden combatants and other characters are refused.
 - Failure: player cannot update another character's concentration; gateway rejects invalid payload.
 
 **References**:
 
 - `services/web/client/src/store/slices/sessionSlice.ts`
 - `services/web/client/src/components/initiativeTracker/`
+- `services/web/client/src/components/initiativeTracker/stateLinks.ts`
+- `services/web/client/src/components/initiativeTracker/ConcentrationStatesDialog.tsx`
+- `services/web/client/src/components/initiativeTracker/concentrationStates.ts`
 - `services/web/client/src/lib/sessionConcentrationBridge.ts`
 - `services/web/client/src/hooks/useSessionBattleSync.ts`
 - `services/session/api/src/resources/session/session.gateway.ts`
@@ -4704,7 +4741,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - `services/web/client/src/components/character/tabContents/magic/CodexSpellSearchDialog.tsx`
 - `services/web/client/src/components/character/MonsterCodexDialog.tsx`
 - `services/web/client/src/hooks/useCodexHealth.ts`
-- `services/web/client/messages/{en,fr,es}.json`
+- `services/web/client/messages/{locale}.json`
 
 ---
 
@@ -6125,7 +6162,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - The error message MUST be announced to assistive technologies (`role="alert"`).
 - Once the preselection is loaded, focus MUST land on a meaningful control (confirm action or preview), with visible focus.
 - Loading state MUST be perceivable (not color-only).
-- All new copy MUST be i18n (fr, en, es).
+- All new copy MUST be i18n (every supported locale).
 
 **Prohibitions**:
 
@@ -6339,7 +6376,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
   - When two paired lists differ in length, the shorter one ends earlier inside its band; this is the accepted trade-off of pairing lists. Past the max height both lists end at the same height.
 - **Compact cards**: label/value lists start on the label line (e.g. `Résistances : feu, froid`, wrapping under it only when the line is full), and bands are balanced so that cards need little extra stretching.
 - **Fill**: grid children never use `h-fit`. Statistics, Saving throws, Death saves and Affinities spread their content over the card height (same techniques as the General tab: `flex-1 content-evenly` for value grids, `justify-between` for stacks).
-- **Affinities empty state**: when resistances, vulnerabilities and immunities are all empty, the card shows an explicit "none" line instead of a bare heading (i18n `characterDetail.battle.noAffinities`, en/fr/es).
+- **Affinities empty state**: when resistances, vulnerabilities and immunities are all empty, the card shows an explicit "none" line instead of a bare heading (i18n `characterDetail.battle.noAffinities`, every supported locale).
 - **Edit mode**: same cards, same order, same zones as read mode. Action and ability editors stay full width; edit tiles holding form controls never go below half width at `sm`.
 - **FR-character-detail-view** still applies: empty action sections keep their heading in read mode (rendered as a compact full-width header card, no placeholder items).
 - **Single render per card**, `min-w-0` on every grid child, long values wrap (FR-frontend-design §6.4).
@@ -6536,7 +6573,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
   - `< sm`: every card full width.
 - **Appearance card** (read mode): the six fields (eyes, age, skin, height, weight, hair) are label/value stacked fact cells (FR-character-statistics-card, decision 2026-11-13: line between rows, no background), small muted uppercase label with its icon, value below. Cells follow the card width (container queries): 2 columns in a narrow card, 3 from `@sm`, all 6 on one row from `@3xl`. The card is alone on its band, so its height is its content (no stretch, no blank area). Long values wrap (`wrap-break-word`), are never truncated and never overflow. Height and weight follow FR-preferred-measurement-unit / FR-distance-unit-conversion (secondary unit kept). The size category next to the height shows its full localized name (e.g. "Moyenne") instead of an abbreviation in a raw tooltip. An empty value shows a muted dash (`—`) with an accessible "not specified" name.
 - **Appearance description** (read mode): below the cells, a sub-section with a small uppercase muted heading `h3` (« Description », `history-description-heading`), then the free text over the full card width, with the same bounded / empty-state behavior as the text cards.
-- **Text cards** (read mode): free text with `whitespace-pre-wrap wrap-break-word`; long text is **bounded** (`BENTO_BOUNDED_LIST_CLASS`: max height + inner scroll, focusable, labelled by the card heading); an empty value shows a muted empty-state line (i18n `characterDetail.history.notSpecified`, en/fr/es) instead of a blank card.
+- **Text cards** (read mode): free text with `whitespace-pre-wrap wrap-break-word`; long text is **bounded** (`BENTO_BOUNDED_LIST_CLASS`: max height + inner scroll, focusable, labelled by the card heading); an empty value shows a muted empty-state line (i18n `characterDetail.history.notSpecified`, every supported locale) instead of a blank card.
 - **Edit mode**: same cards, same order, same zones as read mode so the tab does not reshuffle when toggling edit.
   - Appearance: six single-line inputs (eyes, skin, hair text; age, height, weight number, height/weight in the preferred unit) with their visible label and icon, laid out in 2 columns in a narrow card and 3 from `@sm`; validation errors stay under their input (FR-form-field-validation).
   - Appearance description: a textarea under the appearance inputs, full card width, with a **visible** label styled like the read-mode sub-heading (minimum height kept).
@@ -6679,7 +6716,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 
 **Accessibility (FR-frontend-design)**:
 
-- The skeleton container is a `role="status"` region with `aria-busy="true"` and a translated `sr-only` label (en, es, fr) announcing that the sheet is loading.
+- The skeleton container is a `role="status"` region with `aria-busy="true"` and a translated `sr-only` label (every supported locale) announcing that the sheet is loading.
 - All placeholder shapes are `aria-hidden`; the skeleton contains no focusable element (fake tabs and buttons are not buttons).
 - Placeholder contrast stays visible on every surface level of the dark theme.
 
@@ -6832,7 +6869,7 @@ Complements **FR-ruleset-character-builder** (which owns rulesets and the builde
 - Each option shows a concise paragraph (1-2 sentences) under its title, explaining what it does:
   - Campaign: become Game Master, create a universe, invite players, prepare sessions.
   - Character: create a hero in the Player space, alone or to join a campaign.
-- Texts are i18n keys (fr/en) under `welcome.<option>.description`.
+- Texts are i18n keys (every supported locale) under `welcome.<option>.description`.
 - Query `?join={code}` (legacy session link) keeps opening the join flow; if the user has no Player-space character, the join dialog shows the existing « at least one character required » guidance with a link to character creation.
 
 **Player space fallback content**:
@@ -7091,7 +7128,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 
 **Requirements**:
 
-- **Source of truth**: Keycloak `emailVerified` (`verified` / `unverified`). The Keycloak `VERIFY_EMAIL` required action is enabled and applied to new registrations; verification is by link sent by e-mail (themed fr/en/es, reusing the realm SMTP configuration).
+- **Source of truth**: Keycloak `emailVerified` (`verified` / `unverified`). The Keycloak `VERIFY_EMAIL` required action is enabled and applied to new registrations; verification is by link sent by e-mail (themed in every supported locale, reusing the realm SMTP configuration).
 - **New accounts (two-step registration in the SSO)**: registration is a two-step form in the Keycloak theme. Step 1 is the registration form; step 2 is the Keycloak verification screen: under its title, a single text level states to which address the link was sent and that opening it gives access to Chariot, then one muted hint (spam folder), a centered « Resend e-mail » button, and « Wrong address? Back to sign in ». « Back to sign in » always lands on the sign-in screen: it first ends any session opened meanwhile (for example by validating the link in another tab), so it never signs the user in directly. Each screen shows its position (« Step 1 of 2 », « Step 2 of 2 »). The verification e-mail is sent on submitting step 1. Keycloak issues no token before the link is used, so a new account never reaches the application unverified. Technically, the `VERIFY_EMAIL` required action is enabled and set as a default action for new accounts, while the realm-wide « verify e-mail » login check stays off so existing accounts are not caught by the SSO screen. The password stays on step 1 (Keycloak 26.8 would otherwise move it after the verification: the registration Password Validation execution keeps `always_set_password_on_register_form=true`). Resending from step 2 follows Keycloak's own cooldown. When the link is opened in another browser or after the registration session expired, the validation goes through without an intermediate page (see « Link landing »).
 - **Existing accounts (migration)**: a one-off migration sets every existing account to `unverified` (no address is trusted because it was already stored). No e-mail is sent by the migration itself.
 - **Existing users on next login**: they get the blocking account gate (shared with the name step, see FR-user-profile-keycloak) with a validation step that explains why validation is required (security and communication) without presenting it as a change, shows the address, offers « Send me the validation e-mail » (as long as no mail was sent) then « Resend the e-mail », and offers to correct the address if wrong. Logout stays available.
@@ -7099,7 +7136,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - **Gate release**: once the link is confirmed, the gate closes without manual reload (the client re-checks the verification status from the API, not from a possibly stale token; refresh of the token as needed) and the post-authentication navigation resumes.
 - **Address change**: changing the e-mail through `PUT /users/me` resets the status to `unverified`, sends a new verification e-mail and re-enables the gate. Duplicate e-mails remain rejected.
 - **API**: `GET /users/me` exposes the account status (`emailVerified`). The Adventure API MUST refuse protected resources for an authenticated user whose e-mail is unverified (403 with an explicit code), except the endpoints needed by the gate (read/update own profile, resend verification, logout); the client gate is never the only protection. Internal/service accounts are excluded.
-- **Accessibility**: waiting screen and gate step have a clear heading, a live region for send/resend/cooldown feedback, keyboard-operable actions, and are translated fr/en/es.
+- **Accessibility**: waiting screen and gate step have a clear heading, a live region for send/resend/cooldown feedback, keyboard-operable actions, and are translated in every supported locale.
 - **In-app e-mail step (existing accounts)**: the « E-mail » step of the account gate serves accounts that reach the application unverified (migrated accounts, address changed through `PUT /users/me`). Its text states that validation is required for every account (never « now » or « from now on ») and that access stays locked until it is done. When a mail has already been sent, the step says so and the resend cooldown is computed from the API (`accountStatus.verificationEmailSentAt`).
 - **Address shown once, editable in place**: the address is shown once, in a disabled field with no surrounding box, visibly dimmed while disabled (the app's standard disabled look), with an « Edit e-mail address » icon button next to it, outside the field. Activating it enables the field and focuses it; the icon is then replaced by « Save and send » (✓) and « Cancel » (✕) icon buttons, also outside the field, with accessible names; Enter saves, Escape or Cancel restores the address and returns focus to the edit button. While editing, the send button and logout are disabled. There is no second address field and no manual « I already validated » action: the step re-checks the status on its own (polling and window focus).
 - **Gate footer**: logout on the left and, on the e-mail step, the send button on the right, on one line; the footer divider spans the full modal width with the structural modal divider color (`border-frame`).
@@ -7148,7 +7185,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - `services/sso/keycloak/themes/chariot/email/`, `services/sso/keycloak/themes/chariot/login/` (`register.ftl` step 1, `login-verify-email.ftl` step 2, `info.ftl` link confirmation, `logout-confirm.ftl` « Back to sign in »)
 - `services/adventure/api/src/resources/user/` (controller, service, `keycloak.service.ts`)
 - `services/web/client/src/providers/KeycloakProvider.tsx`
-- `services/web/client/messages/{en,fr,es}.json`
+- `services/web/client/messages/{locale}.json`
 - `services/adventure/api/src/common/guards/keycloak-auth.guard.ts` (403 `EMAIL_NOT_VERIFIED`), `@AllowUnverifiedEmail()` on gate endpoints
 - `services/adventure/api/src/scripts/email-verification-reset/` and `docs/development/EMAIL_VERIFICATION_RESET.md` (migration)
 - `services/web/client/src/components/account-gate/EmailVerificationStep.tsx`, `EmailAddressField.tsx`, `services/web/client/src/components/dialogs/AccountGateModal.tsx` (footer), `services/web/client/src/lib/accountGate.ts`
@@ -7248,7 +7285,7 @@ The path app → Keycloak login page → back in the app MUST use as few sequent
 - Executable code (JavaScript strings, `eval`, functions) MUST NOT be stored or accepted.
 
 ### Translations
-- Every user-facing text (`name`, `description`, `title`, `breadcrumb`, `label`, `help`, `placeholder`) is a translated object stored in the document, with one key per locale supported by Chariot (`fr`, `en`, `es`, aligned with `services/web/client/src/i18n/request.ts`). `en` (the application default locale) is mandatory; `fr` and `es` are optional and clients fall back to `en` when the user's locale is missing. Unknown locale keys are rejected.
+- Every user-facing text (`name`, `description`, `title`, `breadcrumb`, `label`, `help`, `placeholder`) is a translated object stored in the document, with one key per locale supported by Chariot (**FR-profile-language-preference**, aligned with `services/web/client/src/i18n/request.ts`). `en` (the application default locale) is mandatory; the others are optional and clients fall back to `en` when the user's locale is missing. Unknown locale keys are rejected.
 
 ### Integrity (validated on write)
 - `rulesets`: (`key`, `version`) is unique; at most one `published` version per `key`.
@@ -7566,7 +7603,7 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Nominal: a new version is created from a published ruleset as a draft; the published version stays unchanged and still served.
 - Edge: two drafts of the same `key`; publishing the second archives the first published version so only one stays `published`.
 - Edge: entries list filtered by `type` + `parentKey` returns only the matching subraces; pagination respects the limit.
-- Edge: translated labels with only `en` are accepted; with `fr`, `en` and `es` are accepted.
+- Edge: translated labels with only `en` are accepted; with every supported locale are accepted.
 - Failure: translated labels without `en`, or with an unknown locale key (e.g. `de`), are rejected.
 - Failure: a non-admin user calling a write endpoint gets 403.
 - Failure: a non-admin user reading a draft ruleset gets 404.
@@ -7862,9 +7899,9 @@ The step-by-step builder of the web client runs the engine on the published rule
 
 ## FR-public-site: Public Site, Single Domain and SEO of the Character Builder
 
-**Rule**: The public site (home, legal pages, character builder landing pages) is part of the web client and served on the single domain `https://chariot.tools`, rendered on the server, indexable, translated in `fr`, `en` and `es`, and leads first to the character builder without an account (**FR-character-builder-guest**).
+**Rule**: The public site (home, legal pages, character builder landing pages) is part of the web client and served on the single domain `https://chariot.tools`, rendered on the server, indexable, translated in every supported locale (**FR-profile-language-preference**), and leads first to the character builder without an account (**FR-character-builder-guest**).
 
-**Scope**: replaces the separate Landing Page repository (its rules FR-lp-* are carried over below and the repository is archived) and the `app.chariot.tools` domain. Complements **FR-character-builder-guest** (builder without an account), **FR-ruleset-character-builder** (pre-selection by URL), **FR-web-first-load-performance** (app routes), **FR-stripe-checkout** (packs). Closest rules considered: FR-welcome-onboarding-fallbacks (signed-in welcome page, not public), FR-character-builder-guest (builder and guest sheet only, no marketing or SEO pages), FR-i18n-navigation (internal links only); none owns public pages, domain or indexing. Out of scope: D&D 2024 rules, other languages, comparison pages naming a competitor (decision 2026-12-09: no offensive competition), a blog or guides maintained by hand (decision 2026-12-10: the site is refreshed by the app releases, not by editorial publishing).
+**Scope**: replaces the separate Landing Page repository (its rules FR-lp-* are carried over below and the repository is archived) and the `app.chariot.tools` domain. Complements **FR-character-builder-guest** (builder without an account), **FR-ruleset-character-builder** (pre-selection by URL), **FR-web-first-load-performance** (app routes), **FR-stripe-checkout** (packs). Closest rules considered: FR-welcome-onboarding-fallbacks (signed-in welcome page, not public), FR-character-builder-guest (builder and guest sheet only, no marketing or SEO pages), FR-i18n-navigation (internal links only); none owns public pages, domain or indexing. Out of scope: D&D 2024 rules, comparison pages naming a competitor (decision 2026-12-09: no offensive competition), a blog or guides maintained by hand (decision 2026-12-10: the site is refreshed by the app releases, not by editorial publishing).
 
 ### Domain and routes
 - Every page is served on `https://chariot.tools`; `www.chariot.tools` and `app.chariot.tools` redirect with `301` to the same path on `chariot.tools` (query kept), so existing links and printed QR codes keep working.
@@ -7887,7 +7924,7 @@ The step-by-step builder of the web client runs the engine on the published rule
   3. Key features, one section (decision 2026-12-10: merges the former « Encore plus avec un compte gratuit » cards and the showcase carousel, which repeated each other): a list of the key features, in this order: character builder, character sheets and statblocks, live sessions, combat and initiative, community library (decision 2026-12-10: the builder joins the list and its former « Une fiche D&D 5e complète en quelques minutes » section is removed; campaigns / groups / NPCs leave the list). They show as the same joined tab panel as the character sheet tabs in the app (one rounded frame, thin dividers, the selected tab filled with the feature's color, its label readable on it at 4.5:1 in dark: white on the violet tab, `on-accent` on the others, decision 2026-12-11; no number since the features are not steps, no icon) above the panel (decision 2026-12-10). Choosing one shows its screenshot in the decorative browser frame (address `https://chariot.tools`), with three key point cards (short title + one sentence, no icon): from `lg` the image is on the **left** and the cards stack on its **right**, below `lg` they come under it (decision 2026-12-11, replaces « cards left of the image »). The browser frame uses the Chariot colors (app surface tokens, never the stock Chrome palette) and keeps a few pixels of the Chariot background around the screenshot, which never touches the frame edges (decision 2026-12-11). Below `md` the screenshot shows the mobile app in a decorative phone frame instead of the browser frame (decision 2026-12-13: a desktop window around a phone screen does not look real): rounded body, camera island and a status bar (time, network, battery), all hidden from assistive technology, the screenshot keeping its alternative text; the phone is narrower than the section (at most about 18rem) and centred; the mobile screenshots are full phone screens, captured at a phone viewport (393×852), never cropped to another ratio. No icon tile on the public home page (decision 2026-12-10: colored icon tiles read as generated). The public site says « librairie communautaire » (« community library », « biblioteca comunitaria »), the name the app shows, never « Codex », which visitors do not understand (decision 2026-12-10). Public copy is written in plain sentences, without semicolons (decision 2026-12-10). Every key feature has a current French app screenshot, desktop and mobile, taken on demo data: the builder, a character sheet (General tab), the live session lobby (code, QR code, connected players), the initiative tracker during a combat, the community library monster search; no typographic stand-in remains (decision 2026-12-10). Keyboard: arrow keys, Home and End move between features (tabs pattern). Autoplay (decision 2026-12-10, replaces « No autoplay »): the selected feature moves to the next one every 5 seconds, looping, only while the section is on screen; it pauses while the pointer is over the section or focus is inside it, stops for good once the visitor chooses a feature, never runs with `prefers-reduced-motion: reduce`, and a visible pause / play button (accessible name per state), on the tab bar line at its right end, controls it (WCAG 2.2.2). Autoplay never moves focus. The account condition is said once in the section text; the section has no account action (decision 2026-12-11: the hero, the header and the final call to action carry it) and nothing opens the app.
   4. Persona split (GM / Player).
   5. Wheels explanation, then packs pricing. The « Payez uniquement lorsque vous jouez » cards carry no step number (they are not steps, decision 2026-12-11).
-- **Language selector (decision 2026-12-11)**: the header language selector is the app language select (`LocaleSelect`, the one of the profile preferences): flag and language name of the current language on the trigger, the three languages with their flag in the menu; its accessible name stays « Changer de langue ». The public layout forwards the profile language names (`ProfilePage.languages`) for it.
+- **Language selector (decision 2026-12-11)**: the header language selector is the app language select (`LocaleSelect`, the one of the profile preferences): flag and language name of the current language on the trigger, every supported language with its flag in the menu; its accessible name stays « Changer de langue ». The public layout forwards the profile language names (`ProfilePage.languages`) for it.
 - **Mobile menu (decision 2026-12-11)**: below `xl`, the burger opens a left drawer laid out like the app mobile sidebar: Chariot logo on top, the section links as menu rows (icon + label, the hover and keyboard highlight of the Chariot menus, no underline animation), then a footer pinned at the bottom with the language select and the account actions full width (main action `primary` white). Choosing a section closes the drawer then scrolls to it.
   6. What's new: a release notes viewer laid out as the app « What's new » popup (**FR-release-notes**, shared component): a side panel lists every release note of the locale, newest first (version, date, the latest one marked), and the selected note shows its title, date and all its highlights; below `sm` a version select replaces the side panel. The latest note is selected by default and rendered on the server, so the visible home content changes with every release; choosing another version swaps the note in place, without reload. No link to the « What's new » page under it: the viewer is self-sufficient (decision 2026-12-10, replaces « latest note, first 3 highlights »). It keeps the popup's behavior but takes the public page styles: version list as rounded items without the popup's side bar or frame, the note in a Chariot card (no border), highlights marked with a small colored dot (decision 2026-12-10).
   7. FAQ. The open question carries the section color (decision 2026-12-11): its chevron and a short bar on its left take the section tone; the « Nous contacter » icon takes it too. Questions and answers stay `text-white` / muted.
@@ -7896,15 +7933,15 @@ The step-by-step builder of the web client runs the engine on the published rule
 - Pack purchase: the pack action opens the app checkout `/{locale}/checkout` with the pack preselected; the checkout requires login and resumes after it (replaces FR-lp-checkout-auth-gate and FR-lp-auth-redirect: no auth modal on the home page).
 
 ### SEO pages
-- **Builder landing pages**, one per locale with a translated slug: `/fr/creer-fiche-personnage-dnd-5e`, `/en/dnd-5e-character-builder`, `/es/crear-hoja-de-personaje-dnd-5e`. Content: heading and introduction targeting the main queries of the locale, call to action to the builder, strengths, the creation steps, an example sheet visual, FAQ.
+- **Builder landing pages**, one per locale with a translated slug: `/fr/creer-fiche-personnage-dnd-5e`, `/en/dnd-5e-character-builder`, `/es/crear-hoja-de-personaje-dnd-5e`, `/de/dnd-5e-charakterbogen-erstellen`, `/pt/criar-ficha-de-personagem-dnd-5e`, `/it/creare-scheda-personaggio-dnd-5e`. Content: heading and introduction targeting the main queries of the locale, call to action to the builder, strengths, the creation steps, an example sheet visual, FAQ.
 - **No catalog, PDF or « What's new » page** (decision 2026-12-10: the site is the home page plus the builder landing pages): the class and race pages and their index, the PDF sheet page and the « What's new » page are removed; the release notes are read in the home page viewer (section 7). These pages were never served in production, so their URLs get no redirect: they fall into the app's not-found handling like any unknown path (`noindex`).
-- Editorial text is written in the 3 locales and reviewed before publication; ruleset-derived text follows the ruleset translations. Only SRD 5.1 content is published; the CC-BY-4.0 attribution of the SRD is shown in the footer of every public page.
+- Editorial text is written in every supported locale and reviewed before publication; ruleset-derived text follows the ruleset translations. Only SRD 5.1 content is published; the CC-BY-4.0 attribution of the SRD is shown in the footer of every public page.
 - Content MUST NOT name or compare a competitor.
 - **Translated slugs across locales**: a builder landing page reached with another locale's slug (e.g. `/en/creer-fiche-personnage-dnd-5e`) is permanently redirected (`308`) to the same page in the URL's locale (`/en/dnd-5e-character-builder`); the language switcher goes straight to the translated page. An unknown slug still answers `404`.
 - **One target query per page**: the home page targets the brand and the tool as a whole (sheets, campaigns, combat, sessions); the builder landing page owns the « create a free D&D 5e character sheet without an account » query. Their titles and descriptions stay distinct.
 
 ### Indexing
-- Every public page has a locale-specific title and description, a self-referencing canonical on `https://chariot.tools`, `hreflang` alternates for `fr`, `en`, `es` and `x-default` (`en`, the locale `/` serves when the visitor states no language), Open Graph / Twitter images titled with the page's own title (SEO pages; the home and legal pages keep the locale card). Social images always use the URL the framework generates for the image route (hashed in production builds), never a hand-written `/{locale}/opengraph-image` path, which serves the app's HTML instead of the image. The home `SoftwareApplication` data declares a free offer (0 EUR: account and preparation are free) and points to the static app screenshots, never to the generated social card (decision 2026-12-10). The not found page has a localized title (« Page introuvable | Chariot ») and is `noindex`.
+- Every public page has a locale-specific title and description, a self-referencing canonical on `https://chariot.tools`, `hreflang` alternates for every supported locale and `x-default` (`en`, the locale `/` serves when the visitor states no language), Open Graph / Twitter images titled with the page's own title (SEO pages; the home and legal pages keep the locale card). Social images always use the URL the framework generates for the image route (hashed in production builds), never a hand-written `/{locale}/opengraph-image` path, which serves the app's HTML instead of the image. The home `SoftwareApplication` data declares a free offer (0 EUR: account and preparation are free) and points to the static app screenshots, never to the generated social card (decision 2026-12-10). The not found page has a localized title (« Page introuvable | Chariot ») and is `noindex`.
 - `sitemap.xml` lists every public page of every locale with its alternates and a real `lastmod`, never the build date: the pages that describe the app (home, builder landing pages) take the date of the latest release note (**FR-release-notes**), so each release moves them; legal pages keep the date of their last editorial change; `robots.txt` allows the public pages and points to the sitemap on `https://chariot.tools`.
 - Titles stay within 60 characters and descriptions within 160 (brand at the end of the title); legal pages have their own short description.
 - `hreflang` is declared only in the page (`<link rel="alternate">`) and the sitemap: no `Link` hreflang header. Public responses set no cookie, so the CDN can cache them.
@@ -7936,7 +7973,7 @@ The step-by-step builder of the web client runs the engine on the published rule
 **Tests**:
 - Nominal (home): `/fr` without a session renders the home page server-side (title, `h1`, hero action « Créer ma fiche » linking to the builder), no Keycloak request is made at load.
 - Nominal (hint): with `chariot_signed_in=1`, the header shows « Ouvrir Chariot » linking to `/fr/welcome`; without it, « Se connecter ».
-- Nominal (SEO): each public page has its canonical on `https://chariot.tools`, the 3 `hreflang` plus `x-default` (English page), and appears in `sitemap.xml` with its alternates and `lastmod`; `robots.txt` points to `https://chariot.tools/sitemap.xml`; a public response carries no `Link` header and no `Set-Cookie`.
+- Nominal (SEO): each public page has its canonical on `https://chariot.tools`, one `hreflang` per supported locale plus `x-default` (English page), and appears in `sitemap.xml` with its alternates and `lastmod`; `robots.txt` points to `https://chariot.tools/sitemap.xml`; a public response carries no `Link` header and no `Set-Cookie`.
 - Nominal (landing): `/es/crear-hoja-de-personaje-dnd-5e` renders in Spanish with `HowTo` and `FAQPage` JSON-LD matching the visible FAQ.
 - Edge (redirect, manual check after the Cloudflare rule is created, e.g. `curl -I`): `https://app.chariot.tools/fr/characters/guest/{token}?x=1` answers `301` to `https://chariot.tools/fr/characters/guest/{token}?x=1`; same for `www.chariot.tools`.
 - Edge (noindex): `/fr/welcome`, `/fr/characters/new/builder` and `/fr/characters/guest/{token}` carry `noindex` and are absent from the sitemap.
@@ -8154,7 +8191,7 @@ XP per character (D&D 5e 2024):
 - The constraints shown MUST come from the same source as the validation (shared constants), so the help cannot drift from the real behavior.
 - Repeated items of the same kind (the saving throws, the coins, the spell slots) MUST have one help on the group title, not one per item (same principle as the legend rule of FR-tooltip-accessibility). A field with a distinct meaning inside a repeated row (e.g. an action damage, range, attack bonus) keeps its own help once per field kind.
 - **Skills and abilities** (decision 2026-12-09): each of the six abilities and each skill MUST have its own help, in edit and read mode, in addition to the group help on the section title (which explains the notion). An ability help says what it measures and what it affects; a skill help says what it covers in play and names its associated ability (e.g. « Athlétisme (Force) »).
-- Texts MUST be written for Chariot (original wording, no copy of rulebook text) and MUST exist in every supported locale (`fr`, `en`, `es`).
+- Texts MUST be written for Chariot (original wording, no copy of rulebook text) and MUST exist in every supported locale.
 - Units in help texts MUST follow the user's measurement preference (FR-measurement-units) when a distance, height or weight is mentioned.
 
 ### Display preference
@@ -8162,7 +8199,7 @@ XP per character (D&D 5e 2024):
 - **Off**: no help button is rendered anywhere on the character sheet (edit and read mode, PC and NPC, in and outside session) nor in the character builder (the ruleset `help` texts of the builder stay shown); labels, layout and input constraints are unchanged (the bounds stay enforced, only their display disappears). **On**: the behavior of the sections above.
 - The change applies at once on every open sheet of the current user (no reload); before the user is loaded, the help is shown (default `true`).
 - **Profile**: the **Preferences** card (FR-profile-gdpr) shows a switch « Afficher l'aide des champs » with a one-line hint, in its own sub-section « Fiche de personnage » placed beside the « E-mails » sub-section (side by side from `sm`, stacked on a phone). It saves immediately, without « Edit profile »; on API failure the switch reverts and an error toast is shown.
-- **Registration**: the Keycloak registration form shows a switch « Afficher l'aide sur les champs de la fiche de personnage » (native checkbox with `role="switch"`, decision 2026-12-10), **on by default**, never required, translated (fr/en/es), aligned like the newsletter switch and placed right under it. The choice travels as the Keycloak user attribute `showFieldHelp` (`true` / `false`, a switch turned off MUST send `false`); the API copies it when it creates the Mongo user on first connection. A missing or unreadable attribute (social login, account created in the console) means `true`.
+- **Registration**: the Keycloak registration form shows a switch « Afficher l'aide sur les champs de la fiche de personnage » (native checkbox with `role="switch"`, decision 2026-12-10), **on by default**, never required, translated (every supported locale), aligned like the newsletter switch and placed right under it. The choice travels as the Keycloak user attribute `showFieldHelp` (`true` / `false`, a switch turned off MUST send `false`); the API copies it when it creates the Mongo user on first connection. A missing or unreadable attribute (social login, account created in the console) means `true`.
 
 **Prohibitions**:
 

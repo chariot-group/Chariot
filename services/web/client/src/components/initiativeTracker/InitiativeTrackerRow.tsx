@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Link } from "@/i18n/navigation";
-import { ChevronDown, ChevronRight, HeartCrack, Layers2, Pencil, Skull, User, Users } from "lucide-react";
+import { ChevronDown, ChevronRight, HeartCrack, Layers2, Link2, Pencil, Skull, User, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -14,7 +14,18 @@ import type {
   InitiativeTrackerConditionEntry,
   InitiativeTrackerRow as InitiativeTrackerRowType,
 } from "@/store/slices/sessionSlice";
-import { ConditionSelect, type ConditionSelectCustomEffectsProps } from "@/components/initiativeTracker/ConditionSelect";
+import {
+  ConditionSelect,
+  LinkedStateIcon,
+  type ConditionSelectStateLinkProps,
+  type ConditionSelectCustomEffectsProps,
+} from "@/components/initiativeTracker/ConditionSelect";
+import {
+  resolveStateSource,
+  type StateLink,
+  type StateLinkFields,
+  type StateSourceOption,
+} from "@/components/initiativeTracker/stateLinks";
 import { HiddenFieldPlaceholder } from "@/components/initiativeTracker/HiddenFieldPlaceholder";
 import {
   InitiativeTrackerVisibilityDialog,
@@ -56,6 +67,8 @@ import { ConditionBadgeHelp } from "@/components/initiativeTracker/ConditionBadg
 import { formatSignedBonus } from "@/utils/attack.utils";
 import { FACT_CELL_CLASS } from "@/components/character/tabContents/shared/factCell";
 
+const NO_SOURCES: StateSourceOption[] = [];
+
 type InitiativeTrackerRowProps = {
   row: InitiativeTrackerRowType;
   mode?: "gm" | "player";
@@ -84,10 +97,15 @@ type InitiativeTrackerRowProps = {
     row: InitiativeTrackerRowType,
     condition: ActiveInitiativeTrackerCondition,
     duration?: InitiativeTrackerConditionDuration,
+    link?: StateLink,
   ) => void;
   onRemoveCondition?: (row: InitiativeTrackerRowType, condition: ActiveInitiativeTrackerCondition) => void;
   onClearConditions?: (row: InitiativeTrackerRowType) => void;
   customEffects?: ConditionSelectCustomEffectsProps;
+  /** FR-tracker-concentration (Linked States) — combatants able to cause a state (GM view). */
+  stateSources?: StateSourceOption[];
+  onAddConcentrationStates?: (row: InitiativeTrackerRowType) => void;
+  onSetStateLink?: ConditionSelectStateLinkProps["onSetLink"];
   onHitPointsClick?: (row: InitiativeTrackerRowType) => void;
   onRemoveFromInitiative?: (rowId: string) => void;
   battleStarted?: boolean;
@@ -216,8 +234,12 @@ export function InitiativeTrackerRow({
   onSetConcentration,
   onOpenConcentrationSaveDialog,
   labels,
+  stateSources = NO_SOURCES,
+  onAddConcentrationStates,
+  onSetStateLink,
 }: InitiativeTrackerRowProps) {
   const tConc = useTranslations("initTracker.tracker.concentration");
+  const tLink = useTranslations("initTracker.tracker.stateLink");
   const isPlayerView = mode === "player";
   const fieldVis = row.playerFieldVisibility;
   const [visibilityOpen, setVisibilityOpen] = React.useState(false);
@@ -691,6 +713,31 @@ export function InitiativeTrackerRow({
     </div>
   );
 
+  const getStateSource = (entry: StateLinkFields) => resolveStateSource(entry, stateSources);
+
+  const getStateHelp = (entry: StateLinkFields, description?: string) => {
+    const source = getStateSource(entry);
+    if (!source) return description;
+    const causedBy = source.spellName
+      ? tLink("causedByConcentration", { source: source.sourceName, spell: source.spellName })
+      : tLink("causedBy", { source: source.sourceName });
+    return description ? `${causedBy}\n${description}` : causedBy;
+  };
+
+  const stateLinkProps: ConditionSelectStateLinkProps | undefined =
+    !isPlayerView && onSetStateLink
+      ? {
+          sources: battleStarted ? stateSources : NO_SOURCES,
+          sourceLabel: tLink("source"),
+          noSourceLabel: tLink("noSource"),
+          confirmLabel: tLink("confirm"),
+          formatConcentrationLabel: (source, spell) => tLink("whileConcentrating", { source, spell }),
+          formatLinkLabel: (state) => tLink("link", { state }),
+          formatUnlinkLabel: (state) => tLink("unlink", { state }),
+          onSetLink: onSetStateLink,
+        }
+      : undefined;
+
   const renderConditionBadges = () => {
     if (!showConditions && !activeConcentration) return compactHidden;
     if (totalStateCount === 0) {
@@ -729,13 +776,14 @@ export function InitiativeTrackerRow({
                 <ConditionBadgeHelp
                   key={entry.condition}
                   title={badgeText}
-                  description={labels.getConditionDescription(entry.condition)}
+                  description={getStateHelp(entry, labels.getConditionDescription(entry.condition))}
                   className={cn(
                     "inline-flex max-w-full items-center gap-1 rounded-full border px-2 py-1 text-xs font-medium",
                     badgeClassName,
                   )}>
                   <Icon aria-hidden="true" className="size-3.5 shrink-0" />
                   <span className="min-w-0 truncate">{badgeText}</span>
+                  {getStateSource(entry) ? <LinkedStateIcon /> : null}
                 </ConditionBadgeHelp>
               );
             })
@@ -749,13 +797,14 @@ export function InitiativeTrackerRow({
                 <ConditionBadgeHelp
                   key={entry.effectId}
                   title={badgeText}
-                  description={entry.description}
+                  description={getStateHelp(entry, entry.description)}
                   className={cn(
                     "inline-flex max-w-full items-center gap-1 rounded-full border px-2 py-1 text-xs font-medium",
                     badgeClassName,
                   )}>
                   <Icon aria-hidden="true" className="size-3.5 shrink-0" />
                   <span className="min-w-0 truncate">{badgeText}</span>
+                  {getStateSource(entry) ? <LinkedStateIcon /> : null}
                 </ConditionBadgeHelp>
               );
             })
@@ -785,6 +834,8 @@ export function InitiativeTrackerRow({
             : undefined,
           onSetConcentration: (concentration: TrackerConcentration | null) =>
             onSetConcentration?.(row, concentration),
+          onAddLinkedStates: onAddConcentrationStates ? () => onAddConcentrationStates(row) : undefined,
+          addLinkedStatesLabel: tLink("addToTargets"),
         }
       : undefined;
 
@@ -812,6 +863,8 @@ export function InitiativeTrackerRow({
             onClearConditions={onClearConditions}
             concentration={concentrationSelectProps}
             customEffects={customEffects}
+            stateLinks={stateLinkProps}
+            getStateHelp={getStateHelp}
           />
         ) : (
           <div className="flex min-w-0 items-center gap-2">
@@ -828,6 +881,25 @@ export function InitiativeTrackerRow({
                   aria-hidden="true"
                 />
               </Button>
+            ) : null}
+            {canEditConcentration && battleStarted && showConcentration && row.concentration && onAddConcentrationStates ? (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="icon-sm"
+                    aria-label={tLink("addToTargets")}
+                    className="shrink-0"
+                    onClick={() => onAddConcentrationStates(row)}>
+                    <Link2
+                      className="size-4 text-white/80"
+                      aria-hidden="true"
+                    />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>{tLink("addToTargets")}</TooltipContent>
+              </Tooltip>
             ) : null}
             {compact ? renderConditionBadges() : conditionContent != null ? (
               <span className="block min-w-0 truncate text-sm text-white/80">{conditionContent}</span>

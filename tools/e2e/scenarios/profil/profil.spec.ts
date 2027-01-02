@@ -713,13 +713,39 @@ test.describe("Préférences", () => {
       await page.keyboard.press("Enter");
       const listbox = page.getByRole("listbox");
       await expect(listbox).toBeVisible();
-      await expect(listbox.getByRole("option")).toHaveText(["🇫🇷 Français", "🇬🇧 Anglais", "🇪🇸 Espagnol"]);
+      await expect(listbox.getByRole("option")).toHaveText([
+        "🇫🇷 Français",
+        "🇬🇧 Anglais",
+        "🇪🇸 Espagnol",
+        "🇩🇪 Allemand",
+        "🇧🇷 Portugais (Brésil)",
+        "🇮🇹 Italien",
+      ]);
 
       await page.keyboard.press("Escape");
       await expect(listbox).toBeHidden();
       await expect(select).toBeFocused();
       await expect(page).toHaveURL(/\/fr\/profile$/);
     });
+
+    for (const { locale, option, name, value } of [
+      { locale: "de", option: "🇩🇪 Allemand", name: "Sprache der Website", value: "🇩🇪 Deutsch" },
+      { locale: "pt", option: "🇧🇷 Portugais (Brésil)", name: "Idioma do site", value: "🇧🇷 Português (Brasil)" },
+      { locale: "it", option: "🇮🇹 Italien", name: "Lingua del sito", value: "🇮🇹 Italiano" },
+    ]) {
+      test(`le site s'affiche en « ${locale} » une fois la langue choisie`, async ({ page }) => {
+        await openProfile(page);
+        const body = await savedPreference(page, async () => {
+          await languageSelect(page).click();
+          await page.getByRole("option", { name: option }).click();
+        });
+        expect(body).toEqual({ preferredLocale: locale });
+
+        await page.waitForURL((url) => url.pathname === `/${locale}/profile`);
+        await expect(page.locator("html")).toHaveAttribute("lang", locale);
+        await expect(languageSelect(page, name)).toHaveText(value);
+      });
+    }
 
     test("un échec de l'API affiche une erreur et garde la langue", async ({ page }) => {
       await openProfile(page);

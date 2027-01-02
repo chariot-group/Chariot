@@ -5,12 +5,18 @@
     "label": {
       "en": "Strength",
       "fr": "Force",
-      "es": "Fuerza"
+      "es": "Fuerza",
+      "de": "Stärke",
+      "pt": "Força",
+      "it": "Forza"
     },
     "description": {
       "en": "Physical power: lifting, pushing, melee attacks with most weapons and athletic feats.",
       "fr": "Puissance physique : soulever, pousser, attaquer au corps à corps avec la plupart des armes et réussir des exploits athlétiques.",
-      "es": "Potencia física: levantar, empujar, atacar cuerpo a cuerpo con la mayoría de armas y realizar proezas atléticas."
+      "es": "Potencia física: levantar, empujar, atacar cuerpo a cuerpo con la mayoría de armas y realizar proezas atléticas.",
+      "de": "Körperliche Kraft: heben, schieben, Nahkampfangriffe mit den meisten Waffen und athletische Leistungen.",
+      "pt": "Poder físico: levantar, empurrar, ataques corpo a corpo com a maioria das armas e proezas atléticas.",
+      "it": "Potenza fisica: sollevare, spingere, attacchi in mischia con la maggior parte delle armi e imprese atletiche."
     },
     "tags": [],
     "data": {
@@ -24,12 +30,18 @@
     "label": {
       "en": "Dexterity",
       "fr": "Dextérité",
-      "es": "Destreza"
+      "es": "Destreza",
+      "de": "Geschicklichkeit",
+      "pt": "Destreza",
+      "it": "Destrezza"
     },
     "description": {
       "en": "Agility, reflexes and balance: ranged and finesse attacks, initiative, armor class without heavy armor.",
       "fr": "Agilité, réflexes et équilibre : attaques à distance et avec des armes de finesse, initiative, classe d'armure hors armure lourde.",
-      "es": "Agilidad, reflejos y equilibrio: ataques a distancia y con armas sutiles, iniciativa, clase de armadura sin armadura pesada."
+      "es": "Agilidad, reflejos y equilibrio: ataques a distancia y con armas sutiles, iniciativa, clase de armadura sin armadura pesada.",
+      "de": "Gewandtheit, Reflexe und Gleichgewicht: Fernkampf- und Finesseangriffe, Initiative, Rüstungsklasse ohne schwere Rüstung.",
+      "pt": "Agilidade, reflexos e equilíbrio: ataques à distância e com acuidade, iniciativa, classe de armadura sem armadura pesada.",
+      "it": "Agilità, riflessi ed equilibrio: attacchi a distanza e con armi accurate, iniziativa, classe armatura senza armatura pesante."
     },
     "tags": [],
     "data": {
@@ -43,12 +55,18 @@
     "label": {
       "en": "Constitution",
       "fr": "Constitution",
-      "es": "Constitución"
+      "es": "Constitución",
+      "de": "Konstitution",
+      "pt": "Constituição",
+      "it": "Costituzione"
     },
     "description": {
       "en": "Health and stamina: hit points, resisting poison and keeping concentration.",
       "fr": "Santé et endurance : points de vie, résistance aux poisons et maintien de la concentration.",
-      "es": "Salud y aguante: puntos de golpe, resistencia a venenos y mantener la concentración."
+      "es": "Salud y aguante: puntos de golpe, resistencia a venenos y mantener la concentración.",
+      "de": "Gesundheit und Ausdauer: Trefferpunkte, Widerstand gegen Gift und Halten der Konzentration.",
+      "pt": "Saúde e vigor: pontos de vida, resistência a veneno e manutenção da concentração.",
+      "it": "Salute e resistenza: punti ferita, resistere al veleno e mantenere la concentrazione."
     },
     "tags": [],
     "data": {
@@ -62,12 +80,18 @@
     "label": {
       "en": "Intelligence",
       "fr": "Intelligence",
-      "es": "Inteligencia"
+      "es": "Inteligencia",
+      "de": "Intelligenz",
+      "pt": "Inteligência",
+      "it": "Intelligenza"
     },
     "description": {
       "en": "Reasoning and memory: knowledge, investigation and wizard or artificer spellcasting.",
       "fr": "Raisonnement et mémoire : connaissances, enquête et magie des magiciens et artificiers.",
-      "es": "Razonamiento y memoria: conocimientos, investigación y magia de magos y artífices."
+      "es": "Razonamiento y memoria: conocimientos, investigación y magia de magos y artífices.",
+      "de": "Logik und Gedächtnis: Wissen, Nachforschungen sowie Zauber von Magiern und Magieschmieden.",
+      "pt": "Raciocínio e memória: conhecimento, investigação e conjuração de mago ou artífice.",
+      "it": "Ragionamento e memoria: conoscenza, indagine e incantesimi da mago o artefice."
     },
     "tags": [],
     "data": {
@@ -81,12 +105,18 @@
     "label": {
       "en": "Wisdom",
       "fr": "Sagesse",
-      "es": "Sabiduría"
+      "es": "Sabiduría",
+      "de": "Weisheit",
+      "pt": "Sabedoria",
+      "it": "Saggezza"
     },
     "description": {
       "en": "Perception and intuition: awareness, insight and cleric, druid or ranger spellcasting.",
       "fr": "Perception et intuition : vigilance, perspicacité et magie des clercs, druides et rôdeurs.",
-      "es": "Percepción e intuición: atención, perspicacia y magia de clérigos, druidas y exploradores."
+      "es": "Percepción e intuición: atención, perspicacia y magia de clérigos, druidas y exploradores.",
+      "de": "Wahrnehmung und Intuition: Aufmerksamkeit, Menschenkenntnis sowie Zauber von Klerikern, Druiden und Waldläufern.",
+      "pt": "Percepção e intuição: atenção, discernimento e conjuração de clérigo, druida ou patrulheiro.",
+      "it": "Percezione e intuito: attenzione, comprensione degli altri e incantesimi da chierico, druido o ranger."
     },
     "tags": [],
     "data": {
@@ -100,12 +130,18 @@
     "label": {
       "en": "Charisma",
       "fr": "Charisme",
-      "es": "Carisma"
+      "es": "Carisma",
+      "de": "Charisma",
+      "pt": "Carisma",
+      "it": "Carisma"
     },
     "description": {
       "en": "Force of personality: persuasion, deception, performance and bard, paladin, sorcerer or warlock spellcasting.",
       "fr": "Force de personnalité : persuasion, tromperie, représentation et magie des bardes, paladins, ensorceleurs et sorciers.",
-      "es": "Fuerza de personalidad: persuasión, engaño, interpretación y magia de bardos, paladines, hechiceros y brujos."
+      "es": "Fuerza de personalidad: persuasión, engaño, interpretación y magia de bardos, paladines, hechiceros y brujos.",
+      "de": "Willensstärke und Ausstrahlung: überzeugen, täuschen, auftreten sowie Zauber von Barden, Paladinen, Zauberern und Hexenmeistern.",
+      "pt": "Força de personalidade: persuasão, enganação, atuação e conjuração de bardo, paladino, feiticeiro ou bruxo.",
+      "it": "Forza della personalità: persuasione, inganno, intrattenimento e incantesimi da bardo, paladino, stregone o warlock."
     },
     "tags": [],
     "data": {

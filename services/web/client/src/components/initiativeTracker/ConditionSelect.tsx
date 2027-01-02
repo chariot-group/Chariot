@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeft, Check, Eraser, Info, Pencil, Plus, Sparkles, X } from "lucide-react";
+import { ArrowLeft, Check, Eraser, Info, Link2, Pencil, Plus, Sparkles, Unlink, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -36,12 +36,34 @@ import {
   type InitiativeTrackerCustomEffectEntry,
   type TrackerCustomEffectDefinition,
 } from "@/components/initiativeTracker/customEffects";
+import {
+  buildCombatantLink,
+  buildConcentrationLink,
+  resolveStateSource,
+  type StateLink,
+  type StateLinkFields,
+  type StateSourceOption,
+  type TrackerStateRef,
+} from "@/components/initiativeTracker/stateLinks";
 import type { ActiveInitiativeTrackerCondition } from "@/components/initiativeTracker/types";
 import { clampConditionIndex } from "@/components/initiativeTracker/utils";
 import { ConcentrationStateBadge } from "@/components/initiativeTracker/ConcentrationStateBadge";
 import type { ConcentrationDialogIntent } from "@/components/initiativeTracker/ConcentrationSpellDialog";
 import type { TrackerConcentration } from "@/store/slices/sessionSlice";
 import { formatConcentrationBadgeLabel, shouldShowConcentrationSaveDialog } from "@/components/initiativeTracker/concentration.utils";
+
+/** FR-tracker-concentration (Linked States) — who causes a state. */
+export type ConditionSelectStateLinkProps = {
+  /** Combatants able to cause a state; empty while links are not allowed (combat not started). */
+  sources: StateSourceOption[];
+  sourceLabel: string;
+  noSourceLabel: string;
+  confirmLabel: string;
+  formatConcentrationLabel: (sourceName: string, spellName: string) => string;
+  formatLinkLabel: (stateLabel: string) => string;
+  formatUnlinkLabel: (stateLabel: string) => string;
+  onSetLink: (row: InitiativeTrackerRow, state: TrackerStateRef, link: StateLink | null) => void;
+};
 
 export type ConditionSelectConcentrationProps = {
   enabled: boolean;
@@ -59,6 +81,9 @@ export type ConditionSelectConcentrationProps = {
   onOpenDialog: (intent?: ConcentrationDialogIntent) => void;
   onOpenConcentrationSaveDialog?: () => void;
   onSetConcentration: (concentration: TrackerConcentration | null) => void;
+  /** GM only — gives a state tied to the active concentration to one or several combatants. */
+  onAddLinkedStates?: () => void;
+  addLinkedStatesLabel: string;
 };
 
 export type ConditionSelectCustomEffectsProps = {
@@ -76,6 +101,7 @@ export type ConditionSelectCustomEffectsProps = {
     row: InitiativeTrackerRow,
     input: { effectId?: string; name: string; description?: string },
     duration?: InitiativeTrackerConditionDuration,
+    link?: StateLink,
   ) => void;
   onRemove: (row: InitiativeTrackerRow, effectId: string) => void;
 };
@@ -105,12 +131,18 @@ type ConditionSelectProps = {
     row: InitiativeTrackerRow,
     condition: ActiveInitiativeTrackerCondition,
     duration?: InitiativeTrackerConditionDuration,
+    link?: StateLink,
   ) => void;
   onRemoveCondition: (row: InitiativeTrackerRow, condition: ActiveInitiativeTrackerCondition) => void;
   onClearConditions: (row: InitiativeTrackerRow) => void;
   concentration?: ConditionSelectConcentrationProps;
   customEffects?: ConditionSelectCustomEffectsProps;
+  stateLinks?: ConditionSelectStateLinkProps;
+  /** Badge help naming the source of a linked state. */
+  getStateHelp?: (entry: StateLinkFields, description?: string) => string | undefined;
 };
+
+const NO_SOURCE = "none";
 
 type ListOption =
   | { kind: "standard"; condition: ActiveInitiativeTrackerCondition }
@@ -120,7 +152,8 @@ type ListOption =
 type PendingAdd =
   | { kind: "standard"; condition: ActiveInitiativeTrackerCondition }
   | { kind: "custom"; definition: TrackerCustomEffectDefinition }
-  | { kind: "create" };
+  | { kind: "create" }
+  | { kind: "link"; state: TrackerStateRef; label: string };
 
 function ConditionInfoButton({
   label,
@@ -159,19 +192,33 @@ function ConditionInfoButton({
   );
 }
 
+/** Visual cue of a linked state; the badge help carries the same information as text. */
+export function LinkedStateIcon() {
+  return (
+    <Link2
+      aria-hidden="true"
+      className="size-3.5 shrink-0"
+    />
+  );
+}
+
 function CustomEffectBadge({
   entry,
   durationLabel,
+  description,
+  isLinked,
 }: {
   entry: InitiativeTrackerCustomEffectEntry;
   durationLabel: string | null;
+  description?: string;
+  isLinked: boolean;
 }) {
   const { Icon, badgeClassName } = CUSTOM_EFFECT_META;
   const badgeText = durationLabel ? `${entry.name} (${durationLabel})` : entry.name;
   return (
     <ConditionBadgeHelp
       title={badgeText}
-      description={entry.description}
+      description={description}
       className={cn(
         "inline-flex min-w-0 max-w-full items-center gap-1 rounded-full border px-2 py-1 text-xs font-medium md:max-w-[8.5rem] lg:max-w-[11rem] xl:max-w-[13rem]",
         badgeClassName,
@@ -183,6 +230,7 @@ function CustomEffectBadge({
       <span className="min-w-0 flex-1 truncate">
         {badgeText}
       </span>
+      {isLinked ? <LinkedStateIcon /> : null}
     </ConditionBadgeHelp>
   );
 }
@@ -208,6 +256,8 @@ export function ConditionSelect({
   onClearConditions,
   concentration,
   customEffects,
+  stateLinks,
+  getStateHelp = (_entry, description) => description,
 }: ConditionSelectProps) {
   const rowConditions = row.conditions ?? [];
   const rowCustomEffects = row.customEffects ?? [];
@@ -225,6 +275,10 @@ export function ConditionSelect({
   const [useDuration, setUseDuration] = React.useState(false);
   const [durationAmount, setDurationAmount] = React.useState("1");
   const [durationUnit, setDurationUnit] = React.useState<InitiativeTrackerConditionDurationUnit>("rounds");
+  const [sourceRowId, setSourceRowId] = React.useState(NO_SOURCE);
+  const [tieToConcentration, setTieToConcentration] = React.useState(true);
+  const sources = stateLinks?.sources ?? [];
+  const selectedSource = sources.find((source) => source.rowId === sourceRowId);
   const searchInputRef = React.useRef<HTMLInputElement>(null);
   const nameInputRef = React.useRef<HTMLInputElement>(null);
   const optionsRef = React.useRef<HTMLDivElement>(null);
@@ -276,6 +330,8 @@ export function ConditionSelect({
     setUseDuration(false);
     setDurationAmount("1");
     setDurationUnit("rounds");
+    setSourceRowId(NO_SOURCE);
+    setTieToConcentration(true);
   };
 
   React.useEffect(() => {
@@ -324,12 +380,27 @@ export function ConditionSelect({
     return { amount, unit: durationUnit };
   };
 
+  const resolveLink = (): StateLink | undefined => {
+    if (!selectedSource) return undefined;
+    return tieToConcentration && selectedSource.concentration
+      ? buildConcentrationLink(selectedSource.rowId, selectedSource.concentration)
+      : buildCombatantLink(selectedSource.rowId);
+  };
+
   const confirmAddCondition = () => {
     if (!pendingAdd) return;
     const duration = resolveDuration();
+    const link = resolveLink();
+
+    if (pendingAdd.kind === "link") {
+      if (!link) return;
+      stateLinks?.onSetLink(row, pendingAdd.state, link);
+      resetPending();
+      return;
+    }
 
     if (pendingAdd.kind === "standard") {
-      onAddCondition(row, pendingAdd.condition, duration);
+      onAddCondition(row, pendingAdd.condition, duration, link);
       resetPending();
       return;
     }
@@ -345,6 +416,7 @@ export function ConditionSelect({
           description: pendingAdd.definition.description,
         },
         duration,
+        link,
       );
       resetPending();
       return;
@@ -361,6 +433,7 @@ export function ConditionSelect({
       row,
       { name, description: createDescription.trim() || undefined },
       duration,
+      link,
     );
     resetPending();
   };
@@ -506,6 +579,77 @@ export function ConditionSelect({
     </>
   );
 
+  const renderSourceFields = () =>
+    stateLinks && sources.length > 0 ? (
+      <div className="flex flex-col gap-2">
+        <Label htmlFor={`${row.id}-state-source`}>{stateLinks.sourceLabel}</Label>
+        <Select
+          value={selectedSource?.rowId ?? NO_SOURCE}
+          onValueChange={(value) => {
+            setSourceRowId(value);
+            setTieToConcentration(true);
+          }}>
+          <SelectTrigger
+            id={`${row.id}-state-source`}
+            className="h-8 w-full bg-gray-middle-light text-sm text-white">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={NO_SOURCE}>{stateLinks.noSourceLabel}</SelectItem>
+            {sources.map((source) => (
+              <SelectItem
+                key={source.rowId}
+                value={source.rowId}>
+                {source.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        {selectedSource?.concentration ? (
+          <label className="flex cursor-pointer items-center gap-2 text-sm">
+            <Checkbox
+              checked={tieToConcentration}
+              onCheckedChange={(checked) => setTieToConcentration(Boolean(checked))}
+            />
+            <span>
+              {stateLinks.formatConcentrationLabel(selectedSource.name, selectedSource.concentration.spellName)}
+            </span>
+          </label>
+        ) : null}
+      </div>
+    ) : null;
+
+  /** Link / unlink action of a state already on the row. */
+  const renderLinkButton = (state: TrackerStateRef, entry: StateLinkFields | undefined, stateLabel: string) => {
+    if (!stateLinks || !entry || sources.length === 0) return null;
+    const isLinked = Boolean(entry.link);
+    const ActionIcon = isLinked ? Unlink : Link2;
+    return (
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon-sm"
+        className="size-6"
+        aria-label={
+          isLinked ? stateLinks.formatUnlinkLabel(stateLabel) : stateLinks.formatLinkLabel(stateLabel)
+        }
+        onClick={() => {
+          if (isLinked) {
+            stateLinks.onSetLink(row, state, null);
+            return;
+          }
+          setPendingAdd({ kind: "link", state, label: stateLabel });
+        }}>
+        <ActionIcon
+          aria-hidden="true"
+          className="size-3.5"
+        />
+      </Button>
+    );
+  };
+
+  const isLinkedEntry = (entry: StateLinkFields) => resolveStateSource(entry, sources) != null;
+
   return (
     <div className="flex w-full min-w-0 max-w-full items-center gap-2 overflow-x-clip pr-0 sm:pr-2">
       <DropdownMenu
@@ -526,6 +670,10 @@ export function ConditionSelect({
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="start"
+          // Radix menus swallow Tab: let it reach the buttons and form fields of this menu.
+          onKeyDownCapture={(event) => {
+            if (event.key === "Tab" && event.currentTarget.contains(event.target as Node)) event.stopPropagation();
+          }}
           className="w-[min(calc(100vw-2rem),20rem)] border-frame bg-popover p-3 text-white">
           {pendingStandard && pendingMeta ? (
             <div className="flex flex-col gap-3">
@@ -547,13 +695,14 @@ export function ConditionSelect({
                 />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold">{pendingLabel}</p>
-                  <p className="mt-1 max-h-28 overflow-y-auto whitespace-pre-line text-xs leading-relaxed text-white/75">
+                  <p className="mt-1 max-h-10 overflow-y-auto sm:max-h-28 whitespace-pre-line text-xs leading-relaxed text-white/75">
                     {pendingDescription}
                   </p>
                 </div>
               </div>
 
               {renderDurationFields()}
+              {renderSourceFields()}
 
               <Button
                 type="button"
@@ -583,7 +732,7 @@ export function ConditionSelect({
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold">{pendingCustom.name}</p>
                   {pendingCustom.description ? (
-                    <p className="mt-1 max-h-28 overflow-y-auto whitespace-pre-line text-xs leading-relaxed text-white/75">
+                    <p className="mt-1 max-h-10 overflow-y-auto sm:max-h-28 whitespace-pre-line text-xs leading-relaxed text-white/75">
                       {pendingCustom.description}
                     </p>
                   ) : null}
@@ -591,6 +740,7 @@ export function ConditionSelect({
               </div>
 
               {renderDurationFields()}
+              {renderSourceFields()}
 
               <Button
                 type="button"
@@ -652,12 +802,35 @@ export function ConditionSelect({
               </div>
 
               {renderDurationFields()}
+              {renderSourceFields()}
 
               <Button
                 type="button"
                 onClick={confirmAddCondition}
                 className="w-full">
                 {customEffects.addConfirmLabel}
+              </Button>
+            </div>
+          ) : pendingAdd?.kind === "link" && stateLinks ? (
+            <div className="flex flex-col gap-3">
+              <button
+                type="button"
+                onClick={resetPending}
+                className="inline-flex w-fit cursor-pointer items-center gap-1.5 text-sm text-white/75 transition-colors hover:text-white">
+                <ArrowLeft
+                  aria-hidden="true"
+                  className="size-4"
+                />
+                {addBackLabel}
+              </button>
+              <p className="text-sm font-semibold">{pendingAdd.label}</p>
+              {renderSourceFields()}
+              <Button
+                type="button"
+                disabled={!selectedSource}
+                onClick={confirmAddCondition}
+                className="w-full">
+                {stateLinks.confirmLabel}
               </Button>
             </div>
           ) : (
@@ -692,6 +865,24 @@ export function ConditionSelect({
                     </Button>
                   ) : null}
                 </div>
+              ) : null}
+
+              {activeConcentration && concentration?.onAddLinkedStates ? (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="mb-2 w-full"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    concentration.onAddLinkedStates?.();
+                  }}>
+                  <Link2
+                    aria-hidden="true"
+                    className="size-4"
+                  />
+                  {concentration.addLinkedStatesLabel}
+                </Button>
               ) : null}
 
               <div className="mb-2 flex items-center gap-2">
@@ -794,6 +985,11 @@ export function ConditionSelect({
                             />
                           )}
                         </button>
+                        {renderLinkButton(
+                          { kind: "condition", key: condition },
+                          rowConditions.find((entry) => entry.condition === condition),
+                          conditionLabel,
+                        )}
                         <ConditionInfoButton
                           label={conditionLabel}
                           description={conditionDescription}
@@ -841,6 +1037,11 @@ export function ConditionSelect({
                           />
                         )}
                       </button>
+                      {renderLinkButton(
+                        { kind: "customEffect", key: definition.id },
+                        rowCustomEffects.find((entry) => entry.effectId === definition.id),
+                        definition.name,
+                      )}
                       {definition.description ? (
                         <ConditionInfoButton
                           label={definition.name}
@@ -932,7 +1133,7 @@ export function ConditionSelect({
               <ConditionBadgeHelp
                 key={entry.condition}
                 title={badgeText}
-                description={conditionDescription}
+                description={getStateHelp(entry, conditionDescription)}
                 className={cn(
                   "inline-flex min-w-0 max-w-full items-center gap-1 rounded-full border px-2 py-1 text-xs font-medium md:max-w-[8.5rem] lg:max-w-[11rem] xl:max-w-[13rem]",
                   badgeClassName,
@@ -944,6 +1145,7 @@ export function ConditionSelect({
                 <span className="min-w-0 flex-1 truncate">
                   {badgeText}
                 </span>
+                {isLinkedEntry(entry) ? <LinkedStateIcon /> : null}
               </ConditionBadgeHelp>
             );
           })}
@@ -953,6 +1155,8 @@ export function ConditionSelect({
                   key={entry.effectId}
                   entry={entry}
                   durationLabel={formatConditionEntryDuration(entry)}
+                  description={getStateHelp(entry, entry.description)}
+                  isLinked={isLinkedEntry(entry)}
                 />
               );
             })}

@@ -19,7 +19,7 @@ describe("guestRoutes — FR-character-builder-guest (Access without an account)
       "/fr/characters/abc123/level-up",
       "/fr/campaigns/c1/groups/g1/characters/new/builder",
       "/fr/characters/new/builder/extra",
-      "/de/characters/new/builder",
+      "/nl/characters/new/builder",
       "/characters/new/builder",
     ]) {
       expect(isGuestRoute(path), path).toBe(false);

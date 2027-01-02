@@ -5,7 +5,10 @@
     "label": {
       "en": "Artisan's tools",
       "fr": "Outils d'artisan",
-      "es": "Herramientas de artesano"
+      "es": "Herramientas de artesano",
+      "de": "Handwerkszeug",
+      "pt": "Ferramentas de artesão",
+      "it": "Strumenti da artigiano"
     },
     "tags": [],
     "data": {}
@@ -16,7 +19,10 @@
     "label": {
       "en": "Gaming sets",
       "fr": "Jeux",
-      "es": "Juegos"
+      "es": "Juegos",
+      "de": "Spielsets",
+      "pt": "Kits de jogo",
+      "it": "Giochi"
     },
     "tags": [],
     "data": {}
@@ -27,7 +33,10 @@
     "label": {
       "en": "Musical instruments",
       "fr": "Instruments de musique",
-      "es": "Instrumentos musicales"
+      "es": "Instrumentos musicales",
+      "de": "Musikinstrumente",
+      "pt": "Instrumentos musicais",
+      "it": "Strumenti musicali"
     },
     "tags": [],
     "data": {}
@@ -38,7 +47,10 @@
     "label": {
       "en": "Kits and specialist tools",
       "fr": "Kits et outils spécialisés",
-      "es": "Kits y herramientas especializadas"
+      "es": "Kits y herramientas especializadas",
+      "de": "Ausrüstungssets und Spezialwerkzeuge",
+      "pt": "Kits e ferramentas especializadas",
+      "it": "Dotazioni e strumenti specialistici"
     },
     "tags": [],
     "data": {}
@@ -49,7 +61,10 @@
     "label": {
       "en": "Vehicles",
       "fr": "Véhicules",
-      "es": "Vehículos"
+      "es": "Vehículos",
+      "de": "Fahrzeuge",
+      "pt": "Veículos",
+      "it": "Veicoli"
     },
     "tags": [],
     "data": {}
@@ -60,7 +75,10 @@
     "label": {
       "en": "Alchemist's supplies",
       "fr": "Matériel d'alchimiste",
-      "es": "Suministros de alquimista"
+      "es": "Suministros de alquimista",
+      "de": "Alchemistenzubehör",
+      "pt": "Suprimentos de alquimista",
+      "it": "Scorte da alchimista"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -75,7 +93,10 @@
     "label": {
       "en": "Brewer's supplies",
       "fr": "Matériel de brasseur",
-      "es": "Suministros de cervecero"
+      "es": "Suministros de cervecero",
+      "de": "Brauerzubehör",
+      "pt": "Suprimentos de cervejeiro",
+      "it": "Scorte da mescitore"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -90,7 +111,10 @@
     "label": {
       "en": "Calligrapher's supplies",
       "fr": "Matériel de calligraphe",
-      "es": "Suministros de calígrafo"
+      "es": "Suministros de calígrafo",
+      "de": "Kalligrafenzubehör",
+      "pt": "Suprimentos de calígrafo",
+      "it": "Scorte da calligrafo"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -105,7 +129,10 @@
     "label": {
       "en": "Carpenter's tools",
       "fr": "Outils de charpentier",
-      "es": "Herramientas de carpintero"
+      "es": "Herramientas de carpintero",
+      "de": "Zimmermannswerkzeug",
+      "pt": "Ferramentas de carpinteiro",
+      "it": "Strumenti da falegname"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -120,7 +147,10 @@
     "label": {
       "en": "Cartographer's tools",
       "fr": "Outils de cartographe",
-      "es": "Herramientas de cartógrafo"
+      "es": "Herramientas de cartógrafo",
+      "de": "Kartografenwerkzeug",
+      "pt": "Ferramentas de cartógrafo",
+      "it": "Strumenti da cartografo"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -135,7 +165,10 @@
     "label": {
       "en": "Cobbler's tools",
       "fr": "Outils de cordonnier",
-      "es": "Herramientas de zapatero"
+      "es": "Herramientas de zapatero",
+      "de": "Schusterwerkzeug",
+      "pt": "Ferramentas de sapateiro",
+      "it": "Strumenti da calzolaio"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -150,7 +183,10 @@
     "label": {
       "en": "Cook's utensils",
       "fr": "Ustensiles de cuisinier",
-      "es": "Utensilios de cocinero"
+      "es": "Utensilios de cocinero",
+      "de": "Kochutensilien",
+      "pt": "Utensílios de cozinheiro",
+      "it": "Utensili da cuoco"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -165,7 +201,10 @@
     "label": {
       "en": "Glassblower's tools",
       "fr": "Outils de souffleur de verre",
-      "es": "Herramientas de soplador de vidrio"
+      "es": "Herramientas de soplador de vidrio",
+      "de": "Glasbläserwerkzeug",
+      "pt": "Ferramentas de vidreiro",
+      "it": "Strumenti da soffiatore"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -180,7 +219,10 @@
     "label": {
       "en": "Jeweler's tools",
       "fr": "Outils de joaillier",
-      "es": "Herramientas de joyero"
+      "es": "Herramientas de joyero",
+      "de": "Juwelierwerkzeug",
+      "pt": "Ferramentas de joalheiro",
+      "it": "Strumenti da gioielliere"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -195,7 +237,10 @@
     "label": {
       "en": "Leatherworker's tools",
       "fr": "Outils de tanneur",
-      "es": "Herramientas de peletero"
+      "es": "Herramientas de peletero",
+      "de": "Lederwerkzeug",
+      "pt": "Ferramentas de coureiro",
+      "it": "Strumenti da conciatore"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -210,7 +255,10 @@
     "label": {
       "en": "Mason's tools",
       "fr": "Outils de maçon",
-      "es": "Herramientas de albañil"
+      "es": "Herramientas de albañil",
+      "de": "Steinmetzwerkzeug",
+      "pt": "Ferramentas de pedreiro",
+      "it": "Strumenti da costruttore"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -225,7 +273,10 @@
     "label": {
       "en": "Painter's supplies",
       "fr": "Matériel de peintre",
-      "es": "Suministros de pintor"
+      "es": "Suministros de pintor",
+      "de": "Malerzubehör",
+      "pt": "Suprimentos de pintor",
+      "it": "Scorte da pittore"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -240,7 +291,10 @@
     "label": {
       "en": "Potter's tools",
       "fr": "Outils de potier",
-      "es": "Herramientas de alfarero"
+      "es": "Herramientas de alfarero",
+      "de": "Töpferwerkzeug",
+      "pt": "Ferramentas de oleiro",
+      "it": "Strumenti da vasaio"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -255,7 +309,10 @@
     "label": {
       "en": "Smith's tools",
       "fr": "Outils de forgeron",
-      "es": "Herramientas de herrero"
+      "es": "Herramientas de herrero",
+      "de": "Schmiedewerkzeug",
+      "pt": "Ferramentas de ferreiro",
+      "it": "Strumenti da fabbro"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -270,7 +327,10 @@
     "label": {
       "en": "Tinker's tools",
       "fr": "Outils de bricoleur",
-      "es": "Herramientas de hojalatero"
+      "es": "Herramientas de hojalatero",
+      "de": "Tüftlerwerkzeug",
+      "pt": "Ferramentas de engenhoqueiro",
+      "it": "Strumenti da inventore"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -285,7 +345,10 @@
     "label": {
       "en": "Weaver's tools",
       "fr": "Outils de tisserand",
-      "es": "Herramientas de tejedor"
+      "es": "Herramientas de tejedor",
+      "de": "Weberwerkzeug",
+      "pt": "Ferramentas de tecelão",
+      "it": "Strumenti da tessitore"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -300,7 +363,10 @@
     "label": {
       "en": "Woodcarver's tools",
       "fr": "Outils de sculpteur sur bois",
-      "es": "Herramientas de tallista"
+      "es": "Herramientas de tallista",
+      "de": "Holzschnitzerwerkzeug",
+      "pt": "Ferramentas de entalhador",
+      "it": "Strumenti da intagliatore"
     },
     "parentKey": "artisans-tools",
     "tags": ["artisans-tools"],
@@ -315,7 +381,10 @@
     "label": {
       "en": "Dice set",
       "fr": "Jeu de dés",
-      "es": "Juego de dados"
+      "es": "Juego de dados",
+      "de": "Würfelset",
+      "pt": "Conjunto de dados",
+      "it": "Set di dadi"
     },
     "parentKey": "gaming-sets",
     "tags": ["gaming-sets"],
@@ -330,7 +399,10 @@
     "label": {
       "en": "Dragonchess set",
       "fr": "Échecs draconiques",
-      "es": "Ajedrez de dragones"
+      "es": "Ajedrez de dragones",
+      "de": "Drachenschachset",
+      "pt": "Conjunto de xadrez do dragão",
+      "it": "Set di scacchi dei draghi"
     },
     "parentKey": "gaming-sets",
     "tags": ["gaming-sets"],
@@ -345,7 +417,10 @@
     "label": {
       "en": "Playing card set",
       "fr": "Jeu de cartes",
-      "es": "Baraja de cartas"
+      "es": "Baraja de cartas",
+      "de": "Kartenspiel",
+      "pt": "Baralho",
+      "it": "Mazzo di carte"
     },
     "parentKey": "gaming-sets",
     "tags": ["gaming-sets"],
@@ -360,7 +435,10 @@
     "label": {
       "en": "Three-Dragon Ante set",
       "fr": "Jeu des trois dragons",
-      "es": "Juego de los tres dragones"
+      "es": "Juego de los tres dragones",
+      "de": "Drei-Drachen-Ante-Set",
+      "pt": "Conjunto de Aposta dos Três Dragões",
+      "it": "Set di Azzardo dei Tre Draghi"
     },
     "parentKey": "gaming-sets",
     "tags": ["gaming-sets"],
@@ -375,7 +453,10 @@
     "label": {
       "en": "Bagpipes",
       "fr": "Cornemuse",
-      "es": "Gaita"
+      "es": "Gaita",
+      "de": "Dudelsack",
+      "pt": "Gaita de foles",
+      "it": "Cornamusa"
     },
     "parentKey": "musical-instruments",
     "tags": ["musical-instruments"],
@@ -390,7 +471,10 @@
     "label": {
       "en": "Drum",
       "fr": "Tambour",
-      "es": "Tambor"
+      "es": "Tambor",
+      "de": "Trommel",
+      "pt": "Tambor",
+      "it": "Tamburo"
     },
     "parentKey": "musical-instruments",
     "tags": ["musical-instruments"],
@@ -405,7 +489,10 @@
     "label": {
       "en": "Dulcimer",
       "fr": "Tympanon",
-      "es": "Dulcémele"
+      "es": "Dulcémele",
+      "de": "Hackbrett",
+      "pt": "Saltério",
+      "it": "Dulcimer"
     },
     "parentKey": "musical-instruments",
     "tags": ["musical-instruments"],
@@ -420,7 +507,10 @@
     "label": {
       "en": "Flute",
       "fr": "Flûte",
-      "es": "Flauta"
+      "es": "Flauta",
+      "de": "Flöte",
+      "pt": "Flauta",
+      "it": "Flauto"
     },
     "parentKey": "musical-instruments",
     "tags": ["musical-instruments"],
@@ -435,7 +525,10 @@
     "label": {
       "en": "Lute",
       "fr": "Luth",
-      "es": "Laúd"
+      "es": "Laúd",
+      "de": "Laute",
+      "pt": "Alaúde",
+      "it": "Liuto"
     },
     "parentKey": "musical-instruments",
     "tags": ["musical-instruments"],
@@ -450,7 +543,10 @@
     "label": {
       "en": "Lyre",
       "fr": "Lyre",
-      "es": "Lira"
+      "es": "Lira",
+      "de": "Leier",
+      "pt": "Lira",
+      "it": "Lira"
     },
     "parentKey": "musical-instruments",
     "tags": ["musical-instruments"],
@@ -465,7 +561,10 @@
     "label": {
       "en": "Horn",
       "fr": "Cor",
-      "es": "Cuerno"
+      "es": "Cuerno",
+      "de": "Horn",
+      "pt": "Trompa",
+      "it": "Corno"
     },
     "parentKey": "musical-instruments",
     "tags": ["musical-instruments"],
@@ -480,7 +579,10 @@
     "label": {
       "en": "Pan flute",
       "fr": "Flûte de pan",
-      "es": "Flauta de pan"
+      "es": "Flauta de pan",
+      "de": "Panflöte",
+      "pt": "Flauta de Pã",
+      "it": "Flauto di Pan"
     },
     "parentKey": "musical-instruments",
     "tags": ["musical-instruments"],
@@ -495,7 +597,10 @@
     "label": {
       "en": "Shawm",
       "fr": "Chalemie",
-      "es": "Chirimía"
+      "es": "Chirimía",
+      "de": "Schalmei",
+      "pt": "Charamela",
+      "it": "Ciaramella"
     },
     "parentKey": "musical-instruments",
     "tags": ["musical-instruments"],
@@ -510,7 +615,10 @@
     "label": {
       "en": "Viol",
       "fr": "Viole",
-      "es": "Viola"
+      "es": "Viola",
+      "de": "Gambe",
+      "pt": "Viola",
+      "it": "Viola"
     },
     "parentKey": "musical-instruments",
     "tags": ["musical-instruments"],
@@ -525,7 +633,10 @@
     "label": {
       "en": "Disguise kit",
       "fr": "Kit de déguisement",
-      "es": "Útiles para disfrazarse"
+      "es": "Útiles para disfrazarse",
+      "de": "Verkleidungsausrüstung",
+      "pt": "Kit de disfarce",
+      "it": "Trucchi per il camuffamento"
     },
     "parentKey": "kits",
     "tags": ["kits"],
@@ -540,7 +651,10 @@
     "label": {
       "en": "Forgery kit",
       "fr": "Kit de contrefaçon",
-      "es": "Útiles para falsificar"
+      "es": "Útiles para falsificar",
+      "de": "Fälscherausrüstung",
+      "pt": "Kit de falsificação",
+      "it": "Arnesi da falsario"
     },
     "parentKey": "kits",
     "tags": ["kits"],
@@ -555,7 +669,10 @@
     "label": {
       "en": "Herbalism kit",
       "fr": "Kit d'herboriste",
-      "es": "Útiles de herborista"
+      "es": "Útiles de herborista",
+      "de": "Kräuterkundeausrüstung",
+      "pt": "Kit de herbalismo",
+      "it": "Borsa da erborista"
     },
     "parentKey": "kits",
     "tags": ["kits"],
@@ -570,7 +687,10 @@
     "label": {
       "en": "Navigator's tools",
       "fr": "Instruments de navigateur",
-      "es": "Herramientas de navegante"
+      "es": "Herramientas de navegante",
+      "de": "Navigationswerkzeug",
+      "pt": "Ferramentas de navegador",
+      "it": "Strumenti da navigatore"
     },
     "parentKey": "kits",
     "tags": ["kits"],
@@ -585,7 +705,10 @@
     "label": {
       "en": "Poisoner's kit",
       "fr": "Kit d'empoisonneur",
-      "es": "Útiles de envenenador"
+      "es": "Útiles de envenenador",
+      "de": "Giftmischerausrüstung",
+      "pt": "Kit de venenos",
+      "it": "Sostanze da avvelenatore"
     },
     "parentKey": "kits",
     "tags": ["kits"],
@@ -600,7 +723,10 @@
     "label": {
       "en": "Thieves' tools",
       "fr": "Outils de voleur",
-      "es": "Herramientas de ladrón"
+      "es": "Herramientas de ladrón",
+      "de": "Diebeswerkzeug",
+      "pt": "Ferramentas de ladrão",
+      "it": "Arnesi da scasso"
     },
     "parentKey": "kits",
     "tags": ["kits"],
@@ -615,7 +741,10 @@
     "label": {
       "en": "Land vehicles",
       "fr": "Véhicules terrestres",
-      "es": "Vehículos terrestres"
+      "es": "Vehículos terrestres",
+      "de": "Landfahrzeuge",
+      "pt": "Veículos terrestres",
+      "it": "Veicoli terrestri"
     },
     "parentKey": "vehicles",
     "tags": ["vehicles"],
@@ -630,7 +759,10 @@
     "label": {
       "en": "Water vehicles",
       "fr": "Véhicules aquatiques",
-      "es": "Vehículos acuáticos"
+      "es": "Vehículos acuáticos",
+      "de": "Wasserfahrzeuge",
+      "pt": "Veículos aquáticos",
+      "it": "Veicoli acquatici"
     },
     "parentKey": "vehicles",
     "tags": ["vehicles"],

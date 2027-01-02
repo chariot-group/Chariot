@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { useUser } from "@/hooks/useUser";
 import { usePasswordForm } from "@/hooks/usePasswordForm";
 import { ArrowLeft, Eye, EyeOff, ShoppingCart, SquarePen } from "lucide-react";
+import { LOCALE_REGIONS, type Locale } from "@/i18n/request";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { Dispatch, SetStateAction, useEffect, useMemo, useRef, useState } from "react";
@@ -257,7 +258,7 @@ export default function ProfilePage() {
                   <div className="space-y-2 pb-3">
                     {filteredHistory.map((entry, index) => {
                       const entryDate = new Date(entry.date);
-                      const dateLocale = locale === "fr" ? "fr-FR" : locale === "es" ? "es-ES" : "en-US";
+                      const dateLocale = LOCALE_REGIONS[locale as Locale] ?? LOCALE_REGIONS.en;
                       const formattedDate = entryDate.toLocaleDateString(dateLocale, {
                         day: "2-digit",
                         month: "2-digit",

@@ -1,3 +1,4 @@
+import type { StateLink } from "@/components/initiativeTracker/stateLinks";
 import type {
   InitiativeTrackerConditionDuration,
   InitiativeTrackerConditionEntry,
@@ -35,17 +36,20 @@ export function durationToRemainingSeconds(
 export function buildConditionEntry(
   condition: InitiativeTrackerConditionEntry["condition"],
   duration?: InitiativeTrackerConditionDuration,
+  link?: StateLink,
 ): InitiativeTrackerConditionEntry {
+  const base: InitiativeTrackerConditionEntry = { condition, ...(link ? { link } : {}) };
+
   if (!duration) {
-    return { condition };
+    return base;
   }
 
   if (duration.unit === "untilCombatEnd") {
-    return { condition, duration: { amount: 1, unit: "untilCombatEnd" } };
+    return { ...base, duration: { amount: 1, unit: "untilCombatEnd" } };
   }
 
   return {
-    condition,
+    ...base,
     duration,
     remainingSeconds: durationToRemainingSeconds(duration),
   };

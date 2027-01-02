@@ -498,6 +498,25 @@
         "saveDialogDescription": "{name} mantiene « {spell} » y acaba de recibir {damage} de daño.",
         "saveDialogReminder": "Se requiere una tirada de salvación de Constitución (CD {dc}) para mantener la concentración."
       },
+      "stateLink": {
+        "source": "Causado por",
+        "noSource": "Ningún combatiente",
+        "whileConcentrating": "Mientras {source} se concentre en «{spell}»",
+        "targets": "Aplicar a",
+        "confirm": "Vincular",
+        "link": "Vincular «{state}» a un combatiente",
+        "unlink": "Desvincular «{state}» de su causa",
+        "causedBy": "Causado por {source}",
+        "causedByConcentration": "Causado por {source} (concentración: {spell})",
+        "askTitle": "¿Añadir un estado con «{spell}»?",
+        "askDescription": "El estado desaparecerá si {source} pierde la concentración o cae a 0 PG.",
+        "chooseState": "Elegir un estado",
+        "skip": "No añadir ningún estado",
+        "addToTargets": "Añadir un estado a otros",
+        "sendFailed": "No se ha podido enviar el estado. Comprueba tu conexión e inténtalo de nuevo.",
+        "update": "Actualizar",
+        "endsConcentration": "Nadie tendrá ya este estado: la concentración de {source} terminará."
+      },
       "visibilityDialog": {
         "title": "Visibilidad para jugadores",
         "showToPlayers": "Mostrar esta fila a los jugadores",
@@ -825,7 +844,10 @@
     "languages": {
       "fr": "🇫🇷 Francés",
       "en": "🇬🇧 Inglés",
-      "es": "🇪🇸 Español"
+      "es": "🇪🇸 Español",
+      "de": "🇩🇪 Alemán",
+      "pt": "🇧🇷 Portugués (Brasil)",
+      "it": "🇮🇹 Italiano"
     },
     "themePreference": "Tema",
     "themePreferenceAria": "Tema de la aplicación",
@@ -1642,6 +1664,9 @@
             "Veterano mercenario",
             "Pirata",
             "Cazarrecompensas urbano",
+            "Tonto del pueblo",
+            "Filósofo planar",
+            "Viajero",
             "Trasfondo personalizado"
           ]
         },

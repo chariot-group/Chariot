@@ -498,6 +498,25 @@
         "saveDialogDescription": "{name} is maintaining \"{spell}\" and just took {damage} damage.",
         "saveDialogReminder": "A Constitution saving throw (DC {dc}) is required to keep concentration."
       },
+      "stateLink": {
+        "source": "Caused by",
+        "noSource": "No combatant",
+        "whileConcentrating": "As long as {source} concentrates on “{spell}”",
+        "targets": "Apply to",
+        "confirm": "Link",
+        "link": "Link “{state}” to a combatant",
+        "unlink": "Unlink “{state}” from its cause",
+        "causedBy": "Caused by {source}",
+        "causedByConcentration": "Caused by {source} (concentration: {spell})",
+        "askTitle": "Add a condition with “{spell}”?",
+        "askDescription": "The condition will end if {source} loses concentration or drops to 0 HP.",
+        "chooseState": "Choose a condition",
+        "skip": "Don't add a condition",
+        "addToTargets": "Add a condition to others",
+        "sendFailed": "The condition could not be sent. Check your connection and try again.",
+        "update": "Update",
+        "endsConcentration": "No one will have this condition anymore: {source}'s concentration will end."
+      },
       "visibilityDialog": {
         "title": "Player visibility",
         "showToPlayers": "Show this row to players",
@@ -825,7 +844,10 @@
     "languages": {
       "fr": "🇫🇷 French",
       "en": "🇬🇧 English",
-      "es": "🇪🇸 Spanish"
+      "es": "🇪🇸 Spanish",
+      "de": "🇩🇪 German",
+      "pt": "🇧🇷 Portuguese (Brazil)",
+      "it": "🇮🇹 Italian"
     },
     "themePreference": "Theme",
     "themePreferenceAria": "Application theme",
@@ -1642,6 +1664,9 @@
             "Mercenary Veteran",
             "Pirate",
             "Urban Bounty Hunter",
+            "Village Idiot",
+            "Planar Philosopher",
+            "Traveler",
             "Custom Background"
           ]
         },
