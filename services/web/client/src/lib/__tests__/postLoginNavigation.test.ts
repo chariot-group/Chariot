@@ -92,7 +92,7 @@ describe("FR-post-auth-navigation — destination locale and account locale sync
     });
 
     it("failure: an unsupported account locale is ignored", () => {
-      expect(resolvePostLoginLocale("/fr", "de")).toBe("fr");
+      expect(resolvePostLoginLocale("/fr", "nl")).toBe("fr");
     });
   });
 

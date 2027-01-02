@@ -5,7 +5,10 @@
     "label": {
       "en": "Black dragon",
       "fr": "Dragon noir",
-      "es": "Dragón negro"
+      "es": "Dragón negro",
+      "de": "Schwarzer Drache",
+      "pt": "Dragão negro",
+      "it": "Drago nero"
     },
     "tags": [],
     "data": {
@@ -26,7 +29,10 @@
     "label": {
       "en": "Blue dragon",
       "fr": "Dragon bleu",
-      "es": "Dragón azul"
+      "es": "Dragón azul",
+      "de": "Blauer Drache",
+      "pt": "Dragão azul",
+      "it": "Drago blu"
     },
     "tags": [],
     "data": {
@@ -47,7 +53,10 @@
     "label": {
       "en": "Brass dragon",
       "fr": "Dragon d'airain",
-      "es": "Dragón de latón"
+      "es": "Dragón de latón",
+      "de": "Messingdrache",
+      "pt": "Dragão de latão",
+      "it": "Drago d'ottone"
     },
     "tags": [],
     "data": {
@@ -68,7 +77,10 @@
     "label": {
       "en": "Bronze dragon",
       "fr": "Dragon de bronze",
-      "es": "Dragón de bronce"
+      "es": "Dragón de bronce",
+      "de": "Bronzedrache",
+      "pt": "Dragão de bronze",
+      "it": "Drago di bronzo"
     },
     "tags": [],
     "data": {
@@ -89,7 +101,10 @@
     "label": {
       "en": "Copper dragon",
       "fr": "Dragon de cuivre",
-      "es": "Dragón de cobre"
+      "es": "Dragón de cobre",
+      "de": "Kupferdrache",
+      "pt": "Dragão de cobre",
+      "it": "Drago di rame"
     },
     "tags": [],
     "data": {
@@ -110,7 +125,10 @@
     "label": {
       "en": "Gold dragon",
       "fr": "Dragon d'or",
-      "es": "Dragón de oro"
+      "es": "Dragón de oro",
+      "de": "Golddrache",
+      "pt": "Dragão de ouro",
+      "it": "Drago d'oro"
     },
     "tags": [],
     "data": {
@@ -131,7 +149,10 @@
     "label": {
       "en": "Green dragon",
       "fr": "Dragon vert",
-      "es": "Dragón verde"
+      "es": "Dragón verde",
+      "de": "Grüner Drache",
+      "pt": "Dragão verde",
+      "it": "Drago verde"
     },
     "tags": [],
     "data": {
@@ -152,7 +173,10 @@
     "label": {
       "en": "Red dragon",
       "fr": "Dragon rouge",
-      "es": "Dragón rojo"
+      "es": "Dragón rojo",
+      "de": "Roter Drache",
+      "pt": "Dragão vermelho",
+      "it": "Drago rosso"
     },
     "tags": [],
     "data": {
@@ -173,7 +197,10 @@
     "label": {
       "en": "Silver dragon",
       "fr": "Dragon d'argent",
-      "es": "Dragón de plata"
+      "es": "Dragón de plata",
+      "de": "Silberdrache",
+      "pt": "Dragão de prata",
+      "it": "Drago d'argento"
     },
     "tags": [],
     "data": {
@@ -194,7 +221,10 @@
     "label": {
       "en": "White dragon",
       "fr": "Dragon blanc",
-      "es": "Dragón blanco"
+      "es": "Dragón blanco",
+      "de": "Weißer Drache",
+      "pt": "Dragão branco",
+      "it": "Drago bianco"
     },
     "tags": [],
     "data": {
@@ -215,13 +245,19 @@
     "label": {
       "en": "Dragon Ancestor",
       "fr": "Ancêtre dragon",
-      "es": "Ancestro dracónico"
+      "es": "Ancestro dracónico",
+      "de": "Drachenahne",
+      "pt": "Ancestral Dracônico",
+      "it": "Antenato Draconico"
     },
     "parentKey": "draconic-bloodline",
     "description": {
       "en": "Choose one type of dragon as your ancestor; its damage type is used by later features. You can speak, read and write Draconic, and when you make a Charisma check to interact with dragons, your proficiency bonus is doubled if it applies.",
       "fr": "Choisis un type de dragon comme ancêtre ; son type de dégâts est utilisé par des aptitudes ultérieures. Tu sais parler, lire et écrire le draconique, et lorsque tu fais un test de Charisme pour interagir avec des dragons, ton bonus de maîtrise est doublé s'il s'applique.",
-      "es": "Elige un tipo de dragón como ancestro; su tipo de daño lo usan rasgos posteriores. Puedes hablar, leer y escribir dracónico, y en las pruebas de Carisma para interactuar con dragones tu bonificador por competencia se duplica si se aplica."
+      "es": "Elige un tipo de dragón como ancestro; su tipo de daño lo usan rasgos posteriores. Puedes hablar, leer y escribir dracónico, y en las pruebas de Carisma para interactuar con dragones tu bonificador por competencia se duplica si se aplica.",
+      "de": "Wähle eine Drachenart als Ahnen; ihre Schadensart wird von späteren Merkmalen genutzt. Du kannst Drakonisch sprechen, lesen und schreiben, und bei Charismawürfen im Umgang mit Drachen wird dein Übungsbonus verdoppelt, falls er gilt.",
+      "pt": "Escolha um tipo de dragão como ancestral; o tipo de dano dele é usado por características posteriores. Você sabe falar, ler e escrever Dracônico e, em testes de Carisma para interagir com dragões, seu bônus de proficiência é dobrado se for aplicável.",
+      "it": "Scegli un tipo di drago come antenato; il suo tipo di danno è usato da privilegi successivi. Sai parlare, leggere e scrivere il Draconico e, quando effettui una prova di Carisma per interagire con i draghi, il bonus di competenza è raddoppiato se si applica."
     },
     "level": 1,
     "tags": [],
@@ -240,12 +276,18 @@
         "label": {
           "en": "Dragon ancestor",
           "fr": "Ancêtre draconique",
-          "es": "Ancestro dracónico"
+          "es": "Ancestro dracónico",
+          "de": "Drachenahne",
+          "pt": "Ancestral dracônico",
+          "it": "Antenato draconico"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "dragon-ancestor"
@@ -261,13 +303,19 @@
     "label": {
       "en": "Draconic Resilience",
       "fr": "Résistance draconique",
-      "es": "Resiliencia dracónica"
+      "es": "Resiliencia dracónica",
+      "de": "Drakonische Widerstandskraft",
+      "pt": "Resiliência Dracônica",
+      "it": "Resilienza Draconica"
     },
     "parentKey": "draconic-bloodline",
     "description": {
       "en": "Your hit point maximum increases by 1, and by 1 again each time you gain a level in this class. When you aren't wearing armor, your AC equals 13 + your Dexterity modifier.",
       "fr": "Ton maximum de points de vie augmente de 1, puis de 1 à chaque niveau gagné dans cette classe. Lorsque tu ne portes pas d'armure, ta CA est égale à 13 + ton modificateur de Dextérité.",
-      "es": "Tus puntos de golpe máximos aumentan en 1, y en 1 más cada vez que subes de nivel en esta clase. Cuando no llevas armadura, tu CA es 13 + tu modificador de Destreza."
+      "es": "Tus puntos de golpe máximos aumentan en 1, y en 1 más cada vez que subes de nivel en esta clase. Cuando no llevas armadura, tu CA es 13 + tu modificador de Destreza.",
+      "de": "Dein Trefferpunktemaximum steigt um 1 und bei jedem Stufenaufstieg in dieser Klasse erneut um 1. Wenn du keine Rüstung trägst, beträgt deine RK 13 + dein Geschicklichkeitsmodifikator.",
+      "pt": "Seu máximo de pontos de vida aumenta em 1, e em mais 1 a cada nível ganho nesta classe. Quando não estiver usando armadura, sua CA é igual a 13 + seu modificador de Destreza.",
+      "it": "Il tuo massimo di punti ferita aumenta di 1, e di 1 ancora ogni volta che ottieni un livello in questa classe. Quando non indossi armature, la tua CA è pari a 13 + il modificatore di Destrezza."
     },
     "level": 1,
     "tags": [],
@@ -297,13 +345,19 @@
     "label": {
       "en": "Elemental Affinity",
       "fr": "Affinité élémentaire",
-      "es": "Afinidad elemental"
+      "es": "Afinidad elemental",
+      "de": "Elementare Affinität",
+      "pt": "Afinidade Elemental",
+      "it": "Affinità Elementale"
     },
     "parentKey": "draconic-bloodline",
     "description": {
       "en": "When you cast a spell that deals damage of your ancestry's type, add your Charisma modifier to one damage roll of it. At the same time, you can spend 1 sorcery point to gain resistance to that damage type for 1 hour.",
       "fr": "Lorsque tu lances un sort qui inflige des dégâts du type de ton ascendance, ajoute ton modificateur de Charisme à l'un de ses jets de dégâts. Au même moment, tu peux dépenser 1 point de sorcellerie pour obtenir la résistance à ce type de dégâts pendant 1 heure.",
-      "es": "Cuando lanzas un conjuro que inflige daño del tipo de tu linaje, suma tu modificador de Carisma a una de sus tiradas de daño. A la vez, puedes gastar 1 punto de hechicería para obtener resistencia a ese tipo de daño durante 1 hora."
+      "es": "Cuando lanzas un conjuro que inflige daño del tipo de tu linaje, suma tu modificador de Carisma a una de sus tiradas de daño. A la vez, puedes gastar 1 punto de hechicería para obtener resistencia a ese tipo de daño durante 1 hora.",
+      "de": "Wenn du einen Zauber wirkst, der Schaden der Art deiner Abstammung verursacht, addiere deinen Charismamodifikator zu einem seiner Schadenswürfe. Gleichzeitig kannst du 1 Zaubereipunkt ausgeben, um 1 Stunde lang Resistenz gegen diese Schadensart zu erhalten.",
+      "pt": "Quando conjurar uma magia que cause dano do tipo da sua ancestralidade, some seu modificador de Carisma a uma rolagem de dano dela. Ao mesmo tempo, pode gastar 1 ponto de feitiçaria para ganhar resistência a esse tipo de dano por 1 hora.",
+      "it": "Quando lanci un incantesimo che infligge danni del tipo della tua discendenza, aggiungi il modificatore di Carisma a uno dei suoi tiri dei danni. Contemporaneamente puoi spendere 1 punto stregoneria per ottenere resistenza a quel tipo di danno per 1 ora."
     },
     "level": 6,
     "tags": [],
@@ -317,13 +371,19 @@
     "label": {
       "en": "Dragon Wings",
       "fr": "Ailes de dragon",
-      "es": "Alas de dragón"
+      "es": "Alas de dragón",
+      "de": "Drachenflügel",
+      "pt": "Asas de Dragão",
+      "it": "Ali di Drago"
     },
     "parentKey": "draconic-bloodline",
     "description": {
       "en": "As a bonus action, you sprout dragon wings, gaining a flying speed equal to your current speed until you dismiss them as a bonus action. You can't manifest them while wearing armor not made to accommodate them.",
       "fr": "Par une action bonus, des ailes de dragon te poussent dans le dos et te donnent une vitesse de vol égale à ta vitesse actuelle jusqu'à ce que tu les fasses disparaître par une action bonus. Tu ne peux pas les déployer avec une armure non adaptée.",
-      "es": "Como acción adicional, te brotan alas de dragón y obtienes una velocidad de vuelo igual a tu velocidad actual hasta que las retires como acción adicional. No puedes desplegarlas con una armadura no adaptada."
+      "es": "Como acción adicional, te brotan alas de dragón y obtienes una velocidad de vuelo igual a tu velocidad actual hasta que las retires como acción adicional. No puedes desplegarlas con una armadura no adaptada.",
+      "de": "Als Bonusaktion lässt du dir Drachenflügel wachsen und erhältst eine Flugbewegungsrate in Höhe deiner aktuellen Bewegungsrate, bis du sie als Bonusaktion verschwinden lässt. In einer Rüstung, die nicht dafür gefertigt ist, kannst du sie nicht erscheinen lassen.",
+      "pt": "Com uma ação bônus, você faz brotar asas de dragão, ganhando deslocamento de voo igual ao seu deslocamento atual até dispensá-las com uma ação bônus. Você não pode manifestá-las usando uma armadura que não tenha sido feita para acomodá-las.",
+      "it": "Con un'azione bonus, ti fai spuntare ali di drago e ottieni una velocità di volo pari alla tua velocità attuale finché non le congedi con un'azione bonus. Non puoi manifestarle se indossi un'armatura non adattata ad accoglierle."
     },
     "level": 14,
     "tags": [],
@@ -337,13 +397,19 @@
     "label": {
       "en": "Draconic Presence",
       "fr": "Présence draconique",
-      "es": "Presencia dracónica"
+      "es": "Presencia dracónica",
+      "de": "Drakonische Präsenz",
+      "pt": "Presença Dracônica",
+      "it": "Presenza Draconica"
     },
     "parentKey": "draconic-bloodline",
     "description": {
       "en": "As an action, spend 5 sorcery points to exude an aura of awe or fear (your choice) to a distance of 60 feet for 1 minute (concentration). Each hostile creature that starts its turn in the aura must succeed on a Wisdom saving throw or be charmed (awe) or frightened (fear) until the aura ends; a successful save makes it immune for 24 hours.",
       "fr": "Par une action, dépense 5 points de sorcellerie pour émettre une aura de fascination ou de terreur (au choix) sur 18 m pendant 1 minute (concentration). Chaque créature hostile qui commence son tour dans l'aura doit réussir un jet de sauvegarde de Sagesse ou être charmée (fascination) ou effrayée (terreur) jusqu'à la fin de l'aura ; une réussite l'immunise pendant 24 heures.",
-      "es": "Como acción, gasta 5 puntos de hechicería para emanar un aura de asombro o miedo (a tu elección) de 60 pies durante 1 minuto (concentración). Cada criatura hostil que empiece su turno en el aura debe superar una tirada de salvación de Sabiduría o quedar hechizada (asombro) o asustada (miedo) hasta que acabe el aura; si la supera, es inmune durante 24 horas."
+      "es": "Como acción, gasta 5 puntos de hechicería para emanar un aura de asombro o miedo (a tu elección) de 60 pies durante 1 minuto (concentración). Cada criatura hostil que empiece su turno en el aura debe superar una tirada de salvación de Sabiduría o quedar hechizada (asombro) o asustada (miedo) hasta que acabe el aura; si la supera, es inmune durante 24 horas.",
+      "de": "Als Aktion gibst du 5 Zaubereipunkte aus, um 1 Minute lang (Konzentration) bis in 18 m Entfernung eine Aura der Ehrfurcht oder der Angst (nach Wahl) auszustrahlen. Jeder feindlichen Kreatur, die ihren Zug in der Aura beginnt, muss ein Weisheitsrettungswurf gelingen, oder sie ist bezaubert (Ehrfurcht) oder verängstigt (Angst), bis die Aura endet; ein gelungener Wurf macht sie 24 Stunden lang immun.",
+      "pt": "Com uma ação, gaste 5 pontos de feitiçaria para emanar uma aura de fascínio ou medo (à sua escolha) a até 18 m por 1 minuto (concentração). Cada criatura hostil que começar o turno na aura deve passar em um teste de resistência de Sabedoria ou ficar enfeitiçada (fascínio) ou amedrontada (medo) até a aura terminar; passar no teste a torna imune por 24 horas.",
+      "it": "Con un'azione, spendi 5 punti stregoneria per emanare un'aura di soggezione o paura (a tua scelta) fino a 18 m per 1 minuto (concentrazione). Ogni creatura ostile che inizia il turno nell'aura deve superare un tiro salvezza su Saggezza o essere affascinata (soggezione) o spaventata (paura) finché l'aura non termina; se lo supera, è immune per 24 ore."
     },
     "level": 18,
     "tags": [],
@@ -357,13 +423,19 @@
     "label": {
       "en": "Wild Magic Surge",
       "fr": "Déferlement de magie sauvage",
-      "es": "Oleada de magia salvaje"
+      "es": "Oleada de magia salvaje",
+      "de": "Woge wilder Magie",
+      "pt": "Surto de Magia Selvagem",
+      "it": "Impulso di Magia Selvaggia"
     },
     "parentKey": "wild-magic",
     "description": {
       "en": "Immediately after you cast a sorcerer spell of 1st level or higher, the GM can have you roll a d20 (with your own dice). On a 1, roll on the Wild Magic Surge table to create a random magical effect.",
       "fr": "Juste après que tu as lancé un sort d'ensorceleur de niveau 1 ou supérieur, le MJ peut te demander de lancer un d20 (avec tes propres dés). Sur un 1, lance un dé sur la table des déferlements de magie sauvage pour créer un effet magique aléatoire.",
-      "es": "Justo después de lanzar un conjuro de hechicero de nivel 1 o superior, el DJ puede pedirte que tires un d20 (con tus propios dados). Con un 1, tira en la tabla de oleadas de magia salvaje para crear un efecto mágico aleatorio."
+      "es": "Justo después de lanzar un conjuro de hechicero de nivel 1 o superior, el DJ puede pedirte que tires un d20 (con tus propios dados). Con un 1, tira en la tabla de oleadas de magia salvaje para crear un efecto mágico aleatorio.",
+      "de": "Unmittelbar nachdem du einen Zaubererzauber des 1. oder eines höheren Grades gewirkt hast, kann der SL dich einen W20 (mit deinen eigenen Würfeln) werfen lassen. Bei einer 1 würfelst du auf der Tabelle für Wogen wilder Magie einen zufälligen magischen Effekt aus.",
+      "pt": "Imediatamente após você conjurar uma magia de feiticeiro de 1º nível ou superior, o Mestre pode pedir que role um d20 (com seus próprios dados). Em um resultado 1, role na tabela de Surto de Magia Selvagem para criar um efeito mágico aleatório.",
+      "it": "Subito dopo che lanci un incantesimo da stregone di 1° livello o superiore, il GM può farti tirare un d20 (con i tuoi dadi). Con un 1, tira sulla tabella Impulso di Magia Selvaggia per creare un effetto magico casuale."
     },
     "level": 1,
     "tags": [],
@@ -377,13 +449,19 @@
     "label": {
       "en": "Tides of Chaos",
       "fr": "Marées du chaos",
-      "es": "Mareas del caos"
+      "es": "Mareas del caos",
+      "de": "Gezeiten des Chaos",
+      "pt": "Marés do Caos",
+      "it": "Maree del Caos"
     },
     "parentKey": "wild-magic",
     "description": {
       "en": "You can gain advantage on one attack roll, ability check or saving throw. You regain this after a long rest, or earlier if the GM has you roll on the Wild Magic Surge table after you cast a sorcerer spell of 1st level or higher.",
       "fr": "Tu peux obtenir l'avantage à un jet d'attaque, un test de caractéristique ou un jet de sauvegarde. Tu récupères cette capacité après un repos long, ou plus tôt si le MJ te fait lancer un dé sur la table des déferlements après un sort d'ensorceleur de niveau 1 ou supérieur.",
-      "es": "Puedes obtener ventaja en una tirada de ataque, prueba de característica o tirada de salvación. Lo recuperas tras un descanso largo, o antes si el DJ te hace tirar en la tabla de oleadas tras un conjuro de hechicero de nivel 1 o superior."
+      "es": "Puedes obtener ventaja en una tirada de ataque, prueba de característica o tirada de salvación. Lo recuperas tras un descanso largo, o antes si el DJ te hace tirar en la tabla de oleadas tras un conjuro de hechicero de nivel 1 o superior.",
+      "de": "Du kannst Vorteil bei einem Angriffs-, Attributs- oder Rettungswurf erhalten. Dies erneuert sich nach einer langen Rast oder früher, wenn der SL dich nach dem Wirken eines Zaubererzaubers des 1. oder eines höheren Grades auf der Tabelle für Wogen wilder Magie würfeln lässt.",
+      "pt": "Você pode ganhar vantagem em uma jogada de ataque, teste de atributo ou teste de resistência. Recupera isso após um descanso longo, ou antes, se o Mestre pedir uma rolagem na tabela de Surto de Magia Selvagem após você conjurar uma magia de feiticeiro de 1º nível ou superior.",
+      "it": "Puoi ottenere vantaggio a un tiro per colpire, una prova di caratteristica o un tiro salvezza. Recuperi questa capacità dopo un riposo lungo, o prima se il GM ti fa tirare sulla tabella Impulso di Magia Selvaggia dopo che lanci un incantesimo da stregone di 1° livello o superiore."
     },
     "level": 1,
     "tags": [],
@@ -404,13 +482,19 @@
     "label": {
       "en": "Bend Luck",
       "fr": "Chance tordue",
-      "es": "Torcer la suerte"
+      "es": "Torcer la suerte",
+      "de": "Glück beugen",
+      "pt": "Dobrar a Sorte",
+      "it": "Piegare la Fortuna"
     },
     "parentKey": "wild-magic",
     "description": {
       "en": "When another creature you can see makes an attack roll, ability check or saving throw, you can use your reaction and spend 2 sorcery points to roll 1d4 and add or subtract it from the creature's roll, after it rolls but before the outcome.",
       "fr": "Lorsqu'une autre créature que tu vois fait un jet d'attaque, un test de caractéristique ou un jet de sauvegarde, tu peux utiliser ta réaction et dépenser 2 points de sorcellerie pour lancer 1d4 et l'ajouter à son jet ou l'en soustraire, après le jet mais avant l'issue.",
-      "es": "Cuando otra criatura que puedas ver haga una tirada de ataque, prueba de característica o tirada de salvación, puedes usar tu reacción y gastar 2 puntos de hechicería para tirar 1d4 y sumarlo o restarlo a su tirada, tras tirar pero antes del resultado."
+      "es": "Cuando otra criatura que puedas ver haga una tirada de ataque, prueba de característica o tirada de salvación, puedes usar tu reacción y gastar 2 puntos de hechicería para tirar 1d4 y sumarlo o restarlo a su tirada, tras tirar pero antes del resultado.",
+      "de": "Wenn eine andere Kreatur, die du siehst, einen Angriffs-, Attributs- oder Rettungswurf ausführt, kannst du als Reaktion 2 Zaubereipunkte ausgeben, um 1W4 zu würfeln und zu ihrem Wurf zu addieren oder davon abzuziehen, nachdem sie gewürfelt hat, aber bevor der Ausgang feststeht.",
+      "pt": "Quando outra criatura que você possa ver faz uma jogada de ataque, teste de atributo ou teste de resistência, você pode usar sua reação e gastar 2 pontos de feitiçaria para rolar 1d4 e somar ou subtrair o valor da rolagem dela, após ela rolar, mas antes do resultado.",
+      "it": "Quando un'altra creatura che puoi vedere effettua un tiro per colpire, una prova di caratteristica o un tiro salvezza, puoi usare la reazione e spendere 2 punti stregoneria per tirare 1d4 e aggiungerlo o sottrarlo al suo tiro, dopo che ha tirato ma prima dell'esito."
     },
     "level": 6,
     "tags": [],
@@ -424,13 +508,19 @@
     "label": {
       "en": "Controlled Chaos",
       "fr": "Chaos maîtrisé",
-      "es": "Caos controlado"
+      "es": "Caos controlado",
+      "de": "Kontrolliertes Chaos",
+      "pt": "Caos Controlado",
+      "it": "Caos Controllato"
     },
     "parentKey": "wild-magic",
     "description": {
       "en": "Whenever you roll on the Wild Magic Surge table, you can roll twice and use either result.",
       "fr": "Chaque fois que tu lances un dé sur la table des déferlements de magie sauvage, tu peux le lancer deux fois et choisir le résultat.",
-      "es": "Siempre que tires en la tabla de oleadas de magia salvaje, puedes tirar dos veces y elegir cualquiera de los resultados."
+      "es": "Siempre que tires en la tabla de oleadas de magia salvaje, puedes tirar dos veces y elegir cualquiera de los resultados.",
+      "de": "Wenn du auf der Tabelle für Wogen wilder Magie würfelst, kannst du zweimal würfeln und eines der beiden Ergebnisse wählen.",
+      "pt": "Sempre que rolar na tabela de Surto de Magia Selvagem, você pode rolar duas vezes e usar qualquer um dos resultados.",
+      "it": "Ogni volta che tiri sulla tabella Impulso di Magia Selvaggia, puoi tirare due volte e usare uno dei due risultati."
     },
     "level": 14,
     "tags": [],
@@ -444,13 +534,19 @@
     "label": {
       "en": "Spell Bombardment",
       "fr": "Bombardement de sorts",
-      "es": "Bombardeo de conjuros"
+      "es": "Bombardeo de conjuros",
+      "de": "Zauberbombardement",
+      "pt": "Bombardeio de Magia",
+      "it": "Bombardamento di Incantesimi"
     },
     "parentKey": "wild-magic",
     "description": {
       "en": "When you roll damage for a spell and roll the highest number possible on any of the dice, choose one of those dice, roll it again and add that roll to the damage. Once per turn.",
       "fr": "Lorsque tu lances les dégâts d'un sort et obtiens le résultat maximal sur l'un des dés, choisis l'un de ces dés, relance-le et ajoute ce résultat aux dégâts. Une fois par tour.",
-      "es": "Cuando tiras daño de un conjuro y sacas el valor máximo en alguno de los dados, elige uno de ellos, vuelve a tirarlo y suma el resultado al daño. Una vez por turno."
+      "es": "Cuando tiras daño de un conjuro y sacas el valor máximo en alguno de los dados, elige uno de ellos, vuelve a tirarlo y suma el resultado al daño. Una vez por turno.",
+      "de": "Wenn du den Schaden eines Zaubers würfelst und auf einem Würfel das höchstmögliche Ergebnis erzielst, wähle einen dieser Würfel, wirf ihn erneut und addiere das Ergebnis zum Schaden. Einmal pro Zug.",
+      "pt": "Quando rolar o dano de uma magia e tirar o maior número possível em qualquer dado, escolha um desses dados, role-o de novo e some o resultado ao dano. Uma vez por turno.",
+      "it": "Quando tiri i danni di un incantesimo e ottieni il valore massimo su uno dei dadi, scegli uno di quei dadi, tiralo di nuovo e aggiungi il risultato ai danni. Una volta per turno."
     },
     "level": 18,
     "tags": [],
@@ -464,13 +560,19 @@
     "label": {
       "en": "Expanded Spell List",
       "fr": "Liste de sorts étendue",
-      "es": "Lista de conjuros ampliada"
+      "es": "Lista de conjuros ampliada",
+      "de": "Erweiterte Zauberliste",
+      "pt": "Lista de Magias Expandida",
+      "it": "Lista degli Incantesimi Ampliata"
     },
     "parentKey": "the-archfey",
     "description": {
       "en": "Your patron lets you choose from an expanded list of spells when you learn a warlock spell: these spells are added to the warlock spell list for you.",
       "fr": "Ton protecteur te permet de choisir dans une liste de sorts étendue lorsque tu apprends un sort de sorcier : ces sorts s'ajoutent pour toi à la liste des sorts de sorcier.",
-      "es": "Tu patrón te permite elegir de una lista ampliada al aprender un conjuro de brujo: estos conjuros se añaden para ti a la lista de conjuros de brujo."
+      "es": "Tu patrón te permite elegir de una lista ampliada al aprender un conjuro de brujo: estos conjuros se añaden para ti a la lista de conjuros de brujo.",
+      "de": "Dein Schutzherr lässt dich beim Lernen von Hexenmeisterzaubern aus einer erweiterten Liste wählen: Diese Zauber werden für dich zur Zauberliste des Hexenmeisters hinzugefügt.",
+      "pt": "Seu patrono permite escolher de uma lista expandida ao aprender uma magia de bruxo: essas magias são adicionadas à lista de magias de bruxo para você.",
+      "it": "Il tuo patrono ti permette di scegliere da una lista ampliata quando impari un incantesimo da warlock: per te questi incantesimi sono aggiunti alla lista del warlock."
     },
     "level": 1,
     "tags": [],
@@ -539,13 +641,19 @@
     "label": {
       "en": "Fey Presence",
       "fr": "Présence féerique",
-      "es": "Presencia feérica"
+      "es": "Presencia feérica",
+      "de": "Feenpräsenz",
+      "pt": "Presença Feérica",
+      "it": "Presenza Fatata"
     },
     "parentKey": "the-archfey",
     "description": {
       "en": "As an action, each creature in a 10-foot cube originating from you must succeed on a Wisdom saving throw against your warlock spell save DC or be charmed or frightened by you (your choice) until the end of your next turn. Once per short or long rest.",
       "fr": "Par une action, chaque créature dans un cube de 3 m partant de toi doit réussir un jet de sauvegarde de Sagesse contre ton DD de sort de sorcier ou être charmée ou effrayée par toi (au choix) jusqu'à la fin de ton prochain tour. Une fois par repos court ou long.",
-      "es": "Como acción, cada criatura en un cubo de 10 pies que parta de ti debe superar una tirada de salvación de Sabiduría contra tu CD de conjuro de brujo o quedar hechizada o asustada por ti (a tu elección) hasta el final de tu siguiente turno. Una vez por descanso corto o largo."
+      "es": "Como acción, cada criatura en un cubo de 10 pies que parta de ti debe superar una tirada de salvación de Sabiduría contra tu CD de conjuro de brujo o quedar hechizada o asustada por ti (a tu elección) hasta el final de tu siguiente turno. Una vez por descanso corto o largo.",
+      "de": "Als Aktion muss jeder Kreatur in einem von dir ausgehenden Würfel von 3 m ein Weisheitsrettungswurf gegen deinen Hexenmeister-Zauberrettungswurf-SG gelingen, oder sie ist bis zum Ende deines nächsten Zugs von dir bezaubert oder vor dir verängstigt (nach Wahl). Einmal pro kurzer oder langer Rast.",
+      "pt": "Com uma ação, cada criatura em um cubo de 3 m originado em você deve passar em um teste de resistência de Sabedoria contra sua CD de magia de bruxo ou ficar enfeitiçada ou amedrontada por você (à sua escolha) até o fim do seu próximo turno. Uma vez por descanso curto ou longo.",
+      "it": "Con un'azione, ogni creatura in un cubo di 3 m che ha origine da te deve superare un tiro salvezza su Saggezza contro la CD dei tuoi incantesimi da warlock o essere affascinata o spaventata da te (a tua scelta) fino alla fine del tuo prossimo turno. Una volta per riposo breve o lungo."
     },
     "level": 1,
     "tags": [],
@@ -566,13 +674,19 @@
     "label": {
       "en": "Misty Escape",
       "fr": "Fuite brumeuse",
-      "es": "Huida brumosa"
+      "es": "Huida brumosa",
+      "de": "Nebelhafte Flucht",
+      "pt": "Fuga Nebulosa",
+      "it": "Fuga nella Nebbia"
     },
     "parentKey": "the-archfey",
     "description": {
       "en": "When you take damage, you can use your reaction to turn invisible and teleport up to 60 feet to an unoccupied space you can see. You remain invisible until the start of your next turn or until you attack or cast a spell. Once per short or long rest.",
       "fr": "Lorsque tu subis des dégâts, tu peux utiliser ta réaction pour devenir invisible et te téléporter jusqu'à 18 m dans un espace inoccupé que tu vois. Tu restes invisible jusqu'au début de ton prochain tour ou jusqu'à ce que tu attaques ou lances un sort. Une fois par repos court ou long.",
-      "es": "Cuando recibes daño, puedes usar tu reacción para volverte invisible y teletransportarte hasta 60 pies a un espacio desocupado que puedas ver. Sigues invisible hasta el comienzo de tu siguiente turno o hasta que ataques o lances un conjuro. Una vez por descanso corto o largo."
+      "es": "Cuando recibes daño, puedes usar tu reacción para volverte invisible y teletransportarte hasta 60 pies a un espacio desocupado que puedas ver. Sigues invisible hasta el comienzo de tu siguiente turno o hasta que ataques o lances un conjuro. Una vez por descanso corto o largo.",
+      "de": "Wenn du Schaden erleidest, kannst du als Reaktion unsichtbar werden und dich bis zu 18 m weit in einen freien Bereich teleportieren, den du siehst. Du bleibst bis zum Beginn deines nächsten Zugs unsichtbar oder bis du angreifst oder einen Zauber wirkst. Einmal pro kurzer oder langer Rast.",
+      "pt": "Quando sofre dano, você pode usar sua reação para ficar invisível e se teletransportar até 18 m para um espaço desocupado que possa ver. Permanece invisível até o início do seu próximo turno ou até atacar ou conjurar uma magia. Uma vez por descanso curto ou longo.",
+      "it": "Quando subisci danni, puoi usare la reazione per diventare invisibile e teletrasportarti fino a 18 m in uno spazio libero che puoi vedere. Resti invisibile fino all'inizio del tuo prossimo turno o finché non attacchi o lanci un incantesimo. Una volta per riposo breve o lungo."
     },
     "level": 6,
     "tags": [],
@@ -593,13 +707,19 @@
     "label": {
       "en": "Beguiling Defenses",
       "fr": "Défenses séduisantes",
-      "es": "Defensas seductoras"
+      "es": "Defensas seductoras",
+      "de": "Betörende Verteidigung",
+      "pt": "Defesas Sedutoras",
+      "it": "Difese Ammalianti"
     },
     "parentKey": "the-archfey",
     "description": {
       "en": "You are immune to being charmed. When another creature attempts to charm you, you can use your reaction to try to turn the charm back: it must succeed on a Wisdom saving throw against your warlock spell save DC or be charmed by you for 1 minute or until it takes damage.",
       "fr": "Tu es immunisé contre l'état charmé. Lorsqu'une autre créature tente de te charmer, tu peux utiliser ta réaction pour retourner le charme : elle doit réussir un jet de sauvegarde de Sagesse contre ton DD de sort de sorcier ou être charmée par toi pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts.",
-      "es": "Eres inmune a ser hechizado. Cuando otra criatura intente hechizarte, puedes usar tu reacción para devolverle el encantamiento: debe superar una tirada de salvación de Sabiduría contra tu CD de conjuro de brujo o quedar hechizada por ti durante 1 minuto o hasta que reciba daño."
+      "es": "Eres inmune a ser hechizado. Cuando otra criatura intente hechizarte, puedes usar tu reacción para devolverle el encantamiento: debe superar una tirada de salvación de Sabiduría contra tu CD de conjuro de brujo o quedar hechizada por ti durante 1 minuto o hasta que reciba daño.",
+      "de": "Du bist immun dagegen, bezaubert zu werden. Wenn eine andere Kreatur dich zu bezaubern versucht, kannst du als Reaktion versuchen, den Zauber umzukehren: Ihr muss ein Weisheitsrettungswurf gegen deinen Hexenmeister-Zauberrettungswurf-SG gelingen, oder sie ist 1 Minute lang oder bis sie Schaden erleidet von dir bezaubert.",
+      "pt": "Você é imune a ser enfeitiçado. Quando outra criatura tenta enfeitiçá-lo, você pode usar sua reação para tentar devolver o encanto: ela deve passar em um teste de resistência de Sabedoria contra sua CD de magia de bruxo ou ficar enfeitiçada por você por 1 minuto ou até sofrer dano.",
+      "it": "Non puoi essere affascinato. Quando un'altra creatura tenta di affascinarti, puoi usare la reazione per cercare di ritorcerle contro l'effetto: deve superare un tiro salvezza su Saggezza contro la CD dei tuoi incantesimi da warlock o essere affascinata da te per 1 minuto o finché non subisce danni."
     },
     "level": 10,
     "tags": [],
@@ -613,13 +733,19 @@
     "label": {
       "en": "Dark Delirium",
       "fr": "Sombre délire",
-      "es": "Delirio oscuro"
+      "es": "Delirio oscuro",
+      "de": "Dunkles Delirium",
+      "pt": "Delírio Sombrio",
+      "it": "Delirio Oscuro"
     },
     "parentKey": "the-archfey",
     "description": {
       "en": "As an action, choose a creature within 60 feet: it must make a Wisdom saving throw against your warlock spell save DC. On a failure, it is charmed or frightened by you (your choice) for 1 minute or until your concentration is broken, lost in an illusory realm where it perceives only you. Once per short or long rest.",
       "fr": "Par une action, choisis une créature à 18 m : elle doit faire un jet de sauvegarde de Sagesse contre ton DD de sort de sorcier. En cas d'échec, elle est charmée ou effrayée par toi (au choix) pendant 1 minute ou jusqu'à ce que ta concentration soit rompue, perdue dans un royaume illusoire où elle ne perçoit que toi. Une fois par repos court ou long.",
-      "es": "Como acción, elige a una criatura a 60 pies: debe hacer una tirada de salvación de Sabiduría contra tu CD de conjuro de brujo. Si falla, queda hechizada o asustada por ti (a tu elección) durante 1 minuto o hasta que se rompa tu concentración, perdida en un reino ilusorio donde solo te percibe a ti. Una vez por descanso corto o largo."
+      "es": "Como acción, elige a una criatura a 60 pies: debe hacer una tirada de salvación de Sabiduría contra tu CD de conjuro de brujo. Si falla, queda hechizada o asustada por ti (a tu elección) durante 1 minuto o hasta que se rompa tu concentración, perdida en un reino ilusorio donde solo te percibe a ti. Una vez por descanso corto o largo.",
+      "de": "Als Aktion wählst du eine Kreatur im Abstand von bis zu 18 m: Sie führt einen Weisheitsrettungswurf gegen deinen Hexenmeister-Zauberrettungswurf-SG aus. Bei einem Fehlschlag ist sie 1 Minute lang oder bis deine Konzentration bricht von dir bezaubert oder vor dir verängstigt (nach Wahl) und in einem Trugreich verloren, in dem sie nur dich wahrnimmt. Einmal pro kurzer oder langer Rast.",
+      "pt": "Com uma ação, escolha uma criatura a até 18 m: ela deve fazer um teste de resistência de Sabedoria contra sua CD de magia de bruxo. Se falhar, fica enfeitiçada ou amedrontada por você (à sua escolha) por 1 minuto ou até sua concentração ser quebrada, perdida em um reino ilusório onde só percebe você. Uma vez por descanso curto ou longo.",
+      "it": "Con un'azione, scegli una creatura entro 18 m: deve effettuare un tiro salvezza su Saggezza contro la CD dei tuoi incantesimi da warlock. Se fallisce, è affascinata o spaventata da te (a tua scelta) per 1 minuto o finché la tua concentrazione non si interrompe, persa in un reame illusorio in cui percepisce solo te. Una volta per riposo breve o lungo."
     },
     "level": 14,
     "tags": [],
@@ -640,13 +766,19 @@
     "label": {
       "en": "Expanded Spell List",
       "fr": "Liste de sorts étendue",
-      "es": "Lista de conjuros ampliada"
+      "es": "Lista de conjuros ampliada",
+      "de": "Erweiterte Zauberliste",
+      "pt": "Lista de Magias Expandida",
+      "it": "Lista degli Incantesimi Ampliata"
     },
     "parentKey": "the-fiend",
     "description": {
       "en": "Your patron lets you choose from an expanded list of spells when you learn a warlock spell: these spells are added to the warlock spell list for you.",
       "fr": "Ton protecteur te permet de choisir dans une liste de sorts étendue lorsque tu apprends un sort de sorcier : ces sorts s'ajoutent pour toi à la liste des sorts de sorcier.",
-      "es": "Tu patrón te permite elegir de una lista ampliada al aprender un conjuro de brujo: estos conjuros se añaden para ti a la lista de conjuros de brujo."
+      "es": "Tu patrón te permite elegir de una lista ampliada al aprender un conjuro de brujo: estos conjuros se añaden para ti a la lista de conjuros de brujo.",
+      "de": "Dein Schutzherr lässt dich beim Lernen von Hexenmeisterzaubern aus einer erweiterten Liste wählen: Diese Zauber werden für dich zur Zauberliste des Hexenmeisters hinzugefügt.",
+      "pt": "Seu patrono permite escolher de uma lista expandida ao aprender uma magia de bruxo: essas magias são adicionadas à lista de magias de bruxo para você.",
+      "it": "Il tuo patrono ti permette di scegliere da una lista ampliata quando impari un incantesimo da warlock: per te questi incantesimi sono aggiunti alla lista del warlock."
     },
     "level": 1,
     "tags": [],
@@ -715,13 +847,19 @@
     "label": {
       "en": "Dark One's Blessing",
       "fr": "Bénédiction du ténébreux",
-      "es": "Bendición del oscuro"
+      "es": "Bendición del oscuro",
+      "de": "Segen des Finsteren",
+      "pt": "Bênção do Tenebroso",
+      "it": "Benedizione dell'Oscuro"
     },
     "parentKey": "the-fiend",
     "description": {
       "en": "When you reduce a hostile creature to 0 hit points, you gain temporary hit points equal to your Charisma modifier + your warlock level (minimum 1).",
       "fr": "Lorsque tu réduis une créature hostile à 0 point de vie, tu gagnes des points de vie temporaires égaux à ton modificateur de Charisme + ton niveau de sorcier (minimum 1).",
-      "es": "Cuando reduces a 0 puntos de golpe a una criatura hostil, obtienes puntos de golpe temporales iguales a tu modificador de Carisma + tu nivel de brujo (mínimo 1)."
+      "es": "Cuando reduces a 0 puntos de golpe a una criatura hostil, obtienes puntos de golpe temporales iguales a tu modificador de Carisma + tu nivel de brujo (mínimo 1).",
+      "de": "Wenn du eine feindliche Kreatur auf 0 Trefferpunkte bringst, erhältst du temporäre Trefferpunkte in Höhe deines Charismamodifikators + deiner Hexenmeisterstufe (mindestens 1).",
+      "pt": "Quando reduz uma criatura hostil a 0 pontos de vida, você ganha pontos de vida temporários iguais ao seu modificador de Carisma + seu nível de bruxo (mínimo 1).",
+      "it": "Quando porti una creatura ostile a 0 punti ferita, ottieni punti ferita temporanei pari al modificatore di Carisma + il tuo livello da warlock (minimo 1)."
     },
     "level": 1,
     "tags": [],
@@ -735,13 +873,19 @@
     "label": {
       "en": "Dark One's Own Luck",
       "fr": "Chance du ténébreux",
-      "es": "Suerte del oscuro"
+      "es": "Suerte del oscuro",
+      "de": "Glück des Finsteren",
+      "pt": "A Sorte do Tenebroso",
+      "it": "Fortuna dell'Oscuro"
     },
     "parentKey": "the-fiend",
     "description": {
       "en": "When you make an ability check or a saving throw, you can add a d10 to the roll, after seeing it but before the outcome. Once per short or long rest.",
       "fr": "Lorsque tu fais un test de caractéristique ou un jet de sauvegarde, tu peux ajouter un d10 au jet, après l'avoir vu mais avant l'issue. Une fois par repos court ou long.",
-      "es": "Cuando haces una prueba de característica o tirada de salvación, puedes sumar un d10 a la tirada, tras verla pero antes del resultado. Una vez por descanso corto o largo."
+      "es": "Cuando haces una prueba de característica o tirada de salvación, puedes sumar un d10 a la tirada, tras verla pero antes del resultado. Una vez por descanso corto o largo.",
+      "de": "Bei einem Attributs- oder Rettungswurf kannst du einen W10 addieren, nachdem du den Wurf gesehen hast, aber bevor der Ausgang feststeht. Einmal pro kurzer oder langer Rast.",
+      "pt": "Quando faz um teste de atributo ou de resistência, você pode somar um d10 à rolagem, após vê-la, mas antes do resultado. Uma vez por descanso curto ou longo.",
+      "it": "Quando effettui una prova di caratteristica o un tiro salvezza, puoi aggiungere un d10 al tiro, dopo averlo visto ma prima dell'esito. Una volta per riposo breve o lungo."
     },
     "level": 6,
     "tags": [],
@@ -762,13 +906,19 @@
     "label": {
       "en": "Fiendish Resilience",
       "fr": "Résistance fiélonne",
-      "es": "Resiliencia infernal"
+      "es": "Resiliencia infernal",
+      "de": "Unholdische Widerstandskraft",
+      "pt": "Resistência Ínfera",
+      "it": "Resilienza Immonda"
     },
     "parentKey": "the-fiend",
     "description": {
       "en": "When you finish a short or long rest, choose one damage type: you have resistance to it until you choose another. Damage from magical weapons or silver weapons ignores this resistance.",
       "fr": "Lorsque tu termines un repos court ou long, choisis un type de dégâts : tu y as la résistance jusqu'à ce que tu en choisisses un autre. Les dégâts des armes magiques ou en argent ignorent cette résistance.",
-      "es": "Al terminar un descanso corto o largo, elige un tipo de daño: tienes resistencia a él hasta que elijas otro. El daño de armas mágicas o de plata ignora esta resistencia."
+      "es": "Al terminar un descanso corto o largo, elige un tipo de daño: tienes resistencia a él hasta que elijas otro. El daño de armas mágicas o de plata ignora esta resistencia.",
+      "de": "Am Ende einer kurzen oder langen Rast wählst du eine Schadensart: Du hast Resistenz dagegen, bis du eine andere wählst. Schaden durch magische oder silberne Waffen ignoriert diese Resistenz.",
+      "pt": "Ao terminar um descanso curto ou longo, escolha um tipo de dano: você tem resistência a ele até escolher outro. Dano de armas mágicas ou de prata ignora essa resistência.",
+      "it": "Quando completi un riposo breve o lungo, scegli un tipo di danno: hai resistenza a esso finché non ne scegli un altro. I danni da armi magiche o d'argento ignorano questa resistenza."
     },
     "level": 10,
     "tags": [],
@@ -782,13 +932,19 @@
     "label": {
       "en": "Hurl Through Hell",
       "fr": "Expédition en enfer",
-      "es": "Arrojar al infierno"
+      "es": "Arrojar al infierno",
+      "de": "Durch die Hölle schleudern",
+      "pt": "Arremessar pelo Inferno",
+      "it": "Scagliare all'Inferno"
     },
     "parentKey": "the-fiend",
     "description": {
       "en": "When you hit a creature with an attack, you can instantly send it through the lower planes. It disappears until the end of your next turn, then returns to its space; if it isn't a fiend, it takes 10d10 psychic damage. Once per long rest.",
       "fr": "Lorsque tu touches une créature avec une attaque, tu peux l'envoyer instantanément à travers les plans inférieurs. Elle disparaît jusqu'à la fin de ton prochain tour puis revient à sa place ; si ce n'est pas un fiélon, elle subit 10d10 dégâts psychiques. Une fois par repos long.",
-      "es": "Cuando impactas a una criatura con un ataque, puedes enviarla al instante a través de los planos inferiores. Desaparece hasta el final de tu siguiente turno y luego vuelve a su espacio; si no es un infernal, recibe 10d10 de daño psíquico. Una vez por descanso largo."
+      "es": "Cuando impactas a una criatura con un ataque, puedes enviarla al instante a través de los planos inferiores. Desaparece hasta el final de tu siguiente turno y luego vuelve a su espacio; si no es un infernal, recibe 10d10 de daño psíquico. Una vez por descanso largo.",
+      "de": "Wenn du eine Kreatur mit einem Angriff triffst, kannst du sie augenblicklich durch die niederen Ebenen schleudern. Sie verschwindet bis zum Ende deines nächsten Zugs und kehrt dann an ihren Platz zurück; ist sie kein Unhold, erleidet sie 10W10 psychischen Schaden. Einmal pro langer Rast.",
+      "pt": "Quando acerta uma criatura com um ataque, você pode enviá-la instantaneamente pelos planos inferiores. Ela desaparece até o fim do seu próximo turno e depois volta ao espaço dela; se não for um ínfero, sofre 10d10 de dano psíquico. Uma vez por descanso longo.",
+      "it": "Quando colpisci una creatura con un attacco, puoi scagliarla all'istante attraverso i piani inferiori. Scompare fino alla fine del tuo prossimo turno, poi torna nel suo spazio; se non è un immondo, subisce 10d10 danni psichici. Una volta per riposo lungo."
     },
     "level": 14,
     "tags": [],
@@ -809,13 +965,19 @@
     "label": {
       "en": "Expanded Spell List",
       "fr": "Liste de sorts étendue",
-      "es": "Lista de conjuros ampliada"
+      "es": "Lista de conjuros ampliada",
+      "de": "Erweiterte Zauberliste",
+      "pt": "Lista de Magias Expandida",
+      "it": "Lista degli Incantesimi Ampliata"
     },
     "parentKey": "the-great-old-one",
     "description": {
       "en": "Your patron lets you choose from an expanded list of spells when you learn a warlock spell: these spells are added to the warlock spell list for you.",
       "fr": "Ton protecteur te permet de choisir dans une liste de sorts étendue lorsque tu apprends un sort de sorcier : ces sorts s'ajoutent pour toi à la liste des sorts de sorcier.",
-      "es": "Tu patrón te permite elegir de una lista ampliada al aprender un conjuro de brujo: estos conjuros se añaden para ti a la lista de conjuros de brujo."
+      "es": "Tu patrón te permite elegir de una lista ampliada al aprender un conjuro de brujo: estos conjuros se añaden para ti a la lista de conjuros de brujo.",
+      "de": "Dein Schutzherr lässt dich beim Lernen von Hexenmeisterzaubern aus einer erweiterten Liste wählen: Diese Zauber werden für dich zur Zauberliste des Hexenmeisters hinzugefügt.",
+      "pt": "Seu patrono permite escolher de uma lista expandida ao aprender uma magia de bruxo: essas magias são adicionadas à lista de magias de bruxo para você.",
+      "it": "Il tuo patrono ti permette di scegliere da una lista ampliata quando impari un incantesimo da warlock: per te questi incantesimi sono aggiunti alla lista del warlock."
     },
     "level": 1,
     "tags": [],
@@ -884,13 +1046,19 @@
     "label": {
       "en": "Awakened Mind",
       "fr": "Éveil de l'esprit",
-      "es": "Mente despierta"
+      "es": "Mente despierta",
+      "de": "Erwachter Geist",
+      "pt": "Mente Desperta",
+      "it": "Mente Risvegliata"
     },
     "parentKey": "the-great-old-one",
     "description": {
       "en": "You can telepathically speak to any creature you can see within 30 feet. You don't need to share a language, but the creature must understand at least one language.",
       "fr": "Tu peux parler par télépathie à toute créature que tu vois à 9 m. Vous n'avez pas besoin de partager une langue, mais elle doit en comprendre au moins une.",
-      "es": "Puedes hablar telepáticamente con cualquier criatura que puedas ver a 30 pies. No necesitáis compartir idioma, pero debe entender al menos uno."
+      "es": "Puedes hablar telepáticamente con cualquier criatura que puedas ver a 30 pies. No necesitáis compartir idioma, pero debe entender al menos uno.",
+      "de": "Du kannst telepathisch mit jeder Kreatur sprechen, die du im Abstand von bis zu 9 m siehst. Ihr müsst keine gemeinsame Sprache haben, aber die Kreatur muss mindestens eine Sprache verstehen.",
+      "pt": "Você pode falar por telepatia com qualquer criatura que possa ver a até 9 m. Não é preciso compartilhar um idioma, mas a criatura deve entender ao menos um.",
+      "it": "Puoi parlare telepaticamente a ogni creatura che puoi vedere entro 9 m. Non serve un linguaggio in comune, ma la creatura deve comprenderne almeno uno."
     },
     "level": 1,
     "tags": [],
@@ -904,13 +1072,19 @@
     "label": {
       "en": "Entropic Ward",
       "fr": "Protection entropique",
-      "es": "Protección entrópica"
+      "es": "Protección entrópica",
+      "de": "Entropischer Schutz",
+      "pt": "Proteção Entrópica",
+      "it": "Interdizione Entropica"
     },
     "parentKey": "the-great-old-one",
     "description": {
       "en": "When a creature makes an attack roll against you, you can use your reaction to impose disadvantage on it. If the attack misses, your next attack roll against the creature has advantage if made before the end of your next turn. Once per short or long rest.",
       "fr": "Lorsqu'une créature fait un jet d'attaque contre toi, tu peux utiliser ta réaction pour lui imposer le désavantage. Si l'attaque rate, ton prochain jet d'attaque contre elle a l'avantage s'il a lieu avant la fin de ton prochain tour. Une fois par repos court ou long.",
-      "es": "Cuando una criatura haga una tirada de ataque contra ti, puedes usar tu reacción para imponerle desventaja. Si falla, tu siguiente tirada de ataque contra ella tiene ventaja si la haces antes del final de tu siguiente turno. Una vez por descanso corto o largo."
+      "es": "Cuando una criatura haga una tirada de ataque contra ti, puedes usar tu reacción para imponerle desventaja. Si falla, tu siguiente tirada de ataque contra ella tiene ventaja si la haces antes del final de tu siguiente turno. Una vez por descanso corto o largo.",
+      "de": "Wenn eine Kreatur einen Angriffswurf gegen dich ausführt, kannst du ihm als Reaktion Nachteil auferlegen. Verfehlt der Angriff, hat dein nächster Angriffswurf gegen die Kreatur vor dem Ende deines nächsten Zugs Vorteil. Einmal pro kurzer oder langer Rast.",
+      "pt": "Quando uma criatura faz uma jogada de ataque contra você, você pode usar sua reação para impor desvantagem a ela. Se o ataque errar, sua próxima jogada de ataque contra a criatura tem vantagem, se feita antes do fim do seu próximo turno. Uma vez por descanso curto ou longo.",
+      "it": "Quando una creatura effettua un tiro per colpire contro di te, puoi usare la reazione per imporre svantaggio. Se l'attacco manca, il tuo prossimo tiro per colpire contro la creatura ha vantaggio se effettuato prima della fine del tuo prossimo turno. Una volta per riposo breve o lungo."
     },
     "level": 6,
     "tags": [],
@@ -931,13 +1105,19 @@
     "label": {
       "en": "Thought Shield",
       "fr": "Bouclier mental",
-      "es": "Escudo mental"
+      "es": "Escudo mental",
+      "de": "Gedankenschild",
+      "pt": "Escudo de Pensamentos",
+      "it": "Scudo del Pensiero"
     },
     "parentKey": "the-great-old-one",
     "description": {
       "en": "Your thoughts can't be read by telepathy or other means unless you allow it. You have resistance to psychic damage, and whenever a creature deals psychic damage to you, it takes the same amount of damage.",
       "fr": "Tes pensées ne peuvent être lues ni par télépathie ni par d'autres moyens sans ton accord. Tu as la résistance aux dégâts psychiques, et chaque fois qu'une créature t'en inflige, elle subit le même montant de dégâts.",
-      "es": "Tus pensamientos no pueden leerse por telepatía ni de otro modo sin tu permiso. Tienes resistencia al daño psíquico, y cada vez que una criatura te inflija daño psíquico, recibe la misma cantidad."
+      "es": "Tus pensamientos no pueden leerse por telepatía ni de otro modo sin tu permiso. Tienes resistencia al daño psíquico, y cada vez que una criatura te inflija daño psíquico, recibe la misma cantidad.",
+      "de": "Deine Gedanken können weder durch Telepathie noch auf andere Weise gelesen werden, es sei denn, du lässt es zu. Du hast Resistenz gegen psychischen Schaden, und jede Kreatur, die dir psychischen Schaden zufügt, erleidet ebenso viel Schaden.",
+      "pt": "Seus pensamentos não podem ser lidos por telepatia ou outros meios, a menos que você permita. Você tem resistência a dano psíquico e, sempre que uma criatura lhe causa dano psíquico, ela sofre a mesma quantidade de dano.",
+      "it": "I tuoi pensieri non possono essere letti con la telepatia o altri mezzi a meno che tu non lo permetta. Hai resistenza ai danni psichici e ogni volta che una creatura ti infligge danni psichici ne subisce altrettanti."
     },
     "level": 10,
     "tags": [],
@@ -957,13 +1137,19 @@
     "label": {
       "en": "Create Thrall",
       "fr": "Création de serviteur",
-      "es": "Crear siervo"
+      "es": "Crear siervo",
+      "de": "Knecht erschaffen",
+      "pt": "Criar Servo",
+      "it": "Creare Schiavo"
     },
     "parentKey": "the-great-old-one",
     "description": {
       "en": "As an action, you touch an incapacitated humanoid: it is charmed by you until a remove curse spell is cast on it, the charmed condition is removed, or you use this feature again. You can communicate telepathically with it while you are on the same plane.",
       "fr": "Par une action, tu touches un humanoïde neutralisé : il est charmé par toi jusqu'à ce qu'un sort de délivrance des malédictions lui soit lancé, que l'état charmé lui soit retiré, ou que tu réutilises cette aptitude. Tu peux communiquer avec lui par télépathie tant que vous êtes sur le même plan.",
-      "es": "Como acción, tocas a un humanoide incapacitado: queda hechizado por ti hasta que se le lance quitar maldición, se le retire el estado hechizado o vuelvas a usar este rasgo. Puedes comunicarte telepáticamente con él mientras estéis en el mismo plano."
+      "es": "Como acción, tocas a un humanoide incapacitado: queda hechizado por ti hasta que se le lance quitar maldición, se le retire el estado hechizado o vuelvas a usar este rasgo. Puedes comunicarte telepáticamente con él mientras estéis en el mismo plano.",
+      "de": "Als Aktion berührst du einen kampfunfähigen Humanoiden: Er ist von dir bezaubert, bis Fluch brechen auf ihn gewirkt wird, der Zustand Bezaubert entfernt wird oder du dieses Merkmal erneut einsetzt. Solange ihr auf derselben Existenzebene seid, kannst du telepathisch mit ihm kommunizieren.",
+      "pt": "Com uma ação, você toca um humanoide incapacitado: ele fica enfeitiçado por você até que remover maldição seja conjurada nele, a condição enfeitiçado seja removida ou você use esta característica de novo. Vocês podem se comunicar por telepatia enquanto estiverem no mesmo plano.",
+      "it": "Con un'azione, tocchi un umanoide incapacitato: è affascinato da te finché su di esso non viene lanciato rimuovi maledizione, la condizione di affascinato non viene rimossa o non usi di nuovo questo privilegio. Puoi comunicare telepaticamente con esso finché siete sullo stesso piano."
     },
     "level": 14,
     "tags": [],
@@ -977,13 +1163,19 @@
     "label": {
       "en": "Abjuration Savant",
       "fr": "Érudit en abjuration",
-      "es": "Sabio en abjuración"
+      "es": "Sabio en abjuración",
+      "de": "Gelehrter der Bannmagie",
+      "pt": "Sábio da Abjuração",
+      "it": "Sapiente dell'Abiurazione"
     },
     "parentKey": "school-of-abjuration",
     "description": {
       "en": "The gold and time you must spend to copy a abjuration spell into your spellbook is halved.",
       "fr": "L'or et le temps nécessaires pour copier un sort d'abjuration dans ton grimoire sont réduits de moitié.",
-      "es": "El oro y el tiempo necesarios para copiar un conjuro de abjuración en tu libro de conjuros se reducen a la mitad."
+      "es": "El oro y el tiempo necesarios para copiar un conjuro de abjuración en tu libro de conjuros se reducen a la mitad.",
+      "de": "Das Gold und die Zeit, die du aufwenden musst, um einen Bannzauber in dein Zauberbuch abzuschreiben, werden halbiert.",
+      "pt": "O ouro e o tempo gastos para copiar uma magia de abjuração no seu grimório são reduzidos à metade.",
+      "it": "L'oro e il tempo necessari a copiare un incantesimo di abiurazione nel tuo libro degli incantesimi sono dimezzati."
     },
     "level": 2,
     "tags": [],
@@ -997,13 +1189,19 @@
     "label": {
       "en": "Arcane Ward",
       "fr": "Égide arcanique",
-      "es": "Guarda arcana"
+      "es": "Guarda arcana",
+      "de": "Arkaner Schutz",
+      "pt": "Proteção Arcana",
+      "it": "Interdizione Arcana"
     },
     "parentKey": "school-of-abjuration",
     "description": {
       "en": "When you cast an abjuration spell of 1st level or higher, you can create a ward on yourself lasting until a long rest, with hit points equal to twice your wizard level + your Intelligence modifier. Damage you take is absorbed by the ward first. Whenever you cast an abjuration spell of 1st level or higher, the ward regains twice the spell's level in hit points. Once created, you can't create a new one until a long rest.",
       "fr": "Lorsque tu lances un sort d'abjuration de niveau 1 ou supérieur, tu peux créer sur toi une égide qui dure jusqu'à un repos long, avec des points de vie égaux à deux fois ton niveau de magicien + ton modificateur d'Intelligence. Les dégâts que tu subis sont d'abord absorbés par l'égide. Chaque fois que tu lances un sort d'abjuration de niveau 1 ou supérieur, l'égide récupère deux fois le niveau du sort en points de vie. Une fois créée, tu ne peux pas en créer une nouvelle avant un repos long.",
-      "es": "Cuando lanzas un conjuro de abjuración de nivel 1 o superior, puedes crear sobre ti una guarda que dura hasta un descanso largo, con puntos de golpe iguales al doble de tu nivel de mago + tu modificador de Inteligencia. El daño que recibes lo absorbe primero la guarda. Cada vez que lanzas un conjuro de abjuración de nivel 1 o superior, la guarda recupera el doble del nivel del conjuro en puntos de golpe. Una vez creada, no puedes crear otra hasta un descanso largo."
+      "es": "Cuando lanzas un conjuro de abjuración de nivel 1 o superior, puedes crear sobre ti una guarda que dura hasta un descanso largo, con puntos de golpe iguales al doble de tu nivel de mago + tu modificador de Inteligencia. El daño que recibes lo absorbe primero la guarda. Cada vez que lanzas un conjuro de abjuración de nivel 1 o superior, la guarda recupera el doble del nivel del conjuro en puntos de golpe. Una vez creada, no puedes crear otra hasta un descanso largo.",
+      "de": "Wenn du einen Bannzauber des 1. oder eines höheren Grades wirkst, kannst du einen Schutz auf dich legen, der bis zu einer langen Rast hält und doppelt so viele Trefferpunkte wie deine Magierstufe + deinen Intelligenzmodifikator hat. Schaden gegen dich trifft zuerst den Schutz. Wenn du einen Bannzauber des 1. oder eines höheren Grades wirkst, erhält der Schutz das Doppelte des Zaubergrads an Trefferpunkten zurück. Einen neuen Schutz kannst du erst nach einer langen Rast erschaffen.",
+      "pt": "Quando conjura uma magia de abjuração de 1º nível ou superior, você pode criar em si mesmo uma proteção que dura até um descanso longo, com pontos de vida iguais ao dobro do seu nível de mago + seu modificador de Inteligência. O dano que você sofre é absorvido primeiro pela proteção. Sempre que conjura uma magia de abjuração de 1º nível ou superior, a proteção recupera pontos de vida iguais ao dobro do nível da magia. Uma vez criada, você só pode criar outra após um descanso longo.",
+      "it": "Quando lanci un incantesimo di abiurazione di 1° livello o superiore, puoi creare su di te un'interdizione che dura fino a un riposo lungo, con punti ferita pari al doppio del tuo livello da mago + il modificatore di Intelligenza. I danni che subisci sono assorbiti prima dall'interdizione. Ogni volta che lanci un incantesimo di abiurazione di 1° livello o superiore, l'interdizione recupera punti ferita pari al doppio del livello dell'incantesimo. Una volta creata, non puoi crearne un'altra fino a un riposo lungo."
     },
     "level": 2,
     "tags": [],
@@ -1039,13 +1237,19 @@
     "label": {
       "en": "Projected Ward",
       "fr": "Égide projetée",
-      "es": "Guarda proyectada"
+      "es": "Guarda proyectada",
+      "de": "Projizierter Schutz",
+      "pt": "Proteção Projetada",
+      "it": "Interdizione Proiettata"
     },
     "parentKey": "school-of-abjuration",
     "description": {
       "en": "When a creature you can see within 30 feet takes damage, you can use your reaction to have your Arcane Ward absorb that damage instead.",
       "fr": "Lorsqu'une créature que tu vois à 9 m subit des dégâts, tu peux utiliser ta réaction pour que ton Égide arcanique absorbe ces dégâts à sa place.",
-      "es": "Cuando una criatura que puedas ver a 30 pies reciba daño, puedes usar tu reacción para que tu Guarda arcana absorba ese daño en su lugar."
+      "es": "Cuando una criatura que puedas ver a 30 pies reciba daño, puedes usar tu reacción para que tu Guarda arcana absorba ese daño en su lugar.",
+      "de": "Wenn eine Kreatur, die du im Abstand von bis zu 9 m siehst, Schaden erleidet, kannst du als Reaktion deinen Arkanen Schutz diesen Schaden absorbieren lassen.",
+      "pt": "Quando uma criatura que você possa ver a até 9 m sofre dano, você pode usar sua reação para que sua Proteção Arcana absorva esse dano.",
+      "it": "Quando una creatura che puoi vedere entro 9 m subisce danni, puoi usare la reazione per farli assorbire dalla tua Interdizione Arcana."
     },
     "level": 6,
     "tags": [],
@@ -1059,13 +1263,19 @@
     "label": {
       "en": "Improved Abjuration",
       "fr": "Abjuration améliorée",
-      "es": "Abjuración mejorada"
+      "es": "Abjuración mejorada",
+      "de": "Verbesserte Bannmagie",
+      "pt": "Abjuração Aprimorada",
+      "it": "Abiurazione Migliorata"
     },
     "parentKey": "school-of-abjuration",
     "description": {
       "en": "When you cast an abjuration spell that requires an ability check (such as counterspell or dispel magic), you add your proficiency bonus to that check.",
       "fr": "Lorsque tu lances un sort d'abjuration qui demande un test de caractéristique (comme contresort ou dissipation de la magie), tu ajoutes ton bonus de maîtrise à ce test.",
-      "es": "Cuando lanzas un conjuro de abjuración que requiere una prueba de característica (como contraconjuro o disipar magia), sumas tu bonificador por competencia a esa prueba."
+      "es": "Cuando lanzas un conjuro de abjuración que requiere una prueba de característica (como contraconjuro o disipar magia), sumas tu bonificador por competencia a esa prueba.",
+      "de": "Wenn du einen Bannzauber wirkst, der einen Attributswurf erfordert (etwa Gegenzauber oder Magie bannen), addierst du deinen Übungsbonus zu diesem Wurf.",
+      "pt": "Quando conjura uma magia de abjuração que exija um teste de atributo (como contramágica ou dissipar magia), você soma seu bônus de proficiência a esse teste.",
+      "it": "Quando lanci un incantesimo di abiurazione che richiede una prova di caratteristica (come controincantesimo o dissolvi magie), aggiungi il bonus di competenza a quella prova."
     },
     "level": 10,
     "tags": [],
@@ -1079,13 +1289,19 @@
     "label": {
       "en": "Spell Resistance",
       "fr": "Résistance aux sorts",
-      "es": "Resistencia a conjuros"
+      "es": "Resistencia a conjuros",
+      "de": "Zauberresistenz",
+      "pt": "Resistência a Magia",
+      "it": "Resistenza agli Incantesimi"
     },
     "parentKey": "school-of-abjuration",
     "description": {
       "en": "You have advantage on saving throws against spells, and resistance against the damage of spells.",
       "fr": "Tu as l'avantage aux jets de sauvegarde contre les sorts et la résistance aux dégâts des sorts.",
-      "es": "Tienes ventaja en las tiradas de salvación contra conjuros y resistencia al daño de conjuros."
+      "es": "Tienes ventaja en las tiradas de salvación contra conjuros y resistencia al daño de conjuros.",
+      "de": "Du hast Vorteil bei Rettungswürfen gegen Zauber und Resistenz gegen Schaden durch Zauber.",
+      "pt": "Você tem vantagem em testes de resistência contra magias e resistência ao dano de magias.",
+      "it": "Hai vantaggio ai tiri salvezza contro gli incantesimi e resistenza ai loro danni."
     },
     "level": 14,
     "tags": [],
@@ -1099,13 +1315,19 @@
     "label": {
       "en": "Conjuration Savant",
       "fr": "Érudit en invocation",
-      "es": "Sabio en conjuración"
+      "es": "Sabio en conjuración",
+      "de": "Gelehrter der Beschwörung",
+      "pt": "Sábio da Conjuração",
+      "it": "Sapiente dell'Evocazione"
     },
     "parentKey": "school-of-conjuration",
     "description": {
       "en": "The gold and time you must spend to copy a conjuration spell into your spellbook is halved.",
       "fr": "L'or et le temps nécessaires pour copier un sort d'invocation dans ton grimoire sont réduits de moitié.",
-      "es": "El oro y el tiempo necesarios para copiar un conjuro de conjuración en tu libro de conjuros se reducen a la mitad."
+      "es": "El oro y el tiempo necesarios para copiar un conjuro de conjuración en tu libro de conjuros se reducen a la mitad.",
+      "de": "Das Gold und die Zeit, die du aufwenden musst, um einen Beschwörungszauber in dein Zauberbuch abzuschreiben, werden halbiert.",
+      "pt": "O ouro e o tempo gastos para copiar uma magia de conjuração no seu grimório são reduzidos à metade.",
+      "it": "L'oro e il tempo necessari a copiare un incantesimo di evocazione nel tuo libro degli incantesimi sono dimezzati."
     },
     "level": 2,
     "tags": [],
@@ -1119,13 +1341,19 @@
     "label": {
       "en": "Minor Conjuration",
       "fr": "Invocation mineure",
-      "es": "Conjuración menor"
+      "es": "Conjuración menor",
+      "de": "Kleine Beschwörung",
+      "pt": "Conjuração Menor",
+      "it": "Evocazione Minore"
     },
     "parentKey": "school-of-conjuration",
     "description": {
       "en": "As an action, you conjure an inanimate object in your hand or on the ground within 10 feet: no larger than 3 feet on a side, no heavier than 10 pounds, of a nonmagical object you have seen. It disappears after 1 hour, when you use this feature again, or if it takes or deals damage.",
       "fr": "Par une action, tu fais apparaître un objet inanimé dans ta main ou au sol à 3 m : pas plus de 90 cm de côté, pas plus de 5 kg, et ayant la forme d'un objet non magique que tu as déjà vu. Il disparaît au bout d'1 heure, quand tu réutilises cette aptitude, ou s'il subit ou inflige des dégâts.",
-      "es": "Como acción, conjuras un objeto inanimado en tu mano o en el suelo a 10 pies: no mayor de 3 pies de lado, no más de 10 libras, con la forma de un objeto no mágico que hayas visto. Desaparece tras 1 hora, al volver a usar este rasgo, o si recibe o inflige daño."
+      "es": "Como acción, conjuras un objeto inanimado en tu mano o en el suelo a 10 pies: no mayor de 3 pies de lado, no más de 10 libras, con la forma de un objeto no mágico que hayas visto. Desaparece tras 1 hora, al volver a usar este rasgo, o si recibe o inflige daño.",
+      "de": "Als Aktion beschwörst du einen unbelebten Gegenstand in deine Hand oder auf den Boden im Abstand von bis zu 3 m: höchstens 90 cm Kantenlänge, höchstens 5 kg schwer und in der Form eines nichtmagischen Gegenstands, den du gesehen hast. Er verschwindet nach 1 Stunde, wenn du dieses Merkmal erneut einsetzt oder wenn er Schaden erleidet oder verursacht.",
+      "pt": "Com uma ação, você conjura um objeto inanimado na sua mão ou no chão a até 3 m: com no máximo 90 cm de lado e 5 kg, na forma de um objeto não mágico que você já viu. Ele desaparece após 1 hora, quando você usa esta característica de novo ou se sofrer ou causar dano.",
+      "it": "Con un'azione, evochi un oggetto inanimato nella tua mano o a terra entro 3 m: non più grande di 90 cm per lato né più pesante di 5 kg, con la forma di un oggetto non magico che hai visto. Scompare dopo 1 ora, quando usi di nuovo questo privilegio o se subisce o infligge danni."
     },
     "level": 2,
     "tags": [],
@@ -1139,13 +1367,19 @@
     "label": {
       "en": "Benign Transposition",
       "fr": "Transposition bienveillante",
-      "es": "Transposición benigna"
+      "es": "Transposición benigna",
+      "de": "Wohltätiger Ortswechsel",
+      "pt": "Transposição Benigna",
+      "it": "Trasposizione Benevola"
     },
     "parentKey": "school-of-conjuration",
     "description": {
       "en": "As an action, you teleport up to 30 feet to an unoccupied space you can see, or swap places with a willing Small or Medium creature within range. You regain this after a long rest or when you cast a conjuration spell of 1st level or higher.",
       "fr": "Par une action, tu te téléportes jusqu'à 9 m dans un espace inoccupé que tu vois, ou échanges ta place avec une créature consentante de taille Petite ou Moyenne à portée. Tu récupères cette capacité après un repos long ou en lançant un sort d'invocation de niveau 1 ou supérieur.",
-      "es": "Como acción, te teletransportas hasta 30 pies a un espacio desocupado que puedas ver, o intercambias tu lugar con una criatura voluntaria Pequeña o Mediana dentro del alcance. Lo recuperas tras un descanso largo o al lanzar un conjuro de conjuración de nivel 1 o superior."
+      "es": "Como acción, te teletransportas hasta 30 pies a un espacio desocupado que puedas ver, o intercambias tu lugar con una criatura voluntaria Pequeña o Mediana dentro del alcance. Lo recuperas tras un descanso largo o al lanzar un conjuro de conjuración de nivel 1 o superior.",
+      "de": "Als Aktion teleportierst du dich bis zu 9 m weit in einen freien Bereich, den du siehst, oder tauschst den Platz mit einer bereitwilligen kleinen oder mittelgroßen Kreatur in Reichweite. Dies erneuert sich nach einer langen Rast oder wenn du einen Beschwörungszauber des 1. oder eines höheren Grades wirkst.",
+      "pt": "Com uma ação, você se teletransporta até 9 m para um espaço desocupado que possa ver, ou troca de lugar com uma criatura Pequena ou Média voluntária ao alcance. Você recupera isso após um descanso longo ou ao conjurar uma magia de conjuração de 1º nível ou superior.",
+      "it": "Con un'azione, ti teletrasporti fino a 9 m in uno spazio libero che puoi vedere, o scambi posto con una creatura Piccola o Media consenziente entro la gittata. Recuperi questa capacità dopo un riposo lungo o quando lanci un incantesimo di evocazione di 1° livello o superiore."
     },
     "level": 6,
     "tags": [],
@@ -1166,13 +1400,19 @@
     "label": {
       "en": "Focused Conjuration",
       "fr": "Invocation focalisée",
-      "es": "Conjuración concentrada"
+      "es": "Conjuración concentrada",
+      "de": "Fokussierte Beschwörung",
+      "pt": "Conjuração Focada",
+      "it": "Evocazione Focalizzata"
     },
     "parentKey": "school-of-conjuration",
     "description": {
       "en": "While you are concentrating on a conjuration spell, your concentration can't be broken as a result of taking damage.",
       "fr": "Tant que tu te concentres sur un sort d'invocation, subir des dégâts ne peut pas rompre ta concentration.",
-      "es": "Mientras te concentras en un conjuro de conjuración, recibir daño no puede romper tu concentración."
+      "es": "Mientras te concentras en un conjuro de conjuración, recibir daño no puede romper tu concentración.",
+      "de": "Während du dich auf einen Beschwörungszauber konzentrierst, kann deine Konzentration nicht durch erlittenen Schaden gebrochen werden.",
+      "pt": "Enquanto você se concentra em uma magia de conjuração, sua concentração não pode ser quebrada por sofrer dano.",
+      "it": "Mentre ti concentri su un incantesimo di evocazione, la tua concentrazione non può essere interrotta dai danni subiti."
     },
     "level": 10,
     "tags": [],
@@ -1186,13 +1426,19 @@
     "label": {
       "en": "Durable Summons",
       "fr": "Invocations durables",
-      "es": "Invocaciones duraderas"
+      "es": "Invocaciones duraderas",
+      "de": "Dauerhafte Beschwörungen",
+      "pt": "Convocações Resistentes",
+      "it": "Evocazioni Resistenti"
     },
     "parentKey": "school-of-conjuration",
     "description": {
       "en": "Any creature that you summon or create with a conjuration spell has 30 temporary hit points.",
       "fr": "Toute créature que tu convoques ou crées avec un sort d'invocation a 30 points de vie temporaires.",
-      "es": "Cualquier criatura que invoques o crees con un conjuro de conjuración tiene 30 puntos de golpe temporales."
+      "es": "Cualquier criatura que invoques o crees con un conjuro de conjuración tiene 30 puntos de golpe temporales.",
+      "de": "Jede Kreatur, die du mit einem Beschwörungszauber herbeirufst oder erschaffst, hat 30 temporäre Trefferpunkte.",
+      "pt": "Qualquer criatura que você convoque ou crie com uma magia de conjuração tem 30 pontos de vida temporários.",
+      "it": "Ogni creatura che evochi o crei con un incantesimo di evocazione ha 30 punti ferita temporanei."
     },
     "level": 14,
     "tags": [],
@@ -1206,13 +1452,19 @@
     "label": {
       "en": "Divination Savant",
       "fr": "Érudit en divination",
-      "es": "Sabio en adivinación"
+      "es": "Sabio en adivinación",
+      "de": "Gelehrter der Erkenntnismagie",
+      "pt": "Sábio da Adivinhação",
+      "it": "Sapiente della Divinazione"
     },
     "parentKey": "school-of-divination",
     "description": {
       "en": "The gold and time you must spend to copy a divination spell into your spellbook is halved.",
       "fr": "L'or et le temps nécessaires pour copier un sort de divination dans ton grimoire sont réduits de moitié.",
-      "es": "El oro y el tiempo necesarios para copiar un conjuro de adivinación en tu libro de conjuros se reducen a la mitad."
+      "es": "El oro y el tiempo necesarios para copiar un conjuro de adivinación en tu libro de conjuros se reducen a la mitad.",
+      "de": "Das Gold und die Zeit, die du aufwenden musst, um einen Erkenntniszauber in dein Zauberbuch abzuschreiben, werden halbiert.",
+      "pt": "O ouro e o tempo gastos para copiar uma magia de adivinhação no seu grimório são reduzidos à metade.",
+      "it": "L'oro e il tempo necessari a copiare un incantesimo di divinazione nel tuo libro degli incantesimi sono dimezzati."
     },
     "level": 2,
     "tags": [],
@@ -1226,13 +1478,19 @@
     "label": {
       "en": "Portent",
       "fr": "Présage",
-      "es": "Augurio"
+      "es": "Augurio",
+      "de": "Vorzeichen",
+      "pt": "Presságio",
+      "it": "Portento"
     },
     "parentKey": "school-of-divination",
     "description": {
       "en": "When you finish a long rest, roll two d20s with your own dice and record the results. You can replace any attack roll, saving throw or ability check made by you or a creature you can see with one of these results, before the roll. Each result can be used once; unused ones are lost at your next long rest. You roll three d20s from 14th level.",
       "fr": "Lorsque tu termines un repos long, lance deux d20 avec tes propres dés et note les résultats. Tu peux remplacer un jet d'attaque, un jet de sauvegarde ou un test de caractéristique fait par toi ou une créature que tu vois par l'un de ces résultats, avant le jet. Chaque résultat ne sert qu'une fois ; ceux qui ne sont pas utilisés sont perdus à ton prochain repos long. Tu lances trois d20 à partir du niveau 14.",
-      "es": "Al terminar un descanso largo, tira dos d20 con tus propios dados y anota los resultados. Puedes sustituir una tirada de ataque, tirada de salvación o prueba de característica tuya o de una criatura que puedas ver por uno de esos resultados, antes de tirar. Cada resultado se usa una vez; los no usados se pierden en tu siguiente descanso largo. Tiras tres d20 a partir del nivel 14."
+      "es": "Al terminar un descanso largo, tira dos d20 con tus propios dados y anota los resultados. Puedes sustituir una tirada de ataque, tirada de salvación o prueba de característica tuya o de una criatura que puedas ver por uno de esos resultados, antes de tirar. Cada resultado se usa una vez; los no usados se pierden en tu siguiente descanso largo. Tiras tres d20 a partir del nivel 14.",
+      "de": "Am Ende einer langen Rast wirfst du zwei W20 mit deinen eigenen Würfeln und notierst die Ergebnisse. Du kannst jeden Angriffs-, Rettungs- oder Attributswurf von dir oder einer Kreatur, die du siehst, vor dem Wurf durch eines dieser Ergebnisse ersetzen. Jedes Ergebnis ist einmal nutzbar; ungenutzte verfallen bei deiner nächsten langen Rast. Ab der 14. Stufe wirfst du drei W20.",
+      "pt": "Ao terminar um descanso longo, role dois d20 com seus próprios dados e anote os resultados. Você pode substituir qualquer jogada de ataque, teste de resistência ou teste de atributo seu ou de uma criatura que possa ver por um desses resultados, antes da rolagem. Cada resultado só pode ser usado uma vez; os não usados se perdem no próximo descanso longo. A partir do 14º nível, você rola três d20.",
+      "it": "Quando completi un riposo lungo, tira due d20 con i tuoi dadi e annota i risultati. Puoi sostituire con uno di questi risultati, prima del tiro, ogni tiro per colpire, tiro salvezza o prova di caratteristica tuo o di una creatura che puoi vedere. Ogni risultato può essere usato una volta; quelli non usati vanno persi al riposo lungo successivo. Dal 14° livello tiri tre d20."
     },
     "level": 2,
     "tags": [],
@@ -1273,13 +1531,19 @@
     "label": {
       "en": "Expert Divination",
       "fr": "Expert en divination",
-      "es": "Adivinación experta"
+      "es": "Adivinación experta",
+      "de": "Fachkundige Erkenntnis",
+      "pt": "Adivinhação Especializada",
+      "it": "Divinazione Esperta"
     },
     "parentKey": "school-of-divination",
     "description": {
       "en": "When you cast a divination spell of 2nd level or higher using a spell slot, you regain one expended spell slot of a level lower than the spell (no higher than 5th).",
       "fr": "Lorsque tu lances un sort de divination de niveau 2 ou supérieur avec un emplacement, tu récupères un emplacement dépensé de niveau inférieur au sort (5e niveau au maximum).",
-      "es": "Cuando lanzas un conjuro de adivinación de nivel 2 o superior con un espacio, recuperas un espacio gastado de nivel inferior al del conjuro (como máximo nivel 5)."
+      "es": "Cuando lanzas un conjuro de adivinación de nivel 2 o superior con un espacio, recuperas un espacio gastado de nivel inferior al del conjuro (como máximo nivel 5).",
+      "de": "Wenn du einen Erkenntniszauber des 2. oder eines höheren Grades mit einem Zauberplatz wirkst, erhältst du einen verbrauchten Zauberplatz niedrigeren Grades als der Zauber zurück (höchstens 5. Grad).",
+      "pt": "Quando conjura uma magia de adivinhação de 2º nível ou superior com um espaço de magia, você recupera um espaço gasto de nível inferior ao da magia (no máximo 5º).",
+      "it": "Quando lanci un incantesimo di divinazione di 2° livello o superiore usando uno slot, recuperi uno slot speso di livello inferiore a quello dell'incantesimo (non oltre il 5°)."
     },
     "level": 6,
     "tags": [],
@@ -1293,13 +1557,19 @@
     "label": {
       "en": "The Third Eye",
       "fr": "Troisième œil",
-      "es": "El tercer ojo"
+      "es": "El tercer ojo",
+      "de": "Das dritte Auge",
+      "pt": "O Terceiro Olho",
+      "it": "Il Terzo Occhio"
     },
     "parentKey": "school-of-divination",
     "description": {
       "en": "As an action, you gain one of these benefits until you are incapacitated or take a rest: darkvision 60 feet; seeing into the Ethereal Plane within 60 feet; reading any language; or seeing invisible creatures and objects within 10 feet. Once per short or long rest.",
       "fr": "Par une action, tu obtiens l'un des bénéfices suivants jusqu'à ce que tu sois neutralisé ou prennes un repos : vision dans le noir à 18 m ; vision du plan Éthéré à 18 m ; lecture de toutes les langues ; ou vision des créatures et objets invisibles à 3 m. Une fois par repos court ou long.",
-      "es": "Como acción, obtienes uno de estos beneficios hasta que quedes incapacitado o descanses: visión en la oscuridad a 60 pies; ver el plano Etéreo a 60 pies; leer cualquier idioma; o ver criaturas y objetos invisibles a 10 pies. Una vez por descanso corto o largo."
+      "es": "Como acción, obtienes uno de estos beneficios hasta que quedes incapacitado o descanses: visión en la oscuridad a 60 pies; ver el plano Etéreo a 60 pies; leer cualquier idioma; o ver criaturas y objetos invisibles a 10 pies. Una vez por descanso corto o largo.",
+      "de": "Als Aktion erhältst du einen dieser Vorzüge, bis du kampfunfähig wirst oder eine Rast einlegst: Dunkelsicht 18 m; Sicht in die Ätherebene bis 18 m; das Lesen jeder Sprache; oder das Sehen unsichtbarer Kreaturen und Gegenstände im Abstand von bis zu 3 m. Einmal pro kurzer oder langer Rast.",
+      "pt": "Com uma ação, você ganha um destes benefícios até ficar incapacitado ou descansar: visão no escuro de 18 m; ver o Plano Etéreo a até 18 m; ler qualquer idioma; ou ver criaturas e objetos invisíveis a até 3 m. Uma vez por descanso curto ou longo.",
+      "it": "Con un'azione, ottieni uno di questi benefici finché non sei incapacitato o non riposi: scurovisione 18 m; vedere nel Piano Etereo entro 18 m; leggere qualsiasi linguaggio; o vedere creature e oggetti invisibili entro 3 m. Una volta per riposo breve o lungo."
     },
     "level": 10,
     "tags": [],
@@ -1320,13 +1590,19 @@
     "label": {
       "en": "Greater Portent",
       "fr": "Présage supérieur",
-      "es": "Augurio mayor"
+      "es": "Augurio mayor",
+      "de": "Mächtigeres Vorzeichen",
+      "pt": "Presságio Maior",
+      "it": "Portento Superiore"
     },
     "parentKey": "school-of-divination",
     "description": {
       "en": "You roll three d20s for your Portent feature, rather than two.",
       "fr": "Tu lances trois d20 pour ton Présage au lieu de deux.",
-      "es": "Tiras tres d20 para tu Augurio en lugar de dos."
+      "es": "Tiras tres d20 para tu Augurio en lugar de dos.",
+      "de": "Du wirfst für dein Merkmal Vorzeichen drei W20 statt zwei.",
+      "pt": "Você rola três d20 para sua característica Presságio, em vez de dois.",
+      "it": "Per il tuo privilegio Portento tiri tre d20 invece di due."
     },
     "level": 14,
     "tags": [],
@@ -1340,13 +1616,19 @@
     "label": {
       "en": "Enchantment Savant",
       "fr": "Érudit en enchantement",
-      "es": "Sabio en encantamiento"
+      "es": "Sabio en encantamiento",
+      "de": "Gelehrter der Verzauberung",
+      "pt": "Sábio do Encantamento",
+      "it": "Sapiente dell'Ammaliamento"
     },
     "parentKey": "school-of-enchantment",
     "description": {
       "en": "The gold and time you must spend to copy a enchantment spell into your spellbook is halved.",
       "fr": "L'or et le temps nécessaires pour copier un sort d'enchantement dans ton grimoire sont réduits de moitié.",
-      "es": "El oro y el tiempo necesarios para copiar un conjuro de encantamiento en tu libro de conjuros se reducen a la mitad."
+      "es": "El oro y el tiempo necesarios para copiar un conjuro de encantamiento en tu libro de conjuros se reducen a la mitad.",
+      "de": "Das Gold und die Zeit, die du aufwenden musst, um einen Verzauberungszauber in dein Zauberbuch abzuschreiben, werden halbiert.",
+      "pt": "O ouro e o tempo gastos para copiar uma magia de encantamento no seu grimório são reduzidos à metade.",
+      "it": "L'oro e il tempo necessari a copiare un incantesimo di ammaliamento nel tuo libro degli incantesimi sono dimezzati."
     },
     "level": 2,
     "tags": [],
@@ -1360,13 +1642,19 @@
     "label": {
       "en": "Hypnotic Gaze",
       "fr": "Regard hypnotique",
-      "es": "Mirada hipnótica"
+      "es": "Mirada hipnótica",
+      "de": "Hypnotischer Blick",
+      "pt": "Olhar Hipnótico",
+      "it": "Sguardo Ipnotico"
     },
     "parentKey": "school-of-enchantment",
     "description": {
       "en": "As an action, choose a creature you can see within 5 feet that can see or hear you: it must succeed on a Wisdom saving throw against your wizard spell save DC or be charmed until the end of your next turn, with speed 0 and incapacitated. You can extend the effect with your action each turn while you stay within 5 feet. Once a creature succeeds or the effect ends, you can't use it on that creature until a long rest.",
       "fr": "Par une action, choisis une créature que tu vois à 1,50 m et qui peut te voir ou t'entendre : elle doit réussir un jet de sauvegarde de Sagesse contre ton DD de sort de magicien ou être charmée jusqu'à la fin de ton prochain tour, avec une vitesse de 0 et neutralisée. Tu peux prolonger l'effet par ton action à chaque tour tant que tu restes à 1,50 m. Une fois que la créature réussit ou que l'effet prend fin, tu ne peux plus l'utiliser sur elle avant un repos long.",
-      "es": "Como acción, elige a una criatura que puedas ver a 5 pies y que pueda verte u oírte: debe superar una tirada de salvación de Sabiduría contra tu CD de conjuro de mago o quedar hechizada hasta el final de tu siguiente turno, con velocidad 0 e incapacitada. Puedes prolongar el efecto con tu acción cada turno mientras sigas a 5 pies. Cuando la criatura tenga éxito o el efecto acabe, no puedes volver a usarlo sobre ella hasta un descanso largo."
+      "es": "Como acción, elige a una criatura que puedas ver a 5 pies y que pueda verte u oírte: debe superar una tirada de salvación de Sabiduría contra tu CD de conjuro de mago o quedar hechizada hasta el final de tu siguiente turno, con velocidad 0 e incapacitada. Puedes prolongar el efecto con tu acción cada turno mientras sigas a 5 pies. Cuando la criatura tenga éxito o el efecto acabe, no puedes volver a usarlo sobre ella hasta un descanso largo.",
+      "de": "Als Aktion wählst du eine Kreatur, die du im Abstand von bis zu 1,5 m siehst und die dich sehen oder hören kann: Ihr muss ein Weisheitsrettungswurf gegen deinen Magier-Zauberrettungswurf-SG gelingen, oder sie ist bis zum Ende deines nächsten Zugs bezaubert, kampfunfähig und hat Bewegungsrate 0. Du kannst den Effekt in jedem Zug als Aktion verlängern, solange du höchstens 1,5 m entfernt bleibst. Sobald der Wurf gelingt oder der Effekt endet, kannst du ihn bis zu einer langen Rast nicht mehr auf diese Kreatur anwenden.",
+      "pt": "Com uma ação, escolha uma criatura que você possa ver a até 1,5 m e que possa ver ou ouvir você: ela deve passar em um teste de resistência de Sabedoria contra sua CD de magia de mago ou ficar enfeitiçada até o fim do seu próximo turno, com deslocamento 0 e incapacitada. Você pode prolongar o efeito com sua ação a cada turno enquanto estiver a até 1,5 m. Quando a criatura passar no teste ou o efeito terminar, você não pode usá-lo nela de novo até um descanso longo.",
+      "it": "Con un'azione, scegli una creatura che puoi vedere entro 1,5 m e che può vederti o sentirti: deve superare un tiro salvezza su Saggezza contro la CD dei tuoi incantesimi da mago o essere affascinata fino alla fine del tuo prossimo turno, con velocità 0 e incapacitata. Puoi prolungare l'effetto con la tua azione ogni turno finché resti entro 1,5 m. Quando la creatura supera il tiro o l'effetto termina, non puoi usarlo di nuovo su di essa fino a un riposo lungo."
     },
     "level": 2,
     "tags": [],
@@ -1380,13 +1668,19 @@
     "label": {
       "en": "Instinctive Charm",
       "fr": "Charme instinctif",
-      "es": "Encanto instintivo"
+      "es": "Encanto instintivo",
+      "de": "Instinktive Bezauberung",
+      "pt": "Encanto Instintivo",
+      "it": "Fascino Istintivo"
     },
     "parentKey": "school-of-enchantment",
     "description": {
       "en": "When a creature you can see within 30 feet makes an attack roll against you, you can use your reaction to divert it to another creature within its range (not itself): it must make a Wisdom saving throw against your wizard spell save DC, attacking the closest other creature on a failure. On a success, it is immune to this feature until a long rest.",
       "fr": "Lorsqu'une créature que tu vois à 9 m fait un jet d'attaque contre toi, tu peux utiliser ta réaction pour détourner l'attaque vers une autre créature à sa portée (pas elle-même) : elle doit faire un jet de sauvegarde de Sagesse contre ton DD de sort de magicien et, en cas d'échec, attaque la créature la plus proche. En cas de réussite, elle est immunisée contre cette aptitude jusqu'à un repos long.",
-      "es": "Cuando una criatura que puedas ver a 30 pies haga una tirada de ataque contra ti, puedes usar tu reacción para desviarla a otra criatura a su alcance (no a sí misma): debe hacer una tirada de salvación de Sabiduría contra tu CD de conjuro de mago y, si falla, ataca a la criatura más cercana. Si tiene éxito, es inmune a este rasgo hasta un descanso largo."
+      "es": "Cuando una criatura que puedas ver a 30 pies haga una tirada de ataque contra ti, puedes usar tu reacción para desviarla a otra criatura a su alcance (no a sí misma): debe hacer una tirada de salvación de Sabiduría contra tu CD de conjuro de mago y, si falla, ataca a la criatura más cercana. Si tiene éxito, es inmune a este rasgo hasta un descanso largo.",
+      "de": "Wenn eine Kreatur, die du im Abstand von bis zu 9 m siehst, einen Angriffswurf gegen dich ausführt, kannst du ihn als Reaktion auf eine andere Kreatur in ihrer Reichweite (nicht sie selbst) umlenken: Sie führt einen Weisheitsrettungswurf gegen deinen Magier-Zauberrettungswurf-SG aus und greift bei einem Fehlschlag die nächstgelegene andere Kreatur an. Bei Erfolg ist sie bis zu einer langen Rast immun gegen dieses Merkmal.",
+      "pt": "Quando uma criatura que você possa ver a até 9 m faz uma jogada de ataque contra você, pode usar sua reação para desviá-la para outra criatura ao alcance dela (não ela mesma): ela deve fazer um teste de resistência de Sabedoria contra sua CD de magia de mago, atacando a outra criatura mais próxima em uma falha. Se passar, fica imune a esta característica até um descanso longo.",
+      "it": "Quando una creatura che puoi vedere entro 9 m effettua un tiro per colpire contro di te, puoi usare la reazione per deviarlo verso un'altra creatura alla sua portata (non se stessa): deve effettuare un tiro salvezza su Saggezza contro la CD dei tuoi incantesimi da mago e, se fallisce, attacca l'altra creatura più vicina. Se riesce, è immune a questo privilegio fino a un riposo lungo."
     },
     "level": 6,
     "tags": [],
@@ -1400,13 +1694,19 @@
     "label": {
       "en": "Split Enchantment",
       "fr": "Enchantement partagé",
-      "es": "Encantamiento dividido"
+      "es": "Encantamiento dividido",
+      "de": "Geteilte Verzauberung",
+      "pt": "Encantamento Dividido",
+      "it": "Ammaliamento Condiviso"
     },
     "parentKey": "school-of-enchantment",
     "description": {
       "en": "When you cast an enchantment spell of 1st level or higher that targets only one creature, you can have it target a second creature.",
       "fr": "Lorsque tu lances un sort d'enchantement de niveau 1 ou supérieur qui ne cible qu'une créature, tu peux lui faire cibler une seconde créature.",
-      "es": "Cuando lanzas un conjuro de encantamiento de nivel 1 o superior que solo apunta a una criatura, puedes hacer que apunte a una segunda."
+      "es": "Cuando lanzas un conjuro de encantamiento de nivel 1 o superior que solo apunta a una criatura, puedes hacer que apunte a una segunda.",
+      "de": "Wenn du einen Verzauberungszauber des 1. oder eines höheren Grades wirkst, der nur auf eine Kreatur zielt, kannst du ihn auf eine zweite Kreatur zielen lassen.",
+      "pt": "Quando conjura uma magia de encantamento de 1º nível ou superior que tenha só uma criatura como alvo, você pode fazê-la ter como alvo uma segunda criatura.",
+      "it": "Quando lanci un incantesimo di ammaliamento di 1° livello o superiore che bersaglia una sola creatura, puoi fargli bersagliare una seconda creatura."
     },
     "level": 10,
     "tags": [],
@@ -1420,13 +1720,19 @@
     "label": {
       "en": "Alter Memories",
       "fr": "Altération des souvenirs",
-      "es": "Alterar recuerdos"
+      "es": "Alterar recuerdos",
+      "de": "Erinnerungen verändern",
+      "pt": "Alterar Memórias",
+      "it": "Alterare Ricordi"
     },
     "parentKey": "school-of-enchantment",
     "description": {
       "en": "When you cast an enchantment spell to charm creatures, you can make one of them unaware of being charmed. Before the spell ends, you can use your action to try to make it forget some of the time it spent charmed: it makes an Intelligence saving throw, forgetting up to 1 + your Charisma modifier hours on a failure.",
       "fr": "Lorsque tu lances un sort d'enchantement pour charmer des créatures, tu peux faire en sorte que l'une d'elles ne se rende pas compte qu'elle est charmée. Avant la fin du sort, tu peux utiliser ton action pour tenter de lui faire oublier une partie du temps passé sous le charme : elle fait un jet de sauvegarde d'Intelligence et oublie jusqu'à 1 + ton modificateur de Charisme heures en cas d'échec.",
-      "es": "Cuando lanzas un conjuro de encantamiento para hechizar criaturas, puedes hacer que una de ellas no sepa que está hechizada. Antes de que acabe el conjuro, puedes usar tu acción para intentar que olvide parte del tiempo que pasó hechizada: hace una tirada de salvación de Inteligencia y, si falla, olvida hasta 1 + tu modificador de Carisma horas."
+      "es": "Cuando lanzas un conjuro de encantamiento para hechizar criaturas, puedes hacer que una de ellas no sepa que está hechizada. Antes de que acabe el conjuro, puedes usar tu acción para intentar que olvide parte del tiempo que pasó hechizada: hace una tirada de salvación de Inteligencia y, si falla, olvida hasta 1 + tu modificador de Carisma horas.",
+      "de": "Wenn du Kreaturen mit einem Verzauberungszauber bezauberst, kannst du dafür sorgen, dass eine davon es nicht bemerkt. Vor dem Ende des Zaubers kannst du als Aktion versuchen, sie einen Teil der Zeit vergessen zu lassen, in der sie bezaubert war: Sie führt einen Intelligenzrettungswurf aus und vergisst bei einem Fehlschlag bis zu 1 + deinen Charismamodifikator Stunden.",
+      "pt": "Quando conjura uma magia de encantamento para enfeitiçar criaturas, você pode fazer com que uma delas não perceba que foi enfeitiçada. Antes que a magia termine, pode usar sua ação para tentar fazê-la esquecer parte do tempo em que esteve enfeitiçada: ela faz um teste de resistência de Inteligência e, se falhar, esquece até 1 + seu modificador de Carisma horas.",
+      "it": "Quando lanci un incantesimo di ammaliamento per affascinare delle creature, puoi fare in modo che una di esse non se ne accorga. Prima che l'incantesimo termini, puoi usare la tua azione per tentare di farle dimenticare parte del tempo in cui è stata affascinata: effettua un tiro salvezza su Intelligenza e, se fallisce, dimentica fino a 1 + il tuo modificatore di Carisma ore."
     },
     "level": 14,
     "tags": [],
@@ -1440,13 +1746,19 @@
     "label": {
       "en": "Evocation Savant",
       "fr": "Érudit en évocation",
-      "es": "Sabio en evocación"
+      "es": "Sabio en evocación",
+      "de": "Gelehrter der Hervorrufung",
+      "pt": "Sábio da Evocação",
+      "it": "Sapiente dell'Invocazione"
     },
     "parentKey": "school-of-evocation",
     "description": {
       "en": "The gold and time you must spend to copy a evocation spell into your spellbook is halved.",
       "fr": "L'or et le temps nécessaires pour copier un sort d'évocation dans ton grimoire sont réduits de moitié.",
-      "es": "El oro y el tiempo necesarios para copiar un conjuro de evocación en tu libro de conjuros se reducen a la mitad."
+      "es": "El oro y el tiempo necesarios para copiar un conjuro de evocación en tu libro de conjuros se reducen a la mitad.",
+      "de": "Das Gold und die Zeit, die du aufwenden musst, um einen Hervorrufungszauber in dein Zauberbuch abzuschreiben, werden halbiert.",
+      "pt": "O ouro e o tempo gastos para copiar uma magia de evocação no seu grimório são reduzidos à metade.",
+      "it": "L'oro e il tempo necessari a copiare un incantesimo di invocazione nel tuo libro degli incantesimi sono dimezzati."
     },
     "level": 2,
     "tags": [],
@@ -1460,13 +1772,19 @@
     "label": {
       "en": "Sculpt Spells",
       "fr": "Façonnage des sorts",
-      "es": "Esculpir conjuros"
+      "es": "Esculpir conjuros",
+      "de": "Zauber formen",
+      "pt": "Esculpir Magias",
+      "it": "Plasmare Incantesimi"
     },
     "parentKey": "school-of-evocation",
     "description": {
       "en": "When you cast an evocation spell that affects other creatures you can see, choose a number of them equal to 1 + the spell's level: they automatically succeed on their saving throws against the spell and take no damage if they would normally take half.",
       "fr": "Lorsque tu lances un sort d'évocation qui affecte d'autres créatures que tu vois, choisis-en un nombre égal à 1 + le niveau du sort : elles réussissent automatiquement leur jet de sauvegarde contre le sort et ne subissent aucun dégât si elles devaient en subir la moitié.",
-      "es": "Cuando lanzas un conjuro de evocación que afecta a otras criaturas que puedas ver, elige tantas como 1 + el nivel del conjuro: superan automáticamente su tirada de salvación y no reciben daño si normalmente recibirían la mitad."
+      "es": "Cuando lanzas un conjuro de evocación que afecta a otras criaturas que puedas ver, elige tantas como 1 + el nivel del conjuro: superan automáticamente su tirada de salvación y no reciben daño si normalmente recibirían la mitad.",
+      "de": "Wenn du einen Hervorrufungszauber wirkst, der andere Kreaturen betrifft, die du siehst, wähle bis zu 1 + den Grad des Zaubers viele davon: Ihre Rettungswürfe gegen den Zauber gelingen automatisch, und sie erleiden keinen Schaden, wenn sie sonst den halben erleiden würden.",
+      "pt": "Quando conjura uma magia de evocação que afete outras criaturas que você possa ver, escolha um número delas igual a 1 + o nível da magia: elas passam automaticamente nos testes de resistência contra a magia e não sofrem dano se normalmente sofreriam metade.",
+      "it": "Quando lanci un incantesimo di invocazione che influenza altre creature che puoi vedere, scegline un numero pari a 1 + il livello dell'incantesimo: superano automaticamente i tiri salvezza contro l'incantesimo e non subiscono danni se normalmente ne subirebbero la metà."
     },
     "level": 2,
     "tags": [],
@@ -1480,13 +1798,19 @@
     "label": {
       "en": "Potent Cantrip",
       "fr": "Sort mineur puissant",
-      "es": "Truco potente"
+      "es": "Truco potente",
+      "de": "Mächtiger Zaubertrick",
+      "pt": "Truque Potente",
+      "it": "Trucchetto Potente"
     },
     "parentKey": "school-of-evocation",
     "description": {
       "en": "When a creature succeeds on a saving throw against your cantrip, it takes half the cantrip's damage (if any) but suffers no additional effect.",
       "fr": "Lorsqu'une créature réussit un jet de sauvegarde contre ton sort mineur, elle subit la moitié de ses dégâts éventuels mais aucun autre effet.",
-      "es": "Cuando una criatura supera una tirada de salvación contra tu truco, recibe la mitad de su daño (si lo hay) pero ningún otro efecto."
+      "es": "Cuando una criatura supera una tirada de salvación contra tu truco, recibe la mitad de su daño (si lo hay) pero ningún otro efecto.",
+      "de": "Wenn einer Kreatur der Rettungswurf gegen deinen Zaubertrick gelingt, erleidet sie den halben Schaden des Zaubertricks (falls er welchen verursacht), aber keinen weiteren Effekt.",
+      "pt": "Quando uma criatura passa em um teste de resistência contra seu truque, ela sofre metade do dano do truque (se houver), mas nenhum efeito adicional.",
+      "it": "Quando una creatura supera un tiro salvezza contro un tuo trucchetto, subisce metà dei suoi danni (se ne ha) ma nessun effetto aggiuntivo."
     },
     "level": 6,
     "tags": [],
@@ -1500,13 +1824,19 @@
     "label": {
       "en": "Empowered Evocation",
       "fr": "Évocation renforcée",
-      "es": "Evocación potenciada"
+      "es": "Evocación potenciada",
+      "de": "Verstärkte Hervorrufung",
+      "pt": "Evocação Potencializada",
+      "it": "Invocazione Potenziata"
     },
     "parentKey": "school-of-evocation",
     "description": {
       "en": "You can add your Intelligence modifier to one damage roll of any wizard evocation spell you cast.",
       "fr": "Tu peux ajouter ton modificateur d'Intelligence à un jet de dégâts de tout sort d'évocation de magicien que tu lances.",
-      "es": "Puedes sumar tu modificador de Inteligencia a una tirada de daño de cualquier conjuro de evocación de mago que lances."
+      "es": "Puedes sumar tu modificador de Inteligencia a una tirada de daño de cualquier conjuro de evocación de mago que lances.",
+      "de": "Du kannst deinen Intelligenzmodifikator zu einem Schadenswurf jedes Hervorrufungszaubers des Magiers addieren, den du wirkst.",
+      "pt": "Você pode somar seu modificador de Inteligência a uma rolagem de dano de qualquer magia de evocação de mago que conjurar.",
+      "it": "Puoi aggiungere il modificatore di Intelligenza a un tiro dei danni di ogni incantesimo di invocazione da mago che lanci."
     },
     "level": 10,
     "tags": [],
@@ -1520,13 +1850,19 @@
     "label": {
       "en": "Overchannel",
       "fr": "Surcharge",
-      "es": "Sobrecarga"
+      "es": "Sobrecarga",
+      "de": "Überladung",
+      "pt": "Sobrecarga",
+      "it": "Sovraccarico"
     },
     "parentKey": "school-of-evocation",
     "description": {
       "en": "When you cast a wizard spell of 1st through 5th level that deals damage, you can deal maximum damage with it. The first use is free until a long rest; each further use before then deals you 2d12 necrotic damage per spell level, plus 1d12 per level for each additional use (this damage ignores resistance and immunity).",
       "fr": "Lorsque tu lances un sort de magicien de niveau 1 à 5 qui inflige des dégâts, tu peux lui faire infliger les dégâts maximaux. La première utilisation est sans risque jusqu'à un repos long ; chaque utilisation suivante avant cela t'inflige 2d12 dégâts nécrotiques par niveau de sort, plus 1d12 par niveau pour chaque utilisation supplémentaire (ces dégâts ignorent résistance et immunité).",
-      "es": "Cuando lanzas un conjuro de mago de nivel 1 a 5 que inflige daño, puedes hacer que inflija el daño máximo. El primer uso es gratuito hasta un descanso largo; cada uso posterior antes de eso te inflige 2d12 de daño necrótico por nivel del conjuro, más 1d12 por nivel por cada uso adicional (este daño ignora resistencia e inmunidad)."
+      "es": "Cuando lanzas un conjuro de mago de nivel 1 a 5 que inflige daño, puedes hacer que inflija el daño máximo. El primer uso es gratuito hasta un descanso largo; cada uso posterior antes de eso te inflige 2d12 de daño necrótico por nivel del conjuro, más 1d12 por nivel por cada uso adicional (este daño ignora resistencia e inmunidad).",
+      "de": "Wenn du einen Magierzauber des 1. bis 5. Grades wirkst, der Schaden verursacht, kannst du damit den maximalen Schaden verursachen. Die erste Nutzung bis zu einer langen Rast ist kostenlos; jede weitere fügt dir 2W12 nekrotischen Schaden pro Zaubergrad zu, plus 1W12 pro Grad für jede zusätzliche Nutzung (dieser Schaden ignoriert Resistenz und Immunität).",
+      "pt": "Quando conjura uma magia de mago de 1º a 5º nível que cause dano, você pode causar o dano máximo com ela. O primeiro uso é gratuito até um descanso longo; cada uso seguinte antes disso causa a você 2d12 de dano necrótico por nível da magia, mais 1d12 por nível para cada uso adicional (esse dano ignora resistência e imunidade).",
+      "it": "Quando lanci un incantesimo da mago dal 1° al 5° livello che infligge danni, puoi infliggere i danni massimi. Il primo utilizzo è gratuito fino a un riposo lungo; ogni utilizzo successivo prima di allora ti infligge 2d12 danni necrotici per livello dell'incantesimo, più 1d12 per livello per ogni utilizzo aggiuntivo (questi danni ignorano resistenza e immunità)."
     },
     "level": 14,
     "tags": [],
@@ -1547,13 +1883,19 @@
     "label": {
       "en": "Illusion Savant",
       "fr": "Érudit en illusion",
-      "es": "Sabio en ilusionismo"
+      "es": "Sabio en ilusionismo",
+      "de": "Gelehrter der Illusion",
+      "pt": "Sábio da Ilusão",
+      "it": "Sapiente dell'Illusione"
     },
     "parentKey": "school-of-illusion",
     "description": {
       "en": "The gold and time you must spend to copy a illusion spell into your spellbook is halved.",
       "fr": "L'or et le temps nécessaires pour copier un sort d'illusion dans ton grimoire sont réduits de moitié.",
-      "es": "El oro y el tiempo necesarios para copiar un conjuro de ilusionismo en tu libro de conjuros se reducen a la mitad."
+      "es": "El oro y el tiempo necesarios para copiar un conjuro de ilusionismo en tu libro de conjuros se reducen a la mitad.",
+      "de": "Das Gold und die Zeit, die du aufwenden musst, um einen Illusionszauber in dein Zauberbuch abzuschreiben, werden halbiert.",
+      "pt": "O ouro e o tempo gastos para copiar uma magia de ilusão no seu grimório são reduzidos à metade.",
+      "it": "L'oro e il tempo necessari a copiare un incantesimo di illusione nel tuo libro degli incantesimi sono dimezzati."
     },
     "level": 2,
     "tags": [],
@@ -1567,13 +1909,19 @@
     "label": {
       "en": "Improved Minor Illusion",
       "fr": "Illusion mineure améliorée",
-      "es": "Ilusión menor mejorada"
+      "es": "Ilusión menor mejorada",
+      "de": "Verbesserte Einfache Illusion",
+      "pt": "Ilusão Menor Aprimorada",
+      "it": "Illusione Minore Migliorata"
     },
     "parentKey": "school-of-illusion",
     "description": {
       "en": "You learn the minor illusion cantrip (or another wizard cantrip if you already know it). When you cast minor illusion, you can create both a sound and an image with a single casting.",
       "fr": "Tu apprends le sort mineur illusion mineure (ou un autre sort mineur de magicien si tu le connais déjà). Lorsque tu lances illusion mineure, tu peux créer à la fois un son et une image.",
-      "es": "Aprendes el truco ilusión menor (u otro truco de mago si ya lo conoces). Al lanzar ilusión menor, puedes crear a la vez un sonido y una imagen."
+      "es": "Aprendes el truco ilusión menor (u otro truco de mago si ya lo conoces). Al lanzar ilusión menor, puedes crear a la vez un sonido y una imagen.",
+      "de": "Du lernst den Zaubertrick Einfache Illusion (oder einen anderen Magierzaubertrick, falls du ihn schon kennst). Wenn du Einfache Illusion wirkst, kannst du mit einem einzigen Wirken sowohl ein Geräusch als auch ein Bild erschaffen.",
+      "pt": "Você aprende o truque ilusão menor (ou outro truque de mago, se já o conhece). Quando conjura ilusão menor, você pode criar um som e uma imagem com uma única conjuração.",
+      "it": "Impari il trucchetto illusione minore (o un altro trucchetto da mago se lo conosci già). Quando lanci illusione minore, puoi creare sia un suono sia un'immagine con un solo lancio."
     },
     "level": 2,
     "tags": [],
@@ -1598,13 +1946,19 @@
     "label": {
       "en": "Malleable Illusions",
       "fr": "Illusions malléables",
-      "es": "Ilusiones maleables"
+      "es": "Ilusiones maleables",
+      "de": "Formbare Illusionen",
+      "pt": "Ilusões Maleáveis",
+      "it": "Illusioni Malleabili"
     },
     "parentKey": "school-of-illusion",
     "description": {
       "en": "When you cast an illusion spell with a duration of 1 minute or longer, you can use your action to change the nature of that illusion, within the spell's normal parameters, as long as you can see it.",
       "fr": "Lorsque tu lances un sort d'illusion d'une durée d'au moins 1 minute, tu peux utiliser ton action pour modifier la nature de l'illusion, dans les limites normales du sort, tant que tu la vois.",
-      "es": "Cuando lanzas un conjuro de ilusión con duración de 1 minuto o más, puedes usar tu acción para cambiar la naturaleza de la ilusión, dentro de los parámetros normales del conjuro, mientras puedas verla."
+      "es": "Cuando lanzas un conjuro de ilusión con duración de 1 minuto o más, puedes usar tu acción para cambiar la naturaleza de la ilusión, dentro de los parámetros normales del conjuro, mientras puedas verla.",
+      "de": "Wenn du einen Illusionszauber mit einer Wirkungsdauer von mindestens 1 Minute wirkst, kannst du die Art dieser Illusion innerhalb der normalen Grenzen des Zaubers als Aktion verändern, solange du sie siehst.",
+      "pt": "Quando conjura uma magia de ilusão com duração de 1 minuto ou mais, você pode usar sua ação para mudar a natureza da ilusão, dentro dos parâmetros normais da magia, desde que possa vê-la.",
+      "it": "Quando lanci un incantesimo di illusione con durata di almeno 1 minuto, puoi usare la tua azione per cambiare la natura dell'illusione, entro i normali parametri dell'incantesimo, purché tu possa vederla."
     },
     "level": 6,
     "tags": [],
@@ -1618,13 +1972,19 @@
     "label": {
       "en": "Illusory Self",
       "fr": "Double illusoire",
-      "es": "Yo ilusorio"
+      "es": "Yo ilusorio",
+      "de": "Illusionäres Selbst",
+      "pt": "Eu Ilusório",
+      "it": "Sé Illusorio"
     },
     "parentKey": "school-of-illusion",
     "description": {
       "en": "When a creature makes an attack roll against you, you can use your reaction to interpose an illusory duplicate: the attack automatically misses, then the illusion dissipates. Once per short or long rest.",
       "fr": "Lorsqu'une créature fait un jet d'attaque contre toi, tu peux utiliser ta réaction pour interposer un double illusoire : l'attaque rate automatiquement, puis l'illusion se dissipe. Une fois par repos court ou long.",
-      "es": "Cuando una criatura haga una tirada de ataque contra ti, puedes usar tu reacción para interponer un duplicado ilusorio: el ataque falla automáticamente y luego la ilusión se disipa. Una vez por descanso corto o largo."
+      "es": "Cuando una criatura haga una tirada de ataque contra ti, puedes usar tu reacción para interponer un duplicado ilusorio: el ataque falla automáticamente y luego la ilusión se disipa. Una vez por descanso corto o largo.",
+      "de": "Wenn eine Kreatur einen Angriffswurf gegen dich ausführt, kannst du als Reaktion ein trügerisches Ebenbild dazwischenschieben: Der Angriff verfehlt automatisch, dann löst sich die Illusion auf. Einmal pro kurzer oder langer Rast.",
+      "pt": "Quando uma criatura faz uma jogada de ataque contra você, você pode usar sua reação para interpor uma duplicata ilusória: o ataque erra automaticamente e a ilusão se dissipa. Uma vez por descanso curto ou longo.",
+      "it": "Quando una creatura effettua un tiro per colpire contro di te, puoi usare la reazione per interporre un duplicato illusorio: l'attacco manca automaticamente, poi l'illusione si dissolve. Una volta per riposo breve o lungo."
     },
     "level": 10,
     "tags": [],
@@ -1645,13 +2005,19 @@
     "label": {
       "en": "Illusory Reality",
       "fr": "Réalité illusoire",
-      "es": "Realidad ilusoria"
+      "es": "Realidad ilusoria",
+      "de": "Illusionäre Realität",
+      "pt": "Realidade Ilusória",
+      "it": "Realtà Illusoria"
     },
     "parentKey": "school-of-illusion",
     "description": {
       "en": "When you cast an illusion spell of 1st level or higher, you can choose one inanimate, nonmagical object that is part of the illusion and make it real, as a bonus action on your turn while the spell is ongoing. It stays real for 1 minute and can't deal damage or directly harm anyone.",
       "fr": "Lorsque tu lances un sort d'illusion de niveau 1 ou supérieur, tu peux choisir un objet inanimé et non magique faisant partie de l'illusion et le rendre réel, par une action bonus pendant ton tour tant que le sort est actif. Il reste réel pendant 1 minute et ne peut ni infliger de dégâts ni blesser directement quiconque.",
-      "es": "Cuando lanzas un conjuro de ilusión de nivel 1 o superior, puedes elegir un objeto inanimado no mágico que forme parte de la ilusión y hacerlo real, como acción adicional en tu turno mientras dure el conjuro. Sigue siendo real durante 1 minuto y no puede infligir daño ni dañar directamente a nadie."
+      "es": "Cuando lanzas un conjuro de ilusión de nivel 1 o superior, puedes elegir un objeto inanimado no mágico que forme parte de la ilusión y hacerlo real, como acción adicional en tu turno mientras dure el conjuro. Sigue siendo real durante 1 minuto y no puede infligir daño ni dañar directamente a nadie.",
+      "de": "Wenn du einen Illusionszauber des 1. oder eines höheren Grades wirkst, kannst du als Bonusaktion in deinem Zug, solange der Zauber anhält, einen unbelebten, nichtmagischen Gegenstand der Illusion real werden lassen. Er bleibt 1 Minute lang real und kann weder Schaden verursachen noch jemanden direkt verletzen.",
+      "pt": "Quando conjura uma magia de ilusão de 1º nível ou superior, você pode escolher um objeto inanimado e não mágico que faça parte da ilusão e torná-lo real, com uma ação bônus no seu turno enquanto a magia durar. Ele permanece real por 1 minuto e não pode causar dano nem ferir ninguém diretamente.",
+      "it": "Quando lanci un incantesimo di illusione di 1° livello o superiore, puoi scegliere un oggetto inanimato e non magico che fa parte dell'illusione e renderlo reale, con un'azione bonus nel tuo turno finché l'incantesimo è attivo. Resta reale per 1 minuto e non può infliggere danni né nuocere direttamente a nessuno."
     },
     "level": 14,
     "tags": [],
@@ -1665,13 +2031,19 @@
     "label": {
       "en": "Necromancy Savant",
       "fr": "Érudit en nécromancie",
-      "es": "Sabio en nigromancia"
+      "es": "Sabio en nigromancia",
+      "de": "Gelehrter der Nekromantie",
+      "pt": "Sábio da Necromancia",
+      "it": "Sapiente della Necromanzia"
     },
     "parentKey": "school-of-necromancy",
     "description": {
       "en": "The gold and time you must spend to copy a necromancy spell into your spellbook is halved.",
       "fr": "L'or et le temps nécessaires pour copier un sort de nécromancie dans ton grimoire sont réduits de moitié.",
-      "es": "El oro y el tiempo necesarios para copiar un conjuro de nigromancia en tu libro de conjuros se reducen a la mitad."
+      "es": "El oro y el tiempo necesarios para copiar un conjuro de nigromancia en tu libro de conjuros se reducen a la mitad.",
+      "de": "Das Gold und die Zeit, die du aufwenden musst, um einen Nekromantiezauber in dein Zauberbuch abzuschreiben, werden halbiert.",
+      "pt": "O ouro e o tempo gastos para copiar uma magia de necromancia no seu grimório são reduzidos à metade.",
+      "it": "L'oro e il tempo necessari a copiare un incantesimo di necromanzia nel tuo libro degli incantesimi sono dimezzati."
     },
     "level": 2,
     "tags": [],
@@ -1685,13 +2057,19 @@
     "label": {
       "en": "Grim Harvest",
       "fr": "Moisson macabre",
-      "es": "Cosecha siniestra"
+      "es": "Cosecha siniestra",
+      "de": "Düstere Ernte",
+      "pt": "Colheita Sinistra",
+      "it": "Mietitura Sinistra"
     },
     "parentKey": "school-of-necromancy",
     "description": {
       "en": "Once per turn when you kill one or more creatures with a spell of 1st level or higher, you regain hit points equal to twice the spell's level, or three times its level if it belongs to the School of Necromancy. Undead and constructs don't count.",
       "fr": "Une fois par tour, lorsque tu tues une ou plusieurs créatures avec un sort de niveau 1 ou supérieur, tu récupères un nombre de points de vie égal à deux fois le niveau du sort, ou trois fois s'il s'agit d'un sort de nécromancie. Les morts-vivants et les créatures artificielles ne comptent pas.",
-      "es": "Una vez por turno, cuando matas a una o más criaturas con un conjuro de nivel 1 o superior, recuperas tantos puntos de golpe como el doble del nivel del conjuro, o el triple si es de nigromancia. No cuentan los muertos vivientes ni los constructos."
+      "es": "Una vez por turno, cuando matas a una o más criaturas con un conjuro de nivel 1 o superior, recuperas tantos puntos de golpe como el doble del nivel del conjuro, o el triple si es de nigromancia. No cuentan los muertos vivientes ni los constructos.",
+      "de": "Einmal pro Zug, wenn du mit einem Zauber des 1. oder eines höheren Grades eine oder mehrere Kreaturen tötest, erhältst du Trefferpunkte in Höhe des doppelten Zaubergrads zurück, oder des dreifachen, wenn er zur Schule der Nekromantie gehört. Untote und Konstrukte zählen nicht.",
+      "pt": "Uma vez por turno, quando mata uma ou mais criaturas com uma magia de 1º nível ou superior, você recupera pontos de vida iguais ao dobro do nível da magia, ou ao triplo se ela for da Escola de Necromancia. Mortos-vivos e constructos não contam.",
+      "it": "Una volta per turno, quando uccidi una o più creature con un incantesimo di 1° livello o superiore, recuperi punti ferita pari al doppio del livello dell'incantesimo, o al triplo se appartiene alla Scuola di Necromanzia. Non morti e costrutti non contano."
     },
     "level": 2,
     "tags": [],
@@ -1705,13 +2083,19 @@
     "label": {
       "en": "Undead Thralls",
       "fr": "Serviteurs morts-vivants",
-      "es": "Siervos muertos vivientes"
+      "es": "Siervos muertos vivientes",
+      "de": "Untote Diener",
+      "pt": "Servos Mortos-Vivos",
+      "it": "Schiavi Non Morti"
     },
     "parentKey": "school-of-necromancy",
     "description": {
       "en": "You add animate dead to your spellbook. When you cast it, you can target one additional corpse or pile of bones. Undead you create with necromancy spells add your wizard level to their hit point maximum and your proficiency bonus to their weapon damage rolls.",
       "fr": "Tu ajoutes animation des morts à ton grimoire. Lorsque tu le lances, tu peux cibler un cadavre ou un tas d'os supplémentaire. Les morts-vivants créés par tes sorts de nécromancie ajoutent ton niveau de magicien à leur maximum de points de vie et ton bonus de maîtrise à leurs jets de dégâts d'arme.",
-      "es": "Añades animar a los muertos a tu libro de conjuros. Al lanzarlo, puedes elegir un cadáver o montón de huesos adicional. Los muertos vivientes que crees con conjuros de nigromancia suman tu nivel de mago a sus puntos de golpe máximos y tu bonificador por competencia a sus tiradas de daño con armas."
+      "es": "Añades animar a los muertos a tu libro de conjuros. Al lanzarlo, puedes elegir un cadáver o montón de huesos adicional. Los muertos vivientes que crees con conjuros de nigromancia suman tu nivel de mago a sus puntos de golpe máximos y tu bonificador por competencia a sus tiradas de daño con armas.",
+      "de": "Du fügst Tote beleben deinem Zauberbuch hinzu. Wenn du ihn wirkst, kannst du auf eine zusätzliche Leiche oder einen zusätzlichen Knochenhaufen zielen. Untote, die du mit Nekromantiezaubern erschaffst, addieren deine Magierstufe zu ihrem Trefferpunktemaximum und deinen Übungsbonus zu ihren Waffenschadenswürfen.",
+      "pt": "Você adiciona animar os mortos ao seu grimório. Ao conjurá-la, pode ter como alvo um cadáver ou pilha de ossos adicional. Mortos-vivos criados com suas magias de necromancia somam seu nível de mago ao máximo de pontos de vida e seu bônus de proficiência às rolagens de dano com armas.",
+      "it": "Aggiungi animare morti al tuo libro degli incantesimi. Quando lo lanci, puoi bersagliare un cadavere o un mucchio d'ossa aggiuntivo. I non morti che crei con incantesimi di necromanzia aggiungono il tuo livello da mago al massimo di punti ferita e il tuo bonus di competenza ai tiri dei danni con le armi."
     },
     "level": 6,
     "tags": [],
@@ -1736,13 +2120,19 @@
     "label": {
       "en": "Inured to Undeath",
       "fr": "Insensible à la non-vie",
-      "es": "Inmune a la no muerte"
+      "es": "Inmune a la no muerte",
+      "de": "An den Untod gewöhnt",
+      "pt": "Acostumado à Morte-Vida",
+      "it": "Assuefatto alla Non Morte"
     },
     "parentKey": "school-of-necromancy",
     "description": {
       "en": "You have resistance to necrotic damage, and your hit point maximum can't be reduced.",
       "fr": "Tu as la résistance aux dégâts nécrotiques, et ton maximum de points de vie ne peut pas être réduit.",
-      "es": "Tienes resistencia al daño necrótico y tus puntos de golpe máximos no pueden reducirse."
+      "es": "Tienes resistencia al daño necrótico y tus puntos de golpe máximos no pueden reducirse.",
+      "de": "Du hast Resistenz gegen nekrotischen Schaden, und dein Trefferpunktemaximum kann nicht verringert werden.",
+      "pt": "Você tem resistência a dano necrótico, e seu máximo de pontos de vida não pode ser reduzido.",
+      "it": "Hai resistenza ai danni necrotici e il tuo massimo di punti ferita non può essere ridotto."
     },
     "level": 10,
     "tags": [],
@@ -1762,13 +2152,19 @@
     "label": {
       "en": "Command Undead",
       "fr": "Contrôle des morts-vivants",
-      "es": "Dominar muertos vivientes"
+      "es": "Dominar muertos vivientes",
+      "de": "Untote befehligen",
+      "pt": "Comandar Mortos-Vivos",
+      "it": "Comandare Non Morti"
     },
     "parentKey": "school-of-necromancy",
     "description": {
       "en": "As an action, choose an undead you can see within 60 feet: it makes a Charisma saving throw against your wizard spell save DC (with advantage if its Intelligence is 8 or higher; intelligent undead repeat it every hour). On a failure, it becomes friendly to you and obeys your commands until you use this feature again.",
       "fr": "Par une action, choisis un mort-vivant que tu vois à 18 m : il fait un jet de sauvegarde de Charisme contre ton DD de sort de magicien (avec l'avantage si son Intelligence est de 8 ou plus ; un mort-vivant intelligent le refait chaque heure). En cas d'échec, il devient amical envers toi et obéit à tes ordres jusqu'à ce que tu réutilises cette aptitude.",
-      "es": "Como acción, elige a un muerto viviente que puedas ver a 60 pies: hace una tirada de salvación de Carisma contra tu CD de conjuro de mago (con ventaja si su Inteligencia es 8 o más; los inteligentes la repiten cada hora). Si falla, se vuelve amistoso contigo y obedece tus órdenes hasta que vuelvas a usar este rasgo."
+      "es": "Como acción, elige a un muerto viviente que puedas ver a 60 pies: hace una tirada de salvación de Carisma contra tu CD de conjuro de mago (con ventaja si su Inteligencia es 8 o más; los inteligentes la repiten cada hora). Si falla, se vuelve amistoso contigo y obedece tus órdenes hasta que vuelvas a usar este rasgo.",
+      "de": "Als Aktion wählst du einen Untoten, den du im Abstand von bis zu 18 m siehst: Er führt einen Charismarettungswurf gegen deinen Magier-Zauberrettungswurf-SG aus (mit Vorteil, wenn seine Intelligenz mindestens 8 beträgt; intelligente Untote wiederholen ihn jede Stunde). Bei einem Fehlschlag wird er dir freundlich gesinnt und gehorcht dir, bis du dieses Merkmal erneut einsetzt.",
+      "pt": "Com uma ação, escolha um morto-vivo que você possa ver a até 18 m: ele faz um teste de resistência de Carisma contra sua CD de magia de mago (com vantagem se tiver Inteligência 8 ou maior; mortos-vivos inteligentes o repetem a cada hora). Se falhar, torna-se amigável e obedece às suas ordens até você usar esta característica de novo.",
+      "it": "Con un'azione, scegli un non morto che puoi vedere entro 18 m: effettua un tiro salvezza su Carisma contro la CD dei tuoi incantesimi da mago (con vantaggio se ha Intelligenza 8 o superiore; i non morti intelligenti lo ripetono ogni ora). Se fallisce, diventa amichevole e obbedisce ai tuoi ordini finché non usi di nuovo questo privilegio."
     },
     "level": 14,
     "tags": [],
@@ -1782,13 +2178,19 @@
     "label": {
       "en": "Transmutation Savant",
       "fr": "Érudit en transmutation",
-      "es": "Sabio en transmutación"
+      "es": "Sabio en transmutación",
+      "de": "Gelehrter der Verwandlung",
+      "pt": "Sábio da Transmutação",
+      "it": "Sapiente della Trasmutazione"
     },
     "parentKey": "school-of-transmutation",
     "description": {
       "en": "The gold and time you must spend to copy a transmutation spell into your spellbook is halved.",
       "fr": "L'or et le temps nécessaires pour copier un sort de transmutation dans ton grimoire sont réduits de moitié.",
-      "es": "El oro y el tiempo necesarios para copiar un conjuro de transmutación en tu libro de conjuros se reducen a la mitad."
+      "es": "El oro y el tiempo necesarios para copiar un conjuro de transmutación en tu libro de conjuros se reducen a la mitad.",
+      "de": "Das Gold und die Zeit, die du aufwenden musst, um einen Verwandlungszauber in dein Zauberbuch abzuschreiben, werden halbiert.",
+      "pt": "O ouro e o tempo gastos para copiar uma magia de transmutação no seu grimório são reduzidos à metade.",
+      "it": "L'oro e il tempo necessari a copiare un incantesimo di trasmutazione nel tuo libro degli incantesimi sono dimezzati."
     },
     "level": 2,
     "tags": [],
@@ -1802,13 +2204,19 @@
     "label": {
       "en": "Minor Alchemy",
       "fr": "Alchimie mineure",
-      "es": "Alquimia menor"
+      "es": "Alquimia menor",
+      "de": "Kleine Alchemie",
+      "pt": "Alquimia Menor",
+      "it": "Alchimia Minore"
     },
     "parentKey": "school-of-transmutation",
     "description": {
       "en": "You can temporarily alter the physical properties of a nonmagical object made of wood, stone (not gemstone), iron, copper or silver, changing it into another of those materials. Each 10 minutes spent transforms up to 1 cubic foot. After 1 hour, or if you lose concentration, it reverts.",
       "fr": "Tu peux modifier temporairement les propriétés physiques d'un objet non magique en bois, pierre (hors gemme), fer, cuivre ou argent pour le changer en un autre de ces matériaux. Chaque tranche de 10 minutes transforme jusqu'à 30 cm³ de matière. Au bout d'1 heure, ou si tu perds ta concentration, il reprend sa forme.",
-      "es": "Puedes alterar temporalmente las propiedades físicas de un objeto no mágico de madera, piedra (no gema), hierro, cobre o plata, convirtiéndolo en otro de esos materiales. Cada 10 minutos transformas hasta 1 pie cúbico. Tras 1 hora, o si pierdes la concentración, vuelve a su estado original."
+      "es": "Puedes alterar temporalmente las propiedades físicas de un objeto no mágico de madera, piedra (no gema), hierro, cobre o plata, convirtiéndolo en otro de esos materiales. Cada 10 minutos transformas hasta 1 pie cúbico. Tras 1 hora, o si pierdes la concentración, vuelve a su estado original.",
+      "de": "Du kannst die physikalischen Eigenschaften eines nichtmagischen Gegenstands aus Holz, Stein (kein Edelstein), Eisen, Kupfer oder Silber vorübergehend verändern und ihn in ein anderes dieser Materialien verwandeln. Je 10 Minuten verwandelst du einen Würfel mit bis zu 30 cm Kantenlänge. Nach 1 Stunde oder wenn du die Konzentration verlierst, wird der Gegenstand wieder normal.",
+      "pt": "Você pode alterar temporariamente as propriedades físicas de um objeto não mágico de madeira, pedra (não preciosa), ferro, cobre ou prata, transformando-o em outro desses materiais. Cada 10 minutos transformam até um cubo de 30 cm de lado. Após 1 hora, ou se perder a concentração, ele volta ao normal.",
+      "it": "Puoi alterare temporaneamente le proprietà fisiche di un oggetto non magico di legno, pietra (non preziosa), ferro, rame o argento, trasformandolo in un altro di questi materiali. Ogni 10 minuti trasformi fino a un cubo di 30 cm di lato. Dopo 1 ora, o se perdi la concentrazione, torna com'era."
     },
     "level": 2,
     "tags": [],
@@ -1822,13 +2230,19 @@
     "label": {
       "en": "Transmuter's Stone",
       "fr": "Pierre de transmutation",
-      "es": "Piedra del transmutador"
+      "es": "Piedra del transmutador",
+      "de": "Stein des Verwandlers",
+      "pt": "Pedra do Transmutador",
+      "it": "Pietra del Trasmutatore"
     },
     "parentKey": "school-of-transmutation",
     "description": {
       "en": "You can spend 8 hours creating a transmuter's stone. Its holder gains one benefit you choose when creating it: darkvision 60 feet; +10 feet of speed while unencumbered; proficiency in Constitution saving throws; or resistance to acid, cold, fire, lightning or thunder damage (your choice). Each time you cast a transmutation spell of 1st level or higher, you can change the benefit.",
       "fr": "Tu peux consacrer 8 heures à créer une pierre de transmutation. Son porteur obtient un bénéfice que tu choisis à sa création : vision dans le noir à 18 m ; +3 m de vitesse sans encombrement ; maîtrise des jets de sauvegarde de Constitution ; ou résistance aux dégâts d'acide, de froid, de feu, de foudre ou de tonnerre (au choix). Chaque fois que tu lances un sort de transmutation de niveau 1 ou supérieur, tu peux changer le bénéfice.",
-      "es": "Puedes dedicar 8 horas a crear una piedra del transmutador. Su portador obtiene un beneficio que eliges al crearla: visión en la oscuridad a 60 pies; +10 pies de velocidad sin carga; competencia en tiradas de salvación de Constitución; o resistencia al daño de ácido, frío, fuego, relámpago o trueno (a tu elección). Cada vez que lances un conjuro de transmutación de nivel 1 o superior, puedes cambiar el beneficio."
+      "es": "Puedes dedicar 8 horas a crear una piedra del transmutador. Su portador obtiene un beneficio que eliges al crearla: visión en la oscuridad a 60 pies; +10 pies de velocidad sin carga; competencia en tiradas de salvación de Constitución; o resistencia al daño de ácido, frío, fuego, relámpago o trueno (a tu elección). Cada vez que lances un conjuro de transmutación de nivel 1 o superior, puedes cambiar el beneficio.",
+      "de": "Du kannst 8 Stunden aufwenden, um einen Stein des Verwandlers zu erschaffen. Sein Träger erhält einen Vorzug, den du beim Erschaffen wählst: Dunkelsicht 18 m; +3 m Bewegungsrate, solange er nicht belastet ist; Übung in Konstitutionsrettungswürfen; oder Resistenz gegen Säure-, Kälte-, Feuer-, Blitz- oder Schallschaden (nach Wahl). Jedes Mal, wenn du einen Verwandlungszauber des 1. oder eines höheren Grades wirkst, kannst du den Vorzug ändern.",
+      "pt": "Você pode gastar 8 horas criando uma pedra do transmutador. Quem a porta ganha um benefício escolhido por você ao criá-la: visão no escuro de 18 m; +3 m de deslocamento enquanto não estiver sobrecarregado; proficiência em testes de resistência de Constituição; ou resistência a dano ácido, de frio, de fogo, elétrico ou trovejante (à sua escolha). Sempre que conjurar uma magia de transmutação de 1º nível ou superior, você pode mudar o benefício.",
+      "it": "Puoi impiegare 8 ore per creare una pietra del trasmutatore. Chi la porta ottiene un beneficio che scegli quando la crei: scurovisione 18 m; +3 m di velocità quando non è ingombrato; competenza nei tiri salvezza su Costituzione; o resistenza ai danni da acido, freddo, fuoco, fulmine o tuono (a tua scelta). Ogni volta che lanci un incantesimo di trasmutazione di 1° livello o superiore, puoi cambiare il beneficio."
     },
     "level": 6,
     "tags": [],
@@ -1842,13 +2256,19 @@
     "label": {
       "en": "Shapechanger",
       "fr": "Métamorphe",
-      "es": "Cambiaformas"
+      "es": "Cambiaformas",
+      "de": "Gestaltwandler",
+      "pt": "Metamorfo",
+      "it": "Mutaforma"
     },
     "parentKey": "school-of-transmutation",
     "description": {
       "en": "You add polymorph to your spellbook. You can cast it without expending a spell slot, targeting only yourself and transforming into a beast of challenge rating 1 or lower. Once per short or long rest.",
       "fr": "Tu ajoutes métamorphose à ton grimoire. Tu peux le lancer sans dépenser d'emplacement de sort, en ne ciblant que toi et en te transformant en une bête de facteur de puissance 1 ou moins. Une fois par repos court ou long.",
-      "es": "Añades polimorfar a tu libro de conjuros. Puedes lanzarlo sin gastar espacios de conjuro, solo sobre ti, transformándote en una bestia de valor de desafío 1 o menos. Una vez por descanso corto o largo."
+      "es": "Añades polimorfar a tu libro de conjuros. Puedes lanzarlo sin gastar espacios de conjuro, solo sobre ti, transformándote en una bestia de valor de desafío 1 o menos. Una vez por descanso corto o largo.",
+      "de": "Du fügst Verwandlung deinem Zauberbuch hinzu. Du kannst den Zauber ohne Zauberplatz nur auf dich selbst wirken und dich in ein Tier mit Herausforderungsgrad 1 oder niedriger verwandeln. Einmal pro kurzer oder langer Rast.",
+      "pt": "Você adiciona metamorfose ao seu grimório. Pode conjurá-la sem gastar espaço de magia, só em si mesmo, transformando-se em uma fera de nível de desafio 1 ou menor. Uma vez por descanso curto ou longo.",
+      "it": "Aggiungi metamorfosi al tuo libro degli incantesimi. Puoi lanciarlo senza spendere slot, solo su te stesso, trasformandoti in una bestia con grado di sfida 1 o inferiore. Una volta per riposo breve o lungo."
     },
     "level": 10,
     "tags": [],
@@ -1880,13 +2300,19 @@
     "label": {
       "en": "Master Transmuter",
       "fr": "Maître transmutateur",
-      "es": "Maestro transmutador"
+      "es": "Maestro transmutador",
+      "de": "Meisterverwandler",
+      "pt": "Mestre Transmutador",
+      "it": "Maestro Trasmutatore"
     },
     "parentKey": "school-of-transmutation",
     "description": {
       "en": "As an action, you can consume your transmuter's stone to produce one effect: transform a nonmagical object up to a 5-foot cube into another nonmagical object of similar size and mass and equal or lesser value; cure all curses, diseases and poisons of a creature you touch and restore all its hit points; cast raise dead without a spell slot; or reduce the apparent age of a willing creature by 3d10 years (minimum 13).",
       "fr": "Par une action, tu peux consumer ta pierre de transmutation pour produire un effet : transformer un objet non magique tenant dans un cube de 1,50 m en un autre objet non magique de taille et de masse semblables et de valeur égale ou inférieure ; guérir toutes les malédictions, maladies et poisons d'une créature que tu touches et lui rendre tous ses points de vie ; lancer rappel à la vie sans emplacement de sort ; ou réduire l'âge apparent d'une créature consentante de 3d10 ans (minimum 13).",
-      "es": "Como acción, puedes consumir tu piedra del transmutador para producir un efecto: transformar un objeto no mágico que quepa en un cubo de 5 pies en otro objeto no mágico de tamaño y masa similares y valor igual o menor; curar todas las maldiciones, enfermedades y venenos de una criatura que toques y devolverle todos sus puntos de golpe; lanzar revivir a los muertos sin espacio de conjuro; o reducir la edad aparente de una criatura voluntaria en 3d10 años (mínimo 13)."
+      "es": "Como acción, puedes consumir tu piedra del transmutador para producir un efecto: transformar un objeto no mágico que quepa en un cubo de 5 pies en otro objeto no mágico de tamaño y masa similares y valor igual o menor; curar todas las maldiciones, enfermedades y venenos de una criatura que toques y devolverle todos sus puntos de golpe; lanzar revivir a los muertos sin espacio de conjuro; o reducir la edad aparente de una criatura voluntaria en 3d10 años (mínimo 13).",
+      "de": "Als Aktion kannst du deinen Stein des Verwandlers verbrauchen, um einen Effekt zu erzielen: einen nichtmagischen Gegenstand (Würfel bis 1,5 m) in einen anderen nichtmagischen Gegenstand ähnlicher Größe und Masse und höchstens gleichen Werts verwandeln; alle Flüche, Krankheiten und Gifte einer berührten Kreatur heilen und alle ihre Trefferpunkte wiederherstellen; Tote erwecken ohne Zauberplatz wirken; oder das sichtbare Alter einer bereitwilligen Kreatur um 3W10 Jahre verringern (mindestens 13).",
+      "pt": "Com uma ação, você pode consumir sua pedra do transmutador para produzir um efeito: transformar um objeto não mágico de até um cubo de 1,5 m em outro objeto não mágico de tamanho e massa semelhantes e valor igual ou menor; curar todas as maldições, doenças e venenos de uma criatura que você toque e restaurar todos os pontos de vida dela; conjurar reviver os mortos sem espaço de magia; ou reduzir a idade aparente de uma criatura voluntária em 3d10 anos (mínimo 13).",
+      "it": "Con un'azione, puoi consumare la tua pietra del trasmutatore per produrre un effetto: trasformare un oggetto non magico fino a un cubo di 1,5 m in un altro oggetto non magico di dimensioni e massa simili e di valore pari o inferiore; curare maledizioni, malattie e veleni di una creatura che tocchi e ripristinarne tutti i punti ferita; lanciare rianimare morti senza slot; o ridurre l'età apparente di una creatura consenziente di 3d10 anni (minimo 13)."
     },
     "level": 14,
     "tags": [],

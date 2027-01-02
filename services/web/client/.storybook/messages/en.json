@@ -150,7 +150,7 @@
       "lead": "Start from the need, open the component, copy its code from “Show code”.",
       "ruleReuse": "Reuse an existing component before creating one.",
       "ruleStory": "Every created or changed component gets its story in the same change.",
-      "ruleText": "No hardcoded text: everything goes through translations (fr, en, es).",
+      "ruleText": "No hardcoded text: everything goes through translations, in every supported language.",
       "ruleDesign": "Design rules (colors, spacing, mobile) are in docs/design.md.",
       "rulesTitle": "Before writing a screen",
       "groups": {

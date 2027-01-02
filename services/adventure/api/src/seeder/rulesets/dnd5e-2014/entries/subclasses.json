@@ -5,13 +5,19 @@
     "label": {
       "en": "Path of the Berserker",
       "fr": "Voie du berserker",
-      "es": "Senda del berserker"
+      "es": "Senda del berserker",
+      "de": "Pfad des Berserkers",
+      "pt": "Caminho do Berserker",
+      "it": "Cammino del Berserker"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "A path of untamed fury: your rage becomes a frenzy that drives extra attacks and shrugs off fear and charm.",
       "fr": "Une voie de fureur indomptée : ta rage devient une frénésie qui te donne des attaques supplémentaires et te protège de la peur et du charme.",
-      "es": "Una senda de furia indómita: tu furia se convierte en un frenesí que te da ataques adicionales y te protege del miedo y el encantamiento."
+      "es": "Una senda de furia indómita: tu furia se convierte en un frenesí que te da ataques adicionales y te protege del miedo y el encantamiento.",
+      "de": "Ein Pfad ungezähmter Wut: Dein Kampfrausch wird zur Raserei, die zusätzliche Angriffe antreibt und Angst und Bezauberung abschüttelt.",
+      "pt": "Um caminho de fúria indomada: sua fúria vira um frenesi que impulsiona ataques extras e ignora medo e encanto.",
+      "it": "Un cammino di furia indomita: la tua ira diventa una frenesia che alimenta attacchi extra e ignora paura e fascino."
     },
     "tags": [],
     "data": {},
@@ -24,13 +30,19 @@
     "label": {
       "en": "Path of the Totem Warrior",
       "fr": "Voie du guerrier totémique",
-      "es": "Senda del guerrero totémico"
+      "es": "Senda del guerrero totémico",
+      "de": "Pfad des Totemkriegers",
+      "pt": "Caminho do Guerreiro Totêmico",
+      "it": "Cammino del Combattente Totemico"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "A spiritual path: you bond with an animal spirit (bear, eagle or wolf) that guides and strengthens you.",
       "fr": "Une voie spirituelle : tu te lies à un esprit animal (ours, aigle ou loup) qui te guide et te renforce.",
-      "es": "Una senda espiritual: te vinculas a un espíritu animal (oso, águila o lobo) que te guía y fortalece."
+      "es": "Una senda espiritual: te vinculas a un espíritu animal (oso, águila o lobo) que te guía y fortalece.",
+      "de": "Ein spiritueller Pfad: Du verbindest dich mit einem Tiergeist (Bär, Adler oder Wolf), der dich leitet und stärkt.",
+      "pt": "Um caminho espiritual: você se une a um espírito animal (urso, águia ou lobo) que o guia e fortalece.",
+      "it": "Un cammino spirituale: ti leghi a uno spirito animale (orso, aquila o lupo) che ti guida e ti rafforza."
     },
     "tags": [],
     "data": {},
@@ -43,13 +55,19 @@
     "label": {
       "en": "College of Lore",
       "fr": "Collège du savoir",
-      "es": "Colegio del conocimiento"
+      "es": "Colegio del conocimiento",
+      "de": "Schule des Wissens",
+      "pt": "Colégio do Conhecimento",
+      "it": "Collegio della Sapienza"
     },
     "parentKey": "bard",
     "description": {
       "en": "Bards who collect knowledge from every source, gaining extra skills, cutting words and magical secrets from any list.",
       "fr": "Des bardes qui collectent le savoir de toutes les sources, et obtiennent des compétences supplémentaires, des mots cinglants et des secrets magiques de toutes les listes.",
-      "es": "Bardos que reúnen conocimiento de cualquier fuente y obtienen habilidades adicionales, palabras hirientes y secretos mágicos de cualquier lista."
+      "es": "Bardos que reúnen conocimiento de cualquier fuente y obtienen habilidades adicionales, palabras hirientes y secretos mágicos de cualquier lista.",
+      "de": "Barden, die Wissen aus allen Quellen sammeln und zusätzliche Fertigkeiten, schneidende Worte und magische Geheimnisse aus jeder Liste erhalten.",
+      "pt": "Bardos que reúnem conhecimento de todas as fontes, ganhando perícias extras, palavras cortantes e segredos mágicos de qualquer lista.",
+      "it": "Bardi che raccolgono il sapere da ogni fonte, ottenendo abilità extra, parole taglienti e segreti magici da qualsiasi lista."
     },
     "tags": [],
     "data": {},
@@ -62,13 +80,19 @@
     "label": {
       "en": "College of Valor",
       "fr": "Collège de la vaillance",
-      "es": "Colegio del valor"
+      "es": "Colegio del valor",
+      "de": "Schule des Wagemuts",
+      "pt": "Colégio da Bravura",
+      "it": "Collegio del Valore"
     },
     "parentKey": "bard",
     "description": {
       "en": "Daring skalds who inspire on the battlefield, gaining martial training and combat inspiration.",
       "fr": "Des scaldes audacieux qui inspirent sur le champ de bataille, et obtiennent un entraînement martial et une inspiration de combat.",
-      "es": "Escaldos audaces que inspiran en el campo de batalla y obtienen entrenamiento marcial e inspiración de combate."
+      "es": "Escaldos audaces que inspiran en el campo de batalla y obtienen entrenamiento marcial e inspiración de combate.",
+      "de": "Kühne Skalden, die auf dem Schlachtfeld inspirieren und Kampftraining sowie Kampfinspiration erhalten.",
+      "pt": "Escaldos audazes que inspiram no campo de batalha, ganhando treinamento marcial e inspiração de combate.",
+      "it": "Scaldi audaci che ispirano sul campo di battaglia, ottenendo addestramento marziale e ispirazione in combattimento."
     },
     "tags": [],
     "data": {},
@@ -81,13 +105,19 @@
     "label": {
       "en": "Knowledge Domain",
       "fr": "Domaine du savoir",
-      "es": "Dominio del conocimiento"
+      "es": "Dominio del conocimiento",
+      "de": "Domäne des Wissens",
+      "pt": "Domínio do Conhecimento",
+      "it": "Dominio della Conoscenza"
     },
     "parentKey": "cleric",
     "description": {
       "en": "Gods of learning and understanding: extra languages and expertise in knowledge skills, and the power to read minds and memories.",
       "fr": "Dieux de l'étude et de la compréhension : langues supplémentaires, expertise dans les compétences de savoir et pouvoir de lire les esprits et les souvenirs.",
-      "es": "Dioses del saber y la comprensión: idiomas adicionales, pericia en habilidades de conocimiento y el poder de leer mentes y recuerdos."
+      "es": "Dioses del saber y la comprensión: idiomas adicionales, pericia en habilidades de conocimiento y el poder de leer mentes y recuerdos.",
+      "de": "Gottheiten des Lernens und Verstehens: zusätzliche Sprachen, Expertise in Wissensfertigkeiten und die Macht, Gedanken und Erinnerungen zu lesen.",
+      "pt": "Deuses do aprendizado e da compreensão: idiomas extras, especialização em perícias de conhecimento e o poder de ler mentes e memórias.",
+      "it": "Divinità dell'apprendimento e della comprensione: linguaggi extra, maestria nelle abilità di conoscenza e il potere di leggere menti e ricordi."
     },
     "tags": [],
     "data": {},
@@ -100,13 +130,19 @@
     "label": {
       "en": "Life Domain",
       "fr": "Domaine de la vie",
-      "es": "Dominio de la vida"
+      "es": "Dominio de la vida",
+      "de": "Domäne des Lebens",
+      "pt": "Domínio da Vida",
+      "it": "Dominio della Vita"
     },
     "parentKey": "cleric",
     "description": {
       "en": "Gods of healing and vitality: heavy armor and the most powerful healing magic.",
       "fr": "Dieux de la guérison et de la vitalité : armures lourdes et magie de soin la plus puissante.",
-      "es": "Dioses de la curación y la vitalidad: armadura pesada y la magia curativa más poderosa."
+      "es": "Dioses de la curación y la vitalidad: armadura pesada y la magia curativa más poderosa.",
+      "de": "Gottheiten der Heilung und Lebenskraft: schwere Rüstung und die mächtigste Heilmagie.",
+      "pt": "Deuses da cura e da vitalidade: armadura pesada e a magia de cura mais poderosa.",
+      "it": "Divinità della guarigione e della vitalità: armature pesanti e la magia curativa più potente."
     },
     "tags": [],
     "data": {},
@@ -119,13 +155,19 @@
     "label": {
       "en": "Light Domain",
       "fr": "Domaine de la lumière",
-      "es": "Dominio de la luz"
+      "es": "Dominio de la luz",
+      "de": "Domäne des Lichts",
+      "pt": "Domínio da Luz",
+      "it": "Dominio della Luce"
     },
     "parentKey": "cleric",
     "description": {
       "en": "Gods of sun, fire and truth: radiant and fire magic that burns away darkness.",
       "fr": "Dieux du soleil, du feu et de la vérité : magie radiante et de feu qui chasse les ténèbres.",
-      "es": "Dioses del sol, el fuego y la verdad: magia radiante y de fuego que disipa la oscuridad."
+      "es": "Dioses del sol, el fuego y la verdad: magia radiante y de fuego que disipa la oscuridad.",
+      "de": "Gottheiten von Sonne, Feuer und Wahrheit: gleißende und feurige Magie, die die Dunkelheit verbrennt.",
+      "pt": "Deuses do sol, do fogo e da verdade: magia radiante e de fogo que queima a escuridão.",
+      "it": "Divinità del sole, del fuoco e della verità: magia radiosa e di fuoco che consuma l'oscurità."
     },
     "tags": [],
     "data": {},
@@ -138,13 +180,19 @@
     "label": {
       "en": "Nature Domain",
       "fr": "Domaine de la nature",
-      "es": "Dominio de la naturaleza"
+      "es": "Dominio de la naturaleza",
+      "de": "Domäne der Natur",
+      "pt": "Domínio da Natureza",
+      "it": "Dominio della Natura"
     },
     "parentKey": "cleric",
     "description": {
       "en": "Gods of the wild: heavy armor, a druid cantrip and power over beasts and plants.",
       "fr": "Dieux de la nature sauvage : armures lourdes, un sort mineur de druide et pouvoir sur les bêtes et les plantes.",
-      "es": "Dioses de lo salvaje: armadura pesada, un truco de druida y poder sobre bestias y plantas."
+      "es": "Dioses de lo salvaje: armadura pesada, un truco de druida y poder sobre bestias y plantas.",
+      "de": "Gottheiten der Wildnis: schwere Rüstung, ein Druidenzaubertrick und Macht über Tiere und Pflanzen.",
+      "pt": "Deuses das terras selvagens: armadura pesada, um truque de druida e poder sobre feras e plantas.",
+      "it": "Divinità delle terre selvagge: armature pesanti, un trucchetto da druido e potere su bestie e vegetali."
     },
     "tags": [],
     "data": {},
@@ -157,13 +205,19 @@
     "label": {
       "en": "Tempest Domain",
       "fr": "Domaine de la tempête",
-      "es": "Dominio de la tempestad"
+      "es": "Dominio de la tempestad",
+      "de": "Domäne des Sturms",
+      "pt": "Domínio da Tempestade",
+      "it": "Dominio della Tempesta"
     },
     "parentKey": "cleric",
     "description": {
       "en": "Gods of storms and sea: martial training and devastating thunder and lightning.",
       "fr": "Dieux des orages et de la mer : entraînement martial et foudre et tonnerre dévastateurs.",
-      "es": "Dioses de las tormentas y el mar: entrenamiento marcial y rayos y truenos devastadores."
+      "es": "Dioses de las tormentas y el mar: entrenamiento marcial y rayos y truenos devastadores.",
+      "de": "Gottheiten der Stürme und des Meeres: Kampftraining sowie verheerender Donner und Blitz.",
+      "pt": "Deuses das tempestades e do mar: treinamento marcial e trovões e relâmpagos devastadores.",
+      "it": "Divinità delle tempeste e del mare: addestramento marziale e tuoni e fulmini devastanti."
     },
     "tags": [],
     "data": {},
@@ -176,13 +230,19 @@
     "label": {
       "en": "Trickery Domain",
       "fr": "Domaine de la duperie",
-      "es": "Dominio del engaño"
+      "es": "Dominio del engaño",
+      "de": "Domäne der List",
+      "pt": "Domínio da Trapaça",
+      "it": "Dominio dell'Inganno"
     },
     "parentKey": "cleric",
     "description": {
       "en": "Gods of mischief and deceit: stealth, illusory duplicates and blessings of trickery.",
       "fr": "Dieux de la malice et de la ruse : discrétion, doubles illusoires et bénédictions de l'escroc.",
-      "es": "Dioses de la travesura y el engaño: sigilo, dobles ilusorios y bendiciones del embaucador."
+      "es": "Dioses de la travesura y el engaño: sigilo, dobles ilusorios y bendiciones del embaucador.",
+      "de": "Gottheiten des Unfugs und der Täuschung: Heimlichkeit, trügerische Doppelgänger und Segen der List.",
+      "pt": "Deuses da travessura e do engano: furtividade, duplicatas ilusórias e bênçãos de trapaça.",
+      "it": "Divinità della malizia e dell'inganno: furtività, duplicati illusori e benedizioni ingannatrici."
     },
     "tags": [],
     "data": {},
@@ -195,13 +255,19 @@
     "label": {
       "en": "War Domain",
       "fr": "Domaine de la guerre",
-      "es": "Dominio de la guerra"
+      "es": "Dominio de la guerra",
+      "de": "Domäne des Krieges",
+      "pt": "Domínio da Guerra",
+      "it": "Dominio della Guerra"
     },
     "parentKey": "cleric",
     "description": {
       "en": "Gods of battle: heavy armor, martial weapons and divine bonuses to attacks.",
       "fr": "Dieux de la bataille : armures lourdes, armes de guerre et bonus divins aux attaques.",
-      "es": "Dioses de la batalla: armadura pesada, armas marciales y bonificaciones divinas a los ataques."
+      "es": "Dioses de la batalla: armadura pesada, armas marciales y bonificaciones divinas a los ataques.",
+      "de": "Gottheiten der Schlacht: schwere Rüstung, Kriegswaffen und göttliche Boni auf Angriffe.",
+      "pt": "Deuses da batalha: armadura pesada, armas marciais e bônus divinos nos ataques.",
+      "it": "Divinità della battaglia: armature pesanti, armi da guerra e bonus divini agli attacchi."
     },
     "tags": [],
     "data": {},
@@ -214,13 +280,19 @@
     "label": {
       "en": "Circle of the Land",
       "fr": "Cercle de la terre",
-      "es": "Círculo de la tierra"
+      "es": "Círculo de la tierra",
+      "de": "Zirkel des Landes",
+      "pt": "Círculo da Terra",
+      "it": "Circolo della Terra"
     },
     "parentKey": "druid",
     "description": {
       "en": "Mystics tied to a land type, gaining extra cantrips, circle spells and fast recovery of spell slots.",
       "fr": "Des mystiques liés à un type de terrain, qui obtiennent un sort mineur supplémentaire, des sorts de cercle et une récupération rapide des emplacements de sorts.",
-      "es": "Místicos ligados a un tipo de terreno, que obtienen un truco adicional, conjuros de círculo y recuperación rápida de espacios de conjuro."
+      "es": "Místicos ligados a un tipo de terreno, que obtienen un truco adicional, conjuros de círculo y recuperación rápida de espacios de conjuro.",
+      "de": "Mystiker, die an eine Landschaft gebunden sind und zusätzliche Zaubertricks, Zirkelzauber und schnelle Erholung der Zauberplätze erhalten.",
+      "pt": "Místicos ligados a um tipo de terra, com truques extras, magias de círculo e recuperação rápida de espaços de magia.",
+      "it": "Mistici legati a un tipo di terra, che ottengono trucchetti extra, incantesimi del circolo e un rapido recupero degli slot."
     },
     "tags": [],
     "data": {},
@@ -233,13 +305,19 @@
     "label": {
       "en": "Circle of the Moon",
       "fr": "Cercle de la lune",
-      "es": "Círculo de la luna"
+      "es": "Círculo de la luna",
+      "de": "Zirkel des Mondes",
+      "pt": "Círculo da Lua",
+      "it": "Circolo della Luna"
     },
     "parentKey": "druid",
     "description": {
       "en": "Fierce guardians of the wild who master Wild Shape and take on powerful beast and elemental forms.",
       "fr": "De farouches gardiens de la nature qui maîtrisent la Forme sauvage et prennent des formes de bêtes et d'élémentaires puissantes.",
-      "es": "Fieros guardianes de lo salvaje que dominan la Forma salvaje y adoptan formas poderosas de bestias y elementales."
+      "es": "Fieros guardianes de lo salvaje que dominan la Forma salvaje y adoptan formas poderosas de bestias y elementales.",
+      "de": "Wilde Hüter der Wildnis, die Tiergestalt meistern und mächtige Tier- und Elementargestalten annehmen.",
+      "pt": "Guardiões ferozes das terras selvagens que dominam a Forma Selvagem e assumem poderosas formas de feras e elementais.",
+      "it": "Feroci guardiani delle terre selvagge che padroneggiano la Forma Selvatica e assumono potenti forme bestiali ed elementali."
     },
     "tags": [],
     "data": {},
@@ -252,13 +330,19 @@
     "label": {
       "en": "Champion",
       "fr": "Champion",
-      "es": "Campeón"
+      "es": "Campeón",
+      "de": "Champion",
+      "pt": "Campeão",
+      "it": "Campione"
     },
     "parentKey": "fighter",
     "description": {
       "en": "Raw physical excellence: improved critical hits, athletic prowess and an extra fighting style.",
       "fr": "L'excellence physique pure : critiques améliorés, prouesses athlétiques et un style de combat supplémentaire.",
-      "es": "Excelencia física pura: críticos mejorados, proezas atléticas y un estilo de combate adicional."
+      "es": "Excelencia física pura: críticos mejorados, proezas atléticas y un estilo de combate adicional.",
+      "de": "Reine körperliche Überlegenheit: verbesserte kritische Treffer, athletisches Können und ein zusätzlicher Kampfstil.",
+      "pt": "Pura excelência física: acertos críticos aprimorados, proeza atlética e um estilo de luta extra.",
+      "it": "Pura eccellenza fisica: colpi critici migliorati, prodezze atletiche e uno stile di combattimento extra."
     },
     "tags": [],
     "data": {},
@@ -271,13 +355,19 @@
     "label": {
       "en": "Battle Master",
       "fr": "Maître de guerre",
-      "es": "Maestro de batalla"
+      "es": "Maestro de batalla",
+      "de": "Kampfmeister",
+      "pt": "Mestre de Batalha",
+      "it": "Maestro di Battaglia"
     },
     "parentKey": "fighter",
     "description": {
       "en": "Tactical fighters who use superiority dice to perform combat maneuvers.",
       "fr": "Des combattants tacticiens qui utilisent des dés de supériorité pour effectuer des manœuvres de combat.",
-      "es": "Guerreros tácticos que usan dados de superioridad para realizar maniobras de combate."
+      "es": "Guerreros tácticos que usan dados de superioridad para realizar maniobras de combate.",
+      "de": "Taktische Kämpfer, die mit Überlegenheitswürfeln Kampfmanöver ausführen.",
+      "pt": "Guerreiros táticos que usam dados de superioridade para executar manobras de combate.",
+      "it": "Guerrieri tattici che usano dadi di superiorità per eseguire manovre di combattimento."
     },
     "tags": [],
     "data": {},
@@ -290,13 +380,19 @@
     "label": {
       "en": "Eldritch Knight",
       "fr": "Chevalier occulte",
-      "es": "Caballero arcano"
+      "es": "Caballero arcano",
+      "de": "Mystischer Ritter",
+      "pt": "Cavaleiro Arcano",
+      "it": "Cavaliere Mistico"
     },
     "parentKey": "fighter",
     "description": {
       "en": "Fighters who blend weapon mastery with wizard magic, mainly abjuration and evocation.",
       "fr": "Des guerriers qui allient la maîtrise des armes à la magie de magicien, surtout d'abjuration et d'évocation.",
-      "es": "Guerreros que combinan el dominio de las armas con la magia de mago, sobre todo de abjuración y evocación."
+      "es": "Guerreros que combinan el dominio de las armas con la magia de mago, sobre todo de abjuración y evocación.",
+      "de": "Kämpfer, die Waffenkunst mit Magierzaubern verbinden, vor allem Bannmagie und Hervorrufung.",
+      "pt": "Guerreiros que unem o domínio das armas à magia de mago, sobretudo abjuração e evocação.",
+      "it": "Guerrieri che uniscono la padronanza delle armi alla magia da mago, soprattutto abiurazione e invocazione."
     },
     "tags": [],
     "data": {},
@@ -309,13 +405,19 @@
     "label": {
       "en": "Way of the Open Hand",
       "fr": "Voie de la paume",
-      "es": "Camino de la mano abierta"
+      "es": "Camino de la mano abierta",
+      "de": "Weg der offenen Hand",
+      "pt": "Caminho da Mão Aberta",
+      "it": "Via della Mano Aperta"
     },
     "parentKey": "monk",
     "description": {
       "en": "Masters of unarmed combat who knock foes down, push them away and heal themselves.",
       "fr": "Des maîtres du combat à mains nues qui renversent et repoussent leurs adversaires et se soignent eux-mêmes.",
-      "es": "Maestros del combate sin armas que derriban y empujan a sus enemigos y se curan a sí mismos."
+      "es": "Maestros del combate sin armas que derriban y empujan a sus enemigos y se curan a sí mismos.",
+      "de": "Meister des waffenlosen Kampfes, die Feinde umwerfen, wegstoßen und sich selbst heilen.",
+      "pt": "Mestres do combate desarmado que derrubam inimigos, os empurram para longe e curam a si mesmos.",
+      "it": "Maestri del combattimento senz'armi che atterrano i nemici, li respingono e guariscono se stessi."
     },
     "tags": [],
     "data": {},
@@ -328,13 +430,19 @@
     "label": {
       "en": "Way of Shadow",
       "fr": "Voie de l'ombre",
-      "es": "Camino de la sombra"
+      "es": "Camino de la sombra",
+      "de": "Weg des Schattens",
+      "pt": "Caminho da Sombra",
+      "it": "Via dell'Ombra"
     },
     "parentKey": "monk",
     "description": {
       "en": "Ninja-like monks who use ki to cast shadow spells and step from shadow to shadow.",
       "fr": "Des moines proches des ninjas qui utilisent le ki pour lancer des sorts d'ombre et passer d'ombre en ombre.",
-      "es": "Monjes similares a ninjas que usan el ki para lanzar conjuros de sombra y saltar de sombra en sombra."
+      "es": "Monjes similares a ninjas que usan el ki para lanzar conjuros de sombra y saltar de sombra en sombra.",
+      "de": "Ninjagleiche Mönche, die mit Ki Schattenzauber wirken und von Schatten zu Schatten treten.",
+      "pt": "Monges semelhantes a ninjas que usam ki para conjurar magias de sombra e passar de sombra em sombra.",
+      "it": "Monaci simili a ninja che usano il ki per lanciare incantesimi d'ombra e passare di ombra in ombra."
     },
     "tags": [],
     "data": {},
@@ -347,13 +455,19 @@
     "label": {
       "en": "Way of the Four Elements",
       "fr": "Voie des quatre éléments",
-      "es": "Camino de los cuatro elementos"
+      "es": "Camino de los cuatro elementos",
+      "de": "Weg der vier Elemente",
+      "pt": "Caminho dos Quatro Elementos",
+      "it": "Via dei Quattro Elementi"
     },
     "parentKey": "monk",
     "description": {
       "en": "Monks who channel ki into elemental disciplines to shape fire, water, air and earth.",
       "fr": "Des moines qui canalisent le ki dans des disciplines élémentaires pour façonner le feu, l'eau, l'air et la terre.",
-      "es": "Monjes que canalizan el ki en disciplinas elementales para moldear fuego, agua, aire y tierra."
+      "es": "Monjes que canalizan el ki en disciplinas elementales para moldear fuego, agua, aire y tierra.",
+      "de": "Mönche, die ihr Ki in Elementardisziplinen lenken, um Feuer, Wasser, Luft und Erde zu formen.",
+      "pt": "Monges que canalizam o ki em disciplinas elementais para moldar fogo, água, ar e terra.",
+      "it": "Monaci che incanalano il ki in discipline elementali per plasmare fuoco, acqua, aria e terra."
     },
     "tags": [],
     "data": {},
@@ -366,13 +480,19 @@
     "label": {
       "en": "Oath of Devotion",
       "fr": "Serment de dévotion",
-      "es": "Juramento de devoción"
+      "es": "Juramento de devoción",
+      "de": "Eid der Hingabe",
+      "pt": "Juramento de Devoção",
+      "it": "Giuramento di Devozione"
     },
     "parentKey": "paladin",
     "description": {
       "en": "Knights of honesty, courage and justice who repel evil and shine with holy light.",
       "fr": "Des chevaliers d'honnêteté, de courage et de justice qui repoussent le mal et rayonnent d'une lumière sacrée.",
-      "es": "Caballeros de honestidad, valor y justicia que repelen el mal y brillan con luz sagrada."
+      "es": "Caballeros de honestidad, valor y justicia que repelen el mal y brillan con luz sagrada.",
+      "de": "Ritter der Ehrlichkeit, des Mutes und der Gerechtigkeit, die das Böse abwehren und in heiligem Licht erstrahlen.",
+      "pt": "Cavaleiros da honestidade, da coragem e da justiça que repelem o mal e brilham com luz sagrada.",
+      "it": "Cavalieri di onestà, coraggio e giustizia che respingono il male e risplendono di luce sacra."
     },
     "tags": [],
     "data": {},
@@ -385,13 +505,19 @@
     "label": {
       "en": "Oath of the Ancients",
       "fr": "Serment des anciens",
-      "es": "Juramento de los antiguos"
+      "es": "Juramento de los antiguos",
+      "de": "Eid der Alten",
+      "pt": "Juramento dos Anciões",
+      "it": "Giuramento degli Antichi"
     },
     "parentKey": "paladin",
     "description": {
       "en": "Green knights who protect light, life and beauty against darkness.",
       "fr": "Des chevaliers verts qui protègent la lumière, la vie et la beauté contre les ténèbres.",
-      "es": "Caballeros verdes que protegen la luz, la vida y la belleza frente a la oscuridad."
+      "es": "Caballeros verdes que protegen la luz, la vida y la belleza frente a la oscuridad.",
+      "de": "Grüne Ritter, die Licht, Leben und Schönheit gegen die Dunkelheit beschützen.",
+      "pt": "Cavaleiros verdes que protegem a luz, a vida e a beleza contra a escuridão.",
+      "it": "Cavalieri verdi che proteggono luce, vita e bellezza dall'oscurità."
     },
     "tags": [],
     "data": {},
@@ -404,13 +530,19 @@
     "label": {
       "en": "Oath of Vengeance",
       "fr": "Serment de vengeance",
-      "es": "Juramento de venganza"
+      "es": "Juramento de venganza",
+      "de": "Eid der Rache",
+      "pt": "Juramento de Vingança",
+      "it": "Giuramento di Vendetta"
     },
     "parentKey": "paladin",
     "description": {
       "en": "Avengers who hunt down those who committed grave wrongs, whatever the cost.",
       "fr": "Des vengeurs qui traquent les auteurs de graves méfaits, quel qu'en soit le prix.",
-      "es": "Vengadores que persiguen a quienes cometieron graves injusticias, cueste lo que cueste."
+      "es": "Vengadores que persiguen a quienes cometieron graves injusticias, cueste lo que cueste.",
+      "de": "Rächer, die jene jagen, die schweres Unrecht begangen haben, koste es, was es wolle.",
+      "pt": "Vingadores que caçam quem cometeu graves injustiças, custe o que custar.",
+      "it": "Vendicatori che danno la caccia a chi ha commesso gravi torti, a qualunque costo."
     },
     "tags": [],
     "data": {},
@@ -423,13 +555,19 @@
     "label": {
       "en": "Hunter",
       "fr": "Chasseur",
-      "es": "Cazador"
+      "es": "Cazador",
+      "de": "Jäger",
+      "pt": "Caçador",
+      "it": "Cacciatore"
     },
     "parentKey": "ranger",
     "description": {
       "en": "Rangers who specialize in fighting the most dangerous threats of the wild.",
       "fr": "Des rôdeurs spécialisés dans le combat contre les menaces les plus dangereuses de la nature.",
-      "es": "Exploradores especializados en combatir las amenazas más peligrosas de lo salvaje."
+      "es": "Exploradores especializados en combatir las amenazas más peligrosas de lo salvaje.",
+      "de": "Waldläufer, die sich auf den Kampf gegen die gefährlichsten Bedrohungen der Wildnis spezialisieren.",
+      "pt": "Patrulheiros especializados em enfrentar as ameaças mais perigosas das terras selvagens.",
+      "it": "Ranger specializzati nell'affrontare le minacce più pericolose delle terre selvagge."
     },
     "tags": [],
     "data": {},
@@ -442,13 +580,19 @@
     "label": {
       "en": "Beast Master",
       "fr": "Maître des bêtes",
-      "es": "Señor de las bestias"
+      "es": "Señor de las bestias",
+      "de": "Herr der Tiere",
+      "pt": "Mestre das Feras",
+      "it": "Signore delle Bestie"
     },
     "parentKey": "ranger",
     "description": {
       "en": "Rangers who bond with an animal companion that fights at their side.",
       "fr": "Des rôdeurs liés à un compagnon animal qui combat à leurs côtés.",
-      "es": "Exploradores vinculados a un compañero animal que lucha a su lado."
+      "es": "Exploradores vinculados a un compañero animal que lucha a su lado.",
+      "de": "Waldläufer, die sich mit einem Tiergefährten verbinden, der an ihrer Seite kämpft.",
+      "pt": "Patrulheiros que criam um vínculo com um companheiro animal que luta ao seu lado.",
+      "it": "Ranger che si legano a un compagno animale che combatte al loro fianco."
     },
     "tags": [],
     "data": {},
@@ -461,13 +605,19 @@
     "label": {
       "en": "Thief",
       "fr": "Voleur",
-      "es": "Ladrón"
+      "es": "Ladrón",
+      "de": "Dieb",
+      "pt": "Ladrão",
+      "it": "Furfante"
     },
     "parentKey": "rogue",
     "description": {
       "en": "Burglars and treasure hunters, quick with their hands and agile on rooftops.",
       "fr": "Des cambrioleurs et chasseurs de trésors, aux mains rapides et agiles sur les toits.",
-      "es": "Ladrones y cazadores de tesoros, de manos rápidas y ágiles en los tejados."
+      "es": "Ladrones y cazadores de tesoros, de manos rápidas y ágiles en los tejados.",
+      "de": "Einbrecher und Schatzjäger, fingerfertig und flink auf den Dächern.",
+      "pt": "Arrombadores e caçadores de tesouros, rápidos com as mãos e ágeis nos telhados.",
+      "it": "Scassinatori e cacciatori di tesori, svelti di mano e agili sui tetti."
     },
     "tags": [],
     "data": {},
@@ -480,13 +630,19 @@
     "label": {
       "en": "Assassin",
       "fr": "Assassin",
-      "es": "Asesino"
+      "es": "Asesino",
+      "de": "Assassine",
+      "pt": "Assassino",
+      "it": "Assassino"
     },
     "parentKey": "rogue",
     "description": {
       "en": "Masters of disguise, poison and the deadly ambush.",
       "fr": "Des maîtres du déguisement, du poison et de l'embuscade mortelle.",
-      "es": "Maestros del disfraz, el veneno y la emboscada mortal."
+      "es": "Maestros del disfraz, el veneno y la emboscada mortal.",
+      "de": "Meister der Verkleidung, des Gifts und des tödlichen Hinterhalts.",
+      "pt": "Mestres do disfarce, do veneno e da emboscada mortal.",
+      "it": "Maestri del camuffamento, del veleno e dell'imboscata letale."
     },
     "tags": [],
     "data": {},
@@ -499,13 +655,19 @@
     "label": {
       "en": "Arcane Trickster",
       "fr": "Arnaqueur arcanique",
-      "es": "Embaucador arcano"
+      "es": "Embaucador arcano",
+      "de": "Arkaner Betrüger",
+      "pt": "Trapaceiro Arcano",
+      "it": "Mistificatore Arcano"
     },
     "parentKey": "rogue",
     "description": {
       "en": "Rogues who add enchantment and illusion magic to their tricks.",
       "fr": "Des roublards qui ajoutent la magie d'enchantement et d'illusion à leurs tours.",
-      "es": "Pícaros que añaden magia de encantamiento e ilusión a sus trucos."
+      "es": "Pícaros que añaden magia de encantamiento e ilusión a sus trucos.",
+      "de": "Schurken, die ihre Tricks mit Verzauberungs- und Illusionsmagie ergänzen.",
+      "pt": "Ladinos que somam magia de encantamento e ilusão aos seus truques.",
+      "it": "Ladri che aggiungono magia di ammaliamento e illusione ai loro trucchi."
     },
     "tags": [],
     "data": {},
@@ -518,13 +680,19 @@
     "label": {
       "en": "Draconic Bloodline",
       "fr": "Lignée draconique",
-      "es": "Linaje dracónico"
+      "es": "Linaje dracónico",
+      "de": "Drakonische Blutlinie",
+      "pt": "Linhagem Dracônica",
+      "it": "Discendenza Draconica"
     },
     "parentKey": "sorcerer",
     "description": {
       "en": "Sorcerers whose magic comes from dragon blood, with scales, wings and elemental power.",
       "fr": "Des ensorceleurs dont la magie provient du sang de dragon, avec écailles, ailes et puissance élémentaire.",
-      "es": "Hechiceros cuya magia proviene de sangre de dragón, con escamas, alas y poder elemental."
+      "es": "Hechiceros cuya magia proviene de sangre de dragón, con escamas, alas y poder elemental.",
+      "de": "Zauberer, deren Magie dem Drachenblut entspringt, mit Schuppen, Flügeln und elementarer Macht.",
+      "pt": "Feiticeiros cuja magia vem do sangue de dragão, com escamas, asas e poder elemental.",
+      "it": "Stregoni la cui magia viene dal sangue di drago, con scaglie, ali e potere elementale."
     },
     "tags": [],
     "data": {},
@@ -537,13 +705,19 @@
     "label": {
       "en": "Wild Magic",
       "fr": "Magie sauvage",
-      "es": "Magia salvaje"
+      "es": "Magia salvaje",
+      "de": "Wilde Magie",
+      "pt": "Magia Selvagem",
+      "it": "Magia Selvaggia"
     },
     "parentKey": "sorcerer",
     "description": {
       "en": "Sorcerers whose chaotic magic can surge unpredictably.",
       "fr": "Des ensorceleurs dont la magie chaotique peut déferler de façon imprévisible.",
-      "es": "Hechiceros cuya magia caótica puede desatarse de forma impredecible."
+      "es": "Hechiceros cuya magia caótica puede desatarse de forma impredecible.",
+      "de": "Zauberer, deren chaotische Magie unberechenbar hervorbrechen kann.",
+      "pt": "Feiticeiros cuja magia caótica pode irromper de forma imprevisível.",
+      "it": "Stregoni la cui magia caotica può esplodere in modo imprevedibile."
     },
     "tags": [],
     "data": {},
@@ -556,13 +730,19 @@
     "label": {
       "en": "The Archfey",
       "fr": "L'Archifée",
-      "es": "El Archihada"
+      "es": "El Archihada",
+      "de": "Die Erzfee",
+      "pt": "A Arquifada",
+      "it": "Il Signore Fatato"
     },
     "parentKey": "warlock",
     "description": {
       "en": "A pact with a lord or lady of the fey, granting charm, illusions and misty escapes.",
       "fr": "Un pacte avec un seigneur ou une dame des fées, qui confère charme, illusions et fuites brumeuses.",
-      "es": "Un pacto con un señor o señora de las hadas que otorga encanto, ilusiones y huidas brumosas."
+      "es": "Un pacto con un señor o señora de las hadas que otorga encanto, ilusiones y huidas brumosas.",
+      "de": "Ein Pakt mit einem Herrn oder einer Herrin der Feenwesen, der Bezauberung, Illusionen und nebelhafte Flucht gewährt.",
+      "pt": "Um pacto com um senhor ou senhora das fadas, que concede encantos, ilusões e fugas nebulosas.",
+      "it": "Un patto con un signore o una signora dei folletti, che conferisce fascino, illusioni e fughe nella nebbia."
     },
     "tags": [],
     "data": {},
@@ -575,13 +755,19 @@
     "label": {
       "en": "The Fiend",
       "fr": "Le Fiélon",
-      "es": "El Infernal"
+      "es": "El Infernal",
+      "de": "Der Unhold",
+      "pt": "O Ínfero",
+      "it": "L'Immondo"
     },
     "parentKey": "warlock",
     "description": {
       "en": "A pact with a being of the lower planes, granting fiery magic and dark resilience.",
       "fr": "Un pacte avec un être des plans inférieurs, qui confère une magie de feu et une sombre résistance.",
-      "es": "Un pacto con un ser de los planos inferiores que otorga magia ígnea y una oscura resistencia."
+      "es": "Un pacto con un ser de los planos inferiores que otorga magia ígnea y una oscura resistencia.",
+      "de": "Ein Pakt mit einem Wesen der niederen Ebenen, der feurige Magie und finstere Widerstandskraft gewährt.",
+      "pt": "Um pacto com um ser dos planos inferiores, que concede magia de fogo e resiliência sombria.",
+      "it": "Un patto con un essere dei piani inferiori, che conferisce magia di fuoco e oscura resilienza."
     },
     "tags": [],
     "data": {},
@@ -594,13 +780,19 @@
     "label": {
       "en": "The Great Old One",
       "fr": "Le Grand Ancien",
-      "es": "El Gran Antiguo"
+      "es": "El Gran Antiguo",
+      "de": "Der Große Alte",
+      "pt": "O Grande Antigo",
+      "it": "Il Grande Antico"
     },
     "parentKey": "warlock",
     "description": {
       "en": "A pact with an alien entity from beyond, granting telepathy and mind-bending powers.",
       "fr": "Un pacte avec une entité étrangère venue d'ailleurs, qui confère la télépathie et des pouvoirs qui troublent l'esprit.",
-      "es": "Un pacto con una entidad ajena del más allá que otorga telepatía y poderes que trastornan la mente."
+      "es": "Un pacto con una entidad ajena del más allá que otorga telepatía y poderes que trastornan la mente.",
+      "de": "Ein Pakt mit einem fremdartigen Wesen von jenseits, der Telepathie und geistverdrehende Kräfte gewährt.",
+      "pt": "Um pacto com uma entidade alienígena do além, que concede telepatia e poderes que distorcem a mente.",
+      "it": "Un patto con un'entità aliena proveniente dall'oltre, che conferisce telepatia e poteri che piegano la mente."
     },
     "tags": [],
     "data": {},
@@ -613,13 +805,19 @@
     "label": {
       "en": "School of Abjuration",
       "fr": "École d'abjuration",
-      "es": "Escuela de abjuración"
+      "es": "Escuela de abjuración",
+      "de": "Schule der Bannmagie",
+      "pt": "Escola de Abjuração",
+      "it": "Scuola di Abiurazione"
     },
     "parentKey": "wizard",
     "description": {
       "en": "Wizards of protective magic who shield themselves with an arcane ward.",
       "fr": "Des magiciens de la magie protectrice qui se protègent avec une égide arcanique.",
-      "es": "Magos de la magia protectora que se protegen con una guarda arcana."
+      "es": "Magos de la magia protectora que se protegen con una guarda arcana.",
+      "de": "Magier der Schutzmagie, die sich mit einem arkanen Schutz umgeben.",
+      "pt": "Magos da magia protetora que se resguardam com uma proteção arcana.",
+      "it": "Maghi della magia protettiva che si riparano con un'interdizione arcana."
     },
     "tags": [],
     "data": {},
@@ -632,13 +830,19 @@
     "label": {
       "en": "School of Conjuration",
       "fr": "École d'invocation",
-      "es": "Escuela de conjuración"
+      "es": "Escuela de conjuración",
+      "de": "Schule der Beschwörung",
+      "pt": "Escola de Conjuração",
+      "it": "Scuola di Evocazione"
     },
     "parentKey": "wizard",
     "description": {
       "en": "Wizards who create objects and creatures out of thin air and teleport.",
       "fr": "Des magiciens qui créent objets et créatures à partir de rien et se téléportent.",
-      "es": "Magos que crean objetos y criaturas de la nada y se teletransportan."
+      "es": "Magos que crean objetos y criaturas de la nada y se teletransportan.",
+      "de": "Magier, die Gegenstände und Kreaturen aus dem Nichts erschaffen und sich teleportieren.",
+      "pt": "Magos que criam objetos e criaturas do nada e se teletransportam.",
+      "it": "Maghi che creano oggetti e creature dal nulla e si teletrasportano."
     },
     "tags": [],
     "data": {},
@@ -651,13 +855,19 @@
     "label": {
       "en": "School of Divination",
       "fr": "École de divination",
-      "es": "Escuela de adivinación"
+      "es": "Escuela de adivinación",
+      "de": "Schule der Erkenntnismagie",
+      "pt": "Escola de Adivinhação",
+      "it": "Scuola di Divinazione"
     },
     "parentKey": "wizard",
     "description": {
       "en": "Wizards who glimpse the future and replace dice rolls with their portents.",
       "fr": "Des magiciens qui entrevoient l'avenir et remplacent des jets de dés par leurs présages.",
-      "es": "Magos que vislumbran el futuro y sustituyen tiradas por sus presagios."
+      "es": "Magos que vislumbran el futuro y sustituyen tiradas por sus presagios.",
+      "de": "Magier, die einen Blick in die Zukunft werfen und Würfelergebnisse durch ihre Vorzeichen ersetzen.",
+      "pt": "Magos que vislumbram o futuro e substituem rolagens de dados por seus presságios.",
+      "it": "Maghi che intravedono il futuro e sostituiscono i tiri di dado con i loro portenti."
     },
     "tags": [],
     "data": {},
@@ -670,13 +880,19 @@
     "label": {
       "en": "School of Enchantment",
       "fr": "École d'enchantement",
-      "es": "Escuela de encantamiento"
+      "es": "Escuela de encantamiento",
+      "de": "Schule der Verzauberung",
+      "pt": "Escola de Encantamento",
+      "it": "Scuola di Ammaliamento"
     },
     "parentKey": "wizard",
     "description": {
       "en": "Wizards who beguile and control the minds of others.",
       "fr": "Des magiciens qui envoûtent et contrôlent l'esprit d'autrui.",
-      "es": "Magos que hechizan y controlan la mente de otros."
+      "es": "Magos que hechizan y controlan la mente de otros.",
+      "de": "Magier, die den Geist anderer betören und beherrschen.",
+      "pt": "Magos que seduzem e controlam a mente dos outros.",
+      "it": "Maghi che ammaliano e controllano la mente altrui."
     },
     "tags": [],
     "data": {},
@@ -689,13 +905,19 @@
     "label": {
       "en": "School of Evocation",
       "fr": "École d'évocation",
-      "es": "Escuela de evocación"
+      "es": "Escuela de evocación",
+      "de": "Schule der Hervorrufung",
+      "pt": "Escola de Evocação",
+      "it": "Scuola di Invocazione"
     },
     "parentKey": "wizard",
     "description": {
       "en": "Wizards of raw elemental power who shape spells to spare their allies.",
       "fr": "Des magiciens de la puissance élémentaire brute qui façonnent leurs sorts pour épargner leurs alliés.",
-      "es": "Magos de poder elemental puro que moldean sus conjuros para proteger a sus aliados."
+      "es": "Magos de poder elemental puro que moldean sus conjuros para proteger a sus aliados.",
+      "de": "Magier von roher elementarer Macht, die ihre Zauber formen, um Verbündete zu verschonen.",
+      "pt": "Magos de puro poder elemental que moldam as magias para poupar os aliados.",
+      "it": "Maghi dal puro potere elementale che plasmano gli incantesimi per risparmiare gli alleati."
     },
     "tags": [],
     "data": {},
@@ -708,13 +930,19 @@
     "label": {
       "en": "School of Illusion",
       "fr": "École d'illusion",
-      "es": "Escuela de ilusionismo"
+      "es": "Escuela de ilusionismo",
+      "de": "Schule der Illusion",
+      "pt": "Escola de Ilusão",
+      "it": "Scuola di Illusione"
     },
     "parentKey": "wizard",
     "description": {
       "en": "Wizards who bend perception and eventually make illusions real.",
       "fr": "Des magiciens qui trompent les sens et finissent par rendre leurs illusions réelles.",
-      "es": "Magos que engañan los sentidos y acaban haciendo reales sus ilusiones."
+      "es": "Magos que engañan los sentidos y acaban haciendo reales sus ilusiones.",
+      "de": "Magier, die die Wahrnehmung beugen und Illusionen schließlich real werden lassen.",
+      "pt": "Magos que distorcem a percepção e acabam tornando as ilusões reais.",
+      "it": "Maghi che piegano la percezione e finiscono per rendere reali le illusioni."
     },
     "tags": [],
     "data": {},
@@ -727,13 +955,19 @@
     "label": {
       "en": "School of Necromancy",
       "fr": "École de nécromancie",
-      "es": "Escuela de nigromancia"
+      "es": "Escuela de nigromancia",
+      "de": "Schule der Nekromantie",
+      "pt": "Escola de Necromancia",
+      "it": "Scuola di Necromanzia"
     },
     "parentKey": "wizard",
     "description": {
       "en": "Wizards who study life and death and command the undead.",
       "fr": "Des magiciens qui étudient la vie et la mort et commandent aux morts-vivants.",
-      "es": "Magos que estudian la vida y la muerte y dominan a los muertos vivientes."
+      "es": "Magos que estudian la vida y la muerte y dominan a los muertos vivientes.",
+      "de": "Magier, die Leben und Tod erforschen und über Untote gebieten.",
+      "pt": "Magos que estudam a vida e a morte e comandam os mortos-vivos.",
+      "it": "Maghi che studiano la vita e la morte e comandano i non morti."
     },
     "tags": [],
     "data": {},
@@ -746,13 +980,19 @@
     "label": {
       "en": "School of Transmutation",
       "fr": "École de transmutation",
-      "es": "Escuela de transmutación"
+      "es": "Escuela de transmutación",
+      "de": "Schule der Verwandlung",
+      "pt": "Escola de Transmutação",
+      "it": "Scuola di Trasmutazione"
     },
     "parentKey": "wizard",
     "description": {
       "en": "Wizards who change the nature of matter and create a transmuter's stone.",
       "fr": "Des magiciens qui modifient la nature de la matière et créent une pierre de transmutation.",
-      "es": "Magos que cambian la naturaleza de la materia y crean una piedra de transmutador."
+      "es": "Magos que cambian la naturaleza de la materia y crean una piedra de transmutador.",
+      "de": "Magier, die die Natur der Materie verändern und einen Stein des Verwandlers erschaffen.",
+      "pt": "Magos que alteram a natureza da matéria e criam uma pedra do transmutador.",
+      "it": "Maghi che mutano la natura della materia e creano una pietra del trasmutatore."
     },
     "tags": [],
     "data": {},
@@ -765,13 +1005,19 @@
     "label": {
       "en": "Alchemist",
       "fr": "Alchimiste",
-      "es": "Alquimista"
+      "es": "Alquimista",
+      "de": "Alchemist",
+      "pt": "Alquimista",
+      "it": "Alchimista"
     },
     "parentKey": "artificer",
     "description": {
       "en": "Artificers who brew experimental elixirs and empower healing and damage spells.",
       "fr": "Des artificiers qui préparent des élixirs expérimentaux et renforcent les sorts de soin et de dégâts.",
-      "es": "Artífices que preparan elixires experimentales y potencian conjuros de curación y daño."
+      "es": "Artífices que preparan elixires experimentales y potencian conjuros de curación y daño.",
+      "de": "Magieschmiede, die experimentelle Elixiere brauen und Heil- und Schadenszauber verstärken.",
+      "pt": "Artífices que preparam elixires experimentais e potencializam magias de cura e de dano.",
+      "it": "Artefici che preparano elisir sperimentali e potenziano gli incantesimi di guarigione e di danno."
     },
     "tags": [],
     "data": {},
@@ -784,13 +1030,19 @@
     "label": {
       "en": "Armorer",
       "fr": "Armurier",
-      "es": "Armero"
+      "es": "Armero",
+      "de": "Rüstungsschmied",
+      "pt": "Armeiro",
+      "it": "Armaiolo"
     },
     "parentKey": "artificer",
     "description": {
       "en": "Artificers who turn their armor into a magical suit, as a guardian or an infiltrator.",
       "fr": "Des artificiers qui transforment leur armure en combinaison magique, de gardien ou d'infiltrateur.",
-      "es": "Artífices que convierten su armadura en un traje mágico, de guardián o de infiltrador."
+      "es": "Artífices que convierten su armadura en un traje mágico, de guardián o de infiltrador.",
+      "de": "Magieschmiede, die ihre Rüstung in einen magischen Anzug verwandeln, als Wächter oder Infiltrator.",
+      "pt": "Artífices que transformam a armadura em um traje mágico, como guardião ou infiltrador.",
+      "it": "Artefici che trasformano l'armatura in una tuta magica, come guardiano o infiltratore."
     },
     "tags": [],
     "data": {},
@@ -803,13 +1055,19 @@
     "label": {
       "en": "Artillerist",
       "fr": "Artilleur",
-      "es": "Artillero"
+      "es": "Artillero",
+      "de": "Artillerist",
+      "pt": "Artilheiro",
+      "it": "Artigliere"
     },
     "parentKey": "artificer",
     "description": {
       "en": "Artificers who build magical cannons and wield arcane firearms.",
       "fr": "Des artificiers qui fabriquent des canons magiques et manient des armes à feu arcaniques.",
-      "es": "Artífices que construyen cañones mágicos y empuñan armas de fuego arcanas."
+      "es": "Artífices que construyen cañones mágicos y empuñan armas de fuego arcanas.",
+      "de": "Magieschmiede, die magische Kanonen bauen und arkane Feuerwaffen führen.",
+      "pt": "Artífices que constroem canhões mágicos e empunham armas de fogo arcanas.",
+      "it": "Artefici che costruiscono cannoni magici e impugnano armi da fuoco arcane."
     },
     "tags": [],
     "data": {},
@@ -822,13 +1080,19 @@
     "label": {
       "en": "Battle Smith",
       "fr": "Forgeron de guerre",
-      "es": "Herrero de batalla"
+      "es": "Herrero de batalla",
+      "de": "Kampfschmied",
+      "pt": "Ferreiro de Batalha",
+      "it": "Fabbro da Battaglia"
     },
     "parentKey": "artificer",
     "description": {
       "en": "Artificers who fight alongside a steel defender construct.",
       "fr": "Des artificiers qui combattent aux côtés d'une créature artificielle : le défenseur d'acier.",
-      "es": "Artífices que luchan junto a un constructo defensor de acero."
+      "es": "Artífices que luchan junto a un constructo defensor de acero.",
+      "de": "Magieschmiede, die an der Seite eines stählernen Verteidigers kämpfen.",
+      "pt": "Artífices que lutam ao lado de um defensor de aço.",
+      "it": "Artefici che combattono al fianco di un difensore d'acciaio."
     },
     "tags": [],
     "data": {},

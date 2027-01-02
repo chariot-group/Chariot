@@ -1,0 +1,3584 @@
+{
+  "ui": {
+    "close": "Chiudi",
+    "confirm": "Conferma",
+    "cancel": "Annulla",
+    "moreInfo": "Maggiori informazioni",
+    "quickCalculator": "Calcolatrice rapida",
+    "value": "Valore",
+    "enterValue": "Inserisci un valore",
+    "add": "Aggiungi",
+    "subtract": "Sottrai",
+    "assign": "Imposta",
+    "sidebar": "Barra laterale",
+    "sidebarDescription": "Menu di navigazione laterale.",
+    "toggleSidebar": "Mostra o nascondi la barra laterale",
+    "increment": "Aumenta",
+    "decrement": "Diminuisci",
+    "custom": "(personalizzato)",
+    "removeTag": "Rimuovi {tag}"
+  },
+  "sidebar": {
+    "disabledInSession": "Alcune azioni sono disattivate durante la sessione",
+    "gmSpace": "Area Game Master",
+    "playerSpace": "Area giocatore",
+    "environmentChanged": "Ora ti trovi in: {space}.",
+    "mainNavigation": "Navigazione principale",
+    "gmNavigation": "Navigazione Game Master",
+    "playerNavigation": "Navigazione giocatore",
+    "openMenu": "Apri menu",
+    "closeMenu": "Chiudi menu",
+    "yourSpaces": "Le tue aree",
+    "yourCharacters": "I tuoi personaggi",
+    "createCampaign": "Crea una campagna",
+    "yourGroups": "I tuoi gruppi",
+    "createGroup": "Crea un gruppo",
+    "yourArchives": "Il tuo archivio",
+    "sessionPlayers": "Giocatori (sessione)",
+    "sessionPlayerChoosingCharacter": "Scelta del personaggio…",
+    "playedBy": "Interpretato da {name}",
+    "noArchives": "Nessun elemento archiviato.",
+    "rightClickToAdd": "Clic destro per aggiungere.",
+    "noGroups": "Nessun gruppo",
+    "noCharacters": "Nessun personaggio",
+    "unnamedCharacter": "Personaggio senza nome",
+    "npcKind": "PNG",
+    "playerKind": "PG",
+    "linkedToPlayer": "Collegato a {name}",
+    "companionsListLabel": "Compagni di {name}",
+    "collapseCompanionsAria": "Comprimi i compagni di {name}",
+    "expandCompanionsAria": "Espandi i compagni di {name}",
+    "companionActiveTooltip": "Scheda visualizzata: {name}",
+    "groupActiveCharacterTooltip": "Personaggio visualizzato: {name}",
+    "linkNpc": "Collega a un personaggio",
+    "unlinkNpc": "Scollega dal personaggio",
+    "unlinkNpcFrom": "Scollega da {name}",
+    "reassignNpc": "Collega a un altro personaggio",
+    "linkNpcDialogTitle": "Collega il PNG",
+    "linkNpcDialogDescription": "Scegli un personaggio giocante da I miei personaggi per {name}.",
+    "linkNpcNoPlayers": "Nessun personaggio giocante disponibile.",
+    "linkNpcToPlayerAria": "Collega {npc} a {player}",
+    "linkNpcPersisting": "Salvataggio del collegamento",
+    "reassignNpcDialogTitle": "Cambia personaggio collegato",
+    "reassignNpcDialogDescription": "Questo PNG è già collegato. Vuoi collegarlo a {name}?",
+    "reassignNpcConfirm": "Collega",
+    "linkNpcSuccess": "PNG collegato correttamente.",
+    "unlinkNpcSuccess": "{name} rimosso correttamente.",
+    "linkNpcError": "Impossibile collegare il PNG.",
+    "unlinkNpcError": "Impossibile rimuovere il PNG.",
+    "unlinkNpcDialogTitle": "Rimuovi PNG",
+    "unlinkNpcDialogDescription": "Rimuovere {npc} dai compagni di {player}? Il PNG resterà tra i tuoi personaggi.",
+    "unlinkNpcConfirm": "Rimuovi",
+    "archive": "Archivia",
+    "unarchive": "Ripristina",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "move": "Sposta",
+    "cancel": "Annulla",
+    "groupActions": "Azioni del gruppo",
+    "archivedSectionActions": "Azioni dell'archivio",
+    "deleteAllArchivedGroups": "Elimina tutti i gruppi archiviati",
+    "deleteAllArchivedGroupsDialogTitle": "Elimina tutti i gruppi archiviati",
+    "deleteAllArchivedGroupsDialogDescription": "Vuoi davvero eliminare {count, plural, one {# gruppo archiviato} other {# gruppi archiviati}}? Questa azione non può essere annullata.",
+    "characterActions": "Azioni del personaggio",
+    "campaignActions": "Azioni della campagna",
+    "deleteGroupDialogTitle": "Elimina gruppo",
+    "deleteGroupDialogDescription": "Vuoi davvero eliminare questo gruppo? Questa azione non può essere annullata.",
+    "deleteCharacterDialogTitle": "Elimina personaggio",
+    "deleteCharacterDialogDescription": "Vuoi davvero eliminare questo personaggio? Questa azione non può essere annullata.",
+    "deleteCharacterSuccess": "{name} eliminato correttamente.",
+    "deletePlayerWithCompanionsTitle": "Elimina questo personaggio",
+    "deletePlayerWithCompanionsDescription": "Questo personaggio ha compagni collegati. Restano nella tua libreria, a meno che tu non li elimini insieme al personaggio.",
+    "deletePlayerWithCompanionsListLabel": "Compagni collegati",
+    "deletePlayerKeepCompanions": "Elimina personaggio",
+    "deletePlayerAndCompanions": "Elimina tutti ({count})",
+    "deletePlayerKeepCompanionsAria": "Elimina il personaggio e conserva i compagni collegati",
+    "deletePlayerAndCompanionsAria": "Elimina il personaggio e {count, plural, one {# compagno collegato} other {# compagni collegati}}",
+    "deleteCampaignDialogTitle": "Elimina campagna",
+    "deleteCampaignDialogDescription": "Vuoi davvero eliminare questa campagna? Questa azione non può essere annullata.",
+    "editGroupDialogTitle": "Modifica gruppo",
+    "editGroupDialogDescription": "Rinomina il tuo gruppo.",
+    "groupUpdatedSuccess": "Gruppo {name} aggiornato correttamente!",
+    "groupUpdateFailed": "Impossibile aggiornare il gruppo",
+    "groupArchivedSuccess": "Gruppo archiviato correttamente.",
+    "groupArchiveFailed": "Impossibile archiviare il gruppo",
+    "groupUnarchivedSuccess": "Gruppo ripristinato correttamente.",
+    "groupUnarchiveFailed": "Impossibile ripristinare il gruppo",
+    "groupDeletedSuccess": "Gruppo eliminato correttamente.",
+    "groupDeleteFailed": "Impossibile eliminare il gruppo",
+    "allArchivedGroupsDeletedSuccess": "Tutti i gruppi archiviati sono stati eliminati.",
+    "allArchivedGroupsDeleteFailed": "Impossibile eliminare i gruppi archiviati",
+    "editCampaignDialogTitle": "Modifica campagna",
+    "editCampaignDialogDescription": "Rinomina la tua campagna.",
+    "campaignUpdatedSuccess": "Campagna {name} aggiornata correttamente!",
+    "campaignUpdateFailed": "Impossibile aggiornare la campagna",
+    "moveCharacterDialogTitle": "Sposta personaggio",
+    "moveCharacterDialogDescription": "Scegli il gruppo di destinazione per {name}.",
+    "moveCharacterSelectGroup": "Gruppo di destinazione",
+    "moveCharacterSelectGroupPlaceholder": "Scegli un gruppo",
+    "moveCharacterArchivedGroupBadge": "Archiviato",
+    "moveCharacterConfirm": "Sposta",
+    "moveCharacterCreateGroupOption": "Crea un gruppo",
+    "moveCharacterNewGroupName": "Nome del nuovo gruppo",
+    "moveCharacterFailed": "Impossibile spostare il personaggio.",
+    "moveCharacterNoTargetGroups": "Nessun altro gruppo in questa campagna: creane uno per spostarvi il personaggio.",
+    "launchSession": "Avvia sessione",
+    "initBattle": "Prepara combattimento",
+    "startBattle": "Inizia combattimento",
+    "reset": "Reimposta",
+    "returnToBattle": "Combattimento",
+    "joinSession": "Unisciti alla sessione",
+    "joinSessionDialogTitle": "Unisciti a una sessione",
+    "joinSessionErrorNotFound": "Nessuna sessione trovata per questo codice.",
+    "joinSessionErrorClosed": "Questa sessione è chiusa.",
+    "joinSessionErrorLaunched": "Questa sessione è già iniziata: solo i suoi partecipanti possono rientrare.",
+    "joinSessionSelectCharacterPlaceholder": "Seleziona un personaggio",
+    "joinSessionCompanionCount": "{count, plural, one {# compagno} other {# compagni}}",
+    "joinSessionCompanionCountShort": "+{count}",
+    "comingSoon": "Prossimamente",
+    "alreadyInSession": "Azione non disponibile: hai già effettuato l'accesso.",
+    "returnToSheet": "Personaggio",
+    "sessionCharacter": "Personaggio usato nella sessione",
+    "noLastSheet": "Nessuna scheda personaggio ancora visitata",
+    "noPlayerCharacter": "Nessun personaggio selezionato nella sessione",
+    "returnToSession": "Torna alla sessione",
+    "selectCampaign": "Seleziona campagna",
+    "loadMoreCampaigns": "Carica altro",
+    "loadMoreCampaignsAria": "Carica altre campagne",
+    "loadMoreGroups": "Carica altro",
+    "loadMoreGroupsAria": "Carica altri gruppi",
+    "loadMoreCharacters": "Carica altro",
+    "loadMoreCharactersAria": "Carica altri personaggi",
+    "loadingMore": "Caricamento di altri elementi…",
+    "addToSession": "Unisciti alla sessione",
+    "removeFromSession": "Lascia la sessione",
+    "gmGuestCharacter": "Ospite GM",
+    "duplicate": "Duplica",
+    "exportPdf": "Esporta in PDF",
+    "exportPdfNpcComingSoon": "Esportazione PDF dei PNG in arrivo",
+    "duplicateCharacterDialogTitle": "Duplica personaggio",
+    "duplicateCharacterDialogDescription": "Scegli un nome per il nuovo personaggio.",
+    "duplicateCharacterNameLabel": "Nome del personaggio",
+    "duplicateCharacterCountLabel": "Numero di copie",
+    "duplicateCharacterCreate": "Crea",
+    "duplicateCharacterCreateAndMove": "Crea in un altro gruppo",
+    "duplicateCharacterSuccess": "Personaggio duplicato correttamente.",
+    "duplicateCharacterError": "Impossibile duplicare il personaggio.",
+    "duplicatePlayerWithCompanionsDescription": "A questo personaggio sono collegati dei compagni. Scegli cosa ne sarà dopo la duplicazione.",
+    "duplicatePlayerWithCompanionsListLabel": "Compagni collegati",
+    "duplicatePlayerWithCompanionsChoiceLegend": "Cosa fare dei compagni?",
+    "duplicatePlayerOnly": "Duplica solo il personaggio",
+    "duplicatePlayerOnlyHint": "Crea una copia del personaggio. I compagni restano collegati all'originale.",
+    "duplicatePlayerAndCompanions": "Duplica personaggio e compagni",
+    "duplicatePlayerAndCompanionsHint": "Crea una copia del personaggio e una di ogni compagno, collegate al nuovo personaggio.",
+    "duplicatePlayerMoveCompanions": "Duplica personaggio e sposta i compagni",
+    "duplicatePlayerMoveCompanionsHint": "Crea una copia del personaggio e riassegna i compagni esistenti al nuovo personaggio.",
+    "duplicatePlayerMoveCompanionsDisabledHint": "Non disponibile quando si creano più copie del personaggio.",
+    "duplicatePlayerOnlyAria": "Duplica solo il personaggio senza modificare i compagni",
+    "duplicatePlayerAndCompanionsAria": "Duplica il personaggio e copia i compagni nel nuovo personaggio",
+    "duplicatePlayerMoveCompanionsAria": "Duplica il personaggio e sposta i compagni nel nuovo personaggio",
+    "duplicateGroupDialogTitle": "Duplica gruppo",
+    "duplicateGroupDialogDescription": "Scegli un nome e il numero di copie da creare.",
+    "duplicateGroupLabelLabel": "Nome del gruppo",
+    "duplicateGroupCreate": "Crea",
+    "duplicateGroupSuccess": "{count, plural, one {1 gruppo duplicato correttamente.} other {# gruppi duplicati correttamente.}}",
+    "duplicateGroupError": "Impossibile duplicare il gruppo.",
+    "selectedCampaign": "Campagna selezionata",
+    "selected": "selezionata",
+    "createCampaignDialogTitle": "Crea una nuova campagna",
+    "createCampaignDialogDescription": "Dai un nome alla tua campagna per iniziare.",
+    "campaignName": "Nome della campagna",
+    "campaignNamePlaceholder": "Es.: Gli Avventurieri del Nord",
+    "campaignCreatedSuccess": "Campagna {name} creata correttamente!",
+    "createGroupDialogTitle": "Crea un nuovo gruppo",
+    "createGroupDialogDescription": "Dai un nome al tuo gruppo per iniziare.",
+    "groupName": "Nome del gruppo",
+    "groupNamePlaceholder": "Es.: Gli Eroi della Luce",
+    "groupCreatedSuccess": "Gruppo {name} creato correttamente!",
+    "createCharacter": "Crea un personaggio",
+    "createCharacterDialogTitle": "Crea un personaggio",
+    "createCharacterDialogDescription": "Aggiungi un personaggio a questo gruppo.",
+    "createCharacterPlayerAriaLabel": "Crea un personaggio giocante su una scheda vuota",
+    "createCharacterNpcAriaLabel": "Crea un PNG su una scheda vuota",
+    "createCharacterBuilder": "PG con la procedura guidata",
+    "createCharacterBuilderAriaLabel": "Crea un personaggio giocante passo dopo passo con la procedura guidata (consigliato)",
+    "createCharacterBuilderDescription": "Passo dopo passo, per i personaggi giocanti",
+    "createCharacterBuilderRecommended": "Consigliato",
+    "createCharacterDialogOrSeparator": "oppure",
+    "createCharacterLibrarySectionTitle": "Libreria della community",
+    "createCharacterLibrarySectionDescription": "Importa un mostro o un PNG dalla libreria della community. La scheda è precompilata.",
+    "createCharacterLibraryBrowse": "Sfoglia la libreria",
+    "createCharacterLibraryBrowseAriaLabel": "Importa un PNG dalla libreria della community",
+    "playerCharacter": "PG – scheda vuota",
+    "npcCharacter": "PNG – scheda vuota",
+    "npcCodexCharacter": "Libreria della community",
+    "gmSpaceAbbr": "GM",
+    "playerSpaceShort": "Giocatore",
+    "noCampaigns": "Nessuna campagna",
+    "quickLinks": {
+      "title": "Link rapidi",
+      "addLinkAriaLabel": "Aggiungi un link rapido",
+      "addLinkTitle": "Aggiungi un link rapido",
+      "addLinkDescription": "Scegli un'icona, un titolo e un URL.",
+      "iconLabel": "Icona",
+      "labelField": "Titolo",
+      "labelPlaceholder": "es.: Regole di D&D",
+      "urlField": "URL",
+      "urlHint": "L'URL deve iniziare con http:// o https://",
+      "opensInNewTab": "si apre in una nuova scheda",
+      "deleteLinkAriaLabel": "Elimina il link {label}",
+      "deleteLinkDialogTitle": "Elimina link",
+      "deleteLinkDialogDescription": "Vuoi davvero eliminare questo link? Questa azione è irreversibile.",
+      "delete": "Elimina",
+      "cancel": "Annulla",
+      "addError": "Impossibile aggiungere il link.",
+      "deleteError": "Impossibile eliminare il link.",
+      "linkActions": "Azioni per il link {label}",
+      "edit": "Modifica",
+      "editLinkTitle": "Modifica link rapido",
+      "editLinkDescription": "Modifica l'icona, il titolo o l'URL.",
+      "editLinkSave": "Salva modifiche",
+      "editError": "Impossibile aggiornare il link.",
+      "collapseAriaLabel": "Comprimi i link rapidi",
+      "expandAriaLabel": "Espandi i link rapidi",
+      "visibilityLegend": "Visibilità",
+      "visibleInAllCampaigns": "Disponibile in tutte le mie campagne",
+      "visibleInPlayerSpace": "Disponibile nell'area giocatore",
+      "ownLinksCampaign": "Link di questa campagna",
+      "ownLinksPlayer": "Link dell'area giocatore",
+      "sharedLinks": "Link condivisi",
+      "deleteSharedLinkDialogDescription": "Questo link è condiviso: scomparirà da tutte le aree in cui è visibile. Questa azione non può essere annullata.",
+      "sharedLinksHint": "Condiviso con altre aree"
+    },
+    "sessionCharacterSection": "Personaggio della sessione",
+    "outOfSessionToggle": "Fuori sessione ({count})",
+    "outOfSessionExpandAria": "Mostra i {count} personaggi fuori sessione",
+    "outOfSessionCollapseAria": "Nascondi i {count} personaggi fuori sessione",
+    "outOfSessionActiveTooltip": "Scheda visualizzata: {name}",
+    "longRestGroup": "Riposo lungo del gruppo",
+    "longRestGroupDialogTitle": "Riposo lungo: {group}",
+    "longRestGroupDialogDescription": "{players, plural, =0 {Nessun PG} one {1 PG} other {# PG}} e {npcs, plural, =0 {nessun PNG} one {1 PNG} other {# PNG}} recuperano PF, capacità e slot incantesimo. I personaggi che non puoi modificare vengono ignorati.",
+    "longRestGroupConfirm": "Fai il riposo lungo",
+    "longRestGroupSuccess": "{count, plural, =0 {Nessun personaggio ha riposato} one {1 personaggio ha riposato} other {# personaggi hanno riposato}}",
+    "longRestGroupSkipped": "{count, plural, one {1 ignorato} other {# ignorati}}",
+    "encounterBuilder": {
+      "openLabel": "Creatore di incontri",
+      "title": "Creatore di incontri",
+      "description": "Descrivi lo scontro: Chariot calcola un budget di PE, suggerisce mostri adatti dalla libreria della community, poi crea il gruppo con questi PNG.",
+      "steps": {
+        "players": {
+          "label": "Giocatori"
+        },
+        "difficulty": {
+          "label": "Difficoltà",
+          "help": "Più alta è la difficoltà, maggiore è il budget di PE."
+        },
+        "opponents": {
+          "label": "Avversari",
+          "help": "Quanti avversari e quanto sono importanti? Aggiungi un rango per avere gregari e un boss, poi luogotenenti."
+        },
+        "monsters": {
+          "label": "Mostri",
+          "help": "Per ogni posto, scegli un mostro della libreria della community nell'intervallo di grado di sfida giusto."
+        },
+        "group": {
+          "label": "Gruppo",
+          "help": "Dai un nome al gruppo, controlla l'incontro, poi crea il gruppo."
+        }
+      },
+      "playerCountLabel": "Numero di PG",
+      "sameLevelLabel": "Stesso livello per tutti",
+      "sharedLevelLabel": "Livello dei PG",
+      "playerLevelLabel": "Giocatore {letter}",
+      "difficulty": {
+        "low": {
+          "label": "Bassa",
+          "description": "Un riscaldamento che mette alla prova il gruppo senza rischi. I PG subiscono pochi danni e conservano quasi tutte le risorse."
+        },
+        "moderate": {
+          "label": "Moderata",
+          "description": "Un vero scontro che richiede tattica. Il gruppo spenderà risorse (incantesimi, punti ferita) e un PG potrebbe trovarsi in difficoltà."
+        },
+        "high": {
+          "label": "Alta",
+          "description": "Uno scontro pericoloso che può finire male. Le risorse si esauriscono, uno o più PG possono cadere e la ritirata resta un'opzione."
+        }
+      },
+      "tier": {
+        "adversary": "Avversari",
+        "minion": "Gregari",
+        "lieutenant": "Luogotenenti",
+        "boss": "Boss"
+      },
+      "addTier": "Aggiungi un rango",
+      "removeTier": "Rimuovi un rango",
+      "budgetTotal": "Budget: {xp} PE",
+      "budgetTier": "{tier} ×{count} · {xp} PE ciascuno · grado di sfida da {minCr} a {maxCr}",
+      "budgetUnavailable": "Compila i campi per calcolare il budget.",
+      "loadingOptions": "Ricerca di mostri nella libreria della community…",
+      "optionsError": "Impossibile raggiungere la libreria della community.",
+      "retry": "Riprova",
+      "noOptions": "Nessun mostro della libreria della community in questo intervallo di grado di sfida. Torna al passaggio Avversari per cambiare la composizione.",
+      "tierSlotsHeading": "{tier} ×{count} · grado di sfida da {minCr} a {maxCr}",
+      "slotLabel": "{tier} {index}",
+      "slotPlaceholder": "Scegli un mostro",
+      "slotSearchPlaceholder": "Cerca un mostro",
+      "slotEmpty": "Nessun mostro trovato",
+      "unknownMonster": "Mostro senza nome",
+      "crOption": "Grado di sfida {cr}",
+      "previous": "Precedente",
+      "next": "Avanti",
+      "create": "Crea un gruppo",
+      "createError": "Impossibile creare l'incontro. Riprova.",
+      "partialFailure": "Il gruppo è stato creato, ma {count, plural, one {non è stato possibile creare # PNG} other {non è stato possibile creare # PNG}}.",
+      "errors": {
+        "playerCount": "Inserisci da {min} a {max} PG.",
+        "playerLevel": "Ogni livello deve essere compreso tra {min} e {max}.",
+        "tierCount": "Inserisci da {min} a {max} avversari."
+      },
+      "levelsLegend": "Livello di ogni PG",
+      "tiersLegend": "Numero di avversari",
+      "closeConfirmTitle": "Uscire dal creatore di incontri?",
+      "closeConfirmDescription": "I dati inseriti andranno persi.",
+      "closeConfirmAction": "Esci",
+      "closeConfirmCancel": "Continua",
+      "tierSingular": {
+        "adversary": "Avversario",
+        "minion": "Gregario",
+        "lieutenant": "Luogotenente",
+        "boss": "Boss"
+      },
+      "summaryHeading": "Incontro · {xp} PE",
+      "beta": "Beta",
+      "difficultyNote": "La difficoltà è solo indicativa: la tattica del gruppo, i dadi e il terreno possono rendere estenuante un incontro facile o chiuderne uno difficile prima del previsto."
+    }
+  },
+  "initTracker": {
+    "noCharacters": "Nessun personaggio",
+    "initBattleDialogTitle": "Prepara combattimento",
+    "initBattleSelectedGroups": "Gruppi nell'ordine di iniziativa",
+    "initBattleLoadingGroups": "Caricamento dei gruppi...",
+    "initBattleNoGroupSelected": "Nessun gruppo selezionato.",
+    "initBattleSearchAndSelectGroups": "Cerca e seleziona gruppi",
+    "initBattleSelectGroupsPlaceholder": "Scegli gruppi",
+    "initBattleSelectAllGroups": "Seleziona tutto",
+    "initBattleDeselectAllGroups": "Deseleziona tutto",
+    "initBattleShowAllOpponents": "Mostra tutti gli avversari",
+    "initBattleAllowPlayerInitiativeInput": "Consenti ai giocatori di inserire la propria iniziativa",
+    "initBattleSettings": "Impostazioni",
+    "initBattleNoGroupOptions": "Nessun gruppo disponibile.",
+    "initBattleGroupStats": "Membri: {members}",
+    "initBattleNpcCrLabel": "GS",
+    "initBattleNpcAvgCr": "GS medio PNG: {cr}",
+    "initBattleNpcTotalCr": "GS totale PNG: {cr}",
+    "initBattlePlayerAvgLevel": "Livello medio giocatori: {level}",
+    "initBattleIncludedMembers": "Membri nell'iniziativa: {included}/{total}",
+    "initBattleExpandGroup": "Mostra membri del gruppo",
+    "initBattleCollapseGroup": "Nascondi membri del gruppo",
+    "initBattleRemoveGroup": "Rimuovi il gruppo dalla selezione",
+    "initBattleInInitiative": "Nell'iniziativa",
+    "initBattleLinkedTo": "Collegato a {name}",
+    "initBattleLinkedCompanion": "PNG collegato",
+    "initBattleParticipantsCannotBeExcluded": "I partecipanti non possono essere esclusi dall'iniziativa",
+    "initBattleValidateSelection": "Conferma configurazione",
+    "addCombatants": "Aggiungi al combattimento",
+    "removeCombatantGroups": "Rimuovi un gruppo",
+    "tracker": {
+      "addCombatantsDialogTitle": "Aggiungi al combattimento",
+      "addCombatantsConfirm": "Aggiungi selezione",
+      "addCombatantsNoEligible": "Tutti i personaggi dei gruppi attivi sono già nell'ordine di iniziativa.",
+      "addCombatantsNoGroupSelected": "Seleziona almeno un gruppo.",
+      "addCombatantsSelectGroupsPlaceholder": "Scegli gruppi",
+      "addCombatantsSelectAllGroups": "Seleziona tutto",
+      "addCombatantsAllInCombat": "Tutti i membri di questo gruppo sono già in combattimento.",
+      "addCombatantsInitiative": "Iniz.",
+      "addCombatantsInitiativeFor": "Iniziativa di {name}",
+      "addCombatantsGroupInitiative": "Iniziativa di gruppo",
+      "addCombatantsGroupsInCombatHint": "I gruppi già nell'ordine di iniziativa sono preselezionati.",
+      "removeCombatantGroupsDialogTitle": "Rimuovi un gruppo",
+      "removeCombatantGroupsDescription": "Scegli il gruppo da rimuovere dall'ordine di iniziativa. Il gruppo dei partecipanti alla sessione non può essere rimosso per intero.",
+      "removeCombatantGroupsEmpty": "Nessun gruppo rimovibile nell'ordine di iniziativa.",
+      "removeCombatantGroupsPlaceholder": "Scegli un gruppo",
+      "removeCombatantGroupsNoSearchResult": "Nessun gruppo trovato.",
+      "removeCombatantGroupsSelectAll": "Seleziona tutto",
+      "removeCombatantGroupsConfirm": "Rimuovi gruppo",
+      "removeCombatantGroupsOption": "{label} ({count})",
+      "initiative": "Iniziativa",
+      "character": "Personaggio",
+      "hitPoints": "PF",
+      "armorClass": "CA",
+      "condition": "Condizione",
+      "group": "Gruppo",
+      "visible": "Mostra",
+      "sheet": "Scheda",
+      "view": "Vedi",
+      "viewSheet": "Vedi scheda",
+      "viewSheetFor": "Vedi la scheda di {name}",
+      "initiativeFor": "Iniziativa di {name}",
+      "initiativeModifierFor": "Bonus di iniziativa {bonus}, aggiunto automaticamente al tiro",
+      "initiativeRollPlaceholder": "d20",
+      "initiativeShort": "Iniz.",
+      "initiativeTotalPreview": "Totale iniziativa:",
+      "selectRowFor": "Seleziona {name}",
+      "selectRowForVisibility": "Seleziona {name} per la visualizzazione di gruppo",
+      "selectAllRows": "Seleziona tutti i personaggi",
+      "selectAllRowsShort": "Tutti",
+      "groupedInitiativeEnable": "Iniziativa raggruppata",
+      "groupedInitiativeDisable": "Esci dalla modalità iniziativa raggruppata",
+      "groupedInitiativeEnableShort": "Iniziativa",
+      "groupedInitiativeDisableShort": "Chiudi",
+      "groupedInitiativeSelectedCount": "{count, plural, one {# personaggio selezionato} other {# personaggi selezionati}}",
+      "groupedInitiativePlaceholder": "Iniziativa",
+      "groupedInitiativeApply": "Applica alla selezione",
+      "groupedInitiativeClearSelection": "Cancella selezione",
+      "groupedInitiativeClearSelectionShort": "Cancella",
+      "bulkVisibilityEnable": "Configura la visualizzazione di più personaggi",
+      "bulkVisibilityDisable": "Esci dalla modalità visualizzazione di gruppo",
+      "bulkVisibilityEnableShort": "Visualizzazione",
+      "bulkVisibilityDisableShort": "Chiudi",
+      "bulkVisibilityModeTitle": "Configurazione della visualizzazione di gruppo",
+      "bulkVisibilitySelectAllRows": "Seleziona tutti i personaggi per la visualizzazione di gruppo",
+      "bulkVisibilitySelectAllRowsShort": "Tutti",
+      "conditionFor": "Condizione di {name}",
+      "visibleFor": "Mostra {name}",
+      "playerDisplayNameSubtitle": "Nome mostrato ai giocatori",
+      "ownCharacterBadge": "Tu",
+      "ownCharacterLabel": "{name} è il tuo personaggio",
+      "hitPointsFor": "Modifica i punti ferita di {name}",
+      "emptyTitle": "Nessuna iniziativa configurata",
+      "emptyDescription": "Conferma la configurazione del combattimento per mostrare il tracker.",
+      "playerEmptyDescription": "Il Game Master non ha ancora condiviso il combattimento, oppure nessun avversario ti è visibile.",
+      "playerReadOnlyNotice": "Vista del combattimento in sola lettura: il GM decide cosa viene mostrato.",
+      "playerConcentrationNotice": "Vista in sola lettura, tranne la concentrazione del tuo personaggio.",
+      "playerPrepInitiativeNotice": "Fase di preparazione: puoi inserire solo l'iniziativa del tuo personaggio.",
+      "hiddenField": "Nascosto",
+      "otherGroup": "Altro gruppo",
+      "viewOwnSheet": "Vedi la mia scheda personaggio",
+      "onlyOwnCharacterSheet": "Puoi vedere solo il tuo personaggio",
+      "expandDetails": "Mostra tutti i dettagli di {name}",
+      "collapseDetails": "Nascondi i dettagli di {name}",
+      "detailsFor": "Dettagli di {name}",
+      "activeTurn": "Turno attivo",
+      "concentration": {
+        "hidden": "Concentrazione nascosta",
+        "set": "Concentrati",
+        "menuLabel": "Imposta un incantesimo di concentrazione",
+        "setTooltip": "Imposta un incantesimo di concentrazione",
+        "setFor": "Imposta la concentrazione di {name}",
+        "change": "Cambia incantesimo di concentrazione",
+        "drop": "Interrompi concentrazione",
+        "badgeLabel": "Concentrazione",
+        "badgeShort": "C",
+        "badgeDetail": "Concentrazione su ({spell})",
+        "sinceRound": "dal round {round}",
+        "dialogTitle": "Scegli un incantesimo di concentrazione",
+        "replaceDialogTitle": "Cambia incantesimo di concentrazione",
+        "renameDialogTitle": "Correggi il nome dell'incantesimo",
+        "tabReplace": "Sostituisci incantesimo",
+        "tabRename": "Correggi nome",
+        "renameLabel": "Nome visualizzato",
+        "renameHint": "Correggi un errore di battitura nel nome dell'incantesimo attuale.",
+        "otherSpellLabel": "Altro incantesimo",
+        "otherSpellHint": "Se l'incantesimo non è nell'elenco qui sopra.",
+        "noSpellsFound": "In questa scheda non è elencato alcun incantesimo di concentrazione. Inserisci qui sotto quale incantesimo sta mantenendo il personaggio.",
+        "customName": "Incantesimo mantenuto",
+        "customNamePlaceholder": "es.: Blocca Persone",
+        "confirm": "Conferma",
+        "applyNpc": "Applica incantesimo",
+        "saveRename": "Salva nome",
+        "cancel": "Annulla",
+        "spellMeta": "Liv. {level} — {className}",
+        "pendingCheck": "Tiro salvezza su COS richiesto — {damage} danni, CD {dc}",
+        "pendingCheckShort": "COS CD {dc}",
+        "pendingCheckActivate": "Apri il promemoria del tiro salvezza di concentrazione (CD {dc})",
+        "kept": "Concentrazione mantenuta",
+        "lost": "Concentrazione persa",
+        "later": "Decidi più tardi",
+        "saveDialogTitle": "Tiro salvezza di concentrazione",
+        "saveDialogDescription": "{name} sta mantenendo «{spell}» e ha appena subito {damage} danni.",
+        "saveDialogReminder": "Serve un tiro salvezza su Costituzione (CD {dc}) per mantenere la concentrazione."
+      },
+      "visibilityDialog": {
+        "title": "Visibilità per i giocatori",
+        "showToPlayers": "Mostra questa riga ai giocatori",
+        "playerDisplayName": "Nome mostrato ai giocatori",
+        "playerDisplayNameHint": "Usato quando il nome reale è nascosto. Non modifica la scheda del personaggio.",
+        "playerDisplayNamePlaceholder": "es.: Goblin delle ombre",
+        "configureFor": "Configura la visualizzazione di {name}",
+        "apply": "Applica",
+        "cancel": "Annulla",
+        "leaveInitiative": "Esci dall'iniziativa",
+        "playerRowVisibilityHint": "I giocatori della sessione restano sempre visibili. Il nome visualizzato può essere modificato, ma i loro campi restano visibili.",
+        "fields": {
+          "initiative": "Punteggio di iniziativa",
+          "name": "Nome",
+          "hitPoints": "Punti ferita",
+          "lifeStatus": "Stato vitale (vivo / privo di sensi / morto)",
+          "armorClass": "Classe armatura",
+          "conditions": "Condizioni",
+          "concentration": "Concentrazione",
+          "groupLabel": "Nome del gruppo"
+        }
+      },
+      "bulkVisibilityDialog": {
+        "title": "Visualizzazione di gruppo",
+        "description": "Seleziona più personaggi, poi configura le impostazioni di visualizzazione comuni. Il nome condiviso è facoltativo e vuoto per impostazione predefinita.",
+        "playerDisplayName": "Nome condiviso mostrato ai giocatori",
+        "playerDisplayNameHint": "Vuoto per impostazione predefinita. Se resta vuoto, i nomi già configurati vengono conservati.",
+        "playerDisplayNamePlaceholder": "Lascia vuoto o inserisci un nome condiviso",
+        "emptySelection": "Seleziona almeno un personaggio prima di configurare la visualizzazione di gruppo.",
+        "configure": "Configura",
+        "configureShort": "Imposta",
+        "accept": "Accetta",
+        "leaveInitiative": "Togli la selezione dall'iniziativa"
+      },
+      "yourTurn": "È il tuo turno!",
+      "roundIndicator": "Round {round}",
+      "startCombat": "Inizia combattimento",
+      "cancelCombat": "Annulla combattimento",
+      "cancelCombatConfirmTitle": "Annullare il combattimento?",
+      "cancelCombatConfirmDescription": "Se confermi, il combattimento preparato verrà scartato e tutti torneranno alla propria scheda personaggio.",
+      "cancelCombatConfirmAction": "Annulla combattimento",
+      "cancelCombatCancelAction": "Continua la preparazione",
+      "endCombat": "Termina combattimento",
+      "endCombatShort": "Termina",
+      "endCombatConfirmTitle": "Lasciare il combattimento?",
+      "endCombatConfirmDescription": "Se confermi, tutti torneranno alla propria scheda personaggio e l'avanzamento del combattimento non sarà più disponibile.",
+      "endCombatConfirmAction": "Lascia il combattimento",
+      "endCombatCancelAction": "Resta nel combattimento",
+      "unknownCombatant": "???",
+      "newlyCombatantRevealed": "è ora visibile nel combattimento",
+      "previousTurn": "Precedente",
+      "nextTurn": "Avanti",
+      "turnNavigation": "Navigazione dei turni",
+      "rowsRegion": "Combattenti",
+      "previousTurnHintAvailable": "Nessuna azione registrata in questo turno: puoi annullare l'avanzamento.",
+      "previousTurnHintLocked": "È stata eseguita un'azione.",
+      "previousTurnHintNoPrevious": "Nessun turno precedente.",
+      "turnUndoAvailable": "Questo turno può ancora essere annullato.",
+      "turnCurrentLocked": "Questo turno è bloccato.",
+      "turnPreviousBlocked": "Un turno precedente contiene azioni.",
+      "conditionsCount": "{count} condizioni",
+      "conditionSearchPlaceholder": "Cerca una condizione",
+      "conditionSearchEmpty": "Nessuna condizione trovata.",
+      "conditionSearchClear": "Cancella ricerca",
+      "conditionClearAll": "Cancella tutto",
+      "conditionAddBack": "Indietro",
+      "conditionAddConfirm": "Aggiungi condizione",
+      "conditionDurationEnable": "Imposta una durata",
+      "conditionDurationAmount": "Durata",
+      "conditionRoundHint": "1 round = {seconds} secondi",
+      "conditionDurationUntilCombatEnd": "fine del combattimento",
+      "conditionDurationUnitLabels": {
+        "seconds": "Secondi",
+        "minutes": "Minuti",
+        "hours": "Ore",
+        "rounds": "Round",
+        "untilCombatEnd": "Fino alla fine del combattimento"
+      },
+      "conditionDurationUnits": {
+        "seconds": "{amount} s",
+        "minutes": "{amount} min",
+        "hours": "{amount} h",
+        "rounds": "{amount, plural, one {# round} other {# round}}"
+      },
+      "customEffectCreate": "Crea un effetto personalizzato",
+      "customEffectCreateFromSearch": "Crea «{name}»",
+      "customEffectName": "Nome dell'effetto",
+      "customEffectNamePlaceholder": "Es.: Benedetto, Maledetto, In fiamme",
+      "customEffectDescription": "Descrizione (facoltativa)",
+      "customEffectDescriptionPlaceholder": "Promemoria per il tavolo",
+      "customEffectAddConfirm": "Aggiungi effetto",
+      "customEffectNameRequired": "Il nome è obbligatorio.",
+      "customEffectSection": "Effetti personalizzati",
+      "statusLabels": {
+        "alive": "{name} è in vita",
+        "unconscious": "{name} è privo di sensi",
+        "dead": "{name} è morto"
+      },
+      "conditions": {
+        "none": "Nessuna",
+        "prone": "Prono",
+        "grappled": "Afferrato",
+        "deafened": "Assordato",
+        "blinded": "Accecato",
+        "charmed": "Affascinato",
+        "frightened": "Spaventato",
+        "poisoned": "Avvelenato",
+        "restrained": "Trattenuto",
+        "stunned": "Stordito",
+        "incapacitated": "Incapacitato",
+        "unconscious": "Privo di sensi",
+        "invisible": "Invisibile",
+        "paralyzed": "Paralizzato",
+        "petrified": "Pietrificato"
+      },
+      "conditionDescriptions": {
+        "prone": "L'unica opzione di movimento di una creatura prona è strisciare, a meno che non si rialzi ponendo fine alla condizione.\nLa creatura ha svantaggio ai tiri per colpire.\nUn tiro per colpire contro la creatura ha vantaggio se l'attaccante si trova entro 1,5 metri da essa. Altrimenti ha svantaggio.",
+        "grappled": "La velocità di una creatura afferrata diventa 0 e non può beneficiare di alcun bonus alla velocità.\nLa condizione termina se chi afferra è incapacitato.\nLa condizione termina anche se un effetto allontana la creatura afferrata dalla portata di chi o di ciò che la afferra, per esempio quando viene scagliata via dall'incantesimo onda tonante.",
+        "deafened": "Una creatura assordata non può sentire e fallisce automaticamente ogni prova di caratteristica che richiede l'udito.",
+        "blinded": "Una creatura accecata non può vedere e fallisce automaticamente ogni prova di caratteristica che richiede la vista.\nI tiri per colpire contro la creatura hanno vantaggio e i suoi tiri per colpire hanno svantaggio.",
+        "charmed": "Una creatura affascinata non può attaccare chi l'ha affascinata né bersagliarlo con capacità o effetti magici dannosi.\nChi l'ha affascinata ha vantaggio a ogni prova di caratteristica per interagire socialmente con la creatura.",
+        "frightened": "Una creatura spaventata ha svantaggio alle prove di caratteristica e ai tiri per colpire finché la fonte della sua paura è nella sua linea di vista.\nLa creatura non può avvicinarsi volontariamente alla fonte della sua paura.",
+        "poisoned": "Una creatura avvelenata ha svantaggio ai tiri per colpire e alle prove di caratteristica.",
+        "restrained": "La velocità di una creatura trattenuta diventa 0 e non può beneficiare di alcun bonus alla velocità.\nI tiri per colpire contro la creatura hanno vantaggio e i suoi tiri per colpire hanno svantaggio.\nLa creatura ha svantaggio ai tiri salvezza su Destrezza.",
+        "stunned": "Una creatura stordita è incapacitata, non può muoversi e può parlare solo in modo stentato.\nLa creatura fallisce automaticamente i tiri salvezza su Forza e Destrezza.\nI tiri per colpire contro la creatura hanno vantaggio.",
+        "incapacitated": "Una creatura incapacitata non può effettuare azioni o reazioni.",
+        "unconscious": "Una creatura priva di sensi è incapacitata, non può muoversi né parlare e non è consapevole di ciò che la circonda.\nLa creatura lascia cadere ciò che impugna e cade prona.\nLa creatura fallisce automaticamente i tiri salvezza su Forza e Destrezza.\nI tiri per colpire contro la creatura hanno vantaggio.\nOgni attacco che colpisce la creatura è un colpo critico se l'attaccante si trova entro 1,5 metri da essa.",
+        "invisible": "Una creatura invisibile non può essere vista senza l'aiuto della magia o di un senso speciale. Ai fini del nascondersi, la creatura è considerata in un'area pesantemente oscurata. La sua posizione può essere individuata dai rumori che fa o dalle tracce che lascia.\nI tiri per colpire contro la creatura hanno svantaggio e i suoi tiri per colpire hanno vantaggio.",
+        "paralyzed": "Una creatura paralizzata è incapacitata e non può muoversi né parlare.\nLa creatura fallisce automaticamente i tiri salvezza su Forza e Destrezza.\nI tiri per colpire contro la creatura hanno vantaggio.\nOgni attacco che colpisce la creatura è un colpo critico se l'attaccante si trova entro 1,5 metri da essa.",
+        "petrified": "Una creatura pietrificata viene trasformata, insieme a ogni oggetto non magico che indossa o trasporta, in una sostanza solida e inanimata (di solito pietra). Il suo peso aumenta di dieci volte e smette di invecchiare.\nLa creatura è incapacitata, non può muoversi né parlare e non è consapevole di ciò che la circonda.\nI tiri per colpire contro la creatura hanno vantaggio.\nLa creatura fallisce automaticamente i tiri salvezza su Forza e Destrezza.\nLa creatura ha resistenza a tutti i danni.\nLa creatura è immune a veleni e malattie, ma un veleno o una malattia già presenti nel suo organismo vengono sospesi, non neutralizzati."
+      },
+      "selectionToolbar": "Azioni sulla selezione",
+      "missingInitiativeRow": "iniziativa da inserire",
+      "prepInitiativeHint": "Inserisci il tiro di d20 di ogni personaggio (il bonus di iniziativa della scheda viene aggiunto automaticamente), poi inizia il combattimento.",
+      "missingInitiativesCount": "{count, plural, one {# iniziativa da inserire} other {# iniziative da inserire}}",
+      "allInitiativesEntered": "Tutte le iniziative sono state inserite.",
+      "startMissingConfirmTitle": "Iniziative mancanti",
+      "startMissingConfirmDescription": "{count, plural, one {# personaggio non ha ancora l’iniziativa} other {# personaggi non hanno ancora l’iniziativa}}. Iniziare comunque il combattimento?",
+      "startMissingConfirmAction": "Inizia comunque",
+      "startMissingCancelAction": "Torna all'inserimento"
+    }
+  },
+  "multiSelect": {
+    "placeholder": "Scegli",
+    "emptyText": "Nessun risultato corrispondente.",
+    "selectedCount": "{count, plural, one {# gruppo selezionato.} other {# gruppi selezionati.}}"
+  },
+  "common": {
+    "save": "Salva",
+    "delete": "Elimina",
+    "cancel": "Annulla",
+    "challengeRatingTooltip": "Grado di sfida",
+    "errors": {
+      "campaignNameRequired": "Il nome della campagna è obbligatorio",
+      "campaignCreationFailed": "Impossibile creare la campagna",
+      "groupNameRequired": "Il nome del gruppo è obbligatorio",
+      "groupCreationFailed": "Impossibile creare il gruppo"
+    },
+    "lazyLoading": "Caricamento…",
+    "lazyLoadError": "Impossibile caricare questa parte dell'app. Controlla la connessione e riprova.",
+    "retry": "Riprova",
+    "nameLabel": {
+      "tooLong": "Il nome non può superare {max} caratteri",
+      "counterUnit": "caratteri"
+    }
+  },
+  "error": {
+    "title": "Ops! Qualcosa è andato storto",
+    "description": "Si è verificato un errore imprevisto durante l'elaborazione della richiesta.",
+    "unknownError": "Si è verificato un errore sconosciuto",
+    "suggestion": "Ecco cosa puoi provare:",
+    "suggestions": {
+      "refresh": "Ricarica la pagina",
+      "retry": "Riprova l'azione",
+      "contact": "Contatta l'assistenza se il problema persiste"
+    },
+    "actions": {
+      "retry": "Riprova",
+      "home": "Torna alla home"
+    }
+  },
+  "auth": {
+    "loading": "Caricamento...",
+    "logoutEscape": "Esci"
+  },
+  "notFound": {
+    "message": "Pagina non trovata. Reindirizzamento alla home..."
+  },
+  "Profile": {
+    "profile": "Profilo",
+    "logout": "Esci",
+    "wheelsUnit": "wheels",
+    "wheelsBalanceAria": "Saldo attuale: {balance} wheels"
+  },
+  "mediaAvatar": {
+    "upload": "Cambia foto",
+    "remove": "Rimuovi",
+    "uploadLabel": "Scegli un'immagine del profilo",
+    "invalidType": "Formato non supportato. Usa JPEG (.jpg), PNG (.png), WebP (.webp) o HEIC (.heic).",
+    "tooLarge": "L'immagine supera il limite di {maxMb} MB.",
+    "requirementsHint": "JPEG · PNG · WebP · HEIC — max {maxMb} MB\n{width}×{height} px (4:5) consigliati",
+    "requirementsHintRound": "JPEG · PNG · WebP · HEIC — max {maxMb} MB\n{width}×{height} px consigliati (ritagliata a cerchio)",
+    "uploadSuccess": "Immagine aggiornata.",
+    "uploadError": "Impossibile aggiornare l'immagine.",
+    "removeSuccess": "Immagine rimossa.",
+    "removeError": "Impossibile rimuovere l'immagine."
+  },
+  "payment": {
+    "reloadSuccess": "Il tuo account è stato ricaricato con {chars} wheels.",
+    "reloadSuccessUnknown": "Il pagamento è confermato, la ricarica del tuo account è in corso.",
+    "reloadPending": "Pagamento confermato, aggiornamento del saldo in corso."
+  },
+  "checkout": {
+    "title": "Il tuo ordine",
+    "back": "Indietro",
+    "loading": "Caricamento…",
+    "verifying": "Verifica del pagamento…",
+    "productError": "Impossibile caricare questo prodotto. Riprova.",
+    "orderSummary": "Riepilogo dell'ordine",
+    "quantity": "Quantità",
+    "quantityDecrement": "Diminuisci quantità",
+    "quantityIncrement": "Aumenta quantità",
+    "promoTitle": "Codice sconto",
+    "subtotal": "Subtotale",
+    "discount": "Sconto",
+    "giftDiscount": "Omaggio",
+    "referralDiscount": "Sconto invito",
+    "referralNotCumulable": "Non cumulabile con un altro codice sconto.",
+    "unitPrice": "Prezzo unitario",
+    "pack": "pacchetto",
+    "total": "Totale",
+    "payButton": "Paga {amount}",
+    "freeOrderButton": "Ottieni gratis",
+    "freeOrderNotice": "Nessun pagamento richiesto per questo ordine.",
+    "preparing": "Preparazione del pagamento…",
+    "paymentDetails": "Dati di pagamento",
+    "payError": "Impossibile inizializzare il pagamento. Riprova.",
+    "securedByStripe": "Pagamento sicuro con Stripe",
+    "successTitle": "Pagamento riuscito!",
+    "successDescription": "I tuoi token sono stati aggiunti al tuo account. Buon divertimento con Chariot!",
+    "failureTitle": "Pagamento non completato",
+    "failureDescription": "Il pagamento non è andato a buon fine. Puoi riprovare dal tuo profilo.",
+    "retryButton": "Torna al profilo",
+    "backToApp": "Torna all'app"
+  },
+  "shop": {
+    "pageTitle": "Negozio",
+    "pageSubtitle": "Ricarica il tuo account con i wheels per partecipare alle sessioni.",
+    "tokensUnit": "wheels",
+    "buyButton": "Acquista",
+    "loadingProducts": "Caricamento delle offerte...",
+    "errorProducts": "Impossibile caricare le offerte. Riprova.",
+    "noProducts": "Nessuna offerta disponibile al momento.",
+    "redirecting": "Reindirizzamento al pagamento...",
+    "checkoutError": "Impossibile avviare il pagamento. Riprova.",
+    "back": "Indietro",
+    "close": "Chiudi",
+    "codePlaceholder": "Codice sconto",
+    "applyCode": "Applica",
+    "removeCode": "Rimuovi codice",
+    "codeNotFound": "Questo codice non è stato trovato o non è più attivo.",
+    "codeExhausted": "Questo codice ha raggiunto il numero massimo di utilizzi.",
+    "codeUserLimitReached": "Hai già usato questo codice il numero massimo di volte consentito.",
+    "codeMinOrder": "Questo codice richiede un ordine minimo di {minAmount}.",
+    "codeFirstOrderOnly": "Questo codice è valido solo per il tuo primo ordine.",
+    "recommended": "Consigliato",
+    "payPerUnit": "Paga a unità ({price} €)",
+    "custom": {
+      "name": "PACCHETTO PERSONALIZZATO",
+      "description": "Crea il tuo pacchetto di token scegliendo la quantità più adatta a te."
+    },
+    "explorator": {
+      "name": "PACCHETTO ESPLORATORE",
+      "description": "Ideale per chi è alle prime armi con Dungeons & Dragons."
+    },
+    "legendary": {
+      "name": "PACCHETTO LEGGENDARIO",
+      "description": "Per giocatori esperti in cerca del massimo potere per le loro campagne di D&D."
+    },
+    "aventurer": {
+      "name": "PACCHETTO AVVENTURIERO",
+      "description": "Il pacchetto migliore per un'esperienza di gioco di ruolo ottimale. Semplicemente."
+    }
+  },
+  "ProfilePage": {
+    "pageTitle": "Profilo utente",
+    "sections": {
+      "profile": "Il mio profilo",
+      "preferences": "Preferenze",
+      "security": "Sicurezza",
+      "tokens": "Token",
+      "referral": "Inviti"
+    },
+    "releaseNotes": {
+      "label": "Novità dell'app",
+      "openButton": "Vedi note di rilascio",
+      "muteLabel": "Non mostrare automaticamente le note di rilascio all'accesso",
+      "muteAriaLabel": "Non mostrare più automaticamente le note di rilascio all'avvio"
+    },
+    "changePasswordTitle": "Cambia password",
+    "currentPassword": "Password attuale",
+    "newPassword": "Nuova password",
+    "confirmNewPassword": "Conferma nuova password",
+    "updatePassword": "Aggiorna la tua password",
+    "tokenHistory": "Cronologia dei token",
+    "filterPurchases": "Acquisti",
+    "filterExpenses": "Spese",
+    "filterGroupLabel": "Filtra la cronologia dei token",
+    "shopPurchaseLabel": "Negozio",
+    "yourTokens": "I tuoi token:",
+    "noHistory": "Nessuna cronologia disponibile",
+    "noFilteredHistory": "Nessuna transazione corrisponde ai filtri selezionati",
+    "reloadTokens": "Ricarica i tuoi token",
+    "reloadDiscountHint": "{discount}% sul prossimo acquisto",
+    "back": "Indietro",
+    "showNewPassword": "Mostra la nuova password",
+    "hideNewPassword": "Nascondi la nuova password",
+    "showConfirmPassword": "Mostra la conferma della password",
+    "hideConfirmPassword": "Nascondi la conferma della password",
+    "tokenBalanceAria": "Saldo token attuale: {balance} token",
+    "tokenItemPurchase": "Acquisto del {date}: {label}, {amount} token accreditati",
+    "tokenItemExpense": "Spesa del {date}: {label}, {amount} token spesi",
+    "languagePreference": "Lingua",
+    "languagePreferenceAria": "Lingua del sito",
+    "languages": {
+      "fr": "🇫🇷 Francese",
+      "en": "🇬🇧 Inglese",
+      "es": "🇪🇸 Spagnolo",
+      "de": "🇩🇪 Tedesco",
+      "pt": "🇧🇷 Portoghese (Brasile)",
+      "it": "🇮🇹 Italiano"
+    },
+    "themePreference": "Tema",
+    "themePreferenceAria": "Tema dell'applicazione",
+    "themes": {
+      "dark": "Scuro",
+      "light": "Chiaro",
+      "system": "Sistema"
+    },
+    "measurementUnitPreference": "Unità di misura",
+    "measurementUnitPreferenceAria": "Unità di misura preferite",
+    "measurementUnits": {
+      "metric": "Metri (m, kg)",
+      "imperial": "Piedi / pollici (ft, lbs)"
+    },
+    "showBothUnits": "Mostra entrambe le unità",
+    "showBothUnitsDescription": "Mostra l'unità secondaria accanto a quella principale",
+    "changePassword": {
+      "successMessage": "Password modificata correttamente",
+      "errorMessage": "Impossibile modificare la password",
+      "incorrectPassword": "La password attuale non è corretta",
+      "complexityError": "La nuova password non soddisfa i requisiti di complessità",
+      "networkError": "Errore di rete. Riprova.",
+      "validation": {
+        "currentPasswordRequired": "La password attuale è obbligatoria",
+        "newPasswordMin": "La password deve contenere almeno 8 caratteri",
+        "confirmPasswordRequired": "Conferma la password",
+        "passwordMismatch": "Le password non corrispondono"
+      }
+    },
+    "editProfile": {
+      "successMessage": "Profilo aggiornato correttamente",
+      "errorMessage": "Impossibile aggiornare il profilo",
+      "networkError": "Errore di rete. Riprova.",
+      "emailAlreadyInUse": "Questo indirizzo e-mail è già usato da un altro account",
+      "firstName": "Nome",
+      "lastName": "Cognome",
+      "email": "E-mail",
+      "updateProfile": "Aggiorna profilo",
+      "cancelUpdate": "Annulla",
+      "formLabel": "Modulo di aggiornamento del profilo"
+    },
+    "newsletter": {
+      "sectionLabel": "E-mail",
+      "switchLabel": "Ricevi la newsletter",
+      "subscribedToast": "Sei iscritto alla newsletter.",
+      "unsubscribedToast": "Hai annullato l'iscrizione alla newsletter.",
+      "errorToast": "Impossibile aggiornare l'iscrizione alla newsletter. Riprova.",
+      "unsubscribeTitle": "Annullare l'iscrizione alla newsletter?",
+      "unsubscribeDescription": "Non riceverai più la newsletter di Chariot. Puoi iscriverti di nuovo in qualsiasi momento dal tuo profilo.",
+      "reasonsLegend": "Perché?",
+      "reasonsHint": "Scegli almeno un motivo.",
+      "reasons": {
+        "too-many-emails": "Ricevo troppe e-mail",
+        "not-relevant": "Il contenuto non mi interessa",
+        "never-subscribed": "Non mi sono mai iscritto",
+        "no-longer-using": "Non uso più Chariot",
+        "other": "Altro (specifica)"
+      },
+      "otherLabel": "Dicci perché",
+      "errors": {
+        "reasonRequired": "Scegli almeno un motivo.",
+        "otherRequired": "Dicci perché o deseleziona «Altro».",
+        "otherTooLong": "Massimo {max} caratteri."
+      },
+      "cancel": "Annulla",
+      "confirmUnsubscribe": "Annulla iscrizione"
+    },
+    "fieldHelp": {
+      "sectionLabel": "Scheda personaggio",
+      "switchLabel": "Mostra l'aiuto dei campi",
+      "hint": "Un pulsante «?» accanto a ogni campo della scheda spiega a cosa serve e le sue regole.",
+      "errorToast": "Impossibile salvare la preferenza. Riprova."
+    },
+    "referral": {
+      "yourCode": "Link di invito",
+      "tiersProgressAriaLabel": "Avanzamento dei livelli di invito",
+      "noApplicableDiscount": "0%",
+      "tierSegmentAriaLabel": "{count, plural, one {# invito} other {# inviti}}: sconto del {discount}%",
+      "copyCode": "Copia codice",
+      "codeCopied": "Codice copiato!",
+      "copyAriaLabel": "Copia codice di invito",
+      "copyLink": "Copia link",
+      "linkCopied": "Link copiato!",
+      "copyLinkAriaLabel": "Copia link di invito",
+      "pendingReferrals": "{count, plural, one {# invito dal tuo ultimo ordine} other {# inviti dal tuo ultimo ordine}}",
+      "noDiscount": "Invita i tuoi amici per sbloccare gli sconti",
+      "totalReferees": "{count, plural, one {# persona invitata in totale} other {# persone invitate in totale}}",
+      "validatedReferees": "{count, plural, zero {0 invitati che hanno acquistato} one {# invitato che ha acquistato} other {# invitati che hanno acquistato}}",
+      "pendingFirstPurchase": "{count, plural, zero {0 invitati in attesa del 1º acquisto} one {# invitato in attesa del 1º acquisto} other {# invitati in attesa del 1º acquisto}}",
+      "tiersTitle": "Livelli di invito",
+      "tiersSubtitle": "Più inviti, più risparmi",
+      "compactCurrentLabel": "Sconto disponibile",
+      "compactPendingPotential": "Fino al {discount}% quando i tuoi invitati in attesa faranno il primo acquisto",
+      "tierReferral": "invito",
+      "tierReferrals": "inviti",
+      "currentDiscount": "Sconto disponibile: {discount}%",
+      "nextTierGoal": "Ancora {count, plural, one {# invito} other {# inviti}} per raggiungere il {discount}%",
+      "maxTierReached": "Livello massimo raggiunto ({discount}%)",
+      "rulesTooltipAriaLabel": "Regole del programma di invito",
+      "rulesTooltipTitle": "Come funziona il programma di invito?",
+      "rulesTooltipReferee": "Chi inviti ottiene il 15% sul primo ordine (utilizzabile una sola volta).",
+      "rulesTooltipReferrer": "Sali di un livello per ogni invito convalidato: 10% dal primo invito, poi +5% per invito (max 50%).",
+      "rulesTooltipValidation": "Un invito è convalidato dopo il primo acquisto pagato.",
+      "rulesTooltipReset": "Il tuo livello torna a zero dopo aver usato lo sconto invito.",
+      "rulesTooltipNotCumulative": "Non cumulabile con un codice promozionale o di affiliazione. Si applica solo lo sconto migliore.",
+      "tierSegmentPendingAriaLabel": "{count, plural, one {# invito in attesa} other {# inviti in attesa}}: potenziale {discount}% (non garantito)"
+    },
+    "gdpr": {
+      "title": "Dati personali",
+      "description": "Esercita i tuoi diritti GDPR sui tuoi dati personali.",
+      "exportTitle": "Esporta i dati del profilo",
+      "exportDescription": "Scarica una copia delle informazioni del tuo profilo (identità, saldo e cronologia dei token).",
+      "exportAction": "Scarica",
+      "exporting": "Esportazione…",
+      "exportAriaLabel": "Scarica una copia dei dati del mio profilo",
+      "exportSuccess": "I dati del tuo profilo sono stati scaricati.",
+      "exportError": "Impossibile esportare i dati del profilo. Riprova.",
+      "dataRequestTitle": "Richiedi tutti i miei dati",
+      "dataRequestDescription": "Richiedi via e-mail una copia completa di tutti i tuoi dati (campagne, personaggi, sessioni, pagamenti, inviti…).",
+      "dataRequestAction": "Contatta l'assistenza",
+      "dataRequestAriaLabel": "Richiedi via e-mail l'accesso a tutti i miei dati personali",
+      "deleteTitle": "Elimina il mio account",
+      "deleteDescription": "Richiedi l'eliminazione definitiva del tuo account e dei dati associati.",
+      "deleteAction": "Elimina il mio account",
+      "deleteAriaLabel": "Richiedi l'eliminazione del mio account",
+      "deleteDialogTitle": "Conferma eliminazione",
+      "deleteDialogDescription": "Il tuo account e tutti i tuoi dati verranno eliminati definitivamente. Questa azione è irreversibile. Ti verrà chiesto di confermare la richiesta via e-mail.",
+      "deleteDialogCancel": "Annulla",
+      "deleteDialogConfirm": "Conferma richiesta",
+      "privacyPolicyTitle": "Informativa sulla privacy",
+      "privacyPolicyDescription": "Scopri come vengono raccolti e usati i tuoi dati.",
+      "privacyPolicyAction": "Vedi",
+      "privacyPolicyAriaLabel": "Vedi l'informativa sulla privacy (si apre in una nuova scheda)"
+    }
+  },
+  "welcome": {
+    "title": "Benvenuto su Chariot",
+    "subTitle": "Come vuoi iniziare la tua avventura?",
+    "choices-list": "Scelte disponibili per iniziare",
+    "campaign": {
+      "title": "Crea la tua prima <br /> campagna",
+      "button": "Crea una campagna",
+      "button-aria": "Vai alla creazione della campagna",
+      "description": "Diventa il Game Master: crea un universo, invita i tuoi giocatori e prepara le tue partite."
+    },
+    "session": {
+      "title": "Unisciti <br /> a una sessione",
+      "button": "Unisciti a una sessione",
+      "button-aria": "Vai all'accesso alla sessione",
+      "comingSoon": "Prossimamente",
+      "noCharacterWithoutGroup": "Devi avere almeno un personaggio nella tua area giocatore per unirti a una sessione."
+    },
+    "character": {
+      "title": "Crea il tuo primo <br /> personaggio",
+      "button": "Crea un personaggio",
+      "button-aria": "Vai alla creazione del personaggio",
+      "description": "Crea un eroe nella tua area giocatore, per giocare da solo o unirti alla campagna di un GM."
+    },
+    "imageCredits": {
+      "title": "Crediti delle immagini",
+      "campaign": "Immagine della campagna:",
+      "character": "Immagine del personaggio:",
+      "session": "Immagine della sessione:"
+    }
+  },
+  "characterCreate": {
+    "cancel": "Annulla",
+    "create": "Crea",
+    "saving": "Creazione...",
+    "photoAlt": "Foto del personaggio",
+    "photoUploadError": "Personaggio creato, ma non è stato possibile salvare la foto. Puoi aggiungerla dalla scheda."
+  },
+  "characterForm": {
+    "createSuccess": "Personaggio creato correttamente",
+    "createError": "Impossibile creare il personaggio",
+    "updateSuccess": "Personaggio aggiornato correttamente",
+    "updateError": "Impossibile aggiornare il personaggio",
+    "missingId": "Impossibile aggiornare: manca l'ID del personaggio",
+    "changesCancelled": "Modifiche annullate"
+  },
+  "zodErrors": {
+    "invalidTypeReceived": "Valore non valido",
+    "invalidOption": "Seleziona un'opzione valida",
+    "required": "Obbligatorio",
+    "tooSmall": {
+      "string": {
+        "inclusive": "Il testo deve contenere almeno {minimum} caratteri"
+      },
+      "number": {
+        "inclusive": "Il numero deve essere maggiore o uguale a {minimum}"
+      },
+      "array": {
+        "inclusive": "L'elenco deve contenere almeno {minimum} elementi"
+      }
+    },
+    "tooBig": {
+      "string": {
+        "inclusive": "Il testo può contenere al massimo {maximum} caratteri"
+      },
+      "number": {
+        "inclusive": "Il numero deve essere minore o uguale a {maximum}"
+      },
+      "array": {
+        "inclusive": "L'elenco può contenere al massimo {maximum} elementi"
+      }
+    },
+    "invalidString": {
+      "email": "E-mail non valida",
+      "url": "URL non valido",
+      "uuid": "UUID non valido"
+    },
+    "personName": "Solo lettere, spazi, apostrofi e trattini (da 1 a 50 caratteri)",
+    "notMultipleOf": "Il numero deve essere un multiplo di {multipleOf}",
+    "abilityCounterOrder": "Gli utilizzi attuali non possono superare il massimo.",
+    "classLevelTotalsVsGlobalHitDice": "La somma dei livelli di classe ({total}) supera il livello globale del personaggio ({global}). Correggi i livelli di classe o il livello globale: l'errore appare sui dadi vita rimanenti.",
+    "singleDamageType": "È consentito un solo tipo di danno per ogni voce di danno.",
+    "uniqueActionDamageType": "Ogni tipo di danno deve essere unico all'interno di un'azione.",
+    "uniqueSpellDamageType": "Ogni tipo di danno deve essere unico all'interno di un incantesimo."
+  },
+  "characterDetail": {
+    "loadingSheet": "Caricamento della scheda personaggio…",
+    "editCharacter": "Modifica personaggio",
+    "editCharacterShort": "Modifica",
+    "exportPdf": "Esporta in PDF",
+    "exportPdfShort": "Esporta",
+    "pdfExport": {
+      "appName": "Chariot",
+      "pageOf": "Pagina {page} / {total}",
+      "playerName": "Nome del giocatore",
+      "speedShort": "Velocità",
+      "armorClass": "CA",
+      "initiativeShort": "Iniz.",
+      "languages": "Linguaggi",
+      "qrCodeHint": "Apri in Chariot",
+      "inspiration": "Ispirazione",
+      "attacksAndSpellcasting": "Attacchi e incantesimi",
+      "attackBonusShort": "Bonus",
+      "attackDamageType": "Danni / tipo",
+      "equipment": "Equipaggiamento",
+      "proficienciesAndLanguages": "Altre competenze e linguaggi",
+      "proficienciesContinuation": "Altre competenze e linguaggi (cont.)",
+      "equipmentContinuation": "Equipaggiamento (cont.)",
+      "appearance": "Aspetto del personaggio",
+      "personalityTraits": "Tratti caratteriali",
+      "ideals": "Ideali",
+      "bonds": "Legami",
+      "flaws": "Difetti",
+      "alliesAndOrganizations": "Alleati e organizzazioni",
+      "backstory": "Storia del personaggio",
+      "treasure": "Tesoro",
+      "additionalFeatures": "Privilegi e tratti aggiuntivi",
+      "cantrips": "Trucchetti",
+      "cantripSingular": "Trucchetto",
+      "preparedSpells": "Incantesimi preparati ogni giorno",
+      "spellSlots": "Slot incantesimo",
+      "hitDiceRemaining": "Dadi rimanenti",
+      "age": "Età",
+      "height": "Altezza",
+      "weight": "Peso",
+      "eyes": "Occhi",
+      "skin": "Pelle",
+      "hair": "Capelli",
+      "yes": "Sì",
+      "no": "No",
+      "dialogTitle": "Esporta scheda in PDF",
+      "dialogDescription": "Scarica la scheda personaggio di {name} in PDF.",
+      "dialogDescriptionGeneric": "Scarica la scheda personaggio in PDF.",
+      "themeLegend": "Tema del PDF",
+      "themeDark": "Scuro",
+      "themeDarkHint": "Stile Chariot (schermo)",
+      "themeLight": "Chiaro",
+      "themeLightHint": "Ottimizzato per la stampa",
+      "export": "Esporta",
+      "exporting": "Esportazione…",
+      "exportAria": "Esporta scheda personaggio in PDF",
+      "npcComingSoon": "Esportazione PDF dei PNG in arrivo",
+      "npcComingSoonAria": "Esporta scheda personaggio in PDF: in arrivo per i PNG",
+      "cancel": "Annulla",
+      "success": "Scheda esportata in PDF.",
+      "error": "Impossibile esportare la scheda in PDF.",
+      "guestStoreError": "Impossibile salvare la scheda, nessun PDF è stato creato. Riprova.",
+      "retry": "Riprova"
+    },
+    "classLevelShort": "{className} Liv. {level}",
+    "saveChanges": "Salva modifiche",
+    "saving": "Salvataggio...",
+    "cancel": "Annulla",
+    "longRest": {
+      "ariaLabel": "Riposo lungo",
+      "confirmTitle": "Confermare il riposo lungo?",
+      "confirmIntro": "Un riposo lungo applica i seguenti effetti:",
+      "effectSpellSlots": "Tutti gli slot incantesimo spesi vengono recuperati (utilizzi azzerati).",
+      "effectAbilities": "I contatori di capacità e tratti che si ricaricano con un riposo lungo tornano a zero utilizzi.",
+      "effectHp": "I tuoi punti ferita attuali risalgono al massimo dei punti ferita.",
+      "effectTempHp": "I punti ferita temporanei vengono azzerati.",
+      "effectExhaustion": "Il tuo livello di indebolimento diminuisce di 1.",
+      "effectHitDice": "I dadi vita di ogni classe tornano al massimo.",
+      "noMechanicalEffect": "Un riposo lungo non darebbe ora alcun beneficio utile a questo personaggio. Riposare comunque?",
+      "confirm": "Conferma",
+      "confirming": "Applicazione…",
+      "cancel": "Annulla",
+      "success": "Riposo lungo completato.",
+      "error": "Impossibile applicare il riposo lungo."
+    },
+    "shortRest": {
+      "ariaLabel": "Riposo breve",
+      "disabledTooltip": "Riposo breve: disponibile solo durante una sessione",
+      "confirmTitle": "Confermare il riposo breve?",
+      "effectAbilitiesShort": "I contatori di capacità e tratti che si ricaricano con un riposo breve tornano a zero utilizzi.",
+      "effectWarlockSlots": "Gli slot incantesimo da warlock vengono recuperati (utilizzi azzerati).",
+      "hitDiceSectionTitle": "Spendi dadi vita (facoltativo)",
+      "hitDiceSectionHint": "Aggiungi una riga per ogni dado speso, poi inserisci ogni risultato (da 1 al massimo del dado). I PF attuali non possono superare il tuo massimo.",
+      "hitDiceEmptyHint": "Usa + per aggiungere una riga, poi inserisci ogni tiro.",
+      "hitDicePool": "{name}: {remaining} / {max} dadi rimasti (d{side})",
+      "addDie": "Aggiungi dado vita",
+      "addDieTooltip": "Spendi un dado vita di questa classe per curarti. Poi potrai inserire il risultato qui sotto.",
+      "removeLastDie": "Rimuovi l'ultimo dado di questa classe",
+      "removeLastDieTooltip": "Rimuove l'ultima riga di dado aggiunta per questa classe (utile se l'hai aggiunta per errore).",
+      "rollLabel": "Dado",
+      "invalidRoll": "Inserisci un numero intero valido per ogni dado speso (entro i valori del dado).",
+      "totalHealing": "Punti ferita recuperati: +{n}",
+      "noMechanicalEffect": "Un riposo breve non darebbe ora alcun beneficio utile a questo personaggio.",
+      "confirm": "Conferma",
+      "confirming": "Applicazione…",
+      "cancel": "Annulla",
+      "success": "Riposo breve completato.",
+      "error": "Impossibile applicare il riposo breve."
+    },
+    "edit": {
+      "basicInfo": "Informazioni di base",
+      "firstname": "Nome",
+      "lastname": "Cognome",
+      "surname": "Soprannome",
+      "optional": "facoltativo",
+      "profile": "Profilo",
+      "race": "Razza",
+      "alignment": "Allineamento",
+      "challenge": "Sfida",
+      "challengeRating": "Grado di sfida",
+      "experiencePoints": "Punti esperienza",
+      "type": "Tipo",
+      "combatStats": "Statistiche di combattimento",
+      "editInProgress": "Modifica in corso",
+      "currentHP": "PF attuali",
+      "maxHP": "PF massimi",
+      "tempHP": "PF temp.",
+      "quickErrors": {
+        "currentAboveMax": "I PF attuali non possono superare i PF massimi.",
+        "maxBelowCurrent": "I PF massimi non possono essere inferiori ai PF attuali."
+      },
+      "quickWarnings": {
+        "currentOutOfBounds": "I PF attuali sono stati adattati automaticamente tra 0 e i PF massimi.",
+        "maxBelowCurrent": "I PF massimi sono stati adattati automaticamente per non essere inferiori ai PF attuali.",
+        "hitDiceRemainingClamped": "I dadi vita rimanenti sono stati limitati dal livello di questa classe."
+      },
+      "initiative": "Iniziativa",
+      "size": "Taglia",
+      "selectSize": "Seleziona una taglia",
+      "spellcastingStats": "Statistiche da incantatore",
+      "spellcastingAbility": "Caratteristica da incantatore",
+      "spellSaveDC": "CD tiro salvezza incantesimi",
+      "spellAttackBonus": "Bonus di attacco con incantesimo",
+      "className": "Classe",
+      "selectClass": "Seleziona una classe",
+      "spellName": "Nome dell'incantesimo",
+      "spellLevelLabel": "Livello",
+      "spellEffectType": "Tipo di effetto",
+      "spellDamage": "Danni",
+      "spellHealing": "Cura",
+      "bonus": "Bonus",
+      "diceSuggestionsLabel": "Suggerimenti di dadi",
+      "diceFormula": "Dadi",
+      "invalidDiceFormula": "Formula di dadi non valida (es.: 8d6+2, dadi da d4 a d20 o d100).",
+      "damageType": "Tipo di danno",
+      "damageTypePlaceholder": "Perforanti, fuoco, forza",
+      "quickNumberPlaceholder": "Inserisci un numero",
+      "quickCalculatorFor": "Calcolatrice rapida: {field}",
+      "quickCalculatorValue": "Valore: {field}",
+      "hitDiceRemainingExceedsClassLevel": "Questo valore supera i dadi vita rimanenti consentiti da questa classe (max {max}).",
+      "levelPlaceholder": "1",
+      "zeroPlaceholder": "0",
+      "proficiencyBonusPlaceholder": "+2",
+      "challengeRatingPlaceholder": "0, 1/8, 1/4, 1/2",
+      "spellDamageEntry": "Danni {index}",
+      "addDamageToSpell": "Aggiungi una riga di danni a questo incantesimo",
+      "removeSpellDamage": "Rimuovi la riga di danni {index}",
+      "slotsUsed": "Usati",
+      "slotsTotal": "Totale",
+      "copperPieces": "Monete di rame",
+      "silverPieces": "Monete d'argento",
+      "electrumPieces": "Monete di electrum",
+      "goldPieces": "Monete d'oro",
+      "platinumPieces": "Monete di platino",
+      "reset": "Reimposta",
+      "speeds": "Velocità",
+      "walk": "Camminare",
+      "climb": "Scalare",
+      "swim": "Nuotare",
+      "fly": "Volare",
+      "burrow": "Scavare",
+      "add": "Aggiungi"
+    },
+    "tabs": {
+      "listLabel": "Sezioni della scheda personaggio",
+      "general": "Generale",
+      "battle": "Combattimento",
+      "magic": "Magia",
+      "inventory": "Inventario",
+      "history": "Storia",
+      "companions": "Compagni",
+      "containsErrors": "Questa sezione contiene campi con errori"
+    },
+    "companions": {
+      "title": "Compagni",
+      "emptyTitle": "Ancora nessun compagno",
+      "emptyDescription": "I compagni sono altri personaggi collegati a questo. Ognuno ha la propria scheda (salute, capacità, equipaggiamento…) che puoi compilare e aggiornare come questo personaggio. Durante una sessione, il Game Master può includerli negli scontri al tuo fianco senza che qualcun altro debba accedere.",
+      "emptyExamplesTitle": "Qualche esempio",
+      "emptyExampleFamiliar": "Un animale che viaggia con te e che controlli (lupo, falco, gatto…)",
+      "emptyExampleWildShape": "Un animale di cui puoi assumere la forma (la Forma Selvatica di un druido)",
+      "emptyExampleSecondaryNpc": "Un personaggio che interpreti oltre a questo (servitore, guardia del corpo, apprendista…)",
+      "loading": "Caricamento dei compagni",
+      "loadError": "Impossibile caricare i compagni.",
+      "saveError": "Impossibile salvare il collegamento.",
+      "linkExisting": "Collega un PNG",
+      "createLinked": "Crea un PNG collegato",
+      "linkDialogTitle": "Collega un PNG",
+      "linkDialogDescription": "Scegli un PNG non collegato della tua area giocatore (non in un gruppo).",
+      "noUnlinkedNpcs": "Nessun PNG disponibile nell'area giocatore.",
+      "unlinkAria": "Rimuovi {name} dai compagni",
+      "unlink": "Rimuovi",
+      "unnamedNpc": "PNG senza nome",
+      "searchLabel": "Cerca compagni",
+      "searchPlaceholder": "Cerca compagni…",
+      "searchClear": "Cancella ricerca",
+      "searchNoResults": "Nessun compagno corrisponde a «{query}».",
+      "searchResultCount": "{count, plural, =0 {Nessun compagno trovato} one {# compagno trovato} other {# compagni trovati}}",
+      "openSheetAria": "Apri la scheda di {name}",
+      "cancel": "Annulla"
+    },
+    "battle": {
+      "stats": "Statistiche",
+      "hitLevel": "Livello",
+      "hitDiceRemaining": "Dadi vita rimanenti",
+      "hitDiceUsed": "Dadi vita spesi",
+      "hitDice": "Dadi vita",
+      "bonusHealthDice": "Dadi vita bonus",
+      "multiplicator": "Moltiplicatore",
+      "hitPointsRoll": "Tiro dei punti ferita:",
+      "savingThrows": "Tiri salvezza",
+      "deathSaves": "Tiri salvezza contro morte",
+      "successes": "Successi:",
+      "failures": "Fallimenti:",
+      "deathSavesSessionOnlyNote": "I tiri salvezza contro morte si possono modificare solo durante una sessione.",
+      "restSessionOnlyNote": "I riposi sono disponibili solo durante una sessione.",
+      "shortRestSessionOnlyNote": "I riposi brevi sono disponibili solo durante una sessione.",
+      "performedThrow": "Tiro effettuato",
+      "unperformedThrow": "Tiro non effettuato",
+      "abilityHasCounter": "Contatore di utilizzi",
+      "abilityCounterMax": "Massimo",
+      "abilityCounterCurrent": "Utilizzi attuali",
+      "abilityCounterShort": "{current} / {max}",
+      "abilityUse": "Usa",
+      "abilityUseAria": "Usa {name}, {current} di {max} utilizzi rimanenti",
+      "abilityUseLimitReached": "Numero massimo di utilizzi raggiunto",
+      "abilityUseError": "Impossibile salvare l'utilizzo",
+      "abilityAdd": "Aggiungi una capacità o un tratto",
+      "abilityRemove": "Rimuovi questa capacità",
+      "abilityCounterPlayerSessionNote": "Fuori da una sessione, gli utilizzi attuali non si possono modificare qui.",
+      "abilityCounterResetLegend": "Ripristino del contatore dopo il riposo",
+      "abilityCounterResetShortRestShort": "Si ricarica con un riposo breve",
+      "abilityCounterResetLongRestShort": "Si ricarica con un riposo lungo",
+      "abilityCounterResetShortRest": "Si ricarica dopo un riposo breve",
+      "abilityCounterResetLongRest": "Si ricarica dopo un riposo lungo",
+      "abilitiesAndTraits": "Capacità e tratti",
+      "actions": "Azioni",
+      "legendaryActions": "Azioni leggendarie",
+      "lairActions": "Azioni di tana",
+      "actionDetails": "Dettagli dell'azione:",
+      "attackDC": "Attacco/CD:",
+      "damageType": "Danni/tipo:",
+      "range": "Gittata",
+      "rangeNormal": "Gittata normale",
+      "rangeLong": "Gittata lunga",
+      "addLongRange": "Aggiungi gittata lunga",
+      "removeLongRange": "Rimuovi gittata lunga",
+      "description": "Descrizione:",
+      "type": "Tipo",
+      "usageType": "Tipo di azione",
+      "usageTypeOptions": {
+        "action": "Azione",
+        "bonus_action": "Azione bonus",
+        "reaction": "Reazione"
+      },
+      "usageTypeUnavailableTooltip": "Nessun elemento di tipo «{type}» disponibile per questo personaggio.",
+      "usageTypePriorityGroup": "Priorità dei tipi di azione per {section}",
+      "usageTypePriorityButton": "{type}, {count} disponibili, {selected}",
+      "selected": "selezionata",
+      "notSelected": "non selezionata",
+      "expandSectionActions": "Espandi le azioni in {section}",
+      "collapseSectionActions": "Comprimi le azioni in {section}",
+      "addActionToSection": "Aggiungi un'azione a {section}",
+      "removeActionFromSection": "Rimuovi l'azione {index} da {section}",
+      "actionDetailsForIndex": "Dettagli dell'azione {index}",
+      "attackSuggestionAria": "{ability} {bonus}, {selected}",
+      "damageDiceForIndex": "Dadi dei danni {index}",
+      "autoDamageBonusAria": "Bonus automatico ai danni {index}, {bonus}",
+      "addDamageToAction": "Aggiungi una riga di danni all'azione {index}",
+      "deathSaveSuccessButton": "Successo {index} contro morte, {state}",
+      "deathSaveFailureButton": "Fallimento {index} contro morte, {state}",
+      "deathSaveSuccessesStatus": "{count} successi contro morte su 3",
+      "deathSaveFailuresStatus": "{count} fallimenti contro morte su 3",
+      "resetDeathSaves": "Reimposta i tiri salvezza contro morte",
+      "name": "Nome",
+      "details": "dettagli",
+      "descriptionPrefix": "descrizione",
+      "armorClass": "Classe armatura",
+      "armorClassTooltip": "Classe armatura (CA) del personaggio",
+      "initiativeTooltip": "Bonus di iniziativa",
+      "sizeTooltip": "Taglia del personaggio",
+      "sizes": {
+        "Tiny": "Minuscola",
+        "Small": "Piccola",
+        "Medium": "Media",
+        "Large": "Grande",
+        "Huge": "Enorme",
+        "Gargantuan": "Mastodontica"
+      },
+      "sizesAbbr": {
+        "Tiny": "Mi",
+        "Small": "P",
+        "Medium": "M",
+        "Large": "G",
+        "Huge": "E",
+        "Gargantuan": "Ma"
+      },
+      "walkSpeedTooltip": "Velocità di camminata",
+      "climbSpeedTooltip": "Velocità di scalata",
+      "swimSpeedTooltip": "Velocità di nuoto",
+      "flySpeedTooltip": "Velocità di volo",
+      "burrowSpeedTooltip": "Velocità di scavo",
+      "statsRegion": "Statistiche di combattimento",
+      "healthPoints": "Punti ferita",
+      "healthPointsTooltip": "PF attuali / PF massimi (PF temporanei)",
+      "healthPointsAria": "{current} di {max} punti ferita",
+      "healthPointsAriaWithTemp": "{current} di {max} punti ferita (+{temp} PF temporanei)",
+      "healthPointsSessionTooltip": "Fai clic per modificare i punti ferita durante la sessione",
+      "sessionHpDialogTitle": "Modifica punti ferita",
+      "sessionCurrentHpSection": "Punti ferita attuali",
+      "sessionTempHpSection": "Punti ferita temporanei",
+      "sessionHpAmountPlaceholder": "Valore",
+      "sessionTempHpAmountPlaceholder": "PF temporanei da aggiungere",
+      "sessionSubtractCurrentHp": "Sottrai",
+      "sessionAddCurrentHp": "Aggiungi",
+      "sessionSetCurrentHp": "Imposta",
+      "sessionAddTempHp": "Aggiungi punti ferita temporanei",
+      "sessionHpUpdateError": "Impossibile aggiornare i punti ferita durante la sessione.",
+      "noValue": "Nessun valore",
+      "hpAbbr": "PF",
+      "feet": "piedi",
+      "feetAbbr": "ft",
+      "meters": "metri",
+      "metersAbbr": "m",
+      "affinities": "Affinità",
+      "resistances": "Resistenze",
+      "resistancesPlaceholder": "Fuoco, freddo...",
+      "vulnerabilities": "Vulnerabilità",
+      "vulnerabilitiesPlaceholder": "Fuoco, freddo...",
+      "immunities": "Immunità",
+      "noAffinities": "Nessuna resistenza, vulnerabilità o immunità",
+      "noActions": "Nessuna azione",
+      "noAbilities": "Nessuna capacità o tratto",
+      "statLabels": {
+        "armorClass": "CA",
+        "initiative": "Iniz.",
+        "size": "Taglia",
+        "speeds": "Velocità",
+        "passivePerception": "Perc. pass."
+      },
+      "attackSuggestions": "Suggerimenti",
+      "formSections": {
+        "general": "Generale",
+        "attack": "Attacco",
+        "damage": "Danni",
+        "description": "Descrizione",
+        "counter": "Utilizzi"
+      },
+      "immunitiesPlaceholder": "Fuoco, freddo...",
+      "passivePerception": "Percezione passiva"
+    },
+    "history": {
+      "appearance": "Aspetto",
+      "eyes": "Occhi",
+      "age": "Età",
+      "skin": "Pelle",
+      "height": "Altezza",
+      "weight": "Peso",
+      "hair": "Capelli",
+      "alliesAndOrgs": "Alleati e organizzazioni",
+      "bonds": "Legami",
+      "description": "Descrizione",
+      "personalityTraits": "Tratti caratteriali",
+      "ideals": "Ideali",
+      "flaws": "Difetti",
+      "backstory": "Storia personale",
+      "notSpecified": "Non specificato"
+    },
+    "player": {
+      "level": "Livello",
+      "race": "Razza",
+      "class": "Classe",
+      "alignment": "Allineamento",
+      "general": {
+        "title": "Sezione Generale",
+        "characterInfoLabel": "Informazioni generali del personaggio",
+        "character": "Personaggio",
+        "raceLabel": "Razza",
+        "levelLabel": "Livello",
+        "globalLevel": "Livello globale",
+        "classes": "Classe/i",
+        "removeClass": "Rimuovi la classe {index}",
+        "subclassOf": "Sottoclasse di",
+        "proficiencies": "Competenze",
+        "languages": "Linguaggi",
+        "tools": "Strumenti",
+        "weapons": "Armi",
+        "armors": "Armature",
+        "inspiration": "Ispirazione",
+        "inspirationActive": "Attiva",
+        "inspirationInactive": "Inattiva",
+        "inspirationState": "Stato dell'ispirazione",
+        "inspirationAddButton": "Aggiungi un punto ispirazione",
+        "inspirationUseButton": "Usa",
+        "inspirationUseButtonLabel": "Usa il punto ispirazione",
+        "inspirationSessionOnlyNote": "L'ispirazione si può modificare solo durante una sessione.",
+        "inspirationUseError": "Impossibile usare il punto ispirazione.",
+        "exhaustion": "Indebolimento",
+        "exhaustionLevel": "Livello di indebolimento",
+        "exhaustionLevels": {
+          "0": "Nessun effetto",
+          "1": "Svantaggio alle prove di caratteristica",
+          "2": "Velocità dimezzata",
+          "3": "Svantaggio ai tiri per colpire e ai tiri salvezza",
+          "4": "Massimo dei punti ferita dimezzato",
+          "5": "Velocità ridotta a 0",
+          "6": "Morte"
+        },
+        "exhaustionSessionOnlyNote": "L'indebolimento si può modificare solo durante una sessione.",
+        "savingThrows": "Tiri salvezza",
+        "masteryOf": "Competenza in",
+        "masteryActive": "attiva",
+        "masteryInactive": "inattiva",
+        "mastery": "Competenza",
+        "abilities": {
+          "strength": "Forza",
+          "dexterity": "Destrezza",
+          "constitution": "Costituzione",
+          "intelligence": "Intelligenza",
+          "wisdom": "Saggezza",
+          "charisma": "Carisma"
+        },
+        "abilitiesAbbr": {
+          "strength": "FOR",
+          "dexterity": "DES",
+          "constitution": "COS",
+          "intelligence": "INT",
+          "wisdom": "SAG",
+          "charisma": "CAR"
+        },
+        "skills": "Abilità",
+        "proficiencyBonus": "Bonus di competenza",
+        "abilityBonus": "Bonus",
+        "abilityScorePlaceholder": "10",
+        "abilityBonusPlaceholder": "{value}",
+        "skillsList": "Elenco delle abilità del personaggio",
+        "passivePerception": "Percezione passiva",
+        "passivePerceptionOverride": "Valore personalizzato",
+        "passivePerceptionMismatch": "⚠️ Previsto {calculated} in base a Saggezza e competenza in Percezione",
+        "senses": "Sensi",
+        "senseName": "Nome del senso",
+        "senseNamePlaceholder": "Scurovisione",
+        "senseValue": "Raggio",
+        "addSense": "Aggiungi un senso",
+        "removeSense": "Rimuovi senso",
+        "noSenses": "Nessun senso definito",
+        "unnamedSense": "Senso senza nome",
+        "background": "Background",
+        "abilitiesAndTraits": "Capacità e tratti",
+        "characterAbilities": "Capacità",
+        "abilityDetails": "Dettagli della capacità",
+        "abilityDescription": "Descrizione di",
+        "characteristics": "Caratteristiche",
+        "enableHalfProficiency": "Mezza competenza",
+        "enableExpertise": "Maestria",
+        "noLanguages": "Nessun linguaggio definito",
+        "noTools": "Nessuno strumento definito",
+        "noWeapons": "Nessuna arma definita",
+        "noArmors": "Nessuna armatura definita",
+        "skillNames": {
+          "acrobatics": "Acrobazia",
+          "arcana": "Arcano",
+          "athletics": "Atletica",
+          "stealth": "Furtività",
+          "animalHandling": "Addestrare Animali",
+          "sleightHand": "Rapidità di Mano",
+          "history": "Storia",
+          "intimidation": "Intimidire",
+          "insight": "Intuizione",
+          "investigation": "Indagare",
+          "medicine": "Medicina",
+          "nature": "Natura",
+          "perception": "Percezione",
+          "persuasion": "Persuasione",
+          "religion": "Religione",
+          "performance": "Intrattenere",
+          "survival": "Sopravvivenza",
+          "deception": "Inganno"
+        },
+        "proficiencyOptions": {
+          "languages": [
+            "Comune",
+            "Nanico",
+            "Elfico",
+            "Gigante",
+            "Gnomesco",
+            "Goblin",
+            "Halfling",
+            "Orchesco",
+            "Abissale",
+            "Celestiale",
+            "Draconico",
+            "Gergo delle Profondità",
+            "Infernale",
+            "Primordiale",
+            "Silvano",
+            "Sottocomune"
+          ],
+          "tools": [
+            "Strumenti da artigiano",
+            "Trucchi per il camuffamento",
+            "Arnesi da falsario",
+            "Gioco",
+            "Borsa da erborista",
+            "Strumento musicale",
+            "Strumenti da navigatore",
+            "Sostanze da avvelenatore",
+            "Arnesi da scasso"
+          ],
+          "weapons": [
+            "Armi da guerra",
+            "Armi semplici",
+            "Bastone ferrato",
+            "Pugnale",
+            "Randello",
+            "Ascia",
+            "Giavellotto",
+            "Lancia",
+            "Martello leggero",
+            "Mazza",
+            "Randello pesante",
+            "Falcetto",
+            "Arco corto",
+            "Dardo",
+            "Fionda",
+            "Scimitarra",
+            "Falcione",
+            "Spadone",
+            "Spada corta",
+            "Spada lunga",
+            "Mazzafrusto",
+            "Frusta",
+            "Ascia bipenne",
+            "Ascia da battaglia",
+            "Alabarda",
+            "Lancia da cavaliere",
+            "Maglio",
+            "Martello da guerra",
+            "Morning star",
+            "Piccone da guerra",
+            "Picca",
+            "Stocco",
+            "Tridente",
+            "Balestra a mano",
+            "Balestra pesante",
+            "Arco lungo",
+            "Rete",
+            "Cerbottana"
+          ],
+          "armors": ["Armature leggere", "Armature medie", "Armature pesanti", "Scudi"],
+          "backgrounds": [
+            "Accolito",
+            "Ciarlatano",
+            "Criminale",
+            "Intrattenitore",
+            "Eroe Popolare",
+            "Artigiano di Gilda",
+            "Eremita",
+            "Nobile",
+            "Forestiero",
+            "Sapiente",
+            "Marinaio",
+            "Soldato",
+            "Monello",
+            "Antropologo",
+            "Archeologo",
+            "Guardia Cittadina",
+            "Artigiano di Clan",
+            "Studioso di Clausura",
+            "Cortigiano",
+            "Agente di Fazione",
+            "Viaggiatore Lontano",
+            "Perseguitato",
+            "Erede",
+            "Cavaliere",
+            "Veterano Mercenario",
+            "Pirata",
+            "Cacciatore di Taglie Urbano",
+            "Scemo del Villaggio",
+            "Filosofo Planare",
+            "Viaggiatore",
+            "Background personalizzato"
+          ]
+        },
+        "race": "Razza",
+        "class": "Classe",
+        "alignment": "Allineamento",
+        "subrace": "Sottorazza",
+        "level": "Livello",
+        "experience": "Esperienza",
+        "className": "Nome della classe",
+        "classLevel": "Livello di classe",
+        "subclass": "Sottoclasse",
+        "selectClass": "Seleziona una classe",
+        "xpLevelSynced": "Livello e PE sincronizzati",
+        "xpLevelMismatch": "Con {xp} PE, il livello dovrebbe essere {level}",
+        "syncLevelButton": "Livello → {level}",
+        "syncXpButton": "PE → {xp}",
+        "proficiencyBonusLabel": "Bonus di competenza",
+        "proficiencyBonusSynced": "Bonus di competenza e livello sincronizzati",
+        "proficiencyBonusMismatch": "Al livello {level}, il bonus di competenza dovrebbe essere +{bonus}",
+        "syncProficiencyBonusButton": "Bonus → +{bonus}",
+        "classLevelExceeds": "Il totale supera il livello globale",
+        "classLevelExceedsGlobal": "La somma dei livelli di classe ({total}) supera il livello globale ({global})",
+        "classLevelInfo": "Livello di questa classe: {classLevel} | Totale: {totalLevel}/{globalLevel}",
+        "addSecondClass": "Aggiungi multiclasse",
+        "classSelector": "Classe da modificare",
+        "classContainsErrors": "Questa classe contiene errori"
+      }
+    },
+    "npc": {
+      "type": "Tipo",
+      "typeLabel": "Tipo",
+      "subtype": "Sottotipo",
+      "subtypeLabel": "Sottotipo",
+      "challengeRating": "Grado di sfida",
+      "challengeRatingAbbr": "GS",
+      "linkedTo": "Collegato a {name}",
+      "alignment": "Allineamento",
+      "general": {
+        "title": "Sezione Generale",
+        "npcInfoLabel": "Informazioni generali del PNG",
+        "characterInfo": "Informazioni del personaggio",
+        "characteristicsSkills": "Caratteristiche e abilità",
+        "additionalInfo": "Informazioni aggiuntive",
+        "skillsInfo": "Le abilità dei PNG si definiscono manualmente. Ogni abilità può avere un bonus personalizzato.",
+        "skillsHint": "Nota: le abilità sono attualmente in sola lettura. La modifica completa arriverà in un futuro aggiornamento."
+      }
+    },
+    "placeholder": {
+      "noImage": "Nessuna immagine"
+    },
+    "group": "Gruppo",
+    "inventory": {
+      "coins": "Monete",
+      "equipment": "Equipaggiamento",
+      "treasure": "Tesoro",
+      "pp": "mp",
+      "gp": "mo",
+      "ep": "me",
+      "sp": "ma",
+      "cp": "mr",
+      "platinumPieces": "Monete di platino",
+      "goldPieces": "Monete d'oro",
+      "electrumPieces": "Monete di electrum",
+      "silverPieces": "Monete d'argento",
+      "copperPieces": "Monete di rame",
+      "editField": "Modifica",
+      "cancelEdit": "Annulla",
+      "saveField": "Salva",
+      "editCoinAmountAria": "Modifica la quantità di {coin}",
+      "editCoinDialogTitle": "Modifica {coin}",
+      "editCoinDialogDescription": "Valore attuale: {value}",
+      "coinAmountPlaceholder": "Quantità",
+      "subtractCoins": "Sottrai",
+      "addCoins": "Aggiungi",
+      "setCoins": "Imposta",
+      "sessionInventoryUpdateError": "Impossibile aggiornare l'inventario durante la sessione.",
+      "noEquipment": "Nessun equipaggiamento al momento.",
+      "noTreasure": "Nessun tesoro al momento."
+    },
+    "magic": {
+      "noMagicAbilities": "Questo personaggio non ha capacità magiche.",
+      "spellcastingClass": "Classe da incantatore",
+      "spellcastingStats": "Statistiche da incantatore",
+      "level": "Liv.",
+      "preparedSpells": "Incantesimi preparati",
+      "preparedShort": "Prep.",
+      "attackBonus": "Bonus di attacco",
+      "attackShort": "Att.",
+      "saveDC": "CD tiro salvezza",
+      "saveDCShort": "CD",
+      "spellcastingAbility": "Caratteristica da incantatore",
+      "cantrips": "Trucchetti",
+      "noCantrips": "Nessun trucchetto",
+      "spellLevel": "Incantesimi di {level}º livello",
+      "spellLevelShort": "Livello {level}",
+      "spellSlots": "{current}/{total}",
+      "spellDetails": {
+        "level": "Livello",
+        "school": "Scuola",
+        "castingTime": "Tempo di lancio",
+        "range": "Gittata",
+        "components": "Componenti",
+        "duration": "Durata",
+        "description": "Descrizione",
+        "usesTracker": "Utilizzi"
+      },
+      "spellSchools": {
+        "abjuration": "Abiurazione",
+        "conjuration": "Evocazione",
+        "divination": "Divinazione",
+        "enchantment": "Ammaliamento",
+        "evocation": "Invocazione",
+        "illusion": "Illusione",
+        "necromancy": "Necromanzia",
+        "transmutation": "Trasmutazione"
+      },
+      "damage": "Danni",
+      "healing": "Cura",
+      "mainRegion": "Sezione magia",
+      "spellListRegion": "Elenco degli incantesimi",
+      "spellDetailRegion": "Dettagli dell'incantesimo",
+      "selectSpellcasting": "Seleziona la classe da incantatore {className}",
+      "selectSpell": "Seleziona incantesimo",
+      "backToList": "Torna all'elenco",
+      "expandAll": "Espandi tutto",
+      "collapseAll": "Comprimi tutto",
+      "spells": "Incantesimi",
+      "spellSlotsEdit": "Slot incantesimo",
+      "addSpell": "Aggiungi un incantesimo manualmente",
+      "addCodexSpell": "Aggiungi un incantesimo dalla libreria della community",
+      "codexUnavailable": "La libreria della community non è al momento disponibile",
+      "selectSpellToEdit": "Seleziona un incantesimo a sinistra per modificarne i dettagli",
+      "noSpellsInLevel": "Nessun incantesimo di questo livello",
+      "newSpell": "Nuovo incantesimo",
+      "spellContainsErrors": "Questo incantesimo contiene campi con errori",
+      "spellContainsErrorsAria": "{name} contiene campi con errori",
+      "spellCategoryContainsErrors": "Questa categoria di incantesimi contiene campi con errori",
+      "effectTypes": {
+        "attack": "Attacco",
+        "heal": "Cura",
+        "utility": "Utilità"
+      },
+      "saveDCSynced": "Corrisponde al valore calcolato",
+      "saveDCMismatch": "Calcolato: {calculated} (8 + competenza {prof} + modificatore {mod})",
+      "syncSaveDC": "Applica {dc}",
+      "attackBonusSynced": "Corrisponde al valore calcolato",
+      "attackBonusMismatch": "Calcolato: {calculated} (competenza {prof} + modificatore {mod})",
+      "syncAttackBonus": "Applica +{bonus}",
+      "preparedSpellsInfo": "Max: {count} preparati (livello {level} + modificatore {mod})",
+      "preparedSpellsUsage": "{current} / {max}",
+      "preparedSpellsLimitReachedTooltip": "Hai preparato tutti gli incantesimi consentiti dal tuo limite di Incantesimi preparati.",
+      "spellPreparedLabel": "Preparato",
+      "spellPrepareLimitTooltip": "Non puoi preparare più incantesimi del tuo limite di Incantesimi preparati.",
+      "spellNotPreparedTooltip": "Questo incantesimo non è preparato. Preparalo nella tua scheda prima di lanciarlo.",
+      "spellUnpreparedBadge": "Non preparato",
+      "spellPreparedStatusTooltip": "Questo incantesimo è preparato e pronto da lanciare.",
+      "spellCastNotPreparedAria": "Lancia: incantesimo non preparato",
+      "changePreparedSpells": "Cambia i miei incantesimi preparati",
+      "finishChangingPrepared": "Fatto",
+      "preparationModeBanner": "La modalità preparazione è attiva. Tocca il segno di spunta o il cerchio a sinistra per preparare o togliere un incantesimo. Tocca il nome o il resto della riga per aprire la scheda dell'incantesimo.",
+      "preparedBookmarkPreparedTooltip": "Incantesimo preparato. In modalità preparazione, tocca il segno di spunta per toglierlo.",
+      "preparedBookmarkUnpreparedTooltip": "Non preparato. In modalità preparazione, tocca il cerchio per prepararlo.",
+      "preparedPillAriaPrepared": "Incantesimo preparato: cambia preparazione",
+      "preparedPillAriaUnprepared": "Non preparato: cambia preparazione",
+      "slotsLabel": "slot",
+      "removeSpellTitle": "Rimuovi incantesimo",
+      "removeSpellDescription": "Vuoi davvero rimuovere «{name}»?",
+      "removeSpellConfirm": "Rimuovi",
+      "removeSpellcasting": "Rimuovi le capacità da incantatore",
+      "removeSpellcastingTitle": "Rimuovi le capacità da incantatore",
+      "removeSpellcastingDescription": "Vuoi davvero rimuovere le capacità da incantatore di {className}? Verranno rimossi anche tutti gli incantesimi associati.",
+      "removeSpellcastingConfirm": "Rimuovi",
+      "addSpellcasting": "Aggiungi capacità da incantatore",
+      "newSpellcasting": "Nuova classe da incantatore",
+      "spellcastingClassRequiresClass": "Aggiungi almeno una classe a questo giocatore prima di scegliere una classe da incantatore.",
+      "spellSlotsTotalForLevel": "Numero di slot incantesimo di livello {level}",
+      "moreSpellOptions": "Altre opzioni dell'incantesimo",
+      "castSpell": "Lancia",
+      "castAtHigherLevel": "Lancia a un livello superiore",
+      "castAtLevelOption": "Lancia al livello {level}",
+      "castUsingSlotLevel": "Usando uno slot di livello {level}",
+      "spellCastRegion": "Lancia incantesimo",
+      "spellCastNoSlots": "Nessuno slot incantesimo disponibile a questo livello.",
+      "spellSlotExhaustedTooltip": "Nessuno slot rimasto a questo livello.",
+      "npcSpellUsesExhaustedTooltip": "Nessun utilizzo rimasto.",
+      "castSpellNpcInnateAria": "Lancia {name}",
+      "spellCastNoNpcUses": "Nessun utilizzo rimasto per questo incantesimo.",
+      "spellCastNoSlotsAria": "Lancia: nessuno slot al livello di questo incantesimo",
+      "castSpellAtLevelAria": "Lancia {name} usando uno slot di livello {level}",
+      "spellCastMoreOptionsAria": "Altre opzioni di lancio",
+      "spellCastJustNow": "Lanciato",
+      "spellCastLightFeedback": "Incantesimo lanciato",
+      "concentrationPromptTitle": "Attivare la concentrazione?",
+      "concentrationPromptDescription": "L'incantesimo «{name}» richiede concentrazione. Mostrarla nel tracker dell'iniziativa?",
+      "concentrationPromptConfirm": "Attiva",
+      "concentrationPromptDecline": "No, grazie",
+      "spellCastError": "Impossibile registrare il lancio dell'incantesimo.",
+      "removeSpellWithName": "Rimuovi l'incantesimo {name}",
+      "expandAllSpellLevels": "Espandi tutti i livelli di incantesimo",
+      "collapseAllSpellLevels": "Comprimi tutti i livelli di incantesimo",
+      "npc": {
+        "atWill": "A volontà",
+        "usesPerDay": "{count}/giorno",
+        "usesPerDayLabel": "Utilizzi / giorno",
+        "usedLabel": "Usati su {uses}",
+        "usedSpellLabel": "Usati oggi"
+      },
+      "displayMode": {
+        "label": "Ordina incantesimi per",
+        "byLevel": "Livello",
+        "byUses": "Utilizzi / giorno"
+      },
+      "codexLegend": {
+        "legendLabel": "Legenda delle icone",
+        "selection": "Selezione",
+        "chariot": "Chariot",
+        "srd": "SRD",
+        "srdTooltip": "Contenuto SRD (System Reference Document)"
+      },
+      "codexDialog": {
+        "title": "Cerca un incantesimo nella libreria della community",
+        "searchPlaceholder": "Cerca un incantesimo...",
+        "noResults": "Nessun incantesimo trovato",
+        "searching": "Ricerca...",
+        "selectSpell": "Seleziona un incantesimo per vederne i dettagli",
+        "validate": "Aggiungi questo incantesimo",
+        "useThisSpell": "Usa questo incantesimo",
+        "selectThisSpell": "Seleziona questo incantesimo",
+        "removeFromSelection": "Rimuovi dalla selezione",
+        "queuedInSelection": "Nella selezione",
+        "addSelection": "Aggiungi selezione ({count})",
+        "selectionCount": "{count, plural, one {# incantesimo selezionato} other {# incantesimi selezionati}}",
+        "selectionDetailsList": "Incantesimi selezionati",
+        "removeSpellFromSelection": "Rimuovi {name} dalla selezione",
+        "unknownSpell": "Incantesimo senza nome",
+        "cancel": "Annulla",
+        "loadMore": "Carica altro",
+        "error": "Errore durante la ricerca",
+        "validatedByChariot": "Convalidato da Chariot",
+        "srdContent": "Contenuto SRD (System Reference Document)",
+        "languageFilter": {
+          "all": "🌍 Tutte le lingue",
+          "fr": "🇫🇷 Français",
+          "en": "🇬🇧 English",
+          "es": "🇪🇸 Español",
+          "ariaLabel": "Filtra per lingua"
+        },
+        "filtersCollapse": {
+          "toggle": "Filtri",
+          "ariaLabel": "Mostra o nascondi i filtri di ricerca",
+          "active": "Filtri attivi",
+          "resetAriaLabel": "Reimposta filtri (sistemi, livelli, classi, scuole)"
+        },
+        "classFilter": {
+          "all": "Tutte le classi",
+          "shortAll": "Classe/i",
+          "ariaLabel": "Filtra per classe",
+          "selectedCount": "{count} classi"
+        },
+        "levelFilter": {
+          "all": "Tutti i livelli",
+          "shortAll": "Livelli",
+          "shortCantrip": "Trucchetti",
+          "ariaLabel": "Filtra per livello dell'incantesimo",
+          "shortSelected": "Liv. {level}"
+        },
+        "schoolFilter": {
+          "all": "Tutte le scuole",
+          "shortAll": "Scuole",
+          "ariaLabel": "Filtra per scuola di magia",
+          "selectedCount": "{count} scuole"
+        },
+        "gameSystemFilter": {
+          "all": "Tutti i sistemi",
+          "shortAll": "Sistemi",
+          "ariaLabel": "Filtra per sistema di gioco",
+          "DND_5E": "D&D 5e"
+        },
+        "resultsCount": "Risultati: {count}{plural}{more}",
+        "resultsPlural": "",
+        "resultsMore": "+",
+        "preview": {
+          "availableLanguages": "Disponibile anche in",
+          "previousLanguage": "Torna alla lingua precedente",
+          "previousLanguageButton": "Indietro",
+          "loadTranslationError": "Impossibile caricare questa lingua. Riprova o scegline un'altra."
+        }
+      },
+      "monsterCodexDialog": {
+        "title": "Cerca nella libreria della community",
+        "searchPlaceholder": "Cerca un mostro o un personaggio giocante...",
+        "noResults": "Nessun risultato trovato",
+        "searching": "Ricerca...",
+        "selectEntry": "Seleziona una voce per vederne i dettagli",
+        "validate": "Usa questo personaggio",
+        "selectThisEntry": "Seleziona questo personaggio",
+        "removeFromSelection": "Rimuovi dalla selezione",
+        "queuedInSelection": "Nella selezione",
+        "addSelection": "Aggiungi selezione ({count})",
+        "queueQuantity": "Quantità di {name}",
+        "selectionCount": "{count, plural, one {# personaggio selezionato} other {# personaggi selezionati}}",
+        "selectionDetailsList": "Personaggi selezionati",
+        "removeEntryFromSelection": "Rimuovi {name} dalla selezione",
+        "unknownEntry": "Personaggio senza nome",
+        "batchCreateSuccess": "{count, plural, one {# personaggio creato} other {# personaggi creati}}",
+        "batchCreateError": "Impossibile creare tutti i personaggi selezionati",
+        "batchCreatePartialError": "{count, plural, one {# personaggio non è stato creato} other {# personaggi non sono stati creati}}",
+        "cancel": "Annulla",
+        "loadMore": "Carica altro",
+        "error": "Errore durante la ricerca",
+        "preselectionError": "Impossibile caricare questo personaggio dal link. Puoi cercare nella libreria qui sotto.",
+        "validatedByChariot": "Convalidato da Chariot",
+        "srdContent": "Contenuto SRD (System Reference Document)",
+        "entityTypeFilter": {
+          "both": "PNG e PG",
+          "monsters": "PNG",
+          "players": "PG",
+          "ariaLabel": "Filtra per tipo di personaggio"
+        },
+        "languageFilter": {
+          "all": "🌍 Tutte le lingue",
+          "fr": "🇫🇷 Français",
+          "en": "🇬🇧 English",
+          "es": "🇪🇸 Español",
+          "ariaLabel": "Filtra per lingua"
+        },
+        "gameSystemFilter": {
+          "all": "Tutti i sistemi",
+          "ariaLabel": "Filtra per sistema di gioco",
+          "DND_5E": "D&D 5e"
+        },
+        "resultsCount": "Risultati: {count}{plural}{more}",
+        "resultsPlural": "",
+        "resultsMore": "+",
+        "crLabel": "GS",
+        "monsterInfo": "{cr} • {type}",
+        "playerInfo": "Liv. {level} • {detail}",
+        "preview": {
+          "challengeRatingShort": "GS",
+          "experiencePointsShort": "PE",
+          "calculatedArmorClass": "CA calcolata",
+          "sourceArmorClass": "fonte: {value}",
+          "hitPointsDice": "Dadi dei punti ferita",
+          "estimatedProficiencyBonus": "Bonus di competenza stimato",
+          "availableLanguages": "Disponibile anche in",
+          "previousLanguage": "Torna alla lingua precedente",
+          "previousLanguageButton": "Indietro",
+          "loadTranslationError": "Impossibile caricare questa lingua. Riprova o scegline un'altra."
+        }
+      },
+      "spellcastingTitle": "Incantesimi",
+      "abilityShort": "Caratt.",
+      "concentration": "Concentrazione",
+      "noSpells": "Nessun incantesimo",
+      "addCodexSpellShort": "Codex",
+      "spellRowLabel": "{name} — {group}",
+      "slotsRemainingAria": "Slot di livello {level}: {current} di {total} rimasti",
+      "formSections": {
+        "general": "Generale",
+        "casting": "Lancio",
+        "effects": "Effetti",
+        "description": "Descrizione"
+      }
+    },
+    "levelUp": {
+      "moreOptions": "Altre opzioni di modifica",
+      "moreOptionsDraft": "Altre opzioni di modifica, bozza del livello {level} pronta",
+      "prepare": "Prepara il livello {level}",
+      "resume": "Modifica il livello {level}",
+      "apply": "Conferma il livello {level}",
+      "deleteDraft": "Elimina la bozza",
+      "staleDraft": "Bozza non aggiornata: il livello è cambiato da quando è stata preparata",
+      "deleteConfirm": {
+        "title": "Eliminare la bozza del livello {level}?",
+        "description": "Le scelte preparate per questo livello andranno perse. La scheda non cambia.",
+        "confirm": "Elimina",
+        "cancel": "Annulla"
+      },
+      "deleted": "Bozza eliminata",
+      "deleteError": "Impossibile eliminare la bozza.",
+      "applied": "{name} raggiunge il livello {level}",
+      "preview": {
+        "title": "Conferma il livello {level}",
+        "description": "Ecco cosa cambia nella scheda. Nulla cambia prima della tua conferma.",
+        "confirm": "Conferma il livello {level}",
+        "cancel": "Annulla",
+        "retry": "Riprova",
+        "loading": "Calcolo dei benefici del livello…",
+        "loadError": "Impossibile calcolare i benefici del livello.",
+        "applyError": "Impossibile applicare il passaggio di livello. La scheda non è cambiata.",
+        "incomplete": "Le regole sono cambiate da quando la bozza è stata preparata: modifica il livello nella procedura guidata per completarlo.",
+        "fromTo": "{from} → {to}",
+        "kept": "modificato a mano: {current} mantenuto (suggerito: {suggested})",
+        "added": "Aggiunto",
+        "duplicate": "Già nella scheda",
+        "duplicateHint": "Già nella scheda: non aggiunto",
+        "updated": "aggiornato",
+        "yes": "sì",
+        "no": "no",
+        "sections": {
+          "level": "Livello e classi",
+          "hitPoints": "Punti ferita",
+          "features": "Privilegi e azioni",
+          "spells": "Magia",
+          "statistics": "Statistiche",
+          "proficiencies": "Competenze e sensi"
+        },
+        "fields": {
+          "level": "Livello",
+          "classLevel": "Livello da {name}",
+          "subclass": "Sottoclasse di {name}",
+          "maxHitPoints": "Punti ferita massimi",
+          "currentHitPoints": "Punti ferita attuali",
+          "proficiencyBonus": "Bonus di competenza",
+          "passivePerception": "Percezione passiva",
+          "armorClass": "Classe armatura",
+          "initiative": "Iniziativa",
+          "size": "Taglia",
+          "savingThrow": "Tiro salvezza su {ability}",
+          "speed": {
+            "walk": "Velocità di camminata",
+            "climb": "Velocità di scalata",
+            "swim": "Velocità di nuoto",
+            "fly": "Velocità di volo",
+            "burrow": "Velocità di scavo"
+          },
+          "slots": "Slot di livello {level} ({className})",
+          "ability": "Caratteristica da incantatore ({className})",
+          "saveDC": "CD tiro salvezza incantesimi ({className})",
+          "attackBonus": "Attacco con incantesimo ({className})",
+          "totalSlots": "Slot totali ({className})"
+        }
+      },
+      "statusLoading": "Verifica del prossimo livello…",
+      "statusError": "Impossibile verificare il prossimo livello"
+    },
+    "fieldHelp": {
+      "buttonLabel": "Aiuto: {field}",
+      "rulesTitle": "Regole",
+      "rules": {
+        "required": "Obbligatorio",
+        "optional": "Facoltativo",
+        "noLengthLimit": "Nessun limite di caratteri",
+        "maxLength": "Massimo {max} caratteri",
+        "tags": "Elenco di valori: conferma ogni valore con Invio",
+        "select": "Scegli da un elenco",
+        "toggle": "Casella di controllo",
+        "dice": "Notazione dei dadi: 3d8 = 3 dadi a otto facce, +2 = bonus fisso aggiunto al risultato",
+        "number": "Numero",
+        "range": "Numero tra {min} e {max}",
+        "min": "Numero, minimo {min}",
+        "max": "Numero, massimo {max}"
+      },
+      "notes": {
+        "levelSyncsExperience": "Livello e punti esperienza si aggiornano a vicenda",
+        "classLevelMax": "La somma dei livelli di classe non può superare il livello del personaggio",
+        "classRequired": "Ogni classe aggiunta deve essere scelta",
+        "computedOverride": "Lascia vuoto per usare il valore calcolato automaticamente",
+        "sessionOnly": "Cambia soprattutto durante la partita",
+        "distanceUnit": "Nell'unità di distanza scelta nel tuo profilo",
+        "heightUnit": "Nell'unità di altezza scelta nel tuo profilo",
+        "weightUnit": "Nell'unità di peso scelta nel tuo profilo",
+        "currentHpMax": "Non può superare i punti ferita massimi",
+        "hitDiceRemainingMax": "Non può superare il livello della classe",
+        "counterCurrentMax": "Non può superare il massimo della capacità",
+        "atWillWhenEmpty": "Lascia vuoto per un incantesimo lanciabile a volontà",
+        "computedFromCaster": "Viene proposto un valore in base alle caratteristiche",
+        "suggestionsAvailable": "I suggerimenti appaiono durante la digitazione",
+        "damageTypesList": "Scegli tra i tipi di danno proposti",
+        "perItem": "Si applica a ogni elemento della sezione",
+        "signedNumber": "Può essere positivo o negativo",
+        "decimalAllowed": "Sono ammessi i decimali",
+        "fractionAllowed": "Sono ammesse le frazioni (1/8, 1/4, 1/2)",
+        "levelSuggested": "Viene proposto un valore in base al livello",
+        "maxHpAtLeastCurrent": "Non può essere inferiore ai punti ferita attuali, a meno che non seguano il massimo",
+        "abilityModifier": "Il modificatore è (punteggio − 10) ÷ 2, arrotondato per difetto: 10 dà +0, 14 dà +2, 8 dà −1",
+        "skillBonus": "Bonus = modificatore di caratteristica, + bonus di competenza se hai competenza nell'abilità (raddoppiato con la maestria)"
+      },
+      "fields": {
+        "firstname": "Il nome del tuo personaggio, come lo chiamano gli altri.",
+        "lastname": "Il nome di famiglia o di clan del personaggio.",
+        "surname": "Un soprannome o titolo che lo distingue, come «l'Audace».",
+        "race": "Il popolo da cui proviene il personaggio (umano, elfo, nano…). Conferisce tratti, una velocità e a volte bonus alle caratteristiche.",
+        "subrace": "La variante del popolo (per esempio elfo dei boschi o elfo alto), che aggiunge tratti propri.",
+        "level": "Il livello complessivo del personaggio, da 1 a 20. Ne determina la potenza: punti ferita, bonus di competenza e privilegi di classe.",
+        "experience": "Punti esperienza ottenuti nelle avventure. Raggiunta una soglia, il personaggio passa al livello successivo.",
+        "alignment": "La bussola morale del personaggio: la sua posizione su legge e caos, bene e male. Ne guida il comportamento.",
+        "background": "Cosa faceva il personaggio prima dell'avventura (soldato, sapiente, criminale…). Conferisce competenze in abilità e strumenti.",
+        "className": "La classe è la vocazione avventuriera del personaggio (guerriero, mago…). Determina dadi vita, competenze e privilegi.",
+        "classLevel": "Il numero di livelli in questa classe. Un personaggio multiclasse divide il proprio livello tra le classi.",
+        "subclass": "La specializzazione scelta nella classe (archetipo, collegio, dominio…), che conferisce privilegi aggiuntivi.",
+        "npcType": "La categoria della creatura (umanoide, bestia, non morto…). Alcuni incantesimi o privilegi hanno effetto solo su un certo tipo.",
+        "npcSubtype": "Una precisazione del tipo, per esempio «goblinoide» per un umanoide.",
+        "challengeRating": "Il grado di sfida (GS) indica quanto è pericolosa la creatura per un gruppo di 4 personaggi di quel livello.",
+        "npcExperience": "I punti esperienza assegnati quando la creatura viene sconfitta.",
+        "passivePerception": "La percezione passiva misura ciò che il personaggio nota senza cercare attivamente: 10 + il suo modificatore di Percezione.",
+        "inspiration": "L'ispirazione è concessa dal GM per una buona interpretazione. Permette di effettuare un tiro con vantaggio.",
+        "exhaustion": "L'indebolimento va da 0 a 6 livelli. Ogni livello aggiunge una penalità; al livello 6 il personaggio muore.",
+        "languages": "I linguaggi che il personaggio sa parlare, leggere e scrivere.",
+        "tools": "Gli strumenti che il personaggio sa usare: aggiunge il bonus di competenza ai tiri effettuati con essi.",
+        "weapons": "Le armi in cui ha competenza: il bonus di competenza si aggiunge ai tiri per colpire effettuati con esse.",
+        "armors": "Le armature e gli scudi che il personaggio può indossare senza penalità.",
+        "proficiencyBonus": "Il bonus di competenza si aggiunge a tutto ciò in cui il personaggio ha competenza (attacchi, abilità, tiri salvezza). Dipende dal livello: +2 al livello 1, +6 al livello 17.",
+        "abilityScores": "Le sei caratteristiche (Forza, Destrezza, Costituzione, Intelligenza, Saggezza, Carisma) descrivono le attitudini di base. Il modificatore, calcolato dal punteggio, si aggiunge ai tiri.",
+        "savingThrows": "Un tiro salvezza serve a resistere a un pericolo (veleno, incantesimo, trappola). Spunta quelli in cui hai competenza: vi si aggiunge il bonus di competenza.",
+        "skills": "Le abilità sono i campi in cui il personaggio è addestrato. La competenza in un'abilità aggiunge il bonus di competenza al tiro; la maestria lo raddoppia.",
+        "enableHalfProficiency": "Mostra l'opzione mezza competenza sulle abilità: si aggiunge metà del bonus di competenza (il Factotum del bardo, per esempio).",
+        "enableExpertise": "Mostra l'opzione maestria sulle abilità: il bonus di competenza è raddoppiato (ladro, bardo).",
+        "senseName": "Un senso speciale del personaggio, come scurovisione o percezione tellurica.",
+        "senseValue": "Il raggio del senso, misurato a partire dal personaggio.",
+        "armorClass": "La classe armatura (CA) indica quanto è difficile colpire il personaggio. Un attacco colpisce quando il tiro eguaglia o supera la CA.",
+        "initiative": "Il bonus aggiunto al tiro di iniziativa, che stabilisce l'ordine dei turni in combattimento. Di solito il modificatore di Destrezza.",
+        "size": "La categoria di taglia (da Minuscola a Mastodontica). Determina lo spazio occupato in combattimento e alcune regole sulla lotta.",
+        "speedWalk": "La distanza che il personaggio può percorrere a piedi nel suo turno.",
+        "speedClimb": "Velocità di scalata. In sua assenza, scalare costa il doppio del movimento.",
+        "speedSwim": "Velocità di nuoto. In sua assenza, nuotare costa il doppio del movimento.",
+        "speedFly": "Velocità di volo, per personaggi o creature in grado di volare.",
+        "speedBurrow": "La velocità con cui la creatura scava nel terreno per muoversi.",
+        "currentHitPoints": "Punti ferita rimanenti. A 0 il personaggio cade privo di sensi e inizia a effettuare tiri salvezza contro morte.",
+        "maxHitPoints": "Punti ferita del personaggio in piena salute. Aumentano a ogni livello.",
+        "tempHitPoints": "Punti ferita temporanei, persi per primi quando il personaggio subisce danni. Non si sommano.",
+        "hitDice": "Il dado vita della classe (da d6 a d12). Si tira durante un riposo breve per recuperare punti ferita.",
+        "hitDiceRemaining": "I dadi vita ancora disponibili per un riposo breve. Un riposo lungo ne ripristina una parte.",
+        "npcHitDiceCount": "Il numero di dadi vita tirati per calcolare i punti ferita della creatura.",
+        "npcHitDiceBonus": "Il bonus fisso aggiunto al totale dei dadi vita, di solito dalla Costituzione.",
+        "abilityName": "Il nome della capacità o del tratto, come apparirà nella scheda.",
+        "abilityDescription": "Cosa fa la capacità: effetti, condizioni e limiti.",
+        "abilityHasCounter": "Spunta se la capacità ha utilizzi limitati, per tenere traccia di quelli rimanenti.",
+        "abilityCounterMax": "Il numero di utilizzi disponibili dopo un recupero completo.",
+        "abilityCounterCurrent": "Il numero di utilizzi ancora disponibili in questo momento.",
+        "abilityCounterReset": "Il riposo che ricarica la capacità: breve, lungo o entrambi.",
+        "actionName": "Il nome dell'attacco o dell'azione (spada lunga, soffio di fuoco…).",
+        "actionAttack": "Il bonus al tiro per colpire, o la CD che il bersaglio deve raggiungere per resistere.",
+        "actionRange": "La portata dell'azione: contatto, oppure una gittata normale seguita da una lunga.",
+        "actionDamage": "I dadi dei danni tirati quando l'azione colpisce, con il loro bonus fisso.",
+        "damageType": "Il tipo di danno (taglienti, fuoco, veleno…). Conta per le resistenze e le immunità del bersaglio.",
+        "actionDescription": "Dettagli dell'azione: effetti aggiuntivi, condizioni, tiri salvezza richiesti.",
+        "resistances": "Tipi di danno dimezzati contro questo personaggio.",
+        "vulnerabilities": "Tipi di danno raddoppiati contro questo personaggio.",
+        "immunities": "Tipi di danno che non hanno alcun effetto su questo personaggio.",
+        "spellcastingClass": "La classe che conferisce questi incantesimi. Ogni classe da incantatore ha la propria lista.",
+        "spellcastingAbility": "La caratteristica usata per lanciare incantesimi (Intelligenza, Saggezza o Carisma, a seconda della classe).",
+        "spellSaveDc": "La classe difficoltà (CD) che un bersaglio deve raggiungere per resistere agli incantesimi: 8 + bonus di competenza + modificatore della caratteristica da incantatore.",
+        "spellcastingAttackBonus": "Il bonus aggiunto agli attacchi con incantesimo: bonus di competenza + modificatore della caratteristica da incantatore.",
+        "innateByUses": "Per una creatura che lancia i propri incantesimi un certo numero di volte al giorno invece di usare slot incantesimo.",
+        "spellSlots": "Gli slot incantesimo sono l'energia magica disponibile: lanciare un incantesimo di livello 1 o superiore consuma uno slot di quel livello o superiore. Un riposo lungo li ricarica.",
+        "spellName": "Il nome dell'incantesimo, come apparirà nell'elenco.",
+        "spellLevel": "Il livello dell'incantesimo, da 0 (trucchetto, lanciabile senza limiti) a 9.",
+        "spellSchool": "La scuola di magia dell'incantesimo (invocazione, illusione…). Alcuni privilegi potenziano una data scuola.",
+        "spellEffectType": "Lo scopo principale dell'incantesimo: attacco, cura o utilità. Determina i campi degli effetti proposti.",
+        "spellUsesPerDay": "Quante volte al giorno la creatura può lanciare questo incantesimo.",
+        "spellUsed": "Gli utilizzi già spesi oggi.",
+        "spellCastingTime": "Il tempo necessario per lanciare l'incantesimo: 1 azione, 1 azione bonus, 1 reazione, 1 minuto…",
+        "spellRange": "La distanza massima raggiunta dall'incantesimo: incantatore, contatto o una distanza.",
+        "spellDuration": "Quanto dura l'effetto. «Concentrazione» significa che l'incantesimo termina se l'incantatore perde la concentrazione.",
+        "spellComponents": "Cosa richiede il lancio: V (verbale), S (somatica), M (materiale).",
+        "spellAttackBonus": "Il bonus di attacco usato quando l'incantesimo richiede un tiro per colpire.",
+        "spellDamage": "I dadi dei danni dell'incantesimo e il loro tipo.",
+        "spellHealing": "I dadi di cura dell'incantesimo, aggiunti ai punti ferita del bersaglio.",
+        "spellDescription": "Il testo completo dell'incantesimo: effetti, bersagli, tiri salvezza ed effetti ai livelli superiori.",
+        "coins": "Il denaro del personaggio: monete di rame (mr), d'argento (ma), di electrum (me), d'oro (mo) e di platino (mp). 1 mo = 10 ma = 100 mr.",
+        "equipment": "Equipaggiamento indossato o trasportato: armi, armature, strumenti, dotazioni d'avventura.",
+        "treasure": "Oggetti di valore diversi dalle monete: gemme, oggetti d'arte, oggetti magici.",
+        "age": "L'età del personaggio, in anni.",
+        "height": "L'altezza del personaggio.",
+        "weight": "Il peso del personaggio.",
+        "eyes": "Il colore o l'aspetto degli occhi.",
+        "skin": "Il colore o l'aspetto della pelle.",
+        "hair": "Il colore, la lunghezza o l'acconciatura dei capelli.",
+        "appearanceDescription": "Una descrizione libera dell'aspetto: abbigliamento, segni particolari, portamento.",
+        "personalityTraits": "Abitudini e modi di fare che rendono il personaggio riconoscibile al tavolo.",
+        "ideals": "I principi in cui il personaggio crede e che guidano le sue scelte.",
+        "bonds": "Le persone, i luoghi o gli oggetti a cui il personaggio tiene.",
+        "flaws": "Le debolezze del personaggio, che altri possono sfruttare.",
+        "alliesAndOrgs": "Alleati, gilde e organizzazioni legati al personaggio.",
+        "backstory": "Il passato del personaggio: da dove viene e perché è partito all'avventura.",
+        "npcPassivePerception": "La percezione passiva misura ciò che la creatura nota senza cercare attivamente: 10 + il suo modificatore di Percezione.",
+        "abilityStrength": "La Forza misura la potenza fisica. Si usa per attacchi e danni con armi da mischia, Atletica e capacità di trasporto.",
+        "abilityDexterity": "La Destrezza misura agilità e riflessi. Conta per classe armatura, iniziativa, armi a distanza o accurate, Acrobazia, Furtività e Rapidità di Mano.",
+        "abilityConstitution": "La Costituzione misura resistenza e salute. Il suo modificatore si aggiunge ai punti ferita ottenuti a ogni livello e aiuta a mantenere la concentrazione su un incantesimo.",
+        "abilityIntelligence": "L'Intelligenza misura memoria e ragionamento. Si usa per Arcano, Storia, Indagare, Natura e Religione, e per gli incantesimi da mago.",
+        "abilityWisdom": "La Saggezza misura intuito e attenzione. Si usa per Percezione, Intuizione, Medicina, Sopravvivenza e Addestrare Animali, e per gli incantesimi da chierico e druido.",
+        "abilityCharisma": "Il Carisma misura presenza e forza della personalità. Si usa per Persuasione, Inganno, Intimidire e Intrattenere, e per gli incantesimi da bardo, stregone e warlock.",
+        "skillAcrobatics": "Acrobazia (Destrezza): mantenere l'equilibrio, fare capriole, atterrare in piedi o liberarsi da una presa.",
+        "skillArcana": "Arcano (Intelligenza): riconoscere magia, incantesimi, oggetti magici, simboli esoterici e altri piani.",
+        "skillAthletics": "Atletica (Forza): scalare, saltare, nuotare, spingere o afferrare un avversario.",
+        "skillStealth": "Furtività (Destrezza): nascondersi, muoversi in silenzio e passare inosservati.",
+        "skillAnimalHandling": "Addestrare Animali (Saggezza): calmare un animale, capirne le intenzioni o guidare una cavalcatura in una manovra difficile.",
+        "skillSleightHand": "Rapidità di Mano (Destrezza): borseggiare, fare giochi di prestigio, nascondere un piccolo oggetto addosso.",
+        "skillHistory": "Storia (Intelligenza): ricordare eventi passati, regni, guerre e personaggi famosi.",
+        "skillIntimidation": "Intimidire (Carisma): impressionare o minacciare qualcuno per farlo cedere.",
+        "skillInsight": "Intuizione (Saggezza): cogliere le vere intenzioni di qualcuno, scoprire una bugia o un'emozione nascosta.",
+        "skillInvestigation": "Indagare (Intelligenza): cercare indizi, dedurre, trovare un meccanismo nascosto o il punto debole di un oggetto.",
+        "skillMedicine": "Medicina (Saggezza): stabilizzare un compagno morente o riconoscere una malattia.",
+        "skillNature": "Natura (Intelligenza): conoscere terreni, piante, animali e clima.",
+        "skillPerception": "Percezione (Saggezza): vedere, sentire o fiutare qualcosa; determina anche la percezione passiva.",
+        "skillPersuasion": "Persuasione (Carisma): convincere con tatto, negoziare o ottenere un favore in buona fede.",
+        "skillReligion": "Religione (Intelligenza): conoscere divinità, riti, preghiere e ordini religiosi.",
+        "skillPerformance": "Intrattenere (Carisma): divertire un pubblico con musica, danza, recitazione o racconti.",
+        "skillSurvival": "Sopravvivenza (Saggezza): seguire tracce, cacciare, orientarsi ed evitare i pericoli naturali.",
+        "skillDeception": "Inganno (Carisma): mentire in modo convincente, travestirsi o creare un diversivo.",
+        "speeds": "Le distanze che il personaggio può percorrere nel suo turno per ogni tipo di movimento: camminare, scalare, nuotare, volare, scavare.",
+        "hitPoints": "La barra mostra i punti ferita attuali rispetto al massimo e gli eventuali punti ferita temporanei. A 0 il personaggio cade privo di sensi.",
+        "npcHitPointsRoll": "La formula di dadi dei punti ferita della creatura: numero di dadi vita, tipo di dado e bonus fisso.",
+        "senses": "I sensi speciali del personaggio (scurovisione, percezione tellurica…) e il loro raggio.",
+        "deathSaves": "A 0 punti ferita il personaggio tira un d20 a ogni turno: 10 o più è un successo, meno è un fallimento. Tre successi lo stabilizzano, tre fallimenti lo uccidono.",
+        "actionsList": "Gli attacchi e le azioni che il personaggio può compiere nel suo turno. Espandi una riga per vederne bonus, danni e gittata.",
+        "legendaryActions": "Azioni che una creatura leggendaria può compiere alla fine del turno di un altro combattente, con un numero limitato di utilizzi per round.",
+        "lairActions": "Effetti che la tana della creatura attiva a iniziativa 20 mentre la creatura vi si trova.",
+        "abilitiesAndTraits": "Le capacità e i tratti speciali del personaggio: talenti, privilegi di classe o tratti razziali, con gli utilizzi rimanenti.",
+        "spells": "Incantesimi conosciuti o preparati, raggruppati per livello. Espandi un incantesimo per vederne effetti, gittata e durata. Le etichette «slot» mostrano gli slot rimasti per ogni livello.",
+        "preparedSpells": "Il numero di incantesimi preparati rispetto al massimo consentito. Alcune classi scelgono ogni giorno quali incantesimi possono lanciare."
+      }
+    }
+  },
+  "classes": {
+    "Artificer": "Artefice",
+    "Barbarian": "Barbaro",
+    "Bard": "Bardo",
+    "Cleric": "Chierico",
+    "Druid": "Druido",
+    "Fighter": "Guerriero",
+    "Monk": "Monaco",
+    "Paladin": "Paladino",
+    "Ranger": "Ranger",
+    "Rogue": "Ladro",
+    "Sorcerer": "Stregone",
+    "Warlock": "Warlock",
+    "Wizard": "Mago"
+  },
+  "alignments": {
+    "Lawful Good": "Legale Buono",
+    "Neutral Good": "Neutrale Buono",
+    "Chaotic Good": "Caotico Buono",
+    "Lawful Neutral": "Legale Neutrale",
+    "True Neutral": "Neutrale",
+    "Chaotic Neutral": "Caotico Neutrale",
+    "Lawful Evil": "Legale Malvagio",
+    "Neutral Evil": "Neutrale Malvagio",
+    "Chaotic Evil": "Caotico Malvagio",
+    "Unaligned": "Senza allineamento",
+    "Any Good Alignment": "Qualsiasi allineamento buono",
+    "Any Evil Alignment": "Qualsiasi allineamento malvagio",
+    "Any Lawful Alignment": "Qualsiasi allineamento legale",
+    "Any Chaotic Alignment": "Qualsiasi allineamento caotico"
+  },
+  "sessionPage": {
+    "campaignFallback": "Campagna",
+    "mainAriaLabel": "Sessione - {label}",
+    "players": {
+      "ariaLabel": "Elenco dei giocatori",
+      "player": "Giocatore",
+      "gameMaster": "Game Master",
+      "leaveButton": "Lascia la sessione",
+      "wheels": {
+        "heading": "Wheels della sessione",
+        "sessionProgress": "{total} / {max} wheels depositati",
+        "progressAria": "Avanzamento dei wheels della sessione: {total} di {max}",
+        "balanceSummary": "Saldo: {balance} wheels · Hai depositato: {deposited}",
+        "depositBalanceShort": "Depositati {deposited} · Saldo {remaining}",
+        "depositBalanceAria": "{deposited} wheels depositati, {remaining} wheels rimanenti",
+        "waitingForGm": "Tutti i wheels sono depositati: in attesa che il Game Master avvii la sessione.",
+        "adjustMineAria": "Modifica i tuoi wheels depositati, attualmente {count}",
+        "removeOneAria": "Ritira un wheel",
+        "addOneAria": "Deposita un wheel",
+        "depositRemaining": "Deposita i restanti ({count})",
+        "bulkMenuAria": "Deposita o ritira più wheels",
+        "bulkMenuLabel": "Altre opzioni",
+        "bulkAmountLabel": "Numero di wheels",
+        "bulkAddPreview": "Deposito di {amount} wheel(s): saldo stimato dopo: {balanceAfter}",
+        "bulkAddButton": "Aggiungi",
+        "bulkRemoveButton": "Rimuovi",
+        "removeAllButton": "Ritira tutti ({count})",
+        "removeAllConfirmTitle": "Ritirare tutti i tuoi wheels?",
+        "removeAllConfirmDescription": "Stai per ritirare {count} wheel(s) da questa sessione. Il tuo saldo verrà addebitato solo all'avvio della sessione.",
+        "removeAllConfirmButton": "Ritira tutti",
+        "launchButton": "Avvia la sessione",
+        "launchAria": "Avvia la sessione (tutti i wheels sono stati depositati)",
+        "participantDepositsAria": "{count, plural, one {# wheel depositato} other {# wheels depositati}}"
+      },
+      "noCharacter": "Nessun personaggio",
+      "selectCharacterPlaceholder": "Cambia personaggio",
+      "companionCount": "{count, plural, one {# compagno} other {# compagni}}",
+      "companionCountShort": "+{count}",
+      "loadingCharacters": "Caricamento..."
+    },
+    "sessionCode": {
+      "heading": "Codice della sessione",
+      "ariaLabel": "Codice della sessione: {code}",
+      "copyButton": "Copia codice",
+      "copySuccess": "Copiato!",
+      "copyAriaLabel": "Copia il codice della sessione negli appunti",
+      "copyLinkAriaLabel": "Copia il link della sessione negli appunti",
+      "copyLink": "Copia link",
+      "qrCodeHeading": "Scansiona per unirti",
+      "qrCodeAriaLabel": "Codice QR per unirsi alla sessione",
+      "inviteToggleExpand": "Codice QR e link",
+      "inviteToggleCollapse": "Nascondi codice QR e link"
+    },
+    "toast": {
+      "sessionNotFound": "Sessione non trovata",
+      "connectionSuccess": "Connessione riuscita",
+      "participantsError": "Impossibile recuperare i partecipanti",
+      "leaveSuccess": "Hai lasciato la sessione",
+      "leaveError": "Impossibile lasciare la sessione",
+      "characterChanged": "Personaggio cambiato correttamente",
+      "characterChangeError": "Impossibile cambiare personaggio",
+      "sessionLaunched": "La sessione è stata avviata!",
+      "sessionLaunchError": "Impossibile avviare la sessione",
+      "insufficientWheelBalance": "Saldo di wheels insufficiente per depositare questo wheel.",
+      "wheelLimitReached": "Tutti i posti wheel di questa sessione sono già occupati.",
+      "wheelBalanceCheckError": "Impossibile verificare il tuo saldo (configurazione tra servizi). Controlla INTERNAL_SERVICE_SECRET tra session e adventure.",
+      "addWheelSocketError": "Connessione alla sessione non disponibile. Riprova tra qualche secondo.",
+      "addWheelError": "Impossibile aggiungere il wheel alla sessione.",
+      "removeWheelError": "Impossibile ritirare il wheel dalla sessione.",
+      "wheelsPartialDeposit": "È stato possibile depositare solo {added} wheel(s) (quota o saldo).",
+      "wheelDebitError": "La sessione è iniziata, ma l'addebito dei tuoi wheels non è riuscito. Contatta l'assistenza se il saldo sembra errato.",
+      "copySuccess": "Codice copiato negli appunti",
+      "copyError": "Impossibile copiare il codice",
+      "copyNotSupported": "La copia non è supportata da questo browser",
+      "participantLeftViewingCharacter": "Il giocatore di questo personaggio ha lasciato la sessione.",
+      "participantLeftSession": "{username} ha lasciato la sessione.",
+      "participantDisconnected": "{username} si è disconnesso dalla sessione.",
+      "sheetEditedByGm": "Il Game Master ha aggiornato la tua scheda personaggio.",
+      "sessionClosedBySelf": "La sessione è stata chiusa correttamente."
+    },
+    "title": "Sessione",
+    "sessionEnded": {
+      "title": "Sessione terminata",
+      "description": {
+        "closed": "Il Game Master ha terminato la sessione. Grazie per aver giocato!",
+        "expired": "La sessione è scaduta perché è stato raggiunto il limite di tempo. Grazie per aver giocato!"
+      },
+      "confirm": "Torna alla home"
+    },
+    "sessionExit": {
+      "groupAria": "Azioni di fine sessione",
+      "moreAria": "Altre azioni di fine sessione"
+    },
+    "sessionLeave": {
+      "title": "Lasciare la sessione?",
+      "descriptionPlayer": "Verrai disconnesso dalla sessione e dovrai unirti di nuovo per continuare a giocare. Il tuo personaggio verrà rimosso dai gruppi della campagna.",
+      "descriptionGm": "Verrai disconnesso dalla sessione e dovrai unirti di nuovo per continuare a giocare. La sessione non terminerà per gli altri partecipanti.",
+      "confirm": "Lascia la sessione"
+    },
+    "sessionCancel": {
+      "title": "Termina sessione",
+      "description": "Stai per terminare la sessione. Tutti i partecipanti verranno disconnessi e dovranno unirsi a una nuova sessione per continuare a giocare insieme.",
+      "confirm": "Termina sessione"
+    }
+  },
+  "header": {
+    "sidebarOpenAriaLabel": "Apri menu",
+    "sidebarCloseAriaLabel": "Chiudi menu",
+    "logoAriaLabelHome": "Torna alla home",
+    "logoAriaLabelInSession": "Apri la lobby della sessione",
+    "logoAriaLabelInSessionPreparing": "Apri la lobby della sessione (sessione in preparazione)",
+    "logoAriaLabelInSessionWarning": "Apri la lobby della sessione, meno di 30 minuti rimanenti",
+    "logoAriaLabelInSessionCritical": "Apri la lobby della sessione, meno di 5 minuti rimanenti",
+    "communityLibraryTooltip": "Apri la libreria della community",
+    "communityLibraryAriaLabel": "Apri la libreria della community"
+  },
+  "sessionCommunityLibrary": {
+    "title": "Libreria della community",
+    "tabsAriaLabel": "Tipo di contenuto da sfogliare",
+    "tabSpells": "Incantesimi",
+    "tabMonsters": "PNG",
+    "tabPlayers": "PG"
+  },
+  "sessionTime": {
+    "tooltip": "È in corso una sessione. È valida per 8 ore. Si chiuderà automaticamente allo scadere di questo periodo o dopo 5 minuti se tutti i partecipanti l'hanno lasciata.",
+    "tooltipPreparing": "Sessione in preparazione, in attesa che il GM la avvii.",
+    "tooltipWarning": "Meno di 30 minuti rimanenti.",
+    "tooltipCritical": "Meno di 5 minuti rimanenti.",
+    "remainingAriaLabel": "Tempo di sessione rimanente: {time}",
+    "remainingAriaLabelWarning": "Tempo di sessione rimanente, meno di 30 minuti: {time}",
+    "remainingAriaLabelCritical": "Tempo di sessione rimanente, meno di 5 minuti: {time}",
+    "warningToast": "Mancano 30 minuti alla fine della sessione."
+  },
+  "releaseNotes": {
+    "title": "Novità",
+    "close": "Chiudi",
+    "versionLabel": "v{version}",
+    "versionSelectAriaLabel": "Vai a una versione precedente",
+    "versionsNavLabel": "Versioni",
+    "latest": "Attuale"
+  },
+  "playerSpaceFallback": {
+    "title": "La tua area giocatore è vuota",
+    "description": "Non hai ancora un personaggio giocante. Creane uno per giocare e unirti alle sessioni.",
+    "createCharacter": "Crea un personaggio",
+    "campaigns": "Oppure trova le tue campagne nella barra laterale."
+  },
+  "campaignFallback": {
+    "title": "Nessun personaggio in questa campagna",
+    "description": "Questa campagna non ha ancora personaggi. Crea un gruppo, poi aggiungivi i tuoi personaggi.",
+    "createGroup": "Crea un gruppo",
+    "createCharacter": "Crea un personaggio"
+  },
+  "AccountGate": {
+    "stepIndicator": "Passaggio {current} di {total}",
+    "logout": "Esci",
+    "name": {
+      "title": "Account irregolare",
+      "description": "Le regole per nome e cognome sono cambiate: ora sono ammessi solo lettere, spazi, apostrofi e trattini. Correggi le informazioni qui sotto per rientrare nel tuo account.",
+      "submit": "Salva e continua",
+      "saving": "Salvataggio…"
+    },
+    "email": {
+      "title": "Verifica il tuo indirizzo e-mail",
+      "description": "La verifica dell'e-mail è obbligatoria per ogni account Chariot: protegge il tuo account e ci permette di contattarti. Finché l'indirizzo non è verificato, l'accesso a Chariot resta bloccato.",
+      "address": "Indirizzo da verificare",
+      "editAddress": "Modifica l'indirizzo e-mail",
+      "sentTo": "E-mail di verifica inviata a",
+      "send": "Inviami l'e-mail di verifica",
+      "sendIn": "Inviami l'e-mail di verifica ({seconds} s)",
+      "resend": "Invia di nuovo l'e-mail",
+      "resendIn": "Invia di nuovo l'e-mail ({seconds} s)",
+      "sending": "Invio…",
+      "saveAddress": "Salva e invia",
+      "cancelChange": "Annulla",
+      "feedback": {
+        "sent": "E-mail inviata a {email}. Apri il link che contiene, poi torna qui. Controlla anche la cartella spam.",
+        "cooldown": "Un'e-mail è appena stata inviata. Attendi prima di richiederne un'altra.",
+        "failed": "Impossibile inviare l'e-mail. Riprova tra poco."
+      },
+      "toast": {
+        "validated": "Indirizzo e-mail verificato",
+        "changedAndValidated": "Indirizzo e-mail modificato e verificato"
+      }
+    }
+  },
+  "characterBuilder": {
+    "warning": "Avviso",
+    "title": "Procedura guidata di creazione",
+    "rulesetName": "Regole: {name}",
+    "loading": "Caricamento delle regole di creazione…",
+    "loadError": "Impossibile caricare le regole di creazione.",
+    "retry": "Riprova",
+    "empty": "Nessuna regola di creazione è ancora stata pubblicata.",
+    "emptyHint": "Puoi creare il tuo personaggio con il modulo.",
+    "openForm": "Apri il modulo",
+    "chooseRuleset": "Scegli le regole di creazione",
+    "chooseRulesetDescription": "Sono disponibili più edizioni.",
+    "breadcrumbLabel": "Passaggi della creazione",
+    "stepOf": "Passaggio {current} di {total}",
+    "showSteps": "Mostra passaggi",
+    "hideSteps": "Nascondi passaggi",
+    "stepState": {
+      "current": "attuale",
+      "complete": "completato",
+      "error": "da correggere",
+      "unvisited": "da fare"
+    },
+    "previous": "Precedente",
+    "next": "Avanti",
+    "continue": "Continua alla scheda",
+    "cancel": "Annulla",
+    "methodTitle": "Metodo di assegnazione",
+    "methodIntro": "Tre modi per stabilire i tuoi punteggi base: scegline uno.",
+    "pointsGauge": "{spent, number} / {budget, number} punti spesi · {remaining, number} rimasti",
+    "nextPointCost": "+1: {cost, plural, =0 {gratis} one {# pt} other {# pt}}",
+    "scoreAtMax": "massimo",
+    "scoreCost": "costo {cost, plural, =0 {0} one {# pt} other {# pt}}",
+    "decreaseScore": "Diminuisci {ability}",
+    "increaseScore": "Aumenta {ability}",
+    "arrayValues": "Valori da assegnare",
+    "arrayValueFree": "libero",
+    "alreadyAcquired": "Già acquisito: {sources}",
+    "summaryArrow": "diventa",
+    "masteryLevel": "Livello di padronanza {level}",
+    "notMastered": "non padroneggiato",
+    "overview": {
+      "features": "Privilegi e tratti",
+      "level": "Livello {level}",
+      "via": "tramite {name}",
+      "empty": "Scegli prima un'opzione nella pagina precedente."
+    },
+    "levelGains": {
+      "newEntry": "Nuova classe: {name}",
+      "empty": "Nessuna novità a questo livello, a parte i punti ferita."
+    },
+    "cancelConfirm": {
+      "title": "Abbandonare la creazione?",
+      "description": "Le scelte fatte finora andranno perse.",
+      "confirm": "Abbandona",
+      "keep": "Continua a creare"
+    },
+    "blockingTitle": "Pagine da correggere prima di continuare",
+    "pagesAdded": "{count, plural, one {# pagina aggiunta} other {# pagine aggiunte}}",
+    "pagesRemoved": "{count, plural, one {# pagina rimossa} other {# pagine rimosse}}",
+    "answerDropped": "Una scelta non è più valida e non viene più applicata.",
+    "issue": {
+      "required": "Questa scelta è obbligatoria.",
+      "validation-failed": "Le regole non consentono questo valore.",
+      "unknown-entry": "Questa scelta non esiste nelle regole.",
+      "answer-dropped": "Questa scelta non è più disponibile dopo una modifica precedente.",
+      "invalid-value": "Valore non valido.",
+      "expression-error": "Impossibile calcolare una regola di questa pagina.",
+      "unstable-state": "Le regole di questa pagina si contraddicono.",
+      "invalid-repeat": "Impossibile calcolare le pagine di questo passaggio.",
+      "count-not-reached": "Meno scelte di quelle suggerite.",
+      "count-exceeded": "Più scelte di quelle suggerite.",
+      "allocation-incomplete": "Inserisci un valore per ogni caratteristica.",
+      "allocation-method": "Scegli un metodo.",
+      "point-buy-budget": "Hai superato i punti a disposizione.",
+      "point-buy-range": "Un valore è fuori dai limiti dell'acquisto a punti.",
+      "standard-array-mismatch": "Usa ogni valore della serie standard una sola volta.",
+      "roll-range": "Un risultato dei dadi è fuori dai valori possibili.",
+      "countMissing": "Ancora {missing, number} da scegliere ({expected, number} in tutto).",
+      "countExtra": "{extra, number} di troppo (massimo {expected, number})."
+    },
+    "counter": "{count, number} / {expected, number}",
+    "counterLabel": "{count, number} di {expected, number} scelte suggerite",
+    "resetChoice": "Reimposta",
+    "resetChoiceAriaLabel": "Reimposta: {title}",
+    "grantFrom": "tramite {owner}",
+    "noOption": "Nessuna opzione disponibile.",
+    "searchPlaceholder": "Cerca…",
+    "selectPlaceholder": "Scegli…",
+    "emptySearch": "Nessun risultato.",
+    "details": "Dettagli",
+    "suggested": "Suggerimento: {value}",
+    "resetSuggestion": "Ripristina il suggerimento",
+    "suggestions": "Suggerimenti",
+    "methodLabel": "Metodo",
+    "method": {
+      "pointBuy": "Acquisto a punti",
+      "standardArray": "Serie standard",
+      "roll": "Tiro di dadi"
+    },
+    "pointsRemaining": "Punti rimasti: {points, number}",
+    "rollHelp": "Tira {dice} con i tuoi dadi e inserisci ogni totale: Chariot non tira mai i dadi.",
+    "rollHelpDrop": "Tira {dice} con i tuoi dadi, scarta {drop, plural, one {il dado più basso} other {i # dadi più bassi}} e inserisci ogni totale: Chariot non tira mai i dadi.",
+    "summary": {
+      "hitPoints": "Punti ferita",
+      "armorClass": "Classe armatura",
+      "proficiencyBonus": "Bonus di competenza",
+      "modify": "Modifica",
+      "modifyPage": "Modifica: {page}",
+      "noAnswer": "Nessuna scelta in questa pagina.",
+      "sheet": "Statistiche del personaggio"
+    },
+    "spells": {
+      "searchCodex": "Libreria della community",
+      "addManually": "Aggiungi manualmente",
+      "empty": "Nessun incantesimo scelto.",
+      "remove": "Rimuovi {name}",
+      "edit": "Modifica {name}",
+      "sourceCodex": "Libreria della community",
+      "sourceManual": "Manuale",
+      "cantrip": "Trucchetto",
+      "level": "Livello {level, number}",
+      "levelRange": "Livelli da {min, number} a {max, number}",
+      "outOfRange": "Questo incantesimo è fuori dai livelli previsti per questa scelta.",
+      "manualTitle": "Aggiungi un incantesimo",
+      "manualEditTitle": "Modifica l'incantesimo",
+      "save": "Aggiungi",
+      "cancel": "Annulla",
+      "codexUnavailableManual": "Puoi aggiungere i tuoi incantesimi manualmente."
+    },
+    "required": "obbligatorio",
+    "suggestedChoice": "scelta suggerita",
+    "baseOf": "{ability} base",
+    "abilityColumn": "Caratteristica",
+    "abilityColumnShort": "Caratt.",
+    "baseColumn": "Base",
+    "bonusColumn": "Bonus razziale",
+    "totalColumn": "Totale",
+    "modifierColumn": "Modificatore",
+    "modifierColumnShort": "Mod.",
+    "methodHelp": {
+      "pointBuy": "Hai {budget, number} punti da spendere: ogni caratteristica va da {min, number} a {max, number}, i valori più alti costano di più.",
+      "standardArray": "Assegna ciascuno di questi valori una volta: {values}.",
+      "choose": "Scegli come determinare i punteggi base delle caratteristiche.",
+      "pointBuyCosts": "Costo di ogni valore: {costs}."
+    },
+    "chooseCount": "scegline {count, number}",
+    "pointCostOption": "{score, number} ({cost, plural, =0 {gratis} one {# pt} other {# pt}})",
+    "pointCostPair": "{score, number} = {cost, number}",
+    "photo": {
+      "choose": "Scegli una foto",
+      "change": "Cambia la foto",
+      "remove": "Rimuovi la foto",
+      "preview": "Foto del personaggio",
+      "none": "Nessuna foto",
+      "guestDisabled": "Accedi per aggiungere una foto al tuo personaggio."
+    },
+    "levelUp": {
+      "title": "Livello {level}",
+      "saveDraft": "Salva la bozza",
+      "apply": "Conferma il livello {level}",
+      "saveError": "Impossibile salvare la bozza. Riprova.",
+      "backToSheet": "Torna alla scheda",
+      "unavailable": {
+        "max-level": "Questo personaggio ha raggiunto il livello massimo.",
+        "no-ruleset": "Le regole con cui è stato creato questo personaggio non sono più pubblicate.",
+        "no-import": "Queste regole non possono ricostruire una scheda creata senza la procedura guidata.",
+        "unmatched": "«{value}» non esiste nelle regole di creazione: il passaggio di livello guidato non è possibile. Modifica la scheda a mano."
+      },
+      "cancelConfirm": {
+        "title": "Annullare le modifiche?",
+        "description": "Le scelte fatte dall'apertura andranno perse. La bozza già salvata viene conservata.",
+        "confirm": "Scarta",
+        "keep": "Continua"
+      },
+      "confirm": {
+        "title": "Confermare il livello {level}?",
+        "description": "I benefici del livello {level} verranno applicati alla scheda. L'operazione è irreversibile.",
+        "confirm": "Conferma",
+        "cancel": "Annulla"
+      },
+      "applied": "{name} raggiunge il livello {level}",
+      "uncertain": {
+        "text": "Questo personaggio è stato creato senza la procedura guidata o modificato con dati che Chariot non gestisce: alcuni valori del nuovo livello potrebbero essere incerti. Controlla la scheda dopo la conferma.",
+        "ignoredTitle": "Non riconosciuto dalle regole, ignorato:",
+        "ignoredItem": "{kind, select, race {Razza} subrace {Sottorazza} class {Classe} subclass {Sottoclasse} background {Background} other {Altro}}: {value}"
+      }
+    },
+    "guest": {
+      "download": "Scarica in PDF",
+      "downloadShort": "PDF",
+      "signIn": "Salva il mio personaggio",
+      "savedOnlineNotice": "La tua scheda verrà salvata online: il codice QR del PDF vi rimanda, così puoi ritrovarla, scaricarla di nuovo o salvarla in un account.",
+      "savedOnline": "Scheda salvata online.",
+      "viewOnline": "Vedi la mia scheda online"
+    }
+  },
+  "guest": {
+    "logoAlt": "Chariot",
+    "signIn": "Accedi"
+  },
+  "guestCharacter": {
+    "loading": "Caricamento della scheda…",
+    "loadError": "Impossibile caricare la scheda.",
+    "retry": "Riprova",
+    "untitled": "Personaggio senza nome",
+    "notSaved": "Questa scheda non è salvata in nessun account. Accedi per modificarla o salvarla tra i tuoi personaggi.",
+    "notSavedSignedIn": "Questa scheda non è salvata in nessun account. Modificandola o salvandola, viene aggiunta ai tuoi personaggi.",
+    "noPhoto": "Nessuna foto",
+    "editWithBuilder": "Modifica con la procedura guidata",
+    "download": "Scarica in PDF",
+    "saveToAccount": "Salva tra i miei personaggi",
+    "signIn": "Salva il mio personaggio",
+    "backHome": "Torna alla home",
+    "notFound": {
+      "title": "Scheda non trovata",
+      "description": "Questo link non corrisponde a nessuna scheda."
+    },
+    "deleted": {
+      "title": "Questa scheda non esiste più",
+      "description": "Il personaggio salvato da questa scheda è stato eliminato."
+    },
+    "save": {
+      "alreadySaved": "Questa scheda è già stata salvata in un account.",
+      "notFound": "Questa scheda non esiste più.",
+      "error": "Impossibile salvare il personaggio. Riprova."
+    }
+  },
+  "public": {
+    "header": {
+      "registration": "Registrazione",
+      "connection": "Accedi",
+      "home": "Home",
+      "packs": "Prezzi",
+      "howWorks": "Modello",
+      "faq": "FAQ",
+      "features": "Funzionalità di Chariot",
+      "showcase": "Presentazione",
+      "myAccount": "Il mio account",
+      "logout": "Esci",
+      "languageSwitcher": "Cambia lingua",
+      "openApp": "Apri Chariot",
+      "builder": "Crea una scheda",
+      "openMenu": "Apri il menu",
+      "menu": "Menu"
+    },
+    "hero": {
+      "title": "Dimentica le complicazioni e concentrati sull'immersione",
+      "subtitle": "Il tuo strumento per vivere al meglio il gioco di ruolo da tavolo",
+      "packs": "I nostri pacchetti",
+      "registration": "Crea il mio account",
+      "seeApp": "Scopri di più",
+      "myAccount": "Il mio account",
+      "previewAlt": "Anteprima dell'app Chariot durante una sessione di gioco dal vivo",
+      "builderTitle": "Tutto per le tue partite di <accent>D&D 5e</accent>",
+      "builderSubtitle": "Schede personaggio, iniziativa e combattimento, sessioni dal vivo: un solo strumento per giocatori e GM.",
+      "builderCta": "Crea la mia scheda",
+      "accountCta": "Crea il mio account gratuito"
+    },
+    "credibility": {
+      "ariaLabel": "I punti di forza di Chariot",
+      "item1": "D&D 5e",
+      "item2": "Sessioni multigiocatore in tempo reale",
+      "item3": "Tracker di combattimento integrato",
+      "item4": "Libreria multilingue di incantesimi e mostri"
+    },
+    "personas": {
+      "title": "Un account, due aree",
+      "description": "Un solo account Chariot: passa dall'area Game Master all'area giocatore in base al tuo ruolo al tavolo.",
+      "tabsAria": "Scegli quale profilo confrontare",
+      "tabGm": "Game Master",
+      "tabPlayer": "Giocatore",
+      "withoutTitle": "Senza",
+      "withTitle": "Con",
+      "gm": {
+        "without": {
+          "item1": "Le statistiche dei tuoi PNG sono sparse tra segnalibri nei manuali, screenshot di Reddit e valori fatti in casa su foglietti volanti",
+          "item2": "Mandi messaggi più o meno discreti per avvisare un giocatore di un nuovo oggetto, o interrompi la narrazione per aiutare un principiante con la scheda",
+          "item3": "L'inizio di uno scontro spezza del tutto l'immersione al tavolo",
+          "item4": "Iniziativa, PF e condizioni sono difficili da seguire durante il combattimento",
+          "item5": "I tuoi giocatori non riescono a seguire il combattimento"
+        },
+        "with": {
+          "item1Title": "PNG organizzati per gruppi",
+          "item1Description": "crea e gestisci PNG ordinati per il tuo scenario",
+          "item2Title": "Gestione in tempo reale delle schede dei giocatori",
+          "item2Description": "gestisci PF, inventario e condizioni dei PG dalla tua area GM",
+          "item3Title": "Combattimento in due clic",
+          "item3Description": "avvia lo scontro senza spezzare il ritmo della narrazione",
+          "item4Title": "Tracker di combattimento dettagliato",
+          "item4Description": "iniziativa, PF e condizioni riuniti in un'interfaccia fluida per il GM",
+          "item5Title": "Visibilità configurabile per i giocatori",
+          "item5Description": "controlla tutto ciò che i giocatori vedono durante il combattimento"
+        }
+      },
+      "player": {
+        "without": {
+          "item1": "Schede cartacee o PDF aggiornate a mano",
+          "item2": "Incantesimi e capacità tenuti a mente o su carta",
+          "item3": "Nessun supporto visivo per capire l'ordine dei turni in combattimento",
+          "item4": "Interazione difficile tra il GM e la tua scheda"
+        },
+        "with": {
+          "item1Title": "Schede digitali dedicate",
+          "item1Description": "crea e gestisci i tuoi personaggi da un'area giocatore",
+          "item2Title": "Incantesimi e capacità",
+          "item2Description": "gestione automatizzata dei tuoi incantesimi e delle tue capacità in gioco",
+          "item3Title": "Combattimento in tempo reale",
+          "item3Description": "segui iniziativa e turni in base a ciò che il GM ti permette di vedere",
+          "item4Title": "Scheda sincronizzata",
+          "item4Description": "il GM può aggiornare la tua scheda per ragioni di gioco o per aiutarti"
+        }
+      }
+    },
+    "packsSection": {
+      "title": "Prezzi",
+      "description": "Ogni pacchetto offre lo stesso Wheel, cambia solo la quantità. Compra ciò che ti serve, senza abbonamento.",
+      "freeWheelOffer": "1 Wheel gratuito all'iscrizione"
+    },
+    "finalCta": {
+      "title": "Prova Chariot adesso",
+      "description": "Concentrati sull'immersione: al resto pensiamo noi.",
+      "registration": "Crea il mio account",
+      "myAccount": "Il mio account",
+      "packs": "Vedi i pacchetti",
+      "builderTitle": "Il tuo <accent>prossimo personaggio</accent> ti aspetta",
+      "builderDescription": "Crea la tua scheda gratis, scaricala in PDF e ritrovala su Chariot quando vuoi.",
+      "builderCta": "Crea la mia scheda"
+    },
+    "packs": {
+      "custom": {
+        "name": "I nostri 3 pacchetti",
+        "title": "Quantità personalizzata",
+        "description": "Scegli esattamente quanti Wheels ti servono: nessun pacchetto obbligatorio.",
+        "fromPrice": "Da {price} € a giocatore per 8 ore",
+        "cta": "Quantità personalizzata"
+      },
+      "explorator": {
+        "name": "ESPLORATORE",
+        "description": "Sei alle prime armi con i giochi di ruolo o giochi ogni tanto? Prova Chariot al tuo tavolo, senza impegni a lungo termine."
+      },
+      "legendary": {
+        "name": "LEGGENDA",
+        "description": "Campagna lunga o gruppo attivo? Scegli la tranquillità di una scorta che ti permette di giocare una sessione dopo l'altra."
+      },
+      "aventurer": {
+        "name": "AVVENTURIERO",
+        "description": "Giochi regolarmente? Come la maggior parte dei nostri giocatori, scegli la quantità di Wheels pensata per quasi tutti i gruppi."
+      },
+      "cta": "Prendi questo pacchetto",
+      "recommended": "Consigliato",
+      "pricingFootnote": "Acquisto una tantum, senza abbonamento.",
+      "priceUnavailable": "Prezzo non disponibile",
+      "wheelsIncluded": "{count} Wheels",
+      "perPlayerPrice": "{price} € / giocatore · 8 ore",
+      "discountOffer": "{percent}% di sconto",
+      "loading": "Caricamento dei pacchetti...",
+      "loadError": "Impossibile caricare i pacchetti al momento."
+    },
+    "howWorks": {
+      "title": "Paga solo quando giochi",
+      "step1": {
+        "title": "Preparazione",
+        "description": "Prepara la sessione come Game Master e il tuo personaggio come giocatore.",
+        "badge": "Gratis",
+        "bullet1": "Gestisci più personaggi per i giocatori",
+        "bullet2": "Gestisci campagne, PNG e organizzazione in gruppi"
+      },
+      "step2": {
+        "title": "Invito e avvio",
+        "description": "Il Game Master invita i giocatori e avvia la sessione.",
+        "bullet1Before": "Avviare una sessione richiede 1",
+        "bullet1After": "per partecipante",
+        "bullet2Prefix": "",
+        "bullet2Suffix": " si possono acquistare dal tuo profilo o nel",
+        "packsLink": "Prezzi"
+      },
+      "step3": {
+        "title": "Gioca in modalità Sessione",
+        "description": "Accedi all'interattività e alle opzioni di sessione: contatore degli incantesimi, riposi e altro.",
+        "bullet1": "Il Game Master può terminare la sessione in qualsiasi momento.",
+        "bullet2": "Una sessione non può superare le 8 ore."
+      },
+      "wheelWord": "Wheel",
+      "wheelsWord": "Wheels"
+    },
+    "features": {
+      "title": "Tutto ciò che serve al tuo tavolo",
+      "description": "Creazione dei personaggi, schede, sessioni, combattimento e libreria della community in un solo posto, per giocatori e Game Master. L'account è gratuito. Le sessioni dal vivo usano Wheels, e il primo lo offriamo noi.",
+      "listLabel": "Funzionalità di Chariot",
+      "autoplayPause": "Metti in pausa la rotazione delle funzionalità",
+      "autoplayPlay": "Riprendi la rotazione delle funzionalità",
+      "builder": {
+        "title": "Creazione guidata del personaggio",
+        "points": [
+          {
+            "title": "Passo dopo passo",
+            "text": "Dalla razza all'equipaggiamento, ogni passaggio spiega cosa ti danno le tue scelte."
+          },
+          {
+            "title": "Regole applicate per te",
+            "text": "Modificatori, competenze e slot incantesimo calcolati secondo le regole di D&D 5e (2014)."
+          },
+          {
+            "title": "PDF con codice QR",
+            "text": "Una scheda di 3 pagine pronta da stampare, il cui codice QR apre la tua scheda online."
+          }
+        ],
+        "alt": "La creazione guidata del personaggio D&D 5e di Chariot, al passaggio delle scelte"
+      },
+      "characterSheet": {
+        "title": "Schede personaggio e blocchi statistiche",
+        "points": [
+          {
+            "title": "Tutta la tua scheda cartacea",
+            "text": "Organizzata in sezioni: generale, combattimento, magia, inventario e storia."
+          },
+          {
+            "title": "Azioni ordinate",
+            "text": "Azione, azione bonus e reazione, ognuna al suo posto."
+          },
+          {
+            "title": "Incantesimi a portata di clic",
+            "text": "Slot, preparazione e descrizione di ogni incantesimo."
+          }
+        ],
+        "alt": "Scheda personaggio di Chariot (sezione Generale) con caratteristiche e abilità"
+      },
+      "sessions": {
+        "title": "Sessioni dal vivo",
+        "points": [
+          {
+            "title": "Invito con un clic",
+            "text": "I tuoi giocatori si uniscono alla sessione con un link o un codice QR."
+          },
+          {
+            "title": "Tutto il tavolo aggiornato",
+            "text": "Schede, punti ferita e condizioni sincronizzati in tempo reale."
+          },
+          {
+            "title": "Su ogni schermo",
+            "text": "Su computer, tablet o telefono."
+          }
+        ],
+        "alt": "Lobby di una sessione dal vivo in Chariot, con codice della sessione, codice QR e giocatori connessi"
+      },
+      "combat": {
+        "title": "Combattimento e iniziativa",
+        "points": [
+          {
+            "title": "Scontri preparati",
+            "text": "Avvia uno scontro con i tuoi giocatori e i nemici che hai preparato."
+          },
+          {
+            "title": "Iniziativa sotto controllo",
+            "text": "Turni, punti ferita e condizioni seguiti in diretta."
+          },
+          {
+            "title": "Giocatori sempre partecipi",
+            "text": "I tuoi giocatori seguono lo scontro in tempo reale dalla loro sessione."
+          }
+        ],
+        "alt": "Gestione del combattimento di Chariot con iniziativa, PF e condizioni"
+      },
+      "codex": {
+        "title": "Libreria della community",
+        "points": [
+          {
+            "title": "Condiviso dalla community",
+            "text": "Incantesimi e mostri, in più lingue."
+          },
+          {
+            "title": "Ricerca rapida",
+            "text": "A portata di mano durante la partita."
+          },
+          {
+            "title": "Importazione con un clic",
+            "text": "Un incantesimo o un PNG aggiunto, scheda precompilata."
+          }
+        ],
+        "alt": "Ricerca di mostri nella libreria della community di Chariot, con la scheda dettagliata"
+      }
+    },
+    "faq": {
+      "title": "FAQ",
+      "q1": "Quali sistemi di gioco supportate?",
+      "a1": "Per ora supportiamo solo la 5ª edizione di Dungeons & Dragons, ma in futuro prevediamo di supportare altri sistemi. Inviaci pure i tuoi suggerimenti!",
+      "q2": "Quanto dura un Wheel?",
+      "a2": "Un Wheel dura 8 ore dopo l'utilizzo, ma finché non viene speso puoi conservarlo per sempre!",
+      "q3": "Cosa include una sessione dal vivo su Chariot?",
+      "a3": "Durante una sessione, tutto il gruppo è sincronizzato in tempo reale: combattimento e iniziativa, schede dei giocatori, lancio di incantesimi, riposi e azioni in gioco. Il GM controlla ciò che vedono i giocatori.",
+      "q4": "Mi servono account separati per Game Master e giocatore?",
+      "a4": "No. Un solo account Chariot ti dà accesso sia all'area Game Master sia all'area giocatore. Passa dall'una all'altra in base al tuo ruolo al tavolo.",
+      "q5": "Come si unisce un giocatore a una sessione?",
+      "a5": "Il GM avvia una sessione e condivide il codice. Nell'area giocatore, usa «Unisciti a una sessione», scegli la tua scheda personaggio e inserisci il codice.",
+      "q6": "Quando mi serve un Wheel?",
+      "a6": "Un Wheel viene consumato per avviare una sessione dal vivo (1 Wheel = 1 giocatore per 8 ore di gioco). Creare campagne e personaggi e prepararsi fuori da una sessione è gratuito. Il primo Wheel è gratis all'iscrizione.",
+      "q7": "Posso importare in Chariot la preparazione che ho già?",
+      "a7": "Per ora non puoi importare la tua preparazione, ma puoi importare mostri e incantesimi dalla libreria della community di Chariot.",
+      "q8": "Vale davvero la pena spendere 2 € a giocatore?",
+      "a8": "Un Wheel equivale a 8 ore di gioco dal vivo per un giocatore: schede, combattimento e incantesimi sincronizzati per tutto il tavolo. Preparare campagne e personaggi resta gratuito. Nessun abbonamento: compri solo ciò che giochi, e il primo Wheel è gratis all'iscrizione. Il prezzo per Wheel diminuisce grazie ai nostri pacchetti, pensati per diversi profili di giocatori.",
+      "contactTitle": "Non trovi la risposta?",
+      "contactDescription": "Saremo felici di aiutarti via e-mail",
+      "contactCta": "Contattaci"
+    },
+    "footer": {
+      "mobile": {
+        "tou": "CGU",
+        "tos": "CGV"
+      },
+      "tou": "Condizioni generali di utilizzo",
+      "tos": "Condizioni generali di vendita",
+      "privacyPolicy": "Informativa sulla privacy",
+      "legalNotice": "Note legali",
+      "contact": "Contattaci",
+      "cookiePreferences": "Preferenze cookie"
+    },
+    "notFound": {
+      "message": "Pagina non trovata. Reindirizzamento alla home..."
+    },
+    "error": {
+      "title": "Ops! Qualcosa è andato storto",
+      "description": "Si è verificato un errore imprevisto durante l'elaborazione della richiesta.",
+      "unknownError": "Si è verificato un errore sconosciuto",
+      "suggestion": "Ecco cosa puoi provare:",
+      "suggestions": {
+        "refresh": "Ricarica la pagina",
+        "retry": "Riprova l'azione",
+        "contact": "Contatta l'assistenza se il problema persiste"
+      },
+      "actions": {
+        "retry": "Riprova",
+        "home": "Torna alla home"
+      }
+    },
+    "TOU": {
+      "sections": [
+        {
+          "title": "Articolo 1 - Oggetto",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Le presenti Condizioni generali di utilizzo (CGU) definiscono le modalità di accesso e utilizzo dell'applicazione Chariot fornita da CHARIOT, accessibile tramite il sito {a}."
+            },
+            {
+              "type": "paragraph",
+              "text": "Chariot è un servizio online dedicato al supporto dei Game Master (GM) nella gestione di campagne di Dungeons & Dragons (D&D)."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 2 - Accettazione delle CGU",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "L'utente riconosce di aver letto le presenti CGU e le accetta senza riserve prima di utilizzare il servizio."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 3 - Descrizione del servizio",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Il servizio offre una versione freemium per creare, organizzare e gestire campagne, nonché acquisti una tantum di pacchetti di Wheels (senza abbonamento né rinnovo automatico) con funzionalità avanzate."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 4 - Registrazione e accesso",
+          "content": [
+            {
+              "type": "list",
+              "text": "L'accesso alle funzionalità richiede la creazione di un account utente."
+            },
+            {
+              "type": "list",
+              "text": "L'utente si impegna a fornire informazioni esatte."
+            },
+            {
+              "type": "list",
+              "text": "L'utente è responsabile della riservatezza delle proprie credenziali di accesso."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 5 - Utilizzo autorizzato e vietato",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "L'utente si impegna a non:"
+            },
+            {
+              "type": "list",
+              "text": "utilizzare il servizio per scopi illeciti o in violazione delle CGU,"
+            },
+            {
+              "type": "list",
+              "text": "ledere i diritti di terzi,"
+            },
+            {
+              "type": "list",
+              "text": "perturbare il funzionamento del servizio,"
+            },
+            {
+              "type": "list",
+              "text": "tentare di accedere ad aree riservate del servizio."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 6 - Proprietà intellettuale",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Chariot e i suoi contenuti (design, codice, loghi, ecc.) sono di proprietà esclusiva di CHARIOT."
+            },
+            {
+              "type": "paragraph",
+              "text": "I contenuti generati dall'utente restano di sua proprietà, ma l'utente concede a CHARIOT una licenza limitata di utilizzo al fine di gestire il servizio."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 7 - Dati personali",
+          "content": [
+            {
+              "type": "list",
+              "text": "Il trattamento dei dati personali è descritto nell'Informativa sulla privacy."
+            },
+            {
+              "type": "list",
+              "text": "L'utente ha il diritto di accedere ai propri dati, modificarli e cancellarli."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 8 - Responsabilità",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT si impegna a fornire un servizio affidabile, ma non può garantire una disponibilità del 100%."
+            },
+            {
+              "type": "list",
+              "text": "L'utente utilizza il servizio a proprio rischio."
+            },
+            {
+              "type": "list",
+              "text": "La responsabilità di CHARIOT è limitata ai casi di colpa grave o dolo."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 9 - Modifica del servizio e delle CGU",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT può modificare le CGU e il servizio in qualsiasi momento."
+            },
+            {
+              "type": "list",
+              "text": "Gli utenti saranno informati via e-mail o notifica."
+            },
+            {
+              "type": "list",
+              "text": "L'uso continuato costituisce accettazione delle modifiche."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 10 - Durata e risoluzione",
+          "content": [
+            {
+              "type": "list",
+              "text": "L'utente può eliminare il proprio account in qualsiasi momento."
+            },
+            {
+              "type": "list",
+              "text": "CHARIOT può sospendere o eliminare un account in caso di violazione delle CGU."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 11 - Legge applicabile e controversie",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Le presenti CGU sono disciplinate dalla legge francese. In caso di controversia, i tribunali competenti sono quelli della sede legale di CHARIOT."
+            }
+          ]
+        }
+      ]
+    },
+    "TOS": {
+      "sections": [
+        {
+          "title": "Articolo 1 – Oggetto",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Le presenti Condizioni generali di vendita disciplinano la vendita, da parte di CHARIOT, di pacchetti di Wheels e dei relativi servizi a pagamento dell'applicazione Chariot."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 2 – Offerte e prezzi",
+          "content": [
+            {
+              "type": "list",
+              "text": "Le offerte a pagamento corrispondono a 4 pacchetti di Wheels descritti sul sito."
+            },
+            {
+              "type": "list",
+              "text": "I prezzi sono indicati in euro, IVA inclusa, e la quantità di alcuni pacchetti può essere aumentata al momento del pagamento."
+            },
+            {
+              "type": "list",
+              "text": "I prezzi possono variare e gli utenti saranno informati prima dell'addebito."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 3 – Ordine",
+          "content": [
+            {
+              "type": "list",
+              "text": "Gli ordini si effettuano online tramite il servizio di pagamento sicuro di Chariot."
+            },
+            {
+              "type": "list",
+              "text": "La conferma dell'ordine implica l'accettazione delle Condizioni generali di vendita e comporta l'accredito immediato dei Wheels."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 4 – Pagamento",
+          "content": [
+            {
+              "type": "list",
+              "text": "Il pagamento avviene online tramite il servizio di pagamento sicuro di Chariot."
+            },
+            {
+              "type": "list",
+              "text": "I metodi di pagamento accettati sono le principali carte di credito."
+            },
+            {
+              "type": "list",
+              "text": "I pagamenti sono sicuri e vengono addebitati alla conferma dell'ordine."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 5 – Durata e assenza di rinnovo",
+          "content": [
+            {
+              "type": "list",
+              "text": "I pacchetti di Wheels sono acquisti una tantum senza rinnovo automatico."
+            },
+            {
+              "type": "list",
+              "text": "I Wheels accreditati restano disponibili nell'account utente finché non vengono consumati e l'account rimane attivo."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 6 – Diritto di recesso",
+          "content": [
+            {
+              "type": "list",
+              "text": "È possibile presentare una richiesta di rimborso entro 14 giorni tramite l'e-mail di assistenza."
+            },
+            {
+              "type": "list",
+              "text": "Il rimborso è possibile solo per i pacchetti acquistati e non utilizzati, a condizione che l'utente disponga di un saldo di Wheels sufficiente."
+            },
+            {
+              "type": "list",
+              "text": "I rimborsi vengono elaborati per pacchetto acquistato (senza ricomposizione in pacchetti diversi) e i Wheels corrispondenti vengono detratti durante l'elaborazione."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 7 – Risoluzione, sospensione e accesso",
+          "content": [
+            {
+              "type": "list",
+              "text": "CHARIOT può sospendere l'accesso in caso di mancato pagamento o violazione delle Condizioni generali di utilizzo."
+            },
+            {
+              "type": "list",
+              "text": "In caso di sospensione o eliminazione dell'account, l'accesso ai Wheels non utilizzati può essere limitato o perso in base ai vincoli legali e tecnici applicabili."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 8 – Garanzia e responsabilità",
+          "content": [
+            {
+              "type": "list",
+              "text": "I servizi sono forniti «così come sono»."
+            },
+            {
+              "type": "list",
+              "text": "La responsabilità di CHARIOT è limitata in conformità alla legge."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 9 – Dati personali",
+          "content": [
+            {
+              "type": "list",
+              "text": "Consultare l'Informativa sulla privacy."
+            }
+          ]
+        },
+        {
+          "title": "Articolo 10 – Legge applicabile e foro competente",
+          "content": [
+            {
+              "type": "list",
+              "text": "Legge francese, tribunali della sede legale di CHARIOT."
+            }
+          ]
+        }
+      ]
+    },
+    "legalNotice": {
+      "sections": [
+        {
+          "title": "Editore del sito",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Il sito Chariot {a} è pubblicato da:"
+            },
+            {
+              "type": "list",
+              "text": "Nome dell'editore: CHARIOT"
+            },
+            {
+              "type": "list",
+              "text": "Forma giuridica: in corso"
+            },
+            {
+              "type": "list",
+              "text": "Indirizzo della sede: 82B Allée de Barcelone, 31000 Toulouse, Francia"
+            },
+            {
+              "type": "list",
+              "text": "Numero SIREN / SIRET: in corso"
+            },
+            {
+              "type": "list",
+              "text": "Indirizzo e-mail: {e}"
+            },
+            {
+              "type": "list",
+              "text": "Direttori della pubblicazione: Elvis PICHOU e Hugo PIEDANNA, futuri presidenti di CHARIOT SAS"
+            }
+          ]
+        },
+        {
+          "title": "Hosting",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Il sito è ospitato da:"
+            },
+            {
+              "type": "list",
+              "text": "Host: HOSTINGER"
+            },
+            {
+              "type": "list",
+              "text": "Indirizzo: 61 Lordou Vironos Street, 6023 Larnaca, Cipro"
+            },
+            {
+              "type": "list",
+              "text": "Sito web: https://www.hostinger.com/"
+            },
+            {
+              "type": "list",
+              "text": "E-mail di contatto: support@hostinger.com"
+            }
+          ]
+        },
+        {
+          "title": "Proprietà intellettuale",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Tutti i contenuti del sito Chariot, inclusi a titolo esemplificativo testi, immagini, grafiche, loghi, icone, interfacce, elementi audio e video, nonché il codice sorgente, sono protetti dalle leggi sulla proprietà intellettuale e sono di proprietà esclusiva dell'editore, salvo diversa indicazione."
+            },
+            {
+              "type": "paragraph",
+              "text": "Qualsiasi riproduzione, distribuzione, modifica, adattamento, ritrasmissione o pubblicazione, anche parziale, è severamente vietata senza il previo consenso scritto dell'editore."
+            }
+          ]
+        },
+        {
+          "title": "Responsabilità",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "L'editore si impegna a fornire sul sito Chariot informazioni il più possibile accurate. Tuttavia, non può essere ritenuto responsabile di omissioni, inesattezze o mancati aggiornamenti, siano essi imputabili a lui o a terzi."
+            },
+            {
+              "type": "paragraph",
+              "text": "L'utente dichiara di possedere le competenze e i mezzi necessari per accedere a questo sito e utilizzarlo. Conferma inoltre che la propria configurazione informatica è priva di virus e perfettamente funzionante."
+            },
+            {
+              "type": "paragraph",
+              "text": "I collegamenti ipertestuali possono rimandare a siti diversi da Chariot. L'editore declina ogni responsabilità per il contenuto di tali siti esterni."
+            }
+          ]
+        },
+        {
+          "title": "Crediti delle immagini nell'app",
+          "content": [
+            {
+              "type": "list",
+              "text": "Immagine campagna: progettata da liuzishan - Freepik.com"
+            },
+            {
+              "type": "list",
+              "text": "Immagine personaggio: progettata da Freepik"
+            },
+            {
+              "type": "list",
+              "text": "Immagine sessione: progettata da upklyak - Freepik.com"
+            }
+          ]
+        },
+        {
+          "title": "Dati personali",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Per qualsiasi informazione sulla raccolta e sul trattamento dei tuoi dati personali, inclusi i dati di pagamento e lo storico degli acquisti di pacchetti di Wheels, consulta la nostra Informativa sulla privacy."
+            }
+          ]
+        }
+      ]
+    },
+    "privacyPolicy": {
+      "sections": [
+        {
+          "title": "Introduzione",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "La presente informativa descrive i principi di raccolta e trattamento dei dati personali relativi al servizio Chariot."
+            }
+          ]
+        },
+        {
+          "title": "Dati raccolti",
+          "content": [
+            {
+              "type": "list",
+              "text": "Dati identificativi,"
+            },
+            {
+              "type": "list",
+              "text": "Dati di connessione,"
+            },
+            {
+              "type": "list",
+              "text": "Dati relativi all'utilizzo del servizio,"
+            },
+            {
+              "type": "list",
+              "text": "Dati delle transazioni relativi agli acquisti di pacchetti di Wheels e alle richieste di rimborso."
+            }
+          ]
+        },
+        {
+          "title": "Finalità",
+          "content": [
+            {
+              "type": "list",
+              "text": "Gestione dell'account,"
+            },
+            {
+              "type": "list",
+              "text": "Erogazione del servizio,"
+            },
+            {
+              "type": "list",
+              "text": "Gestione degli acquisti di pacchetti, dell'accredito dei Wheels e dei rimborsi ammissibili,"
+            },
+            {
+              "type": "list",
+              "text": "Marketing (con consenso),"
+            },
+            {
+              "type": "list",
+              "text": "Miglioramento del servizio."
+            }
+          ]
+        },
+        {
+          "title": "Periodo di conservazione dei dati",
+          "content": [
+            {
+              "type": "list",
+              "text": "I dati sono conservati per il tempo necessario alla finalità prevista,"
+            },
+            {
+              "type": "list",
+              "text": "Conservazione dei registri delle transazioni secondo gli obblighi legali contabili e fiscali,"
+            },
+            {
+              "type": "list",
+              "text": "Rispetto di altri obblighi legali."
+            }
+          ]
+        },
+        {
+          "title": "Diritti degli utenti",
+          "content": [
+            {
+              "type": "list",
+              "text": "Accesso, rettifica, cancellazione,"
+            },
+            {
+              "type": "list",
+              "text": "Opposizione al trattamento,"
+            },
+            {
+              "type": "list",
+              "text": "Portabilità dei dati,"
+            },
+            {
+              "type": "list",
+              "text": "Contatto per l'esercizio dei diritti."
+            }
+          ]
+        },
+        {
+          "title": "Sicurezza",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Misure tecniche e organizzative per proteggere i dati, con l'utilizzo del servizio di pagamento sicuro di Chariot."
+            }
+          ]
+        },
+        {
+          "title": "Cookie",
+          "content": [
+            {
+              "type": "list",
+              "text": "Utilizzo limitato,"
+            },
+            {
+              "type": "list",
+              "text": "Consenso obbligatorio."
+            },
+            {
+              "type": "paragraph",
+              "text": "Con il tuo consenso, utilizziamo PostHog (ospitato nell'Unione europea) per misurare il traffico del sito, comprendere la navigazione e tracciare l'inizio del processo di acquisto. Puoi revocare il consenso in qualsiasi momento tramite il banner mostrato alla tua prima visita."
+            }
+          ]
+        },
+        {
+          "title": "Contatti",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "E-mail: {e} per qualsiasi richiesta relativa a privacy, GDPR, acquisti o rimborsi."
+            }
+          ]
+        }
+      ]
+    },
+    "auth": {
+      "loading": "Caricamento...",
+      "pleaseWait": "Attendi mentre verifichiamo la tua sessione",
+      "loginSuccess": "Accesso effettuato",
+      "logoutSuccess": "Disconnessione effettuata"
+    },
+    "checkout": {
+      "authRequired": "Accedi al tuo pacchetto",
+      "authRequiredDescription": "Accedi o crea un account per completare l'acquisto.",
+      "login": "Accedi",
+      "register": "Crea un account",
+      "cancel": "Annulla"
+    },
+    "consentBanner": {
+      "title": "Preferenze cookie",
+      "description": "Utilizziamo cookie analitici (PostHog, ospitato nell'UE) per misurare il traffico e migliorare il sito. Puoi accettare o rifiutare in qualsiasi momento.",
+      "accept": "Accetta",
+      "decline": "Rifiuta"
+    },
+    "a11y": {
+      "skipToContent": "Vai al contenuto"
+    }
+  }
+}

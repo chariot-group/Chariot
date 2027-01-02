@@ -825,7 +825,10 @@
     "languages": {
       "fr": "🇫🇷 Français",
       "en": "🇬🇧 Anglais",
-      "es": "🇪🇸 Espagnol"
+      "es": "🇪🇸 Espagnol",
+      "de": "🇩🇪 Allemand",
+      "pt": "🇧🇷 Portugais (Brésil)",
+      "it": "🇮🇹 Italien"
     },
     "themePreference": "Thème",
     "themePreferenceAria": "Thème de l'application",

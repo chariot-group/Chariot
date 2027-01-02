@@ -825,7 +825,10 @@
     "languages": {
       "fr": "🇫🇷 French",
       "en": "🇬🇧 English",
-      "es": "🇪🇸 Spanish"
+      "es": "🇪🇸 Spanish",
+      "de": "🇩🇪 German",
+      "pt": "🇧🇷 Portuguese (Brazil)",
+      "it": "🇮🇹 Italian"
     },
     "themePreference": "Theme",
     "themePreferenceAria": "Application theme",
@@ -1642,6 +1645,9 @@
             "Mercenary Veteran",
             "Pirate",
             "Urban Bounty Hunter",
+            "Village Idiot",
+            "Planar Philosopher",
+            "Traveler",
             "Custom Background"
           ]
         },

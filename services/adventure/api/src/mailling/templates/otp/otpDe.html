@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Code OTP</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f6f6f6;
+        padding: 20px;
+      }
+      .container {
+        background-color: white;
+        border-radius: 8px;
+        padding: 20px;
+        max-width: 400px;
+        margin: auto;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .otp {
+        font-size: 24px;
+        font-weight: bold;
+        color: #333;
+        text-align: center;
+        margin: 20px 0;
+      }
+      .footer {
+        font-size: 12px;
+        color: #999;
+        text-align: center;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Dein OTP-Code</h2>
+      <p>Hallo {{username}},</p>
+      <p>Hier ist dein Bestätigungscode:</p>
+      <div class="otp">{{otp}}</div>
+      <div class="footer">
+        Wenn du diesen Code nicht angefordert hast, ignoriere diese E-Mail bitte.
+      </div>
+    </div>
+  </body>
+</html>

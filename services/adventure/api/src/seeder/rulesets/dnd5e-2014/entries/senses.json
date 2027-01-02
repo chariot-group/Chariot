@@ -5,7 +5,10 @@
     "label": {
       "en": "Darkvision",
       "fr": "Vision dans le noir",
-      "es": "Visión en la oscuridad"
+      "es": "Visión en la oscuridad",
+      "de": "Dunkelsicht",
+      "pt": "Visão no Escuro",
+      "it": "Scurovisione"
     },
     "tags": [],
     "data": {},
@@ -18,7 +21,10 @@
     "label": {
       "en": "Blindsight",
       "fr": "Vision aveugle",
-      "es": "Vista ciega"
+      "es": "Vista ciega",
+      "de": "Blindsicht",
+      "pt": "Percepção às Cegas",
+      "it": "Vista Cieca"
     },
     "tags": [],
     "data": {},
@@ -31,7 +37,10 @@
     "label": {
       "en": "Tremorsense",
       "fr": "Perception des vibrations",
-      "es": "Sentido de la vibración"
+      "es": "Sentido de la vibración",
+      "de": "Erschütterungssinn",
+      "pt": "Sentido Sísmico",
+      "it": "Percezione Tellurica"
     },
     "tags": [],
     "data": {},
@@ -44,7 +53,10 @@
     "label": {
       "en": "Truesight",
       "fr": "Vision véritable",
-      "es": "Visión verdadera"
+      "es": "Visión verdadera",
+      "de": "Wahrer Blick",
+      "pt": "Visão Verdadeira",
+      "it": "Vista Pura"
     },
     "tags": [],
     "data": {},

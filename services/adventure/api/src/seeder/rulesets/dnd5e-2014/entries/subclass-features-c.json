@@ -5,13 +5,19 @@
     "label": {
       "en": "Oath Spells",
       "fr": "Sorts de serment",
-      "es": "Conjuros de juramento"
+      "es": "Conjuros de juramento",
+      "de": "Eidzauber",
+      "pt": "Magias de Juramento",
+      "it": "Incantesimi di Giuramento"
     },
     "parentKey": "oath-of-devotion",
     "description": {
       "en": "You always have these oath spells prepared once you reach the listed paladin level; they don't count against the number of spells you prepare.",
       "fr": "Tu as toujours ces sorts de serment préparés dès que tu atteins le niveau de paladin indiqué ; ils ne comptent pas dans le nombre de sorts que tu prépares.",
-      "es": "Siempre tienes preparados estos conjuros de juramento al alcanzar el nivel de paladín indicado; no cuentan para el número de conjuros que preparas."
+      "es": "Siempre tienes preparados estos conjuros de juramento al alcanzar el nivel de paladín indicado; no cuentan para el número de conjuros que preparas.",
+      "de": "Du hast diese Eidzauber ab der angegebenen Paladinstufe immer vorbereitet; sie zählen nicht zur Anzahl der Zauber, die du vorbereitest.",
+      "pt": "Você sempre tem estas magias de juramento preparadas ao atingir o nível de paladino indicado; elas não contam no número de magias que você prepara.",
+      "it": "Hai sempre preparati questi incantesimi di giuramento una volta raggiunto il livello da paladino indicato; non contano nel numero di incantesimi che prepari."
     },
     "level": 3,
     "tags": [],
@@ -80,13 +86,19 @@
     "label": {
       "en": "Channel Divinity: Sacred Weapon",
       "fr": "Conduit divin : arme sacrée",
-      "es": "Canalizar divinidad: arma sagrada"
+      "es": "Canalizar divinidad: arma sagrada",
+      "de": "Göttliche Macht fokussieren: Heilige Waffe",
+      "pt": "Canalizar Divindade: Arma Sagrada",
+      "it": "Incanalare Divinità: Arma Sacra"
     },
     "parentKey": "oath-of-devotion",
     "description": {
       "en": "As an action, you imbue one weapon you hold with positive energy for 1 minute: you add your Charisma modifier (minimum +1) to attack rolls with it, it emits bright light in a 20-foot radius and dim light 20 feet beyond, and it counts as magical.",
       "fr": "Par une action, tu imprègnes d'énergie positive une arme que tu tiens pendant 1 minute : tu ajoutes ton modificateur de Charisme (minimum +1) aux jets d'attaque avec elle, elle émet une lumière vive sur 6 m et faible sur 6 m de plus, et elle est considérée comme magique.",
-      "es": "Como acción, imbuyes de energía positiva un arma que sostengas durante 1 minuto: sumas tu modificador de Carisma (mínimo +1) a las tiradas de ataque con ella, emite luz brillante en 20 pies y tenue 20 pies más, y cuenta como mágica."
+      "es": "Como acción, imbuyes de energía positiva un arma que sostengas durante 1 minuto: sumas tu modificador de Carisma (mínimo +1) a las tiradas de ataque con ella, emite luz brillante en 20 pies y tenue 20 pies más, y cuenta como mágica.",
+      "de": "Als Aktion erfüllst du eine Waffe in deiner Hand 1 Minute lang mit positiver Energie: Du addierst deinen Charismamodifikator (mindestens +1) zu Angriffswürfen damit, sie spendet helles Licht im Radius von 6 m und dämmriges Licht für weitere 6 m und gilt als magisch.",
+      "pt": "Com uma ação, você imbui uma arma que esteja segurando com energia positiva por 1 minuto: soma seu modificador de Carisma (mínimo +1) às jogadas de ataque com ela, ela emite luz plena em um raio de 6 m e penumbra por mais 6 m, e conta como mágica.",
+      "it": "Con un'azione, infondi un'arma che impugni di energia positiva per 1 minuto: aggiungi il modificatore di Carisma (minimo +1) ai tiri per colpire con essa, emette luce intensa in un raggio di 6 m e luce fioca per altri 6 m, e conta come magica."
     },
     "level": 3,
     "tags": [],
@@ -100,13 +112,19 @@
     "label": {
       "en": "Channel Divinity: Turn the Unholy",
       "fr": "Conduit divin : renvoi des impies",
-      "es": "Canalizar divinidad: expulsar lo impío"
+      "es": "Canalizar divinidad: expulsar lo impío",
+      "de": "Göttliche Macht fokussieren: Unheilige vertreiben",
+      "pt": "Canalizar Divindade: Expulsar o Profano",
+      "it": "Incanalare Divinità: Scacciare Sacrileghi"
     },
     "parentKey": "oath-of-devotion",
     "description": {
       "en": "As an action, each fiend or undead within 30 feet that can hear you makes a Wisdom saving throw; on a failure, it is turned for 1 minute or until it takes damage.",
       "fr": "Par une action, chaque fiélon ou mort-vivant à 9 m qui peut t'entendre fait un jet de sauvegarde de Sagesse ; en cas d'échec, il est renvoyé pendant 1 minute ou jusqu'à ce qu'il subisse des dégâts.",
-      "es": "Como acción, cada infernal o muerto viviente a 30 pies que pueda oírte hace una tirada de salvación de Sabiduría; si falla, queda expulsado durante 1 minuto o hasta que reciba daño."
+      "es": "Como acción, cada infernal o muerto viviente a 30 pies que pueda oírte hace una tirada de salvación de Sabiduría; si falla, queda expulsado durante 1 minuto o hasta que reciba daño.",
+      "de": "Als Aktion führt jeder Unhold oder Untote im Abstand von bis zu 9 m, der dich hören kann, einen Weisheitsrettungswurf aus; bei einem Fehlschlag wird er 1 Minute lang oder bis er Schaden erleidet vertrieben.",
+      "pt": "Com uma ação, cada ínfero ou morto-vivo a até 9 m que possa ouvir você faz um teste de resistência de Sabedoria; se falhar, é expulso por 1 minuto ou até sofrer dano.",
+      "it": "Con un'azione, ogni immondo o non morto entro 9 m che può sentirti effettua un tiro salvezza su Saggezza; se fallisce, è scacciato per 1 minuto o finché non subisce danni."
     },
     "level": 3,
     "tags": [],
@@ -120,13 +138,19 @@
     "label": {
       "en": "Aura of Devotion",
       "fr": "Aura de dévotion",
-      "es": "Aura de devoción"
+      "es": "Aura de devoción",
+      "de": "Aura der Hingabe",
+      "pt": "Aura de Devoção",
+      "it": "Aura di Devozione"
     },
     "parentKey": "oath-of-devotion",
     "description": {
       "en": "You and friendly creatures within 10 feet of you can't be charmed while you are conscious. The range becomes 30 feet at 18th level.",
       "fr": "Toi et les créatures amies à 3 m de toi ne pouvez pas être charmés tant que tu es conscient. La portée passe à 9 m au niveau 18.",
-      "es": "Tú y las criaturas amistosas a 10 pies de ti no podéis ser hechizados mientras estés consciente. El alcance pasa a 30 pies en el nivel 18."
+      "es": "Tú y las criaturas amistosas a 10 pies de ti no podéis ser hechizados mientras estés consciente. El alcance pasa a 30 pies en el nivel 18.",
+      "de": "Du und befreundete Kreaturen im Abstand von bis zu 3 m von dir können nicht bezaubert werden, solange du bei Bewusstsein bist. Auf der 18. Stufe steigt die Reichweite auf 9 m.",
+      "pt": "Você e as criaturas amigáveis a até 3 m de você não podem ser enfeitiçados enquanto você estiver consciente. O alcance passa a 9 m no 18º nível.",
+      "it": "Tu e le creature amichevoli entro 3 m da te non potete essere affascinati finché sei cosciente. Il raggio diventa 9 m al 18° livello."
     },
     "level": 7,
     "tags": [],
@@ -140,13 +164,19 @@
     "label": {
       "en": "Purity of Spirit",
       "fr": "Pureté de l'esprit",
-      "es": "Pureza de espíritu"
+      "es": "Pureza de espíritu",
+      "de": "Reinheit des Geistes",
+      "pt": "Pureza de Espírito",
+      "it": "Purezza dello Spirito"
     },
     "parentKey": "oath-of-devotion",
     "description": {
       "en": "You are always under the effects of a protection from evil and good spell.",
       "fr": "Tu es en permanence sous l'effet d'un sort de protection contre le mal et le bien.",
-      "es": "Siempre estás bajo los efectos de un conjuro de protección contra el bien y el mal."
+      "es": "Siempre estás bajo los efectos de un conjuro de protección contra el bien y el mal.",
+      "de": "Du stehst immer unter dem Effekt des Zaubers Schutz vor Gut und Böse.",
+      "pt": "Você está sempre sob o efeito de uma magia proteção contra o bem e o mal.",
+      "it": "Sei sempre sotto l'effetto di un incantesimo protezione dal bene e dal male."
     },
     "level": 15,
     "tags": [],
@@ -160,13 +190,19 @@
     "label": {
       "en": "Holy Nimbus",
       "fr": "Nimbe sacré",
-      "es": "Nimbo sagrado"
+      "es": "Nimbo sagrado",
+      "de": "Heiliger Nimbus",
+      "pt": "Halo Sagrado",
+      "it": "Nube Sacra"
     },
     "parentKey": "oath-of-devotion",
     "description": {
       "en": "As an action, you emanate an aura of sunlight for 1 minute: bright light in a 30-foot radius and dim light 30 feet beyond. Enemies starting their turn in the bright light take 10 radiant damage, and you have advantage on saving throws against spells cast by fiends or undead. Once per long rest.",
       "fr": "Par une action, tu émets une aura de lumière solaire pendant 1 minute : lumière vive sur 9 m et faible sur 9 m de plus. Les ennemis qui commencent leur tour dans la lumière vive subissent 10 dégâts radiants, et tu as l'avantage aux jets de sauvegarde contre les sorts lancés par des fiélons ou des morts-vivants. Une fois par repos long.",
-      "es": "Como acción, emanas un aura de luz solar durante 1 minuto: luz brillante en 30 pies y tenue 30 pies más. Los enemigos que empiecen su turno en la luz brillante reciben 10 de daño radiante, y tienes ventaja en las tiradas de salvación contra conjuros lanzados por infernales o muertos vivientes. Una vez por descanso largo."
+      "es": "Como acción, emanas un aura de luz solar durante 1 minuto: luz brillante en 30 pies y tenue 30 pies más. Los enemigos que empiecen su turno en la luz brillante reciben 10 de daño radiante, y tienes ventaja en las tiradas de salvación contra conjuros lanzados por infernales o muertos vivientes. Una vez por descanso largo.",
+      "de": "Als Aktion strahlst du 1 Minute lang eine Aura aus Sonnenlicht aus: helles Licht im Radius von 9 m und dämmriges Licht für weitere 9 m. Feinde, die ihren Zug im hellen Licht beginnen, erleiden 10 gleißenden Schaden, und du hast Vorteil bei Rettungswürfen gegen Zauber von Unholden oder Untoten. Einmal pro langer Rast.",
+      "pt": "Com uma ação, você emana uma aura de luz solar por 1 minuto: luz plena em um raio de 9 m e penumbra por mais 9 m. Inimigos que comecem o turno na luz plena sofrem 10 de dano radiante, e você tem vantagem em testes de resistência contra magias conjuradas por ínferos ou mortos-vivos. Uma vez por descanso longo.",
+      "it": "Con un'azione, emani un'aura di luce solare per 1 minuto: luce intensa in un raggio di 9 m e luce fioca per altri 9 m. I nemici che iniziano il turno nella luce intensa subiscono 10 danni radiosi e hai vantaggio ai tiri salvezza contro gli incantesimi lanciati da immondi o non morti. Una volta per riposo lungo."
     },
     "level": 20,
     "tags": [],
@@ -187,13 +223,19 @@
     "label": {
       "en": "Oath Spells",
       "fr": "Sorts de serment",
-      "es": "Conjuros de juramento"
+      "es": "Conjuros de juramento",
+      "de": "Eidzauber",
+      "pt": "Magias de Juramento",
+      "it": "Incantesimi di Giuramento"
     },
     "parentKey": "oath-of-the-ancients",
     "description": {
       "en": "You always have these oath spells prepared once you reach the listed paladin level; they don't count against the number of spells you prepare.",
       "fr": "Tu as toujours ces sorts de serment préparés dès que tu atteins le niveau de paladin indiqué ; ils ne comptent pas dans le nombre de sorts que tu prépares.",
-      "es": "Siempre tienes preparados estos conjuros de juramento al alcanzar el nivel de paladín indicado; no cuentan para el número de conjuros que preparas."
+      "es": "Siempre tienes preparados estos conjuros de juramento al alcanzar el nivel de paladín indicado; no cuentan para el número de conjuros que preparas.",
+      "de": "Du hast diese Eidzauber ab der angegebenen Paladinstufe immer vorbereitet; sie zählen nicht zur Anzahl der Zauber, die du vorbereitest.",
+      "pt": "Você sempre tem estas magias de juramento preparadas ao atingir o nível de paladino indicado; elas não contam no número de magias que você prepara.",
+      "it": "Hai sempre preparati questi incantesimi di giuramento una volta raggiunto il livello da paladino indicato; non contano nel numero di incantesimi che prepari."
     },
     "level": 3,
     "tags": [],
@@ -262,13 +304,19 @@
     "label": {
       "en": "Channel Divinity: Nature's Wrath",
       "fr": "Conduit divin : courroux de la nature",
-      "es": "Canalizar divinidad: ira de la naturaleza"
+      "es": "Canalizar divinidad: ira de la naturaleza",
+      "de": "Göttliche Macht fokussieren: Zorn der Natur",
+      "pt": "Canalizar Divindade: Fúria da Natureza",
+      "it": "Incanalare Divinità: Ira della Natura"
     },
     "parentKey": "oath-of-the-ancients",
     "description": {
       "en": "As an action, spectral vines spring up and reach for a creature within 10 feet: it must succeed on a Strength or Dexterity saving throw (its choice) or be restrained. It repeats the save at the end of each of its turns, ending the effect on a success.",
       "fr": "Par une action, des lianes spectrales surgissent vers une créature à 3 m : elle doit réussir un jet de sauvegarde de Force ou de Dextérité (à son choix) ou être entravée. Elle refait le jet à la fin de chacun de ses tours et se libère en cas de réussite.",
-      "es": "Como acción, enredaderas espectrales brotan hacia una criatura a 10 pies: debe superar una tirada de salvación de Fuerza o Destreza (a su elección) o quedar apresada. Repite la tirada al final de cada uno de sus turnos y se libera si tiene éxito."
+      "es": "Como acción, enredaderas espectrales brotan hacia una criatura a 10 pies: debe superar una tirada de salvación de Fuerza o Destreza (a su elección) o quedar apresada. Repite la tirada al final de cada uno de sus turnos y se libera si tiene éxito.",
+      "de": "Als Aktion lässt du geisterhafte Ranken nach einer Kreatur im Abstand von bis zu 3 m greifen: Ihr muss ein Stärke- oder Geschicklichkeitsrettungswurf (nach ihrer Wahl) gelingen, oder sie ist festgesetzt. Am Ende jedes ihrer Züge wiederholt sie den Wurf und beendet den Effekt bei Erfolg.",
+      "pt": "Com uma ação, vinhas espectrais brotam e agarram uma criatura a até 3 m: ela deve passar em um teste de resistência de Força ou Destreza (à escolha dela) ou ficar impedida. Ela repete o teste no fim de cada turno dela, encerrando o efeito em um sucesso.",
+      "it": "Con un'azione, rampicanti spettrali spuntano e afferrano una creatura entro 3 m: deve superare un tiro salvezza su Forza o Destrezza (a sua scelta) o essere trattenuta. Ripete il tiro alla fine di ogni suo turno, terminando l'effetto se riesce."
     },
     "level": 3,
     "tags": [],
@@ -282,13 +330,19 @@
     "label": {
       "en": "Channel Divinity: Turn the Faithless",
       "fr": "Conduit divin : renvoi des infidèles",
-      "es": "Canalizar divinidad: expulsar a los infieles"
+      "es": "Canalizar divinidad: expulsar a los infieles",
+      "de": "Göttliche Macht fokussieren: Treulose vertreiben",
+      "pt": "Canalizar Divindade: Expulsar os Infiéis",
+      "it": "Incanalare Divinità: Scacciare Infedeli"
     },
     "parentKey": "oath-of-the-ancients",
     "description": {
       "en": "As an action, each fey or fiend within 30 feet that can hear you makes a Wisdom saving throw; on a failure, it is turned for 1 minute or until it takes damage, and its true form is revealed if it is disguised.",
       "fr": "Par une action, chaque fée ou fiélon à 9 m qui peut t'entendre fait un jet de sauvegarde de Sagesse ; en cas d'échec, il est renvoyé pendant 1 minute ou jusqu'à ce qu'il subisse des dégâts, et sa véritable forme est révélée s'il est déguisé.",
-      "es": "Como acción, cada feérico o infernal a 30 pies que pueda oírte hace una tirada de salvación de Sabiduría; si falla, queda expulsado durante 1 minuto o hasta que reciba daño, y se revela su verdadera forma si está disfrazado."
+      "es": "Como acción, cada feérico o infernal a 30 pies que pueda oírte hace una tirada de salvación de Sabiduría; si falla, queda expulsado durante 1 minuto o hasta que reciba daño, y se revela su verdadera forma si está disfrazado.",
+      "de": "Als Aktion führt jedes Feenwesen und jeder Unhold im Abstand von bis zu 9 m, das oder der dich hören kann, einen Weisheitsrettungswurf aus; bei einem Fehlschlag wird die Kreatur 1 Minute lang oder bis sie Schaden erleidet vertrieben, und ihre wahre Gestalt wird enthüllt, falls sie verkleidet ist.",
+      "pt": "Com uma ação, cada fada ou ínfero a até 9 m que possa ouvir você faz um teste de resistência de Sabedoria; se falhar, é expulso por 1 minuto ou até sofrer dano, e sua verdadeira forma é revelada se estiver disfarçado.",
+      "it": "Con un'azione, ogni folletto o immondo entro 9 m che può sentirti effettua un tiro salvezza su Saggezza; se fallisce, è scacciato per 1 minuto o finché non subisce danni, e la sua vera forma viene rivelata se è camuffato."
     },
     "level": 3,
     "tags": [],
@@ -302,13 +356,19 @@
     "label": {
       "en": "Aura of Warding",
       "fr": "Aura de protection contre les sorts",
-      "es": "Aura de protección"
+      "es": "Aura de protección",
+      "de": "Aura der Abwehr",
+      "pt": "Aura de Vigilância",
+      "it": "Aura di Interdizione"
     },
     "parentKey": "oath-of-the-ancients",
     "description": {
       "en": "You and friendly creatures within 10 feet of you have resistance to damage from spells. The range becomes 30 feet at 18th level.",
       "fr": "Toi et les créatures amies à 3 m de toi avez la résistance aux dégâts des sorts. La portée passe à 9 m au niveau 18.",
-      "es": "Tú y las criaturas amistosas a 10 pies de ti tenéis resistencia al daño de conjuros. El alcance pasa a 30 pies en el nivel 18."
+      "es": "Tú y las criaturas amistosas a 10 pies de ti tenéis resistencia al daño de conjuros. El alcance pasa a 30 pies en el nivel 18.",
+      "de": "Du und befreundete Kreaturen im Abstand von bis zu 3 m von dir haben Resistenz gegen Schaden durch Zauber. Auf der 18. Stufe steigt die Reichweite auf 9 m.",
+      "pt": "Você e as criaturas amigáveis a até 3 m de você têm resistência a dano de magias. O alcance passa a 9 m no 18º nível.",
+      "it": "Tu e le creature amichevoli entro 3 m da te avete resistenza ai danni degli incantesimi. Il raggio diventa 9 m al 18° livello."
     },
     "level": 7,
     "tags": [],
@@ -322,13 +382,19 @@
     "label": {
       "en": "Undying Sentinel",
       "fr": "Sentinelle immortelle",
-      "es": "Centinela imperecedero"
+      "es": "Centinela imperecedero",
+      "de": "Unsterblicher Wächter",
+      "pt": "Sentinela Imortal",
+      "it": "Sentinella Immortale"
     },
     "parentKey": "oath-of-the-ancients",
     "description": {
       "en": "When you are reduced to 0 hit points and not killed outright, you can drop to 1 hit point instead, once per long rest. You also suffer none of the drawbacks of old age and can't be aged magically.",
       "fr": "Lorsque tes points de vie tombent à 0 sans que tu sois tué sur le coup, tu peux rester à 1 point de vie, une fois par repos long. Tu ne subis pas non plus les effets de la vieillesse et ne peux pas être vieilli par magie.",
-      "es": "Cuando tus puntos de golpe se reduzcan a 0 sin morir en el acto, puedes quedarte a 1, una vez por descanso largo. Además no sufres los efectos de la vejez ni puedes ser envejecido mágicamente."
+      "es": "Cuando tus puntos de golpe se reduzcan a 0 sin morir en el acto, puedes quedarte a 1, una vez por descanso largo. Además no sufres los efectos de la vejez ni puedes ser envejecido mágicamente.",
+      "de": "Wenn du auf 0 Trefferpunkte sinkst und nicht sofort getötet wirst, kannst du einmal pro langer Rast stattdessen auf 1 Trefferpunkt sinken. Außerdem erleidest du keine Nachteile des Alters und kannst nicht magisch gealtert werden.",
+      "pt": "Quando for reduzido a 0 pontos de vida sem morrer imediatamente, você pode ficar com 1 ponto de vida, uma vez por descanso longo. Você também não sofre nenhum dos males da velhice e não pode ser envelhecido por magia.",
+      "it": "Quando scendi a 0 punti ferita senza morire sul colpo, puoi restare invece a 1 punto ferita, una volta per riposo lungo. Inoltre non subisci gli svantaggi della vecchiaia e non puoi essere invecchiato magicamente."
     },
     "level": 15,
     "tags": [],
@@ -349,13 +415,19 @@
     "label": {
       "en": "Elder Champion",
       "fr": "Champion ancestral",
-      "es": "Campeón ancestral"
+      "es": "Campeón ancestral",
+      "de": "Uralter Champion",
+      "pt": "Campeão Ancião",
+      "it": "Campione Antico"
     },
     "parentKey": "oath-of-the-ancients",
     "description": {
       "en": "As an action, you take the form of a force of nature for 1 minute: you regain 10 hit points at the start of each of your turns, you can cast paladin spells with a casting time of 1 action as a bonus action, and enemies within 10 feet have disadvantage on saving throws against your paladin spells and Channel Divinity. Once per long rest.",
       "fr": "Par une action, tu prends la forme d'une force de la nature pendant 1 minute : tu récupères 10 points de vie au début de chacun de tes tours, tu peux lancer par une action bonus les sorts de paladin au temps d'incantation d'une action, et les ennemis à 3 m ont le désavantage aux jets de sauvegarde contre tes sorts de paladin et ton Conduit divin. Une fois par repos long.",
-      "es": "Como acción, adoptas la forma de una fuerza de la naturaleza durante 1 minuto: recuperas 10 puntos de golpe al comienzo de cada uno de tus turnos, puedes lanzar como acción adicional los conjuros de paladín de 1 acción, y los enemigos a 10 pies tienen desventaja en las tiradas de salvación contra tus conjuros de paladín y tu Canalizar divinidad. Una vez por descanso largo."
+      "es": "Como acción, adoptas la forma de una fuerza de la naturaleza durante 1 minuto: recuperas 10 puntos de golpe al comienzo de cada uno de tus turnos, puedes lanzar como acción adicional los conjuros de paladín de 1 acción, y los enemigos a 10 pies tienen desventaja en las tiradas de salvación contra tus conjuros de paladín y tu Canalizar divinidad. Una vez por descanso largo.",
+      "de": "Als Aktion nimmst du 1 Minute lang die Gestalt einer Naturgewalt an: Du erhältst zu Beginn jedes deiner Züge 10 Trefferpunkte zurück, kannst Paladinzauber mit einem Zeitaufwand von 1 Aktion als Bonusaktion wirken, und Feinde im Abstand von bis zu 3 m haben Nachteil bei Rettungswürfen gegen deine Paladinzauber und Göttliche Macht fokussieren. Einmal pro langer Rast.",
+      "pt": "Com uma ação, você assume a forma de uma força da natureza por 1 minuto: recupera 10 pontos de vida no início de cada um dos seus turnos, pode conjurar como ação bônus magias de paladino com tempo de conjuração de 1 ação, e inimigos a até 3 m têm desvantagem em testes de resistência contra suas magias de paladino e seu Canalizar Divindade. Uma vez por descanso longo.",
+      "it": "Con un'azione, assumi la forma di una forza della natura per 1 minuto: recuperi 10 punti ferita all'inizio di ogni tuo turno, puoi lanciare come azione bonus gli incantesimi da paladino con tempo di lancio di 1 azione e i nemici entro 3 m hanno svantaggio ai tiri salvezza contro i tuoi incantesimi da paladino e Incanalare Divinità. Una volta per riposo lungo."
     },
     "level": 20,
     "tags": [],
@@ -376,13 +448,19 @@
     "label": {
       "en": "Oath Spells",
       "fr": "Sorts de serment",
-      "es": "Conjuros de juramento"
+      "es": "Conjuros de juramento",
+      "de": "Eidzauber",
+      "pt": "Magias de Juramento",
+      "it": "Incantesimi di Giuramento"
     },
     "parentKey": "oath-of-vengeance",
     "description": {
       "en": "You always have these oath spells prepared once you reach the listed paladin level; they don't count against the number of spells you prepare.",
       "fr": "Tu as toujours ces sorts de serment préparés dès que tu atteins le niveau de paladin indiqué ; ils ne comptent pas dans le nombre de sorts que tu prépares.",
-      "es": "Siempre tienes preparados estos conjuros de juramento al alcanzar el nivel de paladín indicado; no cuentan para el número de conjuros que preparas."
+      "es": "Siempre tienes preparados estos conjuros de juramento al alcanzar el nivel de paladín indicado; no cuentan para el número de conjuros que preparas.",
+      "de": "Du hast diese Eidzauber ab der angegebenen Paladinstufe immer vorbereitet; sie zählen nicht zur Anzahl der Zauber, die du vorbereitest.",
+      "pt": "Você sempre tem estas magias de juramento preparadas ao atingir o nível de paladino indicado; elas não contam no número de magias que você prepara.",
+      "it": "Hai sempre preparati questi incantesimi di giuramento una volta raggiunto il livello da paladino indicato; non contano nel numero di incantesimi che prepari."
     },
     "level": 3,
     "tags": [],
@@ -451,13 +529,19 @@
     "label": {
       "en": "Channel Divinity: Abjure Enemy",
       "fr": "Conduit divin : abjuration de l'ennemi",
-      "es": "Canalizar divinidad: abjurar enemigo"
+      "es": "Canalizar divinidad: abjurar enemigo",
+      "de": "Göttliche Macht fokussieren: Feind abschwören",
+      "pt": "Canalizar Divindade: Abjurar Inimigo",
+      "it": "Incanalare Divinità: Abiurare Nemico"
     },
     "parentKey": "oath-of-vengeance",
     "description": {
       "en": "As an action, choose a creature within 60 feet that you can see: it makes a Wisdom saving throw (fiends and undead have disadvantage). On a failure, it is frightened for 1 minute or until it takes damage, and its speed is 0; on a success, its speed is halved for 1 minute or until it takes damage.",
       "fr": "Par une action, choisis une créature que tu vois à 18 m : elle fait un jet de sauvegarde de Sagesse (désavantage pour les fiélons et morts-vivants). En cas d'échec, elle est effrayée pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts, et sa vitesse tombe à 0 ; en cas de réussite, sa vitesse est réduite de moitié pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts.",
-      "es": "Como acción, elige a una criatura que puedas ver a 60 pies: hace una tirada de salvación de Sabiduría (infernales y muertos vivientes con desventaja). Si falla, queda asustada durante 1 minuto o hasta que reciba daño, y su velocidad es 0; si tiene éxito, su velocidad se reduce a la mitad durante 1 minuto o hasta que reciba daño."
+      "es": "Como acción, elige a una criatura que puedas ver a 60 pies: hace una tirada de salvación de Sabiduría (infernales y muertos vivientes con desventaja). Si falla, queda asustada durante 1 minuto o hasta que reciba daño, y su velocidad es 0; si tiene éxito, su velocidad se reduce a la mitad durante 1 minuto o hasta que reciba daño.",
+      "de": "Als Aktion wählst du eine Kreatur im Abstand von bis zu 18 m, die du siehst: Sie führt einen Weisheitsrettungswurf aus (Unholde und Untote mit Nachteil). Bei einem Fehlschlag ist sie 1 Minute lang oder bis sie Schaden erleidet verängstigt, und ihre Bewegungsrate beträgt 0; bei Erfolg ist ihre Bewegungsrate 1 Minute lang oder bis sie Schaden erleidet halbiert.",
+      "pt": "Com uma ação, escolha uma criatura a até 18 m que você possa ver: ela faz um teste de resistência de Sabedoria (ínferos e mortos-vivos têm desvantagem). Se falhar, fica amedrontada por 1 minuto ou até sofrer dano, e seu deslocamento é 0; se passar, seu deslocamento é reduzido à metade por 1 minuto ou até sofrer dano.",
+      "it": "Con un'azione, scegli una creatura che puoi vedere entro 18 m: effettua un tiro salvezza su Saggezza (immondi e non morti hanno svantaggio). Se fallisce, è spaventata per 1 minuto o finché non subisce danni e la sua velocità è 0; se riesce, la sua velocità è dimezzata per 1 minuto o finché non subisce danni."
     },
     "level": 3,
     "tags": [],
@@ -471,13 +555,19 @@
     "label": {
       "en": "Channel Divinity: Vow of Enmity",
       "fr": "Conduit divin : vœu d'hostilité",
-      "es": "Canalizar divinidad: voto de enemistad"
+      "es": "Canalizar divinidad: voto de enemistad",
+      "de": "Göttliche Macht fokussieren: Schwur der Feindschaft",
+      "pt": "Canalizar Divindade: Voto de Inimizade",
+      "it": "Incanalare Divinità: Voto di Inimicizia"
     },
     "parentKey": "oath-of-vengeance",
     "description": {
       "en": "As a bonus action, you utter a vow against a creature you can see within 10 feet: you have advantage on attack rolls against it for 1 minute or until it drops to 0 hit points or falls unconscious.",
       "fr": "Par une action bonus, tu prononces un vœu contre une créature que tu vois à 3 m : tu as l'avantage aux jets d'attaque contre elle pendant 1 minute ou jusqu'à ce qu'elle tombe à 0 point de vie ou inconsciente.",
-      "es": "Como acción adicional, pronuncias un voto contra una criatura que puedas ver a 10 pies: tienes ventaja en las tiradas de ataque contra ella durante 1 minuto o hasta que caiga a 0 puntos de golpe o inconsciente."
+      "es": "Como acción adicional, pronuncias un voto contra una criatura que puedas ver a 10 pies: tienes ventaja en las tiradas de ataque contra ella durante 1 minuto o hasta que caiga a 0 puntos de golpe o inconsciente.",
+      "de": "Als Bonusaktion sprichst du einen Schwur gegen eine Kreatur, die du im Abstand von bis zu 3 m siehst: Du hast 1 Minute lang Vorteil bei Angriffswürfen gegen sie oder bis sie auf 0 Trefferpunkte sinkt oder bewusstlos wird.",
+      "pt": "Com uma ação bônus, você profere um voto contra uma criatura que possa ver a até 3 m: tem vantagem nas jogadas de ataque contra ela por 1 minuto ou até ela cair a 0 pontos de vida ou ficar inconsciente.",
+      "it": "Con un'azione bonus, pronunci un voto contro una creatura che puoi vedere entro 3 m: hai vantaggio ai tiri per colpire contro di essa per 1 minuto o finché non scende a 0 punti ferita o cade priva di sensi."
     },
     "level": 3,
     "tags": [],
@@ -491,13 +581,19 @@
     "label": {
       "en": "Relentless Avenger",
       "fr": "Vengeur implacable",
-      "es": "Vengador implacable"
+      "es": "Vengador implacable",
+      "de": "Unerbittlicher Rächer",
+      "pt": "Vingador Implacável",
+      "it": "Vendicatore Implacabile"
     },
     "parentKey": "oath-of-vengeance",
     "description": {
       "en": "When you hit a creature with an opportunity attack, you can move up to half your speed immediately after the attack as part of the same reaction, without provoking opportunity attacks.",
       "fr": "Lorsque tu touches une créature avec une attaque d'opportunité, tu peux te déplacer de la moitié de ta vitesse juste après dans la même réaction, sans provoquer d'attaque d'opportunité.",
-      "es": "Cuando impactas a una criatura con un ataque de oportunidad, puedes moverte hasta la mitad de tu velocidad justo después como parte de la misma reacción, sin provocar ataques de oportunidad."
+      "es": "Cuando impactas a una criatura con un ataque de oportunidad, puedes moverte hasta la mitad de tu velocidad justo después como parte de la misma reacción, sin provocar ataques de oportunidad.",
+      "de": "Wenn du eine Kreatur mit einem Gelegenheitsangriff triffst, kannst du dich unmittelbar danach im Rahmen derselben Reaktion bis zur Hälfte deiner Bewegungsrate bewegen, ohne Gelegenheitsangriffe zu provozieren.",
+      "pt": "Quando acerta uma criatura com um ataque de oportunidade, você pode se mover até metade do seu deslocamento imediatamente após o ataque, na mesma reação, sem provocar ataques de oportunidade.",
+      "it": "Quando colpisci una creatura con un attacco di opportunità, puoi muoverti fino a metà della tua velocità subito dopo l'attacco, con la stessa reazione, senza provocare attacchi di opportunità."
     },
     "level": 7,
     "tags": [],
@@ -511,13 +607,19 @@
     "label": {
       "en": "Soul of Vengeance",
       "fr": "Âme de vengeance",
-      "es": "Alma de venganza"
+      "es": "Alma de venganza",
+      "de": "Seele der Rache",
+      "pt": "Alma da Vingança",
+      "it": "Anima della Vendetta"
     },
     "parentKey": "oath-of-vengeance",
     "description": {
       "en": "When a creature under the effect of your Vow of Enmity makes an attack, you can use your reaction to make a melee weapon attack against it if it is within range.",
       "fr": "Lorsqu'une créature sous l'effet de ton Vœu d'hostilité fait une attaque, tu peux utiliser ta réaction pour faire une attaque d'arme de corps à corps contre elle si elle est à portée.",
-      "es": "Cuando una criatura bajo tu Voto de enemistad realiza un ataque, puedes usar tu reacción para hacer un ataque con arma cuerpo a cuerpo contra ella si está a tu alcance."
+      "es": "Cuando una criatura bajo tu Voto de enemistad realiza un ataque, puedes usar tu reacción para hacer un ataque con arma cuerpo a cuerpo contra ella si está a tu alcance.",
+      "de": "Wenn eine Kreatur unter dem Effekt deines Schwurs der Feindschaft angreift, kannst du sie als Reaktion mit einer Nahkampfwaffe angreifen, sofern sie in Reichweite ist.",
+      "pt": "Quando uma criatura sob o efeito do seu Voto de Inimizade faz um ataque, você pode usar sua reação para fazer um ataque com arma corpo a corpo contra ela, se estiver ao alcance.",
+      "it": "Quando una creatura sotto l'effetto del tuo Voto di Inimicizia effettua un attacco, puoi usare la reazione per effettuare un attacco con arma da mischia contro di essa, se è a portata."
     },
     "level": 15,
     "tags": [],
@@ -531,13 +633,19 @@
     "label": {
       "en": "Avenging Angel",
       "fr": "Ange vengeur",
-      "es": "Ángel vengador"
+      "es": "Ángel vengador",
+      "de": "Racheengel",
+      "pt": "Anjo Vingador",
+      "it": "Angelo Vendicatore"
     },
     "parentKey": "oath-of-vengeance",
     "description": {
       "en": "As an action, you transform for 1 hour: wings give you a flying speed of 60 feet, and you emanate a 30-foot aura of menace. The first time an enemy enters the aura or starts its turn there during a battle, it must succeed on a Wisdom saving throw or be frightened of you for 1 minute or until it takes damage; attack rolls against a frightened creature have advantage. Once per long rest.",
       "fr": "Par une action, tu te transformes pendant 1 heure : des ailes te donnent une vitesse de vol de 18 m, et tu émets une aura menaçante de 9 m. La première fois qu'un ennemi entre dans l'aura ou y commence son tour pendant un combat, il doit réussir un jet de sauvegarde de Sagesse ou être effrayé par toi pendant 1 minute ou jusqu'à ce qu'il subisse des dégâts ; les attaques contre une créature effrayée ont l'avantage. Une fois par repos long.",
-      "es": "Como acción, te transformas durante 1 hora: unas alas te dan velocidad de vuelo de 60 pies y emanas un aura amenazadora de 30 pies. La primera vez que un enemigo entre en el aura o empiece allí su turno en un combate, debe superar una tirada de salvación de Sabiduría o quedar asustado de ti durante 1 minuto o hasta que reciba daño; los ataques contra una criatura asustada tienen ventaja. Una vez por descanso largo."
+      "es": "Como acción, te transformas durante 1 hora: unas alas te dan velocidad de vuelo de 60 pies y emanas un aura amenazadora de 30 pies. La primera vez que un enemigo entre en el aura o empiece allí su turno en un combate, debe superar una tirada de salvación de Sabiduría o quedar asustado de ti durante 1 minuto o hasta que reciba daño; los ataques contra una criatura asustada tienen ventaja. Una vez por descanso largo.",
+      "de": "Als Aktion verwandelst du dich 1 Stunde lang: Flügel verleihen dir eine Flugbewegungsrate von 18 m, und du strahlst eine bedrohliche Aura von 9 m aus. Wenn ein Feind die Aura in einem Kampf erstmals betritt oder seinen Zug darin beginnt, muss ihm ein Weisheitsrettungswurf gelingen, oder er ist 1 Minute lang oder bis er Schaden erleidet vor dir verängstigt; Angriffswürfe gegen eine verängstigte Kreatur haben Vorteil. Einmal pro langer Rast.",
+      "pt": "Com uma ação, você se transforma por 1 hora: asas lhe dão deslocamento de voo de 18 m, e você emana uma aura de ameaça de 9 m. Na primeira vez que um inimigo entrar na aura ou começar o turno nela durante uma batalha, deve passar em um teste de resistência de Sabedoria ou ficar amedrontado por você por 1 minuto ou até sofrer dano; jogadas de ataque contra uma criatura amedrontada têm vantagem. Uma vez por descanso longo.",
+      "it": "Con un'azione, ti trasformi per 1 ora: delle ali ti danno una velocità di volo di 18 m ed emani un'aura di minaccia di 9 m. La prima volta che un nemico entra nell'aura o vi inizia il turno durante una battaglia, deve superare un tiro salvezza su Saggezza o essere spaventato da te per 1 minuto o finché non subisce danni; i tiri per colpire contro una creatura spaventata hanno vantaggio. Una volta per riposo lungo."
     },
     "level": 20,
     "tags": [],
@@ -558,12 +666,18 @@
     "label": {
       "en": "Colossus Slayer",
       "fr": "Tueur de colosses",
-      "es": "Asesino de colosos"
+      "es": "Asesino de colosos",
+      "de": "Kolosstöter",
+      "pt": "Matador de Colossos",
+      "it": "Uccisore di Colossi"
     },
     "description": {
       "en": "Once per turn, when you hit a creature that is below its hit point maximum with a weapon attack, it takes an extra 1d8 damage.",
       "fr": "Une fois par tour, lorsque tu touches avec une attaque d'arme une créature qui n'a plus son maximum de points de vie, elle subit 1d8 dégâts supplémentaires.",
-      "es": "Una vez por turno, cuando impactas con un ataque con arma a una criatura que no tiene sus puntos de golpe máximos, recibe 1d8 de daño adicional."
+      "es": "Una vez por turno, cuando impactas con un ataque con arma a una criatura que no tiene sus puntos de golpe máximos, recibe 1d8 de daño adicional.",
+      "de": "Einmal pro Zug erleidet eine Kreatur, die unter ihrem Trefferpunktemaximum liegt, zusätzlich 1W8 Schaden, wenn du sie mit einem Waffenangriff triffst.",
+      "pt": "Uma vez por turno, quando você acerta com um ataque de arma uma criatura abaixo do máximo de pontos de vida, ela sofre 1d8 de dano extra.",
+      "it": "Una volta per turno, quando colpisci con un attacco con arma una creatura al di sotto del suo massimo di punti ferita, questa subisce 1d8 danni extra."
     },
     "tags": [],
     "data": {},
@@ -576,12 +690,18 @@
     "label": {
       "en": "Giant Killer",
       "fr": "Tueur de géants",
-      "es": "Asesino de gigantes"
+      "es": "Asesino de gigantes",
+      "de": "Riesentöter",
+      "pt": "Matador de Gigantes",
+      "it": "Uccisore di Giganti"
     },
     "description": {
       "en": "When a Large or larger creature within 5 feet of you hits or misses you with an attack, you can use your reaction to attack it immediately, if you can see it.",
       "fr": "Lorsqu'une créature de taille Grande ou supérieure à 1,50 m de toi te touche ou te rate avec une attaque, tu peux utiliser ta réaction pour l'attaquer immédiatement, si tu la vois.",
-      "es": "Cuando una criatura Grande o mayor a 5 pies de ti te impacte o falle con un ataque, puedes usar tu reacción para atacarla de inmediato, si puedes verla."
+      "es": "Cuando una criatura Grande o mayor a 5 pies de ti te impacte o falle con un ataque, puedes usar tu reacción para atacarla de inmediato, si puedes verla.",
+      "de": "Wenn dich eine mindestens große Kreatur im Abstand von bis zu 1,5 m angreift, ob sie trifft oder nicht, kannst du sie sofort als Reaktion angreifen, sofern du sie siehst.",
+      "pt": "Quando uma criatura Grande ou maior a até 1,5 m de você o acerta ou erra com um ataque, você pode usar sua reação para atacá-la imediatamente, se puder vê-la.",
+      "it": "Quando una creatura Grande o più grande entro 1,5 m da te ti colpisce o ti manca con un attacco, puoi usare la reazione per attaccarla subito, se puoi vederla."
     },
     "tags": [],
     "data": {},
@@ -594,12 +714,18 @@
     "label": {
       "en": "Horde Breaker",
       "fr": "Briseur de hordes",
-      "es": "Rompehordas"
+      "es": "Rompehordas",
+      "de": "Hordenbrecher",
+      "pt": "Destruidor de Hordas",
+      "it": "Sterminatore di Orde"
     },
     "description": {
       "en": "Once on each of your turns when you make a weapon attack, you can make another attack with the same weapon against a different creature within 5 feet of the original target and within range.",
       "fr": "Une fois à chacun de tes tours, lorsque tu fais une attaque d'arme, tu peux faire une autre attaque avec la même arme contre une autre créature située à 1,50 m de la cible initiale et à portée.",
-      "es": "Una vez en cada uno de tus turnos, cuando haces un ataque con arma, puedes hacer otro ataque con la misma arma contra otra criatura a 5 pies del objetivo original y dentro del alcance."
+      "es": "Una vez en cada uno de tus turnos, cuando haces un ataque con arma, puedes hacer otro ataque con la misma arma contra otra criatura a 5 pies del objetivo original y dentro del alcance.",
+      "de": "Einmal in jedem deiner Züge, wenn du einen Waffenangriff ausführst, kannst du mit derselben Waffe eine andere Kreatur im Abstand von bis zu 1,5 m vom ursprünglichen Ziel und in Reichweite angreifen.",
+      "pt": "Uma vez em cada um dos seus turnos, ao fazer um ataque com arma, você pode fazer outro ataque com a mesma arma contra uma criatura diferente a até 1,5 m do alvo original e ao alcance.",
+      "it": "Una volta in ogni tuo turno, quando effettui un attacco con arma, puoi effettuarne un altro con la stessa arma contro una creatura diversa entro 1,5 m dal bersaglio originale e a portata."
     },
     "tags": [],
     "data": {},
@@ -612,12 +738,18 @@
     "label": {
       "en": "Escape the Horde",
       "fr": "Échapper à la horde",
-      "es": "Escapar de la horda"
+      "es": "Escapar de la horda",
+      "de": "Der Horde entkommen",
+      "pt": "Escapar da Horda",
+      "it": "Sfuggire all'Orda"
     },
     "description": {
       "en": "Opportunity attacks against you are made with disadvantage.",
       "fr": "Les attaques d'opportunité contre toi ont le désavantage.",
-      "es": "Los ataques de oportunidad contra ti se hacen con desventaja."
+      "es": "Los ataques de oportunidad contra ti se hacen con desventaja.",
+      "de": "Gelegenheitsangriffe gegen dich werden mit Nachteil ausgeführt.",
+      "pt": "Ataques de oportunidade contra você são feitos com desvantagem.",
+      "it": "Gli attacchi di opportunità contro di te sono effettuati con svantaggio."
     },
     "tags": [],
     "data": {},
@@ -630,12 +762,18 @@
     "label": {
       "en": "Multiattack Defense",
       "fr": "Défense contre les attaques multiples",
-      "es": "Defensa contra ataques múltiples"
+      "es": "Defensa contra ataques múltiples",
+      "de": "Verteidigung gegen Mehrfachangriffe",
+      "pt": "Defesa contra Ataques Múltiplos",
+      "it": "Difesa dal Multiattacco"
     },
     "description": {
       "en": "When a creature hits you with an attack, you gain a +4 bonus to AC against all subsequent attacks made by that creature for the rest of the turn.",
       "fr": "Lorsqu'une créature te touche avec une attaque, tu obtiens un bonus de +4 à la CA contre toutes ses attaques suivantes jusqu'à la fin du tour.",
-      "es": "Cuando una criatura te impacta con un ataque, obtienes un +4 a la CA contra todos sus ataques posteriores durante el resto del turno."
+      "es": "Cuando una criatura te impacta con un ataque, obtienes un +4 a la CA contra todos sus ataques posteriores durante el resto del turno.",
+      "de": "Wenn dich eine Kreatur mit einem Angriff trifft, erhältst du für den Rest des Zugs einen Bonus von +4 auf die RK gegen alle weiteren Angriffe dieser Kreatur.",
+      "pt": "Quando uma criatura acerta você com um ataque, você recebe +4 na CA contra todos os ataques seguintes dessa criatura pelo resto do turno.",
+      "it": "Quando una creatura ti colpisce con un attacco, ottieni un bonus di +4 alla CA contro tutti gli attacchi successivi di quella creatura per il resto del turno."
     },
     "tags": [],
     "data": {},
@@ -648,12 +786,18 @@
     "label": {
       "en": "Steel Will",
       "fr": "Volonté d'acier",
-      "es": "Voluntad de acero"
+      "es": "Voluntad de acero",
+      "de": "Stählerner Wille",
+      "pt": "Vontade de Aço",
+      "it": "Volontà d'Acciaio"
     },
     "description": {
       "en": "You have advantage on saving throws against being frightened.",
       "fr": "Tu as l'avantage aux jets de sauvegarde contre l'état effrayé.",
-      "es": "Tienes ventaja en las tiradas de salvación para evitar ser asustado."
+      "es": "Tienes ventaja en las tiradas de salvación para evitar ser asustado.",
+      "de": "Du hast Vorteil bei Rettungswürfen dagegen, verängstigt zu werden.",
+      "pt": "Você tem vantagem em testes de resistência contra ficar amedrontado.",
+      "it": "Hai vantaggio ai tiri salvezza per non essere spaventato."
     },
     "tags": [],
     "data": {},
@@ -666,12 +810,18 @@
     "label": {
       "en": "Volley",
       "fr": "Volée",
-      "es": "Andanada"
+      "es": "Andanada",
+      "de": "Salve",
+      "pt": "Saraivada",
+      "it": "Raffica"
     },
     "description": {
       "en": "You can use your action to make a ranged attack against any number of creatures within 10 feet of a point you can see within your weapon's range, with a separate attack roll for each target.",
       "fr": "Tu peux utiliser ton action pour faire une attaque à distance contre autant de créatures que tu veux situées à 3 m d'un point que tu vois à portée de ton arme, avec un jet d'attaque séparé pour chaque cible.",
-      "es": "Puedes usar tu acción para hacer un ataque a distancia contra cualquier número de criaturas a 10 pies de un punto que puedas ver dentro del alcance de tu arma, con una tirada de ataque separada para cada una."
+      "es": "Puedes usar tu acción para hacer un ataque a distancia contra cualquier número de criaturas a 10 pies de un punto que puedas ver dentro del alcance de tu arma, con una tirada de ataque separada para cada una.",
+      "de": "Du kannst als Aktion beliebig viele Kreaturen im Umkreis von 3 m um einen Punkt, den du in Reichweite deiner Waffe siehst, im Fernkampf angreifen, mit einem eigenen Angriffswurf für jedes Ziel.",
+      "pt": "Você pode usar sua ação para fazer um ataque à distância contra qualquer número de criaturas a até 3 m de um ponto que possa ver ao alcance da sua arma, com uma jogada de ataque separada para cada alvo.",
+      "it": "Puoi usare la tua azione per effettuare un attacco a distanza contro un numero qualsiasi di creature entro 3 m da un punto che puoi vedere nella gittata dell'arma, con un tiro per colpire separato per ogni bersaglio."
     },
     "tags": [],
     "data": {},
@@ -684,12 +834,18 @@
     "label": {
       "en": "Whirlwind Attack",
       "fr": "Attaque tourbillonnante",
-      "es": "Ataque torbellino"
+      "es": "Ataque torbellino",
+      "de": "Wirbelwindangriff",
+      "pt": "Ataque Giratório",
+      "it": "Attacco Turbinante"
     },
     "description": {
       "en": "You can use your action to make a melee attack against any number of creatures within 5 feet of you, with a separate attack roll for each target.",
       "fr": "Tu peux utiliser ton action pour faire une attaque au corps à corps contre autant de créatures que tu veux situées à 1,50 m de toi, avec un jet d'attaque séparé pour chaque cible.",
-      "es": "Puedes usar tu acción para hacer un ataque cuerpo a cuerpo contra cualquier número de criaturas a 5 pies de ti, con una tirada de ataque separada para cada una."
+      "es": "Puedes usar tu acción para hacer un ataque cuerpo a cuerpo contra cualquier número de criaturas a 5 pies de ti, con una tirada de ataque separada para cada una.",
+      "de": "Du kannst als Aktion beliebig viele Kreaturen im Abstand von bis zu 1,5 m im Nahkampf angreifen, mit einem eigenen Angriffswurf für jedes Ziel.",
+      "pt": "Você pode usar sua ação para fazer um ataque corpo a corpo contra qualquer número de criaturas a até 1,5 m de você, com uma jogada de ataque separada para cada alvo.",
+      "it": "Puoi usare la tua azione per effettuare un attacco in mischia contro un numero qualsiasi di creature entro 1,5 m da te, con un tiro per colpire separato per ogni bersaglio."
     },
     "tags": [],
     "data": {},
@@ -702,12 +858,18 @@
     "label": {
       "en": "Evasion",
       "fr": "Dérobade",
-      "es": "Evasión"
+      "es": "Evasión",
+      "de": "Entrinnen",
+      "pt": "Evasão",
+      "it": "Elusione"
     },
     "description": {
       "en": "When an effect allows a Dexterity saving throw to take only half damage, you take no damage on a success and only half damage on a failure.",
       "fr": "Lorsqu'un effet permet un jet de sauvegarde de Dextérité pour ne subir que la moitié des dégâts, tu ne subis aucun dégât en cas de réussite et seulement la moitié en cas d'échec.",
-      "es": "Cuando un efecto permite una tirada de salvación de Destreza para recibir solo la mitad del daño, no recibes daño si la superas y solo la mitad si la fallas."
+      "es": "Cuando un efecto permite una tirada de salvación de Destreza para recibir solo la mitad del daño, no recibes daño si la superas y solo la mitad si la fallas.",
+      "de": "Wenn du bei einem Effekt durch einen Geschicklichkeitsrettungswurf nur halben Schaden erleiden würdest, erleidest du bei einem Erfolg keinen und bei einem Fehlschlag nur halben Schaden.",
+      "pt": "Quando um efeito permite um teste de resistência de Destreza para sofrer só metade do dano, você não sofre dano em um sucesso e sofre só metade em uma falha.",
+      "it": "Quando un effetto permette un tiro salvezza su Destrezza per dimezzare i danni, non subisci danni se riesci e ne subisci solo metà se fallisci."
     },
     "tags": [],
     "data": {},
@@ -720,12 +882,18 @@
     "label": {
       "en": "Stand Against the Tide",
       "fr": "Résister à la marée",
-      "es": "Resistir la marea"
+      "es": "Resistir la marea",
+      "de": "Gegen die Flut bestehen",
+      "pt": "Resistir à Maré",
+      "it": "Resistere alla Marea"
     },
     "description": {
       "en": "When a hostile creature misses you with a melee attack, you can use your reaction to force it to repeat the same attack against another creature (other than itself) of your choice.",
       "fr": "Lorsqu'une créature hostile te rate avec une attaque au corps à corps, tu peux utiliser ta réaction pour l'obliger à répéter la même attaque contre une autre créature de ton choix (autre qu'elle-même).",
-      "es": "Cuando una criatura hostil falle un ataque cuerpo a cuerpo contra ti, puedes usar tu reacción para obligarla a repetir el mismo ataque contra otra criatura de tu elección (que no sea ella misma)."
+      "es": "Cuando una criatura hostil falle un ataque cuerpo a cuerpo contra ti, puedes usar tu reacción para obligarla a repetir el mismo ataque contra otra criatura de tu elección (que no sea ella misma).",
+      "de": "Wenn dich eine feindliche Kreatur mit einem Nahkampfangriff verfehlt, kannst du sie als Reaktion zwingen, denselben Angriff gegen eine andere Kreatur deiner Wahl (außer sich selbst) zu wiederholen.",
+      "pt": "Quando uma criatura hostil erra você com um ataque corpo a corpo, você pode usar sua reação para forçá-la a repetir o mesmo ataque contra outra criatura (que não ela mesma) à sua escolha.",
+      "it": "Quando una creatura ostile ti manca con un attacco in mischia, puoi usare la reazione per obbligarla a ripetere lo stesso attacco contro un'altra creatura (diversa da se stessa) a tua scelta."
     },
     "tags": [],
     "data": {},
@@ -738,12 +906,18 @@
     "label": {
       "en": "Uncanny Dodge",
       "fr": "Esquive instinctive",
-      "es": "Esquiva asombrosa"
+      "es": "Esquiva asombrosa",
+      "de": "Unglaubliches Ausweichen",
+      "pt": "Esquiva Sobrenatural",
+      "it": "Schivata Prodigiosa"
     },
     "description": {
       "en": "When an attacker that you can see hits you with an attack, you can use your reaction to halve the attack's damage against you.",
       "fr": "Lorsqu'un attaquant que tu vois te touche avec une attaque, tu peux utiliser ta réaction pour réduire de moitié les dégâts de cette attaque.",
-      "es": "Cuando un atacante que puedas ver te impacta con un ataque, puedes usar tu reacción para reducir a la mitad el daño de ese ataque."
+      "es": "Cuando un atacante que puedas ver te impacta con un ataque, puedes usar tu reacción para reducir a la mitad el daño de ese ataque.",
+      "de": "Wenn dich ein Angreifer, den du sehen kannst, mit einem Angriff trifft, kannst du als Reaktion den Schaden dieses Angriffs gegen dich halbieren.",
+      "pt": "Quando um atacante que você possa ver acerta você com um ataque, você pode usar sua reação para reduzir o dano à metade.",
+      "it": "Quando un attaccante che puoi vedere ti colpisce, puoi usare la reazione per dimezzare i danni di quell'attacco contro di te."
     },
     "tags": [],
     "data": {},
@@ -756,13 +930,19 @@
     "label": {
       "en": "Hunter's Prey",
       "fr": "Proie du chasseur",
-      "es": "Presa del cazador"
+      "es": "Presa del cazador",
+      "de": "Beute des Jägers",
+      "pt": "Presa do Caçador",
+      "it": "Preda del Cacciatore"
     },
     "parentKey": "hunter",
     "description": {
       "en": "Choose one of the following: Colossus Slayer, Giant Killer or Horde Breaker.",
       "fr": "Choisis une option : Tueur de colosses, Tueur de géants ou Briseur de hordes.",
-      "es": "Elige una opción: Asesino de colosos, Asesino de gigantes o Rompehordas."
+      "es": "Elige una opción: Asesino de colosos, Asesino de gigantes o Rompehordas.",
+      "de": "Wähle eine Option: Kolosstöter, Riesentöter oder Hordenbrecher.",
+      "pt": "Escolha uma opção: Matador de Colossos, Matador de Gigantes ou Destruidor de Hordas.",
+      "it": "Scegli un'opzione: Uccisore di Colossi, Uccisore di Giganti o Sterminatore di Orde."
     },
     "level": 3,
     "tags": [],
@@ -775,12 +955,18 @@
         "label": {
           "en": "Hunter's prey",
           "fr": "Proie du chasseur",
-          "es": "Presa del cazador"
+          "es": "Presa del cazador",
+          "de": "Beute des Jägers",
+          "pt": "Presa do caçador",
+          "it": "Preda del cacciatore"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "hunters-prey"
@@ -803,13 +989,19 @@
     "label": {
       "en": "Defensive Tactics",
       "fr": "Tactiques défensives",
-      "es": "Tácticas defensivas"
+      "es": "Tácticas defensivas",
+      "de": "Verteidigungstaktiken",
+      "pt": "Táticas Defensivas",
+      "it": "Tattiche Difensive"
     },
     "parentKey": "hunter",
     "description": {
       "en": "Choose one of the following: Escape the Horde, Multiattack Defense or Steel Will.",
       "fr": "Choisis une option : Échapper à la horde, Défense contre les attaques multiples ou Volonté d'acier.",
-      "es": "Elige una opción: Escapar de la horda, Defensa contra ataques múltiples o Voluntad de acero."
+      "es": "Elige una opción: Escapar de la horda, Defensa contra ataques múltiples o Voluntad de acero.",
+      "de": "Wähle eine Option: Der Horde entkommen, Verteidigung gegen Mehrfachangriffe oder Stählerner Wille.",
+      "pt": "Escolha uma opção: Escapar da Horda, Defesa contra Ataques Múltiplos ou Vontade de Aço.",
+      "it": "Scegli un'opzione: Sfuggire all'Orda, Difesa dal Multiattacco o Volontà d'Acciaio."
     },
     "level": 7,
     "tags": [],
@@ -822,12 +1014,18 @@
         "label": {
           "en": "Defensive tactics",
           "fr": "Tactiques défensives",
-          "es": "Tácticas defensivas"
+          "es": "Tácticas defensivas",
+          "de": "Verteidigungstaktiken",
+          "pt": "Táticas defensivas",
+          "it": "Tattiche difensive"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "defensive-tactics"
@@ -850,13 +1048,19 @@
     "label": {
       "en": "Multiattack",
       "fr": "Attaques multiples",
-      "es": "Ataque múltiple"
+      "es": "Ataque múltiple",
+      "de": "Mehrfachangriff",
+      "pt": "Ataque Múltiplo",
+      "it": "Multiattacco"
     },
     "parentKey": "hunter",
     "description": {
       "en": "Choose one of the following: Volley or Whirlwind Attack.",
       "fr": "Choisis une option : Volée ou Attaque tourbillonnante.",
-      "es": "Elige una opción: Andanada o Ataque torbellino."
+      "es": "Elige una opción: Andanada o Ataque torbellino.",
+      "de": "Wähle eine Option: Salve oder Wirbelwindangriff.",
+      "pt": "Escolha uma opção: Saraivada ou Ataque Giratório.",
+      "it": "Scegli un'opzione: Raffica o Attacco Turbinante."
     },
     "level": 11,
     "tags": [],
@@ -869,12 +1073,18 @@
         "label": {
           "en": "Multiattack",
           "fr": "Attaques multiples",
-          "es": "Ataque múltiple"
+          "es": "Ataque múltiple",
+          "de": "Mehrfachangriff",
+          "pt": "Ataque Múltiplo",
+          "it": "Multiattacco"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "hunter-multiattack"
@@ -897,13 +1107,19 @@
     "label": {
       "en": "Superior Hunter's Defense",
       "fr": "Défense supérieure du chasseur",
-      "es": "Defensa superior del cazador"
+      "es": "Defensa superior del cazador",
+      "de": "Überlegene Verteidigung des Jägers",
+      "pt": "Defesa Superior do Caçador",
+      "it": "Difesa Superiore del Cacciatore"
     },
     "parentKey": "hunter",
     "description": {
       "en": "Choose one of the following: Evasion, Stand Against the Tide or Uncanny Dodge.",
       "fr": "Choisis une option : Dérobade, Résister à la marée ou Esquive instinctive.",
-      "es": "Elige una opción: Evasión, Resistir la marea o Esquiva asombrosa."
+      "es": "Elige una opción: Evasión, Resistir la marea o Esquiva asombrosa.",
+      "de": "Wähle eine Option: Entrinnen, Gegen die Flut bestehen oder Unglaubliches Ausweichen.",
+      "pt": "Escolha uma opção: Evasão, Resistir à Maré ou Esquiva Sobrenatural.",
+      "it": "Scegli un'opzione: Elusione, Resistere alla Marea o Schivata Prodigiosa."
     },
     "level": 15,
     "tags": [],
@@ -916,12 +1132,18 @@
         "label": {
           "en": "Superior hunter's defense",
           "fr": "Défense supérieure du chasseur",
-          "es": "Defensa superior del cazador"
+          "es": "Defensa superior del cazador",
+          "de": "Überlegene Verteidigung des Jägers",
+          "pt": "Defesa superior do caçador",
+          "it": "Difesa superiore del cacciatore"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "superior-hunters-defense"
@@ -944,13 +1166,19 @@
     "label": {
       "en": "Ranger's Companion",
       "fr": "Compagnon du rôdeur",
-      "es": "Compañero del explorador"
+      "es": "Compañero del explorador",
+      "de": "Gefährte des Waldläufers",
+      "pt": "Companheiro do Patrulheiro",
+      "it": "Compagno del Ranger"
     },
     "parentKey": "beast-master",
     "description": {
       "en": "You gain a beast companion of challenge rating 1/4 or lower, no larger than Medium. It adds your proficiency bonus to its AC, attack and damage rolls, and to its proficient saving throws and skills. Its hit point maximum equals its normal maximum or four times your ranger level, whichever is higher. It obeys your commands and acts on your turn; you can use your action to command it to Attack, Dash, Disengage, Dodge or Help. If it dies, you can bond with another beast over 8 hours.",
       "fr": "Tu obtiens un compagnon animal de facteur de puissance 1/4 ou moins, de taille Moyenne au plus. Il ajoute ton bonus de maîtrise à sa CA, à ses jets d'attaque et de dégâts, et à ses jets de sauvegarde et compétences maîtrisés. Son maximum de points de vie est égal à son maximum normal ou à quatre fois ton niveau de rôdeur, la valeur la plus haute étant retenue. Il obéit à tes ordres et agit pendant ton tour ; tu peux utiliser ton action pour lui ordonner d'Attaquer, Foncer, Se désengager, Esquiver ou Aider. S'il meurt, tu peux te lier à une autre bête en 8 heures.",
-      "es": "Obtienes un compañero bestia de valor de desafío 1/4 o menos, de tamaño Mediano o inferior. Suma tu bonificador por competencia a su CA, tiradas de ataque y daño, y a sus tiradas de salvación y habilidades con competencia. Sus puntos de golpe máximos son su máximo normal o cuatro veces tu nivel de explorador, lo que sea mayor. Obedece tus órdenes y actúa en tu turno; puedes usar tu acción para ordenarle Atacar, Correr, Retirarse, Esquivar o Ayudar. Si muere, puedes vincularte a otra bestia en 8 horas."
+      "es": "Obtienes un compañero bestia de valor de desafío 1/4 o menos, de tamaño Mediano o inferior. Suma tu bonificador por competencia a su CA, tiradas de ataque y daño, y a sus tiradas de salvación y habilidades con competencia. Sus puntos de golpe máximos son su máximo normal o cuatro veces tu nivel de explorador, lo que sea mayor. Obedece tus órdenes y actúa en tu turno; puedes usar tu acción para ordenarle Atacar, Correr, Retirarse, Esquivar o Ayudar. Si muere, puedes vincularte a otra bestia en 8 horas.",
+      "de": "Du erhältst einen Tiergefährten mit Herausforderungsgrad 1/4 oder niedriger, höchstens mittelgroß. Er addiert deinen Übungsbonus zu seiner RK, seinen Angriffs- und Schadenswürfen sowie seinen geübten Rettungswürfen und Fertigkeiten. Sein Trefferpunktemaximum entspricht seinem normalen Maximum oder dem Vierfachen deiner Waldläuferstufe, je nachdem, was höher ist. Er gehorcht dir und handelt in deinem Zug; als Aktion kannst du ihm Angriff, Spurt, Rückzug, Ausweichen oder Helfen befehlen. Stirbt er, kannst du in 8 Stunden eine Bindung zu einem anderen Tier aufbauen.",
+      "pt": "Você ganha uma fera companheira de nível de desafio 1/4 ou menor, no máximo Média. Ela soma seu bônus de proficiência à CA, às jogadas de ataque e dano, e aos testes de resistência e perícias em que é proficiente. O máximo de pontos de vida dela é o normal ou quatro vezes seu nível de patrulheiro, o que for maior. Ela obedece às suas ordens e age no seu turno; você pode usar sua ação para ordenar Atacar, Disparada, Desengajar, Esquivar ou Ajudar. Se ela morrer, você pode criar um vínculo com outra fera em 8 horas.",
+      "it": "Ottieni un compagno animale con grado di sfida 1/4 o inferiore, di taglia non superiore a Media. Aggiunge il tuo bonus di competenza alla CA, ai tiri per colpire e per i danni, e ai tiri salvezza e alle abilità in cui ha competenza. Il suo massimo di punti ferita è quello normale o quattro volte il tuo livello da ranger, il più alto dei due. Obbedisce ai tuoi ordini e agisce nel tuo turno; puoi usare la tua azione per ordinargli Attacco, Scatto, Disimpegno, Schivata o Aiuto. Se muore, puoi legarti a un'altra bestia in 8 ore."
     },
     "level": 3,
     "tags": [],
@@ -964,13 +1192,19 @@
     "label": {
       "en": "Exceptional Training",
       "fr": "Entraînement exceptionnel",
-      "es": "Entrenamiento excepcional"
+      "es": "Entrenamiento excepcional",
+      "de": "Außergewöhnliches Training",
+      "pt": "Treinamento Excepcional",
+      "it": "Addestramento Eccezionale"
     },
     "parentKey": "beast-master",
     "description": {
       "en": "On any of your turns when your companion doesn't attack, you can use a bonus action to command it to Dash, Disengage, Dodge or Help. Its attacks now count as magical.",
       "fr": "À chacun de tes tours où ton compagnon n'attaque pas, tu peux utiliser une action bonus pour lui ordonner de Foncer, Se désengager, Esquiver ou Aider. Ses attaques sont désormais considérées comme magiques.",
-      "es": "En cualquiera de tus turnos en que tu compañero no ataque, puedes usar una acción adicional para ordenarle Correr, Retirarse, Esquivar o Ayudar. Sus ataques cuentan ahora como mágicos."
+      "es": "En cualquiera de tus turnos en que tu compañero no ataque, puedes usar una acción adicional para ordenarle Correr, Retirarse, Esquivar o Ayudar. Sus ataques cuentan ahora como mágicos.",
+      "de": "In jedem deiner Züge, in dem dein Gefährte nicht angreift, kannst du ihm als Bonusaktion Spurt, Rückzug, Ausweichen oder Helfen befehlen. Seine Angriffe gelten nun als magisch.",
+      "pt": "Em qualquer turno seu em que o companheiro não ataque, você pode usar uma ação bônus para ordenar Disparada, Desengajar, Esquivar ou Ajudar. Os ataques dele agora contam como mágicos.",
+      "it": "In ogni tuo turno in cui il compagno non attacca, puoi usare un'azione bonus per ordinargli Scatto, Disimpegno, Schivata o Aiuto. I suoi attacchi contano ora come magici."
     },
     "level": 7,
     "tags": [],
@@ -984,13 +1218,19 @@
     "label": {
       "en": "Bestial Fury",
       "fr": "Furie bestiale",
-      "es": "Furia bestial"
+      "es": "Furia bestial",
+      "de": "Tierische Wut",
+      "pt": "Fúria Bestial",
+      "it": "Furia Bestiale"
     },
     "parentKey": "beast-master",
     "description": {
       "en": "When you command your companion to take the Attack action, it can make two attacks, or use Multiattack if it has it.",
       "fr": "Lorsque tu ordonnes à ton compagnon d'Attaquer, il peut faire deux attaques, ou utiliser Attaques multiples s'il dispose de cette action.",
-      "es": "Cuando ordenas a tu compañero realizar la acción de Atacar, puede hacer dos ataques, o usar Ataque múltiple si lo tiene."
+      "es": "Cuando ordenas a tu compañero realizar la acción de Atacar, puede hacer dos ataques, o usar Ataque múltiple si lo tiene.",
+      "de": "Wenn du deinem Gefährten die Angriffsaktion befiehlst, kann er zweimal angreifen oder Mehrfachangriff einsetzen, falls er darüber verfügt.",
+      "pt": "Quando ordena que o companheiro use a ação Atacar, ele pode fazer dois ataques, ou usar Ataque Múltiplo se o tiver.",
+      "it": "Quando ordini al compagno di effettuare l'azione di Attacco, può effettuare due attacchi o usare Multiattacco se lo possiede."
     },
     "level": 11,
     "tags": [],
@@ -1004,13 +1244,19 @@
     "label": {
       "en": "Share Spells",
       "fr": "Partage des sorts",
-      "es": "Compartir conjuros"
+      "es": "Compartir conjuros",
+      "de": "Zauber teilen",
+      "pt": "Compartilhar Magias",
+      "it": "Condividere Incantesimi"
     },
     "parentKey": "beast-master",
     "description": {
       "en": "When you cast a spell targeting yourself, you can also affect your companion with it if it is within 30 feet of you.",
       "fr": "Lorsque tu lances un sort qui te cible, tu peux aussi en faire bénéficier ton compagnon s'il est à 9 m de toi.",
-      "es": "Cuando lanzas un conjuro sobre ti, también puedes afectar con él a tu compañero si está a 30 pies de ti."
+      "es": "Cuando lanzas un conjuro sobre ti, también puedes afectar con él a tu compañero si está a 30 pies de ti.",
+      "de": "Wenn du einen Zauber auf dich selbst wirkst, kann er auch deinen Gefährten betreffen, sofern dieser höchstens 9 m von dir entfernt ist.",
+      "pt": "Quando conjura uma magia em si mesmo, você também pode afetar seu companheiro com ela se ele estiver a até 9 m de você.",
+      "it": "Quando lanci un incantesimo su te stesso, puoi farne beneficiare anche il compagno se si trova entro 9 m da te."
     },
     "level": 15,
     "tags": [],
@@ -1024,13 +1270,19 @@
     "label": {
       "en": "Fast Hands",
       "fr": "Mains lestes",
-      "es": "Manos rápidas"
+      "es": "Manos rápidas",
+      "de": "Schnelle Hände",
+      "pt": "Mãos Rápidas",
+      "it": "Mani Veloci"
     },
     "parentKey": "thief",
     "description": {
       "en": "You can use the bonus action granted by Cunning Action to make a Dexterity (Sleight of Hand) check, use your thieves' tools to disarm a trap or open a lock, or take the Use an Object action.",
       "fr": "Tu peux utiliser l'action bonus de ta Ruse pour faire un test de Dextérité (Escamotage), utiliser tes outils de voleur pour désamorcer un piège ou crocheter une serrure, ou Utiliser un objet.",
-      "es": "Puedes usar la acción adicional de Acción astuta para hacer una prueba de Destreza (Juego de manos), usar tus herramientas de ladrón para desactivar una trampa o abrir una cerradura, o Usar un objeto."
+      "es": "Puedes usar la acción adicional de Acción astuta para hacer una prueba de Destreza (Juego de manos), usar tus herramientas de ladrón para desactivar una trampa o abrir una cerradura, o Usar un objeto.",
+      "de": "Du kannst die Bonusaktion durch Raffinierte Aktion für einen Geschicklichkeitswurf (Fingerfertigkeit), zum Entschärfen einer Falle oder Öffnen eines Schlosses mit deinem Diebeswerkzeug oder für die Aktion Gegenstand verwenden nutzen.",
+      "pt": "Você pode usar a ação bônus concedida pela Ação Ardilosa para fazer um teste de Destreza (Prestidigitação), usar suas ferramentas de ladrão para desarmar uma armadilha ou abrir uma fechadura, ou realizar a ação Usar um Objeto.",
+      "it": "Puoi usare l'azione bonus conferita da Azione Scaltra per effettuare una prova di Destrezza (Rapidità di Mano), usare gli arnesi da scasso per disattivare una trappola o aprire una serratura, o effettuare l'azione di Usare un Oggetto."
     },
     "level": 3,
     "tags": [],
@@ -1044,13 +1296,19 @@
     "label": {
       "en": "Second-Story Work",
       "fr": "Monte-en-l'air",
-      "es": "Trabajo en las alturas"
+      "es": "Trabajo en las alturas",
+      "de": "Fassadenkletterer",
+      "pt": "Andarilho de Telhados",
+      "it": "Lavoro al Secondo Piano"
     },
     "parentKey": "thief",
     "description": {
       "en": "Climbing no longer costs you extra movement, and when you make a running jump, the distance you cover increases by a number of feet equal to your Dexterity modifier.",
       "fr": "Escalader ne te coûte plus de mouvement supplémentaire, et lorsque tu sautes avec élan, la distance parcourue augmente d'un nombre de pieds égal à ton modificateur de Dextérité.",
-      "es": "Trepar ya no te cuesta movimiento adicional, y al saltar con carrerilla la distancia aumenta tantos pies como tu modificador de Destreza."
+      "es": "Trepar ya no te cuesta movimiento adicional, y al saltar con carrerilla la distancia aumenta tantos pies como tu modificador de Destreza.",
+      "de": "Klettern kostet dich keine zusätzliche Bewegung mehr, und bei Sprüngen aus dem Lauf steigt die Weite um 30 cm pro Punkt deines Geschicklichkeitsmodifikators.",
+      "pt": "Escalar não custa mais movimento extra e, em um salto com corrida, a distância aumenta em 30 cm por ponto do seu modificador de Destreza.",
+      "it": "Scalare non ti costa più movimento extra e, quando salti con rincorsa, la distanza aumenta di 30 cm per ogni punto del modificatore di Destrezza."
     },
     "level": 3,
     "tags": [],
@@ -1064,13 +1322,19 @@
     "label": {
       "en": "Supreme Sneak",
       "fr": "Furtivité suprême",
-      "es": "Sigilo supremo"
+      "es": "Sigilo supremo",
+      "de": "Überragende Heimlichkeit",
+      "pt": "Furtividade Suprema",
+      "it": "Furtività Suprema"
     },
     "parentKey": "thief",
     "description": {
       "en": "You have advantage on a Dexterity (Stealth) check if you move no more than half your speed on the same turn.",
       "fr": "Tu as l'avantage aux tests de Dextérité (Discrétion) si tu ne te déplaces pas de plus de la moitié de ta vitesse pendant le même tour.",
-      "es": "Tienes ventaja en las pruebas de Destreza (Sigilo) si no te mueves más de la mitad de tu velocidad en el mismo turno."
+      "es": "Tienes ventaja en las pruebas de Destreza (Sigilo) si no te mueves más de la mitad de tu velocidad en el mismo turno.",
+      "de": "Du hast Vorteil bei Geschicklichkeitswürfen (Heimlichkeit), wenn du dich im selben Zug höchstens um die Hälfte deiner Bewegungsrate bewegst.",
+      "pt": "Você tem vantagem em um teste de Destreza (Furtividade) se não se mover mais que metade do seu deslocamento no mesmo turno.",
+      "it": "Hai vantaggio a una prova di Destrezza (Furtività) se nello stesso turno non ti muovi di più di metà della tua velocità."
     },
     "level": 9,
     "tags": [],
@@ -1084,13 +1348,19 @@
     "label": {
       "en": "Use Magic Device",
       "fr": "Utilisation d'objets magiques",
-      "es": "Usar objetos mágicos"
+      "es": "Usar objetos mágicos",
+      "de": "Magische Gegenstände benutzen",
+      "pt": "Usar Dispositivo Mágico",
+      "it": "Usare Oggetti Magici"
     },
     "parentKey": "thief",
     "description": {
       "en": "You ignore all class, race and level requirements on the use of magic items.",
       "fr": "Tu ignores toutes les conditions de classe, de race et de niveau pour utiliser les objets magiques.",
-      "es": "Ignoras todos los requisitos de clase, raza y nivel para usar objetos mágicos."
+      "es": "Ignoras todos los requisitos de clase, raza y nivel para usar objetos mágicos.",
+      "de": "Du ignorierst alle Voraussetzungen zu Klasse, Volk und Stufe beim Benutzen magischer Gegenstände.",
+      "pt": "Você ignora todos os requisitos de classe, raça e nível para o uso de itens mágicos.",
+      "it": "Ignori tutti i requisiti di classe, razza e livello per l'uso degli oggetti magici."
     },
     "level": 13,
     "tags": [],
@@ -1104,13 +1374,19 @@
     "label": {
       "en": "Thief's Reflexes",
       "fr": "Réflexes de voleur",
-      "es": "Reflejos de ladrón"
+      "es": "Reflejos de ladrón",
+      "de": "Reflexe des Diebs",
+      "pt": "Reflexos de Ladrão",
+      "it": "Riflessi da Furfante"
     },
     "parentKey": "thief",
     "description": {
       "en": "You can take two turns during the first round of any combat: your first turn at your normal initiative and your second at your initiative minus 10. You can't use this feature when you are surprised.",
       "fr": "Tu peux jouer deux tours pendant le premier round de tout combat : le premier à ton initiative normale et le second à ton initiative moins 10. Tu ne peux pas utiliser cette aptitude lorsque tu es surpris.",
-      "es": "Puedes jugar dos turnos durante la primera ronda de cualquier combate: el primero en tu iniciativa normal y el segundo en tu iniciativa menos 10. No puedes usar este rasgo si estás sorprendido."
+      "es": "Puedes jugar dos turnos durante la primera ronda de cualquier combate: el primero en tu iniciativa normal y el segundo en tu iniciativa menos 10. No puedes usar este rasgo si estás sorprendido.",
+      "de": "In der ersten Runde jedes Kampfes hast du zwei Züge: den ersten zu deiner normalen Initiative und den zweiten zu deiner Initiative minus 10. Wenn du überrascht bist, kannst du dieses Merkmal nicht nutzen.",
+      "pt": "Você pode ter dois turnos na primeira rodada de qualquer combate: o primeiro na sua iniciativa normal e o segundo na sua iniciativa menos 10. Não pode usar esta característica quando estiver surpreso.",
+      "it": "Puoi effettuare due turni nel primo round di ogni combattimento: il primo alla tua iniziativa normale e il secondo alla tua iniziativa meno 10. Non puoi usare questo privilegio quando sei sorpreso."
     },
     "level": 17,
     "tags": [],
@@ -1124,13 +1400,19 @@
     "label": {
       "en": "Bonus Proficiencies",
       "fr": "Maîtrises supplémentaires",
-      "es": "Competencias adicionales"
+      "es": "Competencias adicionales",
+      "de": "Zusätzliche Übungen",
+      "pt": "Proficiências Bônus",
+      "it": "Competenze Bonus"
     },
     "parentKey": "assassin",
     "description": {
       "en": "You gain proficiency with the disguise kit and the poisoner's kit.",
       "fr": "Tu obtiens la maîtrise du kit de déguisement et du kit d'empoisonneur.",
-      "es": "Obtienes competencia con los útiles para disfrazarse y los útiles de envenenador."
+      "es": "Obtienes competencia con los útiles para disfrazarse y los útiles de envenenador.",
+      "de": "Du bist im Umgang mit der Verkleidungs- und der Giftmischerausrüstung geübt.",
+      "pt": "Você ganha proficiência com o kit de disfarce e o kit de venenos.",
+      "it": "Ottieni competenza nei trucchi per il camuffamento e nelle sostanze da avvelenatore."
     },
     "level": 3,
     "tags": [],
@@ -1150,13 +1432,19 @@
     "label": {
       "en": "Assassinate",
       "fr": "Assassinat",
-      "es": "Asesinar"
+      "es": "Asesinar",
+      "de": "Meucheln",
+      "pt": "Assassinar",
+      "it": "Assassinare"
     },
     "parentKey": "assassin",
     "description": {
       "en": "You have advantage on attack rolls against any creature that hasn't taken a turn in the combat yet, and any hit you score against a surprised creature is a critical hit.",
       "fr": "Tu as l'avantage aux jets d'attaque contre toute créature qui n'a pas encore joué son tour dans le combat, et toute attaque qui touche une créature surprise est un coup critique.",
-      "es": "Tienes ventaja en las tiradas de ataque contra cualquier criatura que aún no haya jugado su turno en el combate, y cualquier impacto contra una criatura sorprendida es un crítico."
+      "es": "Tienes ventaja en las tiradas de ataque contra cualquier criatura que aún no haya jugado su turno en el combate, y cualquier impacto contra una criatura sorprendida es un crítico.",
+      "de": "Du hast Vorteil bei Angriffswürfen gegen Kreaturen, die im Kampf noch keinen Zug hatten, und jeder Treffer gegen eine überraschte Kreatur ist ein kritischer Treffer.",
+      "pt": "Você tem vantagem nas jogadas de ataque contra qualquer criatura que ainda não tenha agido no combate, e todo acerto contra uma criatura surpresa é um acerto crítico.",
+      "it": "Hai vantaggio ai tiri per colpire contro ogni creatura che non ha ancora avuto un turno nel combattimento, e ogni colpo a segno contro una creatura sorpresa è un colpo critico."
     },
     "level": 3,
     "tags": [],
@@ -1170,13 +1458,19 @@
     "label": {
       "en": "Infiltration Expertise",
       "fr": "Expert en infiltration",
-      "es": "Experto en infiltración"
+      "es": "Experto en infiltración",
+      "de": "Infiltrationsexpertise",
+      "pt": "Especialização em Infiltração",
+      "it": "Maestria nell'Infiltrazione"
     },
     "parentKey": "assassin",
     "description": {
       "en": "You can spend seven days and 25 gp to establish an unfailing false identity (history, profession, affiliations), including documentation and acquaintances. You can't take an identity that belongs to someone else.",
       "fr": "Tu peux consacrer sept jours et 25 po à établir une fausse identité infaillible (histoire, profession, affiliations), avec documents et connaissances. Tu ne peux pas usurper l'identité d'une personne existante.",
-      "es": "Puedes dedicar siete días y 25 po a establecer una identidad falsa infalible (historia, profesión, afiliaciones), con documentación y conocidos. No puedes adoptar la identidad de otra persona existente."
+      "es": "Puedes dedicar siete días y 25 po a establecer una identidad falsa infalible (historia, profesión, afiliaciones), con documentación y conocidos. No puedes adoptar la identidad de otra persona existente.",
+      "de": "In sieben Tagen und für 25 GM kannst du dir eine unfehlbare falsche Identität (Geschichte, Beruf, Zugehörigkeiten) samt Papieren und Bekannten aufbauen. Du kannst keine Identität annehmen, die jemand anderem gehört.",
+      "pt": "Você pode gastar sete dias e 25 PO para criar uma identidade falsa infalível (história, profissão, afiliações), com documentos e conhecidos. Não pode assumir uma identidade que pertença a outra pessoa.",
+      "it": "Puoi impiegare sette giorni e 25 mo per creare una falsa identità infallibile (storia, professione, affiliazioni), completa di documenti e conoscenze. Non puoi assumere un'identità che appartiene a qualcun altro."
     },
     "level": 9,
     "tags": [],
@@ -1190,13 +1484,19 @@
     "label": {
       "en": "Impostor",
       "fr": "Imposteur",
-      "es": "Impostor"
+      "es": "Impostor",
+      "de": "Hochstapler",
+      "pt": "Impostor",
+      "it": "Impostore"
     },
     "parentKey": "assassin",
     "description": {
       "en": "After studying a person's speech, writing and behavior for at least three hours, you can mimic them unerringly. Casual observers don't notice; a wary creature has disadvantage on its Wisdom (Insight) check against your Charisma (Deception) check.",
       "fr": "Après avoir étudié au moins trois heures la façon de parler, d'écrire et de se comporter d'une personne, tu peux l'imiter parfaitement. Les observateurs ordinaires ne remarquent rien ; une créature méfiante a le désavantage à son test de Sagesse (Perspicacité) contre ton test de Charisme (Tromperie).",
-      "es": "Tras estudiar al menos tres horas el habla, la escritura y el comportamiento de una persona, puedes imitarla a la perfección. Los observadores casuales no notan nada; una criatura recelosa tiene desventaja en su prueba de Sabiduría (Perspicacia) contra tu prueba de Carisma (Engaño)."
+      "es": "Tras estudiar al menos tres horas el habla, la escritura y el comportamiento de una persona, puedes imitarla a la perfección. Los observadores casuales no notan nada; una criatura recelosa tiene desventaja en su prueba de Sabiduría (Perspicacia) contra tu prueba de Carisma (Engaño).",
+      "de": "Wenn du Sprechweise, Schrift und Verhalten einer Person mindestens drei Stunden lang studiert hast, kannst du sie fehlerfrei nachahmen. Beiläufige Beobachter bemerken nichts; eine misstrauische Kreatur hat Nachteil bei ihrem Weisheitswurf (Motiv erkennen) gegen deinen Charismawurf (Täuschen).",
+      "pt": "Após estudar a fala, a escrita e o comportamento de uma pessoa por pelo menos três horas, você pode imitá-la perfeitamente. Observadores casuais não percebem; uma criatura desconfiada tem desvantagem no teste de Sabedoria (Intuição) contra seu teste de Carisma (Enganação).",
+      "it": "Dopo aver studiato la parlata, la scrittura e il comportamento di una persona per almeno tre ore, puoi imitarla alla perfezione. Gli osservatori occasionali non se ne accorgono; una creatura sospettosa ha svantaggio alla prova di Saggezza (Intuizione) contro la tua prova di Carisma (Inganno)."
     },
     "level": 13,
     "tags": [],
@@ -1210,13 +1510,19 @@
     "label": {
       "en": "Death Strike",
       "fr": "Frappe mortelle",
-      "es": "Golpe mortal"
+      "es": "Golpe mortal",
+      "de": "Todesstoß",
+      "pt": "Golpe Letal",
+      "it": "Colpo Mortale"
     },
     "parentKey": "assassin",
     "description": {
       "en": "When you hit a surprised creature, it must make a Constitution saving throw (DC 8 + your Dexterity modifier + your proficiency bonus). On a failure, double the damage of your attack against it.",
       "fr": "Lorsque tu touches une créature surprise, elle doit faire un jet de sauvegarde de Constitution (DD 8 + ton modificateur de Dextérité + ton bonus de maîtrise). En cas d'échec, double les dégâts de ton attaque contre elle.",
-      "es": "Cuando impactas a una criatura sorprendida, debe hacer una tirada de salvación de Constitución (CD 8 + tu modificador de Destreza + tu bonificador por competencia). Si falla, duplica el daño de tu ataque contra ella."
+      "es": "Cuando impactas a una criatura sorprendida, debe hacer una tirada de salvación de Constitución (CD 8 + tu modificador de Destreza + tu bonificador por competencia). Si falla, duplica el daño de tu ataque contra ella.",
+      "de": "Wenn du eine überraschte Kreatur triffst, muss sie einen Konstitutionsrettungswurf ausführen (SG 8 + dein Geschicklichkeitsmodifikator + dein Übungsbonus). Bei einem Fehlschlag wird der Schaden deines Angriffs gegen sie verdoppelt.",
+      "pt": "Quando acerta uma criatura surpresa, ela deve fazer um teste de resistência de Constituição (CD 8 + seu modificador de Destreza + seu bônus de proficiência). Se falhar, dobre o dano do seu ataque contra ela.",
+      "it": "Quando colpisci una creatura sorpresa, questa deve effettuare un tiro salvezza su Costituzione (CD 8 + modificatore di Destrezza + bonus di competenza). Se fallisce, i danni del tuo attacco contro di essa sono raddoppiati."
     },
     "level": 17,
     "tags": [],
@@ -1230,13 +1536,19 @@
     "label": {
       "en": "Spellcasting",
       "fr": "Incantation",
-      "es": "Lanzamiento de conjuros"
+      "es": "Lanzamiento de conjuros",
+      "de": "Zauberwirken",
+      "pt": "Conjuração",
+      "it": "Incantesimi"
     },
     "parentKey": "arcane-trickster",
     "description": {
       "en": "You cast wizard spells using Intelligence. You know the mage hand cantrip and two other wizard cantrips (one more at 10th level), and three 1st-level wizard spells, mostly enchantment and illusion (one spell from any school at 3rd, 8th, 14th and 20th level). You learn more spells as you level and can replace one each time.",
       "fr": "Tu lances des sorts de magicien grâce à l'Intelligence. Tu connais le sort mineur main de mage et deux autres sorts mineurs de magicien (un de plus au niveau 10), ainsi que trois sorts de magicien de niveau 1, surtout d'enchantement et d'illusion (un sort de n'importe quelle école aux niveaux 3, 8, 14 et 20). Tu apprends d'autres sorts en progressant et peux en remplacer un à chaque fois.",
-      "es": "Lanzas conjuros de mago con Inteligencia. Conoces el truco mano de mago y otros dos trucos de mago (uno más en el nivel 10), y tres conjuros de mago de nivel 1, sobre todo de encantamiento e ilusión (un conjuro de cualquier escuela en los niveles 3, 8, 14 y 20). Aprendes más conjuros al subir de nivel y puedes sustituir uno cada vez."
+      "es": "Lanzas conjuros de mago con Inteligencia. Conoces el truco mano de mago y otros dos trucos de mago (uno más en el nivel 10), y tres conjuros de mago de nivel 1, sobre todo de encantamiento e ilusión (un conjuro de cualquier escuela en los niveles 3, 8, 14 y 20). Aprendes más conjuros al subir de nivel y puedes sustituir uno cada vez.",
+      "de": "Du wirkst Magierzauber mit Intelligenz. Du kennst den Zaubertrick Magierhand und zwei weitere Magierzaubertricks (einen mehr auf der 10. Stufe) sowie drei Magierzauber des 1. Grades, überwiegend Verzauberung und Illusion (auf der 3., 8., 14. und 20. Stufe je ein Zauber beliebiger Schule). Beim Aufsteigen lernst du weitere Zauber und kannst jeweils einen ersetzen.",
+      "pt": "Você conjura magias de mago usando Inteligência. Você conhece o truque mãos mágicas e outros dois truques de mago (mais um no 10º nível), e três magias de mago de 1º nível, na maioria de encantamento e ilusão (uma magia de qualquer escola no 3º, 8º, 14º e 20º nível). Você aprende mais magias ao subir de nível e pode substituir uma a cada vez.",
+      "it": "Lanci incantesimi da mago usando l'Intelligenza. Conosci il trucchetto mano magica e altri due trucchetti da mago (un altro al 10° livello), e tre incantesimi da mago di 1° livello, per lo più di ammaliamento e illusione (uno di qualsiasi scuola al 3°, 8°, 14° e 20° livello). Impari altri incantesimi salendo di livello e puoi sostituirne uno ogni volta."
     },
     "level": 3,
     "tags": [],
@@ -1363,13 +1675,19 @@
     "label": {
       "en": "Mage Hand Legerdemain",
       "fr": "Escamotage de la main de mage",
-      "es": "Prestidigitación con mano de mago"
+      "es": "Prestidigitación con mano de mago",
+      "de": "Taschenspielerei der Magierhand",
+      "pt": "Truques das Mãos Mágicas",
+      "it": "Mano Magica Furtiva"
     },
     "parentKey": "arcane-trickster",
     "description": {
       "en": "When you cast mage hand, you can make the hand invisible, and use it to stow or retrieve an object in a container worn or carried by another creature, pick locks and disarm traps with thieves' tools at range. You can perform one of these tasks without being noticed with a Dexterity (Sleight of Hand) check contested by the creature's Wisdom (Perception). You can control the hand with the bonus action of Cunning Action.",
       "fr": "Lorsque tu lances main de mage, tu peux rendre la main invisible et l'utiliser pour déposer ou prendre un objet dans un contenant porté par une autre créature, crocheter des serrures et désamorcer des pièges à distance avec des outils de voleur. Tu peux accomplir l'une de ces tâches sans être remarqué grâce à un test de Dextérité (Escamotage) opposé à la Sagesse (Perception) de la créature. Tu peux contrôler la main avec l'action bonus de ta Ruse.",
-      "es": "Cuando lanzas mano de mago, puedes hacer la mano invisible y usarla para guardar o sacar un objeto de un contenedor que lleve otra criatura, y abrir cerraduras y desactivar trampas a distancia con herramientas de ladrón. Puedes hacer una de estas tareas sin ser visto con una prueba de Destreza (Juego de manos) enfrentada a la Sabiduría (Percepción) de la criatura. Puedes controlar la mano con la acción adicional de Acción astuta."
+      "es": "Cuando lanzas mano de mago, puedes hacer la mano invisible y usarla para guardar o sacar un objeto de un contenedor que lleve otra criatura, y abrir cerraduras y desactivar trampas a distancia con herramientas de ladrón. Puedes hacer una de estas tareas sin ser visto con una prueba de Destreza (Juego de manos) enfrentada a la Sabiduría (Percepción) de la criatura. Puedes controlar la mano con la acción adicional de Acción astuta.",
+      "de": "Wenn du Magierhand wirkst, kannst du die Hand unsichtbar machen und mit ihr einen Gegenstand in einen Behälter legen oder daraus entnehmen, den eine andere Kreatur trägt, sowie aus der Ferne mit Diebeswerkzeug Schlösser knacken und Fallen entschärfen. Mit einem Geschicklichkeitswurf (Fingerfertigkeit) gegen die Weisheit (Wahrnehmung) der Kreatur bleibst du dabei unbemerkt. Du kannst die Hand mit der Bonusaktion von Raffinierte Aktion steuern.",
+      "pt": "Quando conjura mãos mágicas, você pode tornar a mão invisível e usá-la para guardar ou retirar um objeto de um recipiente que outra criatura vista ou carregue, e abrir fechaduras ou desarmar armadilhas à distância com ferramentas de ladrão. Você pode fazer isso sem ser notado com um teste de Destreza (Prestidigitação) contra a Sabedoria (Percepção) da criatura. Pode controlar a mão com a ação bônus da Ação Ardilosa.",
+      "it": "Quando lanci mano magica, puoi rendere la mano invisibile e usarla per riporre o prelevare un oggetto da un contenitore indossato o trasportato da un'altra creatura, scassinare serrature e disattivare trappole a distanza con gli arnesi da scasso. Puoi farlo senza essere notato con una prova di Destrezza (Rapidità di Mano) contrapposta a Saggezza (Percezione) della creatura. Puoi controllare la mano con l'azione bonus di Azione Scaltra."
     },
     "level": 3,
     "tags": [],
@@ -1383,13 +1701,19 @@
     "label": {
       "en": "Magical Ambush",
       "fr": "Embuscade magique",
-      "es": "Emboscada mágica"
+      "es": "Emboscada mágica",
+      "de": "Magischer Hinterhalt",
+      "pt": "Emboscada Mágica",
+      "it": "Imboscata Magica"
     },
     "parentKey": "arcane-trickster",
     "description": {
       "en": "If you are hidden from a creature when you cast a spell on it, it has disadvantage on any saving throw it makes against the spell this turn.",
       "fr": "Si tu es caché d'une créature lorsque tu lances un sort sur elle, elle a le désavantage à ses jets de sauvegarde contre ce sort ce tour-ci.",
-      "es": "Si estás escondido de una criatura cuando le lanzas un conjuro, tiene desventaja en las tiradas de salvación contra él ese turno."
+      "es": "Si estás escondido de una criatura cuando le lanzas un conjuro, tiene desventaja en las tiradas de salvación contra él ese turno.",
+      "de": "Wenn du beim Wirken eines Zaubers vor einer Kreatur versteckt bist, hat sie in diesem Zug Nachteil bei Rettungswürfen gegen den Zauber.",
+      "pt": "Se estiver escondido de uma criatura ao conjurar uma magia nela, ela tem desvantagem em qualquer teste de resistência contra a magia neste turno.",
+      "it": "Se sei nascosto da una creatura quando lanci un incantesimo su di essa, questa ha svantaggio a ogni tiro salvezza contro l'incantesimo in questo turno."
     },
     "level": 9,
     "tags": [],
@@ -1403,13 +1727,19 @@
     "label": {
       "en": "Versatile Trickster",
       "fr": "Arnaqueur polyvalent",
-      "es": "Embaucador versátil"
+      "es": "Embaucador versátil",
+      "de": "Vielseitiger Betrüger",
+      "pt": "Trapaceiro Versátil",
+      "it": "Mistificatore Versatile"
     },
     "parentKey": "arcane-trickster",
     "description": {
       "en": "As a bonus action on your turn, you can designate a creature within 5 feet of your spectral hand: you have advantage on attack rolls against it until the end of the turn.",
       "fr": "Par une action bonus pendant ton tour, tu peux désigner une créature à 1,50 m de ta main spectrale : tu as l'avantage aux jets d'attaque contre elle jusqu'à la fin du tour.",
-      "es": "Como acción adicional en tu turno, puedes designar a una criatura a 5 pies de tu mano espectral: tienes ventaja en las tiradas de ataque contra ella hasta el final del turno."
+      "es": "Como acción adicional en tu turno, puedes designar a una criatura a 5 pies de tu mano espectral: tienes ventaja en las tiradas de ataque contra ella hasta el final del turno.",
+      "de": "Als Bonusaktion in deinem Zug kannst du eine Kreatur im Abstand von bis zu 1,5 m von deiner Geisterhand bestimmen: Du hast bis zum Ende des Zugs Vorteil bei Angriffswürfen gegen sie.",
+      "pt": "Com uma ação bônus no seu turno, você pode designar uma criatura a até 1,5 m da sua mão espectral: tem vantagem nas jogadas de ataque contra ela até o fim do turno.",
+      "it": "Con un'azione bonus nel tuo turno, puoi designare una creatura entro 1,5 m dalla tua mano spettrale: hai vantaggio ai tiri per colpire contro di essa fino alla fine del turno."
     },
     "level": 13,
     "tags": [],
@@ -1423,13 +1753,19 @@
     "label": {
       "en": "Spell Thief",
       "fr": "Voleur de sorts",
-      "es": "Ladrón de conjuros"
+      "es": "Ladrón de conjuros",
+      "de": "Zauberdieb",
+      "pt": "Ladrão de Magias",
+      "it": "Ladro di Incantesimi"
     },
     "parentKey": "arcane-trickster",
     "description": {
       "en": "Immediately after a creature casts a spell that targets you or includes you in its area, you can use your reaction to force it to make a saving throw with its spellcasting modifier against your spell save DC. On a failure, you negate the spell's effect against you and steal the knowledge of it for 8 hours if it is of a level you can cast; the creature can't cast it during that time. Once per long rest.",
       "fr": "Juste après qu'une créature a lancé un sort qui te cible ou t'inclut dans sa zone, tu peux utiliser ta réaction pour l'obliger à faire un jet de sauvegarde avec son modificateur d'incantation contre ton DD de sort. En cas d'échec, tu annules l'effet du sort sur toi et en voles la connaissance pendant 8 heures s'il est d'un niveau que tu peux lancer ; la créature ne peut pas le lancer pendant ce temps. Une fois par repos long.",
-      "es": "Justo después de que una criatura lance un conjuro que te tenga como objetivo o te incluya en su área, puedes usar tu reacción para obligarla a hacer una tirada de salvación con su modificador de lanzamiento contra tu CD de conjuro. Si falla, anulas el efecto contra ti y robas su conocimiento durante 8 horas si es de un nivel que puedas lanzar; la criatura no puede lanzarlo mientras tanto. Una vez por descanso largo."
+      "es": "Justo después de que una criatura lance un conjuro que te tenga como objetivo o te incluya en su área, puedes usar tu reacción para obligarla a hacer una tirada de salvación con su modificador de lanzamiento contra tu CD de conjuro. Si falla, anulas el efecto contra ti y robas su conocimiento durante 8 horas si es de un nivel que puedas lanzar; la criatura no puede lanzarlo mientras tanto. Una vez por descanso largo.",
+      "de": "Unmittelbar nachdem eine Kreatur einen Zauber gewirkt hat, der auf dich zielt oder dich in seinem Bereich einschließt, kannst du sie als Reaktion zu einem Rettungswurf mit ihrem Zauberattributsmodifikator gegen deinen Zauberrettungswurf-SG zwingen. Bei einem Fehlschlag hebst du den Effekt des Zaubers gegen dich auf und stiehlst für 8 Stunden das Wissen darum, sofern du seinen Grad wirken kannst; die Kreatur kann ihn in dieser Zeit nicht wirken. Einmal pro langer Rast.",
+      "pt": "Imediatamente após uma criatura conjurar uma magia que tenha você como alvo ou inclua você na área, você pode usar sua reação para forçá-la a um teste de resistência com o modificador de conjuração dela contra sua CD de magia. Se falhar, você anula o efeito da magia contra você e rouba o conhecimento dela por 8 horas, se for de um nível que possa conjurar; a criatura não pode conjurá-la nesse tempo. Uma vez por descanso longo.",
+      "it": "Subito dopo che una creatura lancia un incantesimo che ti bersaglia o ti include nella sua area, puoi usare la reazione per obbligarla a un tiro salvezza con il suo modificatore da incantatore contro la CD dei tuoi incantesimi. Se fallisce, annulli l'effetto dell'incantesimo contro di te e ne rubi la conoscenza per 8 ore se è di un livello che puoi lanciare; nel frattempo la creatura non può lanciarlo. Una volta per riposo lungo."
     },
     "level": 17,
     "tags": [],

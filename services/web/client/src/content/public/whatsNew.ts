@@ -21,4 +21,16 @@ export const WHATS_NEW_SECTION: Record<
     title: "Novedades en Chariot",
     viewer: { versionsNav: "Versiones", versionSelect: "Elegir una versión", latest: "Actual" },
   },
+  de: {
+    title: "Neuigkeiten bei Chariot",
+    viewer: { versionsNav: "Versionen", versionSelect: "Version auswählen", latest: "Aktuell" },
+  },
+  pt: {
+    title: "Novidades no Chariot",
+    viewer: { versionsNav: "Versões", versionSelect: "Escolher uma versão", latest: "Atual" },
+  },
+  it: {
+    title: "Novità su Chariot",
+    viewer: { versionsNav: "Versioni", versionSelect: "Scegli una versione", latest: "Attuale" },
+  },
 };

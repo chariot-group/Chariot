@@ -150,7 +150,7 @@
       "lead": "Parte de la necesidad, abre el componente y copia su código en «Show code».",
       "ruleReuse": "Reutilizar un componente existente antes de crear uno.",
       "ruleStory": "Todo componente creado o modificado tiene su story en el mismo cambio.",
-      "ruleText": "Ningún texto fijo: todo pasa por las traducciones (fr, en, es).",
+      "ruleText": "Ningún texto fijo: todo pasa por las traducciones, en todos los idiomas disponibles.",
       "ruleDesign": "Las reglas de diseño (colores, espaciado, móvil) están en docs/design.md.",
       "rulesTitle": "Antes de escribir una pantalla",
       "groups": {

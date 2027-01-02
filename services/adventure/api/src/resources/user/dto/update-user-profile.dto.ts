@@ -11,6 +11,10 @@ import {
   MinLength,
 } from 'class-validator';
 import {
+  SUPPORTED_LOCALES,
+  type SupportedLocale,
+} from '@/common/constants/locale.constant';
+import {
   PERSON_NAME_MAX_LENGTH,
   PERSON_NAME_MIN_LENGTH,
   PERSON_NAME_PATTERN,
@@ -22,9 +26,6 @@ const CleanPersonName = () =>
   Transform(({ value }) =>
     typeof value === 'string' ? cleanPersonName(value) : value,
   );
-
-export const SUPPORTED_USER_LOCALES = ['fr', 'en', 'es'] as const;
-export type SupportedUserLocale = (typeof SUPPORTED_USER_LOCALES)[number];
 
 export const SUPPORTED_MEASUREMENT_UNITS = ['metric', 'imperial'] as const;
 export type SupportedMeasurementUnit =
@@ -87,15 +88,15 @@ export class UpdateUserProfileDto {
   @ApiProperty({
     description: 'User preferred UI locale',
     example: 'fr',
-    enum: SUPPORTED_USER_LOCALES,
+    enum: SUPPORTED_LOCALES,
     required: false,
   })
   @IsOptional()
   @IsString()
-  @IsIn(SUPPORTED_USER_LOCALES, {
-    message: 'Preferred locale must be one of: fr, en, es',
+  @IsIn(SUPPORTED_LOCALES, {
+    message: `Preferred locale must be one of: ${SUPPORTED_LOCALES.join(', ')}`,
   })
-  preferredLocale?: SupportedUserLocale;
+  preferredLocale?: SupportedLocale;
 
   @ApiProperty({
     description: 'User preferred measurement unit',

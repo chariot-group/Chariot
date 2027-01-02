@@ -2,9 +2,12 @@ import type { Metadata, ResolvedMetadata } from "next";
 import { Locale, locales } from "@/i18n/request";
 import { SHOWCASE_ASSETS } from "@/constants/public/showcase-assets";
 import { HOME_FAQ_ITEMS } from "@/content/public/homeFaq";
+import deMessages from "@/../messages/de.json";
 import enMessages from "@/../messages/en.json";
 import esMessages from "@/../messages/es.json";
 import frMessages from "@/../messages/fr.json";
+import itMessages from "@/../messages/it.json";
+import ptMessages from "@/../messages/pt.json";
 
 /** Public pages default to English (`x-default`, unknown locale), like the app: `/` serves it without a stated language. */
 const defaultLocale: Locale = "en";
@@ -144,12 +147,114 @@ const SEO_BY_LOCALE: Record<
     classification: "Herramienta para directores de juego y campañas de D&D",
     alternativeNames: ["Chariot", "Chariot App", "Chariot DnD", "Chariot Rol de Mesa"],
   },
+  de: {
+    title: "D&D 5e Charakterbogen erstellen & SL-Tool | Chariot",
+    description:
+      "Erstelle deinen D&D 5e Charakterbogen mit einem kostenlosen Assistenten und spiele am Tisch: synchronisierte Bögen, Kämpfe, Initiative, Kampagnen.",
+    keywords: [
+      "D&D Charakter erstellen",
+      "D&D 5e Charakterbogen",
+      "DnD Charakterbogen deutsch",
+      "D&D Charakterbogen PDF",
+      "D&D Charakter Generator",
+      "DnD 5e Charaktererstellung",
+      "Chariot",
+      "Pen and Paper App",
+      "Spielleiter Tool",
+      "D&D Kampagne verwalten",
+      "Initiative Tracker D&D",
+      "Kampf Tracker Pen and Paper",
+      "App für Spielleiter",
+    ],
+    ogLocale: "de_DE",
+    socialEyebrow: "Pen-&-Paper-App für Spielleiter",
+    socialSubtitle:
+      "Kampagnen, Kämpfe, Initiative und eine Bibliothek mit Zaubern und Monstern für D&D und andere Pen-&-Paper-Rollenspiele.",
+    softwareFeatures: [
+      "Mehrspieler-Sitzungen in Echtzeit",
+      "Kampf- und Initiative-Tracker",
+      "D&D-5e-Charakterbögen",
+      "Community-Bibliothek mit Zaubern und Monstern",
+    ],
+    category: "Rollenspiel-Software",
+    classification: "Werkzeug für Spielleiter und D&D-Kampagnen",
+    alternativeNames: ["Chariot", "Chariot App", "Chariot DnD", "Chariot Pen and Paper"],
+  },
+  pt: {
+    title: "Ficha de personagem D&D 5e e ferramenta do Mestre | Chariot",
+    description:
+      "Crie sua ficha de personagem de D&D 5e com um assistente guiado grátis e jogue com sua mesa: fichas sincronizadas, combates, iniciativa e campanhas.",
+    keywords: [
+      "criar ficha D&D",
+      "ficha de personagem D&D 5e",
+      "ficha D&D 5e em português",
+      "criador de personagem D&D",
+      "ficha de personagem D&D PDF",
+      "gerador de personagem D&D 5e",
+      "Chariot",
+      "aplicativo RPG de mesa",
+      "ferramenta para mestre de RPG",
+      "gerenciar campanha D&D",
+      "rastreador de iniciativa D&D",
+      "controle de combate RPG",
+      "app para mestre de RPG",
+    ],
+    ogLocale: "pt_BR",
+    socialEyebrow: "Aplicativo de RPG de mesa para Mestres",
+    socialSubtitle:
+      "Gerencie campanhas, combates, iniciativa e uma biblioteca de magias e monstros para D&D e outros RPGs de mesa.",
+    softwareFeatures: [
+      "Sessões multijogador em tempo real",
+      "Controle de combate e iniciativa",
+      "Fichas de personagem D&D 5e",
+      "Biblioteca da comunidade de magias e monstros",
+    ],
+    category: "Software de RPG de mesa",
+    classification: "Ferramenta para Mestres e campanhas de D&D",
+    alternativeNames: ["Chariot", "Chariot App", "Chariot DnD", "Chariot RPG de Mesa"],
+  },
+  it: {
+    title: "Scheda personaggio D&D 5e e strumento per il GM | Chariot",
+    description:
+      "Crea la tua scheda personaggio D&D 5e con una procedura guidata gratuita e gioca al tavolo: schede sincronizzate, scontri, iniziativa e campagne.",
+    keywords: [
+      "creare scheda personaggio D&D",
+      "scheda personaggio D&D 5e",
+      "scheda D&D 5e italiano",
+      "creazione personaggio D&D",
+      "scheda personaggio D&D PDF",
+      "generatore di personaggi D&D 5e",
+      "Chariot",
+      "app gioco di ruolo",
+      "strumento per game master",
+      "gestione campagna D&D",
+      "tracker iniziativa D&D",
+      "gestione combattimento GDR",
+      "app per dungeon master",
+    ],
+    ogLocale: "it_IT",
+    socialEyebrow: "App per giochi di ruolo e Game Master",
+    socialSubtitle:
+      "Gestisci campagne, scontri, iniziativa e una libreria di incantesimi e mostri per D&D e altri giochi di ruolo da tavolo.",
+    softwareFeatures: [
+      "Sessioni multigiocatore in tempo reale",
+      "Gestione di combattimento e iniziativa",
+      "Schede personaggio D&D 5e",
+      "Libreria della community di incantesimi e mostri",
+    ],
+    category: "Software per giochi di ruolo",
+    classification: "Strumento per Game Master e campagne di D&D",
+    alternativeNames: ["Chariot", "Chariot App", "Chariot DnD", "Chariot Gioco di Ruolo"],
+  },
 };
 
 const PUBLIC_FAQ_MESSAGES: Record<Locale, Record<string, string>> = {
   fr: frMessages.public.faq,
   en: enMessages.public.faq,
   es: esMessages.public.faq,
+  de: deMessages.public.faq,
+  pt: ptMessages.public.faq,
+  it: itMessages.public.faq,
 };
 
 /**
@@ -180,6 +285,24 @@ const LEGAL_PAGE_TITLES: Record<Locale, Record<"tou" | "tos" | "privacyPolicy" |
     privacyPolicy: "Política de privacidad",
     legalNotice: "Avisos legales",
   },
+  de: {
+    tou: "Nutzungsbedingungen",
+    tos: "Allgemeine Verkaufsbedingungen",
+    privacyPolicy: "Datenschutzerklärung",
+    legalNotice: "Impressum",
+  },
+  pt: {
+    tou: "Termos de uso",
+    tos: "Termos de venda",
+    privacyPolicy: "Política de privacidade",
+    legalNotice: "Avisos legais",
+  },
+  it: {
+    tou: "Condizioni generali di utilizzo",
+    tos: "Condizioni generali di vendita",
+    privacyPolicy: "Informativa sulla privacy",
+    legalNotice: "Note legali",
+  },
 };
 
 /** Suffix of the legal pages' `<title>`: the brand and what it is, so these short titles still say what the site is. */
@@ -187,6 +310,9 @@ const LEGAL_TITLE_SUFFIX: Record<Locale, string> = {
   fr: "Chariot, outil D&D 5e",
   en: "Chariot, the D&D 5e tool",
   es: "Chariot, herramienta D&D 5e",
+  de: "Chariot, Tool für D&D 5e",
+  pt: "Chariot, ferramenta D&D 5e",
+  it: "Chariot, strumento D&D 5e",
 };
 
 const SHARED_METADATA: Metadata = {
@@ -317,6 +443,9 @@ const LEGAL_PAGE_DESCRIPTION: Record<Locale, string> = {
   fr: "{title} de Chariot, l'outil gratuit pour créer ta fiche de personnage D&D 5e et gérer tes campagnes de jeu de rôle.",
   en: "{title} of Chariot, the free tool to build your D&D 5e character sheet and run your tabletop roleplaying campaigns.",
   es: "{title} de Chariot, la herramienta gratuita para crear tu hoja de personaje de D&D 5e y gestionar tus campañas de rol.",
+  de: "{title} von Chariot, dem kostenlosen Tool für deinen D&D-5e-Charakterbogen und deine Pen-&-Paper-Kampagnen.",
+  pt: "{title} do Chariot, a ferramenta grátis para criar sua ficha de personagem de D&D 5e e gerenciar suas campanhas de RPG.",
+  it: "{title} di Chariot, lo strumento gratuito per creare la tua scheda personaggio D&D 5e e gestire le tue campagne di ruolo.",
 };
 
 export function getLegalPageTitle(locale: string, page: "tou" | "tos" | "privacyPolicy" | "legalNotice") {

@@ -1,17 +1,23 @@
 {
   "key": "dnd5e-2014",
   "gameSystem": "DND_5E",
-  "version": 39,
+  "version": 40,
   "status": "published",
   "name": {
     "en": "Dungeons & Dragons 5e (2014)",
     "fr": "Donjons & Dragons 5e (2014)",
-    "es": "Dungeons & Dragons 5e (2014)"
+    "es": "Dungeons & Dragons 5e (2014)",
+    "de": "Dungeons & Dragons 5e (2014)",
+    "pt": "Dungeons & Dragons 5e (2014)",
+    "it": "Dungeons & Dragons 5e (2014)"
   },
   "description": {
     "en": "Character builder for the 2014 rules of the fifth edition.",
     "fr": "Création de personnage pour les règles 2014 de la cinquième édition.",
-    "es": "Creación de personajes para las reglas de 2014 de la quinta edición."
+    "es": "Creación de personajes para las reglas de 2014 de la quinta edición.",
+    "de": "Charaktererstellung nach den Regeln der fünften Edition von 2014.",
+    "pt": "Criação de personagem pelas regras de 2014 da quinta edição.",
+    "it": "Creazione del personaggio secondo le regole del 2014 della quinta edizione."
   },
   "data": {
     "sheetImport": {
@@ -114,17 +120,26 @@
         "title": {
           "en": "Your choices",
           "fr": "Tes choix",
-          "es": "Tus elecciones"
+          "es": "Tus elecciones",
+          "de": "Deine Entscheidungen",
+          "pt": "Suas escolhas",
+          "it": "Le tue scelte"
         },
         "breadcrumb": {
           "en": "Choices",
           "fr": "Choix",
-          "es": "Elecciones"
+          "es": "Elecciones",
+          "de": "Entscheidungen",
+          "pt": "Escolhas",
+          "it": "Scelte"
         },
         "description": {
           "en": "Choose your race, your class and your background: the next pages explain what they give you.",
           "fr": "Choisis ta race, ta classe et ton historique : les pages suivantes expliquent ce qu'ils t'apportent.",
-          "es": "Elige tu raza, tu clase y tu trasfondo: las páginas siguientes explican lo que te aportan."
+          "es": "Elige tu raza, tu clase y tu trasfondo: las páginas siguientes explican lo que te aportan.",
+          "de": "Wähle Volk, Klasse und Hintergrund: Die nächsten Seiten erklären, was sie dir geben.",
+          "pt": "Escolha sua raça, sua classe e seu antecedente: as próximas páginas explicam o que eles dão a você.",
+          "it": "Scegli la razza, la classe e il background: le pagine successive spiegano cosa ti offrono."
         },
         "modes": ["creation"],
         "fields": [
@@ -135,7 +150,10 @@
             "label": {
               "en": "Race",
               "fr": "Race",
-              "es": "Raza"
+              "es": "Raza",
+              "de": "Volk",
+              "pt": "Raça",
+              "it": "Razza"
             },
             "source": {
               "type": "race"
@@ -148,7 +166,10 @@
             "label": {
               "en": "Race choices",
               "fr": "Précisions de race",
-              "es": "Precisiones de raza"
+              "es": "Precisiones de raza",
+              "de": "Entscheidungen zum Volk",
+              "pt": "Escolhas de raça",
+              "it": "Scelte di razza"
             },
             "fromFields": ["race"],
             "config": {
@@ -162,7 +183,10 @@
             "label": {
               "en": "Class",
               "fr": "Classe",
-              "es": "Clase"
+              "es": "Clase",
+              "de": "Klasse",
+              "pt": "Classe",
+              "it": "Classe"
             },
             "source": {
               "type": "class"
@@ -179,7 +203,10 @@
             "label": {
               "en": "Levels in this class",
               "fr": "Niveaux dans cette classe",
-              "es": "Niveles en esta clase"
+              "es": "Niveles en esta clase",
+              "de": "Stufen in dieser Klasse",
+              "pt": "Níveis nesta classe",
+              "it": "Livelli in questa classe"
             },
             "default": 1,
             "requiredWhen": true,
@@ -216,7 +243,10 @@
             "label": {
               "en": "Second class",
               "fr": "Deuxième classe",
-              "es": "Segunda clase"
+              "es": "Segunda clase",
+              "de": "Zweite Klasse",
+              "pt": "Segunda classe",
+              "it": "Seconda classe"
             },
             "source": {
               "type": "class"
@@ -242,7 +272,10 @@
             "label": {
               "en": "Levels in this class",
               "fr": "Niveaux dans cette classe",
-              "es": "Niveles en esta clase"
+              "es": "Niveles en esta clase",
+              "de": "Stufen in dieser Klasse",
+              "pt": "Níveis nesta classe",
+              "it": "Livelli in questa classe"
             },
             "default": 1,
             "visibleWhen": {
@@ -291,7 +324,10 @@
             "label": {
               "en": "Total level",
               "fr": "Niveau total",
-              "es": "Nivel total"
+              "es": "Nivel total",
+              "de": "Gesamtstufe",
+              "pt": "Nível total",
+              "it": "Livello totale"
             },
             "formula": {
               "+": [
@@ -323,7 +359,10 @@
             "validationMessage": {
               "en": "The total level cannot exceed 20.",
               "fr": "Le niveau total ne peut pas dépasser 20.",
-              "es": "El nivel total no puede superar 20."
+              "es": "El nivel total no puede superar 20.",
+              "de": "Die Gesamtstufe darf 20 nicht überschreiten.",
+              "pt": "O nível total não pode ultrapassar 20.",
+              "it": "Il livello totale non può superare 20."
             }
           },
           {
@@ -333,7 +372,10 @@
             "label": {
               "en": "Background",
               "fr": "Historique",
-              "es": "Trasfondo"
+              "es": "Trasfondo",
+              "de": "Hintergrund",
+              "pt": "Antecedente",
+              "it": "Background"
             },
             "source": {
               "type": "background"
@@ -346,7 +388,10 @@
             "label": {
               "en": "Identity choices",
               "fr": "Précisions",
-              "es": "Precisiones"
+              "es": "Precisiones",
+              "de": "Entscheidungen zur Identität",
+              "pt": "Escolhas de identidade",
+              "it": "Scelte di identità"
             },
             "fromFields": ["class", "background"],
             "config": {
@@ -360,12 +405,18 @@
             "title": {
               "en": "Classes and levels",
               "fr": "Classes et niveaux",
-              "es": "Clases y niveles"
+              "es": "Clases y niveles",
+              "de": "Klassen und Stufen",
+              "pt": "Classes e níveis",
+              "it": "Classi e livelli"
             },
             "description": {
               "en": "Check your class. To multiclass, check a second one: the first class checked is the starting class.",
               "fr": "Coche ta classe. Pour multiclasser, coches-en une deuxième : la première cochée est ta classe de départ.",
-              "es": "Marca tu clase. Para multiclasear, marca una segunda: la primera marcada es tu clase inicial."
+              "es": "Marca tu clase. Para multiclasear, marca una segunda: la primera marcada es tu clase inicial.",
+              "de": "Kreuze deine Klasse an. Für mehrere Klassen kreuzt du eine zweite an: Die zuerst angekreuzte ist die Startklasse.",
+              "pt": "Marque sua classe. Para multiclasse, marque uma segunda: a primeira marcada é a classe inicial.",
+              "it": "Spunta la tua classe. Per il multiclasse, spuntane una seconda: la prima spuntata è la classe di partenza."
             },
             "fields": [
               "class",
@@ -393,17 +444,26 @@
         "title": {
           "en": "Overview of your character",
           "fr": "Aperçu de ton personnage",
-          "es": "Vista general de tu personaje"
+          "es": "Vista general de tu personaje",
+          "de": "Überblick über deinen Charakter",
+          "pt": "Visão geral do seu personagem",
+          "it": "Panoramica del tuo personaggio"
         },
         "breadcrumb": {
           "en": "Overview",
           "fr": "Aperçu",
-          "es": "Vista general"
+          "es": "Vista general",
+          "de": "Überblick",
+          "pt": "Visão geral",
+          "it": "Panoramica"
         },
         "description": {
           "en": "Everything your race, class and background give you up to your level. Nothing to fill in.",
           "fr": "Tout ce que ta race, ta classe et ton historique t'apportent jusqu'à ton niveau. Rien à remplir.",
-          "es": "Todo lo que tu raza, tu clase y tu trasfondo te aportan hasta tu nivel. Nada que rellenar."
+          "es": "Todo lo que tu raza, tu clase y tu trasfondo te aportan hasta tu nivel. Nada que rellenar.",
+          "de": "Alles, was Volk, Klasse und Hintergrund dir bis zu deiner Stufe geben. Nichts auszufüllen.",
+          "pt": "Tudo o que sua raça, sua classe e seu antecedente dão a você até o seu nível. Nada a preencher.",
+          "it": "Tutto ciò che razza, classe e background ti danno fino al tuo livello. Niente da compilare."
         },
         "modes": ["creation"],
         "fields": [
@@ -413,7 +473,10 @@
             "label": {
               "en": "Your choices",
               "fr": "Tes choix",
-              "es": "Tus elecciones"
+              "es": "Tus elecciones",
+              "de": "Deine Entscheidungen",
+              "pt": "Suas escolhas",
+              "it": "Le tue scelte"
             },
             "fromFields": ["race", "class", "secondClass", "background"],
             "config": {
@@ -436,17 +499,26 @@
         "title": {
           "en": "Ability scores",
           "fr": "Caractéristiques",
-          "es": "Puntuaciones de característica"
+          "es": "Puntuaciones de característica",
+          "de": "Attributswerte",
+          "pt": "Valores de atributo",
+          "it": "Punteggi di caratteristica"
         },
         "breadcrumb": {
           "en": "Abilities",
           "fr": "Caractéristiques",
-          "es": "Características"
+          "es": "Características",
+          "de": "Attribute",
+          "pt": "Atributos",
+          "it": "Caratteristiche"
         },
         "description": {
           "en": "Choose how to set your base ability scores: your race bonuses are added to them.",
           "fr": "Choisis comment fixer tes caractéristiques de base : les bonus de ta race s'y ajoutent.",
-          "es": "Elige cómo fijar tus características base: los bonificadores de tu raza se suman."
+          "es": "Elige cómo fijar tus características base: los bonificadores de tu raza se suman.",
+          "de": "Wähle, wie du deine Attributsgrundwerte festlegst: Die Boni deines Volks kommen hinzu.",
+          "pt": "Escolha como definir seus valores base de atributo: os bônus da sua raça são somados a eles.",
+          "it": "Scegli come stabilire i punteggi base delle caratteristiche: vi si aggiungono i bonus della razza."
         },
         "fields": [
           {
@@ -455,7 +527,10 @@
             "label": {
               "en": "Ability choices",
               "fr": "Bonus au choix",
-              "es": "Bonificadores a elegir"
+              "es": "Bonificadores a elegir",
+              "de": "Auswahl der Attribute",
+              "pt": "Escolhas de atributos",
+              "it": "Scelte delle caratteristiche"
             },
             "fromFields": ["race", "class", "background", "levelClass"],
             "config": {
@@ -469,7 +544,10 @@
             "label": {
               "en": "Base scores",
               "fr": "Valeurs de base",
-              "es": "Puntuaciones base"
+              "es": "Puntuaciones base",
+              "de": "Grundwerte",
+              "pt": "Valores base",
+              "it": "Punteggi base"
             },
             "methods": ["pointBuy", "standardArray", "roll"],
             "requiredWhen": true,
@@ -531,7 +609,10 @@
             "label": {
               "en": "Strength (with bonuses)",
               "fr": "Force (avec bonus)",
-              "es": "Fuerza (con bonificadores)"
+              "es": "Fuerza (con bonificadores)",
+              "de": "Stärke (mit Boni)",
+              "pt": "Força (com bônus)",
+              "it": "Forza (con bonus)"
             },
             "formula": {
               "var": "strength"
@@ -543,7 +624,10 @@
             "label": {
               "en": "Dexterity (with bonuses)",
               "fr": "Dextérité (avec bonus)",
-              "es": "Destreza (con bonificadores)"
+              "es": "Destreza (con bonificadores)",
+              "de": "Geschicklichkeit (mit Boni)",
+              "pt": "Destreza (com bônus)",
+              "it": "Destrezza (con bonus)"
             },
             "formula": {
               "var": "dexterity"
@@ -555,7 +639,10 @@
             "label": {
               "en": "Constitution (with bonuses)",
               "fr": "Constitution (avec bonus)",
-              "es": "Constitución (con bonificadores)"
+              "es": "Constitución (con bonificadores)",
+              "de": "Konstitution (mit Boni)",
+              "pt": "Constituição (com bônus)",
+              "it": "Costituzione (con bonus)"
             },
             "formula": {
               "var": "constitution"
@@ -567,7 +654,10 @@
             "label": {
               "en": "Intelligence (with bonuses)",
               "fr": "Intelligence (avec bonus)",
-              "es": "Inteligencia (con bonificadores)"
+              "es": "Inteligencia (con bonificadores)",
+              "de": "Intelligenz (mit Boni)",
+              "pt": "Inteligência (com bônus)",
+              "it": "Intelligenza (con bonus)"
             },
             "formula": {
               "var": "intelligence"
@@ -579,7 +669,10 @@
             "label": {
               "en": "Wisdom (with bonuses)",
               "fr": "Sagesse (avec bonus)",
-              "es": "Sabiduría (con bonificadores)"
+              "es": "Sabiduría (con bonificadores)",
+              "de": "Weisheit (mit Boni)",
+              "pt": "Sabedoria (com bônus)",
+              "it": "Saggezza (con bonus)"
             },
             "formula": {
               "var": "wisdom"
@@ -591,7 +684,10 @@
             "label": {
               "en": "Charisma (with bonuses)",
               "fr": "Charisme (avec bonus)",
-              "es": "Carisma (con bonificadores)"
+              "es": "Carisma (con bonificadores)",
+              "de": "Charisma (mit Boni)",
+              "pt": "Carisma (com bônus)",
+              "it": "Carisma (con bonus)"
             },
             "formula": {
               "var": "charisma"
@@ -605,17 +701,26 @@
         "title": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "breadcrumb": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "Choose the skills your class, race and background let you master; the list shows the ones you already have and where they come from.",
           "fr": "Choisis les compétences que ta classe, ta race et ton historique te laissent maîtriser ; la liste montre celles que tu as déjà et d'où elles viennent.",
-          "es": "Elige las habilidades que tu clase, raza y trasfondo te permiten dominar; la lista muestra las que ya tienes y de dónde vienen."
+          "es": "Elige las habilidades que tu clase, raza y trasfondo te permiten dominar; la lista muestra las que ya tienes y de dónde vienen.",
+          "de": "Wähle die Fertigkeiten, in denen Klasse, Volk und Hintergrund dir Übung geben; die Liste zeigt, welche du schon hast und woher sie kommen.",
+          "pt": "Escolha as perícias que sua classe, raça e antecedente permitem dominar; a lista mostra as que você já tem e de onde vêm.",
+          "it": "Scegli le abilità in cui classe, razza e background ti danno competenza; l'elenco mostra quelle che hai già e da dove provengono."
         },
         "modes": ["creation"],
         "fields": [
@@ -625,7 +730,10 @@
             "label": {
               "en": "Skill choices",
               "fr": "Compétences à choisir",
-              "es": "Habilidades a elegir"
+              "es": "Habilidades a elegir",
+              "de": "Auswahl der Fertigkeiten",
+              "pt": "Escolhas de perícias",
+              "it": "Scelte delle abilità"
             },
             "fromFields": ["race", "class", "background"],
             "config": {
@@ -639,7 +747,10 @@
             "label": {
               "en": "Your skills recap",
               "fr": "Récapitulatif de tes compétences",
-              "es": "Resumen de tus habilidades"
+              "es": "Resumen de tus habilidades",
+              "de": "Übersicht deiner Fertigkeiten",
+              "pt": "Resumo das suas perícias",
+              "it": "Riepilogo delle tue abilità"
             },
             "config": {
               "entryType": "skill",
@@ -648,7 +759,10 @@
             "help": {
               "en": "Read only: your choices are made in the cards above.",
               "fr": "Lecture seule : tes choix se font dans les cartes ci-dessus.",
-              "es": "Solo lectura: tus elecciones se hacen en las tarjetas de arriba."
+              "es": "Solo lectura: tus elecciones se hacen en las tarjetas de arriba.",
+              "de": "Nur Ansicht: Deine Auswahl triffst du in den Karten oben.",
+              "pt": "Somente leitura: suas escolhas são feitas nos cartões acima.",
+              "it": "Sola lettura: le scelte si fanno nelle schede qui sopra."
             }
           }
         ],
@@ -660,17 +774,26 @@
         "title": {
           "en": "Tools and languages",
           "fr": "Outils et langues",
-          "es": "Herramientas e idiomas"
+          "es": "Herramientas e idiomas",
+          "de": "Werkzeuge und Sprachen",
+          "pt": "Ferramentas e idiomas",
+          "it": "Strumenti e linguaggi"
         },
         "breadcrumb": {
           "en": "Tools and languages",
           "fr": "Outils et langues",
-          "es": "Herramientas e idiomas"
+          "es": "Herramientas e idiomas",
+          "de": "Werkzeuge und Sprachen",
+          "pt": "Ferramentas e idiomas",
+          "it": "Strumenti e linguaggi"
         },
         "description": {
           "en": "The tools and languages your choices let you pick.",
           "fr": "Les outils et langues que tes choix te laissent choisir.",
-          "es": "Las herramientas e idiomas que tus elecciones te permiten elegir."
+          "es": "Las herramientas e idiomas que tus elecciones te permiten elegir.",
+          "de": "Die Werkzeuge und Sprachen, die du dank deiner Entscheidungen wählen darfst.",
+          "pt": "As ferramentas e os idiomas que suas escolhas permitem selecionar.",
+          "it": "Gli strumenti e i linguaggi che le tue scelte ti permettono di selezionare."
         },
         "modes": ["creation"],
         "fields": [
@@ -680,7 +803,10 @@
             "label": {
               "en": "Tools and languages to choose",
               "fr": "Outils et langues à choisir",
-              "es": "Herramientas e idiomas a elegir"
+              "es": "Herramientas e idiomas a elegir",
+              "de": "Werkzeuge und Sprachen zur Auswahl",
+              "pt": "Ferramentas e idiomas a escolher",
+              "it": "Strumenti e linguaggi da scegliere"
             },
             "fromFields": ["race", "class", "background"],
             "config": {
@@ -696,17 +822,26 @@
         "title": {
           "en": "Class options",
           "fr": "Options de classe",
-          "es": "Opciones de clase"
+          "es": "Opciones de clase",
+          "de": "Klassenoptionen",
+          "pt": "Opções de classe",
+          "it": "Opzioni di classe"
         },
         "breadcrumb": {
           "en": "Options",
           "fr": "Options",
-          "es": "Opciones"
+          "es": "Opciones",
+          "de": "Optionen",
+          "pt": "Opções",
+          "it": "Opzioni"
         },
         "description": {
           "en": "The other choices your class, race or background offer.",
           "fr": "Les autres choix que t'offrent ta classe, ta race ou ton historique.",
-          "es": "Las demás elecciones que te ofrecen tu clase, raza o trasfondo."
+          "es": "Las demás elecciones que te ofrecen tu clase, raza o trasfondo.",
+          "de": "Die weiteren Entscheidungen, die Klasse, Volk oder Hintergrund bieten.",
+          "pt": "As outras escolhas oferecidas por sua classe, raça ou antecedente.",
+          "it": "Le altre scelte offerte da classe, razza o background."
         },
         "modes": ["creation"],
         "hideWhenEmpty": true,
@@ -717,7 +852,10 @@
             "label": {
               "en": "Options",
               "fr": "Options",
-              "es": "Opciones"
+              "es": "Opciones",
+              "de": "Optionen",
+              "pt": "Opções",
+              "it": "Opzioni"
             },
             "fromFields": ["race", "class", "background"]
           }
@@ -730,12 +868,18 @@
         "title": {
           "en": "Starting equipment",
           "fr": "Équipement de départ",
-          "es": "Equipo inicial"
+          "es": "Equipo inicial",
+          "de": "Startausrüstung",
+          "pt": "Equipamento inicial",
+          "it": "Equipaggiamento iniziale"
         },
         "breadcrumb": {
           "en": "Equipment",
           "fr": "Équipement",
-          "es": "Equipo"
+          "es": "Equipo",
+          "de": "Ausrüstung",
+          "pt": "Equipamento",
+          "it": "Equipaggiamento"
         },
         "fields": [
           {
@@ -744,7 +888,10 @@
             "label": {
               "en": "Class equipment pack",
               "fr": "Pack d'équipement de classe",
-              "es": "Paquete de equipo de clase"
+              "es": "Paquete de equipo de clase",
+              "de": "Ausrüstungspaket der Klasse",
+              "pt": "Pacote de equipamento da classe",
+              "it": "Dotazione di classe"
             },
             "source": {
               "type": "equipment-pack"
@@ -777,7 +924,10 @@
             "label": {
               "en": "Equipment choices",
               "fr": "Choix d'équipement",
-              "es": "Elecciones de equipo"
+              "es": "Elecciones de equipo",
+              "de": "Auswahl der Ausrüstung",
+              "pt": "Escolhas de equipamento",
+              "it": "Scelte di equipaggiamento"
             },
             "from": "equipmentPack",
             "config": {
@@ -992,7 +1142,10 @@
                       "text": {
                         "en": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} two-handed · {label:values.damageType} · {var:values.attack} to hit",
                         "fr": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} à deux mains · {label:values.damageType} · {var:values.attack} au toucher",
-                        "es": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} a dos manos · {label:values.damageType} · {var:values.attack} al ataque"
+                        "es": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} a dos manos · {label:values.damageType} · {var:values.attack} al ataque",
+                        "de": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} zweihändig · {label:values.damageType} · {var:values.attack} auf Treffer",
+                        "pt": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} com duas mãos · {label:values.damageType} · {var:values.attack} para acertar",
+                        "it": "{var:option.data.damage}{var:values.damageBonus} · {var:values.versatileDie}{var:values.damageBonus} a due mani · {label:values.damageType} · {var:values.attack} per colpire"
                       }
                     },
                     {
@@ -1006,7 +1159,10 @@
                       "text": {
                         "en": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} to hit",
                         "fr": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} au toucher",
-                        "es": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} al ataque"
+                        "es": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} al ataque",
+                        "de": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} auf Treffer",
+                        "pt": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} para acertar",
+                        "it": "{var:option.data.damage}{var:values.damageBonus} · {label:values.damageType} · {var:values.attack} per colpire"
                       }
                     }
                   ]
@@ -1051,17 +1207,26 @@
         "title": {
           "en": "Spells",
           "fr": "Sorts",
-          "es": "Conjuros"
+          "es": "Conjuros",
+          "de": "Zauber",
+          "pt": "Magias",
+          "it": "Incantesimi"
         },
         "breadcrumb": {
           "en": "Spells",
           "fr": "Sorts",
-          "es": "Conjuros"
+          "es": "Conjuros",
+          "de": "Zauber",
+          "pt": "Magias",
+          "it": "Incantesimi"
         },
         "description": {
           "en": "Pick spells from the community library or add them manually. The suggested numbers follow your class table.",
           "fr": "Choisis tes sorts dans la librairie communautaire ou ajoute-les à la main. Les nombres suggérés suivent la table de ta classe.",
-          "es": "Elige conjuros de la biblioteca comunitaria o añádelos a mano. Las cantidades sugeridas siguen la tabla de tu clase."
+          "es": "Elige conjuros de la biblioteca comunitaria o añádelos a mano. Las cantidades sugeridas siguen la tabla de tu clase.",
+          "de": "Wähle Zauber aus der Community-Bibliothek oder füge sie manuell hinzu. Die empfohlene Anzahl folgt der Tabelle deiner Klasse.",
+          "pt": "Escolha magias na biblioteca da comunidade ou adicione-as manualmente. As quantidades sugeridas seguem a tabela da sua classe.",
+          "it": "Scegli gli incantesimi dalla libreria della community o aggiungili manualmente. Le quantità suggerite seguono la tabella della tua classe."
         },
         "fields": [
           {
@@ -1070,7 +1235,10 @@
             "label": {
               "en": "Racial cantrip",
               "fr": "Sort mineur racial",
-              "es": "Truco racial"
+              "es": "Truco racial",
+              "de": "Zaubertrick des Volks",
+              "pt": "Truque racial",
+              "it": "Trucchetto razziale"
             },
             "visibleWhen": {
               ">": [
@@ -1098,7 +1266,10 @@
             "label": {
               "en": "Feat spells",
               "fr": "Sorts de don",
-              "es": "Conjuros de dote"
+              "es": "Conjuros de dote",
+              "de": "Zauber durch Talente",
+              "pt": "Magias de talento",
+              "it": "Incantesimi da talento"
             },
             "visibleWhen": {
               ">": [
@@ -1128,7 +1299,10 @@
             "label": {
               "en": "Subclass cantrip",
               "fr": "Sort mineur de sous-classe",
-              "es": "Truco de subclase"
+              "es": "Truco de subclase",
+              "de": "Zaubertrick der Unterklasse",
+              "pt": "Truque de subclasse",
+              "it": "Trucchetto di sottoclasse"
             },
             "visibleWhen": {
               ">": [
@@ -1158,7 +1332,10 @@
             "label": {
               "en": "Cantrips",
               "fr": "Sorts mineurs",
-              "es": "Trucos"
+              "es": "Trucos",
+              "de": "Zaubertricks",
+              "pt": "Truques",
+              "it": "Trucchetti"
             },
             "count": {
               "var": "cantripsKnown"
@@ -1195,7 +1372,10 @@
             "label": {
               "en": "Spells",
               "fr": "Sorts",
-              "es": "Conjuros"
+              "es": "Conjuros",
+              "de": "Zauber",
+              "pt": "Magias",
+              "it": "Incantesimi"
             },
             "count": {
               "var": "spellsKnown"
@@ -1246,12 +1426,18 @@
         "title": {
           "en": "Level up to {repeat.index}",
           "fr": "Montée au niveau {repeat.index}",
-          "es": "Subida al nivel {repeat.index}"
+          "es": "Subida al nivel {repeat.index}",
+          "de": "Aufstieg auf Stufe {repeat.index}",
+          "pt": "Subida para o nível {repeat.index}",
+          "it": "Passaggio al livello {repeat.index}"
         },
         "breadcrumb": {
           "en": "Level {repeat.index}",
           "fr": "Niveau {repeat.index}",
-          "es": "Nivel {repeat.index}"
+          "es": "Nivel {repeat.index}",
+          "de": "Stufe {repeat.index}",
+          "pt": "Nível {repeat.index}",
+          "it": "Livello {repeat.index}"
         },
         "repeat": {
           "from": {
@@ -1286,12 +1472,18 @@
             "label": {
               "en": "Multiclass at this level",
               "fr": "Multiclasser à ce niveau",
-              "es": "Multiclasear en este nivel"
+              "es": "Multiclasear en este nivel",
+              "de": "Andere Klasse auf dieser Stufe",
+              "pt": "Multiclasse neste nível",
+              "it": "Multiclasse a questo livello"
             },
             "help": {
               "en": "Take this level in another class. Leave unchecked to keep raising your class.",
               "fr": "Prendre ce niveau dans une autre classe. Laisse décoché pour continuer à monter ta classe.",
-              "es": "Tomar este nivel en otra clase. Déjalo sin marcar para seguir subiendo tu clase."
+              "es": "Tomar este nivel en otra clase. Déjalo sin marcar para seguir subiendo tu clase.",
+              "de": "Nimm diese Stufe in einer anderen Klasse. Nicht ankreuzen, um deine Klasse weiter zu steigern.",
+              "pt": "Pegue este nível em outra classe. Deixe desmarcado para continuar evoluindo sua classe.",
+              "it": "Prendi questo livello in un'altra classe. Lascia senza spunta per continuare con la tua classe."
             },
             "visibleWhen": {
               "and": [
@@ -1346,7 +1538,10 @@
             "label": {
               "en": "Class gaining the level",
               "fr": "Classe qui gagne le niveau",
-              "es": "Clase que gana el nivel"
+              "es": "Clase que gana el nivel",
+              "de": "Klasse, die die Stufe erhält",
+              "pt": "Classe que ganha o nível",
+              "it": "Classe che ottiene il livello"
             },
             "source": {
               "type": "class"
@@ -1452,7 +1647,10 @@
               "unselectableReason": {
                 "en": "Check « Multiclass at this level » to take another class",
                 "fr": "Coche « Multiclasser à ce niveau » pour prendre une autre classe",
-                "es": "Marca « Multiclasear en este nivel » para tomar otra clase"
+                "es": "Marca « Multiclasear en este nivel » para tomar otra clase",
+                "de": "Kreuze „Andere Klasse auf dieser Stufe“ an, um eine andere Klasse zu nehmen",
+                "pt": "Marque “Multiclasse neste nível” para pegar outra classe",
+                "it": "Spunta «Multiclasse a questo livello» per prendere un'altra classe"
               }
             },
             "optionsFilter": {
@@ -1570,12 +1768,18 @@
             "label": {
               "en": "Hit points gained",
               "fr": "Points de vie gagnés",
-              "es": "Puntos de golpe ganados"
+              "es": "Puntos de golpe ganados",
+              "de": "Gewonnene Trefferpunkte",
+              "pt": "Pontos de vida ganhos",
+              "it": "Punti ferita ottenuti"
             },
             "help": {
               "en": "Roll your class hit die with your own dice and add your Constitution modifier, or keep the suggested average.",
               "fr": "Lance le dé de vie de ta classe avec tes propres dés et ajoute ton modificateur de Constitution, ou garde la moyenne suggérée.",
-              "es": "Tira el dado de golpe de tu clase con tus propios dados y suma tu modificador de Constitución, o conserva la media sugerida."
+              "es": "Tira el dado de golpe de tu clase con tus propios dados y suma tu modificador de Constitución, o conserva la media sugerida.",
+              "de": "Wirf den Trefferwürfel deiner Klasse mit deinen eigenen Würfeln und addiere deinen Konstitutionsmodifikator, oder übernimm den vorgeschlagenen Durchschnitt.",
+              "pt": "Role o dado de vida da sua classe com seus próprios dados e some seu modificador de Constituição, ou mantenha a média sugerida.",
+              "it": "Tira il dado vita della tua classe con i tuoi dadi e aggiungi il modificatore di Costituzione, oppure tieni la media suggerita."
             },
             "default": {
               "max": [
@@ -1606,7 +1810,10 @@
             "label": {
               "en": "New features and choices",
               "fr": "Nouvelles aptitudes et choix",
-              "es": "Nuevos rasgos y elecciones"
+              "es": "Nuevos rasgos y elecciones",
+              "de": "Neue Merkmale und Entscheidungen",
+              "pt": "Novas características e escolhas",
+              "it": "Nuovi privilegi e scelte"
             },
             "from": "levelClass",
             "config": {
@@ -1755,7 +1962,10 @@
                       "text": {
                         "en": "{var:values.beforeScore} ({var:values.beforeBonus}) → {var:values.afterScore} ({var:values.afterBonus})",
                         "fr": "{var:values.beforeScore} ({var:values.beforeBonus}) → {var:values.afterScore} ({var:values.afterBonus})",
-                        "es": "{var:values.beforeScore} ({var:values.beforeBonus}) → {var:values.afterScore} ({var:values.afterBonus})"
+                        "es": "{var:values.beforeScore} ({var:values.beforeBonus}) → {var:values.afterScore} ({var:values.afterBonus})",
+                        "de": "{var:values.beforeScore} ({var:values.beforeBonus}) → {var:values.afterScore} ({var:values.afterBonus})",
+                        "pt": "{var:values.beforeScore} ({var:values.beforeBonus}) → {var:values.afterScore} ({var:values.afterBonus})",
+                        "it": "{var:values.beforeScore} ({var:values.beforeBonus}) → {var:values.afterScore} ({var:values.afterBonus})"
                       }
                     },
                     {
@@ -1770,7 +1980,10 @@
                       "text": {
                         "en": "{var:values.beforeScore} ({var:values.beforeBonus})",
                         "fr": "{var:values.beforeScore} ({var:values.beforeBonus})",
-                        "es": "{var:values.beforeScore} ({var:values.beforeBonus})"
+                        "es": "{var:values.beforeScore} ({var:values.beforeBonus})",
+                        "de": "{var:values.beforeScore} ({var:values.beforeBonus})",
+                        "pt": "{var:values.beforeScore} ({var:values.beforeBonus})",
+                        "it": "{var:values.beforeScore} ({var:values.beforeBonus})"
                       }
                     }
                   ]
@@ -1784,7 +1997,10 @@
             "label": {
               "en": "Feat spells",
               "fr": "Sorts de don",
-              "es": "Conjuros de dote"
+              "es": "Conjuros de dote",
+              "de": "Zauber durch Talente",
+              "pt": "Magias de talento",
+              "it": "Incantesimi da talento"
             },
             "visibleWhen": {
               ">": [
@@ -1814,7 +2030,10 @@
             "label": {
               "en": "Subclass cantrip",
               "fr": "Sort mineur de sous-classe",
-              "es": "Truco de subclase"
+              "es": "Truco de subclase",
+              "de": "Zaubertrick der Unterklasse",
+              "pt": "Truque de subclasse",
+              "it": "Trucchetto di sottoclasse"
             },
             "visibleWhen": {
               ">": [
@@ -1844,7 +2063,10 @@
             "label": {
               "en": "New cantrips",
               "fr": "Nouveaux sorts mineurs",
-              "es": "Nuevos trucos"
+              "es": "Nuevos trucos",
+              "de": "Neue Zaubertricks",
+              "pt": "Novos truques",
+              "it": "Nuovi trucchetti"
             },
             "visibleWhen": {
               ">": [
@@ -1874,7 +2096,10 @@
             "label": {
               "en": "New spells",
               "fr": "Nouveaux sorts",
-              "es": "Nuevos conjuros"
+              "es": "Nuevos conjuros",
+              "de": "Neue Zauber",
+              "pt": "Novas magias",
+              "it": "Nuovi incantesimi"
             },
             "visibleWhen": {
               "and": [
@@ -1918,7 +2143,10 @@
             "label": {
               "en": "What you gain at level {repeat.index}",
               "fr": "Ce que tu gagnes au niveau {repeat.index}",
-              "es": "Lo que ganas en el nivel {repeat.index}"
+              "es": "Lo que ganas en el nivel {repeat.index}",
+              "de": "Was du auf Stufe {repeat.index} erhältst",
+              "pt": "O que você ganha no nível {repeat.index}",
+              "it": "Cosa ottieni al livello {repeat.index}"
             },
             "from": "levelClass",
             "config": {
@@ -1928,7 +2156,10 @@
                   "label": {
                     "en": "Proficiency bonus",
                     "fr": "Bonus de maîtrise",
-                    "es": "Bonificador de competencia"
+                    "es": "Bonificador de competencia",
+                    "de": "Übungsbonus",
+                    "pt": "Bônus de proficiência",
+                    "it": "Bonus di competenza"
                   },
                   "format": "bonus",
                   "value": {
@@ -2007,7 +2238,10 @@
                   "label": {
                     "en": "Hit die",
                     "fr": "Dé de vie",
-                    "es": "Dado de golpe"
+                    "es": "Dado de golpe",
+                    "de": "Trefferwürfel",
+                    "pt": "Dado de vida",
+                    "it": "Dado vita"
                   },
                   "format": "die",
                   "value": {
@@ -2019,7 +2253,10 @@
                   "label": {
                     "en": "Highest spell level",
                     "fr": "Niveau de sort maximal",
-                    "es": "Nivel máximo de conjuro"
+                    "es": "Nivel máximo de conjuro",
+                    "de": "Höchster Zaubergrad",
+                    "pt": "Nível de magia mais alto",
+                    "it": "Livello di incantesimo più alto"
                   },
                   "format": "value",
                   "value": {
@@ -2067,7 +2304,10 @@
             "title": {
               "en": "Class and multiclass",
               "fr": "Classe et multiclasse",
-              "es": "Clase y multiclase"
+              "es": "Clase y multiclase",
+              "de": "Klasse und weitere Klassen",
+              "pt": "Classe e multiclasse",
+              "it": "Classe e multiclasse"
             },
             "fields": ["multiclass", "levelClass"]
           }
@@ -2080,12 +2320,18 @@
         "title": {
           "en": "Character details",
           "fr": "Détails du personnage",
-          "es": "Detalles del personaje"
+          "es": "Detalles del personaje",
+          "de": "Details zum Charakter",
+          "pt": "Detalhes do personagem",
+          "it": "Dettagli del personaggio"
         },
         "breadcrumb": {
           "en": "Details",
           "fr": "Détails",
-          "es": "Detalles"
+          "es": "Detalles",
+          "de": "Details",
+          "pt": "Detalhes",
+          "it": "Dettagli"
         },
         "fields": [
           {
@@ -2094,12 +2340,18 @@
             "label": {
               "en": "Photo",
               "fr": "Photo",
-              "es": "Foto"
+              "es": "Foto",
+              "de": "Foto",
+              "pt": "Foto",
+              "it": "Foto"
             },
             "help": {
               "en": "Optional: a portrait of your character, shown on the sheet and in the lists.",
               "fr": "Facultatif : un portrait de ton personnage, affiché sur sa fiche et dans les listes.",
-              "es": "Opcional: un retrato de tu personaje, mostrado en su hoja y en las listas."
+              "es": "Opcional: un retrato de tu personaje, mostrado en su hoja y en las listas.",
+              "de": "Optional: ein Porträt deines Charakters, das auf dem Bogen und in den Listen erscheint.",
+              "pt": "Opcional: um retrato do seu personagem, exibido na ficha e nas listas.",
+              "it": "Facoltativo: un ritratto del tuo personaggio, mostrato nella scheda e negli elenchi."
             }
           },
           {
@@ -2109,12 +2361,18 @@
             "label": {
               "en": "First name",
               "fr": "Prénom",
-              "es": "Nombre"
+              "es": "Nombre",
+              "de": "Vorname",
+              "pt": "Nome",
+              "it": "Nome"
             },
             "placeholder": {
               "en": "E.g. Brannok",
               "fr": "Ex. : Brannok",
-              "es": "Ej.: Brannok"
+              "es": "Ej.: Brannok",
+              "de": "Z. B. Brannok",
+              "pt": "Ex.: Brannok",
+              "it": "Es.: Brannok"
             },
             "requiredWhen": true
           },
@@ -2125,12 +2383,18 @@
             "label": {
               "en": "Last name",
               "fr": "Nom",
-              "es": "Apellido"
+              "es": "Apellido",
+              "de": "Nachname",
+              "pt": "Sobrenome",
+              "it": "Cognome"
             },
             "placeholder": {
               "en": "E.g. Emberstone",
               "fr": "Ex. : Roc-Ardent",
-              "es": "Ej.: Roca Ardiente"
+              "es": "Ej.: Roca Ardiente",
+              "de": "Z. B. Glutstein",
+              "pt": "Ex.: Pedra-em-Brasa",
+              "it": "Es.: Pietrabrace"
             }
           },
           {
@@ -2140,12 +2404,18 @@
             "label": {
               "en": "Nickname",
               "fr": "Surnom",
-              "es": "Apodo"
+              "es": "Apodo",
+              "de": "Spitzname",
+              "pt": "Apelido",
+              "it": "Soprannome"
             },
             "placeholder": {
               "en": "E.g. The Stubborn",
               "fr": "Ex. : le Têtu",
-              "es": "Ej.: el Testarudo"
+              "es": "Ej.: el Testarudo",
+              "de": "Z. B. Der Sture",
+              "pt": "Ex.: O Teimoso",
+              "it": "Es.: Il Testardo"
             }
           },
           {
@@ -2155,7 +2425,10 @@
             "label": {
               "en": "Alignment",
               "fr": "Alignement",
-              "es": "Alineamiento"
+              "es": "Alineamiento",
+              "de": "Gesinnung",
+              "pt": "Alinhamento",
+              "it": "Allineamento"
             },
             "source": {
               "type": "alignment"
@@ -2173,12 +2446,18 @@
             "label": {
               "en": "Personality traits",
               "fr": "Traits de personnalité",
-              "es": "Rasgos de personalidad"
+              "es": "Rasgos de personalidad",
+              "de": "Persönlichkeitsmerkmale",
+              "pt": "Traços de personalidade",
+              "it": "Tratti caratteriali"
             },
             "placeholder": {
               "en": "Pick a suggestion or write your own",
               "fr": "Choisis une suggestion ou écris la tienne",
-              "es": "Elige una sugerencia o escribe la tuya"
+              "es": "Elige una sugerencia o escribe la tuya",
+              "de": "Wähle einen Vorschlag oder schreibe einen eigenen",
+              "pt": "Escolha uma sugestão ou escreva a sua",
+              "it": "Scegli un suggerimento o scrivine uno tuo"
             },
             "config": {
               "suggestionsFrom": "background",
@@ -2193,12 +2472,18 @@
             "label": {
               "en": "Ideals",
               "fr": "Idéaux",
-              "es": "Ideales"
+              "es": "Ideales",
+              "de": "Ideale",
+              "pt": "Ideais",
+              "it": "Ideali"
             },
             "placeholder": {
               "en": "Pick a suggestion or write your own",
               "fr": "Choisis une suggestion ou écris la tienne",
-              "es": "Elige una sugerencia o escribe la tuya"
+              "es": "Elige una sugerencia o escribe la tuya",
+              "de": "Wähle einen Vorschlag oder schreibe einen eigenen",
+              "pt": "Escolha uma sugestão ou escreva a sua",
+              "it": "Scegli un suggerimento o scrivine uno tuo"
             },
             "config": {
               "suggestionsFrom": "background",
@@ -2213,12 +2498,18 @@
             "label": {
               "en": "Bonds",
               "fr": "Liens",
-              "es": "Vínculos"
+              "es": "Vínculos",
+              "de": "Bindungen",
+              "pt": "Vínculos",
+              "it": "Legami"
             },
             "placeholder": {
               "en": "Pick a suggestion or write your own",
               "fr": "Choisis une suggestion ou écris la tienne",
-              "es": "Elige una sugerencia o escribe la tuya"
+              "es": "Elige una sugerencia o escribe la tuya",
+              "de": "Wähle einen Vorschlag oder schreibe einen eigenen",
+              "pt": "Escolha uma sugestão ou escreva a sua",
+              "it": "Scegli un suggerimento o scrivine uno tuo"
             },
             "config": {
               "suggestionsFrom": "background",
@@ -2233,12 +2524,18 @@
             "label": {
               "en": "Flaws",
               "fr": "Défauts",
-              "es": "Defectos"
+              "es": "Defectos",
+              "de": "Makel",
+              "pt": "Defeitos",
+              "it": "Difetti"
             },
             "placeholder": {
               "en": "Pick a suggestion or write your own",
               "fr": "Choisis une suggestion ou écris la tienne",
-              "es": "Elige una sugerencia o escribe la tuya"
+              "es": "Elige una sugerencia o escribe la tuya",
+              "de": "Wähle einen Vorschlag oder schreibe einen eigenen",
+              "pt": "Escolha uma sugestão ou escreva a sua",
+              "it": "Scegli un suggerimento o scrivine uno tuo"
             },
             "config": {
               "suggestionsFrom": "background",
@@ -2253,12 +2550,18 @@
             "label": {
               "en": "Age",
               "fr": "Âge",
-              "es": "Edad"
+              "es": "Edad",
+              "de": "Alter",
+              "pt": "Idade",
+              "it": "Età"
             },
             "placeholder": {
               "en": "E.g. 52 years",
               "fr": "Ex. : 52 ans",
-              "es": "Ej.: 52 años"
+              "es": "Ej.: 52 años",
+              "de": "Z. B. 52 Jahre",
+              "pt": "Ex.: 52 anos",
+              "it": "Es.: 52 anni"
             }
           },
           {
@@ -2268,12 +2571,18 @@
             "label": {
               "en": "Height",
               "fr": "Taille",
-              "es": "Altura"
+              "es": "Altura",
+              "de": "Größe",
+              "pt": "Altura",
+              "it": "Altezza"
             },
             "placeholder": {
               "en": "E.g. 4 ft 5 in",
               "fr": "Ex. : 1,35 m",
-              "es": "Ej.: 1,35 m"
+              "es": "Ej.: 1,35 m",
+              "de": "Z. B. 1,35 m",
+              "pt": "Ex.: 1,35 m",
+              "it": "Es.: 1,35 m"
             }
           },
           {
@@ -2283,12 +2592,18 @@
             "label": {
               "en": "Weight",
               "fr": "Poids",
-              "es": "Peso"
+              "es": "Peso",
+              "de": "Gewicht",
+              "pt": "Peso",
+              "it": "Peso"
             },
             "placeholder": {
               "en": "E.g. 150 lb",
               "fr": "Ex. : 68 kg",
-              "es": "Ej.: 68 kg"
+              "es": "Ej.: 68 kg",
+              "de": "Z. B. 68 kg",
+              "pt": "Ex.: 68 kg",
+              "it": "Es.: 68 kg"
             }
           },
           {
@@ -2298,12 +2613,18 @@
             "label": {
               "en": "Eyes",
               "fr": "Yeux",
-              "es": "Ojos"
+              "es": "Ojos",
+              "de": "Augen",
+              "pt": "Olhos",
+              "it": "Occhi"
             },
             "placeholder": {
               "en": "E.g. Steel grey",
               "fr": "Ex. : Gris acier",
-              "es": "Ej.: Gris acero"
+              "es": "Ej.: Gris acero",
+              "de": "Z. B. Stahlgrau",
+              "pt": "Ex.: Cinza-aço",
+              "it": "Es.: Grigio acciaio"
             }
           },
           {
@@ -2313,12 +2634,18 @@
             "label": {
               "en": "Skin",
               "fr": "Peau",
-              "es": "Piel"
+              "es": "Piel",
+              "de": "Haut",
+              "pt": "Pele",
+              "it": "Pelle"
             },
             "placeholder": {
               "en": "E.g. Weathered, tanned",
               "fr": "Ex. : Burinée, hâlée",
-              "es": "Ej.: Curtida, morena"
+              "es": "Ej.: Curtida, morena",
+              "de": "Z. B. Wettergegerbt, gebräunt",
+              "pt": "Ex.: Curtida, bronzeada",
+              "it": "Es.: Segnata, abbronzata"
             }
           },
           {
@@ -2328,12 +2655,18 @@
             "label": {
               "en": "Hair",
               "fr": "Cheveux",
-              "es": "Pelo"
+              "es": "Pelo",
+              "de": "Haare",
+              "pt": "Cabelo",
+              "it": "Capelli"
             },
             "placeholder": {
               "en": "E.g. Braided red beard",
               "fr": "Ex. : Barbe rousse tressée",
-              "es": "Ej.: Barba pelirroja trenzada"
+              "es": "Ej.: Barba pelirroja trenzada",
+              "de": "Z. B. Geflochtener roter Bart",
+              "pt": "Ex.: Barba ruiva trançada",
+              "it": "Es.: Barba rossa intrecciata"
             }
           },
           {
@@ -2343,12 +2676,18 @@
             "label": {
               "en": "Appearance",
               "fr": "Apparence",
-              "es": "Apariencia"
+              "es": "Apariencia",
+              "de": "Aussehen",
+              "pt": "Aparência",
+              "it": "Aspetto"
             },
             "placeholder": {
               "en": "E.g. A scar across the cheek, always wears his grandfather's helmet…",
               "fr": "Ex. : Une cicatrice sur la joue, porte toujours le casque de son grand-père…",
-              "es": "Ej.: Una cicatriz en la mejilla, siempre lleva el casco de su abuelo…"
+              "es": "Ej.: Una cicatriz en la mejilla, siempre lleva el casco de su abuelo…",
+              "de": "Z. B. Eine Narbe quer über der Wange, trägt immer den Helm des Großvaters…",
+              "pt": "Ex.: Uma cicatriz na bochecha, sempre usa o elmo do avô…",
+              "it": "Es.: Una cicatrice sulla guancia, indossa sempre l'elmo del nonno…"
             },
             "config": {
               "multiline": true
@@ -2361,12 +2700,18 @@
             "label": {
               "en": "Backstory",
               "fr": "Histoire",
-              "es": "Historia"
+              "es": "Historia",
+              "de": "Hintergrundgeschichte",
+              "pt": "História de vida",
+              "it": "Storia personale"
             },
             "placeholder": {
               "en": "E.g. Where they come from, what drove them to adventure…",
               "fr": "Ex. : D'où vient ton personnage, ce qui l'a poussé à l'aventure…",
-              "es": "Ej.: De dónde viene tu personaje, qué lo llevó a la aventura…"
+              "es": "Ej.: De dónde viene tu personaje, qué lo llevó a la aventura…",
+              "de": "Z. B. Woher der Charakter kommt, was ihn ins Abenteuer trieb…",
+              "pt": "Ex.: De onde vem, o que o levou à aventura…",
+              "it": "Es.: Da dove viene, cosa lo ha spinto all'avventura…"
             },
             "config": {
               "multiline": true
@@ -2379,12 +2724,18 @@
             "label": {
               "en": "Allies and organizations",
               "fr": "Alliés et organisations",
-              "es": "Aliados y organizaciones"
+              "es": "Aliados y organizaciones",
+              "de": "Verbündete und Organisationen",
+              "pt": "Aliados e organizações",
+              "it": "Alleati e organizzazioni"
             },
             "placeholder": {
               "en": "E.g. The miners' guild of Mithral Hall…",
               "fr": "Ex. : La guilde des mineurs de Castelmithral…",
-              "es": "Ej.: El gremio de mineros de Salón de Mithral…"
+              "es": "Ej.: El gremio de mineros de Salón de Mithral…",
+              "de": "Z. B. Die Bergarbeitergilde von Mithrilhall…",
+              "pt": "Ex.: A guilda dos mineiros do Salão de Mitral…",
+              "it": "Es.: La gilda dei minatori di Mithral Hall…"
             },
             "config": {
               "multiline": true
@@ -2397,7 +2748,10 @@
             "title": {
               "en": "Identity",
               "fr": "Identité",
-              "es": "Identidad"
+              "es": "Identidad",
+              "de": "Identität",
+              "pt": "Identidade",
+              "it": "Identità"
             },
             "fields": [
               "avatar",
@@ -2412,12 +2766,18 @@
             "title": {
               "en": "Personality",
               "fr": "Personnalité",
-              "es": "Personalidad"
+              "es": "Personalidad",
+              "de": "Persönlichkeit",
+              "pt": "Personalidade",
+              "it": "Personalità"
             },
             "description": {
               "en": "Pick a suggestion of your background or write your own.",
               "fr": "Choisis une suggestion de ton historique ou écris la tienne.",
-              "es": "Elige una sugerencia de tu trasfondo o escribe la tuya."
+              "es": "Elige una sugerencia de tu trasfondo o escribe la tuya.",
+              "de": "Wähle einen Vorschlag deines Hintergrunds oder schreibe einen eigenen.",
+              "pt": "Escolha uma sugestão do seu antecedente ou escreva a sua.",
+              "it": "Scegli un suggerimento del tuo background o scrivine uno tuo."
             },
             "fields": ["personalityTraits", "ideals", "bonds", "flaws"]
           },
@@ -2426,7 +2786,10 @@
             "title": {
               "en": "Appearance",
               "fr": "Apparence",
-              "es": "Apariencia"
+              "es": "Apariencia",
+              "de": "Aussehen",
+              "pt": "Aparência",
+              "it": "Aspetto"
             },
             "fields": [
               "age",
@@ -2443,7 +2806,10 @@
             "title": {
               "en": "Story",
               "fr": "Histoire",
-              "es": "Historia"
+              "es": "Historia",
+              "de": "Geschichte",
+              "pt": "História",
+              "it": "Storia"
             },
             "fields": ["backstory", "alliesAndOrgs"]
           }
@@ -2456,12 +2822,18 @@
         "title": {
           "en": "Summary",
           "fr": "Récapitulatif",
-          "es": "Resumen"
+          "es": "Resumen",
+          "de": "Zusammenfassung",
+          "pt": "Resumo",
+          "it": "Riepilogo"
         },
         "breadcrumb": {
           "en": "Summary",
           "fr": "Récapitulatif",
-          "es": "Resumen"
+          "es": "Resumen",
+          "de": "Zusammenfassung",
+          "pt": "Resumo",
+          "it": "Riepilogo"
         },
         "fields": [
           {
@@ -2470,7 +2842,10 @@
             "label": {
               "en": "Your character",
               "fr": "Ton personnage",
-              "es": "Tu personaje"
+              "es": "Tu personaje",
+              "de": "Dein Charakter",
+              "pt": "Seu personagem",
+              "it": "Il tuo personaggio"
             }
           }
         ]
@@ -8037,7 +8412,10 @@
       "label": {
         "en": "Features and traits",
         "fr": "Capacités et traits",
-        "es": "Rasgos y atributos"
+        "es": "Rasgos y atributos",
+        "de": "Fähigkeiten und Merkmale",
+        "pt": "Características e traços",
+        "it": "Privilegi e tratti"
       },
       "source": {
         "children": ["racial-trait"]
@@ -8050,7 +8428,10 @@
       "label": {
         "en": "Features and traits",
         "fr": "Capacités et traits",
-        "es": "Rasgos y atributos"
+        "es": "Rasgos y atributos",
+        "de": "Fähigkeiten und Merkmale",
+        "pt": "Características e traços",
+        "it": "Privilegi e tratti"
       },
       "source": {
         "children": ["class-feature"]
@@ -8064,7 +8445,10 @@
       "label": {
         "en": "Ability scores",
         "fr": "Caractéristiques",
-        "es": "Características"
+        "es": "Características",
+        "de": "Attributswerte",
+        "pt": "Valores de atributo",
+        "it": "Punteggi di caratteristica"
       },
       "source": {
         "path": "abilityBonuses"
@@ -8078,7 +8462,10 @@
       "label": {
         "en": "Size",
         "fr": "Taille",
-        "es": "Tamaño"
+        "es": "Tamaño",
+        "de": "Größe",
+        "pt": "Tamanho",
+        "it": "Taglia"
       },
       "source": {
         "path": "size"
@@ -8088,12 +8475,18 @@
         "Small": {
           "en": "Small",
           "fr": "Petite",
-          "es": "Pequeño"
+          "es": "Pequeño",
+          "de": "Klein",
+          "pt": "Pequeno",
+          "it": "Piccola"
         },
         "Medium": {
           "en": "Medium",
           "fr": "Moyenne",
-          "es": "Mediano"
+          "es": "Mediano",
+          "de": "Mittelgroß",
+          "pt": "Médio",
+          "it": "Media"
         }
       }
     },
@@ -8103,7 +8496,10 @@
       "label": {
         "en": "Speed",
         "fr": "Vitesse",
-        "es": "Velocidad"
+        "es": "Velocidad",
+        "de": "Bewegungsrate",
+        "pt": "Deslocamento",
+        "it": "Velocità"
       },
       "source": {
         "path": "speed.walk"
@@ -8116,7 +8512,10 @@
       "label": {
         "en": "Senses",
         "fr": "Sens",
-        "es": "Sentidos"
+        "es": "Sentidos",
+        "de": "Sinne",
+        "pt": "Sentidos",
+        "it": "Sensi"
       },
       "source": {
         "path": "senses"
@@ -8130,7 +8529,10 @@
       "label": {
         "en": "Hit die",
         "fr": "Dé de vie",
-        "es": "Dado de golpe"
+        "es": "Dado de golpe",
+        "de": "Trefferwürfel",
+        "pt": "Dado de vida",
+        "it": "Dado vita"
       },
       "source": {
         "data": "hitDie"
@@ -8143,7 +8545,10 @@
       "label": {
         "en": "Primary abilities",
         "fr": "Caractéristiques principales",
-        "es": "Características principales"
+        "es": "Características principales",
+        "de": "Hauptattribute",
+        "pt": "Atributos principais",
+        "it": "Caratteristiche primarie"
       },
       "source": {
         "data": "primaryAbilities"
@@ -8158,7 +8563,10 @@
       "label": {
         "en": "Saving throws",
         "fr": "Jets de sauvegarde",
-        "es": "Tiradas de salvación"
+        "es": "Tiradas de salvación",
+        "de": "Rettungswürfe",
+        "pt": "Testes de resistência",
+        "it": "Tiri salvezza"
       },
       "source": {
         "path": "savingThrows"
@@ -8173,7 +8581,10 @@
       "label": {
         "en": "Languages",
         "fr": "Langues",
-        "es": "Idiomas"
+        "es": "Idiomas",
+        "de": "Sprachen",
+        "pt": "Idiomas",
+        "it": "Linguaggi"
       },
       "source": {
         "path": "languages"
@@ -8187,7 +8598,10 @@
       "label": {
         "en": "Skills",
         "fr": "Compétences",
-        "es": "Habilidades"
+        "es": "Habilidades",
+        "de": "Fertigkeiten",
+        "pt": "Perícias",
+        "it": "Abilità"
       },
       "source": {
         "path": "skills"
@@ -8201,7 +8615,10 @@
       "label": {
         "en": "Resistances",
         "fr": "Résistances",
-        "es": "Resistencias"
+        "es": "Resistencias",
+        "de": "Resistenzen",
+        "pt": "Resistências",
+        "it": "Resistenze"
       },
       "source": {
         "path": "resistances"
@@ -8215,7 +8632,10 @@
       "label": {
         "en": "Armor",
         "fr": "Armures",
-        "es": "Armaduras"
+        "es": "Armaduras",
+        "de": "Rüstungen",
+        "pt": "Armaduras",
+        "it": "Armature"
       },
       "source": {
         "path": "proficiencies.armors"
@@ -8228,7 +8648,10 @@
       "label": {
         "en": "Weapons",
         "fr": "Armes",
-        "es": "Armas"
+        "es": "Armas",
+        "de": "Waffen",
+        "pt": "Armas",
+        "it": "Armi"
       },
       "source": {
         "path": "proficiencies.weapons"
@@ -8241,7 +8664,10 @@
       "label": {
         "en": "Tools",
         "fr": "Outils",
-        "es": "Herramientas"
+        "es": "Herramientas",
+        "de": "Werkzeuge",
+        "pt": "Ferramentas",
+        "it": "Strumenti"
       },
       "source": {
         "path": "proficiencies.tools"
@@ -8254,7 +8680,10 @@
       "label": {
         "en": "Equipment",
         "fr": "Équipement",
-        "es": "Equipo"
+        "es": "Equipo",
+        "de": "Ausrüstung",
+        "pt": "Equipamento",
+        "it": "Equipaggiamento"
       },
       "source": {
         "path": "equipment"
@@ -8267,7 +8696,10 @@
       "label": {
         "en": "Gold (gp)",
         "fr": "Or (po)",
-        "es": "Oro (po)"
+        "es": "Oro (po)",
+        "de": "Gold (GM)",
+        "pt": "Ouro (PO)",
+        "it": "Oro (mo)"
       },
       "source": {
         "path": "gold"
@@ -8280,7 +8712,10 @@
       "label": {
         "en": "Feature",
         "fr": "Aptitude",
-        "es": "Rasgo"
+        "es": "Rasgo",
+        "de": "Merkmal",
+        "pt": "Característica",
+        "it": "Privilegio"
       },
       "source": {
         "children": ["background-feature"]
@@ -8293,7 +8728,10 @@
       "label": {
         "en": "Damage",
         "fr": "Dégâts",
-        "es": "Daño"
+        "es": "Daño",
+        "de": "Schaden",
+        "pt": "Dano",
+        "it": "Danni"
       },
       "source": {
         "data": "damage"
@@ -8306,7 +8744,10 @@
       "label": {
         "en": "Damage type",
         "fr": "Type de dégâts",
-        "es": "Tipo de daño"
+        "es": "Tipo de daño",
+        "de": "Schadensart",
+        "pt": "Tipo de dano",
+        "it": "Tipo di danno"
       },
       "source": {
         "data": "damageType"
@@ -8316,17 +8757,26 @@
         "slashing": {
           "en": "Slashing",
           "fr": "Tranchant",
-          "es": "Cortante"
+          "es": "Cortante",
+          "de": "Hieb",
+          "pt": "Cortante",
+          "it": "Taglienti"
         },
         "piercing": {
           "en": "Piercing",
           "fr": "Perforant",
-          "es": "Perforante"
+          "es": "Perforante",
+          "de": "Stich",
+          "pt": "Perfurante",
+          "it": "Perforanti"
         },
         "bludgeoning": {
           "en": "Bludgeoning",
           "fr": "Contondant",
-          "es": "Contundente"
+          "es": "Contundente",
+          "de": "Wucht",
+          "pt": "Concussão",
+          "it": "Contundenti"
         }
       }
     },
@@ -8336,7 +8786,10 @@
       "label": {
         "en": "Attack",
         "fr": "Attaque",
-        "es": "Ataque"
+        "es": "Ataque",
+        "de": "Angriff",
+        "pt": "Ataque",
+        "it": "Attacco"
       },
       "source": {
         "data": "kind"
@@ -8346,12 +8799,18 @@
         "melee": {
           "en": "Melee",
           "fr": "Corps à corps",
-          "es": "Cuerpo a cuerpo"
+          "es": "Cuerpo a cuerpo",
+          "de": "Nahkampf",
+          "pt": "Corpo a corpo",
+          "it": "Mischia"
         },
         "ranged": {
           "en": "Ranged",
           "fr": "À distance",
-          "es": "A distancia"
+          "es": "A distancia",
+          "de": "Fernkampf",
+          "pt": "À distância",
+          "it": "A distanza"
         }
       }
     },
@@ -8361,7 +8820,10 @@
       "label": {
         "en": "Properties",
         "fr": "Propriétés",
-        "es": "Propiedades"
+        "es": "Propiedades",
+        "de": "Eigenschaften",
+        "pt": "Propriedades",
+        "it": "Proprietà"
       },
       "source": {
         "data": "properties"

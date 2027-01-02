@@ -1,16 +1,10 @@
 import * as React from "react";
 import type { Decorator, Preview } from "@storybook/nextjs-vite";
-import { NextIntlClientProvider } from "next-intl";
+import { NextIntlClientProvider, type AbstractIntlMessages } from "next-intl";
 import "@/app/(app)/[locale]/globals.css";
 import { interTight } from "@/lib/fonts";
-import enMessages from "../messages/en.json";
-import esMessages from "../messages/es.json";
-import frMessages from "../messages/fr.json";
-import storyEn from "./messages/en.json";
-import storyEs from "./messages/es.json";
-import storyFr from "./messages/fr.json";
 import { ThemedDocsContainer } from "./docs-container";
-import { embeddingSettings, toSettings, type Settings } from "./settings";
+import { embeddingSettings, LOCALE_NAMES, LOCALES, toSettings, type Settings, type StoryLocale } from "./settings";
 import { shownCode } from "./story-source";
 
 /** Raw text of every story file, for the « Show code » panel. */
@@ -20,17 +14,23 @@ const STORY_FILES = import.meta.glob<string>(["../src/**/*.stories.tsx", "./*.st
   eager: true,
 });
 
-/** App messages plus the texts that only exist in stories (`storybook` namespace). */
-const MESSAGES = {
-  fr: { ...frMessages, ...storyFr },
-  en: { ...enMessages, ...storyEn },
-  es: { ...esMessages, ...storyEs },
-} as const;
+/** App messages, and the texts that only exist in stories (`storybook` namespace), by file. */
+const MESSAGE_FILES = import.meta.glob<AbstractIntlMessages>(["../messages/*.json", "./messages/*.json"], {
+  import: "default",
+  eager: true,
+  exhaustive: true, // Without it, Vite skips hidden folders, `.storybook` included.
+});
+
+const storyMessages = (locale: StoryLocale): AbstractIntlMessages => ({
+  ...MESSAGE_FILES[`../messages/${locale}.json`],
+  ...MESSAGE_FILES[`./messages/${locale}.json`],
+});
 
 /** Applies the app theme (`data-theme` on <html>, same mechanism as `applyTheme`) and the next-intl locale. */
 function AppContext({ fromGlobals, children }: { fromGlobals: Settings; children: React.ReactNode }) {
   const [inherited, setInherited] = React.useState(() => embeddingSettings(window));
   const { theme, locale } = inherited ?? fromGlobals;
+  const messages = React.useMemo(() => storyMessages(locale), [locale]);
 
   // Embedded in a docs page: follow its theme and locale when the toolbar changes.
   React.useEffect(() => {
@@ -51,7 +51,7 @@ function AppContext({ fromGlobals, children }: { fromGlobals: Settings; children
   }, [theme, locale]);
 
   return (
-    <NextIntlClientProvider locale={locale} messages={MESSAGES[locale]}>
+    <NextIntlClientProvider locale={locale} messages={messages}>
       <div className="min-h-screen bg-background p-6 font-sans antialiased">{children}</div>
     </NextIntlClientProvider>
   );
@@ -83,11 +83,7 @@ const preview: Preview = {
       toolbar: {
         title: "Locale",
         icon: "globe",
-        items: [
-          { value: "fr", title: "Français" },
-          { value: "en", title: "English" },
-          { value: "es", title: "Español" },
-        ],
+        items: LOCALES.map((value) => ({ value, title: LOCALE_NAMES[value] })),
         dynamicTitle: true,
       },
     },

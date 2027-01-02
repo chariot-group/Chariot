@@ -5,12 +5,18 @@
     "label": {
       "en": "Burglar's pack",
       "fr": "Sac de cambrioleur",
-      "es": "Equipo de ladrón"
+      "es": "Equipo de ladrón",
+      "de": "Einbrecherausrüstung",
+      "pt": "Pacote de assaltante",
+      "it": "Dotazione da scassinatore"
     },
     "description": {
       "en": "A backpack, a bag of 1,000 ball bearings, 10 feet of string, a bell, 5 candles, a crowbar, a hammer, 10 pitons, a hooded lantern, 2 flasks of oil, 5 days of rations, a tinderbox, a waterskin and 50 feet of hempen rope.",
       "fr": "Un sac à dos, un sac de 1 000 billes, 3 m de ficelle, une clochette, 5 bougies, un pied-de-biche, un marteau, 10 pitons, une lanterne à capote, 2 flasques d'huile, 5 jours de rations, une boîte à amadou, une gourde et une corde de chanvre de 15 m.",
-      "es": "Una mochila, una bolsa de 1.000 canicas, 10 pies de cordel, una campanilla, 5 velas, una palanca, un martillo, 10 pitones, una linterna sorda, 2 frascos de aceite, raciones para 5 días, un yesquero, un odre y 50 pies de cuerda de cáñamo."
+      "es": "Una mochila, una bolsa de 1.000 canicas, 10 pies de cordel, una campanilla, 5 velas, una palanca, un martillo, 10 pitones, una linterna sorda, 2 frascos de aceite, raciones para 5 días, un yesquero, un odre y 50 pies de cuerda de cáñamo.",
+      "de": "Ein Rucksack, ein Beutel mit 1.000 Kugellagern, 3 m Schnur, eine Glocke, 5 Kerzen, eine Brechstange, ein Hammer, 10 Kletterhaken, eine abdeckbare Laterne, 2 Flaschen Öl, Rationen für 5 Tage, eine Zunderbüchse, ein Wasserschlauch und 15 m Hanfseil.",
+      "pt": "Uma mochila, um saco com 1.000 esferas, 3 m de barbante, um sino, 5 velas, um pé de cabra, um martelo, 10 pítons, uma lanterna coberta, 2 frascos de óleo, rações para 5 dias, um acendedor, um cantil e 15 m de corda de cânhamo.",
+      "it": "Uno zaino, un sacchetto di 1.000 sfere metalliche, 3 m di spago, una campanella, 5 candele, un piede di porco, un martello, 10 chiodi da rocciatore, una lanterna schermabile, 2 ampolle d'olio, razioni per 5 giorni, un acciarino, un otre e 15 m di corda di canapa."
     },
     "tags": [],
     "data": {
@@ -25,12 +31,18 @@
     "label": {
       "en": "Diplomat's pack",
       "fr": "Sac de diplomate",
-      "es": "Equipo de diplomático"
+      "es": "Equipo de diplomático",
+      "de": "Diplomatenausrüstung",
+      "pt": "Pacote de diplomata",
+      "it": "Dotazione da diplomatico"
     },
     "description": {
       "en": "A chest, 2 cases for maps and scrolls, a set of fine clothes, a bottle of ink, an ink pen, a lamp, 2 flasks of oil, 5 sheets of paper, a vial of perfume, sealing wax and soap.",
       "fr": "Un coffre, 2 étuis à cartes et parchemins, des vêtements fins, une bouteille d'encre, une plume, une lampe, 2 flasques d'huile, 5 feuilles de papier, une fiole de parfum, de la cire à cacheter et du savon.",
-      "es": "Un cofre, 2 estuches para mapas y pergaminos, ropa fina, un frasco de tinta, una pluma, una lámpara, 2 frascos de aceite, 5 hojas de papel, un vial de perfume, lacre y jabón."
+      "es": "Un cofre, 2 estuches para mapas y pergaminos, ropa fina, un frasco de tinta, una pluma, una lámpara, 2 frascos de aceite, 5 hojas de papel, un vial de perfume, lacre y jabón.",
+      "de": "Eine Truhe, 2 Behälter für Karten und Schriftrollen, feine Kleidung, eine Flasche Tinte, eine Schreibfeder, eine Lampe, 2 Flaschen Öl, 5 Blatt Papier, ein Fläschchen Parfüm, Siegelwachs und Seife.",
+      "pt": "Um baú, 2 estojos para mapas e pergaminhos, um conjunto de roupas finas, um frasco de tinta, uma caneta tinteiro, uma lamparina, 2 frascos de óleo, 5 folhas de papel, um frasco de perfume, cera para lacre e sabão.",
+      "it": "Un forziere, 2 custodie per mappe e pergamene, un abito pregiato, una boccetta d'inchiostro, una penna, una lampada, 2 ampolle d'olio, 5 fogli di carta, una fiala di profumo, ceralacca e sapone."
     },
     "tags": [],
     "data": {
@@ -45,12 +57,18 @@
     "label": {
       "en": "Dungeoneer's pack",
       "fr": "Sac d'exploration souterraine",
-      "es": "Equipo de explorador de mazmorras"
+      "es": "Equipo de explorador de mazmorras",
+      "de": "Gewölbeforscherausrüstung",
+      "pt": "Pacote de explorador de masmorras",
+      "it": "Dotazione da avventuriero"
     },
     "description": {
       "en": "A backpack, a crowbar, a hammer, 10 pitons, 10 torches, a tinderbox, 10 days of rations, a waterskin and 50 feet of hempen rope.",
       "fr": "Un sac à dos, un pied-de-biche, un marteau, 10 pitons, 10 torches, une boîte à amadou, 10 jours de rations, une gourde et une corde de chanvre de 15 m.",
-      "es": "Una mochila, una palanca, un martillo, 10 pitones, 10 antorchas, un yesquero, raciones para 10 días, un odre y 50 pies de cuerda de cáñamo."
+      "es": "Una mochila, una palanca, un martillo, 10 pitones, 10 antorchas, un yesquero, raciones para 10 días, un odre y 50 pies de cuerda de cáñamo.",
+      "de": "Ein Rucksack, eine Brechstange, ein Hammer, 10 Kletterhaken, 10 Fackeln, eine Zunderbüchse, Rationen für 10 Tage, ein Wasserschlauch und 15 m Hanfseil.",
+      "pt": "Uma mochila, um pé de cabra, um martelo, 10 pítons, 10 tochas, um acendedor, rações para 10 dias, um cantil e 15 m de corda de cânhamo.",
+      "it": "Uno zaino, un piede di porco, un martello, 10 chiodi da rocciatore, 10 torce, un acciarino, razioni per 10 giorni, un otre e 15 m di corda di canapa."
     },
     "tags": [],
     "data": {
@@ -65,12 +83,18 @@
     "label": {
       "en": "Entertainer's pack",
       "fr": "Sac d'artiste",
-      "es": "Equipo de artista"
+      "es": "Equipo de artista",
+      "de": "Unterhaltungskünstlerausrüstung",
+      "pt": "Pacote de artista",
+      "it": "Dotazione da intrattenitore"
     },
     "description": {
       "en": "A backpack, a bedroll, 2 costumes, 5 candles, 5 days of rations, a waterskin and a disguise kit.",
       "fr": "Un sac à dos, un sac de couchage, 2 costumes, 5 bougies, 5 jours de rations, une gourde et un kit de déguisement.",
-      "es": "Una mochila, un petate, 2 disfraces, 5 velas, raciones para 5 días, un odre y útiles para disfrazarse."
+      "es": "Una mochila, un petate, 2 disfraces, 5 velas, raciones para 5 días, un odre y útiles para disfrazarse.",
+      "de": "Ein Rucksack, ein Schlafsack, 2 Kostüme, 5 Kerzen, Rationen für 5 Tage, ein Wasserschlauch und eine Verkleidungsausrüstung.",
+      "pt": "Uma mochila, um saco de dormir, 2 fantasias, 5 velas, rações para 5 dias, um cantil e um kit de disfarce.",
+      "it": "Uno zaino, un giaciglio, 2 costumi, 5 candele, razioni per 5 giorni, un otre e dei trucchi per il camuffamento."
     },
     "tags": [],
     "data": {
@@ -85,12 +109,18 @@
     "label": {
       "en": "Explorer's pack",
       "fr": "Sac d'explorateur",
-      "es": "Equipo de explorador"
+      "es": "Equipo de explorador",
+      "de": "Entdeckerausrüstung",
+      "pt": "Pacote de aventureiro",
+      "it": "Dotazione da esploratore"
     },
     "description": {
       "en": "A backpack, a bedroll, a mess kit, a tinderbox, 10 torches, 10 days of rations, a waterskin and 50 feet of hempen rope.",
       "fr": "Un sac à dos, un sac de couchage, une gamelle, une boîte à amadou, 10 torches, 10 jours de rations, une gourde et une corde de chanvre de 15 m.",
-      "es": "Una mochila, un petate, un juego de cocina, un yesquero, 10 antorchas, raciones para 10 días, un odre y 50 pies de cuerda de cáñamo."
+      "es": "Una mochila, un petate, un juego de cocina, un yesquero, 10 antorchas, raciones para 10 días, un odre y 50 pies de cuerda de cáñamo.",
+      "de": "Ein Rucksack, ein Schlafsack, Essgeschirr, eine Zunderbüchse, 10 Fackeln, Rationen für 10 Tage, ein Wasserschlauch und 15 m Hanfseil.",
+      "pt": "Uma mochila, um saco de dormir, um kit de refeição, um acendedor, 10 tochas, rações para 10 dias, um cantil e 15 m de corda de cânhamo.",
+      "it": "Uno zaino, un giaciglio, una gavetta, un acciarino, 10 torce, razioni per 10 giorni, un otre e 15 m di corda di canapa."
     },
     "tags": [],
     "data": {
@@ -105,12 +135,18 @@
     "label": {
       "en": "Priest's pack",
       "fr": "Sac d'ecclésiastique",
-      "es": "Equipo de sacerdote"
+      "es": "Equipo de sacerdote",
+      "de": "Priesterausrüstung",
+      "pt": "Pacote de sacerdote",
+      "it": "Dotazione da sacerdote"
     },
     "description": {
       "en": "A backpack, a blanket, 10 candles, a tinderbox, an alms box, 2 blocks of incense, a censer, vestments, 2 days of rations and a waterskin.",
       "fr": "Un sac à dos, une couverture, 10 bougies, une boîte à amadou, un tronc à aumônes, 2 pains d'encens, un encensoir, des habits de cérémonie, 2 jours de rations et une gourde.",
-      "es": "Una mochila, una manta, 10 velas, un yesquero, un cepillo para limosnas, 2 bloques de incienso, un incensario, vestiduras, raciones para 2 días y un odre."
+      "es": "Una mochila, una manta, 10 velas, un yesquero, un cepillo para limosnas, 2 bloques de incienso, un incensario, vestiduras, raciones para 2 días y un odre.",
+      "de": "Ein Rucksack, eine Decke, 10 Kerzen, eine Zunderbüchse, eine Almosenbüchse, 2 Blöcke Räucherwerk, ein Weihrauchfass, Messgewänder, Rationen für 2 Tage und ein Wasserschlauch.",
+      "pt": "Uma mochila, um cobertor, 10 velas, um acendedor, uma caixa de esmolas, 2 blocos de incenso, um incensário, vestimentas litúrgicas, rações para 2 dias e um cantil.",
+      "it": "Uno zaino, una coperta, 10 candele, un acciarino, una cassetta per le offerte, 2 blocchetti d'incenso, un incensiere, paramenti, razioni per 2 giorni e un otre."
     },
     "tags": [],
     "data": {
@@ -125,12 +161,18 @@
     "label": {
       "en": "Scholar's pack",
       "fr": "Sac d'érudit",
-      "es": "Equipo de erudito"
+      "es": "Equipo de erudito",
+      "de": "Gelehrtenausrüstung",
+      "pt": "Pacote de estudioso",
+      "it": "Dotazione da studioso"
     },
     "description": {
       "en": "A backpack, a book of lore, a bottle of ink, an ink pen, 10 sheets of parchment, a little bag of sand and a small knife.",
       "fr": "Un sac à dos, un livre de savoir, une bouteille d'encre, une plume, 10 feuilles de parchemin, un petit sac de sable et un petit couteau.",
-      "es": "Una mochila, un libro de saber, un frasco de tinta, una pluma, 10 hojas de pergamino, una bolsita de arena y un cuchillo pequeño."
+      "es": "Una mochila, un libro de saber, un frasco de tinta, una pluma, 10 hojas de pergamino, una bolsita de arena y un cuchillo pequeño.",
+      "de": "Ein Rucksack, ein Sachbuch, eine Flasche Tinte, eine Schreibfeder, 10 Blatt Pergament, ein kleiner Beutel Sand und ein kleines Messer.",
+      "pt": "Uma mochila, um livro de estudo, um frasco de tinta, uma caneta tinteiro, 10 folhas de pergaminho, um saquinho de areia e uma faca pequena.",
+      "it": "Uno zaino, un libro di studio, una boccetta d'inchiostro, una penna, 10 fogli di pergamena, un sacchetto di sabbia e un coltellino."
     },
     "tags": [],
     "data": {
@@ -145,7 +187,10 @@
     "label": {
       "en": "Pack A",
       "fr": "Pack A",
-      "es": "Paquete A"
+      "es": "Paquete A",
+      "de": "Paket A",
+      "pt": "Pacote A",
+      "it": "Dotazione A"
     },
     "parentKey": "barbarian",
     "tags": [],
@@ -153,7 +198,10 @@
       "contents": {
         "en": "A greataxe · Two handaxes · Explorer's pack · Javelin ×4",
         "fr": "Une hache à deux mains · Deux hachettes · Sac d'explorateur · Javeline ×4",
-        "es": "Una gran hacha · Dos hachas de mano · Equipo de explorador · Jabalina ×4"
+        "es": "Una gran hacha · Dos hachas de mano · Equipo de explorador · Jabalina ×4",
+        "de": "Eine Zweihandaxt · Zwei Beile · Entdeckerausrüstung · Wurfspeer ×4",
+        "pt": "Um machado grande · Duas machadinhas · Pacote de aventureiro · Azagaia ×4",
+        "it": "Un'ascia bipenne · Due asce · Dotazione da esploratore · Giavellotto ×4"
       }
     },
     "effects": [
@@ -180,7 +228,10 @@
         "label": {
           "en": "Main weapon",
           "fr": "Arme principale",
-          "es": "Arma principal"
+          "es": "Arma principal",
+          "de": "Hauptwaffe",
+          "pt": "Arma principal",
+          "it": "Arma principale"
         },
         "from": {
           "type": "equipment-option",
@@ -194,7 +245,10 @@
         "label": {
           "en": "Second weapon",
           "fr": "Arme secondaire",
-          "es": "Arma secundaria"
+          "es": "Arma secundaria",
+          "de": "Zweite Waffe",
+          "pt": "Segunda arma",
+          "it": "Seconda arma"
         },
         "from": {
           "type": "equipment-option",
@@ -208,7 +262,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -236,7 +293,10 @@
     "label": {
       "en": "Pack B",
       "fr": "Pack B",
-      "es": "Paquete B"
+      "es": "Paquete B",
+      "de": "Paket B",
+      "pt": "Pacote B",
+      "it": "Dotazione B"
     },
     "parentKey": "barbarian",
     "tags": [],
@@ -244,7 +304,10 @@
       "contents": {
         "en": "Any martial melee weapon · Any simple weapon · Explorer's pack · Javelin ×4",
         "fr": "Une arme de guerre de corps à corps · Une arme courante · Sac d'explorateur · Javeline ×4",
-        "es": "Un arma marcial cuerpo a cuerpo · Un arma sencilla · Equipo de explorador · Jabalina ×4"
+        "es": "Un arma marcial cuerpo a cuerpo · Un arma sencilla · Equipo de explorador · Jabalina ×4",
+        "de": "Beliebige Nahkampf-Kriegswaffe · Beliebige einfache Waffe · Entdeckerausrüstung · Wurfspeer ×4",
+        "pt": "Qualquer arma marcial corpo a corpo · Qualquer arma simples · Pacote de aventureiro · Azagaia ×4",
+        "it": "Un'arma da guerra da mischia qualsiasi · Un'arma semplice qualsiasi · Dotazione da esploratore · Giavellotto ×4"
       }
     },
     "effects": [
@@ -271,7 +334,10 @@
         "label": {
           "en": "Main weapon",
           "fr": "Arme principale",
-          "es": "Arma principal"
+          "es": "Arma principal",
+          "de": "Hauptwaffe",
+          "pt": "Arma principal",
+          "it": "Arma principale"
         },
         "from": {
           "type": "equipment-option",
@@ -285,7 +351,10 @@
         "label": {
           "en": "Second weapon",
           "fr": "Arme secondaire",
-          "es": "Arma secundaria"
+          "es": "Arma secundaria",
+          "de": "Zweite Waffe",
+          "pt": "Segunda arma",
+          "it": "Seconda arma"
         },
         "from": {
           "type": "equipment-option",
@@ -299,7 +368,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -327,20 +399,29 @@
     "label": {
       "en": "Manual choice",
       "fr": "Choix manuel",
-      "es": "Elección manual"
+      "es": "Elección manual",
+      "de": "Manuelle Auswahl",
+      "pt": "Escolha manual",
+      "it": "Scelta manuale"
     },
     "parentKey": "barbarian",
     "description": {
       "en": "Starting equipment of the class. Each choice is a suggestion you can change on the sheet.",
       "fr": "Équipement de départ de la classe. Chaque choix est une suggestion modifiable ensuite sur la fiche.",
-      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
+      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja.",
+      "de": "Startausrüstung der Klasse. Jede Auswahl ist ein Vorschlag, den du auf dem Bogen ändern kannst.",
+      "pt": "Equipamento inicial da classe. Cada escolha é uma sugestão que você pode mudar na ficha.",
+      "it": "Equipaggiamento iniziale della classe. Ogni scelta è un suggerimento che puoi modificare nella scheda."
     },
     "tags": [],
     "data": {
       "contents": {
         "en": "Choose every line yourself.",
         "fr": "Choisis chaque ligne toi-même.",
-        "es": "Elige cada línea tú mismo."
+        "es": "Elige cada línea tú mismo.",
+        "de": "Wähle jede Zeile selbst.",
+        "pt": "Escolha cada linha por conta própria.",
+        "it": "Scegli tu ogni riga."
       }
     },
     "effects": [
@@ -367,12 +448,18 @@
         "label": {
           "en": "Main weapon",
           "fr": "Arme principale",
-          "es": "Arma principal"
+          "es": "Arma principal",
+          "de": "Hauptwaffe",
+          "pt": "Arma principal",
+          "it": "Arma principale"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -389,12 +476,18 @@
         "label": {
           "en": "Second weapon",
           "fr": "Arme secondaire",
-          "es": "Arma secundaria"
+          "es": "Arma secundaria",
+          "de": "Zweite Waffe",
+          "pt": "Segunda arma",
+          "it": "Seconda arma"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -408,12 +501,18 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "description": {
           "en": "A ready-made pack of adventuring gear.",
           "fr": "Un sac d'équipement d'aventurier tout prêt.",
-          "es": "Un paquete de equipo de aventura ya preparado."
+          "es": "Un paquete de equipo de aventura ya preparado.",
+          "de": "Ein fertiges Paket mit Abenteurerausrüstung.",
+          "pt": "Um pacote pronto de material de aventura.",
+          "it": "Una dotazione d'avventura già pronta."
         },
         "from": {
           "type": "adventuring-pack",
@@ -441,7 +540,10 @@
     "label": {
       "en": "A greataxe",
       "fr": "Une hache à deux mains",
-      "es": "Una gran hacha"
+      "es": "Una gran hacha",
+      "de": "Eine Zweihandaxt",
+      "pt": "Um machado grande",
+      "it": "Un'ascia bipenne"
     },
     "tags": [],
     "data": {},
@@ -470,7 +572,10 @@
     "label": {
       "en": "Any martial melee weapon",
       "fr": "Une arme de guerre de corps à corps",
-      "es": "Un arma marcial cuerpo a cuerpo"
+      "es": "Un arma marcial cuerpo a cuerpo",
+      "de": "Beliebige Nahkampf-Kriegswaffe",
+      "pt": "Qualquer arma marcial corpo a corpo",
+      "it": "Un'arma da guerra da mischia qualsiasi"
     },
     "tags": [],
     "data": {},
@@ -482,12 +587,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -539,7 +650,10 @@
     "label": {
       "en": "Two handaxes",
       "fr": "Deux hachettes",
-      "es": "Dos hachas de mano"
+      "es": "Dos hachas de mano",
+      "de": "Zwei Beile",
+      "pt": "Duas machadinhas",
+      "it": "Due asce"
     },
     "tags": [],
     "data": {},
@@ -568,7 +682,10 @@
     "label": {
       "en": "Any simple weapon",
       "fr": "Une arme courante",
-      "es": "Un arma sencilla"
+      "es": "Un arma sencilla",
+      "de": "Beliebige einfache Waffe",
+      "pt": "Qualquer arma simples",
+      "it": "Un'arma semplice qualsiasi"
     },
     "tags": [],
     "data": {},
@@ -580,12 +697,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -633,7 +756,10 @@
     "label": {
       "en": "Pack A",
       "fr": "Pack A",
-      "es": "Paquete A"
+      "es": "Paquete A",
+      "de": "Paket A",
+      "pt": "Pacote A",
+      "it": "Dotazione A"
     },
     "parentKey": "bard",
     "tags": [],
@@ -641,7 +767,10 @@
       "contents": {
         "en": "A rapier · Diplomat's pack · A lute · Leather armor · Dagger",
         "fr": "Une rapière · Sac de diplomate · Un luth · Armure de cuir · Dague",
-        "es": "Un estoque · Equipo de diplomático · Un laúd · Armadura de cuero · Daga"
+        "es": "Un estoque · Equipo de diplomático · Un laúd · Armadura de cuero · Daga",
+        "de": "Ein Rapier · Diplomatenausrüstung · Eine Laute · Lederrüstung · Dolch",
+        "pt": "Uma rapieira · Pacote de diplomata · Um alaúde · Armadura de couro · Adaga",
+        "it": "Uno stocco · Dotazione da diplomatico · Un liuto · Armatura di cuoio · Pugnale"
       }
     },
     "effects": [
@@ -672,7 +801,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -686,7 +818,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -712,7 +847,10 @@
         "label": {
           "en": "Musical instrument",
           "fr": "Instrument de musique",
-          "es": "Instrumento musical"
+          "es": "Instrumento musical",
+          "de": "Musikinstrument",
+          "pt": "Instrumento musical",
+          "it": "Strumento musicale"
         },
         "from": {
           "type": "equipment-option",
@@ -728,7 +866,10 @@
     "label": {
       "en": "Pack B",
       "fr": "Pack B",
-      "es": "Paquete B"
+      "es": "Paquete B",
+      "de": "Paket B",
+      "pt": "Pacote B",
+      "it": "Dotazione B"
     },
     "parentKey": "bard",
     "tags": [],
@@ -736,7 +877,10 @@
       "contents": {
         "en": "A longsword · Entertainer's pack · Any other musical instrument · Leather armor · Dagger",
         "fr": "Une épée longue · Sac d'artiste · Un autre instrument de musique · Armure de cuir · Dague",
-        "es": "Una espada larga · Equipo de artista · Otro instrumento musical · Armadura de cuero · Daga"
+        "es": "Una espada larga · Equipo de artista · Otro instrumento musical · Armadura de cuero · Daga",
+        "de": "Ein Langschwert · Unterhaltungskünstlerausrüstung · Beliebiges anderes Musikinstrument · Lederrüstung · Dolch",
+        "pt": "Uma espada longa · Pacote de artista · Qualquer outro instrumento musical · Armadura de couro · Adaga",
+        "it": "Una spada lunga · Dotazione da intrattenitore · Un altro strumento musicale qualsiasi · Armatura di cuoio · Pugnale"
       }
     },
     "effects": [
@@ -767,7 +911,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -781,7 +928,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -807,7 +957,10 @@
         "label": {
           "en": "Musical instrument",
           "fr": "Instrument de musique",
-          "es": "Instrumento musical"
+          "es": "Instrumento musical",
+          "de": "Musikinstrument",
+          "pt": "Instrumento musical",
+          "it": "Strumento musicale"
         },
         "from": {
           "type": "equipment-option",
@@ -823,20 +976,29 @@
     "label": {
       "en": "Manual choice",
       "fr": "Choix manuel",
-      "es": "Elección manual"
+      "es": "Elección manual",
+      "de": "Manuelle Auswahl",
+      "pt": "Escolha manual",
+      "it": "Scelta manuale"
     },
     "parentKey": "bard",
     "description": {
       "en": "Starting equipment of the class. Each choice is a suggestion you can change on the sheet.",
       "fr": "Équipement de départ de la classe. Chaque choix est une suggestion modifiable ensuite sur la fiche.",
-      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
+      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja.",
+      "de": "Startausrüstung der Klasse. Jede Auswahl ist ein Vorschlag, den du auf dem Bogen ändern kannst.",
+      "pt": "Equipamento inicial da classe. Cada escolha é uma sugestão que você pode mudar na ficha.",
+      "it": "Equipaggiamento iniziale della classe. Ogni scelta è un suggerimento che puoi modificare nella scheda."
     },
     "tags": [],
     "data": {
       "contents": {
         "en": "Choose every line yourself.",
         "fr": "Choisis chaque ligne toi-même.",
-        "es": "Elige cada línea tú mismo."
+        "es": "Elige cada línea tú mismo.",
+        "de": "Wähle jede Zeile selbst.",
+        "pt": "Escolha cada linha por conta própria.",
+        "it": "Scegli tu ogni riga."
       }
     },
     "effects": [
@@ -867,12 +1029,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -890,12 +1058,18 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "description": {
           "en": "A ready-made pack of adventuring gear.",
           "fr": "Un sac d'équipement d'aventurier tout prêt.",
-          "es": "Un paquete de equipo de aventura ya preparado."
+          "es": "Un paquete de equipo de aventura ya preparado.",
+          "de": "Ein fertiges Paket mit Abenteurerausrüstung.",
+          "pt": "Um pacote pronto de material de aventura.",
+          "it": "Una dotazione d'avventura già pronta."
         },
         "from": {
           "type": "adventuring-pack",
@@ -921,12 +1095,18 @@
         "label": {
           "en": "Musical instrument",
           "fr": "Instrument de musique",
-          "es": "Instrumento musical"
+          "es": "Instrumento musical",
+          "de": "Musikinstrument",
+          "pt": "Instrumento musical",
+          "it": "Strumento musicale"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -942,7 +1122,10 @@
     "label": {
       "en": "A rapier",
       "fr": "Une rapière",
-      "es": "Un estoque"
+      "es": "Un estoque",
+      "de": "Ein Rapier",
+      "pt": "Uma rapieira",
+      "it": "Uno stocco"
     },
     "tags": [],
     "data": {},
@@ -971,7 +1154,10 @@
     "label": {
       "en": "A longsword",
       "fr": "Une épée longue",
-      "es": "Una espada larga"
+      "es": "Una espada larga",
+      "de": "Ein Langschwert",
+      "pt": "Uma espada longa",
+      "it": "Una spada lunga"
     },
     "tags": [],
     "data": {},
@@ -1000,7 +1186,10 @@
     "label": {
       "en": "Any simple weapon",
       "fr": "Une arme courante",
-      "es": "Un arma sencilla"
+      "es": "Un arma sencilla",
+      "de": "Beliebige einfache Waffe",
+      "pt": "Qualquer arma simples",
+      "it": "Un'arma semplice qualsiasi"
     },
     "tags": [],
     "data": {},
@@ -1012,12 +1201,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -1065,7 +1260,10 @@
     "label": {
       "en": "A lute",
       "fr": "Un luth",
-      "es": "Un laúd"
+      "es": "Un laúd",
+      "de": "Eine Laute",
+      "pt": "Um alaúde",
+      "it": "Un liuto"
     },
     "tags": [],
     "data": {},
@@ -1089,7 +1287,10 @@
     "label": {
       "en": "Any other musical instrument",
       "fr": "Un autre instrument de musique",
-      "es": "Otro instrumento musical"
+      "es": "Otro instrumento musical",
+      "de": "Beliebiges anderes Musikinstrument",
+      "pt": "Qualquer outro instrumento musical",
+      "it": "Un altro strumento musicale qualsiasi"
     },
     "tags": [],
     "data": {},
@@ -1101,12 +1302,18 @@
         "label": {
           "en": "Tools",
           "fr": "Outils",
-          "es": "Herramientas"
+          "es": "Herramientas",
+          "de": "Werkzeuge",
+          "pt": "Ferramentas",
+          "it": "Strumenti"
         },
         "description": {
           "en": "You are proficient with these tools: add your proficiency bonus to checks made with them.",
           "fr": "Tu maîtrises ces outils : tu ajoutes ton bonus de maîtrise aux tests faits avec eux.",
-          "es": "Eres competente con estas herramientas: sumas tu bonificador de competencia a las pruebas con ellas."
+          "es": "Eres competente con estas herramientas: sumas tu bonificador de competencia a las pruebas con ellas.",
+          "de": "Du bist im Umgang mit diesen Werkzeugen geübt: Addiere deinen Übungsbonus zu Würfen damit.",
+          "pt": "Você tem proficiência com estas ferramentas: some seu bônus de proficiência aos testes feitos com elas.",
+          "it": "Hai competenza in questi strumenti: aggiungi il bonus di competenza alle prove effettuate con essi."
         },
         "from": {
           "type": "tool",
@@ -1145,7 +1352,10 @@
     "label": {
       "en": "Pack A",
       "fr": "Pack A",
-      "es": "Paquete A"
+      "es": "Paquete A",
+      "de": "Paket A",
+      "pt": "Pacote A",
+      "it": "Dotazione A"
     },
     "parentKey": "cleric",
     "tags": [],
@@ -1153,7 +1363,10 @@
       "contents": {
         "en": "A mace · Scale mail · A light crossbow and 20 bolts · Priest's pack · Shield · Holy symbol",
         "fr": "Une masse d'armes · Armure d'écailles · Une arbalète légère et 20 carreaux · Sac d'ecclésiastique · Bouclier · Symbole sacré",
-        "es": "Una maza · Cota de escamas · Una ballesta ligera y 20 virotes · Equipo de sacerdote · Escudo · Símbolo sagrado"
+        "es": "Una maza · Cota de escamas · Una ballesta ligera y 20 virotes · Equipo de sacerdote · Escudo · Símbolo sagrado",
+        "de": "Ein Streitkolben · Schuppenpanzer · Eine leichte Armbrust und 20 Bolzen · Priesterausrüstung · Schild · Heiliges Symbol",
+        "pt": "Uma maça · Brunea · Uma besta leve e 20 virotes · Pacote de sacerdote · Escudo · Símbolo sagrado",
+        "it": "Una mazza · Corazza di scaglie · Una balestra leggera e 20 quadrelli · Dotazione da sacerdote · Scudo · Simbolo sacro"
       }
     },
     "effects": [
@@ -1170,7 +1383,10 @@
             "label": {
               "en": "Holy symbol",
               "fr": "Symbole sacré",
-              "es": "Símbolo sagrado"
+              "es": "Símbolo sagrado",
+              "de": "Heiliges Symbol",
+              "pt": "Símbolo sagrado",
+              "it": "Simbolo sacro"
             }
           }
         ]
@@ -1183,7 +1399,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -1197,7 +1416,10 @@
         "label": {
           "en": "Armor",
           "fr": "Armure",
-          "es": "Armadura"
+          "es": "Armadura",
+          "de": "Rüstung",
+          "pt": "Armadura",
+          "it": "Armatura"
         },
         "from": {
           "type": "equipment-option",
@@ -1211,7 +1433,10 @@
         "label": {
           "en": "Ranged weapon",
           "fr": "Arme à distance",
-          "es": "Arma a distancia"
+          "es": "Arma a distancia",
+          "de": "Fernkampfwaffe",
+          "pt": "Arma à distância",
+          "it": "Arma a distanza"
         },
         "from": {
           "type": "equipment-option",
@@ -1225,7 +1450,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -1253,7 +1481,10 @@
     "label": {
       "en": "Pack B",
       "fr": "Pack B",
-      "es": "Paquete B"
+      "es": "Paquete B",
+      "de": "Paket B",
+      "pt": "Pacote B",
+      "it": "Dotazione B"
     },
     "parentKey": "cleric",
     "tags": [],
@@ -1261,7 +1492,10 @@
       "contents": {
         "en": "A warhammer (if proficient) · Leather armor · Any simple weapon · Explorer's pack · Shield · Holy symbol",
         "fr": "Un marteau de guerre (si maîtrisé) · Armure de cuir · Une arme courante · Sac d'explorateur · Bouclier · Symbole sacré",
-        "es": "Un martillo de guerra (si eres competente) · Armadura de cuero · Un arma sencilla · Equipo de explorador · Escudo · Símbolo sagrado"
+        "es": "Un martillo de guerra (si eres competente) · Armadura de cuero · Un arma sencilla · Equipo de explorador · Escudo · Símbolo sagrado",
+        "de": "Ein Kriegshammer (falls geübt) · Lederrüstung · Beliebige einfache Waffe · Entdeckerausrüstung · Schild · Heiliges Symbol",
+        "pt": "Um martelo de guerra (se tiver proficiência) · Armadura de couro · Qualquer arma simples · Pacote de aventureiro · Escudo · Símbolo sagrado",
+        "it": "Un martello da guerra (se hai competenza) · Armatura di cuoio · Un'arma semplice qualsiasi · Dotazione da esploratore · Scudo · Simbolo sacro"
       }
     },
     "effects": [
@@ -1278,7 +1512,10 @@
             "label": {
               "en": "Holy symbol",
               "fr": "Symbole sacré",
-              "es": "Símbolo sagrado"
+              "es": "Símbolo sagrado",
+              "de": "Heiliges Symbol",
+              "pt": "Símbolo sagrado",
+              "it": "Simbolo sacro"
             }
           }
         ]
@@ -1291,7 +1528,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -1305,7 +1545,10 @@
         "label": {
           "en": "Armor",
           "fr": "Armure",
-          "es": "Armadura"
+          "es": "Armadura",
+          "de": "Rüstung",
+          "pt": "Armadura",
+          "it": "Armatura"
         },
         "from": {
           "type": "equipment-option",
@@ -1319,7 +1562,10 @@
         "label": {
           "en": "Ranged weapon",
           "fr": "Arme à distance",
-          "es": "Arma a distancia"
+          "es": "Arma a distancia",
+          "de": "Fernkampfwaffe",
+          "pt": "Arma à distância",
+          "it": "Arma a distanza"
         },
         "from": {
           "type": "equipment-option",
@@ -1333,7 +1579,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -1361,20 +1610,29 @@
     "label": {
       "en": "Manual choice",
       "fr": "Choix manuel",
-      "es": "Elección manual"
+      "es": "Elección manual",
+      "de": "Manuelle Auswahl",
+      "pt": "Escolha manual",
+      "it": "Scelta manuale"
     },
     "parentKey": "cleric",
     "description": {
       "en": "Starting equipment of the class. Each choice is a suggestion you can change on the sheet.",
       "fr": "Équipement de départ de la classe. Chaque choix est une suggestion modifiable ensuite sur la fiche.",
-      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
+      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja.",
+      "de": "Startausrüstung der Klasse. Jede Auswahl ist ein Vorschlag, den du auf dem Bogen ändern kannst.",
+      "pt": "Equipamento inicial da classe. Cada escolha é uma sugestão que você pode mudar na ficha.",
+      "it": "Equipaggiamento iniziale della classe. Ogni scelta è un suggerimento che puoi modificare nella scheda."
     },
     "tags": [],
     "data": {
       "contents": {
         "en": "Choose every line yourself.",
         "fr": "Choisis chaque ligne toi-même.",
-        "es": "Elige cada línea tú mismo."
+        "es": "Elige cada línea tú mismo.",
+        "de": "Wähle jede Zeile selbst.",
+        "pt": "Escolha cada linha por conta própria.",
+        "it": "Scegli tu ogni riga."
       }
     },
     "effects": [
@@ -1391,7 +1649,10 @@
             "label": {
               "en": "Holy symbol",
               "fr": "Symbole sacré",
-              "es": "Símbolo sagrado"
+              "es": "Símbolo sagrado",
+              "de": "Heiliges Symbol",
+              "pt": "Símbolo sagrado",
+              "it": "Simbolo sacro"
             }
           }
         ]
@@ -1404,12 +1665,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -1423,12 +1690,18 @@
         "label": {
           "en": "Armor",
           "fr": "Armure",
-          "es": "Armadura"
+          "es": "Armadura",
+          "de": "Rüstung",
+          "pt": "Armadura",
+          "it": "Armatura"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -1446,12 +1719,18 @@
         "label": {
           "en": "Ranged weapon",
           "fr": "Arme à distance",
-          "es": "Arma a distancia"
+          "es": "Arma a distancia",
+          "de": "Fernkampfwaffe",
+          "pt": "Arma à distância",
+          "it": "Arma a distanza"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -1465,12 +1744,18 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "description": {
           "en": "A ready-made pack of adventuring gear.",
           "fr": "Un sac d'équipement d'aventurier tout prêt.",
-          "es": "Un paquete de equipo de aventura ya preparado."
+          "es": "Un paquete de equipo de aventura ya preparado.",
+          "de": "Ein fertiges Paket mit Abenteurerausrüstung.",
+          "pt": "Um pacote pronto de material de aventura.",
+          "it": "Una dotazione d'avventura già pronta."
         },
         "from": {
           "type": "adventuring-pack",
@@ -1498,7 +1783,10 @@
     "label": {
       "en": "A mace",
       "fr": "Une masse d'armes",
-      "es": "Una maza"
+      "es": "Una maza",
+      "de": "Ein Streitkolben",
+      "pt": "Uma maça",
+      "it": "Una mazza"
     },
     "tags": [],
     "data": {},
@@ -1527,7 +1815,10 @@
     "label": {
       "en": "A warhammer (if proficient)",
       "fr": "Un marteau de guerre (si maîtrisé)",
-      "es": "Un martillo de guerra (si eres competente)"
+      "es": "Un martillo de guerra (si eres competente)",
+      "de": "Ein Kriegshammer (falls geübt)",
+      "pt": "Um martelo de guerra (se tiver proficiência)",
+      "it": "Un martello da guerra (se hai competenza)"
     },
     "tags": [],
     "data": {},
@@ -1556,7 +1847,10 @@
     "label": {
       "en": "Scale mail",
       "fr": "Armure d'écailles",
-      "es": "Cota de escamas"
+      "es": "Cota de escamas",
+      "de": "Schuppenpanzer",
+      "pt": "Brunea",
+      "it": "Corazza di scaglie"
     },
     "tags": [],
     "data": {},
@@ -1580,7 +1874,10 @@
     "label": {
       "en": "Leather armor",
       "fr": "Armure de cuir",
-      "es": "Armadura de cuero"
+      "es": "Armadura de cuero",
+      "de": "Lederrüstung",
+      "pt": "Armadura de couro",
+      "it": "Armatura di cuoio"
     },
     "tags": [],
     "data": {},
@@ -1604,7 +1901,10 @@
     "label": {
       "en": "Chain mail (if proficient)",
       "fr": "Cotte de mailles (si maîtrisée)",
-      "es": "Cota de mallas (si eres competente)"
+      "es": "Cota de mallas (si eres competente)",
+      "de": "Kettenrüstung (falls geübt)",
+      "pt": "Cota de malha (se tiver proficiência)",
+      "it": "Cotta di maglia (se hai competenza)"
     },
     "tags": [],
     "data": {},
@@ -1628,7 +1928,10 @@
     "label": {
       "en": "A light crossbow and 20 bolts",
       "fr": "Une arbalète légère et 20 carreaux",
-      "es": "Una ballesta ligera y 20 virotes"
+      "es": "Una ballesta ligera y 20 virotes",
+      "de": "Eine leichte Armbrust und 20 Bolzen",
+      "pt": "Uma besta leve e 20 virotes",
+      "it": "Una balestra leggera e 20 quadrelli"
     },
     "tags": [],
     "data": {},
@@ -1646,7 +1949,10 @@
             "label": {
               "en": "Crossbow bolts",
               "fr": "Carreaux d'arbalète",
-              "es": "Virotes"
+              "es": "Virotes",
+              "de": "Armbrustbolzen",
+              "pt": "Virotes de besta",
+              "it": "Quadrelli da balestra"
             }
           }
         ]
@@ -1665,7 +1971,10 @@
     "label": {
       "en": "Any simple weapon",
       "fr": "Une arme courante",
-      "es": "Un arma sencilla"
+      "es": "Un arma sencilla",
+      "de": "Beliebige einfache Waffe",
+      "pt": "Qualquer arma simples",
+      "it": "Un'arma semplice qualsiasi"
     },
     "tags": [],
     "data": {},
@@ -1677,12 +1986,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -1730,7 +2045,10 @@
     "label": {
       "en": "Pack A",
       "fr": "Pack A",
-      "es": "Paquete A"
+      "es": "Paquete A",
+      "de": "Paket A",
+      "pt": "Pacote A",
+      "it": "Dotazione A"
     },
     "parentKey": "druid",
     "tags": [],
@@ -1738,7 +2056,10 @@
       "contents": {
         "en": "A wooden shield · A scimitar · Explorer's pack · Leather armor · Druidic focus",
         "fr": "Un bouclier en bois · Un cimeterre · Sac d'explorateur · Armure de cuir · Focaliseur druidique",
-        "es": "Un escudo de madera · Una cimitarra · Equipo de explorador · Armadura de cuero · Canalizador druídico"
+        "es": "Un escudo de madera · Una cimitarra · Equipo de explorador · Armadura de cuero · Canalizador druídico",
+        "de": "Ein Holzschild · Ein Krummsäbel · Entdeckerausrüstung · Lederrüstung · Druidischer Fokus",
+        "pt": "Um escudo de madeira · Uma cimitarra · Pacote de aventureiro · Armadura de couro · Foco druídico",
+        "it": "Uno scudo di legno · Una scimitarra · Dotazione da esploratore · Armatura di cuoio · Focus druidico"
       }
     },
     "effects": [
@@ -1755,7 +2076,10 @@
             "label": {
               "en": "Druidic focus",
               "fr": "Focaliseur druidique",
-              "es": "Canalizador druídico"
+              "es": "Canalizador druídico",
+              "de": "Druidischer Fokus",
+              "pt": "Foco druídico",
+              "it": "Focus druidico"
             }
           }
         ]
@@ -1768,7 +2092,10 @@
         "label": {
           "en": "Shield or weapon",
           "fr": "Bouclier ou arme",
-          "es": "Escudo o arma"
+          "es": "Escudo o arma",
+          "de": "Schild oder Waffe",
+          "pt": "Escudo ou arma",
+          "it": "Scudo o arma"
         },
         "from": {
           "type": "equipment-option",
@@ -1782,7 +2109,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -1796,7 +2126,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -1824,7 +2157,10 @@
     "label": {
       "en": "Pack B",
       "fr": "Pack B",
-      "es": "Paquete B"
+      "es": "Paquete B",
+      "de": "Paket B",
+      "pt": "Pacote B",
+      "it": "Dotazione B"
     },
     "parentKey": "druid",
     "tags": [],
@@ -1832,7 +2168,10 @@
       "contents": {
         "en": "Any simple weapon · Any simple melee weapon · Explorer's pack · Leather armor · Druidic focus",
         "fr": "Une arme courante · Une arme courante de corps à corps · Sac d'explorateur · Armure de cuir · Focaliseur druidique",
-        "es": "Un arma sencilla · Un arma sencilla cuerpo a cuerpo · Equipo de explorador · Armadura de cuero · Canalizador druídico"
+        "es": "Un arma sencilla · Un arma sencilla cuerpo a cuerpo · Equipo de explorador · Armadura de cuero · Canalizador druídico",
+        "de": "Beliebige einfache Waffe · Beliebige einfache Nahkampfwaffe · Entdeckerausrüstung · Lederrüstung · Druidischer Fokus",
+        "pt": "Qualquer arma simples · Qualquer arma simples corpo a corpo · Pacote de aventureiro · Armadura de couro · Foco druídico",
+        "it": "Un'arma semplice qualsiasi · Un'arma semplice da mischia qualsiasi · Dotazione da esploratore · Armatura di cuoio · Focus druidico"
       }
     },
     "effects": [
@@ -1849,7 +2188,10 @@
             "label": {
               "en": "Druidic focus",
               "fr": "Focaliseur druidique",
-              "es": "Canalizador druídico"
+              "es": "Canalizador druídico",
+              "de": "Druidischer Fokus",
+              "pt": "Foco druídico",
+              "it": "Focus druidico"
             }
           }
         ]
@@ -1862,7 +2204,10 @@
         "label": {
           "en": "Shield or weapon",
           "fr": "Bouclier ou arme",
-          "es": "Escudo o arma"
+          "es": "Escudo o arma",
+          "de": "Schild oder Waffe",
+          "pt": "Escudo ou arma",
+          "it": "Scudo o arma"
         },
         "from": {
           "type": "equipment-option",
@@ -1876,7 +2221,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -1890,7 +2238,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -1918,20 +2269,29 @@
     "label": {
       "en": "Manual choice",
       "fr": "Choix manuel",
-      "es": "Elección manual"
+      "es": "Elección manual",
+      "de": "Manuelle Auswahl",
+      "pt": "Escolha manual",
+      "it": "Scelta manuale"
     },
     "parentKey": "druid",
     "description": {
       "en": "Starting equipment of the class. Each choice is a suggestion you can change on the sheet.",
       "fr": "Équipement de départ de la classe. Chaque choix est une suggestion modifiable ensuite sur la fiche.",
-      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
+      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja.",
+      "de": "Startausrüstung der Klasse. Jede Auswahl ist ein Vorschlag, den du auf dem Bogen ändern kannst.",
+      "pt": "Equipamento inicial da classe. Cada escolha é uma sugestão que você pode mudar na ficha.",
+      "it": "Equipaggiamento iniziale della classe. Ogni scelta è un suggerimento che puoi modificare nella scheda."
     },
     "tags": [],
     "data": {
       "contents": {
         "en": "Choose every line yourself.",
         "fr": "Choisis chaque ligne toi-même.",
-        "es": "Elige cada línea tú mismo."
+        "es": "Elige cada línea tú mismo.",
+        "de": "Wähle jede Zeile selbst.",
+        "pt": "Escolha cada linha por conta própria.",
+        "it": "Scegli tu ogni riga."
       }
     },
     "effects": [
@@ -1948,7 +2308,10 @@
             "label": {
               "en": "Druidic focus",
               "fr": "Focaliseur druidique",
-              "es": "Canalizador druídico"
+              "es": "Canalizador druídico",
+              "de": "Druidischer Fokus",
+              "pt": "Foco druídico",
+              "it": "Focus druidico"
             }
           }
         ]
@@ -1961,12 +2324,18 @@
         "label": {
           "en": "Shield or weapon",
           "fr": "Bouclier ou arme",
-          "es": "Escudo o arma"
+          "es": "Escudo o arma",
+          "de": "Schild oder Waffe",
+          "pt": "Escudo ou arma",
+          "it": "Scudo o arma"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -1980,12 +2349,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -1999,12 +2374,18 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "description": {
           "en": "A ready-made pack of adventuring gear.",
           "fr": "Un sac d'équipement d'aventurier tout prêt.",
-          "es": "Un paquete de equipo de aventura ya preparado."
+          "es": "Un paquete de equipo de aventura ya preparado.",
+          "de": "Ein fertiges Paket mit Abenteurerausrüstung.",
+          "pt": "Um pacote pronto de material de aventura.",
+          "it": "Una dotazione d'avventura già pronta."
         },
         "from": {
           "type": "adventuring-pack",
@@ -2032,7 +2413,10 @@
     "label": {
       "en": "A wooden shield",
       "fr": "Un bouclier en bois",
-      "es": "Un escudo de madera"
+      "es": "Un escudo de madera",
+      "de": "Ein Holzschild",
+      "pt": "Um escudo de madeira",
+      "it": "Uno scudo di legno"
     },
     "tags": [],
     "data": {},
@@ -2056,7 +2440,10 @@
     "label": {
       "en": "Any simple weapon",
       "fr": "Une arme courante",
-      "es": "Un arma sencilla"
+      "es": "Un arma sencilla",
+      "de": "Beliebige einfache Waffe",
+      "pt": "Qualquer arma simples",
+      "it": "Un'arma semplice qualsiasi"
     },
     "tags": [],
     "data": {},
@@ -2068,12 +2455,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -2121,7 +2514,10 @@
     "label": {
       "en": "A scimitar",
       "fr": "Un cimeterre",
-      "es": "Una cimitarra"
+      "es": "Una cimitarra",
+      "de": "Ein Krummsäbel",
+      "pt": "Uma cimitarra",
+      "it": "Una scimitarra"
     },
     "tags": [],
     "data": {},
@@ -2150,7 +2546,10 @@
     "label": {
       "en": "Any simple melee weapon",
       "fr": "Une arme courante de corps à corps",
-      "es": "Un arma sencilla cuerpo a cuerpo"
+      "es": "Un arma sencilla cuerpo a cuerpo",
+      "de": "Beliebige einfache Nahkampfwaffe",
+      "pt": "Qualquer arma simples corpo a corpo",
+      "it": "Un'arma semplice da mischia qualsiasi"
     },
     "tags": [],
     "data": {},
@@ -2162,12 +2561,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -2211,7 +2616,10 @@
     "label": {
       "en": "Pack A",
       "fr": "Pack A",
-      "es": "Paquete A"
+      "es": "Paquete A",
+      "de": "Paket A",
+      "pt": "Pacote A",
+      "it": "Dotazione A"
     },
     "parentKey": "fighter",
     "tags": [],
@@ -2219,7 +2627,10 @@
       "contents": {
         "en": "Chain mail · A martial weapon and a shield · A light crossbow and 20 bolts · Dungeoneer's pack",
         "fr": "Cotte de mailles · Une arme de guerre et un bouclier · Une arbalète légère et 20 carreaux · Sac d'exploration souterraine",
-        "es": "Cota de mallas · Un arma marcial y un escudo · Una ballesta ligera y 20 virotes · Equipo de explorador de mazmorras"
+        "es": "Cota de mallas · Un arma marcial y un escudo · Una ballesta ligera y 20 virotes · Equipo de explorador de mazmorras",
+        "de": "Kettenrüstung · Eine Kriegswaffe und ein Schild · Eine leichte Armbrust und 20 Bolzen · Gewölbeforscherausrüstung",
+        "pt": "Cota de malha · Uma arma marcial e um escudo · Uma besta leve e 20 virotes · Pacote de explorador de masmorras",
+        "it": "Cotta di maglia · Un'arma da guerra e uno scudo · Una balestra leggera e 20 quadrelli · Dotazione da avventuriero"
       }
     },
     "effects": [],
@@ -2230,7 +2641,10 @@
         "label": {
           "en": "Armor",
           "fr": "Armure",
-          "es": "Armadura"
+          "es": "Armadura",
+          "de": "Rüstung",
+          "pt": "Armadura",
+          "it": "Armatura"
         },
         "from": {
           "type": "equipment-option",
@@ -2244,7 +2658,10 @@
         "label": {
           "en": "Weapons",
           "fr": "Armes",
-          "es": "Armas"
+          "es": "Armas",
+          "de": "Waffen",
+          "pt": "Armas",
+          "it": "Armi"
         },
         "from": {
           "type": "equipment-option",
@@ -2258,7 +2675,10 @@
         "label": {
           "en": "Ranged weapon",
           "fr": "Arme à distance",
-          "es": "Arma a distancia"
+          "es": "Arma a distancia",
+          "de": "Fernkampfwaffe",
+          "pt": "Arma à distância",
+          "it": "Arma a distanza"
         },
         "from": {
           "type": "equipment-option",
@@ -2272,7 +2692,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -2300,7 +2723,10 @@
     "label": {
       "en": "Pack B",
       "fr": "Pack B",
-      "es": "Paquete B"
+      "es": "Paquete B",
+      "de": "Paket B",
+      "pt": "Pacote B",
+      "it": "Dotazione B"
     },
     "parentKey": "fighter",
     "tags": [],
@@ -2308,7 +2734,10 @@
       "contents": {
         "en": "Leather armor, longbow and 20 arrows · Two martial weapons · Two handaxes · Explorer's pack",
         "fr": "Armure de cuir, arc long et 20 flèches · Deux armes de guerre · Deux hachettes · Sac d'explorateur",
-        "es": "Armadura de cuero, arco largo y 20 flechas · Dos armas marciales · Dos hachas de mano · Equipo de explorador"
+        "es": "Armadura de cuero, arco largo y 20 flechas · Dos armas marciales · Dos hachas de mano · Equipo de explorador",
+        "de": "Lederrüstung, Langbogen und 20 Pfeile · Zwei Kriegswaffen · Zwei Beile · Entdeckerausrüstung",
+        "pt": "Armadura de couro, arco longo e 20 flechas · Duas armas marciais · Duas machadinhas · Pacote de aventureiro",
+        "it": "Armatura di cuoio, arco lungo e 20 frecce · Due armi da guerra · Due asce · Dotazione da esploratore"
       }
     },
     "effects": [],
@@ -2319,7 +2748,10 @@
         "label": {
           "en": "Armor",
           "fr": "Armure",
-          "es": "Armadura"
+          "es": "Armadura",
+          "de": "Rüstung",
+          "pt": "Armadura",
+          "it": "Armatura"
         },
         "from": {
           "type": "equipment-option",
@@ -2333,7 +2765,10 @@
         "label": {
           "en": "Weapons",
           "fr": "Armes",
-          "es": "Armas"
+          "es": "Armas",
+          "de": "Waffen",
+          "pt": "Armas",
+          "it": "Armi"
         },
         "from": {
           "type": "equipment-option",
@@ -2347,7 +2782,10 @@
         "label": {
           "en": "Ranged weapon",
           "fr": "Arme à distance",
-          "es": "Arma a distancia"
+          "es": "Arma a distancia",
+          "de": "Fernkampfwaffe",
+          "pt": "Arma à distância",
+          "it": "Arma a distanza"
         },
         "from": {
           "type": "equipment-option",
@@ -2361,7 +2799,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -2389,20 +2830,29 @@
     "label": {
       "en": "Manual choice",
       "fr": "Choix manuel",
-      "es": "Elección manual"
+      "es": "Elección manual",
+      "de": "Manuelle Auswahl",
+      "pt": "Escolha manual",
+      "it": "Scelta manuale"
     },
     "parentKey": "fighter",
     "description": {
       "en": "Starting equipment of the class. Each choice is a suggestion you can change on the sheet.",
       "fr": "Équipement de départ de la classe. Chaque choix est une suggestion modifiable ensuite sur la fiche.",
-      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
+      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja.",
+      "de": "Startausrüstung der Klasse. Jede Auswahl ist ein Vorschlag, den du auf dem Bogen ändern kannst.",
+      "pt": "Equipamento inicial da classe. Cada escolha é uma sugestão que você pode mudar na ficha.",
+      "it": "Equipaggiamento iniziale della classe. Ogni scelta è un suggerimento che puoi modificare nella scheda."
     },
     "tags": [],
     "data": {
       "contents": {
         "en": "Choose every line yourself.",
         "fr": "Choisis chaque ligne toi-même.",
-        "es": "Elige cada línea tú mismo."
+        "es": "Elige cada línea tú mismo.",
+        "de": "Wähle jede Zeile selbst.",
+        "pt": "Escolha cada linha por conta própria.",
+        "it": "Scegli tu ogni riga."
       }
     },
     "effects": [],
@@ -2413,12 +2863,18 @@
         "label": {
           "en": "Armor",
           "fr": "Armure",
-          "es": "Armadura"
+          "es": "Armadura",
+          "de": "Rüstung",
+          "pt": "Armadura",
+          "it": "Armatura"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -2435,12 +2891,18 @@
         "label": {
           "en": "Weapons",
           "fr": "Armes",
-          "es": "Armas"
+          "es": "Armas",
+          "de": "Waffen",
+          "pt": "Armas",
+          "it": "Armi"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -2457,12 +2919,18 @@
         "label": {
           "en": "Ranged weapon",
           "fr": "Arme à distance",
-          "es": "Arma a distancia"
+          "es": "Arma a distancia",
+          "de": "Fernkampfwaffe",
+          "pt": "Arma à distância",
+          "it": "Arma a distanza"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -2476,12 +2944,18 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "description": {
           "en": "A ready-made pack of adventuring gear.",
           "fr": "Un sac d'équipement d'aventurier tout prêt.",
-          "es": "Un paquete de equipo de aventura ya preparado."
+          "es": "Un paquete de equipo de aventura ya preparado.",
+          "de": "Ein fertiges Paket mit Abenteurerausrüstung.",
+          "pt": "Um pacote pronto de material de aventura.",
+          "it": "Una dotazione d'avventura già pronta."
         },
         "from": {
           "type": "adventuring-pack",
@@ -2509,7 +2983,10 @@
     "label": {
       "en": "Chain mail",
       "fr": "Cotte de mailles",
-      "es": "Cota de mallas"
+      "es": "Cota de mallas",
+      "de": "Kettenrüstung",
+      "pt": "Cota de malha",
+      "it": "Cotta di maglia"
     },
     "tags": [],
     "data": {},
@@ -2533,7 +3010,10 @@
     "label": {
       "en": "Leather armor, longbow and 20 arrows",
       "fr": "Armure de cuir, arc long et 20 flèches",
-      "es": "Armadura de cuero, arco largo y 20 flechas"
+      "es": "Armadura de cuero, arco largo y 20 flechas",
+      "de": "Lederrüstung, Langbogen und 20 Pfeile",
+      "pt": "Armadura de couro, arco longo e 20 flechas",
+      "it": "Armatura di cuoio, arco lungo e 20 frecce"
     },
     "tags": [],
     "data": {},
@@ -2555,7 +3035,10 @@
             "label": {
               "en": "Arrows",
               "fr": "Flèches",
-              "es": "Flechas"
+              "es": "Flechas",
+              "de": "Pfeile",
+              "pt": "Flechas",
+              "it": "Frecce"
             }
           }
         ]
@@ -2574,7 +3057,10 @@
     "label": {
       "en": "A martial weapon and a shield",
       "fr": "Une arme de guerre et un bouclier",
-      "es": "Un arma marcial y un escudo"
+      "es": "Un arma marcial y un escudo",
+      "de": "Eine Kriegswaffe und ein Schild",
+      "pt": "Uma arma marcial e um escudo",
+      "it": "Un'arma da guerra e uno scudo"
     },
     "tags": [],
     "data": {},
@@ -2597,12 +3083,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -2659,7 +3151,10 @@
     "label": {
       "en": "Two martial weapons",
       "fr": "Deux armes de guerre",
-      "es": "Dos armas marciales"
+      "es": "Dos armas marciales",
+      "de": "Zwei Kriegswaffen",
+      "pt": "Duas armas marciais",
+      "it": "Due armi da guerra"
     },
     "tags": [],
     "data": {},
@@ -2671,12 +3166,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -2733,7 +3234,10 @@
     "label": {
       "en": "A light crossbow and 20 bolts",
       "fr": "Une arbalète légère et 20 carreaux",
-      "es": "Una ballesta ligera y 20 virotes"
+      "es": "Una ballesta ligera y 20 virotes",
+      "de": "Eine leichte Armbrust und 20 Bolzen",
+      "pt": "Uma besta leve e 20 virotes",
+      "it": "Una balestra leggera e 20 quadrelli"
     },
     "tags": [],
     "data": {},
@@ -2751,7 +3255,10 @@
             "label": {
               "en": "Crossbow bolts",
               "fr": "Carreaux d'arbalète",
-              "es": "Virotes"
+              "es": "Virotes",
+              "de": "Armbrustbolzen",
+              "pt": "Virotes de besta",
+              "it": "Quadrelli da balestra"
             }
           }
         ]
@@ -2770,7 +3277,10 @@
     "label": {
       "en": "Two handaxes",
       "fr": "Deux hachettes",
-      "es": "Dos hachas de mano"
+      "es": "Dos hachas de mano",
+      "de": "Zwei Beile",
+      "pt": "Duas machadinhas",
+      "it": "Due asce"
     },
     "tags": [],
     "data": {},
@@ -2799,7 +3309,10 @@
     "label": {
       "en": "Pack A",
       "fr": "Pack A",
-      "es": "Paquete A"
+      "es": "Paquete A",
+      "de": "Paket A",
+      "pt": "Pacote A",
+      "it": "Dotazione A"
     },
     "parentKey": "monk",
     "tags": [],
@@ -2807,7 +3320,10 @@
       "contents": {
         "en": "A shortsword · Dungeoneer's pack · Dart ×10",
         "fr": "Une épée courte · Sac d'exploration souterraine · Fléchette ×10",
-        "es": "Una espada corta · Equipo de explorador de mazmorras · Dardo ×10"
+        "es": "Una espada corta · Equipo de explorador de mazmorras · Dardo ×10",
+        "de": "Ein Kurzschwert · Gewölbeforscherausrüstung · Wurfpfeil ×10",
+        "pt": "Uma espada curta · Pacote de explorador de masmorras · Dardo ×10",
+        "it": "Una spada corta · Dotazione da avventuriero · Dardo ×10"
       }
     },
     "effects": [
@@ -2834,7 +3350,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -2848,7 +3367,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -2876,7 +3398,10 @@
     "label": {
       "en": "Pack B",
       "fr": "Pack B",
-      "es": "Paquete B"
+      "es": "Paquete B",
+      "de": "Paket B",
+      "pt": "Pacote B",
+      "it": "Dotazione B"
     },
     "parentKey": "monk",
     "tags": [],
@@ -2884,7 +3409,10 @@
       "contents": {
         "en": "Any simple weapon · Explorer's pack · Dart ×10",
         "fr": "Une arme courante · Sac d'explorateur · Fléchette ×10",
-        "es": "Un arma sencilla · Equipo de explorador · Dardo ×10"
+        "es": "Un arma sencilla · Equipo de explorador · Dardo ×10",
+        "de": "Beliebige einfache Waffe · Entdeckerausrüstung · Wurfpfeil ×10",
+        "pt": "Qualquer arma simples · Pacote de aventureiro · Dardo ×10",
+        "it": "Un'arma semplice qualsiasi · Dotazione da esploratore · Dardo ×10"
       }
     },
     "effects": [
@@ -2911,7 +3439,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -2925,7 +3456,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -2953,20 +3487,29 @@
     "label": {
       "en": "Manual choice",
       "fr": "Choix manuel",
-      "es": "Elección manual"
+      "es": "Elección manual",
+      "de": "Manuelle Auswahl",
+      "pt": "Escolha manual",
+      "it": "Scelta manuale"
     },
     "parentKey": "monk",
     "description": {
       "en": "Starting equipment of the class. Each choice is a suggestion you can change on the sheet.",
       "fr": "Équipement de départ de la classe. Chaque choix est une suggestion modifiable ensuite sur la fiche.",
-      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
+      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja.",
+      "de": "Startausrüstung der Klasse. Jede Auswahl ist ein Vorschlag, den du auf dem Bogen ändern kannst.",
+      "pt": "Equipamento inicial da classe. Cada escolha é uma sugestão que você pode mudar na ficha.",
+      "it": "Equipaggiamento iniziale della classe. Ogni scelta è un suggerimento che puoi modificare nella scheda."
     },
     "tags": [],
     "data": {
       "contents": {
         "en": "Choose every line yourself.",
         "fr": "Choisis chaque ligne toi-même.",
-        "es": "Elige cada línea tú mismo."
+        "es": "Elige cada línea tú mismo.",
+        "de": "Wähle jede Zeile selbst.",
+        "pt": "Escolha cada linha por conta própria.",
+        "it": "Scegli tu ogni riga."
       }
     },
     "effects": [
@@ -2993,12 +3536,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -3012,12 +3561,18 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "description": {
           "en": "A ready-made pack of adventuring gear.",
           "fr": "Un sac d'équipement d'aventurier tout prêt.",
-          "es": "Un paquete de equipo de aventura ya preparado."
+          "es": "Un paquete de equipo de aventura ya preparado.",
+          "de": "Ein fertiges Paket mit Abenteurerausrüstung.",
+          "pt": "Um pacote pronto de material de aventura.",
+          "it": "Una dotazione d'avventura già pronta."
         },
         "from": {
           "type": "adventuring-pack",
@@ -3045,7 +3600,10 @@
     "label": {
       "en": "A shortsword",
       "fr": "Une épée courte",
-      "es": "Una espada corta"
+      "es": "Una espada corta",
+      "de": "Ein Kurzschwert",
+      "pt": "Uma espada curta",
+      "it": "Una spada corta"
     },
     "tags": [],
     "data": {},
@@ -3074,7 +3632,10 @@
     "label": {
       "en": "Any simple weapon",
       "fr": "Une arme courante",
-      "es": "Un arma sencilla"
+      "es": "Un arma sencilla",
+      "de": "Beliebige einfache Waffe",
+      "pt": "Qualquer arma simples",
+      "it": "Un'arma semplice qualsiasi"
     },
     "tags": [],
     "data": {},
@@ -3086,12 +3647,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -3139,7 +3706,10 @@
     "label": {
       "en": "Pack A",
       "fr": "Pack A",
-      "es": "Paquete A"
+      "es": "Paquete A",
+      "de": "Paket A",
+      "pt": "Pacote A",
+      "it": "Dotazione A"
     },
     "parentKey": "paladin",
     "tags": [],
@@ -3147,7 +3717,10 @@
       "contents": {
         "en": "A martial weapon and a shield · Five javelins · Priest's pack · Chain mail · Holy symbol",
         "fr": "Une arme de guerre et un bouclier · Cinq javelines · Sac d'ecclésiastique · Cotte de mailles · Symbole sacré",
-        "es": "Un arma marcial y un escudo · Cinco jabalinas · Equipo de sacerdote · Cota de mallas · Símbolo sagrado"
+        "es": "Un arma marcial y un escudo · Cinco jabalinas · Equipo de sacerdote · Cota de mallas · Símbolo sagrado",
+        "de": "Eine Kriegswaffe und ein Schild · Fünf Wurfspeere · Priesterausrüstung · Kettenrüstung · Heiliges Symbol",
+        "pt": "Uma arma marcial e um escudo · Cinco azagaias · Pacote de sacerdote · Cota de malha · Símbolo sagrado",
+        "it": "Un'arma da guerra e uno scudo · Cinque giavellotti · Dotazione da sacerdote · Cotta di maglia · Simbolo sacro"
       }
     },
     "effects": [
@@ -3164,7 +3737,10 @@
             "label": {
               "en": "Holy symbol",
               "fr": "Symbole sacré",
-              "es": "Símbolo sagrado"
+              "es": "Símbolo sagrado",
+              "de": "Heiliges Symbol",
+              "pt": "Símbolo sagrado",
+              "it": "Simbolo sacro"
             }
           }
         ]
@@ -3177,7 +3753,10 @@
         "label": {
           "en": "Weapons",
           "fr": "Armes",
-          "es": "Armas"
+          "es": "Armas",
+          "de": "Waffen",
+          "pt": "Armas",
+          "it": "Armi"
         },
         "from": {
           "type": "equipment-option",
@@ -3191,7 +3770,10 @@
         "label": {
           "en": "Second weapon",
           "fr": "Arme secondaire",
-          "es": "Arma secundaria"
+          "es": "Arma secundaria",
+          "de": "Zweite Waffe",
+          "pt": "Segunda arma",
+          "it": "Seconda arma"
         },
         "from": {
           "type": "equipment-option",
@@ -3205,7 +3787,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -3233,7 +3818,10 @@
     "label": {
       "en": "Pack B",
       "fr": "Pack B",
-      "es": "Paquete B"
+      "es": "Paquete B",
+      "de": "Paket B",
+      "pt": "Pacote B",
+      "it": "Dotazione B"
     },
     "parentKey": "paladin",
     "tags": [],
@@ -3241,7 +3829,10 @@
       "contents": {
         "en": "Two martial weapons · Any simple melee weapon · Explorer's pack · Chain mail · Holy symbol",
         "fr": "Deux armes de guerre · Une arme courante de corps à corps · Sac d'explorateur · Cotte de mailles · Symbole sacré",
-        "es": "Dos armas marciales · Un arma sencilla cuerpo a cuerpo · Equipo de explorador · Cota de mallas · Símbolo sagrado"
+        "es": "Dos armas marciales · Un arma sencilla cuerpo a cuerpo · Equipo de explorador · Cota de mallas · Símbolo sagrado",
+        "de": "Zwei Kriegswaffen · Beliebige einfache Nahkampfwaffe · Entdeckerausrüstung · Kettenrüstung · Heiliges Symbol",
+        "pt": "Duas armas marciais · Qualquer arma simples corpo a corpo · Pacote de aventureiro · Cota de malha · Símbolo sagrado",
+        "it": "Due armi da guerra · Un'arma semplice da mischia qualsiasi · Dotazione da esploratore · Cotta di maglia · Simbolo sacro"
       }
     },
     "effects": [
@@ -3258,7 +3849,10 @@
             "label": {
               "en": "Holy symbol",
               "fr": "Symbole sacré",
-              "es": "Símbolo sagrado"
+              "es": "Símbolo sagrado",
+              "de": "Heiliges Symbol",
+              "pt": "Símbolo sagrado",
+              "it": "Simbolo sacro"
             }
           }
         ]
@@ -3271,7 +3865,10 @@
         "label": {
           "en": "Weapons",
           "fr": "Armes",
-          "es": "Armas"
+          "es": "Armas",
+          "de": "Waffen",
+          "pt": "Armas",
+          "it": "Armi"
         },
         "from": {
           "type": "equipment-option",
@@ -3285,7 +3882,10 @@
         "label": {
           "en": "Second weapon",
           "fr": "Arme secondaire",
-          "es": "Arma secundaria"
+          "es": "Arma secundaria",
+          "de": "Zweite Waffe",
+          "pt": "Segunda arma",
+          "it": "Seconda arma"
         },
         "from": {
           "type": "equipment-option",
@@ -3299,7 +3899,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -3327,20 +3930,29 @@
     "label": {
       "en": "Manual choice",
       "fr": "Choix manuel",
-      "es": "Elección manual"
+      "es": "Elección manual",
+      "de": "Manuelle Auswahl",
+      "pt": "Escolha manual",
+      "it": "Scelta manuale"
     },
     "parentKey": "paladin",
     "description": {
       "en": "Starting equipment of the class. Each choice is a suggestion you can change on the sheet.",
       "fr": "Équipement de départ de la classe. Chaque choix est une suggestion modifiable ensuite sur la fiche.",
-      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
+      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja.",
+      "de": "Startausrüstung der Klasse. Jede Auswahl ist ein Vorschlag, den du auf dem Bogen ändern kannst.",
+      "pt": "Equipamento inicial da classe. Cada escolha é uma sugestão que você pode mudar na ficha.",
+      "it": "Equipaggiamento iniziale della classe. Ogni scelta è un suggerimento che puoi modificare nella scheda."
     },
     "tags": [],
     "data": {
       "contents": {
         "en": "Choose every line yourself.",
         "fr": "Choisis chaque ligne toi-même.",
-        "es": "Elige cada línea tú mismo."
+        "es": "Elige cada línea tú mismo.",
+        "de": "Wähle jede Zeile selbst.",
+        "pt": "Escolha cada linha por conta própria.",
+        "it": "Scegli tu ogni riga."
       }
     },
     "effects": [
@@ -3357,7 +3969,10 @@
             "label": {
               "en": "Holy symbol",
               "fr": "Symbole sacré",
-              "es": "Símbolo sagrado"
+              "es": "Símbolo sagrado",
+              "de": "Heiliges Symbol",
+              "pt": "Símbolo sagrado",
+              "it": "Simbolo sacro"
             }
           }
         ]
@@ -3370,12 +3985,18 @@
         "label": {
           "en": "Weapons",
           "fr": "Armes",
-          "es": "Armas"
+          "es": "Armas",
+          "de": "Waffen",
+          "pt": "Armas",
+          "it": "Armi"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -3392,12 +4013,18 @@
         "label": {
           "en": "Second weapon",
           "fr": "Arme secondaire",
-          "es": "Arma secundaria"
+          "es": "Arma secundaria",
+          "de": "Zweite Waffe",
+          "pt": "Segunda arma",
+          "it": "Seconda arma"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -3414,12 +4041,18 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "description": {
           "en": "A ready-made pack of adventuring gear.",
           "fr": "Un sac d'équipement d'aventurier tout prêt.",
-          "es": "Un paquete de equipo de aventura ya preparado."
+          "es": "Un paquete de equipo de aventura ya preparado.",
+          "de": "Ein fertiges Paket mit Abenteurerausrüstung.",
+          "pt": "Um pacote pronto de material de aventura.",
+          "it": "Una dotazione d'avventura già pronta."
         },
         "from": {
           "type": "adventuring-pack",
@@ -3447,7 +4080,10 @@
     "label": {
       "en": "A martial weapon and a shield",
       "fr": "Une arme de guerre et un bouclier",
-      "es": "Un arma marcial y un escudo"
+      "es": "Un arma marcial y un escudo",
+      "de": "Eine Kriegswaffe und ein Schild",
+      "pt": "Uma arma marcial e um escudo",
+      "it": "Un'arma da guerra e uno scudo"
     },
     "tags": [],
     "data": {},
@@ -3470,12 +4106,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -3532,7 +4174,10 @@
     "label": {
       "en": "Two martial weapons",
       "fr": "Deux armes de guerre",
-      "es": "Dos armas marciales"
+      "es": "Dos armas marciales",
+      "de": "Zwei Kriegswaffen",
+      "pt": "Duas armas marciais",
+      "it": "Due armi da guerra"
     },
     "tags": [],
     "data": {},
@@ -3544,12 +4189,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -3606,7 +4257,10 @@
     "label": {
       "en": "Five javelins",
       "fr": "Cinq javelines",
-      "es": "Cinco jabalinas"
+      "es": "Cinco jabalinas",
+      "de": "Fünf Wurfspeere",
+      "pt": "Cinco azagaias",
+      "it": "Cinque giavellotti"
     },
     "tags": [],
     "data": {},
@@ -3635,7 +4289,10 @@
     "label": {
       "en": "Any simple melee weapon",
       "fr": "Une arme courante de corps à corps",
-      "es": "Un arma sencilla cuerpo a cuerpo"
+      "es": "Un arma sencilla cuerpo a cuerpo",
+      "de": "Beliebige einfache Nahkampfwaffe",
+      "pt": "Qualquer arma simples corpo a corpo",
+      "it": "Un'arma semplice da mischia qualsiasi"
     },
     "tags": [],
     "data": {},
@@ -3647,12 +4304,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -3696,7 +4359,10 @@
     "label": {
       "en": "Pack A",
       "fr": "Pack A",
-      "es": "Paquete A"
+      "es": "Paquete A",
+      "de": "Paket A",
+      "pt": "Pacote A",
+      "it": "Dotazione A"
     },
     "parentKey": "ranger",
     "tags": [],
@@ -3704,7 +4370,10 @@
       "contents": {
         "en": "Scale mail · Two shortswords · Dungeoneer's pack · Longbow · Arrows ×20",
         "fr": "Armure d'écailles · Deux épées courtes · Sac d'exploration souterraine · Arc long · Flèches ×20",
-        "es": "Cota de escamas · Dos espadas cortas · Equipo de explorador de mazmorras · Arco largo · Flechas ×20"
+        "es": "Cota de escamas · Dos espadas cortas · Equipo de explorador de mazmorras · Arco largo · Flechas ×20",
+        "de": "Schuppenpanzer · Zwei Kurzschwerter · Gewölbeforscherausrüstung · Langbogen · Pfeile ×20",
+        "pt": "Brunea · Duas espadas curtas · Pacote de explorador de masmorras · Arco longo · Flechas ×20",
+        "it": "Corazza di scaglie · Due spade corte · Dotazione da avventuriero · Arco lungo · Frecce ×20"
       }
     },
     "effects": [
@@ -3721,7 +4390,10 @@
             "label": {
               "en": "Arrows",
               "fr": "Flèches",
-              "es": "Flechas"
+              "es": "Flechas",
+              "de": "Pfeile",
+              "pt": "Flechas",
+              "it": "Frecce"
             }
           }
         ]
@@ -3739,7 +4411,10 @@
         "label": {
           "en": "Armor",
           "fr": "Armure",
-          "es": "Armadura"
+          "es": "Armadura",
+          "de": "Rüstung",
+          "pt": "Armadura",
+          "it": "Armatura"
         },
         "from": {
           "type": "equipment-option",
@@ -3753,7 +4428,10 @@
         "label": {
           "en": "Weapons",
           "fr": "Armes",
-          "es": "Armas"
+          "es": "Armas",
+          "de": "Waffen",
+          "pt": "Armas",
+          "it": "Armi"
         },
         "from": {
           "type": "equipment-option",
@@ -3767,7 +4445,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -3795,7 +4476,10 @@
     "label": {
       "en": "Pack B",
       "fr": "Pack B",
-      "es": "Paquete B"
+      "es": "Paquete B",
+      "de": "Paket B",
+      "pt": "Pacote B",
+      "it": "Dotazione B"
     },
     "parentKey": "ranger",
     "tags": [],
@@ -3803,7 +4487,10 @@
       "contents": {
         "en": "Leather armor · Two simple melee weapons · Explorer's pack · Longbow · Arrows ×20",
         "fr": "Armure de cuir · Deux armes courantes de corps à corps · Sac d'explorateur · Arc long · Flèches ×20",
-        "es": "Armadura de cuero · Dos armas sencillas cuerpo a cuerpo · Equipo de explorador · Arco largo · Flechas ×20"
+        "es": "Armadura de cuero · Dos armas sencillas cuerpo a cuerpo · Equipo de explorador · Arco largo · Flechas ×20",
+        "de": "Lederrüstung · Zwei einfache Nahkampfwaffen · Entdeckerausrüstung · Langbogen · Pfeile ×20",
+        "pt": "Armadura de couro · Duas armas simples corpo a corpo · Pacote de aventureiro · Arco longo · Flechas ×20",
+        "it": "Armatura di cuoio · Due armi semplici da mischia · Dotazione da esploratore · Arco lungo · Frecce ×20"
       }
     },
     "effects": [
@@ -3820,7 +4507,10 @@
             "label": {
               "en": "Arrows",
               "fr": "Flèches",
-              "es": "Flechas"
+              "es": "Flechas",
+              "de": "Pfeile",
+              "pt": "Flechas",
+              "it": "Frecce"
             }
           }
         ]
@@ -3838,7 +4528,10 @@
         "label": {
           "en": "Armor",
           "fr": "Armure",
-          "es": "Armadura"
+          "es": "Armadura",
+          "de": "Rüstung",
+          "pt": "Armadura",
+          "it": "Armatura"
         },
         "from": {
           "type": "equipment-option",
@@ -3852,7 +4545,10 @@
         "label": {
           "en": "Weapons",
           "fr": "Armes",
-          "es": "Armas"
+          "es": "Armas",
+          "de": "Waffen",
+          "pt": "Armas",
+          "it": "Armi"
         },
         "from": {
           "type": "equipment-option",
@@ -3866,7 +4562,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -3894,20 +4593,29 @@
     "label": {
       "en": "Manual choice",
       "fr": "Choix manuel",
-      "es": "Elección manual"
+      "es": "Elección manual",
+      "de": "Manuelle Auswahl",
+      "pt": "Escolha manual",
+      "it": "Scelta manuale"
     },
     "parentKey": "ranger",
     "description": {
       "en": "Starting equipment of the class. Each choice is a suggestion you can change on the sheet.",
       "fr": "Équipement de départ de la classe. Chaque choix est une suggestion modifiable ensuite sur la fiche.",
-      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
+      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja.",
+      "de": "Startausrüstung der Klasse. Jede Auswahl ist ein Vorschlag, den du auf dem Bogen ändern kannst.",
+      "pt": "Equipamento inicial da classe. Cada escolha é uma sugestão que você pode mudar na ficha.",
+      "it": "Equipaggiamento iniziale della classe. Ogni scelta è un suggerimento che puoi modificare nella scheda."
     },
     "tags": [],
     "data": {
       "contents": {
         "en": "Choose every line yourself.",
         "fr": "Choisis chaque ligne toi-même.",
-        "es": "Elige cada línea tú mismo."
+        "es": "Elige cada línea tú mismo.",
+        "de": "Wähle jede Zeile selbst.",
+        "pt": "Escolha cada linha por conta própria.",
+        "it": "Scegli tu ogni riga."
       }
     },
     "effects": [
@@ -3924,7 +4632,10 @@
             "label": {
               "en": "Arrows",
               "fr": "Flèches",
-              "es": "Flechas"
+              "es": "Flechas",
+              "de": "Pfeile",
+              "pt": "Flechas",
+              "it": "Frecce"
             }
           }
         ]
@@ -3942,12 +4653,18 @@
         "label": {
           "en": "Armor",
           "fr": "Armure",
-          "es": "Armadura"
+          "es": "Armadura",
+          "de": "Rüstung",
+          "pt": "Armadura",
+          "it": "Armatura"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -3961,12 +4678,18 @@
         "label": {
           "en": "Weapons",
           "fr": "Armes",
-          "es": "Armas"
+          "es": "Armas",
+          "de": "Waffen",
+          "pt": "Armas",
+          "it": "Armi"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -3983,12 +4706,18 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "description": {
           "en": "A ready-made pack of adventuring gear.",
           "fr": "Un sac d'équipement d'aventurier tout prêt.",
-          "es": "Un paquete de equipo de aventura ya preparado."
+          "es": "Un paquete de equipo de aventura ya preparado.",
+          "de": "Ein fertiges Paket mit Abenteurerausrüstung.",
+          "pt": "Um pacote pronto de material de aventura.",
+          "it": "Una dotazione d'avventura già pronta."
         },
         "from": {
           "type": "adventuring-pack",
@@ -4016,7 +4745,10 @@
     "label": {
       "en": "Scale mail",
       "fr": "Armure d'écailles",
-      "es": "Cota de escamas"
+      "es": "Cota de escamas",
+      "de": "Schuppenpanzer",
+      "pt": "Brunea",
+      "it": "Corazza di scaglie"
     },
     "tags": [],
     "data": {},
@@ -4040,7 +4772,10 @@
     "label": {
       "en": "Leather armor",
       "fr": "Armure de cuir",
-      "es": "Armadura de cuero"
+      "es": "Armadura de cuero",
+      "de": "Lederrüstung",
+      "pt": "Armadura de couro",
+      "it": "Armatura di cuoio"
     },
     "tags": [],
     "data": {},
@@ -4064,7 +4799,10 @@
     "label": {
       "en": "Two shortswords",
       "fr": "Deux épées courtes",
-      "es": "Dos espadas cortas"
+      "es": "Dos espadas cortas",
+      "de": "Zwei Kurzschwerter",
+      "pt": "Duas espadas curtas",
+      "it": "Due spade corte"
     },
     "tags": [],
     "data": {},
@@ -4093,7 +4831,10 @@
     "label": {
       "en": "Two simple melee weapons",
       "fr": "Deux armes courantes de corps à corps",
-      "es": "Dos armas sencillas cuerpo a cuerpo"
+      "es": "Dos armas sencillas cuerpo a cuerpo",
+      "de": "Zwei einfache Nahkampfwaffen",
+      "pt": "Duas armas simples corpo a corpo",
+      "it": "Due armi semplici da mischia"
     },
     "tags": [],
     "data": {},
@@ -4105,12 +4846,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -4154,7 +4901,10 @@
     "label": {
       "en": "Pack A",
       "fr": "Pack A",
-      "es": "Paquete A"
+      "es": "Paquete A",
+      "de": "Paket A",
+      "pt": "Pacote A",
+      "it": "Dotazione A"
     },
     "parentKey": "rogue",
     "tags": [],
@@ -4162,7 +4912,10 @@
       "contents": {
         "en": "A rapier · A shortbow and 20 arrows · Burglar's pack · Leather armor · Dagger ×2 · Thieves' tools",
         "fr": "Une rapière · Un arc court et 20 flèches · Sac de cambrioleur · Armure de cuir · Dague ×2 · Outils de voleur",
-        "es": "Un estoque · Un arco corto y 20 flechas · Equipo de ladrón · Armadura de cuero · Daga ×2 · Herramientas de ladrón"
+        "es": "Un estoque · Un arco corto y 20 flechas · Equipo de ladrón · Armadura de cuero · Daga ×2 · Herramientas de ladrón",
+        "de": "Ein Rapier · Ein Kurzbogen und 20 Pfeile · Einbrecherausrüstung · Lederrüstung · Dolch ×2 · Diebeswerkzeug",
+        "pt": "Uma rapieira · Um arco curto e 20 flechas · Pacote de assaltante · Armadura de couro · Adaga ×2 · Ferramentas de ladrão",
+        "it": "Uno stocco · Un arco corto e 20 frecce · Dotazione da scassinatore · Armatura di cuoio · Pugnale ×2 · Arnesi da scasso"
       }
     },
     "effects": [
@@ -4197,7 +4950,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -4211,7 +4967,10 @@
         "label": {
           "en": "Ranged weapon",
           "fr": "Arme à distance",
-          "es": "Arma a distancia"
+          "es": "Arma a distancia",
+          "de": "Fernkampfwaffe",
+          "pt": "Arma à distância",
+          "it": "Arma a distanza"
         },
         "from": {
           "type": "equipment-option",
@@ -4225,7 +4984,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -4253,7 +5015,10 @@
     "label": {
       "en": "Pack B",
       "fr": "Pack B",
-      "es": "Paquete B"
+      "es": "Paquete B",
+      "de": "Paket B",
+      "pt": "Pacote B",
+      "it": "Dotazione B"
     },
     "parentKey": "rogue",
     "tags": [],
@@ -4261,7 +5026,10 @@
       "contents": {
         "en": "A shortsword · A shortsword · Dungeoneer's pack · Leather armor · Dagger ×2 · Thieves' tools",
         "fr": "Une épée courte · Une épée courte · Sac d'exploration souterraine · Armure de cuir · Dague ×2 · Outils de voleur",
-        "es": "Una espada corta · Una espada corta · Equipo de explorador de mazmorras · Armadura de cuero · Daga ×2 · Herramientas de ladrón"
+        "es": "Una espada corta · Una espada corta · Equipo de explorador de mazmorras · Armadura de cuero · Daga ×2 · Herramientas de ladrón",
+        "de": "Ein Kurzschwert · Ein Kurzschwert · Gewölbeforscherausrüstung · Lederrüstung · Dolch ×2 · Diebeswerkzeug",
+        "pt": "Uma espada curta · Uma espada curta · Pacote de explorador de masmorras · Armadura de couro · Adaga ×2 · Ferramentas de ladrão",
+        "it": "Una spada corta · Una spada corta · Dotazione da avventuriero · Armatura di cuoio · Pugnale ×2 · Arnesi da scasso"
       }
     },
     "effects": [
@@ -4296,7 +5064,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -4310,7 +5081,10 @@
         "label": {
           "en": "Ranged weapon",
           "fr": "Arme à distance",
-          "es": "Arma a distancia"
+          "es": "Arma a distancia",
+          "de": "Fernkampfwaffe",
+          "pt": "Arma à distância",
+          "it": "Arma a distanza"
         },
         "from": {
           "type": "equipment-option",
@@ -4324,7 +5098,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -4352,20 +5129,29 @@
     "label": {
       "en": "Manual choice",
       "fr": "Choix manuel",
-      "es": "Elección manual"
+      "es": "Elección manual",
+      "de": "Manuelle Auswahl",
+      "pt": "Escolha manual",
+      "it": "Scelta manuale"
     },
     "parentKey": "rogue",
     "description": {
       "en": "Starting equipment of the class. Each choice is a suggestion you can change on the sheet.",
       "fr": "Équipement de départ de la classe. Chaque choix est une suggestion modifiable ensuite sur la fiche.",
-      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
+      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja.",
+      "de": "Startausrüstung der Klasse. Jede Auswahl ist ein Vorschlag, den du auf dem Bogen ändern kannst.",
+      "pt": "Equipamento inicial da classe. Cada escolha é uma sugestão que você pode mudar na ficha.",
+      "it": "Equipaggiamento iniziale della classe. Ogni scelta è un suggerimento che puoi modificare nella scheda."
     },
     "tags": [],
     "data": {
       "contents": {
         "en": "Choose every line yourself.",
         "fr": "Choisis chaque ligne toi-même.",
-        "es": "Elige cada línea tú mismo."
+        "es": "Elige cada línea tú mismo.",
+        "de": "Wähle jede Zeile selbst.",
+        "pt": "Escolha cada linha por conta própria.",
+        "it": "Scegli tu ogni riga."
       }
     },
     "effects": [
@@ -4400,12 +5186,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -4419,12 +5211,18 @@
         "label": {
           "en": "Ranged weapon",
           "fr": "Arme à distance",
-          "es": "Arma a distancia"
+          "es": "Arma a distancia",
+          "de": "Fernkampfwaffe",
+          "pt": "Arma à distância",
+          "it": "Arma a distanza"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -4441,12 +5239,18 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "description": {
           "en": "A ready-made pack of adventuring gear.",
           "fr": "Un sac d'équipement d'aventurier tout prêt.",
-          "es": "Un paquete de equipo de aventura ya preparado."
+          "es": "Un paquete de equipo de aventura ya preparado.",
+          "de": "Ein fertiges Paket mit Abenteurerausrüstung.",
+          "pt": "Um pacote pronto de material de aventura.",
+          "it": "Una dotazione d'avventura già pronta."
         },
         "from": {
           "type": "adventuring-pack",
@@ -4474,7 +5278,10 @@
     "label": {
       "en": "A rapier",
       "fr": "Une rapière",
-      "es": "Un estoque"
+      "es": "Un estoque",
+      "de": "Ein Rapier",
+      "pt": "Uma rapieira",
+      "it": "Uno stocco"
     },
     "tags": [],
     "data": {},
@@ -4503,7 +5310,10 @@
     "label": {
       "en": "A shortsword",
       "fr": "Une épée courte",
-      "es": "Una espada corta"
+      "es": "Una espada corta",
+      "de": "Ein Kurzschwert",
+      "pt": "Uma espada curta",
+      "it": "Una spada corta"
     },
     "tags": [],
     "data": {},
@@ -4532,7 +5342,10 @@
     "label": {
       "en": "A shortbow and 20 arrows",
       "fr": "Un arc court et 20 flèches",
-      "es": "Un arco corto y 20 flechas"
+      "es": "Un arco corto y 20 flechas",
+      "de": "Ein Kurzbogen und 20 Pfeile",
+      "pt": "Um arco curto e 20 flechas",
+      "it": "Un arco corto e 20 frecce"
     },
     "tags": [],
     "data": {},
@@ -4550,7 +5363,10 @@
             "label": {
               "en": "Arrows",
               "fr": "Flèches",
-              "es": "Flechas"
+              "es": "Flechas",
+              "de": "Pfeile",
+              "pt": "Flechas",
+              "it": "Frecce"
             }
           }
         ]
@@ -4569,7 +5385,10 @@
     "label": {
       "en": "A shortsword",
       "fr": "Une épée courte",
-      "es": "Una espada corta"
+      "es": "Una espada corta",
+      "de": "Ein Kurzschwert",
+      "pt": "Uma espada curta",
+      "it": "Una spada corta"
     },
     "tags": [],
     "data": {},
@@ -4598,7 +5417,10 @@
     "label": {
       "en": "Pack A",
       "fr": "Pack A",
-      "es": "Paquete A"
+      "es": "Paquete A",
+      "de": "Paket A",
+      "pt": "Pacote A",
+      "it": "Dotazione A"
     },
     "parentKey": "sorcerer",
     "tags": [],
@@ -4606,7 +5428,10 @@
       "contents": {
         "en": "A light crossbow and 20 bolts · A component pouch · Dungeoneer's pack · Dagger ×2",
         "fr": "Une arbalète légère et 20 carreaux · Une sacoche à composantes · Sac d'exploration souterraine · Dague ×2",
-        "es": "Una ballesta ligera y 20 virotes · Una bolsa de componentes · Equipo de explorador de mazmorras · Daga ×2"
+        "es": "Una ballesta ligera y 20 virotes · Una bolsa de componentes · Equipo de explorador de mazmorras · Daga ×2",
+        "de": "Eine leichte Armbrust und 20 Bolzen · Ein Materialkomponentenbeutel · Gewölbeforscherausrüstung · Dolch ×2",
+        "pt": "Uma besta leve e 20 virotes · Uma bolsa de componentes · Pacote de explorador de masmorras · Adaga ×2",
+        "it": "Una balestra leggera e 20 quadrelli · Una borsa per componenti · Dotazione da avventuriero · Pugnale ×2"
       }
     },
     "effects": [
@@ -4633,7 +5458,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -4647,7 +5475,10 @@
         "label": {
           "en": "Spellcasting focus",
           "fr": "Focaliseur",
-          "es": "Canalizador"
+          "es": "Canalizador",
+          "de": "Zauberfokus",
+          "pt": "Foco de conjuração",
+          "it": "Focus da incantatore"
         },
         "from": {
           "type": "equipment-option",
@@ -4661,7 +5492,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -4689,7 +5523,10 @@
     "label": {
       "en": "Pack B",
       "fr": "Pack B",
-      "es": "Paquete B"
+      "es": "Paquete B",
+      "de": "Paket B",
+      "pt": "Pacote B",
+      "it": "Dotazione B"
     },
     "parentKey": "sorcerer",
     "tags": [],
@@ -4697,7 +5534,10 @@
       "contents": {
         "en": "Any simple weapon · An arcane focus · Explorer's pack · Dagger ×2",
         "fr": "Une arme courante · Un focaliseur arcanique · Sac d'explorateur · Dague ×2",
-        "es": "Un arma sencilla · Un canalizador arcano · Equipo de explorador · Daga ×2"
+        "es": "Un arma sencilla · Un canalizador arcano · Equipo de explorador · Daga ×2",
+        "de": "Beliebige einfache Waffe · Ein arkaner Fokus · Entdeckerausrüstung · Dolch ×2",
+        "pt": "Qualquer arma simples · Um foco arcano · Pacote de aventureiro · Adaga ×2",
+        "it": "Un'arma semplice qualsiasi · Un focus arcano · Dotazione da esploratore · Pugnale ×2"
       }
     },
     "effects": [
@@ -4724,7 +5564,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -4738,7 +5581,10 @@
         "label": {
           "en": "Spellcasting focus",
           "fr": "Focaliseur",
-          "es": "Canalizador"
+          "es": "Canalizador",
+          "de": "Zauberfokus",
+          "pt": "Foco de conjuração",
+          "it": "Focus da incantatore"
         },
         "from": {
           "type": "equipment-option",
@@ -4752,7 +5598,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -4780,20 +5629,29 @@
     "label": {
       "en": "Manual choice",
       "fr": "Choix manuel",
-      "es": "Elección manual"
+      "es": "Elección manual",
+      "de": "Manuelle Auswahl",
+      "pt": "Escolha manual",
+      "it": "Scelta manuale"
     },
     "parentKey": "sorcerer",
     "description": {
       "en": "Starting equipment of the class. Each choice is a suggestion you can change on the sheet.",
       "fr": "Équipement de départ de la classe. Chaque choix est une suggestion modifiable ensuite sur la fiche.",
-      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
+      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja.",
+      "de": "Startausrüstung der Klasse. Jede Auswahl ist ein Vorschlag, den du auf dem Bogen ändern kannst.",
+      "pt": "Equipamento inicial da classe. Cada escolha é uma sugestão que você pode mudar na ficha.",
+      "it": "Equipaggiamento iniziale della classe. Ogni scelta è un suggerimento che puoi modificare nella scheda."
     },
     "tags": [],
     "data": {
       "contents": {
         "en": "Choose every line yourself.",
         "fr": "Choisis chaque ligne toi-même.",
-        "es": "Elige cada línea tú mismo."
+        "es": "Elige cada línea tú mismo.",
+        "de": "Wähle jede Zeile selbst.",
+        "pt": "Escolha cada linha por conta própria.",
+        "it": "Scegli tu ogni riga."
       }
     },
     "effects": [
@@ -4820,12 +5678,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -4839,12 +5703,18 @@
         "label": {
           "en": "Spellcasting focus",
           "fr": "Focaliseur",
-          "es": "Canalizador"
+          "es": "Canalizador",
+          "de": "Zauberfokus",
+          "pt": "Foco de conjuração",
+          "it": "Focus da incantatore"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -4858,12 +5728,18 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "description": {
           "en": "A ready-made pack of adventuring gear.",
           "fr": "Un sac d'équipement d'aventurier tout prêt.",
-          "es": "Un paquete de equipo de aventura ya preparado."
+          "es": "Un paquete de equipo de aventura ya preparado.",
+          "de": "Ein fertiges Paket mit Abenteurerausrüstung.",
+          "pt": "Um pacote pronto de material de aventura.",
+          "it": "Una dotazione d'avventura già pronta."
         },
         "from": {
           "type": "adventuring-pack",
@@ -4891,7 +5767,10 @@
     "label": {
       "en": "A light crossbow and 20 bolts",
       "fr": "Une arbalète légère et 20 carreaux",
-      "es": "Una ballesta ligera y 20 virotes"
+      "es": "Una ballesta ligera y 20 virotes",
+      "de": "Eine leichte Armbrust und 20 Bolzen",
+      "pt": "Uma besta leve e 20 virotes",
+      "it": "Una balestra leggera e 20 quadrelli"
     },
     "tags": [],
     "data": {},
@@ -4909,7 +5788,10 @@
             "label": {
               "en": "Crossbow bolts",
               "fr": "Carreaux d'arbalète",
-              "es": "Virotes"
+              "es": "Virotes",
+              "de": "Armbrustbolzen",
+              "pt": "Virotes de besta",
+              "it": "Quadrelli da balestra"
             }
           }
         ]
@@ -4928,7 +5810,10 @@
     "label": {
       "en": "Any simple weapon",
       "fr": "Une arme courante",
-      "es": "Un arma sencilla"
+      "es": "Un arma sencilla",
+      "de": "Beliebige einfache Waffe",
+      "pt": "Qualquer arma simples",
+      "it": "Un'arma semplice qualsiasi"
     },
     "tags": [],
     "data": {},
@@ -4940,12 +5825,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -4993,7 +5884,10 @@
     "label": {
       "en": "A component pouch",
       "fr": "Une sacoche à composantes",
-      "es": "Una bolsa de componentes"
+      "es": "Una bolsa de componentes",
+      "de": "Ein Materialkomponentenbeutel",
+      "pt": "Uma bolsa de componentes",
+      "it": "Una borsa per componenti"
     },
     "tags": [],
     "data": {},
@@ -5007,7 +5901,10 @@
             "label": {
               "en": "Component pouch",
               "fr": "Sacoche à composantes",
-              "es": "Bolsa de componentes"
+              "es": "Bolsa de componentes",
+              "de": "Materialkomponentenbeutel",
+              "pt": "Bolsa de componentes",
+              "it": "Borsa per componenti"
             }
           }
         ]
@@ -5021,7 +5918,10 @@
     "label": {
       "en": "An arcane focus",
       "fr": "Un focaliseur arcanique",
-      "es": "Un canalizador arcano"
+      "es": "Un canalizador arcano",
+      "de": "Ein arkaner Fokus",
+      "pt": "Um foco arcano",
+      "it": "Un focus arcano"
     },
     "tags": [],
     "data": {},
@@ -5035,7 +5935,10 @@
             "label": {
               "en": "Arcane focus",
               "fr": "Focaliseur arcanique",
-              "es": "Canalizador arcano"
+              "es": "Canalizador arcano",
+              "de": "Arkaner Fokus",
+              "pt": "Foco arcano",
+              "it": "Focus arcano"
             }
           }
         ]
@@ -5049,7 +5952,10 @@
     "label": {
       "en": "Pack A",
       "fr": "Pack A",
-      "es": "Paquete A"
+      "es": "Paquete A",
+      "de": "Paket A",
+      "pt": "Pacote A",
+      "it": "Dotazione A"
     },
     "parentKey": "warlock",
     "tags": [],
@@ -5057,7 +5963,10 @@
       "contents": {
         "en": "A light crossbow and 20 bolts · A component pouch · Scholar's pack · Extra simple weapon (your choice) · Leather armor · Dagger ×2",
         "fr": "Une arbalète légère et 20 carreaux · Une sacoche à composantes · Sac d'érudit · Arme courante supplémentaire au choix · Armure de cuir · Dague ×2",
-        "es": "Una ballesta ligera y 20 virotes · Una bolsa de componentes · Equipo de erudito · Arma sencilla adicional a elegir · Armadura de cuero · Daga ×2"
+        "es": "Una ballesta ligera y 20 virotes · Una bolsa de componentes · Equipo de erudito · Arma sencilla adicional a elegir · Armadura de cuero · Daga ×2",
+        "de": "Eine leichte Armbrust und 20 Bolzen · Ein Materialkomponentenbeutel · Gelehrtenausrüstung · Zusätzliche einfache Waffe (nach Wahl) · Lederrüstung · Dolch ×2",
+        "pt": "Uma besta leve e 20 virotes · Uma bolsa de componentes · Pacote de estudioso · Arma simples extra (à sua escolha) · Armadura de couro · Adaga ×2",
+        "it": "Una balestra leggera e 20 quadrelli · Una borsa per componenti · Dotazione da studioso · Arma semplice extra (a tua scelta) · Armatura di cuoio · Pugnale ×2"
       }
     },
     "effects": [
@@ -5088,7 +5997,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -5102,7 +6014,10 @@
         "label": {
           "en": "Spellcasting focus",
           "fr": "Focaliseur",
-          "es": "Canalizador"
+          "es": "Canalizador",
+          "de": "Zauberfokus",
+          "pt": "Foco de conjuração",
+          "it": "Focus da incantatore"
         },
         "from": {
           "type": "equipment-option",
@@ -5116,7 +6031,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -5142,12 +6060,18 @@
         "label": {
           "en": "Extra simple weapon",
           "fr": "Arme courante supplémentaire",
-          "es": "Arma sencilla adicional"
+          "es": "Arma sencilla adicional",
+          "de": "Zusätzliche einfache Waffe",
+          "pt": "Arma simples extra",
+          "it": "Arma semplice extra"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -5195,7 +6119,10 @@
     "label": {
       "en": "Pack B",
       "fr": "Pack B",
-      "es": "Paquete B"
+      "es": "Paquete B",
+      "de": "Paket B",
+      "pt": "Pacote B",
+      "it": "Dotazione B"
     },
     "parentKey": "warlock",
     "tags": [],
@@ -5203,7 +6130,10 @@
       "contents": {
         "en": "Any simple weapon · An arcane focus · Dungeoneer's pack · Extra simple weapon (your choice) · Leather armor · Dagger ×2",
         "fr": "Une arme courante · Un focaliseur arcanique · Sac d'exploration souterraine · Arme courante supplémentaire au choix · Armure de cuir · Dague ×2",
-        "es": "Un arma sencilla · Un canalizador arcano · Equipo de explorador de mazmorras · Arma sencilla adicional a elegir · Armadura de cuero · Daga ×2"
+        "es": "Un arma sencilla · Un canalizador arcano · Equipo de explorador de mazmorras · Arma sencilla adicional a elegir · Armadura de cuero · Daga ×2",
+        "de": "Beliebige einfache Waffe · Ein arkaner Fokus · Gewölbeforscherausrüstung · Zusätzliche einfache Waffe (nach Wahl) · Lederrüstung · Dolch ×2",
+        "pt": "Qualquer arma simples · Um foco arcano · Pacote de explorador de masmorras · Arma simples extra (à sua escolha) · Armadura de couro · Adaga ×2",
+        "it": "Un'arma semplice qualsiasi · Un focus arcano · Dotazione da avventuriero · Arma semplice extra (a tua scelta) · Armatura di cuoio · Pugnale ×2"
       }
     },
     "effects": [
@@ -5234,7 +6164,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -5248,7 +6181,10 @@
         "label": {
           "en": "Spellcasting focus",
           "fr": "Focaliseur",
-          "es": "Canalizador"
+          "es": "Canalizador",
+          "de": "Zauberfokus",
+          "pt": "Foco de conjuração",
+          "it": "Focus da incantatore"
         },
         "from": {
           "type": "equipment-option",
@@ -5262,7 +6198,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -5288,12 +6227,18 @@
         "label": {
           "en": "Extra simple weapon",
           "fr": "Arme courante supplémentaire",
-          "es": "Arma sencilla adicional"
+          "es": "Arma sencilla adicional",
+          "de": "Zusätzliche einfache Waffe",
+          "pt": "Arma simples extra",
+          "it": "Arma semplice extra"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -5341,20 +6286,29 @@
     "label": {
       "en": "Manual choice",
       "fr": "Choix manuel",
-      "es": "Elección manual"
+      "es": "Elección manual",
+      "de": "Manuelle Auswahl",
+      "pt": "Escolha manual",
+      "it": "Scelta manuale"
     },
     "parentKey": "warlock",
     "description": {
       "en": "Starting equipment of the class. Each choice is a suggestion you can change on the sheet.",
       "fr": "Équipement de départ de la classe. Chaque choix est une suggestion modifiable ensuite sur la fiche.",
-      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
+      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja.",
+      "de": "Startausrüstung der Klasse. Jede Auswahl ist ein Vorschlag, den du auf dem Bogen ändern kannst.",
+      "pt": "Equipamento inicial da classe. Cada escolha é uma sugestão que você pode mudar na ficha.",
+      "it": "Equipaggiamento iniziale della classe. Ogni scelta è un suggerimento che puoi modificare nella scheda."
     },
     "tags": [],
     "data": {
       "contents": {
         "en": "Choose every line yourself.",
         "fr": "Choisis chaque ligne toi-même.",
-        "es": "Elige cada línea tú mismo."
+        "es": "Elige cada línea tú mismo.",
+        "de": "Wähle jede Zeile selbst.",
+        "pt": "Escolha cada linha por conta própria.",
+        "it": "Scegli tu ogni riga."
       }
     },
     "effects": [
@@ -5385,12 +6339,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -5404,12 +6364,18 @@
         "label": {
           "en": "Spellcasting focus",
           "fr": "Focaliseur",
-          "es": "Canalizador"
+          "es": "Canalizador",
+          "de": "Zauberfokus",
+          "pt": "Foco de conjuração",
+          "it": "Focus da incantatore"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -5423,12 +6389,18 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "description": {
           "en": "A ready-made pack of adventuring gear.",
           "fr": "Un sac d'équipement d'aventurier tout prêt.",
-          "es": "Un paquete de equipo de aventura ya preparado."
+          "es": "Un paquete de equipo de aventura ya preparado.",
+          "de": "Ein fertiges Paket mit Abenteurerausrüstung.",
+          "pt": "Um pacote pronto de material de aventura.",
+          "it": "Una dotazione d'avventura già pronta."
         },
         "from": {
           "type": "adventuring-pack",
@@ -5454,12 +6426,18 @@
         "label": {
           "en": "Extra simple weapon",
           "fr": "Arme courante supplémentaire",
-          "es": "Arma sencilla adicional"
+          "es": "Arma sencilla adicional",
+          "de": "Zusätzliche einfache Waffe",
+          "pt": "Arma simples extra",
+          "it": "Arma semplice extra"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -5507,7 +6485,10 @@
     "label": {
       "en": "A light crossbow and 20 bolts",
       "fr": "Une arbalète légère et 20 carreaux",
-      "es": "Una ballesta ligera y 20 virotes"
+      "es": "Una ballesta ligera y 20 virotes",
+      "de": "Eine leichte Armbrust und 20 Bolzen",
+      "pt": "Uma besta leve e 20 virotes",
+      "it": "Una balestra leggera e 20 quadrelli"
     },
     "tags": [],
     "data": {},
@@ -5525,7 +6506,10 @@
             "label": {
               "en": "Crossbow bolts",
               "fr": "Carreaux d'arbalète",
-              "es": "Virotes"
+              "es": "Virotes",
+              "de": "Armbrustbolzen",
+              "pt": "Virotes de besta",
+              "it": "Quadrelli da balestra"
             }
           }
         ]
@@ -5544,7 +6528,10 @@
     "label": {
       "en": "Any simple weapon",
       "fr": "Une arme courante",
-      "es": "Un arma sencilla"
+      "es": "Un arma sencilla",
+      "de": "Beliebige einfache Waffe",
+      "pt": "Qualquer arma simples",
+      "it": "Un'arma semplice qualsiasi"
     },
     "tags": [],
     "data": {},
@@ -5556,12 +6543,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -5609,7 +6602,10 @@
     "label": {
       "en": "A component pouch",
       "fr": "Une sacoche à composantes",
-      "es": "Una bolsa de componentes"
+      "es": "Una bolsa de componentes",
+      "de": "Ein Materialkomponentenbeutel",
+      "pt": "Uma bolsa de componentes",
+      "it": "Una borsa per componenti"
     },
     "tags": [],
     "data": {},
@@ -5623,7 +6619,10 @@
             "label": {
               "en": "Component pouch",
               "fr": "Sacoche à composantes",
-              "es": "Bolsa de componentes"
+              "es": "Bolsa de componentes",
+              "de": "Materialkomponentenbeutel",
+              "pt": "Bolsa de componentes",
+              "it": "Borsa per componenti"
             }
           }
         ]
@@ -5637,7 +6636,10 @@
     "label": {
       "en": "An arcane focus",
       "fr": "Un focaliseur arcanique",
-      "es": "Un canalizador arcano"
+      "es": "Un canalizador arcano",
+      "de": "Ein arkaner Fokus",
+      "pt": "Um foco arcano",
+      "it": "Un focus arcano"
     },
     "tags": [],
     "data": {},
@@ -5651,7 +6653,10 @@
             "label": {
               "en": "Arcane focus",
               "fr": "Focaliseur arcanique",
-              "es": "Canalizador arcano"
+              "es": "Canalizador arcano",
+              "de": "Arkaner Fokus",
+              "pt": "Foco arcano",
+              "it": "Focus arcano"
             }
           }
         ]
@@ -5665,7 +6670,10 @@
     "label": {
       "en": "Pack A",
       "fr": "Pack A",
-      "es": "Paquete A"
+      "es": "Paquete A",
+      "de": "Paket A",
+      "pt": "Pacote A",
+      "it": "Dotazione A"
     },
     "parentKey": "wizard",
     "tags": [],
@@ -5673,7 +6681,10 @@
       "contents": {
         "en": "A quarterstaff · A component pouch · Scholar's pack · Spellbook",
         "fr": "Un bâton · Une sacoche à composantes · Sac d'érudit · Grimoire",
-        "es": "Un bastón · Una bolsa de componentes · Equipo de erudito · Libro de conjuros"
+        "es": "Un bastón · Una bolsa de componentes · Equipo de erudito · Libro de conjuros",
+        "de": "Ein Kampfstab · Ein Materialkomponentenbeutel · Gelehrtenausrüstung · Zauberbuch",
+        "pt": "Um bordão · Uma bolsa de componentes · Pacote de estudioso · Grimório",
+        "it": "Un bastone ferrato · Una borsa per componenti · Dotazione da studioso · Libro degli incantesimi"
       }
     },
     "effects": [
@@ -5686,7 +6697,10 @@
             "label": {
               "en": "Spellbook",
               "fr": "Grimoire",
-              "es": "Libro de conjuros"
+              "es": "Libro de conjuros",
+              "de": "Zauberbuch",
+              "pt": "Grimório",
+              "it": "Libro degli incantesimi"
             }
           }
         ]
@@ -5699,7 +6713,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -5713,7 +6730,10 @@
         "label": {
           "en": "Spellcasting focus",
           "fr": "Focaliseur",
-          "es": "Canalizador"
+          "es": "Canalizador",
+          "de": "Zauberfokus",
+          "pt": "Foco de conjuração",
+          "it": "Focus da incantatore"
         },
         "from": {
           "type": "equipment-option",
@@ -5727,7 +6747,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -5755,7 +6778,10 @@
     "label": {
       "en": "Pack B",
       "fr": "Pack B",
-      "es": "Paquete B"
+      "es": "Paquete B",
+      "de": "Paket B",
+      "pt": "Pacote B",
+      "it": "Dotazione B"
     },
     "parentKey": "wizard",
     "tags": [],
@@ -5763,7 +6789,10 @@
       "contents": {
         "en": "A dagger · An arcane focus · Explorer's pack · Spellbook",
         "fr": "Une dague · Un focaliseur arcanique · Sac d'explorateur · Grimoire",
-        "es": "Una daga · Un canalizador arcano · Equipo de explorador · Libro de conjuros"
+        "es": "Una daga · Un canalizador arcano · Equipo de explorador · Libro de conjuros",
+        "de": "Ein Dolch · Ein arkaner Fokus · Entdeckerausrüstung · Zauberbuch",
+        "pt": "Uma adaga · Um foco arcano · Pacote de aventureiro · Grimório",
+        "it": "Un pugnale · Un focus arcano · Dotazione da esploratore · Libro degli incantesimi"
       }
     },
     "effects": [
@@ -5776,7 +6805,10 @@
             "label": {
               "en": "Spellbook",
               "fr": "Grimoire",
-              "es": "Libro de conjuros"
+              "es": "Libro de conjuros",
+              "de": "Zauberbuch",
+              "pt": "Grimório",
+              "it": "Libro degli incantesimi"
             }
           }
         ]
@@ -5789,7 +6821,10 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "from": {
           "type": "equipment-option",
@@ -5803,7 +6838,10 @@
         "label": {
           "en": "Spellcasting focus",
           "fr": "Focaliseur",
-          "es": "Canalizador"
+          "es": "Canalizador",
+          "de": "Zauberfokus",
+          "pt": "Foco de conjuração",
+          "it": "Focus da incantatore"
         },
         "from": {
           "type": "equipment-option",
@@ -5817,7 +6855,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -5845,20 +6886,29 @@
     "label": {
       "en": "Manual choice",
       "fr": "Choix manuel",
-      "es": "Elección manual"
+      "es": "Elección manual",
+      "de": "Manuelle Auswahl",
+      "pt": "Escolha manual",
+      "it": "Scelta manuale"
     },
     "parentKey": "wizard",
     "description": {
       "en": "Starting equipment of the class. Each choice is a suggestion you can change on the sheet.",
       "fr": "Équipement de départ de la classe. Chaque choix est une suggestion modifiable ensuite sur la fiche.",
-      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
+      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja.",
+      "de": "Startausrüstung der Klasse. Jede Auswahl ist ein Vorschlag, den du auf dem Bogen ändern kannst.",
+      "pt": "Equipamento inicial da classe. Cada escolha é uma sugestão que você pode mudar na ficha.",
+      "it": "Equipaggiamento iniziale della classe. Ogni scelta è un suggerimento che puoi modificare nella scheda."
     },
     "tags": [],
     "data": {
       "contents": {
         "en": "Choose every line yourself.",
         "fr": "Choisis chaque ligne toi-même.",
-        "es": "Elige cada línea tú mismo."
+        "es": "Elige cada línea tú mismo.",
+        "de": "Wähle jede Zeile selbst.",
+        "pt": "Escolha cada linha por conta própria.",
+        "it": "Scegli tu ogni riga."
       }
     },
     "effects": [
@@ -5871,7 +6921,10 @@
             "label": {
               "en": "Spellbook",
               "fr": "Grimoire",
-              "es": "Libro de conjuros"
+              "es": "Libro de conjuros",
+              "de": "Zauberbuch",
+              "pt": "Grimório",
+              "it": "Libro degli incantesimi"
             }
           }
         ]
@@ -5884,12 +6937,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -5903,12 +6962,18 @@
         "label": {
           "en": "Spellcasting focus",
           "fr": "Focaliseur",
-          "es": "Canalizador"
+          "es": "Canalizador",
+          "de": "Zauberfokus",
+          "pt": "Foco de conjuração",
+          "it": "Focus da incantatore"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -5922,12 +6987,18 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "description": {
           "en": "A ready-made pack of adventuring gear.",
           "fr": "Un sac d'équipement d'aventurier tout prêt.",
-          "es": "Un paquete de equipo de aventura ya preparado."
+          "es": "Un paquete de equipo de aventura ya preparado.",
+          "de": "Ein fertiges Paket mit Abenteurerausrüstung.",
+          "pt": "Um pacote pronto de material de aventura.",
+          "it": "Una dotazione d'avventura già pronta."
         },
         "from": {
           "type": "adventuring-pack",
@@ -5955,7 +7026,10 @@
     "label": {
       "en": "A quarterstaff",
       "fr": "Un bâton",
-      "es": "Un bastón"
+      "es": "Un bastón",
+      "de": "Ein Kampfstab",
+      "pt": "Um bordão",
+      "it": "Un bastone ferrato"
     },
     "tags": [],
     "data": {},
@@ -5984,7 +7058,10 @@
     "label": {
       "en": "A dagger",
       "fr": "Une dague",
-      "es": "Una daga"
+      "es": "Una daga",
+      "de": "Ein Dolch",
+      "pt": "Uma adaga",
+      "it": "Un pugnale"
     },
     "tags": [],
     "data": {},
@@ -6013,7 +7090,10 @@
     "label": {
       "en": "A component pouch",
       "fr": "Une sacoche à composantes",
-      "es": "Una bolsa de componentes"
+      "es": "Una bolsa de componentes",
+      "de": "Ein Materialkomponentenbeutel",
+      "pt": "Uma bolsa de componentes",
+      "it": "Una borsa per componenti"
     },
     "tags": [],
     "data": {},
@@ -6027,7 +7107,10 @@
             "label": {
               "en": "Component pouch",
               "fr": "Sacoche à composantes",
-              "es": "Bolsa de componentes"
+              "es": "Bolsa de componentes",
+              "de": "Materialkomponentenbeutel",
+              "pt": "Bolsa de componentes",
+              "it": "Borsa per componenti"
             }
           }
         ]
@@ -6041,7 +7124,10 @@
     "label": {
       "en": "An arcane focus",
       "fr": "Un focaliseur arcanique",
-      "es": "Un canalizador arcano"
+      "es": "Un canalizador arcano",
+      "de": "Ein arkaner Fokus",
+      "pt": "Um foco arcano",
+      "it": "Un focus arcano"
     },
     "tags": [],
     "data": {},
@@ -6055,7 +7141,10 @@
             "label": {
               "en": "Arcane focus",
               "fr": "Focaliseur arcanique",
-              "es": "Canalizador arcano"
+              "es": "Canalizador arcano",
+              "de": "Arkaner Fokus",
+              "pt": "Foco arcano",
+              "it": "Focus arcano"
             }
           }
         ]
@@ -6069,7 +7158,10 @@
     "label": {
       "en": "Pack A",
       "fr": "Pack A",
-      "es": "Paquete A"
+      "es": "Paquete A",
+      "de": "Paket A",
+      "pt": "Pacote A",
+      "it": "Dotazione A"
     },
     "parentKey": "artificer",
     "tags": [],
@@ -6077,7 +7169,10 @@
       "contents": {
         "en": "Weapon (your choice) · Studded leather armor · Dungeoneer's pack · Light crossbow · Crossbow bolts ×20 · Thieves' tools",
         "fr": "Arme au choix · Armure de cuir clouté · Sac d'exploration souterraine · Arbalète légère · Carreaux d'arbalète ×20 · Outils de voleur",
-        "es": "Arma a elegir · Armadura de cuero tachonado · Equipo de explorador de mazmorras · Ballesta ligera · Virotes ×20 · Herramientas de ladrón"
+        "es": "Arma a elegir · Armadura de cuero tachonado · Equipo de explorador de mazmorras · Ballesta ligera · Virotes ×20 · Herramientas de ladrón",
+        "de": "Waffe (nach Wahl) · Beschlagene Lederrüstung · Gewölbeforscherausrüstung · Leichte Armbrust · Armbrustbolzen ×20 · Diebeswerkzeug",
+        "pt": "Arma (à sua escolha) · Armadura de couro batido · Pacote de explorador de masmorras · Besta leve · Virotes de besta ×20 · Ferramentas de ladrão",
+        "it": "Arma (a tua scelta) · Armatura di cuoio borchiato · Dotazione da avventuriero · Balestra leggera · Quadrelli da balestra ×20 · Arnesi da scasso"
       }
     },
     "effects": [
@@ -6094,7 +7189,10 @@
             "label": {
               "en": "Crossbow bolts",
               "fr": "Carreaux d'arbalète",
-              "es": "Virotes"
+              "es": "Virotes",
+              "de": "Armbrustbolzen",
+              "pt": "Virotes de besta",
+              "it": "Quadrelli da balestra"
             }
           },
           {
@@ -6116,12 +7214,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -6167,7 +7271,10 @@
         "label": {
           "en": "Armor",
           "fr": "Armure",
-          "es": "Armadura"
+          "es": "Armadura",
+          "de": "Rüstung",
+          "pt": "Armadura",
+          "it": "Armatura"
         },
         "from": {
           "type": "equipment-option",
@@ -6181,7 +7288,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -6209,7 +7319,10 @@
     "label": {
       "en": "Pack B",
       "fr": "Pack B",
-      "es": "Paquete B"
+      "es": "Paquete B",
+      "de": "Paket B",
+      "pt": "Pacote B",
+      "it": "Dotazione B"
     },
     "parentKey": "artificer",
     "tags": [],
@@ -6217,7 +7330,10 @@
       "contents": {
         "en": "Weapon (your choice) · Scale mail · Dungeoneer's pack · Light crossbow · Crossbow bolts ×20 · Thieves' tools",
         "fr": "Arme au choix · Armure d'écailles · Sac d'exploration souterraine · Arbalète légère · Carreaux d'arbalète ×20 · Outils de voleur",
-        "es": "Arma a elegir · Cota de escamas · Equipo de explorador de mazmorras · Ballesta ligera · Virotes ×20 · Herramientas de ladrón"
+        "es": "Arma a elegir · Cota de escamas · Equipo de explorador de mazmorras · Ballesta ligera · Virotes ×20 · Herramientas de ladrón",
+        "de": "Waffe (nach Wahl) · Schuppenpanzer · Gewölbeforscherausrüstung · Leichte Armbrust · Armbrustbolzen ×20 · Diebeswerkzeug",
+        "pt": "Arma (à sua escolha) · Brunea · Pacote de explorador de masmorras · Besta leve · Virotes de besta ×20 · Ferramentas de ladrão",
+        "it": "Arma (a tua scelta) · Corazza di scaglie · Dotazione da avventuriero · Balestra leggera · Quadrelli da balestra ×20 · Arnesi da scasso"
       }
     },
     "effects": [
@@ -6234,7 +7350,10 @@
             "label": {
               "en": "Crossbow bolts",
               "fr": "Carreaux d'arbalète",
-              "es": "Virotes"
+              "es": "Virotes",
+              "de": "Armbrustbolzen",
+              "pt": "Virotes de besta",
+              "it": "Quadrelli da balestra"
             }
           },
           {
@@ -6256,12 +7375,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -6307,7 +7432,10 @@
         "label": {
           "en": "Armor",
           "fr": "Armure",
-          "es": "Armadura"
+          "es": "Armadura",
+          "de": "Rüstung",
+          "pt": "Armadura",
+          "it": "Armatura"
         },
         "from": {
           "type": "equipment-option",
@@ -6321,7 +7449,10 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "from": {
           "type": "adventuring-pack",
@@ -6349,20 +7480,29 @@
     "label": {
       "en": "Manual choice",
       "fr": "Choix manuel",
-      "es": "Elección manual"
+      "es": "Elección manual",
+      "de": "Manuelle Auswahl",
+      "pt": "Escolha manual",
+      "it": "Scelta manuale"
     },
     "parentKey": "artificer",
     "description": {
       "en": "Starting equipment of the class. Each choice is a suggestion you can change on the sheet.",
       "fr": "Équipement de départ de la classe. Chaque choix est une suggestion modifiable ensuite sur la fiche.",
-      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja."
+      "es": "Equipo inicial de la clase. Cada elección es una sugerencia que puedes cambiar en la hoja.",
+      "de": "Startausrüstung der Klasse. Jede Auswahl ist ein Vorschlag, den du auf dem Bogen ändern kannst.",
+      "pt": "Equipamento inicial da classe. Cada escolha é uma sugestão que você pode mudar na ficha.",
+      "it": "Equipaggiamento iniziale della classe. Ogni scelta è un suggerimento che puoi modificare nella scheda."
     },
     "tags": [],
     "data": {
       "contents": {
         "en": "Choose every line yourself.",
         "fr": "Choisis chaque ligne toi-même.",
-        "es": "Elige cada línea tú mismo."
+        "es": "Elige cada línea tú mismo.",
+        "de": "Wähle jede Zeile selbst.",
+        "pt": "Escolha cada linha por conta própria.",
+        "it": "Scegli tu ogni riga."
       }
     },
     "effects": [
@@ -6379,7 +7519,10 @@
             "label": {
               "en": "Crossbow bolts",
               "fr": "Carreaux d'arbalète",
-              "es": "Virotes"
+              "es": "Virotes",
+              "de": "Armbrustbolzen",
+              "pt": "Virotes de besta",
+              "it": "Quadrelli da balestra"
             }
           },
           {
@@ -6401,12 +7544,18 @@
         "label": {
           "en": "Weapon",
           "fr": "Arme",
-          "es": "Arma"
+          "es": "Arma",
+          "de": "Waffe",
+          "pt": "Arma",
+          "it": "Arma"
         },
         "description": {
           "en": "The chosen weapon is added to your equipment.",
           "fr": "L'arme choisie s'ajoute à ton équipement.",
-          "es": "El arma elegida se añade a tu equipo."
+          "es": "El arma elegida se añade a tu equipo.",
+          "de": "Die gewählte Waffe wird deiner Ausrüstung hinzugefügt.",
+          "pt": "A arma escolhida é adicionada ao seu equipamento.",
+          "it": "L'arma scelta viene aggiunta al tuo equipaggiamento."
         },
         "from": {
           "type": "weapon",
@@ -6452,12 +7601,18 @@
         "label": {
           "en": "Armor",
           "fr": "Armure",
-          "es": "Armadura"
+          "es": "Armadura",
+          "de": "Rüstung",
+          "pt": "Armadura",
+          "it": "Armatura"
         },
         "description": {
           "en": "Pick one option: the items are added to your starting equipment.",
           "fr": "Choisis une option : les objets s'ajoutent à ton équipement de départ.",
-          "es": "Elige una opción: los objetos se añaden a tu equipo inicial."
+          "es": "Elige una opción: los objetos se añaden a tu equipo inicial.",
+          "de": "Wähle eine Option: Die Gegenstände kommen zu deiner Startausrüstung hinzu.",
+          "pt": "Escolha uma opção: os itens são adicionados ao seu equipamento inicial.",
+          "it": "Scegli un'opzione: gli oggetti vengono aggiunti al tuo equipaggiamento iniziale."
         },
         "from": {
           "type": "equipment-option",
@@ -6474,12 +7629,18 @@
         "label": {
           "en": "Adventuring pack",
           "fr": "Sac d'équipement",
-          "es": "Paquete de equipo"
+          "es": "Paquete de equipo",
+          "de": "Abenteurerausrüstung",
+          "pt": "Pacote de aventura",
+          "it": "Dotazione d'avventura"
         },
         "description": {
           "en": "A ready-made pack of adventuring gear.",
           "fr": "Un sac d'équipement d'aventurier tout prêt.",
-          "es": "Un paquete de equipo de aventura ya preparado."
+          "es": "Un paquete de equipo de aventura ya preparado.",
+          "de": "Ein fertiges Paket mit Abenteurerausrüstung.",
+          "pt": "Um pacote pronto de material de aventura.",
+          "it": "Una dotazione d'avventura già pronta."
         },
         "from": {
           "type": "adventuring-pack",
@@ -6507,7 +7668,10 @@
     "label": {
       "en": "Studded leather armor",
       "fr": "Armure de cuir clouté",
-      "es": "Armadura de cuero tachonado"
+      "es": "Armadura de cuero tachonado",
+      "de": "Beschlagene Lederrüstung",
+      "pt": "Armadura de couro batido",
+      "it": "Armatura di cuoio borchiato"
     },
     "tags": [],
     "data": {},
@@ -6531,7 +7695,10 @@
     "label": {
       "en": "Scale mail",
       "fr": "Armure d'écailles",
-      "es": "Cota de escamas"
+      "es": "Cota de escamas",
+      "de": "Schuppenpanzer",
+      "pt": "Brunea",
+      "it": "Corazza di scaglie"
     },
     "tags": [],
     "data": {},

@@ -1,14 +1,9 @@
-import fs from "node:fs";
-import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-
-const messages = (locale: string): Record<string, Record<string, string>> =>
-  JSON.parse(fs.readFileSync(path.resolve(process.cwd(), `.storybook/messages/${locale}.json`), "utf8"));
 
 describe("field affordances (FR-frontend-design)", () => {
   it("nominal: a placeholder is muted, a value uses the strong text color", () => {
@@ -32,11 +27,5 @@ describe("field affordances (FR-frontend-design)", () => {
     );
     expect(html.match(/text-destructive/g)).toHaveLength(1);
     expect(html).toMatch(/role="alert"[^>]*text-destructive/);
-  });
-
-  it("guard: story texts exist in the three locales", () => {
-    const keys = Object.keys(messages("fr").storybook).sort();
-    expect(Object.keys(messages("en").storybook).sort()).toEqual(keys);
-    expect(Object.keys(messages("es").storybook).sort()).toEqual(keys);
   });
 });

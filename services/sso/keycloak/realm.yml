@@ -40,7 +40,7 @@ failureFactor: 5
 # Languages and themes
 internationalizationEnabled: true
 defaultLocale: en
-supportedLocales: [fr, en, es]
+supportedLocales: [fr, en, es, de, pt, it]
 loginTheme: chariot
 emailTheme: chariot
 

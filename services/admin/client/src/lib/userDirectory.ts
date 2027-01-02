@@ -60,7 +60,14 @@ export const NEWSLETTER_REASON_LABELS: Record<string, string> = {
   other: "Autre",
 };
 
-export const LOCALE_LABELS: Record<string, string> = { fr: "Français", en: "English", es: "Español" };
+export const LOCALE_LABELS: Record<string, string> = {
+  fr: "Français",
+  en: "English",
+  es: "Español",
+  de: "Deutsch",
+  pt: "Português (Brasil)",
+  it: "Italiano",
+};
 
 /** Query params of `GET /admin/users`; defaults are left out. */
 export function buildUserDirectoryParams(filters: UserDirectoryFilters): Record<string, string | number> {

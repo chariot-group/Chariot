@@ -1,4 +1,5 @@
 import { join } from 'path';
+import { SUPPORTED_LOCALES } from '@/common/constants/locale.constant';
 import { CLASS } from '@/resources/character/player/constants/class.constant';
 import {
   loadSeed,
@@ -18,8 +19,35 @@ describe('FR-ruleset-character-builder — dnd5e-2014 seed', () => {
     expect(ruleset).toMatchObject({
       key: 'dnd5e-2014',
       gameSystem: 'DND_5E',
-      version: 39,
+      version: 40,
     });
+  });
+
+  it('guard: every label is translated in each supported locale, with the same placeholders', () => {
+    const placeholders = (text: string) =>
+      (text.match(/\{[^}]*\}/g) ?? []).sort();
+    const errors: string[] = [];
+    let labels = 0;
+    const visit = (node: unknown, path: string) => {
+      if (!node || typeof node !== 'object') return;
+      const value = node as Record<string, unknown>;
+      if (typeof value.en !== 'string' || typeof value.fr !== 'string') {
+        for (const [key, child] of Object.entries(value))
+          visit(child, `${path}.${key}`);
+        return;
+      }
+      labels += 1;
+      for (const locale of SUPPORTED_LOCALES) {
+        const text = value[locale];
+        if (typeof text !== 'string' || !text.trim())
+          errors.push(`${path}: missing ${locale}`);
+        else if (placeholders(text).join() !== placeholders(value.en).join())
+          errors.push(`${path}: placeholders of ${locale}`);
+      }
+    };
+    visit({ ruleset, entries }, 'seed');
+    expect(labels).toBeGreaterThan(2000);
+    expect(errors).toEqual([]);
   });
 
   it('FR-character-level-up-draft: sheetImport targets fields of the flow and catalog types', () => {

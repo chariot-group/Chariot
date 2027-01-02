@@ -5,24 +5,36 @@
     "label": {
       "en": "Paladin",
       "fr": "Paladin",
-      "es": "Paladín"
+      "es": "Paladín",
+      "de": "Paladin",
+      "pt": "Paladino",
+      "it": "Paladino"
     },
     "description": {
       "en": "A holy warrior bound by a sacred oath, combining martial skill with divine magic, healing and smites.",
       "fr": "Un guerrier sacré lié par un serment, qui allie talent martial, magie divine, soins et châtiments.",
-      "es": "Un guerrero sagrado ligado por un juramento, que combina destreza marcial, magia divina, curación y castigos."
+      "es": "Un guerrero sagrado ligado por un juramento, que combina destreza marcial, magia divina, curación y castigos.",
+      "de": "Ein heiliger Krieger, gebunden durch einen heiligen Eid, der Kampfkunst mit göttlicher Magie, Heilung und strafenden Hieben verbindet.",
+      "pt": "Um guerreiro sagrado unido por um juramento, que combina habilidade marcial com magia divina, cura e golpes sagrados.",
+      "it": "Un guerriero sacro vincolato da un giuramento, che unisce abilità marziale, magia divina, guarigione e colpi punitivi."
     },
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
         "en": "13 Strength and 13 Charisma advised to multiclass",
         "fr": "13 en Force et en Charisme conseillés pour multiclasser",
-        "es": "13 de Fuerza y de Carisma recomendados para multiclasear"
+        "es": "13 de Fuerza y de Carisma recomendados para multiclasear",
+        "de": "Stärke 13 und Charisma 13 für mehrere Klassen empfohlen",
+        "pt": "13 de Força e 13 de Carisma recomendados para multiclasse",
+        "it": "13 in Forza e 13 in Carisma consigliati per il multiclasse"
       },
       "recommendedAbilities": {
         "en": "Recommended abilities: Strength and Charisma",
         "fr": "Caractéristiques conseillées : Force et Charisme",
-        "es": "Características recomendadas: Fuerza y Carisma"
+        "es": "Características recomendadas: Fuerza y Carisma",
+        "de": "Empfohlene Attribute: Stärke und Charisma",
+        "pt": "Atributos recomendados: Força e Carisma",
+        "it": "Caratteristiche consigliate: Forza e Carisma"
       },
       "sheetName": "Paladin",
       "hitDie": 10,
@@ -233,12 +245,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -275,12 +293,18 @@
         "label": {
           "en": "Subclass",
           "fr": "Sous-classe",
-          "es": "Subclase"
+          "es": "Subclase",
+          "de": "Unterklasse",
+          "pt": "Subclasse",
+          "it": "Sottoclasse"
         },
         "description": {
           "en": "Your specialization: it gives you new features at certain levels.",
           "fr": "Ta spécialisation : elle te donne de nouvelles aptitudes à certains niveaux.",
-          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles."
+          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles.",
+          "de": "Deine Spezialisierung: Sie verleiht dir auf bestimmten Stufen neue Merkmale.",
+          "pt": "Sua especialização: ela concede novas características em certos níveis.",
+          "it": "La tua specializzazione: ti conferisce nuovi privilegi a determinati livelli."
         },
         "from": {
           "type": "subclass",
@@ -295,12 +319,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -314,12 +344,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -333,12 +369,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -352,12 +394,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -371,12 +419,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -390,12 +444,18 @@
         "label": {
           "en": "Fighting style",
           "fr": "Style de combat",
-          "es": "Estilo de combate"
+          "es": "Estilo de combate",
+          "de": "Kampfstil",
+          "pt": "Estilo de luta",
+          "it": "Stile di combattimento"
         },
         "description": {
           "en": "A combat specialty that improves one way of fighting.",
           "fr": "Une spécialité de combat qui améliore une façon de te battre.",
-          "es": "Una especialidad de combate que mejora una forma de luchar."
+          "es": "Una especialidad de combate que mejora una forma de luchar.",
+          "de": "Eine Kampfspezialität, die eine Kampfweise verbessert.",
+          "pt": "Uma especialidade de combate que aprimora uma forma de lutar.",
+          "it": "Una specialità di combattimento che migliora un modo di lottare."
         },
         "from": {
           "type": "fighting-style",
@@ -424,13 +484,19 @@
     "label": {
       "en": "Divine Sense",
       "fr": "Perception divine",
-      "es": "Sentidos divinos"
+      "es": "Sentidos divinos",
+      "de": "Göttliches Gespür",
+      "pt": "Sentido Divino",
+      "it": "Percezione del Divino"
     },
     "parentKey": "paladin",
     "description": {
       "en": "As an action, until the end of your next turn you know the location of any celestial, fiend or undead within 60 feet that is not behind total cover, and you sense consecrated or desecrated places and objects. You can use it 1 + your Charisma modifier times, regaining all uses after a long rest.",
       "fr": "Par une action, jusqu'à la fin de ton prochain tour, tu connais la position de tout céleste, fiélon ou mort-vivant situé à 18 m de toi et qui ne bénéficie pas d'un abri total, et tu détectes les lieux et objets consacrés ou profanés. Tu peux l'utiliser 1 + ton modificateur de Charisme fois et récupères toutes les utilisations après un repos long.",
-      "es": "Como acción, hasta el final de tu siguiente turno conoces la posición de cualquier celestial, infernal o muerto viviente a 60 pies que no tenga cobertura total, y percibes lugares y objetos consagrados o profanados. Puedes usarlo 1 + tu modificador de Carisma veces y recuperas todos los usos tras un descanso largo."
+      "es": "Como acción, hasta el final de tu siguiente turno conoces la posición de cualquier celestial, infernal o muerto viviente a 60 pies que no tenga cobertura total, y percibes lugares y objetos consagrados o profanados. Puedes usarlo 1 + tu modificador de Carisma veces y recuperas todos los usos tras un descanso largo.",
+      "de": "Als Aktion kennst du bis zum Ende deines nächsten Zugs den Aufenthaltsort aller Celestischen, Unholde und Untoten im Abstand von bis zu 18 m, die nicht in vollständiger Deckung sind, und spürst geweihte oder entweihte Orte und Gegenstände. Du kannst dies 1 + deinen Charismamodifikator Mal tun; nach einer langen Rast erhältst du alle Nutzungen zurück.",
+      "pt": "Com uma ação, até o fim do seu próximo turno, você sabe a localização de qualquer celestial, ínfero ou morto-vivo a até 18 m que não esteja sob cobertura total, e percebe lugares e objetos consagrados ou profanados. Você pode usar isso 1 + seu modificador de Carisma vezes, recuperando todos os usos após um descanso longo.",
+      "it": "Con un'azione, fino alla fine del tuo prossimo turno conosci la posizione di ogni celestiale, immondo o non morto entro 18 m che non sia dietro copertura totale, e percepisci luoghi e oggetti consacrati o dissacrati. Puoi farlo 1 + il tuo modificatore di Carisma volte e recuperi tutti gli utilizzi dopo un riposo lungo."
     },
     "level": 1,
     "tags": [],
@@ -458,13 +524,19 @@
     "label": {
       "en": "Lay on Hands",
       "fr": "Imposition des mains",
-      "es": "Imposición de manos"
+      "es": "Imposición de manos",
+      "de": "Handauflegen",
+      "pt": "Cura pelas Mãos",
+      "it": "Imposizione delle Mani"
     },
     "parentKey": "paladin",
     "description": {
       "en": "You have a pool of healing power equal to five times your paladin level, replenished after a long rest. As an action, you touch a creature and restore any number of hit points from the pool, or spend 5 points to cure one disease or neutralize one poison. It has no effect on undead and constructs.",
       "fr": "Tu disposes d'une réserve de soins égale à cinq fois ton niveau de paladin, reconstituée après un repos long. Par une action, tu touches une créature et lui rends autant de points de vie que tu le souhaites dans ta réserve, ou tu dépenses 5 points pour guérir une maladie ou neutraliser un poison. Sans effet sur les morts-vivants et les créatures artificielles.",
-      "es": "Tienes una reserva de curación igual a cinco veces tu nivel de paladín, que se repone tras un descanso largo. Como acción, tocas a una criatura y le devuelves los puntos de golpe que quieras de la reserva, o gastas 5 puntos para curar una enfermedad o neutralizar un veneno. No afecta a muertos vivientes ni constructos."
+      "es": "Tienes una reserva de curación igual a cinco veces tu nivel de paladín, que se repone tras un descanso largo. Como acción, tocas a una criatura y le devuelves los puntos de golpe que quieras de la reserva, o gastas 5 puntos para curar una enfermedad o neutralizar un veneno. No afecta a muertos vivientes ni constructos.",
+      "de": "Du hast einen Vorrat an Heilkraft in Höhe des Fünffachen deiner Paladinstufe, der sich nach einer langen Rast erneuert. Als Aktion berührst du eine Kreatur und stellst beliebig viele Trefferpunkte aus dem Vorrat wieder her oder gibst 5 Punkte aus, um eine Krankheit zu heilen oder ein Gift zu neutralisieren. Auf Untote und Konstrukte wirkt dies nicht.",
+      "pt": "Você tem uma reserva de poder de cura igual a cinco vezes seu nível de paladino, renovada após um descanso longo. Com uma ação, você toca uma criatura e restaura qualquer quantidade de pontos de vida da reserva, ou gasta 5 pontos para curar uma doença ou neutralizar um veneno. Não afeta mortos-vivos nem constructos.",
+      "it": "Hai una riserva di potere curativo pari a cinque volte il tuo livello da paladino, che si rinnova dopo un riposo lungo. Con un'azione, tocchi una creatura e ripristini un numero qualsiasi di punti ferita dalla riserva, oppure spendi 5 punti per curare una malattia o neutralizzare un veleno. Non ha effetto su non morti e costrutti."
     },
     "level": 1,
     "tags": [],
@@ -507,13 +579,19 @@
     "label": {
       "en": "Fighting Style",
       "fr": "Style de combat",
-      "es": "Estilo de combate"
+      "es": "Estilo de combate",
+      "de": "Kampfstil",
+      "pt": "Estilo de Luta",
+      "it": "Stile di Combattimento"
     },
     "parentKey": "paladin",
     "description": {
       "en": "You adopt one fighting style as your specialty: Defense, Dueling, Great Weapon Fighting or Protection.",
       "fr": "Tu adoptes un style de combat comme spécialité : Défense, Duel, Combat avec une arme à deux mains ou Protection.",
-      "es": "Adoptas un estilo de combate como especialidad: Defensa, Combate con un arma, Combate con armas grandes o Protección."
+      "es": "Adoptas un estilo de combate como especialidad: Defensa, Combate con un arma, Combate con armas grandes o Protección.",
+      "de": "Du wählst einen Kampfstil als Spezialität: Verteidigung, Duellieren, Kampf mit Zweihandwaffen oder Schutz.",
+      "pt": "Você adota um estilo de luta como especialidade: Defesa, Duelismo, Combate com Armas Grandes ou Proteção.",
+      "it": "Adotti uno stile di combattimento come specialità: Difesa, Duellare, Combattere con Armi Possenti o Protezione."
     },
     "level": 2,
     "tags": [],
@@ -527,13 +605,19 @@
     "label": {
       "en": "Spellcasting",
       "fr": "Incantation",
-      "es": "Lanzamiento de conjuros"
+      "es": "Lanzamiento de conjuros",
+      "de": "Zauberwirken",
+      "pt": "Conjuração",
+      "it": "Incantesimi"
     },
     "parentKey": "paladin",
     "description": {
       "en": "You cast divine spells using Charisma (spell save DC = 8 + proficiency bonus + Charisma modifier; spell attack = proficiency bonus + Charisma modifier), with a holy symbol as focus. After a long rest, prepare a number of paladin spells equal to your Charisma modifier + half your paladin level (minimum 1), of a level for which you have slots.",
       "fr": "Tu lances des sorts divins grâce au Charisme (DD de sauvegarde = 8 + bonus de maîtrise + modificateur de Charisme ; attaque de sort = bonus de maîtrise + modificateur de Charisme), avec un symbole sacré comme focaliseur. Après un repos long, prépare un nombre de sorts de paladin égal à ton modificateur de Charisme + la moitié de ton niveau de paladin (minimum 1), d'un niveau pour lequel tu as des emplacements.",
-      "es": "Lanzas conjuros divinos con Carisma (CD de salvación = 8 + bonificador por competencia + modificador de Carisma; ataque de conjuro = bonificador por competencia + modificador de Carisma), con un símbolo sagrado como canalizador. Tras un descanso largo, prepara tantos conjuros de paladín como tu modificador de Carisma + la mitad de tu nivel de paladín (mínimo 1), de un nivel para el que tengas espacios."
+      "es": "Lanzas conjuros divinos con Carisma (CD de salvación = 8 + bonificador por competencia + modificador de Carisma; ataque de conjuro = bonificador por competencia + modificador de Carisma), con un símbolo sagrado como canalizador. Tras un descanso largo, prepara tantos conjuros de paladín como tu modificador de Carisma + la mitad de tu nivel de paladín (mínimo 1), de un nivel para el que tengas espacios.",
+      "de": "Du wirkst göttliche Zauber mit Charisma (Zauberrettungswurf-SG = 8 + Übungsbonus + Charismamodifikator; Zauberangriff = Übungsbonus + Charismamodifikator) und einem heiligen Symbol als Fokus. Bereite nach einer langen Rast so viele Paladinzauber vor, wie dein Charismamodifikator + die Hälfte deiner Paladinstufe beträgt (mindestens 1), und zwar eines Grades, für den du Plätze hast.",
+      "pt": "Você conjura magias divinas usando Carisma (CD de resistência = 8 + bônus de proficiência + modificador de Carisma; ataque mágico = bônus de proficiência + modificador de Carisma), com um símbolo sagrado como foco. Após um descanso longo, prepare um número de magias de paladino igual ao seu modificador de Carisma + metade do seu nível de paladino (mínimo 1), de um nível para o qual você tenha espaços.",
+      "it": "Lanci incantesimi divini usando il Carisma (CD del tiro salvezza = 8 + bonus di competenza + modificatore di Carisma; attacco con incantesimo = bonus di competenza + modificatore di Carisma), con un simbolo sacro come focus. Dopo un riposo lungo, prepara un numero di incantesimi da paladino pari al modificatore di Carisma + metà del tuo livello da paladino (minimo 1), di un livello per cui possiedi slot."
     },
     "level": 2,
     "tags": [],
@@ -547,13 +631,19 @@
     "label": {
       "en": "Divine Smite",
       "fr": "Châtiment divin",
-      "es": "Castigo divino"
+      "es": "Castigo divino",
+      "de": "Göttliches Niederstrecken",
+      "pt": "Golpe Divino",
+      "it": "Punizione Divina"
     },
     "parentKey": "paladin",
     "description": {
       "en": "When you hit a creature with a melee weapon attack, you can expend one spell slot to deal 2d8 extra radiant damage, plus 1d8 per slot level above 1st (maximum 5d8), plus 1d8 against undead or fiends.",
       "fr": "Lorsque tu touches une créature avec une attaque d'arme de corps à corps, tu peux dépenser un emplacement de sort pour infliger 2d8 dégâts radiants supplémentaires, plus 1d8 par niveau d'emplacement au-delà du 1er (maximum 5d8), plus 1d8 contre un mort-vivant ou un fiélon.",
-      "es": "Cuando impactas a una criatura con un ataque con arma cuerpo a cuerpo, puedes gastar un espacio de conjuro para infligir 2d8 de daño radiante adicional, más 1d8 por nivel de espacio por encima del 1 (máximo 5d8), más 1d8 contra muertos vivientes o infernales."
+      "es": "Cuando impactas a una criatura con un ataque con arma cuerpo a cuerpo, puedes gastar un espacio de conjuro para infligir 2d8 de daño radiante adicional, más 1d8 por nivel de espacio por encima del 1 (máximo 5d8), más 1d8 contra muertos vivientes o infernales.",
+      "de": "Wenn du eine Kreatur mit einem Nahkampfwaffenangriff triffst, kannst du einen Zauberplatz ausgeben, um 2W8 zusätzlichen gleißenden Schaden zu verursachen, plus 1W8 pro Grad über dem 1. (höchstens 5W8), plus 1W8 gegen Untote oder Unholde.",
+      "pt": "Quando você acerta uma criatura com um ataque de arma corpo a corpo, pode gastar um espaço de magia para causar 2d8 de dano radiante extra, mais 1d8 por nível do espaço acima do 1º (máximo 5d8), mais 1d8 contra mortos-vivos ou ínferos.",
+      "it": "Quando colpisci una creatura con un attacco con arma da mischia, puoi spendere uno slot incantesimo per infliggere 2d8 danni radiosi extra, più 1d8 per ogni livello dello slot oltre il 1° (massimo 5d8), più 1d8 contro non morti o immondi."
     },
     "level": 2,
     "tags": [],
@@ -567,13 +657,19 @@
     "label": {
       "en": "Divine Health",
       "fr": "Santé divine",
-      "es": "Salud divina"
+      "es": "Salud divina",
+      "de": "Göttliche Gesundheit",
+      "pt": "Saúde Divina",
+      "it": "Salute Divina"
     },
     "parentKey": "paladin",
     "description": {
       "en": "The divine magic flowing through you makes you immune to disease.",
       "fr": "La magie divine qui coule en toi te rend immunisé contre les maladies.",
-      "es": "La magia divina que fluye por ti te hace inmune a las enfermedades."
+      "es": "La magia divina que fluye por ti te hace inmune a las enfermedades.",
+      "de": "Die göttliche Magie, die dich durchströmt, macht dich immun gegen Krankheiten.",
+      "pt": "A magia divina que flui em você o torna imune a doenças.",
+      "it": "La magia divina che scorre in te ti rende immune alle malattie."
     },
     "level": 3,
     "tags": [],
@@ -587,13 +683,19 @@
     "label": {
       "en": "Extra Attack",
       "fr": "Attaque supplémentaire",
-      "es": "Ataque adicional"
+      "es": "Ataque adicional",
+      "de": "Zusätzlicher Angriff",
+      "pt": "Ataque Extra",
+      "it": "Attacco Extra"
     },
     "parentKey": "paladin",
     "description": {
       "en": "You can attack twice, instead of once, whenever you take the Attack action on your turn.",
       "fr": "Tu peux attaquer deux fois, au lieu d'une, lorsque tu fais l'action Attaquer pendant ton tour.",
-      "es": "Puedes atacar dos veces, en lugar de una, cuando realizas la acción de Atacar en tu turno."
+      "es": "Puedes atacar dos veces, en lugar de una, cuando realizas la acción de Atacar en tu turno.",
+      "de": "Du kannst zweimal statt einmal angreifen, wenn du in deinem Zug die Angriffsaktion ausführst.",
+      "pt": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a ação Atacar no seu turno.",
+      "it": "Puoi attaccare due volte, anziché una, ogni volta che effettui l'azione di Attacco nel tuo turno."
     },
     "level": 5,
     "tags": [],
@@ -607,13 +709,19 @@
     "label": {
       "en": "Aura of Protection",
       "fr": "Aura de protection",
-      "es": "Aura de protección"
+      "es": "Aura de protección",
+      "de": "Aura des Schutzes",
+      "pt": "Aura de Proteção",
+      "it": "Aura di Protezione"
     },
     "parentKey": "paladin",
     "description": {
       "en": "Whenever you or a friendly creature within 10 feet of you must make a saving throw, it gains a bonus equal to your Charisma modifier (minimum +1). You must be conscious. The range becomes 30 feet at 18th level.",
       "fr": "Lorsque toi ou une créature amie située à 3 m de toi devez faire un jet de sauvegarde, elle obtient un bonus égal à ton modificateur de Charisme (minimum +1). Tu dois être conscient. La portée passe à 9 m au niveau 18.",
-      "es": "Cuando tú o una criatura amistosa a 10 pies de ti debáis hacer una tirada de salvación, obtiene un bonificador igual a tu modificador de Carisma (mínimo +1). Debes estar consciente. El alcance pasa a 30 pies en el nivel 18."
+      "es": "Cuando tú o una criatura amistosa a 10 pies de ti debáis hacer una tirada de salvación, obtiene un bonificador igual a tu modificador de Carisma (mínimo +1). Debes estar consciente. El alcance pasa a 30 pies en el nivel 18.",
+      "de": "Wenn du oder eine befreundete Kreatur im Abstand von bis zu 3 m von dir einen Rettungswurf ausführen muss, erhält sie einen Bonus in Höhe deines Charismamodifikators (mindestens +1). Du musst bei Bewusstsein sein. Auf der 18. Stufe steigt die Reichweite auf 9 m.",
+      "pt": "Sempre que você ou uma criatura amigável a até 3 m de você precisar fazer um teste de resistência, ela recebe um bônus igual ao seu modificador de Carisma (mínimo +1). Você precisa estar consciente. O alcance passa a 9 m no 18º nível.",
+      "it": "Ogni volta che tu o una creatura amichevole entro 3 m da te dovete effettuare un tiro salvezza, si ottiene un bonus pari al tuo modificatore di Carisma (minimo +1). Devi essere cosciente. Il raggio diventa 9 m al 18° livello."
     },
     "level": 6,
     "tags": [],
@@ -627,13 +735,19 @@
     "label": {
       "en": "Aura of Courage",
       "fr": "Aura de courage",
-      "es": "Aura de valor"
+      "es": "Aura de valor",
+      "de": "Aura des Mutes",
+      "pt": "Aura de Coragem",
+      "it": "Aura di Coraggio"
     },
     "parentKey": "paladin",
     "description": {
       "en": "You and friendly creatures within 10 feet of you can't be frightened while you are conscious. The range becomes 30 feet at 18th level.",
       "fr": "Toi et les créatures amies situées à 3 m de toi ne pouvez pas être effrayés tant que tu es conscient. La portée passe à 9 m au niveau 18.",
-      "es": "Tú y las criaturas amistosas a 10 pies de ti no podéis ser asustados mientras estés consciente. El alcance pasa a 30 pies en el nivel 18."
+      "es": "Tú y las criaturas amistosas a 10 pies de ti no podéis ser asustados mientras estés consciente. El alcance pasa a 30 pies en el nivel 18.",
+      "de": "Du und befreundete Kreaturen im Abstand von bis zu 3 m von dir können nicht verängstigt werden, solange du bei Bewusstsein bist. Auf der 18. Stufe steigt die Reichweite auf 9 m.",
+      "pt": "Você e as criaturas amigáveis a até 3 m de você não podem ser amedrontados enquanto você estiver consciente. O alcance passa a 9 m no 18º nível.",
+      "it": "Tu e le creature amichevoli entro 3 m da te non potete essere spaventati finché sei cosciente. Il raggio diventa 9 m al 18° livello."
     },
     "level": 10,
     "tags": [],
@@ -647,13 +761,19 @@
     "label": {
       "en": "Improved Divine Smite",
       "fr": "Châtiment divin amélioré",
-      "es": "Castigo divino mejorado"
+      "es": "Castigo divino mejorado",
+      "de": "Verbessertes göttliches Niederstrecken",
+      "pt": "Golpe Divino Aprimorado",
+      "it": "Punizione Divina Migliorata"
     },
     "parentKey": "paladin",
     "description": {
       "en": "Whenever you hit a creature with a melee weapon, it takes an extra 1d8 radiant damage. This adds to the damage of Divine Smite.",
       "fr": "Chaque fois que tu touches une créature avec une arme de corps à corps, elle subit 1d8 dégâts radiants supplémentaires. Ces dégâts s'ajoutent à ceux du Châtiment divin.",
-      "es": "Siempre que impactes a una criatura con un arma cuerpo a cuerpo, recibe 1d8 de daño radiante adicional. Se suma al daño del Castigo divino."
+      "es": "Siempre que impactes a una criatura con un arma cuerpo a cuerpo, recibe 1d8 de daño radiante adicional. Se suma al daño del Castigo divino.",
+      "de": "Wenn du eine Kreatur mit einer Nahkampfwaffe triffst, erleidet sie zusätzlich 1W8 gleißenden Schaden. Er kommt zum Schaden von Göttliches Niederstrecken hinzu.",
+      "pt": "Sempre que você acerta uma criatura com uma arma corpo a corpo, ela sofre 1d8 de dano radiante extra. Ele se soma ao dano do Golpe Divino.",
+      "it": "Ogni volta che colpisci una creatura con un'arma da mischia, questa subisce 1d8 danni radiosi extra. Si sommano ai danni di Punizione Divina."
     },
     "level": 11,
     "tags": [],
@@ -667,13 +787,19 @@
     "label": {
       "en": "Cleansing Touch",
       "fr": "Contact purifiant",
-      "es": "Toque purificador"
+      "es": "Toque purificador",
+      "de": "Reinigende Berührung",
+      "pt": "Toque Purificador",
+      "it": "Tocco Purificatore"
     },
     "parentKey": "paladin",
     "description": {
       "en": "You can use your action to end one spell on yourself or on one willing creature that you touch. You can use it a number of times equal to your Charisma modifier (minimum 1), regaining all uses after a long rest.",
       "fr": "Tu peux utiliser ton action pour mettre fin à un sort affectant toi-même ou une créature consentante que tu touches. Tu peux l'utiliser un nombre de fois égal à ton modificateur de Charisme (minimum 1) et récupères toutes les utilisations après un repos long.",
-      "es": "Puedes usar tu acción para poner fin a un conjuro sobre ti o sobre una criatura voluntaria que toques. Puedes usarlo tantas veces como tu modificador de Carisma (mínimo 1) y recuperas todos los usos tras un descanso largo."
+      "es": "Puedes usar tu acción para poner fin a un conjuro sobre ti o sobre una criatura voluntaria que toques. Puedes usarlo tantas veces como tu modificador de Carisma (mínimo 1) y recuperas todos los usos tras un descanso largo.",
+      "de": "Du kannst deine Aktion verwenden, um einen Zauber auf dir oder auf einer bereitwilligen Kreatur zu beenden, die du berührst. Du kannst dies so oft tun, wie dein Charismamodifikator beträgt (mindestens 1); nach einer langen Rast erhältst du alle Nutzungen zurück.",
+      "pt": "Você pode usar sua ação para encerrar uma magia em você ou em uma criatura voluntária que você toque. Pode usar isso um número de vezes igual ao seu modificador de Carisma (mínimo 1), recuperando todos os usos após um descanso longo.",
+      "it": "Puoi usare la tua azione per porre fine a un incantesimo su di te o su una creatura consenziente che tocchi. Puoi farlo un numero di volte pari al tuo modificatore di Carisma (minimo 1) e recuperi tutti gli utilizzi dopo un riposo lungo."
     },
     "level": 14,
     "tags": [],
@@ -701,24 +827,36 @@
     "label": {
       "en": "Ranger",
       "fr": "Rôdeur",
-      "es": "Explorador"
+      "es": "Explorador",
+      "de": "Waldläufer",
+      "pt": "Patrulheiro",
+      "it": "Ranger"
     },
     "description": {
       "en": "A warrior of the wilderness who tracks, hunts and protects, with a touch of nature magic.",
       "fr": "Un combattant des terres sauvages qui piste, chasse et protège, avec une touche de magie de la nature.",
-      "es": "Un guerrero de las tierras salvajes que rastrea, caza y protege, con un toque de magia natural."
+      "es": "Un guerrero de las tierras salvajes que rastrea, caza y protege, con un toque de magia natural.",
+      "de": "Ein Krieger der Wildnis, der Spuren liest, jagt und beschützt und ein wenig Naturmagie beherrscht.",
+      "pt": "Um guerreiro das terras selvagens que rastreia, caça e protege, com um toque de magia da natureza.",
+      "it": "Un guerriero delle terre selvagge che segue tracce, caccia e protegge, con un tocco di magia della natura."
     },
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
         "en": "13 Dexterity and 13 Wisdom advised to multiclass",
         "fr": "13 en Dextérité et en Sagesse conseillés pour multiclasser",
-        "es": "13 de Destreza y de Sabiduría recomendados para multiclasear"
+        "es": "13 de Destreza y de Sabiduría recomendados para multiclasear",
+        "de": "Geschicklichkeit 13 und Weisheit 13 für mehrere Klassen empfohlen",
+        "pt": "13 de Destreza e 13 de Sabedoria recomendados para multiclasse",
+        "it": "13 in Destrezza e 13 in Saggezza consigliati per il multiclasse"
       },
       "recommendedAbilities": {
         "en": "Recommended abilities: Dexterity and Wisdom",
         "fr": "Caractéristiques conseillées : Dextérité et Sagesse",
-        "es": "Características recomendadas: Destreza y Sabiduría"
+        "es": "Características recomendadas: Destreza y Sabiduría",
+        "de": "Empfohlene Attribute: Geschicklichkeit und Weisheit",
+        "pt": "Atributos recomendados: Destreza e Sabedoria",
+        "it": "Caratteristiche consigliate: Destrezza e Saggezza"
       },
       "sheetName": "Ranger",
       "hitDie": 10,
@@ -937,12 +1075,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -981,12 +1125,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -1025,12 +1175,18 @@
         "label": {
           "en": "Subclass",
           "fr": "Sous-classe",
-          "es": "Subclase"
+          "es": "Subclase",
+          "de": "Unterklasse",
+          "pt": "Subclasse",
+          "it": "Sottoclasse"
         },
         "description": {
           "en": "Your specialization: it gives you new features at certain levels.",
           "fr": "Ta spécialisation : elle te donne de nouvelles aptitudes à certains niveaux.",
-          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles."
+          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles.",
+          "de": "Deine Spezialisierung: Sie verleiht dir auf bestimmten Stufen neue Merkmale.",
+          "pt": "Sua especialização: ela concede novas características em certos níveis.",
+          "it": "La tua specializzazione: ti conferisce nuovi privilegi a determinati livelli."
         },
         "from": {
           "type": "subclass",
@@ -1045,12 +1201,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1064,12 +1226,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1083,12 +1251,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1102,12 +1276,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1121,12 +1301,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1140,12 +1326,18 @@
         "label": {
           "en": "Favored enemy",
           "fr": "Ennemi juré",
-          "es": "Enemigo predilecto"
+          "es": "Enemigo predilecto",
+          "de": "Erzfeind",
+          "pt": "Inimigo favorito",
+          "it": "Nemico prescelto"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "favored-enemy"
@@ -1166,12 +1358,18 @@
         "label": {
           "en": "Favored enemy",
           "fr": "Ennemi juré",
-          "es": "Enemigo predilecto"
+          "es": "Enemigo predilecto",
+          "de": "Erzfeind",
+          "pt": "Inimigo favorito",
+          "it": "Nemico prescelto"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "favored-enemy"
@@ -1192,12 +1390,18 @@
         "label": {
           "en": "Favored enemy",
           "fr": "Ennemi juré",
-          "es": "Enemigo predilecto"
+          "es": "Enemigo predilecto",
+          "de": "Erzfeind",
+          "pt": "Inimigo favorito",
+          "it": "Nemico prescelto"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "favored-enemy"
@@ -1218,12 +1422,18 @@
         "label": {
           "en": "Favored terrain",
           "fr": "Environnement de prédilection",
-          "es": "Terreno predilecto"
+          "es": "Terreno predilecto",
+          "de": "Bevorzugtes Gelände",
+          "pt": "Terreno favorito",
+          "it": "Terreno prescelto"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "favored-terrain"
@@ -1244,12 +1454,18 @@
         "label": {
           "en": "Favored terrain",
           "fr": "Environnement de prédilection",
-          "es": "Terreno predilecto"
+          "es": "Terreno predilecto",
+          "de": "Bevorzugtes Gelände",
+          "pt": "Terreno favorito",
+          "it": "Terreno prescelto"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "favored-terrain"
@@ -1270,12 +1486,18 @@
         "label": {
           "en": "Favored terrain",
           "fr": "Environnement de prédilection",
-          "es": "Terreno predilecto"
+          "es": "Terreno predilecto",
+          "de": "Bevorzugtes Gelände",
+          "pt": "Terreno favorito",
+          "it": "Terreno prescelto"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "favored-terrain"
@@ -1296,12 +1518,18 @@
         "label": {
           "en": "Languages",
           "fr": "Langues",
-          "es": "Idiomas"
+          "es": "Idiomas",
+          "de": "Sprachen",
+          "pt": "Idiomas",
+          "it": "Linguaggi"
         },
         "description": {
           "en": "You can speak, read and write these languages.",
           "fr": "Tu sais parler, lire et écrire ces langues.",
-          "es": "Puedes hablar, leer y escribir estos idiomas."
+          "es": "Puedes hablar, leer y escribir estos idiomas.",
+          "de": "Du kannst diese Sprachen sprechen, lesen und schreiben.",
+          "pt": "Você sabe falar, ler e escrever estes idiomas.",
+          "it": "Sai parlare, leggere e scrivere questi linguaggi."
         },
         "from": {
           "type": "language"
@@ -1322,12 +1550,18 @@
         "label": {
           "en": "Fighting style",
           "fr": "Style de combat",
-          "es": "Estilo de combate"
+          "es": "Estilo de combate",
+          "de": "Kampfstil",
+          "pt": "Estilo de luta",
+          "it": "Stile di combattimento"
         },
         "description": {
           "en": "A combat specialty that improves one way of fighting.",
           "fr": "Une spécialité de combat qui améliore une façon de te battre.",
-          "es": "Una especialidad de combate que mejora una forma de luchar."
+          "es": "Una especialidad de combate que mejora una forma de luchar.",
+          "de": "Eine Kampfspezialität, die eine Kampfweise verbessert.",
+          "pt": "Uma especialidade de combate que aprimora uma forma de lutar.",
+          "it": "Una specialità di combattimento che migliora un modo di lottare."
         },
         "from": {
           "type": "fighting-style",
@@ -1356,13 +1590,19 @@
     "label": {
       "en": "Favored Enemy",
       "fr": "Ennemi juré",
-      "es": "Enemigo predilecto"
+      "es": "Enemigo predilecto",
+      "de": "Erzfeind",
+      "pt": "Inimigo Favorito",
+      "it": "Nemico Prescelto"
     },
     "parentKey": "ranger",
     "description": {
       "en": "Choose a type of favored enemy (or two races of humanoid). You have advantage on Wisdom (Survival) checks to track them and on Intelligence checks to recall information about them, and you learn one language they speak. You choose one more favored enemy at 6th and 14th level.",
       "fr": "Choisis un type d'ennemi juré (ou deux races d'humanoïdes). Tu as l'avantage aux tests de Sagesse (Survie) pour les pister et aux tests d'Intelligence pour te souvenir d'informations à leur sujet, et tu apprends une langue qu'ils parlent. Tu choisis un ennemi juré supplémentaire aux niveaux 6 et 14.",
-      "es": "Elige un tipo de enemigo predilecto (o dos razas de humanoides). Tienes ventaja en las pruebas de Sabiduría (Supervivencia) para rastrearlos y en las de Inteligencia para recordar información sobre ellos, y aprendes un idioma que hablen. Eliges otro enemigo predilecto en los niveles 6 y 14."
+      "es": "Elige un tipo de enemigo predilecto (o dos razas de humanoides). Tienes ventaja en las pruebas de Sabiduría (Supervivencia) para rastrearlos y en las de Inteligencia para recordar información sobre ellos, y aprendes un idioma que hablen. Eliges otro enemigo predilecto en los niveles 6 y 14.",
+      "de": "Wähle eine Art von Erzfeind (oder zwei Völker von Humanoiden). Du hast Vorteil bei Weisheitswürfen (Überlebenskunst), um sie aufzuspüren, und bei Intelligenzwürfen, um dich an Informationen über sie zu erinnern, und lernst eine ihrer Sprachen. Auf der 6. und 14. Stufe wählst du je einen weiteren Erzfeind.",
+      "pt": "Escolha um tipo de inimigo favorito (ou duas raças de humanoides). Você tem vantagem em testes de Sabedoria (Sobrevivência) para rastreá-los e em testes de Inteligência para lembrar informações sobre eles, e aprende um idioma falado por eles. Você escolhe mais um inimigo favorito no 6º e no 14º nível.",
+      "it": "Scegli un tipo di nemico prescelto (o due razze di umanoidi). Hai vantaggio alle prove di Saggezza (Sopravvivenza) per seguirne le tracce e alle prove di Intelligenza per ricordare informazioni su di loro, e impari un linguaggio che parlano. Scegli un altro nemico prescelto al 6° e al 14° livello."
     },
     "level": 1,
     "tags": [],
@@ -1376,13 +1616,19 @@
     "label": {
       "en": "Natural Explorer",
       "fr": "Explorateur-né",
-      "es": "Explorador nato"
+      "es": "Explorador nato",
+      "de": "Naturforscher",
+      "pt": "Explorador Natural",
+      "it": "Esploratore Nato"
     },
     "parentKey": "ranger",
     "description": {
       "en": "Choose a favored terrain. In it, your proficiency bonus is doubled for Intelligence and Wisdom checks related to it when you use a proficient skill; difficult terrain doesn't slow your group's travel; you can't become lost except by magic; you remain alert while doing other activities; you can move stealthily at a normal pace alone; you find twice as much food while foraging; and while tracking you learn the creatures' number, size and how long ago they passed. You choose another terrain at 6th and 10th level.",
       "fr": "Choisis un terrain de prédilection. Dans ce terrain, ton bonus de maîtrise est doublé pour les tests d'Intelligence et de Sagesse qui s'y rapportent avec une compétence maîtrisée ; le terrain difficile ne ralentit pas le voyage de ton groupe ; tu ne peux pas te perdre, sauf par magie ; tu restes vigilant pendant d'autres activités ; tu peux te déplacer discrètement à allure normale si tu es seul ; tu trouves deux fois plus de nourriture en cherchant ; et en pistant, tu apprends le nombre et la taille des créatures et depuis quand elles sont passées. Tu choisis un autre terrain aux niveaux 6 et 10.",
-      "es": "Elige un terreno predilecto. En él, tu bonificador por competencia se duplica en las pruebas de Inteligencia y Sabiduría relacionadas en las que uses una habilidad con competencia; el terreno difícil no ralentiza el viaje de tu grupo; no puedes perderte salvo por magia; sigues alerta mientras haces otras actividades; puedes moverte sigilosamente a ritmo normal si vas solo; encuentras el doble de comida al forrajear; y al rastrear sabes el número y tamaño de las criaturas y cuánto hace que pasaron. Eliges otro terreno en los niveles 6 y 10."
+      "es": "Elige un terreno predilecto. En él, tu bonificador por competencia se duplica en las pruebas de Inteligencia y Sabiduría relacionadas en las que uses una habilidad con competencia; el terreno difícil no ralentiza el viaje de tu grupo; no puedes perderte salvo por magia; sigues alerta mientras haces otras actividades; puedes moverte sigilosamente a ritmo normal si vas solo; encuentras el doble de comida al forrajear; y al rastrear sabes el número y tamaño de las criaturas y cuánto hace que pasaron. Eliges otro terreno en los niveles 6 y 10.",
+      "de": "Wähle ein bevorzugtes Gelände. Dort wird dein Übungsbonus bei darauf bezogenen Intelligenz- und Weisheitswürfen mit geübten Fertigkeiten verdoppelt; schwieriges Gelände verlangsamt deine Gruppe nicht; ihr könnt euch nur durch Magie verirren; du bleibst auch bei anderen Tätigkeiten wachsam; allein kannst du dich in normalem Tempo heimlich bewegen; du findest doppelt so viel Nahrung; und beim Spurenlesen erfährst du Anzahl und Größe der Kreaturen und wie lange sie schon vorbei sind. Auf der 6. und 10. Stufe wählst du ein weiteres Gelände.",
+      "pt": "Escolha um terreno favorito. Nele, seu bônus de proficiência é dobrado em testes de Inteligência e Sabedoria relacionados a ele quando usa uma perícia com proficiência; terreno difícil não atrasa a viagem do grupo; você não se perde, exceto por magia; permanece alerta mesmo fazendo outras atividades; pode se mover furtivamente em ritmo normal se estiver sozinho; encontra o dobro de comida ao forragear; e, ao rastrear, descobre o número, o tamanho e há quanto tempo as criaturas passaram. Você escolhe outro terreno no 6º e no 10º nível.",
+      "it": "Scegli un terreno prescelto. In esso, il bonus di competenza è raddoppiato per le prove di Intelligenza e Saggezza relative a esso quando usi un'abilità in cui hai competenza; il terreno difficile non rallenta il viaggio del gruppo; non puoi perderti se non per magia; resti vigile anche mentre fai altro; da solo puoi muoverti furtivamente a passo normale; trovi il doppio del cibo quando foraggi; e seguendo le tracce scopri numero, taglia e da quanto tempo sono passate le creature. Scegli un altro terreno al 6° e al 10° livello."
     },
     "level": 1,
     "tags": [],
@@ -1396,13 +1642,19 @@
     "label": {
       "en": "Fighting Style",
       "fr": "Style de combat",
-      "es": "Estilo de combate"
+      "es": "Estilo de combate",
+      "de": "Kampfstil",
+      "pt": "Estilo de Luta",
+      "it": "Stile di Combattimento"
     },
     "parentKey": "ranger",
     "description": {
       "en": "You adopt one fighting style as your specialty: Archery, Defense, Dueling or Two-Weapon Fighting.",
       "fr": "Tu adoptes un style de combat comme spécialité : Archerie, Défense, Duel ou Combat à deux armes.",
-      "es": "Adoptas un estilo de combate como especialidad: Combate con armas a distancia, Defensa, Combate con un arma o Combate con dos armas."
+      "es": "Adoptas un estilo de combate como especialidad: Combate con armas a distancia, Defensa, Combate con un arma o Combate con dos armas.",
+      "de": "Du wählst einen Kampfstil als Spezialität: Bogenschießen, Verteidigung, Duellieren oder Kampf mit zwei Waffen.",
+      "pt": "Você adota um estilo de luta como especialidade: Arquearia, Defesa, Duelismo ou Combate com Duas Armas.",
+      "it": "Adotti uno stile di combattimento come specialità: Tiro, Difesa, Duellare o Combattere con Due Armi."
     },
     "level": 2,
     "tags": [],
@@ -1416,13 +1668,19 @@
     "label": {
       "en": "Spellcasting",
       "fr": "Incantation",
-      "es": "Lanzamiento de conjuros"
+      "es": "Lanzamiento de conjuros",
+      "de": "Zauberwirken",
+      "pt": "Conjuração",
+      "it": "Incantesimi"
     },
     "parentKey": "ranger",
     "description": {
       "en": "You cast spells using Wisdom (spell save DC = 8 + proficiency bonus + Wisdom modifier; spell attack = proficiency bonus + Wisdom modifier). You know two 1st-level ranger spells and learn more as you gain levels; each time you gain a level, you can replace one spell you know with another ranger spell of a level you can cast.",
       "fr": "Tu lances des sorts grâce à la Sagesse (DD de sauvegarde = 8 + bonus de maîtrise + modificateur de Sagesse ; attaque de sort = bonus de maîtrise + modificateur de Sagesse). Tu connais deux sorts de rôdeur de niveau 1 et en apprends d'autres en gagnant des niveaux ; à chaque niveau, tu peux remplacer un sort connu par un autre sort de rôdeur d'un niveau que tu peux lancer.",
-      "es": "Lanzas conjuros con Sabiduría (CD de salvación = 8 + bonificador por competencia + modificador de Sabiduría; ataque de conjuro = bonificador por competencia + modificador de Sabiduría). Conoces dos conjuros de explorador de nivel 1 y aprendes más al subir de nivel; cada vez que subes de nivel puedes sustituir un conjuro conocido por otro de explorador de un nivel que puedas lanzar."
+      "es": "Lanzas conjuros con Sabiduría (CD de salvación = 8 + bonificador por competencia + modificador de Sabiduría; ataque de conjuro = bonificador por competencia + modificador de Sabiduría). Conoces dos conjuros de explorador de nivel 1 y aprendes más al subir de nivel; cada vez que subes de nivel puedes sustituir un conjuro conocido por otro de explorador de un nivel que puedas lanzar.",
+      "de": "Du wirkst Zauber mit Weisheit (Zauberrettungswurf-SG = 8 + Übungsbonus + Weisheitsmodifikator; Zauberangriff = Übungsbonus + Weisheitsmodifikator). Du kennst zwei Waldläuferzauber des 1. Grades und lernst beim Aufsteigen weitere; bei jedem Stufenaufstieg kannst du einen bekannten Zauber durch einen anderen Waldläuferzauber eines Grades ersetzen, den du wirken kannst.",
+      "pt": "Você conjura magias usando Sabedoria (CD de resistência = 8 + bônus de proficiência + modificador de Sabedoria; ataque mágico = bônus de proficiência + modificador de Sabedoria). Você conhece duas magias de patrulheiro de 1º nível e aprende mais ao ganhar níveis; a cada nível ganho, pode substituir uma magia conhecida por outra magia de patrulheiro de um nível que possa conjurar.",
+      "it": "Lanci incantesimi usando la Saggezza (CD del tiro salvezza = 8 + bonus di competenza + modificatore di Saggezza; attacco con incantesimo = bonus di competenza + modificatore di Saggezza). Conosci due incantesimi da ranger di 1° livello e ne impari altri salendo di livello; a ogni livello ottenuto puoi sostituire un incantesimo conosciuto con un altro da ranger di un livello che puoi lanciare."
     },
     "level": 2,
     "tags": [],
@@ -1436,13 +1694,19 @@
     "label": {
       "en": "Primeval Awareness",
       "fr": "Conscience primitive",
-      "es": "Consciencia primigenia"
+      "es": "Consciencia primigenia",
+      "de": "Urtümliches Bewusstsein",
+      "pt": "Percepção Primitiva",
+      "it": "Consapevolezza Primordiale"
     },
     "parentKey": "ranger",
     "description": {
       "en": "You can use your action and expend one ranger spell slot to sense, for 1 minute per slot level, whether aberrations, celestials, dragons, elementals, fey, fiends or undead are present within 1 mile (6 miles in your favored terrain). You learn their types but not their number or location.",
       "fr": "Tu peux utiliser ton action et dépenser un emplacement de sort de rôdeur pour sentir, pendant 1 minute par niveau d'emplacement, la présence d'aberrations, de célestes, de dragons, d'élémentaires, de fées, de fiélons ou de morts-vivants dans un rayon de 1,5 km (9 km dans ton terrain de prédilection). Tu apprends leur type mais ni leur nombre ni leur position.",
-      "es": "Puedes usar tu acción y gastar un espacio de conjuro de explorador para percibir, durante 1 minuto por nivel del espacio, si hay aberraciones, celestiales, dragones, elementales, feéricos, infernales o muertos vivientes a 1 milla (6 millas en tu terreno predilecto). Sabes sus tipos, pero no su número ni posición."
+      "es": "Puedes usar tu acción y gastar un espacio de conjuro de explorador para percibir, durante 1 minuto por nivel del espacio, si hay aberraciones, celestiales, dragones, elementales, feéricos, infernales o muertos vivientes a 1 milla (6 millas en tu terreno predilecto). Sabes sus tipos, pero no su número ni posición.",
+      "de": "Du kannst deine Aktion verwenden und einen Waldläufer-Zauberplatz ausgeben, um 1 Minute pro Grad des Platzes zu spüren, ob sich im Umkreis von 1,5 km (9 km in deinem bevorzugten Gelände) Aberrationen, Celestische, Drachen, Elementare, Feenwesen, Unholde oder Untote befinden. Du erfährst ihre Art, aber weder Anzahl noch Aufenthaltsort.",
+      "pt": "Você pode usar sua ação e gastar um espaço de magia de patrulheiro para sentir, por 1 minuto por nível do espaço, se há aberrações, celestiais, dragões, elementais, fadas, ínferos ou mortos-vivos a até 1,5 km (9 km no seu terreno favorito). Você descobre os tipos, mas não o número nem a localização.",
+      "it": "Puoi usare la tua azione e spendere uno slot incantesimo da ranger per percepire, per 1 minuto per livello dello slot, se entro 1,5 km (9 km nel tuo terreno prescelto) sono presenti aberrazioni, celestiali, draghi, elementali, folletti, immondi o non morti. Ne scopri il tipo, ma non il numero né la posizione."
     },
     "level": 3,
     "tags": [],
@@ -1456,13 +1720,19 @@
     "label": {
       "en": "Extra Attack",
       "fr": "Attaque supplémentaire",
-      "es": "Ataque adicional"
+      "es": "Ataque adicional",
+      "de": "Zusätzlicher Angriff",
+      "pt": "Ataque Extra",
+      "it": "Attacco Extra"
     },
     "parentKey": "ranger",
     "description": {
       "en": "You can attack twice, instead of once, whenever you take the Attack action on your turn.",
       "fr": "Tu peux attaquer deux fois, au lieu d'une, lorsque tu fais l'action Attaquer pendant ton tour.",
-      "es": "Puedes atacar dos veces, en lugar de una, cuando realizas la acción de Atacar en tu turno."
+      "es": "Puedes atacar dos veces, en lugar de una, cuando realizas la acción de Atacar en tu turno.",
+      "de": "Du kannst zweimal statt einmal angreifen, wenn du in deinem Zug die Angriffsaktion ausführst.",
+      "pt": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a ação Atacar no seu turno.",
+      "it": "Puoi attaccare due volte, anziché una, ogni volta che effettui l'azione di Attacco nel tuo turno."
     },
     "level": 5,
     "tags": [],
@@ -1476,13 +1746,19 @@
     "label": {
       "en": "Land's Stride",
       "fr": "Foulée tellurique",
-      "es": "Zancada terrestre"
+      "es": "Zancada terrestre",
+      "de": "Gang des Landes",
+      "pt": "Passo da Terra",
+      "it": "Andatura sul Territorio"
     },
     "parentKey": "ranger",
     "description": {
       "en": "Moving through nonmagical difficult terrain costs you no extra movement, and you can pass through nonmagical plants without being slowed or taking damage from thorns. You have advantage on saving throws against magically created or manipulated plants that impede movement.",
       "fr": "Te déplacer en terrain difficile non magique ne te coûte pas de mouvement supplémentaire, et tu traverses les plantes non magiques sans être ralenti ni blessé par les épines. Tu as l'avantage aux jets de sauvegarde contre les plantes créées ou manipulées par magie pour entraver les déplacements.",
-      "es": "Moverte por terreno difícil no mágico no te cuesta movimiento adicional, y atraviesas plantas no mágicas sin ser ralentizado ni herido por espinas. Tienes ventaja en las tiradas de salvación contra plantas creadas o manipuladas mágicamente para impedir el movimiento."
+      "es": "Moverte por terreno difícil no mágico no te cuesta movimiento adicional, y atraviesas plantas no mágicas sin ser ralentizado ni herido por espinas. Tienes ventaja en las tiradas de salvación contra plantas creadas o manipuladas mágicamente para impedir el movimiento.",
+      "de": "Nichtmagisches schwieriges Gelände kostet dich keine zusätzliche Bewegung, und du kannst dich durch nichtmagische Pflanzen bewegen, ohne langsamer zu werden oder Schaden durch Dornen zu erleiden. Du hast Vorteil bei Rettungswürfen gegen magisch erschaffene oder beeinflusste Pflanzen, die die Bewegung behindern.",
+      "pt": "Mover-se por terreno difícil não mágico não custa movimento extra, e você pode atravessar plantas não mágicas sem ser retardado nem sofrer dano de espinhos. Você tem vantagem em testes de resistência contra plantas criadas ou manipuladas por magia que impeçam o movimento.",
+      "it": "Muoverti in terreno difficile non magico non ti costa movimento extra e puoi attraversare piante non magiche senza essere rallentato né subire danni dalle spine. Hai vantaggio ai tiri salvezza contro piante create o manipolate magicamente che ostacolano il movimento."
     },
     "level": 8,
     "tags": [],
@@ -1496,13 +1772,19 @@
     "label": {
       "en": "Hide in Plain Sight",
       "fr": "Camouflage",
-      "es": "Ocultarse a plena vista"
+      "es": "Ocultarse a plena vista",
+      "de": "Tarnung in der Natur",
+      "pt": "Camuflagem Natural",
+      "it": "Nascondersi in Piena Vista"
     },
     "parentKey": "ranger",
     "description": {
       "en": "You can spend 1 minute creating camouflage with natural materials. While you stay still against a solid surface, you gain a +10 bonus to Dexterity (Stealth) checks until you move or take an action or reaction.",
       "fr": "Tu peux passer 1 minute à te camoufler avec des matériaux naturels. Tant que tu restes immobile contre une surface solide, tu obtiens un bonus de +10 aux tests de Dextérité (Discrétion) jusqu'à ce que tu bouges ou fasses une action ou une réaction.",
-      "es": "Puedes pasar 1 minuto camuflándote con materiales naturales. Mientras permanezcas inmóvil contra una superficie sólida, obtienes un +10 a las pruebas de Destreza (Sigilo) hasta que te muevas o realices una acción o reacción."
+      "es": "Puedes pasar 1 minuto camuflándote con materiales naturales. Mientras permanezcas inmóvil contra una superficie sólida, obtienes un +10 a las pruebas de Destreza (Sigilo) hasta que te muevas o realices una acción o reacción.",
+      "de": "Du kannst dich 1 Minute lang mit natürlichen Materialien tarnen. Solange du reglos an einer festen Oberfläche verharrst, erhältst du einen Bonus von +10 auf Geschicklichkeitswürfe (Heimlichkeit), bis du dich bewegst oder eine Aktion oder Reaktion ausführst.",
+      "pt": "Você pode gastar 1 minuto criando uma camuflagem com materiais naturais. Enquanto permanecer imóvel contra uma superfície sólida, recebe +10 em testes de Destreza (Furtividade) até se mover ou realizar uma ação ou reação.",
+      "it": "Puoi dedicare 1 minuto a mimetizzarti con materiali naturali. Finché resti immobile contro una superficie solida, ottieni un bonus di +10 alle prove di Destrezza (Furtività), finché non ti muovi o effettui un'azione o una reazione."
     },
     "level": 10,
     "tags": [],
@@ -1516,13 +1798,19 @@
     "label": {
       "en": "Vanish",
       "fr": "Disparition",
-      "es": "Desvanecerse"
+      "es": "Desvanecerse",
+      "de": "Verschwinden",
+      "pt": "Desaparecer",
+      "it": "Svanire"
     },
     "parentKey": "ranger",
     "description": {
       "en": "You can use the Hide action as a bonus action on your turn. Also, you can't be tracked by nonmagical means unless you choose to leave a trail.",
       "fr": "Tu peux te cacher par une action bonus pendant ton tour. De plus, tu ne peux pas être pisté par des moyens non magiques, sauf si tu choisis de laisser une piste.",
-      "es": "Puedes usar la acción de Esconderte como acción adicional en tu turno. Además, no puedes ser rastreado por medios no mágicos salvo que decidas dejar rastro."
+      "es": "Puedes usar la acción de Esconderte como acción adicional en tu turno. Además, no puedes ser rastreado por medios no mágicos salvo que decidas dejar rastro.",
+      "de": "Du kannst die Aktion Verstecken in deinem Zug als Bonusaktion ausführen. Außerdem kann man deine Spur nur mit magischen Mitteln verfolgen, es sei denn, du hinterlässt absichtlich eine.",
+      "pt": "Você pode usar a ação Esconder como ação bônus no seu turno. Além disso, não pode ser rastreado por meios não mágicos, a menos que decida deixar um rastro.",
+      "it": "Puoi usare l'azione Nascondersi come azione bonus nel tuo turno. Inoltre, non puoi essere seguito con mezzi non magici, a meno che tu non scelga di lasciare tracce."
     },
     "level": 14,
     "tags": [],
@@ -1536,13 +1824,19 @@
     "label": {
       "en": "Feral Senses",
       "fr": "Sens sauvages",
-      "es": "Sentidos salvajes"
+      "es": "Sentidos salvajes",
+      "de": "Wilde Sinne",
+      "pt": "Sentidos Selvagens",
+      "it": "Sensi Ferini"
     },
     "parentKey": "ranger",
     "description": {
       "en": "Attacking a creature you can't see doesn't impose disadvantage on your attack rolls against it. You are aware of the location of any invisible creature within 30 feet of you that isn't hidden from you, as long as you aren't blinded or deafened.",
       "fr": "Attaquer une créature que tu ne vois pas ne t'impose pas le désavantage. Tu connais la position de toute créature invisible à 9 m de toi qui ne se cache pas de toi, tant que tu n'es ni aveuglé ni assourdi.",
-      "es": "Atacar a una criatura que no puedes ver no te impone desventaja. Conoces la posición de cualquier criatura invisible a 30 pies de ti que no se esté escondiendo de ti, siempre que no estés cegado ni ensordecido."
+      "es": "Atacar a una criatura que no puedes ver no te impone desventaja. Conoces la posición de cualquier criatura invisible a 30 pies de ti que no se esté escondiendo de ti, siempre que no estés cegado ni ensordecido.",
+      "de": "Wenn du eine Kreatur angreifst, die du nicht siehst, hast du deswegen keinen Nachteil bei Angriffswürfen gegen sie. Du kennst den Aufenthaltsort jeder unsichtbaren Kreatur im Abstand von bis zu 9 m, die sich nicht vor dir versteckt, solange du nicht blind oder taub bist.",
+      "pt": "Atacar uma criatura que você não vê não impõe desvantagem nas suas jogadas de ataque contra ela. Você sabe a localização de qualquer criatura invisível a até 9 m que não esteja escondida de você, desde que não esteja cego nem surdo.",
+      "it": "Attaccare una creatura che non vedi non impone svantaggio ai tuoi tiri per colpire contro di essa. Conosci la posizione di ogni creatura invisibile entro 9 m che non sia nascosta da te, purché tu non sia accecato o assordato."
     },
     "level": 18,
     "tags": [],
@@ -1556,13 +1850,19 @@
     "label": {
       "en": "Foe Slayer",
       "fr": "Tueur implacable",
-      "es": "Asesino de enemigos"
+      "es": "Asesino de enemigos",
+      "de": "Feindestöter",
+      "pt": "Matador de Inimigos",
+      "it": "Sterminatore di Nemici"
     },
     "parentKey": "ranger",
     "description": {
       "en": "Once on each of your turns, you can add your Wisdom modifier to the attack roll or the damage roll of an attack you make against one of your favored enemies.",
       "fr": "Une fois à chacun de tes tours, tu peux ajouter ton modificateur de Sagesse au jet d'attaque ou au jet de dégâts d'une attaque contre l'un de tes ennemis jurés.",
-      "es": "Una vez en cada uno de tus turnos, puedes sumar tu modificador de Sabiduría a la tirada de ataque o de daño de un ataque contra uno de tus enemigos predilectos."
+      "es": "Una vez en cada uno de tus turnos, puedes sumar tu modificador de Sabiduría a la tirada de ataque o de daño de un ataque contra uno de tus enemigos predilectos.",
+      "de": "Einmal in jedem deiner Züge kannst du deinen Weisheitsmodifikator zum Angriffs- oder Schadenswurf eines Angriffs gegen einen deiner Erzfeinde addieren.",
+      "pt": "Uma vez em cada um dos seus turnos, você pode somar seu modificador de Sabedoria à jogada de ataque ou à rolagem de dano de um ataque contra um dos seus inimigos favoritos.",
+      "it": "Una volta in ogni tuo turno, puoi aggiungere il modificatore di Saggezza al tiro per colpire o al tiro dei danni di un attacco contro uno dei tuoi nemici prescelti."
     },
     "level": 20,
     "tags": [],
@@ -1576,24 +1876,36 @@
     "label": {
       "en": "Artificer",
       "fr": "Artificier",
-      "es": "Artífice"
+      "es": "Artífice",
+      "de": "Magieschmied",
+      "pt": "Artífice",
+      "it": "Artefice"
     },
     "description": {
       "en": "An inventor who channels magic into objects, infusing items and casting spells through tools.",
       "fr": "Un inventeur qui canalise la magie dans les objets, infuse des objets et lance des sorts au moyen d'outils.",
-      "es": "Un inventor que canaliza la magia en objetos, infunde objetos y lanza conjuros mediante herramientas."
+      "es": "Un inventor que canaliza la magia en objetos, infunde objetos y lanza conjuros mediante herramientas.",
+      "de": "Ein Erfinder, der Magie in Gegenstände lenkt, sie mit Infusionen versieht und Zauber mithilfe von Werkzeugen wirkt.",
+      "pt": "Um inventor que canaliza magia em objetos, infundindo itens e conjurando magias por meio de ferramentas.",
+      "it": "Un inventore che incanala la magia negli oggetti, li infonde e lancia incantesimi tramite gli strumenti."
     },
     "tags": ["class"],
     "data": {
       "multiclassPrerequisite": {
         "en": "13 Intelligence advised to multiclass",
         "fr": "13 en Intelligence conseillé pour multiclasser",
-        "es": "13 de Inteligencia recomendado para multiclasear"
+        "es": "13 de Inteligencia recomendado para multiclasear",
+        "de": "Intelligenz 13 für mehrere Klassen empfohlen",
+        "pt": "13 de Inteligência recomendado para multiclasse",
+        "it": "13 in Intelligenza consigliato per il multiclasse"
       },
       "recommendedAbilities": {
         "en": "Recommended ability: Intelligence",
         "fr": "Caractéristique conseillée : Intelligence",
-        "es": "Característica recomendada: Inteligencia"
+        "es": "Característica recomendada: Inteligencia",
+        "de": "Empfohlenes Attribut: Intelligenz",
+        "pt": "Atributo recomendado: Inteligência",
+        "it": "Caratteristica consigliata: Intelligenza"
       },
       "sheetName": "Artificer",
       "hitDie": 8,
@@ -1809,12 +2121,18 @@
         "label": {
           "en": "Skills",
           "fr": "Compétences",
-          "es": "Habilidades"
+          "es": "Habilidades",
+          "de": "Fertigkeiten",
+          "pt": "Perícias",
+          "it": "Abilità"
         },
         "description": {
           "en": "You are proficient in these skills: add your proficiency bonus to their checks.",
           "fr": "Tu maîtrises ces compétences : tu ajoutes ton bonus de maîtrise à leurs tests.",
-          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas."
+          "es": "Eres competente en estas habilidades: sumas tu bonificador de competencia a sus pruebas.",
+          "de": "Du bist in diesen Fertigkeiten geübt: Addiere deinen Übungsbonus zu ihren Würfen.",
+          "pt": "Você tem proficiência nestas perícias: some seu bônus de proficiência aos testes delas.",
+          "it": "Hai competenza in queste abilità: aggiungi il bonus di competenza alle relative prove."
         },
         "from": {
           "type": "skill",
@@ -1852,12 +2170,18 @@
         "label": {
           "en": "Subclass",
           "fr": "Sous-classe",
-          "es": "Subclase"
+          "es": "Subclase",
+          "de": "Unterklasse",
+          "pt": "Subclasse",
+          "it": "Sottoclasse"
         },
         "description": {
           "en": "Your specialization: it gives you new features at certain levels.",
           "fr": "Ta spécialisation : elle te donne de nouvelles aptitudes à certains niveaux.",
-          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles."
+          "es": "Tu especialización: te da nuevos rasgos en ciertos niveles.",
+          "de": "Deine Spezialisierung: Sie verleiht dir auf bestimmten Stufen neue Merkmale.",
+          "pt": "Sua especialização: ela concede novas características em certos níveis.",
+          "it": "La tua specializzazione: ti conferisce nuovi privilegi a determinati livelli."
         },
         "from": {
           "type": "subclass",
@@ -1872,12 +2196,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1891,12 +2221,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1910,12 +2246,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1929,12 +2271,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1948,12 +2296,18 @@
         "label": {
           "en": "Ability Score Improvement",
           "fr": "Amélioration de caractéristiques",
-          "es": "Mejora de característica"
+          "es": "Mejora de característica",
+          "de": "Attributswerterhöhung",
+          "pt": "Incremento no Valor de Atributo",
+          "it": "Aumento dei Punteggi di Caratteristica"
         },
         "description": {
           "en": "Raise your ability scores or take a feat instead.",
           "fr": "Augmente tes caractéristiques, ou prends un don à la place.",
-          "es": "Aumenta tus características o elige una dote en su lugar."
+          "es": "Aumenta tus características o elige una dote en su lugar.",
+          "de": "Erhöhe deine Attributswerte oder nimm stattdessen ein Talent.",
+          "pt": "Aumente seus valores de atributo ou escolha um talento no lugar.",
+          "it": "Aumenta i tuoi punteggi di caratteristica oppure prendi un talento."
         },
         "from": {
           "type": "ability-score-improvement"
@@ -1967,12 +2321,18 @@
         "label": {
           "en": "Tools",
           "fr": "Outils",
-          "es": "Herramientas"
+          "es": "Herramientas",
+          "de": "Werkzeuge",
+          "pt": "Ferramentas",
+          "it": "Strumenti"
         },
         "description": {
           "en": "You are proficient with these tools: add your proficiency bonus to checks made with them.",
           "fr": "Tu maîtrises ces outils : tu ajoutes ton bonus de maîtrise aux tests faits avec eux.",
-          "es": "Eres competente con estas herramientas: sumas tu bonificador de competencia a las pruebas con ellas."
+          "es": "Eres competente con estas herramientas: sumas tu bonificador de competencia a las pruebas con ellas.",
+          "de": "Du bist im Umgang mit diesen Werkzeugen geübt: Addiere deinen Übungsbonus zu Würfen damit.",
+          "pt": "Você tem proficiência com estas ferramentas: some seu bônus de proficiência aos testes feitos com elas.",
+          "it": "Hai competenza in questi strumenti: aggiungi il bonus di competenza alle prove effettuate con essi."
         },
         "from": {
           "type": "tool",
@@ -2020,12 +2380,18 @@
         "label": {
           "en": "Infusions",
           "fr": "Infusions",
-          "es": "Infusiones"
+          "es": "Infusiones",
+          "de": "Infusionen",
+          "pt": "Infusões",
+          "it": "Infusioni"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "artificer-infusion"
@@ -2046,12 +2412,18 @@
         "label": {
           "en": "Infusions",
           "fr": "Infusions",
-          "es": "Infusiones"
+          "es": "Infusiones",
+          "de": "Infusionen",
+          "pt": "Infusões",
+          "it": "Infusioni"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "artificer-infusion"
@@ -2072,12 +2444,18 @@
         "label": {
           "en": "Infusions",
           "fr": "Infusions",
-          "es": "Infusiones"
+          "es": "Infusiones",
+          "de": "Infusionen",
+          "pt": "Infusões",
+          "it": "Infusioni"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "artificer-infusion"
@@ -2098,12 +2476,18 @@
         "label": {
           "en": "Infusions",
           "fr": "Infusions",
-          "es": "Infusiones"
+          "es": "Infusiones",
+          "de": "Infusionen",
+          "pt": "Infusões",
+          "it": "Infusioni"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "artificer-infusion"
@@ -2124,12 +2508,18 @@
         "label": {
           "en": "Infusions",
           "fr": "Infusions",
-          "es": "Infusiones"
+          "es": "Infusiones",
+          "de": "Infusionen",
+          "pt": "Infusões",
+          "it": "Infusioni"
         },
         "description": {
           "en": "Choose among these options: each one gives you its own feature.",
           "fr": "Choisis parmi ces options : chacune te donne sa propre aptitude.",
-          "es": "Elige entre estas opciones: cada una te da su propio rasgo."
+          "es": "Elige entre estas opciones: cada una te da su propio rasgo.",
+          "de": "Wähle eine dieser Optionen: Jede verleiht dir ein eigenes Merkmal.",
+          "pt": "Escolha entre estas opções: cada uma concede sua própria característica.",
+          "it": "Scegli tra queste opzioni: ognuna ti conferisce un proprio privilegio."
         },
         "from": {
           "type": "artificer-infusion"
@@ -2152,13 +2542,19 @@
     "label": {
       "en": "Magical Tinkering",
       "fr": "Bricolage magique",
-      "es": "Retoques mágicos"
+      "es": "Retoques mágicos",
+      "de": "Magische Bastelei",
+      "pt": "Engenhocas Mágicas",
+      "it": "Armeggiare Magico"
     },
     "parentKey": "artificer",
     "description": {
       "en": "With thieves' tools or an artisan's tool in hand, you can use an action to give a Tiny nonmagical object one magical property: it sheds light, plays a recorded message, emits a sound or odor, or shows a picture or text. You can affect a number of objects equal to your Intelligence modifier (minimum 1) at once.",
       "fr": "Avec des outils de voleur ou un outil d'artisan en main, tu peux utiliser une action pour donner à un objet Très petit non magique une propriété magique : il émet de la lumière, diffuse un message enregistré, produit un son ou une odeur, ou affiche une image ou un texte. Tu peux affecter simultanément un nombre d'objets égal à ton modificateur d'Intelligence (minimum 1).",
-      "es": "Con herramientas de ladrón o de artesano en la mano, puedes usar una acción para dar a un objeto Diminuto no mágico una propiedad mágica: emite luz, reproduce un mensaje grabado, emite un sonido u olor, o muestra una imagen o texto. Puedes afectar a la vez a tantos objetos como tu modificador de Inteligencia (mínimo 1)."
+      "es": "Con herramientas de ladrón o de artesano en la mano, puedes usar una acción para dar a un objeto Diminuto no mágico una propiedad mágica: emite luz, reproduce un mensaje grabado, emite un sonido u olor, o muestra una imagen o texto. Puedes afectar a la vez a tantos objetos como tu modificador de Inteligencia (mínimo 1).",
+      "de": "Mit Diebes- oder Handwerkszeug in der Hand kannst du als Aktion einem winzigen nichtmagischen Gegenstand eine magische Eigenschaft geben: Er leuchtet, spielt eine aufgezeichnete Nachricht ab, gibt ein Geräusch oder einen Geruch ab oder zeigt ein Bild oder einen Text. Gleichzeitig können so viele Gegenstände betroffen sein, wie dein Intelligenzmodifikator beträgt (mindestens 1).",
+      "pt": "Com ferramentas de ladrão ou de artesão em mãos, você pode usar uma ação para dar uma propriedade mágica a um objeto Miúdo não mágico: ele emite luz, reproduz uma mensagem gravada, emite um som ou odor, ou mostra uma imagem ou um texto. Você pode afetar ao mesmo tempo um número de objetos igual ao seu modificador de Inteligência (mínimo 1).",
+      "it": "Con arnesi da scasso o strumenti da artigiano in mano, puoi usare un'azione per dare una proprietà magica a un oggetto Minuscolo non magico: emette luce, riproduce un messaggio registrato, emana un suono o un odore, oppure mostra un'immagine o un testo. Puoi influenzare contemporaneamente un numero di oggetti pari al tuo modificatore di Intelligenza (minimo 1)."
     },
     "level": 1,
     "tags": [],
@@ -2172,13 +2568,19 @@
     "label": {
       "en": "Spellcasting",
       "fr": "Incantation",
-      "es": "Lanzamiento de conjuros"
+      "es": "Lanzamiento de conjuros",
+      "de": "Zauberwirken",
+      "pt": "Conjuração",
+      "it": "Incantesimi"
     },
     "parentKey": "artificer",
     "description": {
       "en": "You cast spells using Intelligence through a tool (thieves' tools, any artisan's tool) or an infused item as a focus. After a long rest, prepare a number of artificer spells equal to your Intelligence modifier + half your artificer level, rounded down (minimum 1). You know two cantrips (three at 10th level, four at 14th) and can cast prepared ritual spells as rituals.",
       "fr": "Tu lances des sorts grâce à l'Intelligence au moyen d'un outil (outils de voleur, n'importe quel outil d'artisan) ou d'un objet infusé comme focaliseur. Après un repos long, prépare un nombre de sorts d'artificier égal à ton modificateur d'Intelligence + la moitié de ton niveau d'artificier, arrondie à l'inférieur (minimum 1). Tu connais deux sorts mineurs (trois au niveau 10, quatre au niveau 14) et peux lancer comme rituels les sorts rituels préparés.",
-      "es": "Lanzas conjuros con Inteligencia a través de una herramienta (herramientas de ladrón, cualquier herramienta de artesano) o un objeto infundido como canalizador. Tras un descanso largo, prepara tantos conjuros de artífice como tu modificador de Inteligencia + la mitad de tu nivel de artífice, redondeando hacia abajo (mínimo 1). Conoces dos trucos (tres en el nivel 10, cuatro en el 14) y puedes lanzar como rituales los conjuros rituales preparados."
+      "es": "Lanzas conjuros con Inteligencia a través de una herramienta (herramientas de ladrón, cualquier herramienta de artesano) o un objeto infundido como canalizador. Tras un descanso largo, prepara tantos conjuros de artífice como tu modificador de Inteligencia + la mitad de tu nivel de artífice, redondeando hacia abajo (mínimo 1). Conoces dos trucos (tres en el nivel 10, cuatro en el 14) y puedes lanzar como rituales los conjuros rituales preparados.",
+      "de": "Du wirkst Zauber mit Intelligenz und nutzt ein Werkzeug (Diebeswerkzeug oder beliebiges Handwerkszeug) oder einen infundierten Gegenstand als Fokus. Bereite nach einer langen Rast so viele Magieschmiedzauber vor, wie dein Intelligenzmodifikator + die Hälfte deiner Magieschmiedstufe (abgerundet) beträgt (mindestens 1). Du kennst zwei Zaubertricks (drei auf der 10. Stufe, vier auf der 14.) und kannst vorbereitete Ritualzauber als Rituale wirken.",
+      "pt": "Você conjura magias usando Inteligência por meio de uma ferramenta (ferramentas de ladrão ou qualquer ferramenta de artesão) ou de um item infundido como foco. Após um descanso longo, prepare um número de magias de artífice igual ao seu modificador de Inteligência + metade do seu nível de artífice, arredondado para baixo (mínimo 1). Você conhece dois truques (três no 10º nível, quatro no 14º) e pode conjurar magias rituais preparadas como rituais.",
+      "it": "Lanci incantesimi usando l'Intelligenza tramite uno strumento (arnesi da scasso o qualsiasi strumento da artigiano) o un oggetto infuso come focus. Dopo un riposo lungo, prepara un numero di incantesimi da artefice pari al modificatore di Intelligenza + metà del tuo livello da artefice, arrotondato per difetto (minimo 1). Conosci due trucchetti (tre al 10° livello, quattro al 14°) e puoi lanciare come rituali gli incantesimi rituali preparati."
     },
     "level": 1,
     "tags": [],
@@ -2192,13 +2594,19 @@
     "label": {
       "en": "Infuse Item",
       "fr": "Infusion d'objet",
-      "es": "Infundir objeto"
+      "es": "Infundir objeto",
+      "de": "Gegenstand infundieren",
+      "pt": "Infundir Item",
+      "it": "Infondere Oggetto"
     },
     "parentKey": "artificer",
     "description": {
       "en": "You can imbue mundane items with magical infusions. You know four infusions (6 at 6th level, 8 at 10th, 10 at 14th, 12 at 18th) and can swap one when you gain a level. After a long rest, you can infuse nonmagical objects; the number of items infused at the same time is 2 (3 at 6th level, 4 at 10th, 5 at 14th, 6 at 18th).",
       "fr": "Tu peux imprégner des objets ordinaires d'infusions magiques. Tu connais quatre infusions (6 au niveau 6, 8 au niveau 10, 10 au niveau 14, 12 au niveau 18) et peux en remplacer une à chaque niveau. Après un repos long, tu peux infuser des objets non magiques ; le nombre d'objets infusés en même temps est de 2 (3 au niveau 6, 4 au niveau 10, 5 au niveau 14, 6 au niveau 18).",
-      "es": "Puedes imbuir objetos corrientes con infusiones mágicas. Conoces cuatro infusiones (6 en el nivel 6, 8 en el 10, 10 en el 14, 12 en el 18) y puedes cambiar una al subir de nivel. Tras un descanso largo, puedes infundir objetos no mágicos; el número de objetos infundidos a la vez es 2 (3 en el nivel 6, 4 en el 10, 5 en el 14, 6 en el 18)."
+      "es": "Puedes imbuir objetos corrientes con infusiones mágicas. Conoces cuatro infusiones (6 en el nivel 6, 8 en el 10, 10 en el 14, 12 en el 18) y puedes cambiar una al subir de nivel. Tras un descanso largo, puedes infundir objetos no mágicos; el número de objetos infundidos a la vez es 2 (3 en el nivel 6, 4 en el 10, 5 en el 14, 6 en el 18).",
+      "de": "Du kannst gewöhnliche Gegenstände mit magischen Infusionen versehen. Du kennst vier Infusionen (6 auf der 6. Stufe, 8 auf der 10., 10 auf der 14., 12 auf der 18.) und kannst bei einem Stufenaufstieg eine austauschen. Nach einer langen Rast kannst du nichtmagische Gegenstände infundieren; gleichzeitig können 2 Gegenstände infundiert sein (3 auf der 6. Stufe, 4 auf der 10., 5 auf der 14., 6 auf der 18.).",
+      "pt": "Você pode imbuir itens comuns com infusões mágicas. Você conhece quatro infusões (6 no 6º nível, 8 no 10º, 10 no 14º, 12 no 18º) e pode trocar uma ao ganhar um nível. Após um descanso longo, você pode infundir objetos não mágicos; o número de itens infundidos ao mesmo tempo é 2 (3 no 6º nível, 4 no 10º, 5 no 14º, 6 no 18º).",
+      "it": "Puoi imbevere oggetti comuni con infusioni magiche. Conosci quattro infusioni (6 al 6° livello, 8 al 10°, 10 al 14°, 12 al 18°) e puoi cambiarne una quando ottieni un livello. Dopo un riposo lungo puoi infondere oggetti non magici; il numero di oggetti infusi contemporaneamente è 2 (3 al 6° livello, 4 al 10°, 5 al 14°, 6 al 18°)."
     },
     "level": 2,
     "tags": [],
@@ -2219,13 +2627,19 @@
     "label": {
       "en": "The Right Tool for the Job",
       "fr": "Le bon outil",
-      "es": "La herramienta adecuada"
+      "es": "La herramienta adecuada",
+      "de": "Das richtige Werkzeug für die Aufgabe",
+      "pt": "A Ferramenta Certa para o Trabalho",
+      "it": "Lo Strumento Giusto per il Lavoro"
     },
     "parentKey": "artificer",
     "description": {
       "en": "With thieves' tools or an artisan's tool in hand, you can magically create one set of artisan's tools in an unoccupied space within 5 feet of you, over 1 hour (which can coincide with a rest). It vanishes when you use this feature again.",
       "fr": "Avec des outils de voleur ou un outil d'artisan en main, tu peux créer par magie un ensemble d'outils d'artisan dans un espace inoccupé à 1,50 m de toi, en 1 heure (qui peut coïncider avec un repos). Il disparaît lorsque tu réutilises cette aptitude.",
-      "es": "Con herramientas de ladrón o de artesano en la mano, puedes crear mágicamente un juego de herramientas de artesano en un espacio desocupado a 5 pies de ti, en 1 hora (que puede coincidir con un descanso). Desaparece cuando vuelves a usar este rasgo."
+      "es": "Con herramientas de ladrón o de artesano en la mano, puedes crear mágicamente un juego de herramientas de artesano en un espacio desocupado a 5 pies de ti, en 1 hora (que puede coincidir con un descanso). Desaparece cuando vuelves a usar este rasgo.",
+      "de": "Mit Diebes- oder Handwerkszeug in der Hand kannst du innerhalb von 1 Stunde (auch während einer Rast) auf magische Weise ein Set Handwerkszeug in einem freien Bereich im Abstand von bis zu 1,5 m erschaffen. Es verschwindet, wenn du dieses Merkmal erneut einsetzt.",
+      "pt": "Com ferramentas de ladrão ou de artesão em mãos, você pode criar magicamente um conjunto de ferramentas de artesão em um espaço desocupado a até 1,5 m, ao longo de 1 hora (que pode coincidir com um descanso). Ele desaparece quando você usa esta característica de novo.",
+      "it": "Con arnesi da scasso o strumenti da artigiano in mano, puoi creare magicamente un set di strumenti da artigiano in uno spazio libero entro 1,5 m, in 1 ora (che può coincidere con un riposo). Svanisce quando usi di nuovo questo privilegio."
     },
     "level": 3,
     "tags": [],
@@ -2239,13 +2653,19 @@
     "label": {
       "en": "Tool Expertise",
       "fr": "Expertise des outils",
-      "es": "Pericia con herramientas"
+      "es": "Pericia con herramientas",
+      "de": "Werkzeugexpertise",
+      "pt": "Especialização em Ferramentas",
+      "it": "Maestria negli Strumenti"
     },
     "parentKey": "artificer",
     "description": {
       "en": "Your proficiency bonus is doubled for any ability check you make that uses your proficiency with a tool.",
       "fr": "Ton bonus de maîtrise est doublé pour tout test de caractéristique utilisant ta maîtrise d'un outil.",
-      "es": "Tu bonificador por competencia se duplica en cualquier prueba de característica que use tu competencia con una herramienta."
+      "es": "Tu bonificador por competencia se duplica en cualquier prueba de característica que use tu competencia con una herramienta.",
+      "de": "Dein Übungsbonus wird bei jedem Attributswurf verdoppelt, für den du deine Übung mit einem Werkzeug nutzt.",
+      "pt": "Seu bônus de proficiência é dobrado em qualquer teste de atributo que use sua proficiência com uma ferramenta.",
+      "it": "Il tuo bonus di competenza è raddoppiato per ogni prova di caratteristica che usa la tua competenza in uno strumento."
     },
     "level": 6,
     "tags": [],
@@ -2259,13 +2679,19 @@
     "label": {
       "en": "Flash of Genius",
       "fr": "Éclair de génie",
-      "es": "Destello de genialidad"
+      "es": "Destello de genialidad",
+      "de": "Geistesblitz",
+      "pt": "Lampejo de Genialidade",
+      "it": "Lampo di Genio"
     },
     "parentKey": "artificer",
     "description": {
       "en": "When you or another creature you can see within 30 feet makes an ability check or a saving throw, you can use your reaction to add your Intelligence modifier to the roll. You can use it a number of times equal to your Intelligence modifier (minimum 1), regaining all uses after a long rest.",
       "fr": "Lorsque toi ou une autre créature que tu vois à 9 m faites un test de caractéristique ou un jet de sauvegarde, tu peux utiliser ta réaction pour ajouter ton modificateur d'Intelligence au jet. Tu peux l'utiliser un nombre de fois égal à ton modificateur d'Intelligence (minimum 1) et récupères toutes les utilisations après un repos long.",
-      "es": "Cuando tú u otra criatura que puedas ver a 30 pies hagáis una prueba de característica o tirada de salvación, puedes usar tu reacción para sumar tu modificador de Inteligencia a la tirada. Puedes usarlo tantas veces como tu modificador de Inteligencia (mínimo 1) y recuperas todos los usos tras un descanso largo."
+      "es": "Cuando tú u otra criatura que puedas ver a 30 pies hagáis una prueba de característica o tirada de salvación, puedes usar tu reacción para sumar tu modificador de Inteligencia a la tirada. Puedes usarlo tantas veces como tu modificador de Inteligencia (mínimo 1) y recuperas todos los usos tras un descanso largo.",
+      "de": "Wenn du oder eine andere Kreatur, die du im Abstand von bis zu 9 m siehst, einen Attributs- oder Rettungswurf ausführt, kannst du als Reaktion deinen Intelligenzmodifikator zum Wurf addieren. Du kannst dies so oft tun, wie dein Intelligenzmodifikator beträgt (mindestens 1); nach einer langen Rast erhältst du alle Nutzungen zurück.",
+      "pt": "Quando você ou outra criatura que você possa ver a até 9 m faz um teste de atributo ou de resistência, você pode usar sua reação para somar seu modificador de Inteligência à rolagem. Pode usar isso um número de vezes igual ao seu modificador de Inteligência (mínimo 1), recuperando todos os usos após um descanso longo.",
+      "it": "Quando tu o un'altra creatura che puoi vedere entro 9 m effettuate una prova di caratteristica o un tiro salvezza, puoi usare la reazione per aggiungere il tuo modificatore di Intelligenza al tiro. Puoi farlo un numero di volte pari al modificatore di Intelligenza (minimo 1) e recuperi tutti gli utilizzi dopo un riposo lungo."
     },
     "level": 7,
     "tags": [],
@@ -2293,13 +2719,19 @@
     "label": {
       "en": "Magic Item Adept",
       "fr": "Adepte des objets magiques",
-      "es": "Experto en objetos mágicos"
+      "es": "Experto en objetos mágicos",
+      "de": "Experte für magische Gegenstände",
+      "pt": "Adepto de Itens Mágicos",
+      "it": "Adepto degli Oggetti Magici"
     },
     "parentKey": "artificer",
     "description": {
       "en": "You can attune to up to four magic items at once. Crafting a common or uncommon magic item takes you a quarter of the normal time and costs half as much gold.",
       "fr": "Tu peux t'harmoniser avec quatre objets magiques à la fois. Fabriquer un objet magique commun ou peu commun te prend le quart du temps normal et coûte moitié moins d'or.",
-      "es": "Puedes sintonizarte con hasta cuatro objetos mágicos a la vez. Fabricar un objeto mágico común o poco común te lleva una cuarta parte del tiempo normal y cuesta la mitad de oro."
+      "es": "Puedes sintonizarte con hasta cuatro objetos mágicos a la vez. Fabricar un objeto mágico común o poco común te lleva una cuarta parte del tiempo normal y cuesta la mitad de oro.",
+      "de": "Du kannst dich auf bis zu vier magische Gegenstände gleichzeitig einstimmen. Das Herstellen eines gewöhnlichen oder ungewöhnlichen magischen Gegenstands dauert nur ein Viertel der üblichen Zeit und kostet halb so viel Gold.",
+      "pt": "Você pode se sintonizar com até quatro itens mágicos ao mesmo tempo. Criar um item mágico comum ou incomum leva um quarto do tempo normal e custa metade do ouro.",
+      "it": "Puoi entrare in sintonia con un massimo di quattro oggetti magici contemporaneamente. Creare un oggetto magico comune o non comune richiede un quarto del tempo normale e costa la metà dell'oro."
     },
     "level": 10,
     "tags": [],
@@ -2313,13 +2745,19 @@
     "label": {
       "en": "Spell-Storing Item",
       "fr": "Objet de stockage de sort",
-      "es": "Objeto almacenaconjuros"
+      "es": "Objeto almacenaconjuros",
+      "de": "Zauberspeichernder Gegenstand",
+      "pt": "Item Armazenador de Magia",
+      "it": "Oggetto Accumula Incantesimi"
     },
     "parentKey": "artificer",
     "description": {
       "en": "After a long rest, you can touch a simple or martial weapon or a spellcasting focus and store a 1st- or 2nd-level artificer spell with a casting time of 1 action in it. A creature holding it can use an action to cast the spell with your spellcasting modifier, up to twice your Intelligence modifier times (minimum 2).",
       "fr": "Après un repos long, tu peux toucher une arme courante ou de guerre ou un focaliseur et y stocker un sort d'artificier de niveau 1 ou 2 au temps d'incantation d'une action. Une créature qui le tient peut utiliser une action pour lancer ce sort avec ton modificateur d'incantation, jusqu'à deux fois ton modificateur d'Intelligence (minimum 2).",
-      "es": "Tras un descanso largo, puedes tocar un arma sencilla o marcial o un canalizador y almacenar en él un conjuro de artífice de nivel 1 o 2 con tiempo de lanzamiento de 1 acción. Una criatura que lo sostenga puede usar una acción para lanzarlo con tu modificador de lanzamiento, hasta el doble de tu modificador de Inteligencia (mínimo 2) veces."
+      "es": "Tras un descanso largo, puedes tocar un arma sencilla o marcial o un canalizador y almacenar en él un conjuro de artífice de nivel 1 o 2 con tiempo de lanzamiento de 1 acción. Una criatura que lo sostenga puede usar una acción para lanzarlo con tu modificador de lanzamiento, hasta el doble de tu modificador de Inteligencia (mínimo 2) veces.",
+      "de": "Nach einer langen Rast kannst du eine einfache Waffe, eine Kriegswaffe oder einen Zauberfokus berühren und darin einen Magieschmiedzauber des 1. oder 2. Grades mit einem Zeitaufwand von 1 Aktion speichern. Eine Kreatur, die den Gegenstand hält, kann den Zauber als Aktion mit deinem Zauberattribut wirken, bis zu doppelt so oft, wie dein Intelligenzmodifikator beträgt (mindestens 2).",
+      "pt": "Após um descanso longo, você pode tocar uma arma simples ou marcial ou um foco de conjuração e armazenar nele uma magia de artífice de 1º ou 2º nível com tempo de conjuração de 1 ação. Uma criatura que o segure pode usar uma ação para conjurar a magia com seu modificador de conjuração, até o dobro do seu modificador de Inteligência vezes (mínimo 2).",
+      "it": "Dopo un riposo lungo, puoi toccare un'arma semplice o da guerra o un focus da incantatore e immagazzinarvi un incantesimo da artefice di 1° o 2° livello con tempo di lancio di 1 azione. Una creatura che lo impugna può usare un'azione per lanciare l'incantesimo con il tuo modificatore da incantatore, fino al doppio del tuo modificatore di Intelligenza volte (minimo 2)."
     },
     "level": 11,
     "tags": [],
@@ -2333,13 +2771,19 @@
     "label": {
       "en": "Magic Item Savant",
       "fr": "Expert en objets magiques",
-      "es": "Sabio de objetos mágicos"
+      "es": "Sabio de objetos mágicos",
+      "de": "Kenner magischer Gegenstände",
+      "pt": "Sábio dos Itens Mágicos",
+      "it": "Esperto degli Oggetti Magici"
     },
     "parentKey": "artificer",
     "description": {
       "en": "You can attune to up to five magic items at once, and you ignore all class, race, spell and level requirements on attuning to or using a magic item.",
       "fr": "Tu peux t'harmoniser avec cinq objets magiques à la fois, et tu ignores toutes les conditions de classe, de race, de sort et de niveau pour t'harmoniser avec un objet magique ou l'utiliser.",
-      "es": "Puedes sintonizarte con hasta cinco objetos mágicos a la vez e ignoras todos los requisitos de clase, raza, conjuro y nivel para sintonizarte con un objeto mágico o usarlo."
+      "es": "Puedes sintonizarte con hasta cinco objetos mágicos a la vez e ignoras todos los requisitos de clase, raza, conjuro y nivel para sintonizarte con un objeto mágico o usarlo.",
+      "de": "Du kannst dich auf bis zu fünf magische Gegenstände gleichzeitig einstimmen und ignorierst dabei sowie beim Verwenden alle Voraussetzungen zu Klasse, Volk, Zaubern und Stufe.",
+      "pt": "Você pode se sintonizar com até cinco itens mágicos ao mesmo tempo e ignora todos os requisitos de classe, raça, magia e nível para se sintonizar ou usar um item mágico.",
+      "it": "Puoi entrare in sintonia con un massimo di cinque oggetti magici contemporaneamente e ignori ogni requisito di classe, razza, incantesimo e livello per sintonizzarti o usare un oggetto magico."
     },
     "level": 14,
     "tags": [],
@@ -2353,13 +2797,19 @@
     "label": {
       "en": "Magic Item Master",
       "fr": "Maître des objets magiques",
-      "es": "Maestro de objetos mágicos"
+      "es": "Maestro de objetos mágicos",
+      "de": "Meister magischer Gegenstände",
+      "pt": "Mestre dos Itens Mágicos",
+      "it": "Maestro degli Oggetti Magici"
     },
     "parentKey": "artificer",
     "description": {
       "en": "You can attune to up to six magic items at once.",
       "fr": "Tu peux t'harmoniser avec six objets magiques à la fois.",
-      "es": "Puedes sintonizarte con hasta seis objetos mágicos a la vez."
+      "es": "Puedes sintonizarte con hasta seis objetos mágicos a la vez.",
+      "de": "Du kannst dich auf bis zu sechs magische Gegenstände gleichzeitig einstimmen.",
+      "pt": "Você pode se sintonizar com até seis itens mágicos ao mesmo tempo.",
+      "it": "Puoi entrare in sintonia con un massimo di sei oggetti magici contemporaneamente."
     },
     "level": 18,
     "tags": [],
@@ -2373,13 +2823,19 @@
     "label": {
       "en": "Soul of Artifice",
       "fr": "Âme de l'artifice",
-      "es": "Alma del artificio"
+      "es": "Alma del artificio",
+      "de": "Seele der Schöpfung",
+      "pt": "Alma do Artifício",
+      "it": "Anima dell'Artificio"
     },
     "parentKey": "artificer",
     "description": {
       "en": "You gain a +1 bonus to all saving throws per magic item you are attuned to. If you are reduced to 0 hit points but not killed outright, you can use your reaction to end one of your artificer infusions and drop to 1 hit point instead.",
       "fr": "Tu obtiens un bonus de +1 à tous tes jets de sauvegarde par objet magique avec lequel tu es harmonisé. Si tes points de vie tombent à 0 sans que tu sois tué sur le coup, tu peux utiliser ta réaction pour mettre fin à l'une de tes infusions et rester à 1 point de vie.",
-      "es": "Obtienes un +1 a todas las tiradas de salvación por cada objeto mágico con el que estés sintonizado. Si tus puntos de golpe se reducen a 0 sin morir en el acto, puedes usar tu reacción para terminar una de tus infusiones y quedarte a 1 punto de golpe."
+      "es": "Obtienes un +1 a todas las tiradas de salvación por cada objeto mágico con el que estés sintonizado. Si tus puntos de golpe se reducen a 0 sin morir en el acto, puedes usar tu reacción para terminar una de tus infusiones y quedarte a 1 punto de golpe.",
+      "de": "Du erhältst für jeden magischen Gegenstand, auf den du eingestimmt bist, einen Bonus von +1 auf alle Rettungswürfe. Wenn du auf 0 Trefferpunkte sinkst, aber nicht sofort getötet wirst, kannst du als Reaktion eine deiner Infusionen beenden und stattdessen auf 1 Trefferpunkt sinken.",
+      "pt": "Você recebe +1 em todos os testes de resistência para cada item mágico com que estiver sintonizado. Se for reduzido a 0 pontos de vida sem morrer imediatamente, pode usar sua reação para encerrar uma das suas infusões de artífice e ficar com 1 ponto de vida.",
+      "it": "Ottieni un bonus di +1 a tutti i tiri salvezza per ogni oggetto magico con cui sei in sintonia. Se scendi a 0 punti ferita senza morire sul colpo, puoi usare la reazione per porre fine a una delle tue infusioni e restare invece a 1 punto ferita."
     },
     "level": 20,
     "tags": [],
